@@ -62,3 +62,31 @@ GE 原本在名單中，但其 FY2016 10-K 在資料集中為空（年報以引�
 
 ## 測試
 `python -m unittest discover -s tests -t .`
+
+---
+
+# EDINET-Bench 舞弊偵測 AI Agent（2026-12 起的論文主線）
+
+基準：EDINET-Bench（Sugiura 等，ICLR 2026，arXiv:2506.08762）的會計舞弊偵測任務。
+
+| 文件 | 內容 |
+|---|---|
+| [`reports/edinet-agent-research-design.md`](reports/edinet-agent-research-design.md) | 研究設計（預先登錄草案）：研究問題、假設、比較表、外部資訊四條件、檢定、判讀標準、成本 |
+| [`reports/edinet-agent-pilot-train.md`](reports/edinet-agent-pilot-train.md) | 訓練集試驗結果：基準重現、三個元件的最小版本 |
+| [`reports/edinet-bench-followup-search.md`](reports/edinet-bench-followup-search.md) | 後續研究補查：有沒有人做過 agent 或拿到更高成績 |
+
+程式在 `experiment/edinet/`，結果在 `results/edinet/`。**測試集尚未開啟**；`experiment/edinet/data.py` 會擋下讀取測試集的呼叫。
+
+```
+python -m experiment.edinet.data download        # 從 Hugging Face 下載訓練集（不放進 repo）
+python -m experiment.edinet.numeric cv           # 傳統模型與捷徑參考線（訓練集、分公司交叉驗證）
+python -m experiment.edinet.sections probe       # 各文字段落的訊號
+python -m experiment.edinet.pilot subset         # 抽出 100 份試驗子集（固定種子）
+python -m experiment.edinet.pilot run b0 --rep 1 # 單次提問基準；其他條件：b0_tables、e1、e2、n1
+python -m experiment.edinet.external run web_open; python -m experiment.edinet.external judge; python -m experiment.edinet.external audit
+python -m experiment.edinet.analyze              # 彙整表格
+python -m experiment.edinet.power                # 檢定力模擬
+python -m unittest tests.test_edinet
+```
+
+LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件每次呼叫都檢查七項（沒有工具、沒有上網等），做法沿用分支 `claude/peaceful-hawking-w6z0fz` 的 `experiment/mem_isolated.py`。
