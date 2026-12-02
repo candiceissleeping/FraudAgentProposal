@@ -93,11 +93,11 @@
 
 | 元件 | 假設 | 文獻依據（原文） | 查證層級 | 訓練集試驗目前看到的方向 |
 |---|---|---|---|---|
-| **萃取** | H-E1：只給挑過的段落，AUC 不比給全部段落低超過 0.03 | 論文 4.2 節：「most models benefite substantially from incorporating textual information, suggesting that narrative disclosures provide useful signals for fraud detection」 | 全文 | 兩種挑法都沒有變好，其中一種略低。詳見試驗報告 |
+| **萃取** | H-E1：只給挑過的段落，AUC 不比給全部段落低超過 0.03 | 論文 4.2 節：「most models benefite substantially from incorporating textual information, suggesting that narrative disclosures provide useful signals for fraud detection」 | 全文 | 兩種挑法都沒有變好：差距 −0.023 與 −0.014，都在雜訊範圍內；其中一種的信賴區間下界是 −0.054，未能證明不劣。詳見試驗報告 |
 | | H-E2：補回資料集沒有的段落（2018 年後的 MD&A、附註、查核報告）可以提升 AUC | UMAR 用關鍵查核事項作為三個 agent 之一，在美國資料上 0.782，單一 LLM 0.695（arXiv:2606.15640 表格） | 全文（美國資料，不是 EDINET） | 尚未測試：需要 EDINET 原檔，這個環境連不到 |
 | | 反面證據：FraudDebate-Agent 的失敗分析指出最大宗的誤判是把制式警語當成紅旗（約 560 件） | *Mathematics* 14(15):2695 第 5.6 節：「False escalation (∼560 filings): boilerplate risk-factor or forward-looking language is cited as a narrative red flag」 | 全文 | 支持「去掉制式段落」的想法，但我們的試驗沒有看到好處 |
-| **數值計算** | H-N：把「數字已查核、不用看」的指令拿掉，並提供程式算好的指標，AUC 高於單次提問 | 論文圖 3 的指令；論文 Future work：「a Python execution environment for quantitative analysis」 | 全文 | 沒有變好（差距在雜訊範圍內） |
-| | 佐證：傳統模型只看數字就不輸 LLM | 論文表 6：隨機森林 0.75，高於所有 LLM | 全文 | 訓練集上隨機森林 0.675，LLM 單次提問 0.75（100 份子集）。兩者排名相關低，合併後略升 |
+| **數值計算** | H-N：把「數字已查核、不用看」的指令拿掉，並提供程式算好的指標，AUC 高於單次提問 | 論文圖 3 的指令；論文 Future work：「a Python execution environment for quantitative analysis」 | 全文 | 沒有變好：差距 −0.019（信賴區間 −0.077 到 +0.042），模型還變得更保守 |
+| | 佐證：傳統模型只看數字就不輸 LLM | 論文表 6：隨機森林 0.75，高於所有 LLM | 全文 | 同樣 100 份上：隨機森林 0.70，LLM 單次提問 0.75，兩者排名相關只有 0.35；合併後 0.77（+0.024，信賴區間包含 0） |
 | | 反面證據：照公式算的 Beneish M 分數在這份資料上比亂猜還差 | Ometsuke README：0.438 | 全文（未經審查）；我們在訓練集算出 0.45 | 經典舞弊公式不適用於這份資料；有用的是負債、虧損這類體質指標 |
 | **外部資訊** | H-X：加入不含答案的外部資訊（同業基準），AUC 高於單次提問 | 論文 Future work：「financial professionals rely on a much broader range of information, such as … reports from peer companies, and even real-time economic news」 | 全文 | 同業百分位已含在數值試驗裡，沒有看到好處；依產業分組的版本尚未測試 |
 | | 上網會提升 AUC，但主要來自查到訂正公告 | 我們的推論，源自標籤的定義（年報後來被訂正） | 推論；已用試驗確認 | 不設限上網：30 份上 AUC 0.98，15 份舞弊中 13 份直接查到後來的訂正或調查 |
@@ -216,7 +216,7 @@
 | 項目 | 每份費用 | 測試集 224 份 × 3 次 |
 |---|---|---|
 | 單次提問，全部輸入（B0、B1） | 第一次 0.17 美元；同一份輸入重跑約 0.015 美元 | 各約 45 美元 |
-| 加萃取（A-E） | 約 0.12 美元（輸入縮短三成） | 約 33 美元 |
+| 加萃取（A-E） | 0.06 到 0.12 美元（視保留多少段落） | 約 20 到 33 美元 |
 | 加指標表（A-N）、加同業（A-X） | 約 0.17 美元 | 各約 45 美元 |
 | 完整 agent 不上網（A-full） | 約 0.20 美元（多一次判斷產業的短提問） | 約 55 美元 |
 | 上網條件（各一個） | 每次約 0.25 美元，重跑不會變便宜 | 跑一次約 56 美元；跑三次約 170 美元 |
