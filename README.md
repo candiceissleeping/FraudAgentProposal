@@ -90,3 +90,8 @@ python -m unittest tests.test_edinet
 ```
 
 LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件每次呼叫都檢查七項（沒有工具、沒有上網等），做法沿用分支 `claude/peaceful-hawking-w6z0fz` 的 `experiment/mem_isolated.py`。
+
+## 任務選擇與 DocFinQA 小試驗（2026-12-03）
+
+- 報告：`reports/agent-task-options-and-docfinqa-pilot.md`（路線 B、C 的查證，與 DocFinQA 開發集 100 題的四種做法比較）
+- 重跑：`python -m experiment.docfinqa.pilot download | subset | run <closed|full|rag|agent> | report`
