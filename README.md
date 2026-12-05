@@ -95,3 +95,4 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 
 - 報告：`reports/agent-task-options-and-docfinqa-pilot.md`（路線 B、C 的查證，與 DocFinQA 開發集 100 題的四種做法比較）
 - 重跑：`python -m experiment.docfinqa.pilot download | subset | run <closed|full|rag|agent> | report`
+- FinLongDocQA（2026-12-05，同一份報告第 5 節）：`python -m experiment.finlongdocqa.pilot subset | run <arm> | report`；資料需先放到 `data/finlongdocqa/`
