@@ -49,3 +49,20 @@ def test_finlongdocqa_pages_and_tolerance():
     assert fl.tol_match("12.814", 12.81) and fl.tol_match("0.021", 0.02)      # rounded to two decimals first
     assert not fl.tol_match("12.9", 12.81) and not fl.tol_match(None, 1.0)
     assert fl.stratum(2).startswith("near") and fl.stratum(41).startswith("far") and fl.stratum(40).startswith("middle")
+
+
+def test_crossdoc_rounding_rule_and_scoring():
+    from experiment.crossdoc import build, pilot as cp
+    assert build.unit(8_179_000_000) == 1_000_000 and build.unit(8_178_559_000) == 1_000 and build.unit(1_412_400_000) == 100_000
+    assert not build.really_differs(8_178_559_000, 8_179_000_000)      # thousands one year, millions the next
+    assert build.really_differs(1_826_000_000, 1_127_000_000)
+    assert build.printed(352_583_000_000, {"352583"}) and build.printed(1_965_600_000, {"1965.6"})
+    assert not build.printed(5_000_000, {"5"})                          # too few digits to count as a match
+    q = {"family": "peer", "gold": {"ticker": "ABC", "ratio": 40.8}}
+    assert cp.score(q, {"ticker": "abc", "answer": "40.80"})["correct"] == 1
+    assert cp.score(q, {"ticker": "XYZ", "answer": 40.8})["correct"] == 0
+    r = {"family": "restate", "gold": {"differing": {"K": -424.0}, "same": ["A", "B"]}}
+    assert cp.score(r, {"differing": [{"ticker": "K", "difference_millions": -424}]})["correct"] == 1
+    assert cp.score(r, {"differing": []})["correct"] == 0
+    assert cp.score(r, {"differing": [{"ticker": "K", "difference_millions": -400}]}) == \
+        {"correct": 0, "set_right": 1, "per_company_accuracy": 1.0}

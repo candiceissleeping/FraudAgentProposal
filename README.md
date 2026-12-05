@@ -96,3 +96,8 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 - 報告：`reports/agent-task-options-and-docfinqa-pilot.md`（路線 B、C 的查證，與 DocFinQA 開發集 100 題的四種做法比較）
 - 重跑：`python -m experiment.docfinqa.pilot download | subset | run <closed|full|rag|agent> | report`
 - FinLongDocQA（2026-12-05，同一份報告第 5 節）：`python -m experiment.finlongdocqa.pilot subset | run <arm> | report`；資料需先放到 `data/finlongdocqa/`；設計版 agent：`python -m experiment.finlongdocqa.agent2 run`
+
+## 跨多份年報的題目：小試驗（2026-12-05）
+
+- 報告：`reports/crossdoc-pilot.md`（每題 8 到 12 份年報，單次提問放不下；標準答案由證管會結構化數字自動產生）
+- 重跑：`python -m experiment.crossdoc.sec link`、`python -m experiment.crossdoc.sec facts 200`、`python -m experiment.crossdoc.build`、`python -m experiment.crossdoc.pilot run <closed|rag|agent|full_trunc>`、`python -m experiment.crossdoc.pilot report`
