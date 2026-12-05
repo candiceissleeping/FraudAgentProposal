@@ -38,3 +38,14 @@ def test_mcnemar_exact():
     a, b = np.array([0, 0, 0, 0, 1, 1]), np.array([1, 1, 1, 1, 1, 0])
     assert pilot.mcnemar_exact(a, b)[:2] == (4, 1)
     assert abs(pilot.mcnemar_exact(a, b)[2] - 0.375) < 1e-9
+
+
+def test_finlongdocqa_pages_and_tolerance():
+    from experiment.finlongdocqa import pilot as fl
+    doc = fl.normalise("\n---\n\n# Page 1\n\nalpha    beta\n\n---\n\n# Page 2\n\n| a | b |\n|------|------|\n| 1 | 2 |\n")
+    pg = fl.pages(doc)
+    assert [n for n, _ in pg] == [1, 2]
+    assert "alpha beta" in pg[0][1] and "|---|---|" in pg[1][1]
+    assert fl.tol_match("12.814", 12.81) and fl.tol_match("0.021", 0.02)      # rounded to two decimals first
+    assert not fl.tol_match("12.9", 12.81) and not fl.tol_match(None, 1.0)
+    assert fl.stratum(2).startswith("near") and fl.stratum(41).startswith("far") and fl.stratum(40).startswith("middle")
