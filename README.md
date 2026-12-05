@@ -101,3 +101,7 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 
 - 報告：`reports/crossdoc-pilot.md`（每題 8 到 12 份年報，單次提問放不下；標準答案由證管會結構化數字自動產生）
 - 重跑：`python -m experiment.crossdoc.sec link`、`python -m experiment.crossdoc.sec facts 200`、`python -m experiment.crossdoc.build`、`python -m experiment.crossdoc.pilot run <closed|rag|agent|full_trunc>`、`python -m experiment.crossdoc.pilot report`
+
+## 研究方向討論整理
+
+- `reports/research-direction-summary.md`：五個方向各做了什麼、結果、可行與否的理由（2026-12-05）
