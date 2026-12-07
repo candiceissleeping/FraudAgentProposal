@@ -78,3 +78,21 @@ def test_fraudus_prob_and_pair_boot():
     assert pilot.pair_boot(df, "a", B=200) == (1.0, 1.0)
     lo, hi = pilot.pair_boot(df, "a", "b", B=200)
     assert lo == hi == -1.0
+
+
+def test_edgar_parsing_keeps_tables_and_exhibit_13():
+    from experiment.fraudus import edgar
+    raw = ("<DOCUMENT>\n<TYPE>10-K\n<TEXT>\n<html><body><p>Item 8.</p><table><tr><td>Total assets</td><td>$</td>"
+           "<td>1,234</td><td>)</td></tr><tr><td>Revenue</td><td>5,678</td></tr></table></body></html>\n</TEXT>\n"
+           "</DOCUMENT>\n<DOCUMENT>\n<TYPE>EX-13\n<TEXT>\n<PAGE>\n<TABLE>\nNet income      100     90\n</TABLE>\n"
+           "</TEXT>\n</DOCUMENT>\n<DOCUMENT>\n<TYPE>EX-27\n<TEXT>\nskip me\n</TEXT>\n</DOCUMENT>\n"
+           "<DOCUMENT>\n<TYPE>GRAPHIC\n<TEXT>\nbegin 644 a.jpg\nM123\n</TEXT>\n</DOCUMENT>")
+    docs = edgar.documents(raw)
+    assert [t for t, _ in docs] == ["10-K", "EX-13"]
+    assert "Total assets | $1,234)" in docs[0][1] and "Revenue | 5,678" in docs[0][1]
+    assert "Net income      100     90" in docs[1][1] and "<TABLE>" not in docs[1][1]
+    text = edgar.report_text(raw, 2003)
+    assert "(EXHIBIT 13)" in text and "skip me" not in text
+    meta = {1: {"annual": [{"form": "10-K/A", "date": "2004-06-01", "period": "2003-12-31", "acc": "b"},
+                           {"form": "10-K", "date": "2004-03-01", "period": "2003-12-31", "acc": "a"}]}}
+    assert edgar.original_filing(meta, 1, 2003)["acc"] == "a" and edgar.original_filing(meta, 1, 2001) is None
