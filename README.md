@@ -105,3 +105,8 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 ## 研究方向討論整理
 
 - `reports/research-direction-summary.md`：五個方向各做了什麼、結果、可行與否的理由（2026-12-05）
+
+## 美國資料的舞弊偵測可行性
+
+- `reports/us-fraud-multiyear-feasibility.md`：多年年報加離線公開資料偵測舞弊，資料拿不拿得到、樣本夠不夠、別人做過什麼（2026-12-07，沒有跑模型）
+- 重現計數：`python -m experiment.restatement.sec_events universe`、`fetch`、`count`

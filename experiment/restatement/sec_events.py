@@ -29,7 +29,7 @@ _last = [0.0]
 def fetch(url):
     for attempt in range(5):
         with _lock:  # stay under SEC's 10 requests per second
-            wait = _last[0] + 0.13 - time.time()
+            wait = _last[0] + 0.11 - time.time()
             if wait > 0:
                 time.sleep(wait)
             _last[0] = time.time()
@@ -85,7 +85,7 @@ def one(cik):
             "tickers": j.get("tickers"), "exchanges": j.get("exchanges"), "filings": out}
 
 
-def fetch_all(workers=6):
+def fetch_all(workers=14):
     path = f"{DATA}/filings.jsonl"
     done = set()
     if os.path.exists(path):
@@ -95,7 +95,7 @@ def fetch_all(workers=6):
     with open(path, "a") as fh, cf.ThreadPoolExecutor(workers) as ex:
         for i, rec in enumerate(ex.map(one, todo)):
             fh.write(json.dumps(rec) + "\n")
-            if i % 500 == 0:
+            if i % 200 == 0:
                 fh.flush()
                 print(i, flush=True)
     print("fetch done", flush=True)
@@ -137,7 +137,22 @@ def count():
     print("non-SPAC first events with >=3 annual reports in the 5 years before:", len(ok))
     for a, b in ((2009, 2020), (2021, 2024), (2025, 2026)):
         print(f"  {a}-{b}:", int(ok.year.between(a, b).sum()))
-    print(ok.category.str.replace(r" \|.*", "", regex=True).value_counts().to_string())
+    size = ok.category.str.replace(r"<br>.*| \|.*", "", regex=True).str.lower().str.strip().replace("", "(not stated)")
+    print(size.value_counts().to_string())
+    size.value_counts().to_csv(f"{OUT}/by_filer_size.csv")
+    # text available without paid sources: EDGAR-CORPUS holds 10-Ks filed up to 2020
+    print("  of these, event year <= 2021 (annual reports inside the free 1993-2020 corpus):", int((ok.year <= 2021).sum()))
+    if len(sys.argv) > 2:  # a list of tickers held by a second free corpus (recent years)
+        held = set(open(sys.argv[2]).read().split())
+        tick = {}
+        for line in open(f"{DATA}/filings.jsonl"):
+            r = json.loads(line)
+            if not r.get("missing") and set(r["tickers"] or []) & held:
+                tick[r["cik"]] = True
+        in2 = ok[ok.cik.isin(tick)]
+        print("companies of the recent-years corpus found in the universe:", len(tick), "of", len(held))
+        print("  their first events (non-SPAC, >=3 reports):", len(in2), "| 2022-2026:", int((in2.year >= 2022).sum()))
+        in2.groupby("year").size().to_csv(f"{OUT}/recent_corpus_events_by_year.csv")
 
 
 if __name__ == "__main__":
