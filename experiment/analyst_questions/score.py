@@ -11,8 +11,12 @@ import random
 import statistics as st
 import sys
 
-METHODS = {"A": "A repeat previous quarters", "B": "B model, press release only",
-           "C": "C model, everything in one prompt", "D": "D four-step pipeline"}
+LABELS = {"A": "A repeat previous quarters", "B": "B model, press release only",
+          "C": "C model, everything in one prompt", "D": "D four-step pipeline",
+          "L1": "L1 prepared remarks only", "L2": "L2 + press release",
+          "L3": "L3 + previous Q&A, one prompt", "L4": "L4 same inputs, four steps"}
+PAIRS = {"A": (("D", "C"), ("C", "B"), ("D", "B"), ("B", "A"), ("D", "A")),
+         "L1": (("L4", "L3"), ("L3", "L2"), ("L2", "L1"), ("L4", "L1"))}
 
 
 def per_call(r, m, k=15, level=2):
@@ -36,6 +40,8 @@ def main(run_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(run_dir, "*", "result.json")))]
     n_q = sum(len(r["actual"]) for r in runs)
+    METHODS = {m: LABELS[m] for m in runs[0]["predictions"]}
+    first = next(iter(METHODS))
     L = [f"# Pilot results\n\nCalls: {len(runs)}. Actual first questions: {n_q}. Each method predicts up to 15 questions.\n"]
     rows = []
     for level, name in ((2, "Specific match"), (1, "Topic match or better")):
@@ -47,7 +53,7 @@ def main(run_dir, out_dir):
             L.append(f"| {label} | {st.mean(p[0] for p in pc):.1%} | {sum(p[2] for p in pc)}/{n_q} = {sum(p[2] for p in pc) / n_q:.1%} "
                      f"| {r10:.1%} | {r5:.1%} | {st.mean(p[1] for p in pc):.1%} |")
         L.append("\n| Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |\n|---|---|---|---|")
-        for a, b in (("D", "C"), ("C", "B"), ("D", "B"), ("B", "A"), ("D", "A")):
+        for a, b in PAIRS[first]:
             d = [per_call(r, a, 15, level)[0] - per_call(r, b, 15, level)[0] for r in runs]
             lo, hi = boot(d) if len(d) > 1 else (float("nan"),) * 2
             L.append(f"| {a} minus {b} | {st.mean(d):+.1%} | {lo:+.1%} to {hi:+.1%} | {sum(x > 0 for x in d)} / {sum(x == 0 for x in d)} / {sum(x < 0 for x in d)} |")
@@ -60,8 +66,15 @@ def main(run_dir, out_dir):
     costs = [json.load(open(f)) for f in glob.glob(os.path.join(run_dir, "*", "gen_*.json")) + glob.glob(os.path.join(run_dir, "*", "judge_*.json"))]
     L.append(f"\n## Run\n\nModel calls: {len(costs)}. Reported cost: ${sum(c['cost_usd'] or 0 for c in costs):.0f}. "
              f"Input tokens: {sum(c['input_tokens'] for c in costs):,}. Models: {sorted({m for c in costs for m in c['models']})}.\n")
-    w = [st.mean(r["prompt_words"][k] for r in runs) for k in ("B", "C")]
-    L.append(f"Mean prompt length in words: B {w[0]:,.0f}; C {w[1]:,.0f}.\n")
+    L.append("Mean prompt length in words: " + "; ".join(
+        f"{k} {st.mean(r['prompt_words'][k] for r in runs):,.0f}" for k in runs[0]["prompt_words"]) + ".\n")
+    syms = [r["target"]["symbol"] for r in runs]
+    L.append("\n## Specific matches per company (count of actual questions matched)\n\n| Method | " + " | ".join(syms)
+             + " | Total |\n|---|" + "---:|" * (len(syms) + 1))
+    L.append("| Actual questions | " + " | ".join(str(len(r["actual"])) for r in runs) + f" | {n_q} |")
+    for m, label in METHODS.items():
+        hits = [per_call(r, m, 15, 2)[2] for r in runs]
+        L.append(f"| {label} | " + " | ".join(map(str, hits)) + f" | {sum(hits)} |")
     open(os.path.join(out_dir, "summary.md"), "w").write("\n".join(L) + "\n")
     with open(os.path.join(out_dir, "per_call.csv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -71,7 +84,7 @@ def main(run_dir, out_dir):
     rng = random.Random(7)
     pool = {2: [], 1: [], 0: []}
     for r in runs:
-        for m in "BCD":
+        for m in [k for k in METHODS if k != "A"]:
             preds = {p["rank"]: p["question"] for p in r["predictions"][m]}
             for i, x in enumerate(r["judged"][m]["matches"][: len(r["actual"])]):
                 best = max(x.get("predicted", []), key=lambda p: p.get("level", 0), default=None)

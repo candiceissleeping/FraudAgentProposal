@@ -83,6 +83,10 @@ Return ONLY JSON: {"matches": [{"actual": <number>, "predicted": [{"rank": <numb
 entry per actual question, in order; use an empty list when nothing matches."""
 
 
+class UsageLimit(RuntimeError):
+    pass
+
+
 def call_model(system, user, path):
     """One single-turn model call with no tools; the parsed JSON answer is cached at `path`."""
     if os.path.exists(path):
@@ -97,6 +101,8 @@ def call_model(system, user, path):
                 env=dict(os.environ, DISABLE_PROMPT_CACHING="1"))  # each prompt is sent once, so caching only adds cost
             out = json.loads(r.stdout)
             if out.get("is_error"):
+                if "limit" in str(out.get("result")).lower():  # usage limit reached: stop, do not retry
+                    raise UsageLimit(str(out.get("result"))[:200])
                 raise RuntimeError(str(out.get("result"))[:300])
             text = re.sub(r"^```(?:json)?|```$", "", out["result"].strip(), flags=re.M).strip()
             starts = [i for i in (text.find("["), text.find("{")) if i >= 0]
@@ -108,6 +114,8 @@ def call_model(system, user, path):
             with LOCK:
                 json.dump(rec, open(path, "w"), indent=1)
             return parsed
+        except UsageLimit:
+            raise
         except Exception as e:  # malformed answer or transient failure: retry
             last = e
     raise RuntimeError(f"{path}: {last!r}")
