@@ -244,7 +244,7 @@ def run(arm, workers, limit=None):
 
 def pair_ids():
     """Matched pairs: cases.csv keeps a fraud case and its control on the same (t, sic2, order of selection)."""
-    key = pd.read_csv(f"{build.ROOT}/pilot/key.csv")
+    key = pd.read_csv(build.KEY)
     return dict(zip(key.id, key.pair_fraud_cik))
 
 

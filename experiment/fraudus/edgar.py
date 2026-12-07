@@ -111,7 +111,7 @@ def original_filing(meta, cik, year):
 
 
 def texts():
-    key = pd.read_csv(f"{build.ROOT}/pilot/key.csv")
+    key = pd.read_csv(build.KEY)
     meta = secmeta.get([int(c) for c in key.cik])
     rows = []
     for r in key.itertuples():

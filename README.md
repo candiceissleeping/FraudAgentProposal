@@ -115,3 +115,4 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 
 - `reports/us-fraud-pilot.md`：30 家舞弊公司加 30 家配對的正常公司，單次提問對 agent（2026-12-07）
 - 重現：`python -m experiment.fraudus.build select`、`texts`；`python -m experiment.fraudus.pilot run <single_1y|single_5y|agent_5y|agent_ext>`；`python -m experiment.fraudus.pilot report`
+- 換 session 接手用的說明：`reports/next-session-prompt-us-fraud.md`

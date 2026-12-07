@@ -7,7 +7,7 @@ Control case : a company never on the AAER list, same 2-digit industry code (SIC
 Peers        : for every case, three further never-listed companies of the same 2-digit industry, reports T-1 and T.
                They are the offline "external information" (see pilot.py).
 
-  python -m experiment.fraudus.build select   -> results/fraudus/pilot/cases.csv, data/fraudus/pilot/key.csv
+  python -m experiment.fraudus.build select   -> results/fraudus/pilot/cases.csv and key.csv (case -> company id)
   python -m experiment.fraudus.build texts    -> data/fraudus/pilot/cases/<id>/*.txt
 """
 import glob
@@ -25,6 +25,7 @@ from . import secmeta
 
 ROOT = "data/fraudus"
 OUT = "results/fraudus/pilot"
+KEY = f"{OUT}/key.csv"       # which SEC company each case is; committed so that a fresh checkout can rebuild the texts
 SEED = 20261207
 N_FRAUD = 30
 YEARS = 5
@@ -117,7 +118,7 @@ def select():
     df.insert(0, "id", [f"c{i + 1:03d}" for i in range(len(df))])
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(f"{ROOT}/pilot", exist_ok=True)
-    df.to_csv(f"{ROOT}/pilot/key.csv", index=False)                       # with company ids; not committed
+    df.to_csv(KEY, index=False)
     df[["id", "label", "t", "sic2", "chars_t", "chars_5y"]].to_csv(f"{OUT}/cases.csv", index=False)
     pd.Series(funnel).to_csv(f"{OUT}/selection_funnel.csv", header=["companies"])
     pd.DataFrame(elig, columns=["cik", "t"]).to_csv(f"{ROOT}/pilot/eligible_fraud.csv", index=False)
@@ -141,7 +142,7 @@ def text_of(row):
 
 def texts():
     idx = index().set_index(["cik", "year"])
-    key = pd.read_csv(f"{ROOT}/pilot/key.csv")
+    key = pd.read_csv(KEY)
     for r in key.itertuples():
         d = f"{ROOT}/pilot/cases/{r.id}"
         os.makedirs(f"{d}/peers", exist_ok=True)
