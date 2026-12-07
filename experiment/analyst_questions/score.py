@@ -14,9 +14,10 @@ import sys
 LABELS = {"A": "A repeat previous quarters", "B": "B model, press release only",
           "C": "C model, everything in one prompt", "D": "D four-step pipeline",
           "L1": "L1 prepared remarks only", "L2": "L2 + press release",
-          "L3": "L3 + previous Q&A, one prompt", "L4": "L4 same inputs, four steps"}
+          "L3": "L3 + previous Q&A, one prompt", "L4": "L4 same inputs, four steps",
+          "AG": "AG simple agent searching a local library"}
 PAIRS = {"A": (("D", "C"), ("C", "B"), ("D", "B"), ("B", "A"), ("D", "A")),
-         "L1": (("L4", "L3"), ("L3", "L2"), ("L2", "L1"), ("L4", "L1"))}
+         "L1": (("L4", "L3"), ("L3", "L2"), ("L2", "L1"), ("L4", "L1"), ("AG", "L1"), ("AG", "L3"), ("AG", "L4"))}
 
 
 def per_call(r, m, k=15, level=2):
@@ -40,7 +41,7 @@ def main(run_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(run_dir, "*", "result.json")))]
     n_q = sum(len(r["actual"]) for r in runs)
-    METHODS = {m: LABELS[m] for m in runs[0]["predictions"]}
+    METHODS = {m: LABELS[m] for m in runs[0]["predictions"] if all(m in r["predictions"] for r in runs)}
     first = next(iter(METHODS))
     L = [f"# Pilot results\n\nCalls: {len(runs)}. Actual first questions: {n_q}. Each method predicts up to 15 questions.\n"]
     rows = []
@@ -54,6 +55,8 @@ def main(run_dir, out_dir):
                      f"| {r10:.1%} | {r5:.1%} | {st.mean(p[1] for p in pc):.1%} |")
         L.append("\n| Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |\n|---|---|---|---|")
         for a, b in PAIRS[first]:
+            if a not in METHODS or b not in METHODS:
+                continue
             d = [per_call(r, a, 15, level)[0] - per_call(r, b, 15, level)[0] for r in runs]
             lo, hi = boot(d) if len(d) > 1 else (float("nan"),) * 2
             L.append(f"| {a} minus {b} | {st.mean(d):+.1%} | {lo:+.1%} to {hi:+.1%} | {sum(x > 0 for x in d)} / {sum(x == 0 for x in d)} / {sum(x < 0 for x in d)} |")
