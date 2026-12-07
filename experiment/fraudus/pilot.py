@@ -43,6 +43,11 @@ DESIGNED AGENT (agent_v2), added after the four arms above were read; design wri
   Nothing in the procedure was taken from the labels of individual cases; it is a generic analyst checklist.
   Reading: agent_v2 vs single_5y (main) and agent_v2 vs agent_5y, same rule as above. The 60 cases have now been
   used to motivate this design, so a gain here is a development-set result and needs the reserved cases to confirm.
+
+RERUN ON THE ORIGINAL FILINGS (--source full), written before any agent run on these texts
+  Same 60 cases, arms and reading rule. One clause of the two agent prompts is changed, the one that describes how
+  the files are laid out (MARKS_CORPUS -> MARKS_FULL below), because the original filings have no '===== ITEM' marks.
+  The single-prompt arms never contained that clause and are unchanged.
 """
 import argparse
 import concurrent.futures as cf
@@ -117,6 +122,13 @@ P_V2 = ("The annual reports (SEC Form 10-K) of a U.S.-listed company for fiscal 
         "When you are done, {fmt}")
 
 
+# How the agent prompts describe the layout of the files. The original filings carry no '===== ITEM' marks, so on
+# them this one clause is replaced (changed before any agent run on these texts; nothing else in the prompts differs).
+MARKS_CORPUS = "sections are marked '===== ITEM n. ... ====='"
+MARKS_FULL = ("the Form 10-K and, where one was filed, the annual report to shareholders start at the lines "
+              "'===== FORM 10-K =====' and '===== ANNUAL REPORT TO SHAREHOLDERS (EXHIBIT 13) ====='; table cells are "
+              "separated by ' | ' or by runs of spaces")
+
 PROMPT_BUDGET = 2_200_000   # characters; about 0.8 million tokens, the most one prompt has been seen to accept
 
 
@@ -125,8 +137,11 @@ def use_full_reports():
     same arms and reading rule; results go to a separate folder. If the five reports of a case do not fit in one
     prompt, single_5y gets the most recent years that fit and is told how many were left out (rule fixed before
     any run on these texts)."""
-    global OUT, CASES
+    global OUT, CASES, P_AGENT, P_V2
     OUT, CASES = f"{build.OUT}_full", f"{build.ROOT}/pilot/cases_full"
+    for p in (P_AGENT, P_V2):
+        assert MARKS_CORPUS in p
+    P_AGENT, P_V2 = P_AGENT.replace(MARKS_CORPUS, MARKS_FULL), P_V2.replace(MARKS_CORPUS, MARKS_FULL)
 
 
 def cases():
