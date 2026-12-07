@@ -12,6 +12,7 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L3 + previous Q&A, one prompt | 57.2% | 57/101 = 56.4% | 48.7% | 39.3% | 40.0% |
 | L4 same inputs, four steps | 54.1% | 55/101 = 54.5% | 44.7% | 34.6% | 38.5% |
 | AG simple agent searching a local library | 56.0% | 57/101 = 56.4% | 48.8% | 37.4% | 40.7% |
+| AG2 agent required to research other companies | 54.6% | 54/101 = 53.5% | 47.5% | 37.0% | 38.5% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -22,6 +23,8 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | AG minus L1 | -7.5% | -16.4% to +0.5% | 2 / 3 / 4 |
 | AG minus L3 | -1.1% | -7.7% to +4.7% | 3 / 4 / 2 |
 | AG minus L4 | +2.0% | -3.8% to +7.4% | 3 / 5 / 1 |
+| AG2 minus L1 | -9.0% | -15.5% to -3.1% | 0 / 4 / 5 |
+| AG2 minus AG | -1.5% | -11.9% to +9.9% | 3 / 1 / 5 |
 
 ## Topic match or better
 
@@ -32,6 +35,7 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L3 + previous Q&A, one prompt | 92.1% | 93/101 = 92.1% | 78.4% | 63.2% | 65.2% |
 | L4 same inputs, four steps | 92.5% | 94/101 = 93.1% | 80.7% | 62.6% | 65.2% |
 | AG simple agent searching a local library | 89.8% | 91/101 = 90.1% | 81.5% | 63.2% | 65.2% |
+| AG2 agent required to research other companies | 90.9% | 92/101 = 91.1% | 79.0% | 58.0% | 64.4% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -42,10 +46,12 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | AG minus L1 | -4.6% | -10.8% to +0.0% | 0 / 7 / 2 |
 | AG minus L3 | -2.2% | -9.1% to +2.4% | 1 / 7 / 1 |
 | AG minus L4 | -2.7% | -5.3% to +0.0% | 0 / 6 / 3 |
+| AG2 minus L1 | -3.5% | -7.1% to -0.9% | 0 / 6 / 3 |
+| AG2 minus AG | +1.1% | -5.0% to +7.4% | 2 / 5 / 2 |
 
 ## Run
 
-Model calls: 117. Reported cost: $34. Input tokens: 2,192,177. Models: ['claude-fable-5-2'].
+Model calls: 135. Reported cost: $51. Input tokens: 2,233,164. Models: ['claude-fable-5-2'].
 
 Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 
@@ -60,3 +66,4 @@ Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 | L3 + previous Q&A, one prompt | 7 | 8 | 4 | 8 | 3 | 6 | 8 | 8 | 5 | 57 |
 | L4 same inputs, four steps | 7 | 5 | 4 | 7 | 2 | 6 | 8 | 9 | 7 | 55 |
 | AG simple agent searching a local library | 7 | 6 | 4 | 9 | 2 | 7 | 8 | 9 | 5 | 57 |
+| AG2 agent required to research other companies | 6 | 6 | 6 | 6 | 4 | 5 | 7 | 8 | 6 | 54 |
