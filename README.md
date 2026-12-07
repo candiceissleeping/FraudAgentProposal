@@ -110,3 +110,8 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 
 - `reports/us-fraud-multiyear-feasibility.md`：多年年報加離線公開資料偵測舞弊，資料拿不拿得到、樣本夠不夠、別人做過什麼（2026-12-07，沒有跑模型）
 - 重現計數：`python -m experiment.restatement.sec_events universe`、`fetch`、`count`
+
+## 美國舞弊偵測小試驗
+
+- `reports/us-fraud-pilot.md`：30 家舞弊公司加 30 家配對的正常公司，單次提問對 agent（2026-12-07）
+- 重現：`python -m experiment.fraudus.build select`、`texts`；`python -m experiment.fraudus.pilot run <single_1y|single_5y|agent_5y|agent_ext>`；`python -m experiment.fraudus.pilot report`
