@@ -68,7 +68,7 @@ def main(run_dir, out_dir):
         rows.append(row)
     costs = [json.load(open(f)) for f in glob.glob(os.path.join(run_dir, "*", "gen_*.json")) + glob.glob(os.path.join(run_dir, "*", "judge_*.json"))]
     L.append(f"\n## Run\n\nModel calls: {len(costs)}. Reported cost: ${sum(c['cost_usd'] or 0 for c in costs):.0f}. "
-             f"Input tokens: {sum(c['input_tokens'] for c in costs):,}. Models: {sorted({m for c in costs for m in c['models']})}.\n")
+             f"Input tokens: {sum(c.get('input_tokens', 0) for c in costs):,}. Models: {sorted({m for c in costs for m in c['models']})}.\n")
     L.append("Mean prompt length in words: " + "; ".join(
         f"{k} {st.mean(r['prompt_words'][k] for r in runs):,.0f}" for k in runs[0]["prompt_words"]) + ".\n")
     syms = [r["target"]["symbol"] for r in runs]
