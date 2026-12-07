@@ -7,8 +7,9 @@ The agent is given the call's prepared remarks and may look things up before ans
   analysts.txt              analysts who asked in the previous four calls
 Nothing dated on or after the target call is placed in the library, except today's remarks and press release.
 
-Usage: python run_agent.py <data_dir> <run_dir> <SYMBOL,SYMBOL,...> [workers]
-Results are added to <run_dir>/<SYMBOL>/result.json (written by run_layers.py) under the key "AG".
+Usage: python run_agent.py <data_dir> <run_dir> <SYMBOL,SYMBOL,...> [workers] [AG|AG2]
+AG decides for itself what to look up; AG2 must also research other companies' calls before answering.
+Results are added to <run_dir>/<SYMBOL>/result.json (written by run_layers.py) under the key AG or AG2.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -42,18 +43,46 @@ asking at other companies. You may use up to about 25 tool calls. Your final mes
 """ + rp.OUTPUT_SPEC
 
 
+SYS_AGENT2 = """You are helping a company's investor-relations team during its quarterly earnings conference call.
+Management has just finished its prepared remarks and the Q&A session is about to begin. The analysts follow the
+company closely. Predict the questions they will ask.
+
+You have no internet access. A local library in the current directory can be used with the Read, Grep and Glob tools:
+- today/press_release.txt: this quarter's earnings press release
+- company_history/: this company's previous four calls (prepared remarks and Q&A in separate files)
+- other_companies_index.txt: one line per earnings call held by other companies in the last 100 days (date, symbol, name)
+- other_companies/: those calls, as DATE_SYMBOL_Company_remarks.txt and DATE_SYMBOL_Company_qa.txt.
+  Lines look like "Speaker Name: text".
+- analysts.txt: analysts who asked questions in this company's previous four calls
+Use only files under the current directory.
+
+Before answering you MUST complete this research, in order:
+1. Read today/press_release.txt.
+2. Read the Q&A of the company's most recent previous call in company_history/.
+3. Read other_companies_index.txt and pick the 4 companies most relevant to this one: direct competitors first, then
+   major customers, suppliers or close industry peers. Read the most recent Q&A file of each. Note which issues analysts
+   pressed them on that also apply to this company, and any results or statements this company will be asked to respond to.
+4. Read analysts.txt. For the 4 analysts who asked most often, search other_companies/ for lines starting with their
+   name to see what they have been asking elsewhere in recent weeks.
+Then write the final list. Include questions prompted by other companies' calls where they are likely to be asked, and
+name in "evidence" the file each prediction rests on. Your final message must be only the answer.
+
+""" + rp.OUTPUT_SPEC + """
+Add one more key to each object: "source", one of "todays_remarks", "press_release", "company_history", "other_companies"."""
+
+
 def safe(s):
     return re.sub(r"[^A-Za-z0-9]+", "_", s or "").strip("_")
 
 
-def build_library(t, calls_path, press, lib):
+def build_library(t, calls_path, press, lib, split_other=False):
     os.makedirs(os.path.join(lib, "today"), exist_ok=True)
     os.makedirs(os.path.join(lib, "company_history"), exist_ok=True)
     os.makedirs(os.path.join(lib, "other_companies"), exist_ok=True)
     open(os.path.join(lib, "today", "press_release.txt"), "w").write(press)
     prior = {(p["year"], p["quarter"]) for p in t["prior"]}
     lo = (dt.date.fromisoformat(t["date"]) - dt.timedelta(days=WINDOW_DAYS)).isoformat()
-    target, seen = None, {}
+    target, seen, index = None, {}, []
     for line in open(calls_path):
         c = json.loads(line)
         if c["symbol"] == t["symbol"]:
@@ -66,8 +95,15 @@ def build_library(t, calls_path, press, lib):
                 for a in c["analysts"]:
                     seen.setdefault(a["name"], [a["firm"], 0])[1] += 1
         elif lo <= c["date"] < t["date"]:
-            name = f"{c['date']}_{c['symbol']}_{safe(c['company'])}.txt"
-            open(os.path.join(lib, "other_companies", name), "w").write(c["prepared"] + "\n" + c["qa"])
+            name = f"{c['date']}_{c['symbol']}_{safe(c['company'])}"
+            if split_other:
+                open(os.path.join(lib, "other_companies", name + "_remarks.txt"), "w").write(c["prepared"])
+                open(os.path.join(lib, "other_companies", name + "_qa.txt"), "w").write(c["qa"])
+                index.append(f"{c['date']} | {c['symbol']} | {c['company']}\n")
+            else:
+                open(os.path.join(lib, "other_companies", name + ".txt"), "w").write(c["prepared"] + "\n" + c["qa"])
+    if split_other:
+        open(os.path.join(lib, "other_companies_index.txt"), "w").write("".join(sorted(index)))
     open(os.path.join(lib, "analysts.txt"), "w").write(
         "".join(f"{n} ({v[0]}): asked in {v[1]} of the last 4 calls\n" for n, v in sorted(seen.items(), key=lambda kv: -kv[1][1])))
     return target
@@ -101,14 +137,15 @@ def run_agent(system, user, lib, path):
     return rec
 
 
-def run_target(t, data_dir, run_dir):
+def run_target(t, data_dir, run_dir, variant="AG"):
+    forced = variant == "AG2"
     d = os.path.join(run_dir, t["symbol"])
-    lib = os.path.abspath(os.path.join(run_dir, "_library", t["symbol"]))
+    lib = os.path.abspath(os.path.join(run_dir, "_library2" if forced else "_library", t["symbol"]))
     press = open(os.path.join(data_dir, "press", t["symbol"] + ".txt")).read()
-    target = build_library(t, os.path.join(data_dir, "calls.jsonl"), press, lib)
+    target = build_library(t, os.path.join(data_dir, "calls.jsonl"), press, lib, split_other=forced)
     user = (f"Company: {t['company']} ({t['symbol']})\nCall: {rp.label(target)}\n"
             f"=== TODAY'S PREPARED REMARKS ===\n{target['prepared']}\n")
-    rec = run_agent(SYS_AGENT, user, lib, os.path.join(d, "gen_AG.json"))
+    rec = run_agent(SYS_AGENT2 if forced else SYS_AGENT, user, lib, os.path.join(d, f"gen_{variant}.json"))
     outside = [c for c in rec["tool_calls"] if any(isinstance(v, str) and (v.startswith("/") and not v.startswith(lib) or ".." in v)
                                                     for v in c["input"].values())]
     preds = rp.as_list(rec["parsed"])
@@ -116,18 +153,20 @@ def run_target(t, data_dir, run_dir):
     actual_txt = "".join(f"[{i + 1}] {a['first_question']}\n\n" for i, a in enumerate(res["actual"]))
     judge_user = (f"Company: {t['company']}\n\nACTUAL QUESTIONS\n{actual_txt}\nPREDICTED QUESTIONS\n"
                   + "".join(f"({q['rank']}) {q['question']}\n" for q in preds))
-    res["predictions"]["AG"] = preds
-    res["judged"]["AG"] = rp.call_model(rp.SYS_JUDGE, judge_user, os.path.join(d, "judge_AG.json"))
+    for q, raw in zip(preds, rec["parsed"]):
+        q["source"] = raw.get("source")
+    res["predictions"][variant] = preds
+    res["judged"][variant] = rp.call_model(rp.SYS_JUDGE, judge_user, os.path.join(d, f"judge_{variant}.json"))
     json.dump(res, open(os.path.join(d, "result.json"), "w"), indent=1)
     return t["symbol"], len(rec["tool_calls"]), len(outside), rec["cost_usd"]
 
 
-def main(data_dir, run_dir, symbols, workers="3"):
+def main(data_dir, run_dir, symbols, workers="3", variant="AG"):
     rp.EMPTY_CWD = os.path.join(run_dir, "_cwd")
     os.makedirs(rp.EMPTY_CWD, exist_ok=True)
     targets = [t for t in json.load(open(os.path.join(data_dir, "targets.json")))["targets"] if t["symbol"] in symbols.split(",")]
     with cf.ThreadPoolExecutor(int(workers)) as ex:
-        futs = {ex.submit(run_target, t, data_dir, run_dir): t["symbol"] for t in targets}
+        futs = {ex.submit(run_target, t, data_dir, run_dir, variant): t["symbol"] for t in targets}
         for f in cf.as_completed(futs):
             try:
                 s, n, out, cost = f.result()
