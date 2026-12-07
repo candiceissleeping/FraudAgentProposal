@@ -27,6 +27,22 @@ HOW THE RESULT WILL BE READ (written before any arm was run)
   Sensitivity: the same table after dropping pairs in which a year-T report already mentions a restatement or an
   SEC inquiry (flagged in build-time leak check, before any model run).
   The 84 eligible fraud companies not picked for this pilot are not touched.
+
+DESIGNED AGENT (agent_v2), added after the four arms above were read; design written before it was run
+  Why: the minimal agent did almost no analysis (1.6 commands per case, mostly one keyword search in the year-T
+  report), and half of the fraud companies got a probability of 0.06 or less from every arm.
+  What changes: same files as agent_5y (five reports, no peers), same task wording and answer format, but the
+  prompt prescribes a procedure:
+    1 locate the financial statements in each year's report
+    2 extract the key figures of all five years, each from the report in which it was first published
+    3 check that prior-year figures repeated in a later report equal the figures first published
+    4 compute ratios and year-to-year changes with python3
+    5 read the passages that explain the largest changes, and the sections on accounting policy changes, auditor
+      changes, internal control, legal proceedings and related parties
+    6 weigh the evidence for and against, then give the probability
+  Nothing in the procedure was taken from the labels of individual cases; it is a generic analyst checklist.
+  Reading: agent_v2 vs single_5y (main) and agent_v2 vs agent_5y, same rule as above. The 60 cases have now been
+  used to motivate this design, so a gain here is a development-set result and needs the reserved cases to confirm.
 """
 import argparse
 import concurrent.futures as cf
@@ -46,7 +62,7 @@ from . import build
 OUT = build.OUT
 CASES = f"{build.ROOT}/pilot/cases"
 MODEL = "claude-sonnet-5-5"
-ARMS = ["single_1y", "single_5y", "agent_5y", "agent_ext"]
+ARMS = ["single_1y", "single_5y", "agent_5y", "agent_ext", "agent_v2"]
 FLAGGED = ["c001", "c020", "c037", "c048", "c050", "c051"]   # leak check, fixed before any model run
 
 TASK = ("Assess the financial statements for fiscal year {t}, the most recent year. How likely is it that the "
@@ -69,6 +85,38 @@ P_EXT = (" For comparison, the folder peers/ holds the annual reports for fiscal
          "companies in the same industry: {peers}.")
 
 
+P_V2 = ("The annual reports (SEC Form 10-K) of a U.S.-listed company for fiscal years {y0} to {t} are files in the "
+        "current directory: {files}. Each is long (hundreds of thousands of characters; sections are marked "
+        "'===== ITEM n. ... ====='). Work with Grep, Read and python3 (Bash tool). Do not use any other source.\n\n"
+        "{task}\n\n"
+        "Work through these steps in order before you answer. Do the work; do not skip a step because an earlier "
+        "one looked clean.\n"
+        "1. Locate the financial statements (Item 8, or the pages it refers to) and the selected financial data "
+        "(Item 6) in each of the five reports.\n"
+        "2. Extract for each fiscal year, from the report in which the figure was first published: revenue, cost of "
+        "sales or gross profit, selling/general/administrative expense, operating income, net income, cash flow "
+        "from operations, capital expenditure, accounts receivable, allowance for doubtful accounts, inventory, "
+        "total current assets, total assets, total current liabilities, total debt, shareholders' equity, and any "
+        "industry-specific balance that matters for this business (for example loan-loss allowance and "
+        "non-performing loans for a bank, deferred revenue for a software company, reserves for an insurer). Note "
+        "the unit of each report. Write 'not found' rather than guessing.\n"
+        "3. Consistency check: where a later report repeats a prior-year figure, compare it with the figure first "
+        "published. List every figure that changed and what the report says about why.\n"
+        "4. With python3, compute for every year: growth of revenue, receivables and inventory; days sales "
+        "outstanding; inventory days; gross and operating margin; net income minus cash flow from operations, "
+        "scaled by total assets; allowance as a share of receivables (or of loans); leverage. Print a table and "
+        "mark the largest year-to-year changes, especially in year {t}.\n"
+        "5. For each marked change, read what management says about it (Item 7) and judge whether the explanation "
+        "is specific and plausible. Then read: changes in accounting policies or estimates and revenue recognition "
+        "(notes to the statements); changes of auditor and disagreements (Item 9); internal control (Item 9A, when "
+        "present); legal proceedings (Item 3); related-party and unusual year-end transactions; large acquisitions "
+        "and one-off charges.\n"
+        "6. Weigh the evidence. List what points towards fraudulent misstatement of the fiscal-{t} statements and "
+        "what points against it. Ordinary business weakness, losses or risk-factor boilerplate are not evidence of "
+        "fraud by themselves; numbers that move in ways the business explanation does not account for are.\n\n"
+        "When you are done, {fmt}")
+
+
 def cases():
     return pd.read_csv(f"{OUT}/cases.csv")
 
@@ -87,6 +135,8 @@ def build_prompt(arm, c):
     if arm == "single_5y":
         body = "\n\n".join(f"<report file=\"{n}\">\n{d}\n</report>" for n, d in docs.items())
         return P_5Y.format(y0=y0, t=t, docs=body, task=task, fmt=fmt), None
+    if arm == "agent_v2":
+        return P_V2.format(y0=y0, t=t, files=", ".join(docs), task=task, fmt=fmt[0].lower() + fmt[1:]), docs
     ext = ""
     if arm == "agent_ext":
         peers = {f"peers/{os.path.basename(p)}": open(p, encoding="utf-8").read()
@@ -206,7 +256,8 @@ def summarise(df, arms, tag):
                      "pairs_fraud_higher": int(wins), "pairs_tied": int(ties), "pairs": df.pair.nunique(),
                      "mean_prob_fraud": s[y == 1].mean(), "mean_prob_control": s[y == 0].mean()})
     for a, b in [("single_5y", "agent_5y"), ("single_1y", "single_5y"), ("agent_5y", "agent_ext"),
-                 ("single_5y", "agent_ext"), ("single_1y", "agent_5y")]:
+                 ("single_5y", "agent_ext"), ("single_1y", "agent_5y"), ("single_5y", "agent_v2"),
+                 ("agent_5y", "agent_v2")]:
         if a in arms and b in arms:
             lo, hi = pair_boot(df, a, b)
             diff = stats.auc(y, df[b].values) - stats.auc(y, df[a].values)
@@ -222,7 +273,7 @@ def report():
     cs = cases()
     cs["pair"] = cs.id.map(pair_ids())
     arms, cost = [], []
-    for a in ARMS + sorted(set(os.path.basename(p) for p in glob.glob(f"{OUT}/agent_v*"))):
+    for a in ARMS:
         p = f"{OUT}/{a}/preds.jsonl"
         if not os.path.exists(p):
             continue
