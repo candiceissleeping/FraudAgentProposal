@@ -66,3 +66,15 @@ def test_crossdoc_rounding_rule_and_scoring():
     assert cp.score(r, {"differing": []})["correct"] == 0
     assert cp.score(r, {"differing": [{"ticker": "K", "difference_millions": -400}]}) == \
         {"correct": 0, "set_right": 1, "per_company_accuracy": 1.0}
+
+
+def test_fraudus_prob_and_pair_boot():
+    import numpy as np
+    import pandas as pd
+    from experiment.fraudus import pilot
+    assert pilot.prob({"prob": "0.35"}) == 0.35 and pilot.prob({"prob": 1.4}) is None and pilot.prob(None) is None
+    df = pd.DataFrame({"pair": [1, 1, 2, 2, 3, 3], "label": [1, 0, 1, 0, 1, 0],
+                       "a": [0.9, 0.1, 0.8, 0.2, 0.7, 0.3], "b": [0.1, 0.9, 0.2, 0.8, 0.3, 0.7]})
+    assert pilot.pair_boot(df, "a", B=200) == (1.0, 1.0)
+    lo, hi = pilot.pair_boot(df, "a", "b", B=200)
+    assert lo == hi == -1.0
