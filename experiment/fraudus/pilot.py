@@ -4,8 +4,8 @@
 misstated fiscal year, and 30 matched companies never on the list. Model: Claude Sonnet 5.5, one run per arm.
 No web access in any arm.
 
-  python -m experiment.fraudus.pilot run <arm> [--workers 4] [--limit N]
-  python -m experiment.fraudus.pilot report
+  python -m experiment.fraudus.pilot run <arm> [--workers 4] [--limit N] [--source full]
+  python -m experiment.fraudus.pilot report [--source full]
 
 Arms (the task wording is identical; only what the model is given and how it may work differ):
   single_1y   one prompt holding the year-T annual report only
@@ -117,8 +117,20 @@ P_V2 = ("The annual reports (SEC Form 10-K) of a U.S.-listed company for fiscal 
         "When you are done, {fmt}")
 
 
+PROMPT_BUDGET = 2_200_000   # characters; about 0.8 million tokens, the most one prompt has been seen to accept
+
+
+def use_full_reports():
+    """Switch to the original SEC filings with the financial statement tables kept (see edgar.py). Same 60 cases,
+    same arms and reading rule; results go to a separate folder. If the five reports of a case do not fit in one
+    prompt, single_5y gets the most recent years that fit and is told how many were left out (rule fixed before
+    any run on these texts)."""
+    global OUT, CASES
+    OUT, CASES = f"{build.OUT}_full", f"{build.ROOT}/pilot/cases_full"
+
+
 def cases():
-    return pd.read_csv(f"{OUT}/cases.csv")
+    return pd.read_csv(f"{build.OUT}/cases.csv")
 
 
 def own_reports(cid, t, years):
@@ -133,8 +145,19 @@ def build_prompt(arm, c):
         return P_1Y.format(t=t, docs="\n\n".join(docs.values()), task=task, fmt=fmt), None
     docs = own_reports(c.id, t, range(y0, t + 1))
     if arm == "single_5y":
-        body = "\n\n".join(f"<report file=\"{n}\">\n{d}\n</report>" for n, d in docs.items())
-        return P_5Y.format(y0=y0, t=t, docs=body, task=task, fmt=fmt), None
+        kept, used = [], 0
+        for n in sorted(docs, reverse=True):               # most recent year first
+            if kept and used + len(docs[n]) > PROMPT_BUDGET:
+                break
+            kept.append(n)
+            used += len(docs[n])
+        kept.sort()
+        body = "\n\n".join(f"<report file=\"{n}\">\n{docs[n]}\n</report>" for n in kept)
+        prompt = P_5Y.format(y0=int(kept[0][2:6]), t=t, docs=body, task=task, fmt=fmt)
+        if len(kept) < len(docs):
+            prompt = (f"(Only the {len(kept)} most recent of the {len(docs)} annual reports fit in this prompt; "
+                      f"the earlier ones are not shown.)\n\n") + prompt
+        return prompt, None
     if arm == "agent_v2":
         return P_V2.format(y0=y0, t=t, files=", ".join(docs), task=task, fmt=fmt[0].lower() + fmt[1:]), docs
     ext = ""
@@ -306,5 +329,8 @@ if __name__ == "__main__":
     ap.add_argument("arm", nargs="?")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--source", choices=["corpus", "full"], default="corpus")
     a = ap.parse_args()
+    if a.source == "full":
+        use_full_reports()
     run(a.arm, a.workers, a.limit) if a.cmd == "run" else report()
