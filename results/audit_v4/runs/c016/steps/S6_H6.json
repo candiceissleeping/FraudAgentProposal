@@ -1,0 +1,91 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1436927,
+   "duration_ms": 21914,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_g0ci3by2; head -c 3000 external/events.md; ls external/10q | head -30; grep -n -i \"fourth quarter\\|quarterly\" FY2000.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_g0ci3by2; sed -n 1714,1760p FY2000.txt; sed -n 2599,2630p FY2000.txt; grep -n \"Quarterly Data\" FY1998.txt FY1999.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_g0ci3by2; python3 -I -c \"\nd={'98':[(155626,2808,1819),(221323,6135,3805),(234811,8814,5621),(365649,19158,11956)],\n'99':[(242110,7662,4683),(327345,13191,8085),(370431,16964,10252),(454189,24005,13911)],\n'00':[(308745,13201,7517),(332961,14979,8826),(389557,20943,10574),(496602",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53006,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Recomputed quarterly operating margin and Q4 shares of revenue and net income for FY1998-FY2000 from the 'Quarterly Data' table in FY2000.txt (line ~2599).",
+   "Compared the FY2000 Q4 operating margin (5.34%) with Q3 (5.38%) and with the FY1999 and FY1998 Q4 patterns, in FY2000.txt.",
+   "Read the MD&A seasonality paragraph and the 12-quarter table in FY2000.txt (line ~1716) for management's explanation of the Q4 weighting.",
+   "Read external/events.md and listed external/8k and external/10q. Found no late-filing notices, SEC comment letters, or 10-Q restatements of Q1-Q3 FY2000. No FY2001 10-Q, Q1 FY2001 8-K or FY2000 proxy is on file, so the post-year-end test of a margin drop-back cannot be run.",
+   "Checked the 8-K files for any mention of Value Created or bonus accruals. The only 2000 results release is the Q1 FY2000 8-K (2000-02-01), so there is no Q4 FY2000 press release to compare with the 10-K.",
+   "Checked Form 4 data summarised in events.md. Officers and directors made no open-market trades around year end."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 FY2000 produced 38.3% of net income against 32.5% of revenue; Q4 net income grew about 20% against revenue growth of 9.3%.",
+    "explained": "partly",
+    "why": "The Q4 margin skew is not new. FY1999 was 37.7% of net income against 32.6% of revenue, and FY1998 was 51.5% against 37.4%, so FY2000 is the least skewed of the three years. Fixed-overhead leverage on the seasonal closing peak fits this, but the explanation rests on management's own narrative and on unaudited quarterly data. No independent evidence, such as a post-year-end quarter, confirms it."
+   },
+   {
+    "item": "Q4 operating margin compared with the first three quarters.",
+    "explained": "yes",
+    "why": "FY2000 operating margin by quarter was 4.28%, 4.50%, 5.38% and 5.34%. Q4 did not exceed Q3, so there is no Q4 spike beyond the trend, which is the opposite of what a Q4 true-up would produce. FY1999 (3.16%, 4.03%, 4.58%, 5.29%) and FY1998 (1.8%, 2.77%, 3.75%, 5.24%) show a steady climb within each year. The check uses only unaudited figures from the company, but the pattern is consistent across three years."
+   },
+   {
+    "item": "Q3 FY2000 net income grew only about 3% while Q4 grew about 20%.",
+    "explained": "partly",
+    "why": "Q3 operating margin rose strongly, from 4.58% to 5.38%, so the weak Q3 net income growth is not an operating-margin shortfall. Q4 FY2000 operating margin was 5.34% against 5.29% a year earlier, a gain of only 0.05 points. The Q4 net income growth therefore comes mostly from lower below-the-line costs and volume (operating income +10% against revenue +9.3%). Why Q4 net income grew faster than Q4 operating income is not explained from the filings."
+   },
+   {
+    "item": "The Q1 FY2001 margin drop-back, bonus growth against EBIT, and the 'bank' cannot be tested.",
+    "explained": "no",
+    "why": "There is no FY2001 10-Q, no Q1 FY2001 8-K and no FY2000 proxy in the file set. The latest proxy, filed 1999-12-23, covers FY1999 only. The residual risk stays open. The EBIT-linked uncapped bonus and the public EPS target of $5.75-6.00 are incentives, not evidence of manipulation."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt (Quarterly Data, line ~2599)",
+    "kind": "management",
+    "detail": "Unaudited quarterly table. FY2000 Q4 revenue $496,602k, operating income $26,503k, net income $16,689k. Q3 operating income $20,943k on revenue $389,557k. FY1998 Q4 net income was $11,956k of $23,201k."
+   },
+   {
+    "file": "FY2000.txt (MD&A Seasonality, line ~1716)",
+    "kind": "management",
+    "detail": "'higher closings in the third and fourth quarters'. The company attributes this to buyer preference and construction scheduling."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "10-Qs were filed on time for every quarter. There were no NT filings, no SEC comment letters and no insider sales. The only 10-Q/A was for the June 1997 quarter. Nothing is on file after the FY2000 10-K."
+   },
+   {
+    "file": "FY1998.txt / FY1999.txt / FY2000.txt (annual reports)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche issued an unqualified opinion on FY2000. The audit covers the full-year figures, which reconcile to Q1-Q3 plus Q4 and match the quarterly table totals. The quarters themselves are unaudited."
+   }
+  ],
+  "innocent_explanation": "Seasonality and operating leverage. Closings, and therefore margin, build through the year because fixed SG&A is spread over a larger Q4 volume. Q4 operating margin has been the highest or about equal to Q3 in each of FY1998-FY2000, and the Q4 share of net income was lower in FY2000 than in FY1998. Q4 FY2000 net income also benefited from below-the-line items that rose faster than operating income."
+ }
+}

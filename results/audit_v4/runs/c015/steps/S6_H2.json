@@ -1,0 +1,115 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17192800000000003,
+   "duration_ms": 26691,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "used truck|residual value|Used truck",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "used truck|residual",
+     "/tmp/audit_v4_jail_nq3k8vpf/external/letters"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Finished products|Raw materials|Work in process|Inventories",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_nq3k8vpf/FY2009.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 57595,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2009 MD&A and critical-accounting-policy text on residual values (FY2009.txt lines 1386-1399) and compared the 2007, 2008 and 2009 depreciation adjustments: -$15.5M, -$6.9M and +$45.6M.",
+   "Read the Financial Services MD&A (FY2009.txt line 1124-1126): 2009 depreciation of $331.2M against $304.1M, including impairments on operating-lease assets of $19.6M and higher losses on returned lease assets of $20.1M.",
+   "Read the fair-value note on used trucks held for sale (FY2009.txt lines 2849-2858): write-downs were $34.7M in 2009 and $23.5M in 2008, and Truck and Other held only $28.1M of used trucks at year-end.",
+   "Read the inventory note (FY2009.txt lines 1916-1927): finished products fell from $394.3M to $312.5M, work in process and raw materials rose from $421.7M to $487.5M, and the LIFO reserve rose to $167.9M. I used this to test whether the flat inventory is made up of used or aged trucks.",
+   "Searched the SEC comment-letter correspondence of May and July 2009 (external/letters/2009-05-26_CORRESP and 2009-07-29_CORRESP) for staff challenges to residual-value or used-truck estimates. The staff asked for more disclosure of assumptions and sensitivity, but I found no challenge to the amounts. The company's reply added the five-year history of $5-15M residual adjustments."
+  ],
+  "anomalies": [
+   {
+    "item": "Inventory fell only 4% (to $632.1M) while cost of sales fell 45%, and inventory days rose from 20 to 36",
+    "explained": "partly",
+    "why": "Used trucks held for sale in Truck and Other were only $28.1M ($27.9M in 2008), so they cannot account for the flat balance. Finished products fell 21% and work in process and raw materials rose 16%, which fits a parts and component floor ahead of the 2010 EPA engine change and the new MX engine launch. Most of the explanation is still management's own and I have no independent confirmation. The inventory drop had largely come by Q4 2008, so the hypothesis that used trucks are hidden in inventory is not supported."
+   },
+   {
+    "item": "Extra depreciation of $45.6M in 2009 after residual-value reductions of $15.5M (2007) and $6.9M (2008) that went the other way",
+    "explained": "partly",
+    "why": "Used-truck prices fell in 2009, and the company recorded impairments of $19.6M and returned-asset losses of $20.1M in the year. That is a visible adjustment, not a deferral. The pattern of small adjustments in 2007-2008 and a large one in 2009 fits the cycle, but the only evidence is management's own disclosure, and there is no external price index in the files. A slow response in 2008 cannot be ruled out."
+   },
+   {
+    "item": "Used-truck write-downs were small: $34.7M in 2009 ($18.0M in Truck cost of sales) against $23.5M in 2008",
+    "explained": "partly",
+    "why": "Write-downs were recorded and disclosed by segment, and the carrying amount is measured at fair value (Level 2). Truck and Other used inventory is small, so the exposure is limited. The fair value rests on management's evaluation, and no independent price data is available to check it."
+   },
+   {
+    "item": "Disclosure gives only one sensitivity (10% fall in used truck values = about $30M a year), no used-truck margins, and residual value guarantee deferrals are combined in deferred revenue ($547.2M, up 16%)",
+    "explained": "no",
+    "why": "The SEC staff in 2009 asked for fuller critical-accounting disclosure, and the company expanded it, but no used-truck margins or breakdown of deferred revenue is given. The $547.2M exceeds the $1.14B of aggregate residuals only in part, and the 2010 amortisation schedule ($82.5M, $53.4M and so on) is disclosed. The files do not show what makes up the deferred revenue, so this stays unexplained, but it is a disclosure gap and not evidence of manipulation."
+   },
+   {
+    "item": "Allowance for credit losses fell while past dues rose; repossession losses depend on used-truck values",
+    "explained": "no",
+    "why": "This is H2-adjacent. The $106.5M of credit losses on repossessions in 2009 and the 30+ day past dues of 3.8% point to pressure, yet the allowance fell. Nothing independent of management shows that the lower allowance is right, and the SEC letters did not question the amount."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "MD&A and critical accounting policies: residual values of $1.14B; 10% fall in used truck values = about $30M a year of depreciation; additional depreciation of $45.6M in 2009 against reductions of $15.5M and $6.9M; depreciation of $331.2M against $304.1M with $19.6M of impairments and $20.1M of returned-asset losses."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Note on fair value: used trucks held for sale of $152.8M in total ($28.1M in Truck and Other, $124.7M in Financial Services); write-downs of $34.7M in 2009 and $23.5M in 2008. Inventory note: finished products $312.5M against $394.3M; LIFO reserve $167.9M."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "independent",
+    "detail": "Ernst & Young's unqualified opinion on the statements and on internal control (report dated 26 February 2010) covers these balances. It does not name residual values as a critical audit matter."
+   },
+   {
+    "file": "external/letters/2009-07-29_CORRESP_0001193125-09-158493.txt",
+    "kind": "independent",
+    "detail": "The SEC staff reviewed the FY2008 10-K critical-accounting disclosures on residual values and credit losses and closed the review on 7 August 2009 with no enforcement step. The staff challenged the lack of assumptions and sensitivity, not the amounts. The company's reply cites five years of residual adjustments of $5-15M a year."
+   }
+  ],
+  "innocent_explanation": "The cycle explains it. Used-truck prices held up in 2007-2008, so lease residuals were met or exceeded and depreciation fell slightly. Prices dropped in 2009, and the company took $45.6M of extra depreciation, $19.6M of impairments and $34.7M of used-truck write-downs in the year of the drop. Used trucks in Truck and Other inventory were only $28M, so the flat inventory is a floor of parts and components ahead of the 2010 emissions change and the MX engine start-up, together with some LIFO and currency effects. The files contain nothing from 2010 and no used-truck price index, so this retrospective test cannot be completed, and the hypothesis is weakly supported at most."
+ }
+}

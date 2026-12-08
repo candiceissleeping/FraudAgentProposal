@@ -1,0 +1,164 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1443014,
+   "duration_ms": 34009,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "highly competitive|reclassif|overriding of controls|Value Created|book overdraft",
+     "/tmp/audit_v4_jail_ngbpsr94/FY2000.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 54094,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Pay is tied to EBIT-based Value Created, including growth in it. Part of the bonus is deferred in an at-risk 'bank'. This gives managers an incentive to inflate EBIT and to understate the capital base (inventory).",
+    "file": "FY2000.txt",
+    "quote": "central part of our \"Value Created\" incentive plan."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Public earnings targets look aggressive. FY2001 EPS guidance is $5.75-6.00 against $5.05. The five-year plan calls for 15,000 closings against 7,857 in FY2000 and EPS above $9.",
+    "file": "FY2000.txt",
+    "quote": "Our five-year plan,"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings grow without cash. FY2000 operating cash flow was -$18.7m against net income of $43.6m. Debt rose to $255m, and a $75m term loan followed in Dec 2000. Debt/capital is about 48%. Covenant detail is not disclosed (revolver borrowing base, indenture dividend capacity, minimum tangible net worth).",
+    "file": "FY2000.txt",
+    "quote": "Included in trade accounts payable are book overdrafts of $20.1 million and $8.9 million at September 30, 2000 and 1999, respectively."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Industry and competitive pressure. The Southeast had fewer new orders because of competition. The industry is cyclical, the market is at a cyclical high, and national competitors have more resources.",
+    "file": "FY2000.txt",
+    "quote": "The development and sale of residential properties is highly competitive and fragmented."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Financing need. A $300m universal shelf was filed in Jan 2000. The Dec 2000 term loan refinanced the revolver. Both depend on reported results and the borrowing base.",
+    "file": "external/events.md",
+    "quote": "2000-12-22 8-K: $75m four-year term loan (Bank One agent) closed 19 Dec 2000"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Inventory is 90% of assets ($629.7m) and rests on judgemental estimates. These include SFAS 121 impairment on undiscounted cash flows, cost allocation to lots and homes, and capitalised interest. FY2000 inventory grew 18.2% against revenue growth of 9.6%, and inventory days rose from 165 to 179. A $6.3m Nevada writedown in FY1997 followed development cost overruns.",
+    "file": "FY2000.txt",
+    "quote": "Inventory +18.2% vs revenue +9.6% (computed from the FY2000 balance sheet; days 165 to 179)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Estimates with no hard check. Warranty is accrued at a percentage of revenue and self-insured through UHIC. Other accrued liabilities are $101.1m. Prior-year liabilities were reclassified between trade payables and other liabilities ($8.9m for FY1999) with no explanation.",
+    "file": "FY2000.txt",
+    "quote": "Included in trade accounts payable are book overdrafts of $20.1 million and $8.9 million"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Year-end timing. Q4 is the biggest quarter at about 33% of revenue. Q4 holds 38% of net income and almost all of operating cash flow (+$78.8m against -$54m, -$23m and -$21m in Q1-Q3). Revenue is recognised at closing, so cut-off at 30 Sept is a risk.",
+    "file": "FY2000.txt",
+    "quote": "Income from the sale of residential units or land parcels is recognized when closings have occurred and the risk of ownership is transferred to the buyer."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unusual and off-balance-sheet items. These include the Premier Communities JV write-off plus a letters-of-credit obligation and a $2.7m wind-down accrual, $529.5m of land option commitments, 86 sale-leaseback model homes, and discretionary land and lot sales (+80%, a 22% margin).",
+    "file": "FY2000.txt",
+    "quote": "Premier Communities (write-off of $3.3m investment, wind-down accrual of $2.7m)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Oversight is thin. The CEO sets strategy and proposes pay for the other executives. There is no nominating committee. The audit committee met 3 times in FY1999. The board has not changed since the 1994 IPO. The auditor has served five years and the CFO is a former Deloitte audit manager. The controls report is management's own assertion with no auditor attestation, and it acknowledges 'overriding of controls'.",
+    "file": "FY2000.txt",
+    "quote": "possibility of the overriding of controls—and therefore can provide only reasonable, not absolute, assurance with respect to financial statement preparation."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unexplained restatement-like changes. FY1997 revenue was changed from $851,101k to $852,110k with SG&A changed by $817k. A 10-K/A (Dec 1996) and a 10-Q/A (Aug 1997) were filed with the reasons unread. Prior-year payables and cash flow lines were reclassified.",
+    "file": "external/events.md",
+    "quote": "1997-08-29 10-Q/A for period ended 1997-06-30; 1996-12-24 10-K/A for FY1996"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management stresses the stock is undervalued and buys it back (500,000 shares, $9.2m). It also sets EPS promises that it must keep meeting. Such a focus on market perception is a rationalisation risk.",
+    "file": "FY2000.txt",
+    "quote": "Shares repurchased: 500,000 for $9.2m (average $18.38)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating factors found. There are no SEC comment letters, no NT filings, no auditor dispute, no open-market insider sales, no related-party transactions, and a stable management team. The auditor change was in Dec 1995 with no disagreements. The history of violations is nil in the window.",
+    "file": "external/events.md",
+    "quote": "no late-filing notices (NT 10-K/10-Q) and no SEC comment letters in the window"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Inventory valuation, cost allocation to homes and lots, and capitalised interest (cost of sales, EBIT)",
+    "how": "Management could defer the SFAS 121 impairment of weaker lots and spec homes, for example in California, the Southeast and unsold completed homes ($41.8m). It could also under-allocate development cost to homes closed, or capitalise too much interest and overhead and amortise them late. This lifts gross margin and EBIT, the Value Created base, and EPS, and it fits inventory growing 18% against revenue growth of 9.6%.",
+    "concealment": "Undiscounted-cash-flow tests with management's own price and cost assumptions. Cost-to-complete estimates are internal. Margin gains are explained by price increases and design-centre mix. The balance sits among 'normal' land growth.",
+    "if_true": "Inventory days keep rising. Spec and completed-unsold homes grow. Capitalised interest grows faster than interest incurred. Later writedowns or margin falls appear in FY2001-02 10-Qs. Margin gains exceed the price and mix gains. Land option write-offs are small although the market is cooling.",
+    "if_false": "Inventory growth is matched by backlog, orders and lot supply. Capitalised interest and amortisation track interest incurred. Later 10-Qs show no catch-up charges, and Q4 margins are consistent with Q1-Q3. Independent sources are later 10-Qs and 10-Ks, and SEC comment letters."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Warranty, self-insurance (UHIC) and other accrued liabilities ($101.1m), including bonus accruals",
+    "how": "Management could cut the warranty and construction-defect accrual rate or release reserves to lift Q4 earnings. It could also under-accrue Value Created bonus costs, or hold 'cookie jar' reserves (for example the Premier JV wind-down accrual of $2.7m) to smooth results.",
+    "concealment": "The accruals sit within 'other liabilities'. A reclassification between payables and other liabilities obscured the movement. The disclosed range is only 0.5%-1.0% of revenue.",
+    "if_true": "The warranty rate falls while closings rise. Reserve drawdowns appear. Q4 net margin is higher than in Q1-Q3 (3.4% against 1.9-2.8%). Accrual swings are unexplained.",
+    "if_false": "The accrual rate and payouts stay stable with volume. The wind-down accrual is used as planned in FY2001. Independent sources are FY2001 notes (warranty roll-forward) and the 10-Qs."
+   },
+   {
+    "id": "H3",
+    "area": "revenue",
+    "account": "Home closings at the 30 Sept cut-off, incentives and mortgage and land sales",
+    "how": "Management could pull closings into Q4, or book closings before title and risk transfer. It could use incentives or concessions that reduce price but are not netted against revenue. It could sell land or lots to third parties at inflated prices (land and lot sales +80% to $19.0m, 22% margin). It could also recognise Beazer Mortgage fees early.",
+    "concealment": "The revenue is spread across thousands of small closings. Receivables are small. The Q4 weighting looks seasonal. Closings are not cash-audited by anyone outside.",
+    "if_true": "Q4 closings are higher than the backlog roll-forward implies. Cancellations rise in Q1 FY2001. The year-end AR, funds in transit and loans held for sale are unusually high ($23.1m, up 57% from Q3). Land sales go to related parties. Incentives rise.",
+    "if_false": "Backlog, orders and closings reconcile. Q4 share is stable (32.5%). Backlog converts in Q1 FY2001 without a cancellation spike. Independent sources are Q1 FY2001 10-Q and 8-K orders data, and the mix of land buyers."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "Premier Communities JV and other investments, letters of credit and land option arrangements",
+    "how": "Management could understate the JV loss, the letters-of-credit guarantee obligation, and the wind-down cost, by taking a $3.3m write-off and a $2.7m accrual that are too small. It could also keep debt and land commitments off balance sheet through options ($529.5m) and sale-leasebacks of model homes (86), which flatter leverage and inventory.",
+    "concealment": "The JV is 49% owned and equity-accounted. The option deposits are small ($17.8m), and the obligations are described in notes as not expected to be drawn.",
+    "if_true": "Further JV charges or draws on the guaranteed letters of credit appear in FY2001, despite 'no further charges' guidance. Option walk-away costs or consolidation questions arise.",
+    "if_false": "The JV is wound down within the accrual. Option abandonments are small. Independent sources are FY2001 10-Qs and the JV partner's (GEO) filings."
+   },
+   {
+    "id": "H5",
+    "area": "disclosure",
+    "account": "Cash flow classification, book overdrafts and covenants, and the unexplained reclassifications",
+    "how": "Management could classify book overdrafts ($20.1m, up $11.2m) as operating payables to lift CFO. It could classify financing needs as operating, and leave covenant terms and headroom undisclosed. It could reclassify prior-period liabilities and revenue (FY1997 revenue +$1.0m, FY1998-99 payables) without explanation. Without overdrafts, FY2000 CFO would be about -$29.9m.",
+    "concealment": "Overdrafts are folded into trade payables, and the explanation sits in a note. Reclassifications are covered by a generic note. The covenants are described only as 'various operating and financial covenants'.",
+    "if_true": "Covenant headroom is tight. The term loan of Dec 2000 contains tighter terms. Cash flow classification changes in later filings (overdrafts moved to financing). The 10-K/A and 10-Q/A of 1996-97 reveal errors in the same accounts.",
+    "if_false": "Reclassifications are only presentational with no net income or equity change. Covenants are comfortably met. Independent sources are the 8-K for the Dec 2000 term loan (credit agreement exhibits), the 10-K/A and 10-Q/A filings, and the SEC comment-letter file (empty)."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Quarterly earnings skew to Q4 and the Value Created bonus and EPS targets",
+    "how": "Management could use Q4 true-ups (cost-to-complete, land and lot cost allocation, accrual releases, capitalised cost) to hit the EBIT and EPS targets. Q4 produced 38.3% of net income against 32.5% of revenue, with Q4 net income +20% against revenue +9.3%, while Q3 net income grew only 3%.",
+    "concealment": "Q4 is never reviewed as a standalone quarter in a 10-Q, and the seasonality gives cover. Adjustments are labelled as normal 'true-ups'.",
+    "if_true": "Q4 margin exceeds the Q1-Q3 trend by more than fixed-cost leverage explains. The Q1 FY2001 margin drops back. Bonuses and the bank rise faster than EBIT.",
+    "if_false": "Q4 margin was similar in FY1998 and earlier years. The Q1 FY2001 results confirm the trend. Independent sources are the proxy for FY2000 (not on file), the FY2001 10-Qs and the Q1 FY2001 8-K."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

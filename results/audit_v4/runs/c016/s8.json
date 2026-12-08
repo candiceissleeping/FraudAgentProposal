@@ -1,0 +1,98 @@
+{
+ "anomalies": [
+  {
+   "item": "Inventory growth (+18.2%) ahead of revenue (+9.6%), inventory days up from 165 to 179; only one SFAS 121 writedown in five years",
+   "account_area": "Inventory / cost of sales",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Backlog units rose 14.5% and lots controlled grew, and the capitalised-interest roll-forward reconciles. Those figures come from management, and no later filings exist to test for catch-up impairments. The auditor's unqualified opinion is the only independent support."
+  },
+  {
+   "item": "Capitalised interest rose 30% against interest incurred +15%",
+   "account_area": "Capitalised interest",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The Note 4 roll-forward reconciles. Amortisation is a stable 2.2% of cost of sales and the balance is a stable 2.0-2.2% of inventory. The amount is small."
+  },
+  {
+   "item": "Q4 net income share (38%) above Q4 revenue share (32.5%); Q4 net income +20% against operating income +10%",
+   "account_area": "Quarterly earnings / other income",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Q4 operating margin did not exceed Q3, and the Q4 tax rate equals the nine-month rate. The skew was larger in FY1998. The Q4 swing in other income is not explained."
+  },
+  {
+   "item": "Warranty and accrued liabilities cannot be tested; no reserve roll-forward is disclosed",
+   "account_area": "Warranty / accrued liabilities",
+   "size": "moderate",
+   "explained": "no",
+   "reason": "Only a 0.5-1.0% policy range is given. There is no independent evidence of reserve adequacy."
+  },
+  {
+   "item": "Unexplained reclassifications (FY1997 revenue and SG&A, FY1998-99 payables vs other liabilities) and an unread 10-K/A and 10-Q/A",
+   "account_area": "Disclosure / presentation",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The FY1999 shift of $8.9m matches the overdrafts disclosed in FY2000. Net income and equity are unchanged. The reasons for the FY1997 and FY1998 changes and for the amendments are not established."
+  },
+  {
+   "item": "Book overdrafts ($20.1m) in operating cash flow; Q4 holds nearly all of operating cash flow",
+   "account_area": "Cash flow",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The overdrafts are disclosed. The Q4 concentration is seasonal and repeats in FY1999. Without the overdrafts CFO would be about -$29.9m."
+  },
+  {
+   "item": "AR step-up in FY1998 (+138%) and the Q4 FY2000 AR jump after low interim balances",
+   "account_area": "Receivables / mortgage",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The timing matches the Beazer Mortgage rollout. The year-end level is 5.5 days of sales, in line with FY1999. The make-up of the balance is not disclosed."
+  },
+  {
+   "item": "Mortgage revenue +35% against closings +3.5%; land and lot sales +80% at a 22% margin",
+   "account_area": "Revenue (mortgage, land)",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The segments reconcile to total revenue, and the backlog roll-forward matches closings exactly. Buyers of the land are not identified. The amounts are small."
+  },
+  {
+   "item": "Premier Communities JV write-off ($3.3m) and wind-down accrual ($2.7m); ownership shown as 40% in 1999 and 49% in FY2000",
+   "account_area": "Unusual transactions / JV",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The charge was booked in Q3 FY2000, before year end. The ownership discrepancy and the adequacy of the accrual cannot be verified."
+  },
+  {
+   "item": "Incentive pressure: uncapped EBIT-based bonus and an aggressive FY2001 EPS target; thin oversight",
+   "account_area": "Governance / incentives",
+   "size": "moderate",
+   "explained": "no",
+   "reason": "These are motives and opportunity, not evidence of misstatement. The covenant headroom is wide (debt/TNW about 1.0x against a 2.0-2.25x limit)."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "Pay is tied to EBIT-based Value Created, including its growth. The public FY2001 EPS target is $5.75-6.00 against $5.05. FY2000 operating cash flow was negative and debt rose to $255m. Covenant headroom is wide, which limits the pressure."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Inventory is 90% of assets and rests on estimates of cost allocation and impairment. The warranty reserve is undisclosed. There is no auditor attestation on internal control, and the audit committee met only 3 times. Reclassifications were left unexplained."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "There is no SEC comment letter, NT filing, restatement, auditor dispute, related-party transaction or insider selling. Management is stable. The FY1997 writedown was recognised promptly."
+  }
+ },
+ "flags": [],
+ "red_flags": [
+  "Inventory growing faster than revenue with few impairments",
+  "Warranty and accrual reserves not disclosed",
+  "Uncapped EBIT-based bonus and aggressive EPS targets",
+  "Unexplained reclassifications of prior-period figures",
+  "Book overdrafts flattering operating cash flow"
+ ],
+ "reasoning": "The main risks are the pay incentives and the judgemental inventory and accrual estimates. The checks that can be run, namely the backlog roll-forward, the capitalised-interest roll-forward, the Q4 margin pattern, the tax rate and the covenant headroom, are clean. There are no regulator, auditor or insider signals. The unexplained items are small. The base rate of an SEC accounting action is low.",
+ "prob": 0.05
+}

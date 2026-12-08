@@ -1,0 +1,133 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1975373,
+   "duration_ms": 31027,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "non-accrual|nonaccrual|impaired",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "non-accrual|nonaccrual|impaired",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2008.txt"
+    ],
+    [
+     "Grep",
+     "non-accrual|nonaccrual|impaired",
+     "/tmp/audit_v4_jail_v2rxiq2u/external/letters"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2rxiq2u/external/letters/2009-07-29_CORRESP_0001193125-09-158493.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2rxiq2u/external/letters/2009-05-26_CORRESP_0001104659-09-034810.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "suspended|specific reserve|specific allowance|reclassif|SFAS 114|ASC 310|Topic 310|past due",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "non-accrual|nonaccrual|impaired|specific",
+     "/tmp/audit_v4_jail_v2rxiq2u/external/10q"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2rxiq2u/FY2009.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 58162,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the FY2009 Note E impaired-receivables table and allowance roll-forward (FY2009.txt, lines ~1995-2045). It shows 2008 non-accrual of $59.8M, impaired with reserve $28.5M, impaired with no reserve $34.5M (total $63.0M) and specific reserves of $4.8M. 2009 non-accrual is $88.4M and specific reserves $7.3M.",
+   "Read the company's 26 May and 29 July 2009 responses to the SEC (external/letters/2009-05-26_CORRESP_0001104659-09-034810.txt and 2009-07-29_CORRESP_0001193125-09-158493.txt). They gave 2008 non-accrual of $79.9M, impaired loans of $123.3M and specific allowances of $41.1M, and said 'All impaired loans have a specific allowance'.",
+   "Compared the two sets of 2008 figures: non-accrual falls by $20.1M, impaired loans by $60.3M and specific reserves by $36.3M. I searched FY2009.txt for any bridge, definition change or reclassification explanation (searched for suspended, reclassif, SFAS 114, ASC 310, specific reserve, impaired). None was found in the Note E text or the MD&A.",
+   "Checked the 2009 Q2 and Q3 10-Qs (external/10q) for non-accrual or impaired disclosure. They contain none, so there is no interim bridge for the changed definitions.",
+   "Read the SEC staff letters (2009-05-12 and 2009-08-07 UPLOAD files and the 2009-07-29 CORRESP). Staff asked for non-accrual, repossession and impaired-loan disclosure in future filings. They did not test the amounts, and no later comment concerns the changed amounts.",
+   "Read the FY2009 MD&A critical accounting policy and Financial Services discussion (FY2009.txt lines ~1186-1420). Credit-loss narrative is in terms of past dues and the 20-80% loss probability. It does not mention the change in the impaired and non-accrual classification.",
+   "Checked the allowance roll-forward for direction. The 2009 provision was $104.4M against net charge-offs of $121.8M, so the allowance fell from $178.3M to $167.6M while 30+ day past dues rose from 3.3% to 3.8%. Repossessions in 2009 produced $106.5M of credit losses at repossession plus $10.6M on sale.",
+   "Looked for post-2009 evidence (FY2010 10-K, 2010 10-Qs). It is not in the files, since the cut-off is 2010-02-26, so subsequent charge-offs and specific reserves cannot be checked."
+  ],
+  "anomalies": [
+   {
+    "item": "2008 comparatives were recast in the FY2009 10-K. Non-accrual loans went from $79.9M (given to the SEC in 2009) to $59.8M, impaired loans from $123.3M to $63.0M (28.5+34.5), and specific reserves from $41.1M to $4.8M. No bridge or explanation is given.",
+    "explained": "no",
+    "why": "The only explanation available would be management's own, and the 10-K and the 10-Qs give none. The SEC accepted the July 2009 figures without testing them, so no independent evidence reconciles the two sets. The July 2009 response also said all impaired loans had a specific allowance, while the FY2009 note shows $34.5M with none, so the definition of 'impaired' clearly changed."
+   },
+   {
+    "item": "Specific reserves on impaired loans are only $7.3M (2009) and $4.8M (2008), while charge-offs were $104.8M (2008) and $121.8M (2009). The allowance fell by $10.7M while past dues rose.",
+    "explained": "partly",
+    "why": "The charge-offs were real and flow through credit losses on repossession ($106.5M), and the allowance is mostly a general reserve, so the loss run-rate is visible in the income statement. But the portfolio is only 17% smaller. Nothing independent shows that the reserve is adequate, and the downward revision of the specific reserve is unexplained."
+   },
+   {
+    "item": "2009 non-accrual rose 48% ($59.8M to $88.4M) on the recast base, but only about 11% on the figure originally given ($79.9M to $88.4M). The recast makes the deterioration look larger in the year-on-year change.",
+    "explained": "partly",
+    "why": "This runs against the hypothesis that the recast was meant to make 2009 look milder, because a lower 2008 base exaggerates the 2009 increase. It does not show whether the 2009 year-end classification is complete, and the $88.4M is management's own figure."
+   },
+   {
+    "item": "Interest recognised on impaired receivables was $4.3M in 2009 and $2.6M in 2008 (previously reported as $3.3M, all on a cash basis). The change in the 2008 figure is not reconciled.",
+    "explained": "no",
+    "why": "The amount is small, but the 2008 figure changed along with the definition and no reason is given. There is no independent check of how much interest income was accrued on loans that might have been on non-accrual."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Note E: non-accrual $88.4M/$59.8M; impaired with reserve $38.3M/$28.5M; no reserve $29.1M/$34.5M; specific reserves $7.3M/$4.8M. Allowance $178.3M to $167.6M; provision $104.4M; net charge-offs $121.8M. Past dues 3.8%."
+   },
+   {
+    "file": "external/letters/2009-07-29_CORRESP_0001193125-09-158493.txt",
+    "kind": "management",
+    "detail": "Company response: 2008 non-accrual $79.9M; impaired $123.3M with specific allowances $41.1M; 'All impaired loans have a specific allowance'; average impaired $109.6M; interest $3.3M."
+   },
+   {
+    "file": "external/letters/2009-05-26_CORRESP_0001104659-09-034810.txt",
+    "kind": "management",
+    "detail": "Same 2008 and 2007 figures ($79.9M/$56.4M non-accrual; $123.3M/$120.3M impaired). The company says it did not disclose them because they were not considered material."
+   },
+   {
+    "file": "external/letters/2009-08-07_UPLOAD_0000000000-09-042984.txt",
+    "kind": "independent",
+    "detail": "SEC staff asked for non-accrual, repossession and impaired-loan disclosure in future filings for comparability. The comment is about disclosure and does not test the amounts. It shows the staff reviewed the topic but did not question the recast."
+   },
+   {
+    "file": "external/10q/2009-08-10_2009-06-30.txt and 2009-11-05_2009-09-30.txt",
+    "kind": "management",
+    "detail": "Describe specific evaluation of large past-due accounts only. They give no non-accrual or impaired figures, so there is no interim bridge."
+   }
+  ],
+  "innocent_explanation": "The FY2009 note applies the ASC 310 / SFAS 114 definition of 'impaired' (individually evaluated loans whose collection is doubtful) to the recast 2008 comparatives. The July 2009 letter used a broader pool. It probably included troubled accounts and restructured loans that were already collectively reserved, and it counted the general reserve on those loans as a specific allowance. The 2008 comparatives were recast to a consistent basis, so non-accrual, impaired balances and specific reserves all fell, and the total allowance was unchanged. This fits the charge-offs of $104.8M and $121.8M, which were recognised in full at repossession. It also fits the larger 2009 non-accrual balance ($88.4M), which was reported without softening. It cannot be confirmed from the files, because the 10-K gives no bridge and the FY2010 data are not available."
+ }
+}

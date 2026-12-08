@@ -1,0 +1,152 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15121400000000002,
+   "duration_ms": 59878,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 36921,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable stay small (about 1-3% of revenue) and move roughly with revenue",
+    "observed": "DSO is 2.7, 3.1, 6.3, 5.6 and 5.5 days, which is 0.7-1.7% of revenue, so the level is small. FY2000 AR grew 7.8% against revenue growth of 9.6%, and FY1999 AR grew 26% against revenue growth of 43%. Quarterly AR follows the seasonal Q4 peak: Q4 FY2000 was $23.1m against $14.7m in Q3, and Q4 revenue was 32.5% of the year. The exception is FY1998, when AR rose 138% against revenue growth of 14.8%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating cash flow is weaker than net income in growth years, is often negative, and cumulative CFO is well below cumulative net income",
+    "observed": "Five-year CFO totals about $22.3m against net income of about $133.2m. FY2000 CFO was -$18.7m against net income of $43.6m, with inventory up $97m, so the direction is as expected. But FY1998 and FY1999 CFO were positive ($27.1m and $34.3m), not negative as expected. FY1996 CFO was about zero and FY1997 was -$20.5m, not above net income as expected. Accruals to assets were 0.089 in FY2000 and 0.079 in FY1997.",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory grows in line with or slightly ahead of revenue and backlog, with turnover stable at about 2x",
+    "observed": "FY2000 inventory grew 18.2% against revenue growth of 9.6%, closings growth of 3.5% and backlog units growth of 14.5%. Inventory days rose from 165 to 179. Turnover fell from 2.21x to 2.04x. FY1999 growth of 31.5% was explained by Trafalgar. Inventory growth is clearly ahead of revenue, and somewhat ahead of backlog.",
+    "consistent": false
+   },
+   {
+    "expectation": "No meaningful deferred revenue or customer deposits",
+    "observed": "No deferred revenue is reported in any year (n/a). No contrary evidence, but not testable from the figures.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross margin is stable to gently rising at about 16-19%, with only the FY1997 dip",
+    "observed": "Gross margin was 13.7%, 13.5%, 15.1%, 15.4% and 16.0%. The trend is rising, but the level is below the expected 16-19% range. FY2000 (+0.6 points) is in line with the 5.1% price rise. FY1998 jumped 1.6 points, much more than the expected few tenths. The FY1997 dip is only 0.2 points despite the $6.3m writedown.",
+    "consistent": false
+   },
+   {
+    "expectation": "Operating margin of 6-8% rising slowly with SG&A leverage; net margin 2.5-3%; net income growth explained by revenue and margin",
+    "observed": "Operating margin was 3.5%, 2.1%, 3.8%, 4.4% and 4.9%, below the expected 6-8% (a definitional difference is possible). Net margin was 2.1%, 1.3%, 2.4%, 2.6% and 2.9%. The direction is consistent. Net income growth of 59% (FY1999) and 18% (FY2000) exceeds revenue growth, but the gap is explained by gross margin and SG&A leverage. FY2000 operating income grew 22% against revenue growth of 9.6%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts is immaterial and steady",
+    "observed": "No allowance is reported in any year (n/a). Consistent with small, low-risk receivables, but not testable.",
+    "consistent": true
+   },
+   {
+    "expectation": "Warranty and other accrued liabilities rise roughly with revenue and closings",
+    "observed": "No warranty or accrued-liability balances are in the figures, so this cannot be tested. Prior-year liabilities were reclassified between trade AP and other liabilities ($11.8m in FY1998, $8.9m in FY1999) with no explanation.",
+    "consistent": true
+   },
+   {
+    "expectation": "Debt rises with inventory; debt/capital about 45-50%; comfortable covenants",
+    "observed": "Debt was $115m, $145m, $215m, $215m and $255m. Debt to assets was 0.32-0.41 and stable at 0.365 in FY2000. Debt/capital is about 48.5% ($255.0m / ($255.0m + $270.5m)). Equity grew to $270.5m. Debt grew 18.6% against inventory growth of 18.2%. Capitalised and expensed interest are not in the figures, so the capitalisation gap cannot be tested.",
+    "consistent": true
+   },
+   {
+    "expectation": "Backlog, orders and closings reconcile; Q4 is the largest quarter at about 33% of revenue",
+    "observed": "Q4 was 32.6% of revenue in FY1999 and 32.5% in FY2000, matching expectations and showing no sign of pulled-forward closings. FY2000 revenue growth of 9.6% breaks into closings +3.5% and price +5.1%. Orders and backlog roll-forward figures are not in the data, so the reconciliation is untested.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Inventory growth well ahead of revenue; rising inventory days",
+    "years": "FY2000 (also FY1997)",
+    "observed": "FY2000 inventory grew 18.2% against revenue growth of 9.6%, closings growth of 3.5% and backlog units growth of 14.5%. Inventory days rose from 165 to 179 and turnover fell to 2.04x. In FY1997 inventory rose 12.8% while revenue fell 1.8%, and inventory days went from 157 to 180. Inventory is 90% of assets.",
+    "why_unexpected": "Growth should track revenue and backlog. The gap could reflect spec homes, unsold completed homes, land bought ahead of demand, or capitalised costs. It is the largest judgemental balance (SFAS 121 impairment and cost allocation), and cost of sales feeds the EBIT-based bonus.",
+    "size": "moderate"
+   },
+   {
+    "item": "Accounts receivable jump in FY1998",
+    "years": "FY1998",
+    "observed": "AR rose from $7.1m to $16.9m (+138%) against revenue growth of 14.8%. DSO went from 3.1 to 6.3 days and stayed at 5.5-5.6 days afterwards.",
+    "why_unexpected": "Cash-at-closing sales should keep AR proportional to revenue. The likely cause is mortgage loans held for sale or funds in transit from the growth of Beazer Mortgage, but the cause is not documented. It is the step change in the receivables series.",
+    "size": "moderate"
+   },
+   {
+    "item": "Interim AR well below the prior year, then a Q4 reversal",
+    "years": "FY2000 Q1-Q4",
+    "observed": "AR was $9.3m, $13.3m and $14.7m at Q1-Q3 FY2000, down 26-32% year on year, while revenue was up 28%, 2% and 5%. Q4 AR was $23.1m, up 8% year on year and up 57% from Q3.",
+    "why_unexpected": "AR stood well below the prior year for three quarters and then caught up at year end. This points to a change in AR composition or timing (for example mortgage loans held or title-company funds in transit) that the profile does not explain.",
+    "size": "small"
+   },
+   {
+    "item": "Operating cash flow is positive in FY1998-FY1999 and concentrated in Q4; book overdrafts in payables",
+    "years": "FY1998-FY2000",
+    "observed": "CFO was +$27.1m and +$34.3m in FY1998-99 despite inventory growth. Quarterly CFO is negative in Q1-Q3 and large in Q4 ($66.5m in FY1999, $78.8m in FY2000, against Q4 net income of $13.9m and $16.7m). Book overdrafts in trade payables were $20.1m at FY2000 and $8.9m at FY1999, so the $11.2m increase flows through operating cash flow. Without it FY2000 CFO would be about -$29.9m. Cash is nil.",
+    "why_unexpected": "Expected FY1998-99 CFO was negative. Treating overdrafts as operating payables flatters CFO. The Q4 swing is mostly seasonal, but it relies on year-end working-capital timing.",
+    "size": "moderate"
+   },
+   {
+    "item": "Net income skewed to Q4",
+    "years": "FY1999, FY2000",
+    "observed": "Q4 was 32.5-32.6% of revenue but 37.7% (FY1999) and 38.3% (FY2000) of net income. Q4 net margin was 3.1% and 3.4%, against 1.9-2.8% in Q1-Q3. In FY2000, Q4 net income grew 20% against Q4 revenue growth of 9.3%, and Q3 net income grew only 3% on revenue growth of 5%. Q2 revenue growth was 1.7% after Q1 growth of 27.5%.",
+    "why_unexpected": "Fixed-cost leverage explains part of this, but Q4 holds the biggest closing volume and the year-end cut-off, which is where timing or cost-allocation true-ups are most likely. The pattern repeats in both years.",
+    "size": "moderate"
+   },
+   {
+    "item": "Margin levels and the FY1998 margin step",
+    "years": "FY1996-FY2000",
+    "observed": "Gross margin was 13.5-16.0%, below the expected 16-19%, and operating margin was 2.1-4.9% against 6-8%. FY1998 gross margin jumped 1.6 points and operating margin 1.7 points in one year. FY2000 gross margin rose 0.6 points and operating margin 0.5 points, with operating income up 22% against revenue growth of 9.6%.",
+    "why_unexpected": "The profile expected tenths-of-a-point gains. The step in FY1998, and the continuing rise in the years used for the Value Created bonus, may reflect mix, price and cost allocation, but this cannot be confirmed from the figures.",
+    "size": "small"
+   },
+   {
+    "item": "Average price jump in FY1999",
+    "years": "FY1999",
+    "observed": "Homebuilding revenue rose 44% (to $1,376.6m) on closings growth of 24% (6,113 to 7,589). The implied average price rose about 16% (about $156k to $181k). FY2000 price growth was 5.1%.",
+    "why_unexpected": "Price increases were described as offsetting cost inflation, which does not suggest +16%. Trafalgar's higher-priced Mid-Atlantic mix probably explains much of it, but the split between mix and price is not disclosed.",
+    "size": "small"
+   },
+   {
+    "item": "Segment revenue divergence",
+    "years": "FY1997, FY2000",
+    "observed": "Southeast revenue was flat (-0.1%) in FY2000 (the 10-K cites competition and orders down 4.9%), while Southwest grew 13.5% and Mid-Atlantic 19.6%. Southwest revenue fell 15% in FY1997 (Nevada). Land and lot sales rose 80% to $19.0m (profit $4.2m, about a 22% margin) and mortgage revenue rose 35% in FY2000.",
+    "why_unexpected": "Growth is concentrated in the Southwest (California is the largest inventory market). Land and lot sales are discretionary and add about 5.6% of operating income. The segment sum does reconcile to total revenue.",
+    "size": "small"
+   },
+   {
+    "item": "Unexplained reclassifications of prior-year figures",
+    "years": "FY1996-FY1999",
+    "observed": "FY1997 revenue was changed from $851,101k to $852,110k, with cost and SG&A (+$817k) also changed and operating income unchanged. FY1998 trade AP fell from $61.9m to $50.2m, and FY1999 trade AP rose from $46.0m to $54.9m, offset in other liabilities. The FY1999 cash flow line for change in AP moved from -$26.1m to -$17.3m and the other accrued liabilities line from $43.3m to $34.4m, with CFO unchanged at $34.3m. FY1996 PP&E was moved against other assets ($0.3m). FY1998 diluted net income was changed from 23,201 to 23,021 and back (probably a typo). Basic EPS was restated for SFAS 128. A 10-K/A (Dec 1996) and a 10-Q/A (Aug 1997) were filed, reasons not read.",
+    "why_unexpected": "The only reason given is a general reclassification note. Moving liabilities between categories (overdrafts, accruals) changes the CFO component lines, which makes comparison across years harder. No net income or equity restatement is evident.",
+    "size": "small"
+   },
+   {
+    "item": "Pressure indicators: growth, leverage and incentive targets",
+    "years": "FY2000",
+    "observed": "Total assets grew 17.5% against revenue growth of 9.6%. Debt rose to $255m with a $75m term loan following in Dec 2000. Debt/capital is about 48.5%. The FY2001 EPS target is $5.75-6.00 against $5.05 (+14-19%), while the FY1999 five-year plan implies 15,000 closings against 7,857. Bonuses are tied to EBIT and to its growth.",
+    "why_unexpected": "Rising leverage, negative operating cash flow and aggressive public targets, together with an uncapped EBIT-based bonus, are incentive and pressure factors. Covenant detail is not disclosed.",
+    "size": "moderate"
+   },
+   {
+    "item": "Fraud scores and Benford test not usable or marginal",
+    "years": "FY2000",
+    "observed": "The F-score and M-score are n/a (missing fields: no allowance, deferred revenue or full detail). The Benford first-digit test on 1,147 numbers gave MAD 0.0131, which is marginally acceptable (0.012-0.015).",
+    "why_unexpected": "The fraud models could not be run, so no quantitative screen supports or contradicts the concern. The Benford result is borderline rather than clean and is not strong evidence either way.",
+    "size": "small"
+   }
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.16138670000000002,
+   "duration_ms": 24038,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_orgthw_6/external; ls amend 10q | head -30; head -c 3000 amend/1996-12-24*; echo ----; head -c 2500 10q/1997-08-29*amended.txt; grep -il \"overdraft\" ../FY*.txt 10q/* | head; grep -n -i \"overdraft\" ../FY2000.txt | head",
+     ""
+    ],
+    [
+     "Grep",
+     "overdraft|covenant",
+     "/tmp/audit_v4_jail_orgthw_6"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_orgthw_6/external/amend/1996-12-24_10-K-A_1996-09-30.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_orgthw_6/external/8k/2000-12-22_0000912057-00-054653.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Tangible Net Worth|Leverage Ratio|Interest Coverage|Fixed Charge",
+     "/tmp/audit_v4_jail_orgthw_6/external/8k/2000-12-22_0000912057-00-054653.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_orgthw_6/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_orgthw_6/external/8k/2000-12-22_0000912057-00-054653.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -c \"\ntnw=270.5-7.25-8.0; print(tnw, 255/tnw, 195+0.5*(7.517+0)*0)\nprint(75.6/ (255*0.09))\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53678,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the Dec 2000 term-loan credit agreement filed with the 8-K (external/8k/2000-12-22_0000912057-00-054653.txt), Article VII financial covenants, and compared them with FY2000 balance-sheet figures.",
+   "Read the FY2000 Note 1 cash-and-equivalents policy (FY2000.txt line 2100), which discloses book overdrafts of $20.1m (FY2000) and $8.9m (FY1999) included in trade payables.",
+   "Checked the covenant wording in the FY2000 and FY1999 10-Ks and the FY2000 10-Qs (FY2000.txt line 2293; external/10q/2000-*). All use the same 'various operating and financial covenants' sentence, and the indenture dividend capacity of $63.8m is quantified.",
+   "Opened the 10-K/A of 24 Dec 1996 (external/amend/1996-12-24_10-K-A_1996-09-30.txt). It is a complete re-filing of the FY1996 10-K, and I did not find the reason for it. I did not read the 10-Q/A of Aug 1997.",
+   "Checked external/letters.csv and external/nt.csv (both empty per the notes). There are no SEC comment letters or late-filing notices that challenge the cash flow classification or the reclassifications.",
+   "Computed covenant headroom with python3 from the term-loan terms and the FY2000 balance sheet."
+  ],
+  "anomalies": [
+   {
+    "item": "Book overdrafts ($20.1m, up $11.2m) are in trade payables, so they flow through operating cash flow. Without them FY2000 CFO would be about -$29.9m.",
+    "explained": "partly",
+    "why": "The overdrafts are disclosed in Note 1 and the amounts are specific. Treating them as payables is a common practice, and cash is nil. Only management's note supports this. No auditor or SEC comment on the classification exists, and I found no later filing that moves them to financing."
+   },
+   {
+    "item": "Covenants are described only as 'various operating and financial covenants' in the 10-K and 10-Qs.",
+    "explained": "partly",
+    "why": "The 8-K credit agreement, which management did not write as narrative, sets a minimum tangible net worth of $195m plus 50% of income after 31 Mar 2000, debt to tangible net worth of at most 2.0-2.25x, and interest coverage of at least 2.0x. FY2000 leverage is about 1.0x (255 / ~255), so headroom is wide and covenants are not a plausible pressure point. The thin 10-K disclosure is still a vagueness point."
+   },
+   {
+    "item": "Unexplained reclassifications: FY1997 revenue +$1.0m and SG&A/cost +$0.8m with operating income unchanged; FY1998 and FY1999 trade payables vs other liabilities ($11.8m, $8.9m); the FY1999 CFO component lines.",
+    "explained": "partly",
+    "why": "Net income, equity and total CFO did not change, and the FY1999 payables shift matches the overdrafts disclosed in FY2000, so the amounts reconcile across filings. The FY1997 revenue change has no explanation beyond the generic reclassification note."
+   },
+   {
+    "item": "A 10-K/A (Dec 1996) and a 10-Q/A (Aug 1997) were filed.",
+    "explained": "no",
+    "why": "I did not establish the reason for either amendment. The 10-K/A is a full re-filing. The 10-Q/A was not read. No net income or equity restatement shows in later annual reports, and no SEC letters exist."
+   },
+   {
+    "item": "Q4 operating cash flow is far higher than Q1-Q3 (+$78.8m in Q4 FY2000 against -$54m, -$23m and -$21m), alongside the overdrafts.",
+    "explained": "partly",
+    "why": "Seasonal Q4 closings explain much of it, and the pattern was the same in FY1999. The year-end overdraft timing is not independently verified."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/8k/2000-12-22_0000912057-00-054653.txt",
+    "kind": "independent",
+    "detail": "Credit agreement, Art. VII: minimum tangible net worth $195m + 50% of income after 31 Mar 2000; Debt/TNW at most 2.25x (2.0x if interest coverage is under 2.5x); interest coverage at least 2.0x. Against FY2000 equity of $270.5m and debt of $255m, headroom is wide."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 1: 'Included in trade accounts payable are book overdrafts of $20.1 million and $8.9 million'. Credit facility 'contains various operating and financial covenants'. $63.8m of retained earnings is available for dividends and buybacks."
+   },
+   {
+    "file": "external/amend/1996-12-24_10-K-A_1996-09-30.txt",
+    "kind": "management",
+    "detail": "Full re-filed FY1996 10-K. The reason for the amendment is not apparent in the opening pages."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv",
+    "kind": "independent",
+    "detail": "Empty: no SEC comments and no late filings, so there is no regulator challenge to the classification."
+   },
+   {
+    "file": "FY1999.txt vs FY2000.txt",
+    "kind": "management",
+    "detail": "FY1999 trade payables of $45.98m were restated to $54.86m, matching the $8.9m of overdrafts. CFO is unchanged at $34.3m."
+   }
+  ],
+  "innocent_explanation": "Beazer treats book overdrafts as payables, which was common practice at the time, and moved liabilities between line items for presentation. The overdrafts are disclosed, total CFO and net income did not change, and covenants have wide headroom (debt to tangible net worth about 1.0x against a 2.0-2.25x limit). The 10-K covenant wording is boilerplate."
+ }
+}

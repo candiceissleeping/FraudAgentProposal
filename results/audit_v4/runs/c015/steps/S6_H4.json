@@ -1,0 +1,111 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.14571789999999998,
+   "duration_ms": 23500,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "curtailment",
+     "/tmp/audit_v4_jail_5kx4c0dk"
+    ],
+    [
+     "Grep",
+     "[Dd]eferred revenue|[Dd]eferred income",
+     "/tmp/audit_v4_jail_5kx4c0dk/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_5kx4c0dk/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_5kx4c0dk/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "deferred revenue|curtailment|postretirement",
+     "/tmp/audit_v4_jail_5kx4c0dk/external/letters"
+    ],
+    [
+     "Bash",
+     "python3 -c \"print(82.5+53.4+39.0+40.8+15.6+7.9, 106.3+68.7+50.1+52.7+20.2+10.0, 239.2+308.0, 66*.4-0, 111.9-41.5)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 57340,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Searched FY2009.txt and the 2009 10-Qs and 8-Ks for the curtailment gain. It was $47.7M in Q2 (discontinued retiree medical subsidy for most U.S. employees) and $18.3M in Q3 (closure of the Peterbilt Madison plant). Nothing was booked in Q4, and the total is $66.0M.",
+   "Read the Q3 2009 10-Q (external/10q/2009-11-05_2009-09-30.txt) and the 8-K of 2009-10-27. Both disclose the gain, the $4.2M plant-closure cost and the year-to-date $66.0M ($41.5M after tax) as one-time items.",
+   "Read FY2009.txt Note F (line 2093-2095) and the balance sheet line 'Residual value guarantees and deferred revenues' of $547.2M (2008: $470.8M). The deferred lease revenue amortisation schedule sums to $239.2M and the RVG maturities to $308.0M. Together they equal $547.2M exactly.",
+   "Computed income without the curtailment in python: 111.9 - 41.5 = $70.4M. The company discloses this itself in MD&A (FY2009.txt line 834) and in the segment note. It is not hidden.",
+   "Searched external/letters for curtailment, postretirement and deferred revenue. The SEC comments of 2009 concerned MD&A, segments and critical estimates. They did not question the curtailment or deferred revenue. The matches are in the company's May and July 2009 responses only.",
+   "Checked the Q4 2009 earnings concentration against the curtailment timing. Q4 net income of $46.1M contains no curtailment gain, so the Q4 profit (41% of the year) is not explained by the one-off gain."
+  ],
+  "anomalies": [
+   {
+    "item": "$66.0M curtailment gain ($41.5M after tax) supports FY2009 net income of $111.9M",
+    "explained": "partly",
+    "why": "It is tied to two dated, specific events (the Q2 benefit discontinuation and the Q3 Peterbilt plant closure). It was reported in the 10-Qs and an 8-K as it happened, and none was booked in Q4. Support comes from management filings and consistent quarterly reporting. I found no independent confirmation of the actuarial valuation and no SEC question on it. E&Y's unqualified opinion is the only independent element."
+   },
+   {
+    "item": "Deferred revenue line rose 16% to $547.2M while revenue fell 46%",
+    "explained": "partly",
+    "why": "The line combines the RVG liability ($308.0M) and deferred lease revenue ($239.2M), and the Note F schedules reconcile it exactly. Growth fits trucks sold under RVG in prior years, and it is amortised straight-line over the guarantee period. This is reconcilable arithmetic within the filing, so it is only partly independent. The 2008 split is not tested."
+   },
+   {
+    "item": "Q4 2009 income concentration (41% of the year's net income)",
+    "explained": "partly",
+    "why": "The curtailment gains fell in Q2 and Q3, so they do not explain Q4. Q4 revenue rose with the firm backlog, and receivables fell in the quarter. The Q4 pattern was not tested further."
+   },
+   {
+    "item": "Tax and warranty accruals used to manage income",
+    "explained": "partly",
+    "why": "The effective tax rate rise to 36.1% is explained by a specific $11.4M Mexican retroactive tax charge. I found no unexplained release in either accrual. I did not test the warranty roll-forward in this step, so it is not fully resolved."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Note on pensions: Q2 curtailment $47.7M and Q3 $18.3M; MD&A: net income includes $41.5M ($.11 per share) of curtailment gains; Note F: deferred revenue amortisation $82.5, 53.4, 39.0, 40.8, 15.6, 7.9 (total $239.2M) plus RVG maturities total $308.0M = $547.2M"
+   },
+   {
+    "file": "external/10q/2009-08-10_2009-06-30.txt and external/10q/2009-11-05_2009-09-30.txt",
+    "kind": "management",
+    "detail": "Q2 'one-time pretax benefit of $47.7 as a curtailment gain'; Q3 $18.3M with $4.2M plant closure costs; year-to-date $66.0M ($41.5M net of tax). Disclosed in the quarter, not deferred to Q4."
+   },
+   {
+    "file": "external/8k/2009-10-27_0001193125-09-214380.txt",
+    "kind": "management",
+    "detail": "Press release: one-time net benefit of $9.0M ($14.1M pretax) from the Madison, Tennessee plant closure."
+   },
+   {
+    "file": "external/letters (SEC comment letters, 2009)",
+    "kind": "independent",
+    "detail": "SEC staff comments on the FY2008 10-K were about MD&A, segments and critical accounting estimates. None questioned the curtailment gain or deferred revenue (not found in the staff letters)."
+   },
+   {
+    "file": "FY2009.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "E&Y unqualified opinion on the statements and on internal control, dated February 26, 2010."
+   }
+  ],
+  "innocent_explanation": "Management discontinued the postretirement medical subsidy and closed the Madison plant in 2009. Both events trigger curtailment accounting, and the gains were booked in Q2 and Q3 and disclosed as one-time items with the after-tax effect. The 'Residual value guarantees and deferred revenues' line is mostly the RVG liability plus deferred lease revenue, and the balance reconciles to the Note F schedules. Its rise reflects trucks sold with guarantees in earlier years and a longer run-off, not a policy change."
+ }
+}

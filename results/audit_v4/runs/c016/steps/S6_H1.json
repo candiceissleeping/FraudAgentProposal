@@ -1,0 +1,108 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.14902859999999998,
+   "duration_ms": 24733,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_936lu3qp; grep -n -i -E \"capitalized interest|impairment|writedown|write-down|completed.*unsold|unsold\" FY2000.txt | head -60; ls external/10q | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_936lu3qp; sed -n 2262,2274p FY2000.txt; grep -n -i -E \"completed|spec|inventory\" FY2000.txt | sed -n 1,50p; grep -n -i -E \"interest incurred|gross margin|gross profit\" FY2000.txt | head; grep -n \"capitalized interest\" FY1999.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_936lu3qp; sed -n 491,496p FY2000.txt; grep -n -A3 \"excluding models\" FY1999.txt FY1998.txt | head -20; python3 -c \"\ncs={2000:1283622,1999:1178911,1998:830234}\nam={2000:27704,1999:25469,1998:19031}\nfor y in cs:print(y,am[y]/cs[y])\nprint(13681/629663,10488/532559,9083/405095)\"; g",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53941,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Rebuilt the capitalised-interest roll-forward from the FY2000 Note 4: opening $10,488k, plus $30,897k incurred and capitalised, less $27,704k amortised, gives $13,681k. FY1999 and FY1998 reconcile the same way (FY2000.txt).",
+   "Compared amortised interest with cost of sales: 2.29% in FY1998, 2.16% in FY1999 and 2.16% in FY2000. I compared the capitalised-interest balance with inventory: 2.24%, 1.97% and 2.17% (FY2000.txt, python3).",
+   "Checked whether capitalised interest grew faster than interest incurred. Incurred rose 15.0% in FY2000 and the capitalised balance rose 30%, but the balance is small ($3.2m increase). Amortisation rose 8.8% against cost of sales up 8.9% (FY2000.txt).",
+   "Compared spec homes without a sales contract across years: 781 (FY1998), 1,056 (FY1999) and 982 (FY2000). Unsold completed homes are $41.8m of $629.7m of inventory (FY1998-FY2000.txt).",
+   "Searched FY2000.txt for impairment or writedown history. The only SFAS 121 writedown in the five years is $6,326k in Nevada in FY1997, announced in an 8-K on 2 Apr 1997. The FY2000 policy compares undiscounted cash flows with carrying amount.",
+   "Read external/10q/ for 2000 and the later quarters. The last 10-Q is for 30 Jun 2000 and no filing after the 22 Dec 2000 8-K exists, so FY2001-02 catch-up charges cannot be checked.",
+   "Checked external/letters.csv and external/nt.csv (both empty). external/events.md shows no Form 4 open-market sales and no SEC comment letters, so there is no regulator challenge to inventory accounting.",
+   "Compared inventory growth with backlog and revenue. Inventory rose 18.2% against revenue +9.6%, closings +3.5% and backlog units +14.5%. Inventory days went from 165 to 179 (program figures)."
+  ],
+  "anomalies": [
+   {
+    "item": "Inventory grew 18.2% in FY2000 against revenue +9.6%; inventory days rose from 165 to 179 and turnover fell to 2.04x.",
+    "explained": "partly",
+    "why": "Backlog units +14.5% and lots controlled partly support the build, and spec homes fell from 1,056 to 982. Both are management data, though, with no independent corroboration. The excess over backlog growth stays unexplained, and there is no later filing to show whether impairments followed."
+   },
+   {
+    "item": "Capitalised interest in inventory rose 30% ($10.5m to $13.7m) while interest incurred rose 15%.",
+    "explained": "partly",
+    "why": "The roll-forward reconciles. Amortisation tracks cost of sales at about 2.2%, and the balance is a stable 2.0-2.2% of inventory. That makes under-amortisation small. This is internal arithmetic and not independent evidence, and the amount is below materiality."
+   },
+   {
+    "item": "Gross margin rose each year, by 1.6 points in FY1998 and 0.6 in FY2000, and Q4 net margin (3.4%) is above Q1-Q3 (1.9-2.8%).",
+    "explained": "partly",
+    "why": "Management attributes the gain to design-centre upgrades (25-30% margins), mortgage steering and price (+5.1%). The cost-allocation estimate, the main route to inflating margin, cannot be checked independently. Q4 net income skew is not explained by independent evidence."
+   },
+   {
+    "item": "Only one SFAS 121 writedown in five years ($6.3m, Nevada, FY1997) in a market that was strong, and California is the largest inventory market.",
+    "explained": "partly",
+    "why": "A strong 1998-2000 housing market and entitled land bought mostly under options are consistent with few impairments. The same fact is also consistent with deferral. No FY2001 data are available to test it."
+   },
+   {
+    "item": "The FY1997 writedown was announced after the quarter ended, following development-cost overruns.",
+    "explained": "partly",
+    "why": "It shows that cost-estimate failures were recognised, in the quarter they became known, via an 8-K. That is mild evidence against concealment. It is the only retrospective data point and the filings give no later cost-to-complete true-ups."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Interest note: incurred $30,897k, amortised $27,704k, ending $13,681k. 982 spec homes. Gross margin attributed to design-centre upgrades at 25-30%."
+   },
+   {
+    "file": "FY1999.txt / FY1998.txt",
+    "kind": "management",
+    "detail": "Spec homes without a contract: 1,056 (FY1999) and 781 (FY1998). Capitalised interest data for earlier years."
+   },
+   {
+    "file": "external/8k (1997-04-02)",
+    "kind": "management",
+    "detail": "Press release on the roughly $6m Nevada writedown (Craig Ranch, Promontory) after cost overruns. It is an unaudited management statement, but it shows timely recognition."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no Form 4 open-market trades, no restatement. This is an absence of challenge, not proof."
+   },
+   {
+    "file": "external/10q/2000-08-11_2000-06-30.txt",
+    "kind": "independent",
+    "detail": "The last quarterly report on file. No post-FY2000 filings exist, so retrospective catch-up charges cannot be tested."
+   },
+   {
+    "file": "FY2000.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche gave an unqualified opinion for FY2000. It is the only independent assurance on the inventory balance."
+   }
+  ],
+  "innocent_explanation": "Inventory growth reflects organic land and lot investment for growth in the strong 1998-2000 market. Backlog grew 14.5% in units and about 20% in dollars, and lots under option grew. Capitalised interest is stable at about 2% of inventory and amortises in line with cost of sales. Margin gains come from price increases and higher-margin design-centre options, as the company says. A low impairment count is normal when prices are rising."
+ }
+}

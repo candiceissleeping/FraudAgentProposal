@@ -1,0 +1,73 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.063694,
+   "duration_ms": 20826,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 20924,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue",
+    "expected": "Receivables stay small relative to revenue (roughly 1-3% of revenue, i.e. a few days of sales) and move roughly in line with revenue, with year-end balances rising modestly with the Q4-weighted closing volume. Growth should not outpace revenue (+9.6% in FY2000; +43% in FY1999 with Trafalgar).",
+    "reason": "Homes are paid for in cash at closing, funded by buyers' mortgages, and revenue is recognised only at closing. Receivables are limited to funds in transit from title companies, mortgage loans held for sale at Beazer Mortgage (sold quickly, no retained loans) and a few other items. Sales are to many individual buyers with no concentration. Any receivable growth well beyond revenue growth would point to cut-off problems or related-party/JV balances."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash flow is expected to be weaker than net income in growth years and often negative (FY1998, FY1999 with expansion, and FY2000 at about -$18.7m against $43.6m net income). It would be higher than net income only in years when inventory is liquidated or growth slows (e.g. FY1996-97). Cumulative operating cash flow over the five years should be well below cumulative net income.",
+    "reason": "Homebuilders put cash into land, lots and homes under construction ahead of sales, so inventory growth is a use of operating cash. Net income is recognised at closing, but the inventory outlay comes before it. Non-cash items (depreciation, amortisation of capitalised interest) are small relative to the inventory build. Sustained positive operating cash flow far above net income during growth would be unusual."
+   },
+   {
+    "relationship": "Inventory vs. revenue/closings and backlog",
+    "expected": "Inventory (about 90% of assets; $629.7m at FY2000) should grow roughly in line with or slightly ahead of revenue and backlog, with the biggest step in FY1999 (acquisition of Trafalgar House, about $90m plus liabilities). Inventory turnover (cost of sales / inventory) should be fairly stable at about 2x. FY2000 inventory growth ($97.1m, mostly organic) should be consistent with backlog growth (+14.5% in units), and spec inventory should stay modest (about 296 completed unsold homes, $41.8m).",
+    "reason": "Land, lots and work in process must be bought and built ahead of closings, and the 3.6-year lot supply under option means growth in controlled land. Inventory growth well above backlog and revenue growth, or a build-up of unsold completed homes, would point to weakening demand, understated impairment (SFAS 121) or capitalisation of costs that should be expensed."
+   },
+   {
+    "relationship": "Deferred revenue / customer deposits",
+    "expected": "No meaningful deferred revenue. Customer deposits on homes in backlog are small, held in escrow or shown within other liabilities, and move with backlog (about $576.5m at FY2000). Any amount would rise and fall with orders rather than recognised revenue.",
+    "reason": "Revenue is recognised only at closing, when title passes. No percentage-of-completion or multiple-element arrangements exist, so there are no deferred-revenue or unbilled balances to build up or release."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin should be fairly stable to gently rising, about 16-19% across FY1996-2000, with the exception of FY1997 when the $6.3m Nevada writedown depressed it. Improvements should be a few tenths of a point a year, helped by price increases (average price +5.1% in FY2000), design-centre upgrades (25-30% margins) and the mix of regions. Changes should align with average selling price and cost trends.",
+    "reason": "A strong 1998-2000 market allowed price increases that management says offset higher labour and material costs. Competition in the Southeast and subcontractor fixed-price bids limit large gains. A big jump in margin without a matching rise in price or mix, or one produced by lower capitalised-interest amortisation or cost allocation changes, would be suspicious."
+   },
+   {
+    "relationship": "Operating margin and SG&A",
+    "expected": "Operating margin (before interest, since interest is mostly capitalised) should be about 6-8% and rise slowly after FY1997 as SG&A leverage improves with scale. Net margin should be about 2.5-3%. SG&A should grow slower than revenue except in years of heavy spending on systems, mortgage and design centres (FY1998). Net income growth (FY1999 +59%, FY2000 +18%) should stay within the range explained by revenue and margin.",
+    "reason": "Mostly fixed overhead is spread over higher closings, while commissions and warranty (0.5-1.0% of revenue) vary with sales. Management pay is tied to EBIT-based Value Created, so a rise in operating margin that is faster than gross margin and unexplained by scale deserves scrutiny."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts",
+    "expected": "Not material or not separately disclosed. If shown, it should be tiny and steady, with no large swings or releases that lift earnings.",
+    "reason": "Receivables are cash-at-closing items from title companies and lenders with very little credit risk. Credit exposure is mainly warranty and construction-defect liabilities, which are handled via the warranty accrual."
+   },
+   {
+    "relationship": "Warranty and other accrued liabilities",
+    "expected": "The warranty accrual should rise roughly in proportion to revenue and closings (0.5-1.0% of revenue expensed), with the payout rate stable. Other accrued liabilities ($101.1m) should grow broadly with the business and with bonus accruals for the Value Created plan.",
+    "reason": "Warranty is accrued as a percentage of revenue and self-insured through UHIC, so the balance should follow volume. A falling accrual rate or reserve drawdown while closings rise would be a way to raise earnings."
+   },
+   {
+    "relationship": "Debt, interest and capitalised interest",
+    "expected": "Debt should rise with inventory ($115m in FY1993-96; $145m in FY1997; $215m in FY1998-99; $255m in FY2000). Total interest incurred should track average debt and rate (about 8-9%), most of it capitalised and then amortised through cost of sales. Capitalised interest in inventory ($13.7m) should be fairly stable relative to inventory, and interest expensed in the P&L low. Debt/capital should stay about 45-50%, comfortably inside covenants.",
+    "reason": "Operating cash outflow for inventory is funded by borrowing, the notes carry fixed coupons, and capitalisation rules put interest into inventory until closing. A growing gap between interest incurred and the sum of amortised and expensed interest would suggest excess capitalisation."
+   },
+   {
+    "relationship": "Backlog, new orders and revenue",
+    "expected": "Year-end backlog should lead next-year revenue. Revenue growth for FY2001 should be close to unit backlog growth plus price (backlog +14.5% in units). Closings in FY2000 should be consistent with beginning backlog plus new orders minus ending backlog, with a cancellation rate that is stable. Q4 should remain the largest quarter (about 33% of revenue).",
+    "reason": "Homes are sold ahead of closing and revenue is recognised on delivery, so the order, backlog and closing counts should reconcile. A shortfall of closings against what backlog implies, or a Q4 share much higher than normal, would point to pulled-forward closings."
+   }
+  ]
+ }
+}

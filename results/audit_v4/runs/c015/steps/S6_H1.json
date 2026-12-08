@@ -1,0 +1,159 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.24496579999999996,
+   "duration_ms": 46492,
+   "num_turns": 15,
+   "n_tool_calls": 14,
+   "tool_calls": [
+    [
+     "Grep",
+     "allowance for credit losses|Provision for losses|past due|non-accrual|Charge-offs",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "allowance|non-accrual|SOP 01-6",
+     "/tmp/audit_v4_jail_g81y9d36/external/letters"
+    ],
+    [
+     "Grep",
+     "Allowance for losses|Total finance receivables|Net finance receivables|30\\+ days|percentage of accounts",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/external/letters/2009-07-29_CORRESP_0001193125-09-158493.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_g81y9d36; python3 -c \"\nprint(167.6/6665.3,178.3/8214.7, 167.6/(6665.3-109.6))\nprint(121.8-104.4, 17.4/178.3, (8214.7-6665.3)/8214.7)\nprint(38.3+29.1,28.5+34.5)\"\nls external/10q | head -30; grep -n -i \"non-accrual\\|impaired\" external/10q/*2009* | head -30; grep -n -i \"non-accrua",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_g81y9d36/external/10q; for f in 2009-05-07* 2009-08-10* 2009-11-05*; do echo == $f; grep -n -i \"allowance for losses\\|past-due\\|past due\\|provision for losses\\|net charge\" $f | head -12; done",
+     ""
+    ],
+    [
+     "Grep",
+     "allowance for losses|past-due|provision for losses|charge-offs|non-accrual",
+     "/tmp/audit_v4_jail_g81y9d36/external/10q/2009-11-05_2009-09-30.txt"
+    ],
+    [
+     "Grep",
+     "allowance for losses|past-due|provision for losses|charge-offs|non-accrual",
+     "/tmp/audit_v4_jail_g81y9d36/external/10q/2009-05-07_2009-03-31.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_g81y9d36/external/10q/2009-11-05_2009-09-30.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 57842,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2009.txt MD&A provision table. 2009 net charge-offs were $121.8M, provision $104.4M and allowance change -$17.4M, split US/Canada -14.1, Europe -2.0 and Mexico/Australia -1.3. Management attributes the decrease to 'declining receivable portfolios'.",
+   "Read the FY2009.txt Note E roll-forward. The Financial Services allowance went 169.0 (2006), 193.4 (2007), 178.3 (2008), 167.6 (2009). The $10.7M program fall is -17.4 net of +6.7 currency translation, so it ties to the MD&A and the $17.4M is the right figure.",
+   "Computed the allowance ratio from the Note D balances in FY2009.txt. Allowance of 167.6 on gross finance receivables of 6,665.3 is 2.51% in 2009, against 178.3 on 8,214.7 (2.17%) in 2008. Receivables fell 18.9% and the allowance fell 6%, so the ratio rose, which contradicts the 'flat or down' prediction of H1.",
+   "Compared the allowance with the credit data in FY2009.txt. Allowance covers 1.4x net charge-offs of $121.8M; 30+ day past-dues were 3.8% against 3.3% in 2008 and 2.0% in 2007. Past-dues improved in the US/Canada (2.6% to 1.8%) and worsened in Europe (2.8% to 4.4%) and Mexico/Australia (6.2% to 9.5%).",
+   "Compared FY2009.txt Note E impaired-loan data (non-accrual $88.4M vs $59.8M; impaired with reserve $38.3M, without $29.1M; specific reserves $7.3M vs $4.8M) with the company's 29 July 2009 response to the SEC in external/letters. The response said 2008 non-accrual loans were $79.9M, impaired loans were $123.3M and specific allowances were $41.1M.",
+   "Read the 2009 Q3 10-Q (external/10q/2009-11-05_2009-09-30.txt) provision table. Nine-month 2009 charge-offs were 92.9, provision 80.7 and allowance change -12.2; Q3 alone was 31.9, 26.6 and -5.3. Q4 implied by difference is charge-offs 28.9, provision 23.7 and allowance -5.2, so the allowance was drawn down steadily and Q4 is not out of line. The Q1 10-Q had no matching text.",
+   "Read the SEC comment letters (UPLOAD 2009-05-12 and CORRESP 2009-05-26 and 2009-07-29). The staff asked for disclosure of the allowance methodology, non-accrual and impaired loans, and tables of receivables and allowance by category (SOP 01-6). It did not question the adequacy or amount of the allowance. The company agreed to add this in future filings.",
+   "Searched FY2009.txt for the critical accounting policy on the allowance. It now gives the 20-80% non-collection probabilities, a past-due sensitivity (+100bp gives about $5-20M more credit losses) and a statement that adequacy is evaluated quarterly. The SEC letters show this was revised after the staff's comments.",
+   "Searched for 2010 10-Qs and 10-K data to see whether the reserve was rebuilt. These are after the 2010-02-26 cut-off and not in the files, so the 'if true' test cannot be run."
+  ],
+  "anomalies": [
+   {
+    "item": "Allowance fell $17.4M (net of currency) in 2009 while 30+ day past-dues rose to 3.8% and provision ($104.4M) was below charge-offs ($121.8M)",
+    "explained": "partly",
+    "why": "The allowance ratio to gross receivables rose from 2.17% to 2.51% and Q4 was in line with Q1-Q3. Past-dues fell in the US/Canada, where most of the reserve sits. The portfolio shrinkage is supported by the reconciling figures, but the explanation is in management's MD&A, and no outside evidence on adequacy exists; the SEC staff questioned disclosure only."
+   },
+   {
+    "item": "Higher past-dues and non-accruals in Europe and Mexico/Australia, yet the allowance fell there (-2.0 and -1.3)",
+    "explained": "partly",
+    "why": "Non-accrual loans rose from $59.8M to $88.4M and Europe past-dues from 2.8% to 4.4%, while reserves in these markets were cut by $3.3M. The amount is small against $167.6M. The only reason given is the smaller portfolio, and the loss-emergence assumptions are not tested by any independent source."
+   },
+   {
+    "item": "2008 impaired-loan figures in the FY2009 10-K do not match those given to the SEC in July 2009 (non-accrual $59.8M vs $79.9M; impaired $63.0M vs $123.3M; specific reserves $4.8M vs $41.1M)",
+    "explained": "no",
+    "why": "The 2008 comparatives were cut by about half or more, and specific reserves by about 88%, with no explanation in the FY2009 10-K. A change in definition or presentation is plausible, but it is not disclosed, and it could make the credit deterioration look milder. This is the strongest unresolved point."
+   },
+   {
+    "item": "Weak reserve disclosure; SEC 2009 comment letters asked for actual assumptions, non-accrual and impaired loan data and allowance tables",
+    "explained": "partly",
+    "why": "The SEC comments were closed on 7 August 2009 and the FY2009 10-K added the sensitivity, the roll-forward and the impaired-loan table. The SEC raised no challenge to the amount of the allowance."
+   },
+   {
+    "item": "Financial Services pretax income of $84.6M supported by the reserve release",
+    "explained": "yes",
+    "why": "The provision was $104.4M against $102.9M in 2008, and net reserve use was only $17.4M. The released amount is about 0.2x Financial Services pretax income and is not enough to move consolidated net income of $111.9M materially, as it is small relative to equity of $5.1B."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "MD&A provision table (121.8 / -17.4 / 104.4); Note E roll-forward 178.3 to 167.6; Note D allowance $157.1M + $10.5M vs receivables of $6,665.3M; past-dues 3.8% vs 3.3%; impaired data: non-accrual $88.4M vs $59.8M, specific reserves $7.3M vs $4.8M."
+   },
+   {
+    "file": "external/10q/2009-11-05_2009-09-30.txt",
+    "kind": "management",
+    "detail": "9M 2009 charge-offs $92.9M, provision $80.7M, allowance -$12.2M; Q3 past-dues 4.4%. Implied Q4 is 28.9 / 23.7 / -5.2, in line with the earlier quarters."
+   },
+   {
+    "file": "external/letters/2009-07-29_CORRESP_0001193125-09-158493.txt",
+    "kind": "independent",
+    "detail": "SEC staff required non-accrual, repossessed and impaired loan disclosure and tables 'for transparency'. The company's response gave 2008 non-accrual $79.9M, impaired $123.3M and specific allowances $41.1M, which differ from the FY2009 10-K comparatives."
+   },
+   {
+    "file": "external/letters/2009-05-12_UPLOAD_0000000000-09-025433.txt",
+    "kind": "independent",
+    "detail": "Staff comments asked for the allowance methodology and SOP 01-6 disclosures; no challenge to the amount of the allowance."
+   },
+   {
+    "file": "external/letters/2009-05-26_CORRESP_0001104659-09-034810.txt",
+    "kind": "management",
+    "detail": "The company's revised allowance policy text and promise to expand disclosure."
+   }
+  ],
+  "innocent_explanation": "The allowance ran down because the portfolio shrank 19% (gross receivables $8.2B to $6.7B). Charge-offs came mostly from the US and Canada, where past-dues improved from 2.6% to 1.8%, while the allowance ratio actually rose from 2.17% to 2.51%. Charge-offs in 2009 mostly used up specific reserves set up in 2008. The 2008 impaired-loan comparatives were most likely recast under a new, narrower definition in the first full SOP 01-6-style disclosure, though the 10-K does not say so."
+ }
+}

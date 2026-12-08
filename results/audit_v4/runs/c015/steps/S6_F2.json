@@ -1,0 +1,102 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15070050000000001,
+   "duration_ms": 21290,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)warranty",
+     "/tmp/audit_v4_jail_t16dpsb6/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "(?i)warranty",
+     "/tmp/audit_v4_jail_t16dpsb6/FY2008.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t16dpsb6/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t16dpsb6/FY2008.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)warranty|incentive",
+     "/tmp/audit_v4_jail_t16dpsb6/external/letters"
+    ],
+    [
+     "Bash",
+     "python3 -c \"\nfor y,a,r in[(2007,339.2,15221.7),(2008,312.3,14972.5),(2009,169.0,8086.5)]:print(y,a/r*100)\nprint(386.4/8086.5,450.4/14972.5,483.3/15221.7)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 58014,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the FY2009 critical accounting policy on product warranty (FY2009.txt ~line 1420): expense was 1.2% of net sales and revenues in 2009, within the 1.2-1.3% range of the prior three years, and a +0.2% change equals about $17M.",
+   "Read the Note I warranty and R&M roll-forward in FY2009.txt: accruals and deferrals were $169.0M (2009), $312.3M (2008) and $339.2M (2007), and payments were $245.6M, $304.6M and $345.1M.",
+   "Computed accruals as a share of consolidated revenue: 2.23% (2007), 2.09% (2008), 2.09% (2009). The rate is flat, so there is no rate cut as volume fell.",
+   "Computed the closing reserve as a share of revenue: 3.2% (2007), 3.0% (2008), 4.8% (2009). The reserve fell only 14% ($450.4M to $386.4M) against a 46% revenue fall, because claims on earlier trucks were paid out. This is the lag pattern the 'if false' case predicts.",
+   "Compared the FY2008 roll-forward (FY2008.txt ~line 2442) with the FY2009 one. The 2008 and 2007 figures are identical in both filings, so there was no restatement. The roll-forward has no separate line for changes in estimates for pre-existing warranties, so no explicit release is visible.",
+   "Searched external/letters for warranty and incentive accrual comments. The SEC comments cover MD&A, segments, and critical estimates in general (credit losses, residual values, pension), and none challenges warranty or sales-incentive accruals. The only 'incentive' hits are about executive pay.",
+   "Checked what the files cannot test: 2010 claims and incentives, because 2010 10-Qs and the FY2010 10-K are after the 2010-02-26 cut-off. Sales-incentive accruals have no separate disclosure or roll-forward in the files."
+  ],
+  "anomalies": [
+   {
+    "item": "Warranty accruals fell 46% ($312.3M to $169.0M) in line with revenue, and payments exceeded accruals by $76.6M, shrinking the reserve. The 2009 expense of 1.2% of revenue was at the bottom of the 1.2-1.3% range.",
+    "explained": "partly",
+    "why": "The accrual rate against revenue is flat at 2.09%, and the reserve against revenue rose, which fits claim lag rather than a rate cut. This evidence comes from management's own notes. No auditor or SEC statement addresses adequacy, other than the unqualified audit opinion and internal-control opinion."
+   },
+   {
+    "item": "No disclosure of changes in estimate for pre-existing warranties, and no disclosure of the sales-incentive accrual. The new MX engine and the 2010 EPA engine changes carry unknown claim experience.",
+    "explained": "no",
+    "why": "The files give no independent evidence on incentive accrual adequacy or on later claim experience. The 2010 data is not available, so the estimate cannot be checked in hindsight. Absence of evidence is not exoneration."
+   },
+   {
+    "item": "Q4 2009 net income of $46.1M (41% of the year) with Q4 revenue up 13%. Part of this could come from accrual changes.",
+    "explained": "partly",
+    "why": "Q4 sales are supported by a larger 90-day backlog ($1.1B against $0.8B), and the $66.0M curtailment gain may account for part of the Q4 profit. Quarterly warranty accruals were not tested, so a Q4 accrual-rate change is not ruled out."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Critical accounting policy: warranty expense 1.2% of net sales and revenues in 2009 and 1.2-1.3% over three years. Note I roll-forward: accruals 169.0/312.3/339.2, payments 245.6/304.6/345.1, reserve 386.4 against 450.4."
+   },
+   {
+    "file": "FY2008.txt",
+    "kind": "management",
+    "detail": "The 2008, 2007 and 2006 roll-forward matches the figures repeated in FY2009 (reserve 450.4, 483.3, 458.3), so prior-year warranty figures were not revised."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "independent",
+    "detail": "E&Y unqualified opinions on the financial statements and on internal control over financial reporting, dated February 26, 2010. This is only weak support for the adequacy of the warranty estimate."
+   },
+   {
+    "file": "external/letters/",
+    "kind": "independent",
+    "detail": "The SEC comment letters of 2007-2009 raise no question on warranty or sales-incentive accruals. They challenged MD&A, segments and critical-estimate disclosure for other accounts."
+   }
+  ],
+  "innocent_explanation": "Warranty accruals follow unit sales, and the accrual rate stayed at about 2.1% of revenue in 2008 and 2009. The reserve fell less than sales because claims on trucks sold in 2008 and earlier were still being paid, so payments ($245.6M) exceeded accruals ($169.0M). The Q4 profit was supported by higher sales and the one-off $66.0M curtailment gain. 2009 profit therefore needs no warranty or incentive release to be explained."
+ }
+}

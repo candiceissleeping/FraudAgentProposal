@@ -1,0 +1,112 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1553608,
+   "duration_ms": 27001,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)mortgage (loans|origination|banking)|held for sale|funds in transit|capture",
+     "/tmp/audit_v4_jail_9tx14mya/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "(?i)accounts receivable|receivable",
+     "/tmp/audit_v4_jail_9tx14mya/FY1998.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9tx14mya/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)capture rate|mortgage origination",
+     "/tmp/audit_v4_jail_9tx14mya/FY1999.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9tx14mya/FY1999.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53691,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the FY2000 MD&A segment table (FY2000.txt, lines 1730-1746). Mortgage origination revenue was $17.7m, $13.1m and $8.3m for FY2000, FY1999 and FY1998. Mortgage SG&A was $10.8m, $8.2m and $4.3m. The intercompany elimination was $7.0m, $6.1m and $3.7m, and it appears in both revenue and cost of sales.",
+   "Read the FY2000 MD&A gross-margin paragraph (FY2000.txt, lines 1772-1781). It says Beazer Mortgage raises gross margin by 'directing payment of certain closing costs and discounts' to it rather than to a third-party lender.",
+   "Read the FY1999 MD&A (FY1999.txt, lines 2555-2631). It says the payments to Beazer Mortgage 'are eliminated against the corresponding revenue recognized by the mortgage origination operations, thus reducing total cost of sales'. It also gives the capture rate: 17% in FY1997, 51% in FY1998 and 51% in FY1999 (960, 3,100 and 3,896 originations).",
+   "Searched FY1998.txt for receivable disclosures. It shows only the balance-sheet line (16,949 vs 7,114) and no breakdown or explanation of the AR step-up.",
+   "Searched FY2000.txt for loans held for sale, funds in transit and repurchase language. The only hit is the statement that Beazer Mortgage is an origination-only business that does not retain or service loans (FY2000.txt, line 501). I found no note on AR composition or on repurchase reserves.",
+   "Compared the FY1998 AR jump with the mortgage rollout. AR rose 138% in the year capture went from 17% to 51% and Beazer Mortgage extended to nine states. Since then DSO has stayed at 5.5-5.6 days.",
+   "Ran the program's quarterly and annual figures: mortgage revenue grew 35% in FY2000 against closings growth of 3.5%. Quarterly AR in FY2000 was well below the prior year in Q1-Q3 and then rose to $23.1m in Q4. Q4 share of revenue was 32.5%, in line with FY1999."
+  ],
+  "anomalies": [
+   {
+    "item": "Mortgage revenue up 35% in FY2000 against closings up 3.5%",
+    "explained": "partly",
+    "why": "Management says the capture rate rose and a processing centre opened, and the segment table reconciles to total revenue. The FY2000 capture rate is not disclosed, and nothing independent confirms the growth."
+   },
+   {
+    "item": "Intercompany elimination ($7.0m) is almost equal to mortgage operating profit (revenue $17.7m less SG&A $10.8m = $6.9m). Third-party mortgage revenue ($10.7m) is about equal to mortgage SG&A.",
+    "explained": "no",
+    "why": "The segment's profit comes almost entirely from homebuilder-paid closing costs and discounts, which are eliminated in consolidation. The elimination appears in both revenue and cost, so I found no net inflation of consolidated profit. The steering of concessions between the home price and the mortgage fee cannot be tested from the filings, and only management's text describes it."
+   },
+   {
+    "item": "AR step-up of 138% in FY1998 (DSO 3.1 to 6.3 days) with no composition disclosure",
+    "explained": "partly",
+    "why": "The timing matches the Beazer Mortgage rollout (capture 17% to 51%), so loans held for sale or funds in transit is plausible. No filing breaks down AR, and the stable level since then is consistent with a one-time step. The explanation rests on inference and management narrative."
+   },
+   {
+    "item": "Interim AR was 26-32% below the prior year in Q1-Q3 of FY2000, then jumped 57% in Q4 to $23.1m",
+    "explained": "no",
+    "why": "No filing explains it. The Q4 AR is in line with seasonal closings (Q4 was 32.5% of revenue) and with FY1999's year-end AR of $21.4m, so it does not look like unusual year-end loading."
+   },
+   {
+    "item": "No disclosure of loan-repurchase reserves or gain-on-sale policy for loans held for sale",
+    "explained": "partly",
+    "why": "The company states it keeps no servicing or retained loans and uses third-party lenders arranged by a consultant, so exposure is likely small. This is management's own statement, and I found no later loss, repurchase claim, SEC comment letter or restatement in the filings."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Segment table: mortgage revenue 17,671 / 13,059 / 8,295; intercompany elimination (7,019) / (6,095) / (3,738); mortgage SG&A 10,826 / 8,162 / 4,313. MD&A: Mortgage Beazer 'directing payment of certain closing costs and discounts to Beazer Mortgage'."
+   },
+   {
+    "file": "FY1999.txt",
+    "kind": "management",
+    "detail": "Capture rate 17% / 51% / 51%; originations 960 / 3,100 / 3,896; payments to Beazer Mortgage 'eliminated against the corresponding revenue... thus reducing total cost of sales'."
+   },
+   {
+    "file": "FY1998.txt",
+    "kind": "independent",
+    "detail": "Balance sheet: accounts receivable 16,949 vs 7,114. The figure must reconcile across filings, and it does. There is no AR breakdown."
+   },
+   {
+    "file": "external/letters.csv and external/nt.csv",
+    "kind": "independent",
+    "detail": "Both are empty: no SEC comment letters and no late-filing notices. The auditor's opinion is unqualified in every year. None of these addresses the mortgage balances specifically."
+   },
+   {
+    "file": "Program indicators",
+    "kind": "independent",
+    "detail": "DSO 5.5-5.6 days in FY1998-FY2000. Q4 revenue was 32.5% of the year. The segment sum reconciles to total revenue of 1,527,865."
+   }
+  ],
+  "innocent_explanation": "The AR step-up and mortgage growth follow the planned rollout of Beazer Mortgage. It went from 5 states to 9 and then 12, and capture rose from 17% to 51%. The AR step-up is probably mortgage loans held briefly for sale and funds in transit from title companies, so it was a one-time step. The intercompany elimination removes the homebuilder's payments for closing costs and discounts from both revenue and cost, so it does not inflate consolidated profit."
+ }
+}

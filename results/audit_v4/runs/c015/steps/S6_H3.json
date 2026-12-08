@@ -1,0 +1,132 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1850904,
+   "duration_ms": 29496,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_jpd0tm2n; ls external/10q | head -30; grep -n -i -E \"dealer inventor|used truck|wholesale|incentive|returns\" FY2009.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_jpd0tm2n; grep -n -i -E \"fourth quarter|backlog|deliveries\" external/8k/*2010-01-29* | head -20; grep -n -i -E \"residual value guarantee|deferred\" FY2009.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_jpd0tm2n; sed -n 85,100p external/8k/*2010-01-29*; sed -n 190,205p external/8k/*2010-01-29*; sed -n 1230,1240p FY2009.txt; grep -n -i -E \"dealer inventor|deliver\" external/10q/2009-11-05*.txt | head -10",
+     ""
+    ],
+    [
+     "Grep",
+     "dealer inventor|deliveries|inventory levels",
+     "/tmp/audit_v4_jail_jpd0tm2n/external/8k"
+    ],
+    [
+     "Grep",
+     "deliveries|dealer inventor|inventory levels",
+     "/tmp/audit_v4_jail_jpd0tm2n/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_jpd0tm2n/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "third quarter|fourth quarter|inventor",
+     "/tmp/audit_v4_jail_jpd0tm2n/external/8k"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 57469,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the FY2009 10-K MD&A cash-flow discussion (FY2009.txt, around lines 1236-1238). It says wholesale receivables fell $888.1M because dealer new-truck funding was cut, mainly in Europe, and trade receivables fell $218.7M.",
+   "Read the Financial Services MD&A tables (FY2009.txt, lines 1063-1105). Dealer wholesale financing balances fell from $1,693.0M to $1,221.2M, and wholesale revenue fell from $116.1M to $52.5M. This is the opposite of PACCAR's own finance arm funding a build-up of dealer stock.",
+   "Read the Note A revenue recognition policy and the balance-sheet line 'Residual value guarantees and deferred revenues' (FY2009.txt, lines ~1566 and ~1797). The $547.2M balance combines guarantee deferrals with other deferred revenue.",
+   "Read the 2010-01-29 8-K press release (external/8k/2010-01-29_0001193125-10-016417.txt). Q4 net income of $46.1M was after an $11.4M one-time Mexican tax charge. Financial Services Q4 pretax income was $35.6M, or about 42% of its $84.6M for the year, helped by a lower credit-loss provision.",
+   "Listed the 10-Qs (external/10q/). The Q1 2010 10-Q is not in the files, because the cut-off is 2010-02-26. 2010 returns, cancellations and dealer registrations therefore cannot be tested.",
+   "Checked the Form 4 and event record from earlier steps. There were no NT filings, no 10-K/A, no restatement and no SEC enforcement. The 2009 SEC comment letters covered MD&A and segments, not revenue recognition or dealer shipments.",
+   "Checked the program quarterly table. Receivables fell from $655M to $555M in Q4 while revenue rose 13%, and the year-end ratio of receivables to Q4 revenue was stable at about 22-23 days."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 2009 revenue rose 13% on Q3 and was 27.9% of the year, and Q4 net income was 41% of the year.",
+    "explained": "partly",
+    "why": "Truck and Other revenue is recorded on shipment, so management could in principle pull shipments forward. The firm 90-day backlog rose to $1.1B from $0.8B, but that figure is management's own and unaudited. Independent evidence points the other way: the auditor's unqualified opinion, the fall in wholesale floorplan balances, and the $11.4M tax charge and Financial Services provision relief that shape Q4 income. A Q4 recovery after a Q1-Q2 trough is also normal for the cycle. No independent source such as dealer registration data confirms that shipments matched retail sales."
+   },
+   {
+    "item": "Trade receivables fell 15% in Q4 while Q4 revenue rose 13%.",
+    "explained": "partly",
+    "why": "This is the opposite of channel stuffing, and the figures reconcile to the 10-Qs and the annual report. The hypothesis says falling receivables would hide stuffing, but dealers owe PACCAR Financial for floored trucks, so the wholesale balances, not trade receivables, would show it. Those balances fell. Collections are not independently confirmed."
+   },
+   {
+    "item": "Dealer wholesale financing by the captive finance arm could fund the shipments.",
+    "explained": "yes",
+    "why": "The 10-K shows wholesale financing fell 28% to $1,221.2M because of 'a reduction in funding of dealer new truck inventory, predominately in Europe'. The cash flow statement shows $888.1M of higher wholesale collections. These figures reconcile across the cash flow, balance sheet and segment tables, so there is no sign of dealer-stock build-up financed by PACCAR."
+   },
+   {
+    "item": "Deferred revenue and residual-value-guarantee balance rose 16% to $547.2M while sales fell 46%, and it exceeds the $308.0M of guarantees.",
+    "explained": "partly",
+    "why": "The balance sheet line is a combined 'Residual value guarantees and deferred revenues' caption, so it is not only guarantee deferrals. The Note A policy of deferring guarantee sales straight-line is unchanged and consistent with the earlier years. The split is not disclosed, and euro strengthening and European RVG operating-lease accounting could contribute. A rise is not evidence that guarantee sales were booked as sales, but the split cannot be verified."
+   },
+   {
+    "item": "Incentive accruals in Q4 could have been understated.",
+    "explained": "no",
+    "why": "The files give no incentive accrual amount or rollforward. Only the policy (accrue estimated future incentive costs at the time of the dealer sale) is stated, and that is management's own statement. The 2009 SEC comment letters did not question it. Neither confirmation nor contradiction is available from independent sources."
+   },
+   {
+    "item": "Possible guarantee or buyback arrangements treated as sales.",
+    "explained": "partly",
+    "why": "Residual value guarantees total $308.0M and are disclosed in the commitments table. The policy defers these sales and the 10-K states it. No SEC comment, auditor emphasis or restatement touched this. The accounting for those arrangements rests on management's description and the clean audit opinion, with no other independent test."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "MD&A: wholesale receivable collections of $888.1M 'reflecting a reduction in funding of dealer new truck inventory, predominately in Europe'. Dealer wholesale financing fell from $1,693.0M to $1,221.2M. Note A: shipment-based revenue, except guarantee sales deferred straight-line. Balance-sheet caption 'Residual value guarantees and deferred revenues' $547.2M against $470.8M."
+   },
+   {
+    "file": "FY2009.txt (auditor's reports)",
+    "kind": "independent",
+    "detail": "Ernst & Young's unqualified opinions on the financial statements and on internal control, dated 2010-02-26. No material weakness, no auditor change, no disagreements."
+   },
+   {
+    "file": "external/8k/2010-01-29_0001193125-10-016417.txt",
+    "kind": "management",
+    "detail": "Q4 2009 net income $46.1M after an $11.4M Mexican tax charge. Financial Services Q4 pretax $35.6M and the credit-loss provision fell to $23.7M from $26.6M in Q3. Q4 revenue $2.24B against $2.92B in Q4 2008."
+   },
+   {
+    "file": "external/10q/ (2009 quarters) and program quarterly table",
+    "kind": "independent",
+    "detail": "Figures reconcile across filings. Receivables were $651M, $672M, $655M and $555M through 2009, and Q4 was down 15% on Q3 while revenue rose 13%. Quarterly cash flow from operations was positive and rose through the year."
+   },
+   {
+    "file": "external/letters/ and external/events.md",
+    "kind": "independent",
+    "detail": "The 2009 SEC comment letters concerned MD&A, contractual obligations and segment reporting. None questioned revenue recognition, dealer shipments or incentives. There were no NT filings, no 10-K/A and no enforcement action."
+   },
+   {
+    "file": "external/form4_quarterly.csv",
+    "kind": "independent",
+    "detail": "Q4 2009: seven sales totalling 453,889 shares ($17.7M). Q1 2009: one sale of 310,870 shares. These are routine and not clustered around the results, and there are no insider purchases in 2009."
+   }
+  ],
+  "innocent_explanation": "The Q4 2009 rise is an ordinary cyclical rebound from the Q1-Q2 trough. The firm backlog was higher ($1.1B against $0.8B). Q4 truck deliveries and parts sales recovered as U.S. and European industry sales picked up, and receivables fell in Q4 because collections were strong and wholesale funding was shrinking. Q4 net income was also affected by non-truck items: an $11.4M one-time tax charge, Financial Services margin and provision improvement, and a possible $66.0M curtailment gain whose quarter is not shown. The rise in deferred revenue is probably non-guarantee items and euro translation within a combined caption. The channel-stuffing, round-trip and under-accrual theories cannot be fully ruled out from the filings, because Q1 2010 returns, dealer stock and incentive accrual data are not in the files."
+ }
+}

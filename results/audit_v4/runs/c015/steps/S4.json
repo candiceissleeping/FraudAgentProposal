@@ -1,0 +1,174 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.167732,
+   "duration_ms": 70265,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 40308,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Receivables vs. revenue: trade receivables should follow shipments, and Financial Services receivables should run off more slowly",
+    "observed": "Revenue fell 46% (8,086.5M vs 14,972.5M), but receivables fell only 20.6% (698.7M to 554.7M). Year-end DSO rose from 17 to 25 days. The year-end balance follows Q4 sales rather than annual sales. Q4 revenue was 2,255M in 2009 vs 2,917M in 2008 (-23%), in line with the -21% in receivables. Receivables as a share of Q4 revenue are stable at about 22-23 days in both years. Receivables fell in step with sales through 2009 (651M, 672M, 655M, 555M), and Q4 2009 receivables fell 15% from Q3 even though Q4 revenue rose 13%. There is no sign of channel stuffing. The FY2008 growth of +22.6% uses the originally published FY2007 balance of 570.0M. On the restated 652.0M the growth is only about +7%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: CFO above net income, especially in 2009",
+    "observed": "CFO was 1,373M vs net income of 112M in 2009. CFO also exceeded net income in 2006-2008 (1,853M vs 1,496M; 2,055M vs 1,227M; 1,305M vs 1,018M). Accruals to assets were negative in every year from 2006 (-0.087 in 2009). The one exception is 2005, when CFO of 987M was below net income of 1,133M (accruals +0.011), a small gap in a growth year. Quarterly CFO was positive in every quarter and rose through 2009 (91M, 319M, 454M, 509M).",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory vs. revenue and cost of sales: inventory should fall sharply in 2009, with stable turnover",
+    "observed": "Year-end inventory fell only 4% (658.1M to 632.1M) while cost of sales fell 45% and revenue fell 46%. Inventory days rose from 20 to 36, and from 16-19 in 2005-2007. Most of the adjustment came earlier. Inventory fell from 938M at Q3 2008 to 658M at Q4 2008 and 603M at Q1 2009, then stayed at 603-645M through 2009 on much lower volumes. Rising used-truck inventory and a flat floor of parts stock could explain the flat level, but the profile does not quantify them and the figures do not show any write-down.",
+    "consistent": false
+   },
+   {
+    "expectation": "Deferred revenue should be small, slowly changing and drift down with fewer guaranteed sales in 2009",
+    "observed": "Deferred revenue was 410M, 478M, 539M, 471M and 547M in 2005-2009. It rose 16% in 2009 while revenue fell 46%, and the 547M balance exceeds the total residual value guarantees of 308M. The balance probably contains more than guarantee deferrals (for example lease-related deferrals), but the figures do not break it out.",
+    "consistent": false
+   },
+   {
+    "expectation": "Gross margin: truck margin collapses in 2009, consolidated margin falls, parts margin stable",
+    "observed": "The program's consolidated gross margin was 21.7% (2007), 21.6% (2008) and 19.8% (2009), a fall of only 1.8 points. This is not reliable. Revenue includes Financial Services revenue, but 'cost of sales' appears to be Truck and Other only. On Truck and Other revenue of 7,076.7M, the 2009 margin is (7,076.7 - 6,483.4)/7,076.7 = 8.4%, matching the 8.3% reported for the truck segment. The 2008 equivalent is about 14.4%, so the real fall is about 6 points, which fits the volume collapse. The 2005 and 2006 margins (19.3%, 19.8%) use cost of sales that included R&D. Restated, the cost of sales is lower by 117.8M and 163.1M. Parts rose to 23.4% of revenue from 15.1%, as expected.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin and SG&A/R&D: pretax margin drops to low single digits, SG&A and R&D fall in absolute terms",
+    "observed": "Net income fell 89%, from 1,018M to 112M, and return on revenue was 1.4%. This is a sharp, proportionate fall on a 46% drop in sales. Operating income is not available in the program output. Capex, R&D and dividends were all cut. The figures are directionally consistent with the cost structure, and earnings did not hold up.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for credit losses should rise relative to receivables as past dues and charge-offs rise",
+    "observed": "The allowance was 193.4M (2007), 178.3M (2008) and 167.6M (2009). It fell in both years even though 30+ day past dues rose from 2.0% to 3.3% to 3.8% and net charge-offs rose from 25.8M to 104.8M to 121.8M. The profile says the 2009 provision (104.4M) was below charge-offs (121.8M), so the allowance was run down. Part of the fall may reflect the 17% smaller portfolio. The ratio of allowance to the receivables figure (0.255 to 0.302) is not meaningful, because the allowance is Financial Services and the receivables are Truck and Other trade receivables. The program's 2009 fall of 10.7M also differs from the profile's 17.4M, so the line definitions do not match. The reserve looks light against the credit trend.",
+    "consistent": false
+   },
+   {
+    "expectation": "Operating lease equipment, depreciation and residual values",
+    "observed": "The supplied figures contain no lease equipment, depreciation or residual value data, so this cannot be tested here. Only the profile's extra depreciation (45.6M in 2009 vs 6.9M in 2008) bears on it. Nothing in the figures contradicts the expectation.",
+    "consistent": true
+   },
+   {
+    "expectation": "Debt, interest and liquidity: debt follows Financial Services earning assets and falls in 2009",
+    "observed": "Total debt fell 18.9% (7,484.8M to 6,072.8M), in line with the 17% fall in average earning assets. Debt to assets fell from 0.461 to 0.417. Total assets fell 10.3%. Equity rose 257M (4,846.7M to 5,103.7M) despite net income of 112M and dividends of 232M, which implies about 375M of other comprehensive income (currency translation, pension). This is plausible but not itemised here.",
+    "consistent": true
+   },
+   {
+    "expectation": "Warranty accrual and effective tax rate (1.2-1.3% of revenue; tax rate 29-31%, higher in 2009)",
+    "observed": "The program output has no warranty or tax data, so this cannot be tested from the figures. The profile figures (36.1% effective rate, 29.5% excluding the 11.4M Mexican charge) are explained by the discrete item. No contradiction is visible.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Revenue base differs between the profile and the program",
+    "years": [
+     "FY2005",
+     "FY2006"
+    ],
+    "observed": "The profile gives 13,298.4M (2005) and 15,503.3M (2006), which are Truck plus All Other only. The program gives 14,057.4M and 16,454.1M, which include Financial Services revenue of 759.0M and 950.8M. FY2007-2009 are consolidated in both. Growth rates and margins must be compared on a consistent base.",
+    "why_unexpected": "The same label (net sales and revenues) was used on two different bases. This is a data-definition issue, not evidence of misstatement.",
+    "size": "small"
+   },
+   {
+    "item": "Program gross margin mixes bases (consolidated revenue, Truck and Other cost of sales)",
+    "years": [
+     "FY2005",
+     "FY2006",
+     "FY2007",
+     "FY2008",
+     "FY2009"
+    ],
+    "observed": "The reported margins of 19.8-21.7% and the small 2009 decline do not fit a business whose truck margin went to about 8% (and slightly negative on trucks alone). The true Truck and Other margin was about 14.4% in 2008 and 8.4% in 2009.",
+    "why_unexpected": "The figures looked as if the 2009 margin had held up. The expectation was a collapse, which the corrected basis confirms.",
+    "size": "moderate"
+   },
+   {
+    "item": "Q4 2009 revenue and earnings concentration",
+    "years": [
+     "FY2009"
+    ],
+    "observed": "Q4 revenue was 2,255M, up 13% from Q3 and 27.9% of the year (19.5% in 2008). Q4 net income was 46.1M, 41% of the year's 111.9M, vs 26.3M, 26.5M and 13.0M in Q1-Q3. The profile's 66.0M postretirement curtailment gain is larger after tax than Q4 income, and which quarter it was booked in is not shown. If it fell in Q4, Q4 operations were close to breakeven. The rise in Q4 sales is supported by the 90-day firm backlog (1.1B vs 0.8B), and receivables fell in Q4 as sales rose.",
+    "why_unexpected": "Income was concentrated in the fourth quarter, the quarter where management had the most incentive to meet the annual net profit target. One-off items may drive it.",
+    "size": "moderate"
+   },
+   {
+    "item": "Allowance for credit losses fell while credit quality worsened",
+    "years": [
+     "FY2008",
+     "FY2009"
+    ],
+    "observed": "The allowance fell by 15.1M in 2008 and 10.7M in 2009 on the program figures (17.4M in 2009 per the profile). Over the same period past dues rose from 2.0% to 3.8%, charge-offs rose about 4.7x, and the 2009 provision was below charge-offs. The portfolio shrank only 17%.",
+    "why_unexpected": "The allowance should rise relative to receivables when past dues and losses rise. Reserve releases support earnings in a year of 112M net income. Europe, Mexico and Australia deteriorated.",
+    "size": "large"
+   },
+   {
+    "item": "Inventory barely fell in 2009; inventory days almost doubled",
+    "years": [
+     "FY2009"
+    ],
+    "observed": "Inventory fell 4% (632.1M) against a 45% drop in cost of sales. Inventory days went from 20 to 36, though the sharp drop in inventory came in Q4 2008. There is no sign of a write-down.",
+    "why_unexpected": "Build-to-order production should have cut inventory sharply. Used-truck inventory or a floor of parts stock may explain it, but this needs testing for obsolescence and net realisable value.",
+    "size": "moderate"
+   },
+   {
+    "item": "Deferred revenue rose while sales collapsed",
+    "years": [
+     "FY2009"
+    ],
+    "observed": "Deferred revenue rose 16% to 547.2M (470.8M in 2008, 539.4M in 2007) while revenue fell 46%. It exceeds the 308.0M of total residual value guarantees.",
+    "why_unexpected": "It should shrink or stay flat with fewer guaranteed sales. The balance may contain other deferrals, which the figures do not break out. A change in the deferral policy cannot be ruled out.",
+    "size": "moderate"
+   },
+   {
+    "item": "Year-end DSO and receivables growth are distorted by timing and restatement",
+    "years": [
+     "FY2008",
+     "FY2009"
+    ],
+    "observed": "The FY2008 receivables growth of +22.6% and DSO of 17 use FY2007 receivables of 570.0M. The FY2008 10-K repeats the FY2007 balance as 652.0M (reclassification), which gives growth of about 7%. The FY2009 DSO of 25 reflects Q4-weighted year-end balances against annual revenue. On a Q4 basis the figures are stable.",
+    "why_unexpected": "The DSRI of 1.47 in the M-score is driven mainly by this. The signal is largely an artifact, though the M-score remains below the threshold (-2.86 vs -1.78).",
+    "size": "small"
+   },
+   {
+    "item": "Prior-year figures changed by reclassification",
+    "years": [
+     "FY2005",
+     "FY2006",
+     "FY2007"
+    ],
+    "observed": "R&D of 117.8M (2005) and 163.1M (2006) was moved out of cost of sales; net income was unchanged. In the FY2008 10-K, FY2007 receivables rose 82.0M, total assets 82.0M, payables 82.0M, and Financial Services commercial paper and term debt were moved by 23.3M. Segment sales for FY2007 changed by 1.0M. The reasons given were generic ('certain prior-year amounts reclassified'). Equity and net income were unchanged, and no 10-K/A or restatement was filed.",
+    "why_unexpected": "The changes are presentational and do not affect earnings. The size is modest, and the lack of a specific explanation for the 82.0M gross-up is a minor disclosure point.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test shows nonconformity",
+    "years": [
+     "FY2009"
+    ],
+    "observed": "MAD of 0.0245 on 1,084 numbers (above 0.015, nonconformity).",
+    "why_unexpected": "Numbers in financial statement tables (percentages, dates, repeated subtotals, rounded amounts) often fail the test without fraud, and the test does not discriminate well. The signal is weak, and it is not supported by the F-score (1.19, below 1.85) or the M-score (-2.86).",
+    "size": "small"
+   },
+   {
+    "item": "Equity rose more than net income less dividends explains",
+    "years": [
+     "FY2009"
+    ],
+    "observed": "Equity rose 257M with net income of 112M and dividends of 232M and no buybacks. Other comprehensive income of about +375M is implied (currency translation, pension). Financial Services term debt and the 2009 curtailment gain were also changed in the period.",
+    "why_unexpected": "A large non-earnings movement in equity in a loss-light year is plausible given the euro recovery but is not visible in the figures supplied.",
+    "size": "small"
+   }
+  ]
+ }
+}

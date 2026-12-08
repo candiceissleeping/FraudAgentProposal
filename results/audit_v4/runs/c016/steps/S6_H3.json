@@ -1,0 +1,98 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1378028,
+   "duration_ms": 18990,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_s20ipe64; ls external/10q | tail -5; grep -n -i \"backlog\\|cancellation\\|new orders\" FY2000.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_s20ipe64; sed -n 1590,1640p FY2000.txt; sed -n 1695,1720p FY2000.txt; grep -n -i \"related\\|land and lot\\|incentive\" FY2000.txt | head -30; ls external/10q external/8k | tail -15",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53445,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Rolled the FY2000 backlog forward in the FY2000 10-K MD&A table: opening backlog 2,558 + orders 8,228 − ending backlog 2,929 gives 7,857 closings, which equals reported closings.",
+   "Rolled the FY1999 backlog forward in FY2000.txt: 2,057 opening + 555 acquired + 7,535 orders − 2,558 ending gives 7,589 closings, which equals reported closings.",
+   "Compared Q4 shares of revenue (32.6% in FY1999 and 32.5% in FY2000) from the Q1-Q3 10-Qs with the annual totals. The share is stable, and the MD&A in FY2000.txt describes Q3 and Q4 as the peak closing quarters.",
+   "Compared Q4 share of net income (37.7% and 38.3%) with Q4 revenue share, using the program's quarterly table. Net income is skewed to Q4 in both years.",
+   "Read the FY2000 revenue-recognition note and the incentives passage in the business section of FY2000.txt. Revenue is recognised at closing when risk transfers, and incentives (landscaping, options) are 'sometimes' used. Incentive amounts are not quantified.",
+   "Read the FY2000 segment table in FY2000.txt: land and lot sales were $19.0m against $10.6m, with cost of $14.8m. The buyers are not identified. Item 13 reports no related-party transactions.",
+   "Reviewed external/events.md, external/letters.csv and external/nt.csv. They show no SEC comment letters, no late filings and no 10-K/A for FY2000.",
+   "Checked the Form 4 data. Officers and directors made no open-market trades. The Q1 FY2001 10-Q (to test cancellations and conversion of backlog) is not in the file set, because the filings end on 2000-12-22."
+  ],
+  "anomalies": [
+   {
+    "item": "Year-end AR of $23.1m, up 57% from Q3, after interim AR ran 26-32% below the prior year",
+    "explained": "partly",
+    "why": "Q4 revenue was 32.5% of the year and AR peaks seasonally. The level is only 5.5 days of sales, and AR grew 7.8% against revenue growth of 9.6%. The make-up of the balance (funds in transit, loans held for sale) is not disclosed, so only management's narrative explains the Q1-Q3 shortfall."
+   },
+   {
+    "item": "Q4 net income share (38.3%) exceeds Q4 revenue share (32.5%) in both FY1999 and FY2000",
+    "explained": "no",
+    "why": "Fixed-cost leverage is plausible, but only management's seasonality narrative supports it. There is no independent evidence on Q4 cost true-ups or cut-off. The backlog reconciliation shows the closing count is not inflated, but it says nothing about margin or cost allocation."
+   },
+   {
+    "item": "Land and lot sales up 80% to $19.0m at about a 22% margin",
+    "explained": "no",
+    "why": "Buyers are not identified and there is no independent evidence. Item 13 reports no related-party transactions, but that is management's own statement. The amount is about 1.2% of revenue and about 5.6% of operating income, so it is small."
+   },
+   {
+    "item": "Closings against backlog and orders, and Q4 closing pull-forward",
+    "explained": "yes",
+    "why": "Orders, backlog and closings reconcile exactly in FY1999 and FY2000, and Q4 share is stable at 32.5-32.6%. The roll-forward uses management-published figures, but these must reconcile across tables and filings. The independent evidence of cancellations in Q1 FY2001 is missing from the file set."
+   },
+   {
+    "item": "Incentives and concessions not quantified; mortgage-steering incentives",
+    "explained": "no",
+    "why": "Incentives are mentioned only generally and no amounts are disclosed. The FY2000 gross margin gain of 0.6 points is in line with the 5.1% price rise, but this rests on management's account."
+   },
+   {
+    "item": "Stepped-up margins and an EBIT-based uncapped bonus (pressure to pull revenue into Q4)",
+    "explained": "no",
+    "why": "There is no independent evidence either way. The incentive pressure exists, but no cut-off or revenue anomaly is visible in the reconcilable data."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "MD&A orders and backlog table: backlog 2,558 → 2,929, orders 8,228, closings 7,857, which reconcile. Land and lot sales $19,017k against $10,553k. Incentives 'sometimes' used."
+   },
+   {
+    "file": "FY2000.txt (Deloitte & Touche opinion)",
+    "kind": "independent",
+    "detail": "Unqualified opinion on the three years to 30 Sept 2000, with no mention of cut-off or revenue issues."
+   },
+   {
+    "file": "external/10q (1999-2000) and the program's quarterly table",
+    "kind": "management",
+    "detail": "Q4 revenue share 32.6% and 32.5%. Q4 net income share 37.7% and 38.3%. AR $14.7m at Q3 and $23.1m at Q4 FY2000."
+   },
+   {
+    "file": "external/events.md, external/letters.csv, external/nt.csv, external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no restatement, and no insider open-market trades."
+   }
+  ],
+  "innocent_explanation": "Beazer is a seasonal homebuilder that recognises revenue only at closing. Its Q4 share is steady at about 32.5%, and closings, backlog and orders reconcile exactly. The Q4 AR rise and the higher Q4 margin fit seasonal volume, fixed-cost leverage, and the timing of funds in transit and mortgage loans held for sale. Land sales are small opportunistic sales in a strong market."
+ }
+}

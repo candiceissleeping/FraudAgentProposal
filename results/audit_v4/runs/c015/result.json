@@ -1,0 +1,111 @@
+{
+ "id": "c015",
+ "version": 4,
+ "industry": "general",
+ "U": 7.5,
+ "n_anomalies": 12,
+ "n_triangle": 2,
+ "n_flags": 2,
+ "E": 0.7833,
+ "first_impression": 0.02,
+ "score": 0.4017,
+ "prob_model": 0.03,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H2": true,
+  "S6_H3": true,
+  "S6_H1": true,
+  "S6_H4": true,
+  "S6_H5": true,
+  "S6_H6": true,
+  "S7": true,
+  "S6_F2": true,
+  "S6_F1": true,
+  "S8": true
+ },
+ "n_calls": 16,
+ "cost_usd": 3.44,
+ "minutes_sum": 10.9,
+ "n_tool_calls": 129,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [
+  {
+   "flag": "sec_comments_on_revenue_or_estimates_two_or_more_rounds",
+   "found": "letters on Form 10-K (December 31, 2008)"
+  },
+  {
+   "flag": "insider_net_selling_6_months_before_T",
+   "found": "sales 17,742,449 USD, purchases 0 USD"
+  }
+ ],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "FY": 15,
+   "index.md": 2,
+   "letters.csv": 1,
+   "letters/": 1,
+   "10q/": 1,
+   "proxy/": 3
+  },
+  "S2": {},
+  "S3": {
+   "FY": 25,
+   "events.md": 1,
+   "index.md": 1
+  },
+  "S3Q": {
+   "events.md": 1,
+   "10q/": 10
+  },
+  "S4": {},
+  "S5": {
+   "FY": 1,
+   "proxy/": 1,
+   "letters/": 1
+  },
+  "S6_H2": {
+   "FY": 6
+  },
+  "S6_H3": {
+   "FY": 5,
+   "8k/": 2,
+   "10q/": 1
+  },
+  "S6_H1": {
+   "FY": 7,
+   "letters/": 1,
+   "10q/": 4
+  },
+  "S6_H4": {
+   "FY": 3
+  },
+  "S6_H5": {
+   "FY": 3,
+   "index.md": 1,
+   "letters/": 3
+  },
+  "S6_H6": {
+   "FY": 3
+  },
+  "S7": {},
+  "S6_F2": {
+   "FY": 4
+  },
+  "S6_F1": {
+   "FY": 6,
+   "letters/": 2
+  },
+  "S8": {
+   "form4": 1
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                                 FY2005     FY2006     FY2007     FY2008     FY2009\nrevenue                          14,057,400 16,454,100 15,221,700 14,972,500  8,086,500\ncost_of_sales                    11,340,500 13,199,700 11,917,300 11,736,900  6,483,400\noperating_income                        n/a        n/a        n/a        n/a        n/a\nnet_income                        1,133,200  1,496,000  1,227,300  1,017,900    111,900\ncash_flow_from_operations           986,800  1,852,700  2,055,400  1,304,900  1,373,300\naccounts_receivable                 582,200    665,000    570,000    698,700    554,700\nallowance_for_doubtful_accounts     145,200    169,000    193,400    178,300    167,600\ninventory                           495,500    693,700    628,300    658,100    632,100\ntotal_assets                     13,715,400 16,107,400 17,228,200 16,249,800 14,569,000\ntotal_debt                        6,254,900  7,280,000  7,875,800  7,484,800  6,072,800\nshareholders_equity               3,901,100  4,456,200  5,013,100  4,846,700  5,103,700\ndeferred_revenue                    410,400    477,500    539,400    470,800    547,200\ndso                                      15         15         14         17         25\ninventory_days                           16         19         19         20         36\ngross_margin                          0.193      0.198      0.217      0.216      0.198\noperating_margin                        n/a        n/a        n/a        n/a        n/a\nallowance_ratio                       0.249      0.254      0.339      0.255      0.302\ndebt_to_assets                        0.456      0.452      0.457      0.461      0.417\naccruals_to_assets                    0.011     -0.022     -0.048     -0.018     -0.087\nrevenue_growth                          n/a      0.170     -0.075     -0.016     -0.460\naccounts_receivable_growth              n/a      0.142     -0.143      0.226     -0.206\ninventory_growth                        n/a      0.400     -0.094      0.047     -0.040\nnet_income_growth                       n/a      0.320     -0.180     -0.171     -0.890\ncash_flow_from_operations_growth        n/a      0.877      0.109     -0.365      0.052\ntotal_assets_growth                     n/a      0.174      0.070     -0.057     -0.103\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                    revenue  net_income  accounts_receivable  inventory  cash_flow_from_operations\n2008Q1            3,938,400     292,300              750,400    705,400                    367,000\n2008Q2            4,112,500     313,500              827,700    892,100                    386,600\n2008Q3            4,004,900     299,000              791,100    938,100                    205,900\n2008Q4 (computed) 2,916,700     113,100              698,700    658,100                    345,400\n2009Q1            1,985,200      26,300              650,700    602,700                     90,800\n2009Q2            1,845,800      26,500              671,500    644,600                    319,200\n2009Q3            2,000,200      13,000              655,400    629,000                    454,000\n2009Q4 (computed) 2,255,300      46,100              554,700    632,100                    509,300\nFY2008 Q4 share of revenue: 0.195\nFY2008 Q4 share of net_income: 0.111\nFY2009 Q4 share of revenue: 0.279\nFY2009 Q4 share of net_income: 0.412\n\nF-score (Dechow et al. 2011, model 1; 1.00 = unconditional rate, above 1.85 'substantial risk'): 1.19 (rsst 0.019, ch_rec -0.009, ch_inv -0.002, soft 0.748, ch_cs -0.446, ch_roa -0.054, issue 1)\n\nM-score (Beneish 1999, eight variables; above -1.78 suggests manipulation): -2.86 (DSRI 1.47, GMI 1.09, AQI 0.96, SGI 0.54, DEPI 1.00, SGAI 1.38, LVGI 0.88, TATA -0.087)\n\nBenford first-digit test on 1084 numbers in the tables of the FY2009 annual report: MAD 0.0245 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}
