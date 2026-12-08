@@ -231,10 +231,18 @@ def _dir(pid):
     return d
 
 
-def run_b0(pid, run):
+def set_model(model):
+    """Pick the model for the `claude` command line (it reads ANTHROPIC_MODEL); return the tag used in file names."""
+    if not model:
+        return ""
+    os.environ["ANTHROPIC_MODEL"] = model
+    return "-" + re.sub(r"^claude-", "", model)
+
+
+def run_b0(pid, run, tag=""):
     d = _dir(pid)
     system = R7_SYSTEM + "\n\nReturn ONLY a JSON object matching this schema:\n" + json.dumps(RISK_SCHEMA["properties"])
-    return rp.call_model(system, packet(pid) + "\n\n" + RISK_TASK, f"{d}/B0_r{run}.json")
+    return rp.call_model(system, packet(pid) + "\n\n" + RISK_TASK, f"{d}/B0{tag}_r{run}.json")
 
 
 def run_a1(pid, run):
@@ -263,8 +271,9 @@ def quote_check(quote, text):
 
 
 def run(args):
+    tag = set_model(args.model)
     if args.arm == "B0":
-        res = run_b0(args.pid, args.run)
+        res = run_b0(args.pid, args.run, tag)
         print(json.dumps(res, indent=1, ensure_ascii=False))
     elif args.arm == "A1":
         res, found, secs = run_a1(args.pid, args.run)
@@ -274,6 +283,81 @@ def run(args):
         print(json.dumps(res, indent=1, ensure_ascii=False))
     else:
         sys.exit("arms implemented so far: B0, A1")
+
+
+def batch(args):
+    """Run B0 on all 28 filings in parallel."""
+    import concurrent.futures as cf
+    tag = set_model(args.model)
+    pids = [row[0] for row in r7._pairs()]
+    with cf.ThreadPoolExecutor(args.workers) as ex:
+        futs = {ex.submit(run_b0, pid, args.run, tag): pid for pid in pids}
+        for fut in cf.as_completed(futs):
+            try:
+                print(futs[fut], fut.result().get("risk_score"), flush=True)
+            except Exception as e:  # one filing failing should not stop the rest
+                print(futs[fut], "failed", repr(e)[:200], flush=True)
+
+
+def _auc(scores):
+    """AUC over all problem x control combinations, with the count of combinations ordered the wrong way."""
+    t = [v for k, v in scores.items() if k.endswith("T")]
+    c = [v for k, v in scores.items() if k.endswith("C")]
+    wins = sum((a > b) + 0.5 * (a == b) for a in t for b in c)
+    wrong = sum(a < b for a in t for b in c)
+    ties = sum(a == b for a in t for b in c)
+    return wins / (len(t) * len(c)), wrong, ties
+
+
+def evaluate(args):
+    """Compare B0 scores for one model with round 7's baseline B."""
+    import csv
+    import random
+    tag = "-" + re.sub(r"^claude-", "", args.model) if args.model else ""
+    names = {row[0]: row[1] for row in r7._pairs()}
+    old = {r["pid"]: r for r in csv.DictReader(open("results/round7/llm_risk_scores_claude_agent.csv"))}
+    rows, new, cost, models = [], {}, 0.0, set()
+    for pid in sorted(names):
+        f = f"{RUNS}/{pid}/B0{tag}_r{args.run}.json"
+        if not os.path.exists(f):
+            continue
+        rec = json.load(open(f))
+        res = rec["parsed"]
+        new[pid] = int(res["risk_score"])
+        cost += rec.get("cost_usd") or 0
+        models.update(rec.get("models") or [])
+        rows.append({"pid": pid, "company": names[pid], "group": "problem" if pid.endswith("T") else "control",
+                     "score": new[pid], "round7_score": int(old[pid]["risk_score"]),
+                     "recognised": res.get("recognised_company"), "knows_later_problems": res.get("knows_later_problems"),
+                     "reasons": " | ".join(res.get("main_reasons", []))})
+    oldsc = {p: int(old[p]["risk_score"]) for p in new}
+    a_new, w_new, t_new = _auc(new)
+    a_old, w_old, t_old = _auc(oldsc)
+    rng = random.Random(1)
+    pairs = sorted({p[:3] for p in new if p[:3] + "T" in new and p[:3] + "C" in new})
+    boots = []
+    for _ in range(5000):
+        smp = [rng.choice(pairs) for _ in pairs]
+        sub = {}
+        for i, p in enumerate(smp):
+            sub[f"{i}T"], sub[f"{i}C"] = new[p + "T"], new[p + "C"]
+        boots.append(_auc(sub)[0])
+    boots.sort()
+    pw = [(new[p + "T"] > new[p + "C"]) - (new[p + "T"] < new[p + "C"]) for p in pairs]
+    out = f"results/round8/b0{tag}_r{args.run}"
+    with open(out + ".csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    known = {p: v for p, v in new.items() if [r for r in rows if r["pid"] == p][0]["knows_later_problems"]}
+    print(f"filings scored: {len(new)}; models reported: {sorted(models)}; cost ${cost:.2f}")
+    print(f"AUC {a_new:.3f} (95% bootstrap over pairs {boots[125]:.2f}-{boots[4874]:.2f}); "
+          f"wrong-way combinations {w_new} of {len(pairs) ** 2}, ties {t_new}")
+    print(f"matched pairs won/tied/lost: {pw.count(1)}/{pw.count(0)}/{pw.count(-1)}")
+    print(f"round 7 baseline B on the same filings: AUC {a_old:.3f}; wrong-way {w_old}, ties {t_old}")
+    print(f"model says it knows of later problems: problem firms {sum(1 for p in known if p.endswith('T'))}, "
+          f"controls {sum(1 for p in known if p.endswith('C'))}")
+    print(f"written: {out}.csv")
 
 
 def show(args):
@@ -297,7 +381,17 @@ def main():
     p.add_argument("arm")
     p.add_argument("pid")
     p.add_argument("--run", type=int, default=1)
+    p.add_argument("--model", default="")
     p.set_defaults(func=run)
+    p = sub.add_parser("batch")
+    p.add_argument("--run", type=int, default=1)
+    p.add_argument("--model", default="")
+    p.add_argument("--workers", type=int, default=4)
+    p.set_defaults(func=batch)
+    p = sub.add_parser("eval")
+    p.add_argument("--run", type=int, default=1)
+    p.add_argument("--model", default="")
+    p.set_defaults(func=evaluate)
     p = sub.add_parser("show")
     p.add_argument("pid")
     p.set_defaults(func=show)
