@@ -2,90 +2,25 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>分步審計 Agent 流程</title>
 <style>
   body { font-family: "WenQuanYi Zen Hei", "Noto Sans CJK TC", sans-serif; margin: 0; background: #fff; color: #1f2328; }
-  .page { width: 920px; padding: 28px 32px 32px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { font-size: 13px; color: #57606a; margin-bottom: 14px; }
-  .legend { display: flex; gap: 18px; font-size: 13px; margin-bottom: 18px; flex-wrap: wrap; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
-  .read  { background: #ddf4ff; border: 2px solid #0969da; }
-  .noread{ background: #f6f8fa; border: 2px solid #8c959f; }
-  .code  { background: #dafbe1; border: 2px solid #1a7f37; }
-  .flow { display: flex; flex-direction: column; align-items: center; }
-  .box { width: 700px; border-radius: 8px; padding: 9px 14px; box-sizing: border-box; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .name { font-weight: bold; font-size: 15px; }
-  .tag { font-size: 12px; color: #57606a; white-space: nowrap; }
-  .desc { font-size: 13px; margin-top: 3px; }
-  .chk { font-size: 12px; color: #9a6700; margin-top: 3px; }
-  .arrow { font-size: 18px; color: #57606a; line-height: 22px; height: 22px; }
-  .loop { width: 740px; border: 2px dashed #bf8700; border-radius: 10px; padding: 26px 18px 12px; position: relative;
-          display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
-  .loop-label { position: absolute; top: 4px; left: 14px; font-size: 12px; color: #9a6700; font-weight: bold; }
-  .fan { display: flex; gap: 8px; margin-top: 7px; }
-  .h { width: 100px; text-align: center; border-radius: 6px; padding: 5px 2px; font-size: 12px; box-sizing: border-box; }
-  .back { font-size: 12px; color: #9a6700; margin: 4px 0 0; }
-  .out { width: 700px; text-align: center; font-weight: bold; border: 2px solid #1f2328; border-radius: 20px;
-         padding: 8px; box-sizing: border-box; font-size: 15px; }
-  .note { margin-top: 18px; font-size: 12.5px; color: #57606a; line-height: 1.6; border-top: 1px solid #d0d7de; padding-top: 10px; }
+  .page { width: 760px; padding: 24px 28px; }
+  .root { font-weight: bold; font-size: 17px; margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { padding: 7px 10px; border-bottom: 1px solid #eaeef2; vertical-align: middle; }
+  td.s { font-weight: bold; white-space: nowrap; width: 230px; border-left: 3px solid #0969da; }
+  td.c { white-space: nowrap; width: 230px; border-left: 3px solid #1a7f37; color: #1a7f37; }
+  td.n { color: #57606a; }
+  .r { color: #0969da; } .x { color: #8c959f; }
 </style></head><body><div class="page">
-<h1>分步審計 Agent：每家公司的流程</h1>
-<div class="sub">程式依序呼叫模型 8 個步驟，每一步是獨立的一次呼叫；前面步驟的結果以筆記交給後面的步驟。</div>
-<div class="legend">
-  <span><i class="sw read"></i>模型呼叫，可讀五年年報</span>
-  <span><i class="sw noread"></i>模型呼叫，不給年報</span>
-  <span><i class="sw code"></i>程式計算，不是模型</span>
-  <span style="color:#9a6700">黃字：程式檢查，不合格就附原因重答一次</span>
-</div>
-<div class="flow">
-  <div class="box read"><div class="row"><span class="name">S1 了解公司</span><span class="tag">AS 2110.07–.40</span></div>
-    <div class="desc">收入來源與認列、客戶、債務條款、併購、需判斷的估計、目標；會計師、查核意見、內控缺失、主管更換、訴訟</div>
-    <div class="chk">檢查：15 個欄位都不能空；會計師至少 3 年</div></div>
-  <div class="arrow">▼</div>
-  <div class="box noread"><div class="row"><span class="name">S2 寫預期</span><span class="tag">AS 2110.48</span></div>
-    <div class="desc">只看 S1 的結果、看不到數字；寫出數字之間「應該」是什麼關係與理由</div>
-    <div class="chk">檢查：至少 4 條預期</div></div>
-  <div class="arrow">▼</div>
-  <div class="box read"><div class="row"><span class="name">S3 抽數字</span><span class="tag">AS 2110.46</span></div>
-    <div class="desc">每年從當年度年報抽 17 個科目（千美元）、部門收入、後來被改過的前一年數字；找不到填空值</div>
-    <div class="chk">檢查：至少 3 年有營收、淨利、總資產</div></div>
-  <div class="arrow">▼</div>
-  <div class="box code"><div class="row"><span class="name">程式算比率表</span><span class="tag">不是模型</span></div>
-    <div class="desc">應收帳款天數、存貨天數、毛利率、營業利益率、應計項目、準備比率、負債比、各科目年成長率</div></div>
-  <div class="arrow">▼</div>
-  <div class="box noread"><div class="row"><span class="name">S4 比對預期</span><span class="tag">AS 2110.46–.48</span></div>
-    <div class="desc">逐條比對預期和比率表，列出所有不符預期的結果（收入優先）</div>
-    <div class="chk">檢查：要有比對結果</div></div>
-  <div class="arrow">▼</div>
-  <div class="box read"><div class="row"><span class="name">S5 舞弊腦力激盪與風險因子</span><span class="tag">AS 2110.52、.65–.69</span></div>
-    <div class="desc">壓力／機會／合理化，引原文；寫 4–6 個舞弊假設，各寫「成立時會看到什麼、不成立時會看到什麼」</div>
-    <div class="chk">檢查：必須涵蓋 收入（或寫理由）、估計、異常交易、揭露 四類</div></div>
-  <div class="arrow">▼</div>
-  <div class="loop"><div class="loop-label">查證與修正</div>
-    <div class="box read" style="width:690px"><div class="row"><span class="name">S6 查證假設（每個假設各一次呼叫，3 個並行）</span><span class="tag">AS 2401.54、.64、.66–.67</span></div>
-      <div class="fan">
-        <div class="h read">H1 收入<br>拆細分析</div><div class="h read">H2 估計<br>跨年回顧</div>
-        <div class="h read">H3 異常交易<br>經濟實質</div><div class="h read">H4 揭露<br>應有未有</div>
-        <div class="h read">H5…H6<br>其他科目</div><div class="h read" style="border-style:dashed">F1、F2<br>S7 要求的補查</div>
-      </div>
-      <div class="desc">每個假設判定：有證據支持／沒有證據支持／無法判斷</div>
-      <div class="chk">檢查：判定必須是三者之一，並寫出做了哪些檢查</div></div>
-    <div class="arrow">▼</div>
-    <div class="box noread" style="width:690px"><div class="row"><span class="name">S7 修正</span><span class="tag">AS 2110.74</span></div>
-      <div class="desc">看所有結果：有沒有矛盾、有沒有還沒查到的異常</div>
-      <div class="chk">檢查：補查假設最多 2 個</div></div>
-    <div class="back">↺ 若 S7 提出補查假設（F1、F2），程式把它們送回 S6 查證，再往下走</div>
-  </div>
-  <div class="arrow">▼</div>
-  <div class="box read"><div class="row"><span class="name">S8 整體評估</span><span class="tag">AS 2810.05–.09、AS 2401.11</span></div>
-    <div class="desc">讀管理階層對異常的解釋，判斷是否具體、和數字一致；考慮無辜的解釋；權衡後給機率</div>
-    <div class="chk">檢查：機率在 0 到 1 之間，且至少讀過一次年報（第 2 版加上）</div></div>
-  <div class="arrow">▼</div>
-  <div class="out">輸出：紅旗、理由、第 T 年財報被做假的機率（和其他做法同一格式）</div>
-</div>
-<div class="note">
-每家約 16 次模型呼叫、2.8–2.9 美元、7–8 分鐘（c004、c011 兩家的實測）。工具只有讀檔、搜尋、python，和最簡 agent 相同；離線，不能上網。<br>
-做不到、所以沒有的準則步驟：詢問管理階層、測試會計分錄、函證、盤點、讀委託書、和同業比較。<br>
-程式：experiment/fraudus/audit_agent.py
-</div>
+<div class="root">程式（Python）依序呼叫</div>
+<table>
+<tr><td class="s">S1 了解公司</td><td class="n"><span class="r">讀五年年報</span></td></tr>
+<tr><td class="s">S2 寫預期</td><td class="n"><span class="x">不給年報</span>，只給 S1 的結果</td></tr>
+<tr><td class="s">S3 抽數字</td><td class="n"><span class="r">讀五年年報</span></td></tr>
+<tr><td class="c">（程式算比率表）</td><td class="n">不是模型</td></tr>
+<tr><td class="s">S4 比對預期</td><td class="n"><span class="x">不給年報</span>，只給預期和比率表</td></tr>
+<tr><td class="s">S5 舞弊假設與風險因子</td><td class="n"><span class="r">讀五年年報</span></td></tr>
+<tr><td class="s">S6 查證假設</td><td class="n"><span class="r">讀五年年報</span>；每個假設各一次呼叫，最多 6 個，3 個並行</td></tr>
+<tr><td class="s">S7 修正</td><td class="n"><span class="x">不給年報</span>；可要求補查最多 2 個 → 再跑 S6</td></tr>
+<tr><td class="s">S8 整體評估、給機率</td><td class="n"><span class="r">讀五年年報</span>（必須至少讀一次）</td></tr>
+</table>
 </div></body></html>
