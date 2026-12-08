@@ -84,3 +84,16 @@ the headlines (Y found, P related but not the specific point, N not found); the 
 | Policy, regulation and court cases | 8 | 2 | 4 |
 | Competitors and peers | 3 | 0 | 6 |
 | Industry, technology and supply chain | 2 | 1 | 10 |
+
+### Extended to every question whose primary source is not in the call
+
+`news_check.csv` now also covers the questions labelled P (company's earlier disclosures) and A (standing question
+or analyst's own view). For P and A the window runs up to 21:00 UTC on the call day, so it includes the newswire
+flashes of that afternoon's earnings release; for E it ends the day before the call. No peer-company news was used.
+
+| Primary source | Found | Related only | Not found |
+|---|---|---|---|
+| P company's earlier disclosures (33) | 8 | 11 | 14 |
+| E outside the company (50) | 26 | 4 | 20 |
+| A standing question or analyst's own view (37) | 7 | 9 | 21 |
+| Total (120) | 41 | 24 | 55 |
