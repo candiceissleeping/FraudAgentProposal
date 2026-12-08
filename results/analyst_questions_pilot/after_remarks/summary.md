@@ -91,3 +91,11 @@ Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 | L1R3 prepared remarks only, repeat run | 6 | 8 | 5 | 8 | 1 | 6 | 8 | 8 | 5 | 55 |
 | L1R4 prepared remarks only, repeat run | 7 | 6 | 5 | 9 | 4 | 6 | 9 | 8 | 7 | 61 |
 | L1R5 prepared remarks only, repeat run | 8 | 8 | 5 | 6 | 3 | 5 | 8 | 9 | 8 | 60 |
+
+## Questions never matched at the specific level
+
+23 of the 101 questions had no specific match in any of 11 runs (five remarks-only runs and one run each of six
+other methods). `never_hit_classification.csv` gives one reader's unverified label for each:
+1 = follows up on earlier answers in the same Q&A (7), 2 = the facts were in the remarks or press release but the
+angle was narrow (5), 3 = prompted by an event outside the call (7), 4 = the analyst's own thesis or an investor
+objection (4). Ten of the 23 refer back to earlier parts of the Q&A in their wording.
