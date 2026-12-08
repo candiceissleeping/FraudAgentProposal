@@ -178,6 +178,72 @@
     "basis": "ASC 450-20-50-3 through 50-5",
     "evidence": "Note 10 says \"In each case, there is a reasonable possibility that a loss may be incurred\" and that the loss or range \"cannot... be reasonably estimated.\" It adds that an unfavorable outcome could be material to a quarter or year."
    }
+  ],
+  "NAME": [
+   {
+    "rank": 1,
+    "location": "MD&A - Results of Operations - Net Sales",
+    "issue": "Quantify drivers of sales changes",
+    "comment": "You attribute the increase in net sales to comparable sales growth and new warehouses, and cite shopping frequency, average ticket, gasoline prices and foreign currency. Where you describe two or more factors contributing to a material change, please quantify each factor, including offsetting ones. Tell us what consideration you gave to quantifying the effects of changes in price, volume and mix.",
+    "basis": "Item 303(b) of Regulation S-K; SEC Release No. 33-8350",
+    "evidence": "Costco's MD&A describes sales drivers in general terms with limited quantification. The staff often raises this with retailers."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A - Gross Margin",
+    "issue": "Quantify gross margin factors",
+    "comment": "You discuss changes in gross margin percentage by reference to core merchandise categories, warehouse ancillary and other businesses, LIFO and the 2% reward. Please revise to explain more fully the underlying reasons for changes in each component, such as pricing, mix, inflation and supply chain costs, and quantify them where material. Explain also why you present gross margin excluding the impact of gasoline price changes.",
+    "basis": "Item 303(b)(2) of Regulation S-K",
+    "evidence": "Costco's gross margin discussion gives basis-point attributions with little explanation of the causes behind them."
+   },
+   {
+    "rank": 3,
+    "location": "Notes to Financial Statements - Segment Reporting",
+    "issue": "Operating segments and aggregation",
+    "comment": "You report three segments: United States, Canada and Other International. Please tell us how you identified your operating segments, who your CODM is and what information the CODM regularly reviews. Tell us whether operating segments have been aggregated, in particular within Other International, and if so how you concluded that they share similar economic characteristics and meet the other aggregation criteria.",
+    "basis": "ASC 280-10-50-1 through 50-11; ASC 280-10-50-21",
+    "evidence": "Other International combines several diverse countries. Segment identification and aggregation is a frequent staff topic ahead of adoption of ASU 2023-07."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A - Comparable Sales and Key Metrics",
+    "issue": "Adjusted comparable sales and e-commerce metrics",
+    "comment": "You present comparable sales excluding the impact of changes in foreign currency and gasoline prices, and e-commerce comparable sales. Please disclose clearly how these metrics are calculated, including any changes in methodology between periods and the reasons management considers them useful. Also explain which sales are included in e-commerce, such as third-party delivery, and whether this has changed.",
+    "basis": "SEC Release No. 33-10751 (Guidance on MD&A key performance indicators and metrics)",
+    "evidence": "Costco reports adjusted comparable sales, and its definition of e-commerce sales has changed over time."
+   },
+   {
+    "rank": 5,
+    "location": "Notes - Revenue Recognition / Disaggregation of Revenue",
+    "issue": "Disaggregated revenue and e-commerce",
+    "comment": "You disaggregate net sales into Foods and Sundries, Non-Foods, Fresh Foods, and Warehouse Ancillary and Other Businesses. Please tell us how you considered further disaggregation, for example separately presenting gasoline, e-commerce and other businesses, given your discussion of these elsewhere in the filing and in earnings calls. Tell us the amount of gasoline and e-commerce sales for each period presented.",
+    "basis": "ASC 606-10-50-5 and 55-89 through 55-91; ASC 280-10-50-40",
+    "evidence": "Gasoline and e-commerce are discussed in MD&A and on earnings calls but are not separately presented in the notes."
+   },
+   {
+    "rank": 6,
+    "location": "MD&A - Membership Fees",
+    "issue": "Membership metrics and fee increase",
+    "comment": "Please expand your discussion of membership fee revenue to quantify the effect of new member sign-ups, upgrades to Executive membership, renewal rates and the fee increase effective September 2024. Describe how renewal rates are calculated. Discuss any known trends, including the expected timing of the fee increase's effect on revenue given deferred recognition over the membership term.",
+    "basis": "Item 303(a) and 303(b)(2)(ii) of Regulation S-K",
+    "evidence": "Costco announced a membership fee increase effective September 2024, and membership fees account for a large share of operating income."
+   },
+   {
+    "rank": 7,
+    "location": "MD&A - Liquidity and Capital Resources",
+    "issue": "Cash flow analysis and cash requirements",
+    "comment": "Your discussion of operating cash flows largely repeats items shown in the statement of cash flows. Please revise to analyse the underlying drivers of material changes, including working capital components such as merchandise inventories and accounts payable. Also discuss the effect of the special dividend on liquidity, and your material cash requirements from known contractual obligations.",
+    "basis": "Item 303(b)(1) of Regulation S-K; SEC Release No. 33-8350",
+    "evidence": "Costco paid a $15 per share special dividend in fiscal 2024, and its liquidity discussion is brief."
+   },
+   {
+    "rank": 8,
+    "location": "Notes - Merchandise Inventories",
+    "issue": "LIFO and inventory shrink estimates",
+    "comment": "Please tell us and disclose the amount of the LIFO reserve at each balance sheet date and the effect of LIFO on results for each period presented. Also explain how you estimate inventory shrinkage between physical counts and whether changes in these estimates were material to gross margin in any period.",
+    "basis": "Rule 5-02.6(c) of Regulation S-X; ASC 330",
+    "evidence": "Costco values U.S. inventories on a LIFO basis and refers to LIFO effects in its gross margin discussion."
+   }
   ]
  },
  "judged": {
@@ -276,11 +342,51 @@
      ]
     }
    ]
+  },
+  "NAME": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 6,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": []
+    },
+    {
+     "actual": 3,
+     "predicted": []
+    },
+    {
+     "actual": 4,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 5,
+     "predicted": [
+      {
+       "rank": 5,
+       "level": 1
+      }
+     ]
+    }
+   ]
   }
  },
  "library": {
   "tenk_parts": 9,
   "precedent_letters": 464
  },
- "agent_tool_calls": 16
+ "agent_tool_calls": 16,
+ "actual": "Membership, page 6\n1.     You disclose your membership renewal rate is a trailing calculation that\ncaptures\n       renewals during the period seven to eighteen months prior to the\nreporting date. Please\n       further describe your renewal rate calculation to us, including why you\nuse this time\n       period.\n2.     Please revise to clarify whether the membership figures in the table are\nas of a point in\n       time or for a period of time.\n3.     You state membership counts include active memberships as well as\nmemberships\n       that have not renewed within the 12 months prior to the reporting date.\nPlease tell us\n       your basis for including memberships that have not renewed within the 12\nmonths\n       prior to the reporting date.\n March 19, 2025\nPage 2\nManagement's Discussion and Analysis of Financial Conditions and Results of\nOperations\nResults of Operations, page 25\n4.     Please revise to quantify factors to which changes are attributed. For\nexample, you\n       state the increase in net sales was attributable to an increase in\ncomparable sales and\n       the opening of new warehouses, partially offset by one less week of\nsales. As another\n       example, you cite wage increases as impacting SG&A expenses. Please also\nrevise to\n       quantify impacts of changes in price and volume on revenue. Refer to\nItem 303(b)(2)\n       of Regulation S-K.\nNotes to Consolidated Financial Statements\nNote 1 - Summary of Significant Accounting Policies\nRevenue Recognition, page 46\n5.     We note your disclosure that you derive a portion of your revenue from\nCitibank,\n       including a royalty on purchases made on the co-branded card outside of\nCostco.\n       Please tell us the amounts of revenue you recognized from Citibank,\nincluding such\n       royalties, in each of the last three fiscal years and latest interim\nperiod. Please also tell\n       us the nature and extent of any direct costs associated with this\nrevenue. Finally,\n       please tell us how you categorize this revenue in your table of\ndisaggregated revenue\n       in Note 11 on page 62."
 }
