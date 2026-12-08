@@ -6,7 +6,7 @@ only when they are not such a heading.
 """
 import re
 
-NUMBERED = re.compile(r"^\s*(\d{1,2})\.\s+(\S.*)$")
+NUMBERED = re.compile(r"^\s*(\d{1,2})\.(?:\s+(\S.*))?$")  # the text may start on the next line
 HEADING = re.compile(r",\s*pages?\s+[\dA-Za-z-]+\s*$")  # "12. Income Taxes, page 81"
 CLOSING = re.compile(r"(?i)we remind you|in closing|please contact|you may contact")
 
@@ -19,11 +19,11 @@ def split_comments(text):
         if m and not HEADING.search(line):
             n = int(m.group(1))
             if n == len(comments) + 1:
-                comments.append([m.group(2).strip()])
+                comments.append([(m.group(2) or "").strip()])
                 cur = comments[-1]
                 continue
             if n == len(comments) and len(comments[-1]) == 1 and not re.search(r"[.?:]$", comments[-1][0]):
-                comments[-1] = [m.group(2).strip()]  # the earlier line with this number was a one-line heading
+                comments[-1] = [(m.group(2) or "").strip()]  # the earlier line with this number was a one-line heading
                 cur = comments[-1]
                 continue
         if cur is not None:
@@ -31,7 +31,7 @@ def split_comments(text):
                 break
             if line.strip():
                 cur.append(line.strip())
-    return [" ".join(c) for c in comments]
+    return [" ".join(c).strip() for c in comments]
 
 
 def count_comments(text):

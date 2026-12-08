@@ -42,6 +42,10 @@ class SplitCommentsTest(unittest.TestCase):
         text = "1.     Please revise.\n2. Acquisitions\n2.     Please tell us the purchase price.\n3.     Please explain.\n"
         self.assertEqual([c[:6] for c in split_comments(text)], ["Please", "Please", "Please"])
 
+    def test_number_alone_on_its_line(self):
+        text = "1.\n       You disclose resources. Please revise.\n2.     We note the wells drilled.\n"
+        self.assertEqual(split_comments(text), ["You disclose resources. Please revise.", "We note the wells drilled."])
+
     def test_no_numbered_comments(self):
         self.assertEqual(count_comments("We have completed our review of your filing.\n"), 0)
 
