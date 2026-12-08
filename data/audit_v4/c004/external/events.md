@@ -1,6 +1,6 @@
 # External evidence time line: c004
 
-Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date of the fiscal-year 10-K). Built by a program from EDGAR, no model. Amendments and anything filed after T are left out.
+Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date of the fiscal-year 10-K). Built by a program from EDGAR, no model. Anything filed after T is left out; amendments filed on or before T are included.
 
 ## Events
 
@@ -23,6 +23,7 @@ Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date
 - 2006-07-13  8-K item 2.02 (results of operations and financial condition): Results of Operations and Financial Condition On July 13, 2006, Trinity Capital Corporation issued a press release announcing its financial results for the fiscal quarter ended June 30, 2006. A copy of the press release is furnished as Exhi...
 - 2006-07-13  CORRESP (company to SEC) refers to Form 10-K (December 31, 2005); keyword counts: none
 - 2006-07-13  UPLOAD (SEC to company) refers to Form 10-K (December 31, 2005); closing letter; keyword counts: none
+- 2006-07-25  10-K/A filed (period 2005-12-31)
 - 2006-08-09  10-Q filed (period 2006-06-30)
 - 2006-09-25  8-K item 8.01 (other events): Other Events On September 21, 2006, the Company announced a repurchase plan which will allow the Company to repurchase up to a total of $4.0 million in outstanding shares of the Company’s common stock. Any shares repurchased will be convert...
 - 2006-10-11  8-K item 2.02 (results of operations and financial condition): Results of Operations and Financial Condition On October 11, 2006, Trinity Capital Corporation issued a press release announcing its financial results for the fiscal quarter ended September 30, 2006. A copy of the press release is furnished...
@@ -54,6 +55,7 @@ Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date
 - 2008-06-20  8-K item 8.01 (other events): Other Information On June 20, 2008, the Company issued a press release announcing that its Board of Directors declared a semi-annual dividend of $0.40 per share to be paid to shareholders of record as of June 30, 2008 and payable on July 11...
 - 2008-07-18  8-K item 2.02 (results of operations and financial condition): Results of Operations and Financial Condition | On July 18, 2008, Trinity Capital Corporation issued a press release announcing its preliminary unaudited financial results for the fiscal quarter and six months ended June 30, 2008. A copy of...
 - 2008-07-18  8-K item 8.01 (other events): Other Events On July 18, 2008, Trinity Capital Corporation issued a newsletter to shareholders, communicating certain aspects of financial results and operations. A copy of the newsletter is furnished as Exhibit 20.1 to this report. In addi...
+- 2008-07-21  8-K item 8.01 (other events (amendment)): Other Events On July 21, 2008, Trinity Capital Corporation issued a revised newsletter to shareholders, communicating certain aspects of financial results and operations. This was a revision to a newsletter originally issued on July 18, 200...
 - 2008-08-12  NT 10-Q (late filing, period 2008-06-30): Trinity Capital Corporation ("TCC") requires additional time to prepare and finalize its financial results for the second quarter of 2008. TCC expects to file its Quarterly Report on Form 10-Q for the quarter ended June 30, 2008, no later than the fifth calendar day following the prescribed due date
 - 2008-08-15  10-Q filed (period 2008-06-30)
 - 2008-10-17  8-K item 2.02 (results of operations and financial condition): Results of Operations and Financial Condition | On October 17, 2008, Trinity Capital Corporation issued a press release announcing its preliminary unaudited financial results for the fiscal quarter and nine months ended September 30, 2008. ...
@@ -70,6 +72,7 @@ Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date
 - 2009-03-30  UPLOAD (SEC to company) refers to Form 10-K (December 31, 2008); keyword counts: internal_control 1
 - 2009-04-09  CORRESP (company to SEC) refers to Form 10-K (December 31, 2008); keyword counts: internal_control 1
 - 2009-04-10  DEF 14A filed (period 2009-04-10)
+- 2009-04-13  10-K/A filed (period 2008-12-31)
 - 2009-04-23  UPLOAD (SEC to company) refers to Form 10-K (December 31, 2008); closing letter; keyword counts: none
 - 2009-04-27  8-K item 2.02 (results of operations and financial condition): Results of Operations and Financial Condition | On April 27, 2009, Trinity Capital Corporation issued a press release announcing its preliminary unaudited financial results for the fiscal quarter ended March 31, 2009. A copy of the press re...
 - 2009-05-11  10-Q filed (period 2009-03-31)
@@ -86,6 +89,7 @@ Fiscal year 2010. Window: filings from 2006-01-01 to T = 2011-03-10 (filing date
 - 2010-05-10  10-Q filed (period 2010-03-31)
 - 2010-05-28  8-K item 8.01 (other events): Other Events The Company issued a press release announcing the results of its annual meeting of shareholders as well as comments made by management at the annual meeting. The press release is attached hereto as Exhibit 99.1. The presentatio...
 - 2010-06-24  8-K item 8.01 (other events): Other Events On June 22, 2010, the Company's Board of Directors voted to not pay a semi-annual dividend for the first six months of 2010. On June 24, 2010, the Company sent a letter to its shareholders stating the reasons for the decision n...
+- 2010-08-09  10-K/A filed (period 2009-12-31)
 - 2010-08-10  NT 10-Q (late filing, period 2010-06-30): The Office of the Comptroller of the Currency, the primary regulator for Trinity Capital Corporation's ("Trinity") banking subsidiary, Los Alamos National Bank (the "Bank"), is currently completing a regularly scheduled annual examination of the Bank. Due to the management time required by the exami...
 - 2010-08-16  10-Q filed (period 2010-06-30)
 - 2010-11-09  10-Q filed (period 2010-09-30)

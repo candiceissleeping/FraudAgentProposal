@@ -79,7 +79,8 @@ CONTEXT = (
     "the date its fiscal-{t} annual report was filed:\n"
     "- {tenk}: the annual reports (SEC Form 10-K) for fiscal years {y0} to {t}. {marks}.\n"
     "- external/: filings other than the annual reports, collected by a program: external/events.md (a time line "
-    "of all of them, read it first), external/10q/ (quarterly reports, Form 10-Q), external/8k/ (current reports, "
+    "of all of them, read it first), external/10q/ (quarterly reports, Form 10-Q; '_amended' marks an amendment), "
+    "external/amend/ (amended annual reports, Form 10-K/A, if any), external/8k/ (current reports, "
     "Form 8-K, with press releases), external/nt/ (notifications of late filing), external/proxy/ (proxy "
     "statements, DEF 14A), external/letters/ (SEC staff comment letters and the company's responses), "
     "external/form4.csv and external/form4_quarterly.csv (trades by officers and directors), and the tables "
@@ -524,7 +525,12 @@ def benford(text):
     return mad, n, band
 
 
-def candidate_flags(ext, T):
+REGULATOR = re.compile(r"Comptroller|\bOCC\b|FDIC|Federal Deposit|Federal Reserve|Office of Thrift|\bOTS\b|"
+                       r"\bSEC\b|Securities and Exchange Commission|Department of Justice|regulator|"
+                       r"(state|division of) (banking|financial)|Commissioner|Attorney General")
+
+
+def candidate_flags(ext, T, t):
     """Flags found by the program in the filings other than the annual reports (design 7.2)."""
     t0 = (dt.date.fromisoformat(T) - dt.timedelta(days=365)).isoformat()
     t6 = (dt.date.fromisoformat(T) - dt.timedelta(days=183)).isoformat()
@@ -540,12 +546,18 @@ def candidate_flags(ext, T):
                      r"understanding|wells notice|formal (order of )?investigation|subpoena")
     hits = []
     for p in sorted(glob.glob(f"{ext}/8k/*.txt") + glob.glob(f"{ext}/nt/*.txt")):
-        m = reg.search(open(p, encoding="utf-8").read())
-        if m:
-            hits.append(f"{os.path.relpath(p, ext)} ('{m[0]}')")
+        text = re.sub(r"\s+", " ", open(p, encoding="utf-8").read())
+        for sent in re.split(r"(?<=[.;])\s", text):           # the action and a regulator in the same sentence
+            m = reg.search(sent)
+            if m and REGULATOR.search(sent):
+                hits.append(f"{os.path.relpath(p, ext)} ('{m[0]}')")
+                break
     if hits:
         out.append({"flag": "regulatory_or_enforcement_action", "found": "; ".join(hits[:6])})
-    letters = rd("letters.csv")
+    def ref_year(r):                                     # fiscal year of the filing a letter is about
+        y = re.findall(r"(\d{4})\)", r["refers_to"] or "")
+        return int(y[-1]) if y else int(r["filed"][:4]) - 1
+    letters = [r for r in rd("letters.csv") if ref_year(r) >= t - 2]      # recent letters only
     threads = Counter(r["refers_to"] for r in letters if r["form"] == "UPLOAD")
     acct = [r for r in letters if r["form"] == "UPLOAD" and threads[r["refers_to"]] >= 2 and
             any(int(r[k]) > 0 for k in ("revenue", "loans_allowance", "estimates_impairment"))]
@@ -758,7 +770,7 @@ class Case:
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         json.dump(rec, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         self.steps.append(rec)
-        print(f"  {name}: {'ok' if rec['ok'] else 'FAILED'}  cost {sum(c['cost_usd'] or 0 for c in rec['calls']):.2f}"
+        print(f"  {self.id} {name}: {'ok' if rec['ok'] else 'FAILED'}  cost {sum(c['cost_usd'] or 0 for c in rec['calls']):.2f}"
               f"  tools {sum(c['n_tool_calls'] for c in rec['calls'])}", flush=True)
         return js if isinstance(js, dict) else {}
 
@@ -824,7 +836,7 @@ class Case:
                                             revenue_rebuttal=s5.get("revenue_rebuttal"), tests=tests))
         further = [h for h in (s7.get("further_hypotheses") or []) if isinstance(h, dict)][:MAX_FURTHER]
         tests += self.test(further, base)
-        flags = candidate_flags(self.ext, self.T)
+        flags = candidate_flags(self.ext, self.T, self.t)
         self.res["candidate_flags"] = flags
         ftext = "\n".join(f"- {f['flag']}: {f['found']}" for f in flags) or "(none found by the program)"
         s8 = self.call("S8", S8.format(flags=ftext), S8_KEYS, True,
@@ -881,17 +893,49 @@ def run(case, tenk_dir):
     return rec
 
 
+def batch(ids, tenk_dir, workers=2):
+    """Several cases at once; a case already finished (result.json) is skipped, an unfinished one resumes."""
+    todo = [c for c in ids if not os.path.exists(f"{OUT}/{c}/result.json")]
+    def one(c):
+        os.makedirs(f"{OUT}/{c}", exist_ok=True)
+        try:
+            r = run(c, tenk_dir)
+            return f"{c} done: score {r['score']} E {r['E']} U {r['U']} prob_model {r['prob_model']} cost {r['cost_usd']}"
+        except Exception as ex:
+            return f"{c} FAILED: {repr(ex)[:200]}"
+    with cf.ThreadPoolExecutor(workers) as ex:
+        for line in ex.map(one, todo):
+            print(line, flush=True)
+
+
+def summary(ids):
+    rows = []
+    for c in ids:
+        p = f"{OUT}/{c}/result.json"
+        if os.path.exists(p):
+            r = json.load(open(p))
+            rows.append({k: r.get(k) for k in ("id", "industry", "score", "E", "U", "n_anomalies", "n_triangle",
+                                                "n_flags", "first_impression", "prob_model", "cost_usd", "n_calls")})
+    return pd.DataFrame(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("case")
     r.add_argument("--tenk-dir", required=True)
+    b = sub.add_parser("batch")
+    b.add_argument("ids", help="comma-separated case ids")
+    b.add_argument("--tenk-dir", required=True)
+    b.add_argument("--workers", type=int, default=2)
     s = sub.add_parser("show")
     s.add_argument("case")
     a = ap.parse_args()
     if a.cmd == "run":
         run(a.case, a.tenk_dir)
+    elif a.cmd == "batch":
+        batch(a.ids.split(","), a.tenk_dir, a.workers)
     else:
         print(json.dumps(json.load(open(f"{OUT}/{a.case}/result.json")), ensure_ascii=False, indent=1))
 

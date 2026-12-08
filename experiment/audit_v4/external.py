@@ -5,14 +5,15 @@
 
 For one case, lists every filing of the company in the SEC submissions API and keeps only the filings that
   - are of a kept form (10-Q, 8-K, NT 10-K/10-Q, DEF 14A, Form 4, SEC comment letters UPLOAD/CORRESP),
-  - are not amendments (form ending in /A),
+  - amendments (form ending in /A) are kept like their base form; amended annual reports go to amend/,
   - were filed after the start of fiscal year t-4 and on or before T, the EDGAR filing date of the original
     fiscal-year-t 10-K (for comment letters the EDGAR date is the date the SEC made them public).
 Every filing seen is written to manifest.csv with the reason it was kept or dropped, so the cut-off can be checked.
 
 Output, data/audit_v4/<case>/external/:
   manifest.csv              every filing of the company: form, filed, accession, status, file
-  10q/<filed>_<period>.txt  main document of each 10-Q
+  10q/<filed>_<period>.txt  main document of each 10-Q (_amended for a 10-Q/A)
+  amend/<filed>_<form>_<period>.txt  amended annual reports (10-K/A) filed on or before T
   8k/<filed>_<acc>.txt      main document and EX-99 exhibits (press releases) of each 8-K
   8k_events.csv             one row per 8-K item: date, item, item name, first words after the item heading
   nt/<filed>_<form>.txt     notification of late filing, and nt.csv with the stated reason
@@ -207,10 +208,23 @@ def window(subs, t):
     return start.isoformat(), tk["filed"], tk
 
 
+def base_form(form):
+    return form[:-2] if form.endswith("/A") else form
+
+
+def group(form):
+    """Folder for a kept form; amendments filed on or before T are kept with their base form (change log
+    2026-12-08: an amendment public before T is information the market had), amended annual reports go to amend/."""
+    b = base_form(form)
+    if form == "4/A":                                    # repeats the original report's trades; would double count
+        return None
+    if form.endswith("/A") and b in ANNUAL:
+        return "amend"
+    return GROUP.get(b)
+
+
 def status(r, start, T):
-    if r["form"].endswith("/A"):
-        return "dropped: amendment"
-    if r["form"] not in GROUP:
+    if group(r["form"]) is None:
         return "dropped: form not used"
     if r["filed"] > T:
         return "dropped: after T"
@@ -233,7 +247,8 @@ def eightk_events(r, text):
     if codes:
         for c in codes:
             m = re.search(r"(?is)item\s*" + re.escape(c) + r"\.?(.{0,600})", text)
-            rows.append({"filed": r["filed"], "acc": r["acc"], "item": c, "item_name": ITEMS_2004.get(c, ""),
+            rows.append({"filed": r["filed"], "acc": r["acc"], "item": c,
+                         "item_name": ITEMS_2004.get(c, "") + (" (amendment)" if r["form"].endswith("/A") else ""),
                          "first_words": snippet(m[1]) if m else ""})
     else:                                                # before August 2004: item numbers from the headings
         for m in re.finditer(r"(?im)^\s*item\s+(\d{1,2})\.?\s*(.{0,600})", text):
@@ -359,18 +374,22 @@ def build(case, cik, t):
         manifest.append(row)
         if st != "kept":
             continue
-        g = GROUP[r["form"]]
+        g = group(r["form"])
         docs = filing_docs(cik, r["acc"])
         if g == "10q":
             d = main_doc(docs, r["form"])
-            row["file"] = f"10q/{r['filed']}_{r['period']}.txt"
+            row["file"] = f"10q/{r['filed']}_{r['period']}{'_amended' if r['form'].endswith('/A') else ''}.txt"
             save(f"{out}/{row['file']}", to_text(d["body"], d["filename"]))
         elif g == "8k":
-            parts = [d for d in docs if d["type"] == "8-K" or d["type"].startswith("EX-99")]
+            parts = [d for d in docs if d["type"] in ("8-K", "8-K/A") or d["type"].startswith("EX-99")]
             text = "\n\n".join(f"=== {d['type']} {d['filename']} ===\n{to_text(d['body'], d['filename'])}" for d in parts)
             row["file"] = f"8k/{r['filed']}_{r['acc']}.txt"
             save(f"{out}/{row['file']}", text)
-            events8k += eightk_events(r, to_text(main_doc(docs, "8-K")["body"]))
+            events8k += eightk_events(r, to_text(main_doc(docs, r["form"])["body"]))
+        elif g == "amend":
+            d = main_doc(docs, r["form"])
+            row["file"] = f"amend/{r['filed']}_{r['form'].replace('/', '-')}_{r['period']}.txt"
+            save(f"{out}/{row['file']}", to_text(d["body"], d["filename"]))
         elif g == "nt":
             d = main_doc(docs, r["form"])
             text = to_text(d["body"], d["filename"])
@@ -424,12 +443,13 @@ def timeline(meta, manifest, events8k, nts, q4, letters):
         ev.append((l["filed"], f"{l['form']} ({l['direction']}) refers to {l['refers_to'] or 'n/a'}; "
                                f"{'closing letter; ' if l['closing'] else ''}keyword counts: {topics or 'none'}"))
     for m in manifest:
-        if m["status"] == "kept" and m["form"] in ("10-Q", "10-Q405", "10-QSB", "DEF 14A"):
+        if m["status"] == "kept" and (m["form"] in ("10-Q", "10-Q405", "10-QSB", "DEF 14A") or
+                                      (m["form"].endswith("/A") and base_form(m["form"]) in ANNUAL | {"10-Q", "10-QSB"})):
             ev.append((m["filed"], f"{m['form']} filed (period {m['period']})"))
     lines = [f"# External evidence time line: {meta['case']}", "",
              f"Fiscal year {meta['fiscal_year']}. Window: filings from {meta['window_start']} to T = {meta['T']} "
-             f"(filing date of the fiscal-year 10-K). Built by a program from EDGAR, no model. Amendments and "
-             f"anything filed after T are left out.", "", "## Events", ""]
+             f"(filing date of the fiscal-year 10-K). Built by a program from EDGAR, no model. Anything filed "
+             f"after T is left out; amendments filed on or before T are included.", "", "## Events", ""]
     lines += [f"- {d}  {s}" for d, s in sorted(set(ev))]         # the same 8-K filed twice is shown once
     lines += ["", "## Officer and director open-market trades (Form 4), by quarter", ""]
     if q4:
@@ -447,7 +467,7 @@ def check(case):
     meta = json.load(open(f"{out}/case.json"))
     rows = list(csv.DictReader(open(f"{out}/manifest.csv")))
     kept = [r for r in rows if r["status"] == "kept"]
-    bad = [r for r in kept if r["filed"] > meta["T"] or r["filed"] < meta["window_start"] or r["form"].endswith("/A")]
+    bad = [r for r in kept if r["filed"] > meta["T"] or r["filed"] < meta["window_start"]]
     missing = [r for r in kept if r["file"] and not os.path.exists(f"{out}/{r['file']}")]
     print(f"\n{case} {meta['company']} FY{meta['fiscal_year']}  window {meta['window_start']} .. T {meta['T']}")
     print("kept by form:", dict(Counter(r["form"] for r in kept)))
