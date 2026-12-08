@@ -1,0 +1,111 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1731117,
+   "duration_ms": 24627,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "Adderley|not probable|supersedeas|bond",
+     "/tmp/audit_v4_jail_8lm65fba/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "Adderley|Sterling Trust.*(judgment|verdict)",
+     "/tmp/audit_v4_jail_8lm65fba/external"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_8lm65fba/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_8lm65fba/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Adderley",
+     "/tmp/audit_v4_jail_8lm65fba/external/8k/2004-02-10_0000899078-04-000114.txt"
+    ],
+    [
+     "Grep",
+     "Adderley|insurance carrier|errors and omissions|accru.{0,40}(litigation|verdict|judgment)",
+     "/tmp/audit_v4_jail_8lm65fba/FY2000.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67623,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the Item 3 Sterling Trust/Adderley disclosure in FY2003.txt (about lines 2120-2152). It gives the $6.4m judgment, the $6.2m actual damages affirmed, about $2.8m of conditional appeal fees, the 1/29/2004 request for full briefing and the 'not probable within FAS 5' conclusion with no accrual.",
+   "Read Note 16 (Commitments and Contingencies) in FY2003.txt (about lines 7460-7520). It says the company accrues only on a definitive settlement or final judgment. It also says an adverse outcome is 'reasonably possible but not probable' and 'reasonably likely to have a material adverse impact'. It gives no loss range.",
+   "Read the FY2000.txt Adderley disclosure. The same verdict and the same no-accrual stance appear from the spring 2000 trial onward, so the position is consistent over four years and was not introduced in 2003 to protect equity.",
+   "Read the 2004-02-10 earnings 8-K press release (external/8k/2004-02-10_0000899078-04-000114.txt). Management describes the Texas Supreme Court's request for full briefing as a positive step, which is management's own framing.",
+   "Searched external/ for Adderley. Only the 10-Qs, the 8-Ks of 2003-08-04, 2003-08-12 and 2004-02-10, and the FY2003 filing mention it. No SEC comment letter, NT filing or 10-K/A raises loss-contingency disclosure. letters.csv and nt.csv are empty, and there are no insider open-market trades.",
+   "Recomputed the covenant effect from the notes. The unaccrued exposure is about $9.0m ($6.2m plus $2.8m) against equity of $69.7m and the $60m covenant. A full pre-tax accrual would leave equity near $60.7m before any tax benefit, so the cushion would be thin but not breached."
+  ],
+  "anomalies": [
+   {
+    "item": "No accrual for a judgment of about $6.2m plus about $2.8m of fees after adverse trial and appellate rulings",
+    "explained": "partly",
+    "why": "The accrual-only-on-final-judgment policy conflicts with SFAS 5, because a trial judgment and an appellate affirmance exist. The Texas Supreme Court's request for full briefing is independent evidence that the case is still live, and the disclosure is prominent. The 'not probable' conclusion itself rests only on management and counsel statements, and no counsel letter or auditor reservation is visible."
+   },
+   {
+    "item": "Covenant and equity sensitivity: accrual would cut thin earnings and bring equity to about $60.7m against the $60m covenant",
+    "explained": "partly",
+    "why": "The incentive exists, because the exposure is 3.9 times 2003 net income. The no-accrual stance has been constant since 2000, before the 2003 covenant amendment, which weakens the idea that it was adopted to manage the covenant. Executive pay is mostly salary and there are no insider trades, which are both independent facts."
+   },
+   {
+    "item": "No quantified range of loss, with generic language that 'ultimate liability cannot be estimated with certainty'",
+    "explained": "no",
+    "why": "SFAS 5 expects an estimate of loss or range, or a statement that none can be made. Here the judgment amount is known and disclosed, so the lack of a range is a disclosure gap supported only by management's wording."
+   },
+   {
+    "item": "Auditor unqualified opinion on FY2003 with no visible reference to the contingency",
+    "explained": "partly",
+    "why": "KPMG's clean opinion dated 3/5/2004 is independent of management. It is weak evidence, though, because the auditor's legal-letter work is not visible in the public filings."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Item 3: 'management has determined that the loss in this matter is not probable within FAS 5; accordingly, no accrual'. Court of Appeals affirmed about $6.2m of damages, plus fees of about $2.8m, on 7/31/2003. Note 16: accrue only on 'definitive settlement agreements or a final judgment'."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "Court actions: trial judgment of about $6.4m, appellate affirmance on 7/31/2003 and the Texas Supreme Court's request for full briefing on 1/29/2004. KPMG unqualified opinion dated 3/5/2004."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "The same Adderley verdict and the same no-accrual position are disclosed in the FY2000 report, so the stance predates the covenant amendment of 3/2003."
+   },
+   {
+    "file": "external/8k/2004-02-10_0000899078-04-000114.txt",
+    "kind": "management",
+    "detail": "Press release: the Co-CEO 'pleased to learn' of the Texas Supreme Court's full-briefing request, with a caution that review is discretionary."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices and no insider open-market trades in the window."
+   }
+  ],
+  "innocent_explanation": "Management follows a long-held, conservative-looking but technically weak policy of accruing only on a final, non-appealable judgment. Counsel believes the Texas Supreme Court may grant review, and the review request is discretionary. The exposure is fully disclosed at its dollar amounts, and the company says it could be material. This is a disclosure and policy weakness more than concealment. The outcome after 3/2004 is not in the files, so the hypothesis cannot be confirmed or refuted from them."
+ }
+}

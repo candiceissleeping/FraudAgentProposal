@@ -1,0 +1,202 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5603405,
+   "duration_ms": 102573,
+   "num_turns": 26,
+   "n_tool_calls": 25,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; ls -R | head -100; wc -c FY*.txt; cat external/proxy_index.csv | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; grep -E \"^2009|^2010\" external/proxy_index.csv; ls external/proxy; grep -n \"FY2009\" index.md | head -80; cat external/letters.csv | cut -c1-300; cat external/nt.csv | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; cat external/letters/2009-05-12_UPLOAD*.txt | cut -c1-1500; echo =====; cat external/letters/2009-08-07_UPLOAD_0000000000-09-042984.txt | cut -c1-1500; echo; cat external/letters/2007-10-24*.txt | head -c 3000; cat external/letters/2008-03-09_UPLOAD_0000000000-08-0122",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; sed -n 159,260p index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv/external/letters; python3 -I -c \"\nimport re,sys\nfor f in ['2009-05-12_UPLOAD_0000000000-09-025433.txt','2009-08-07_UPLOAD_0000000000-09-042984.txt']:\n    t=open(f).read(); t=re.sub(r'\\s+',' ',t); print(f,t[:7000]);print()\n\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv/external/letters; python3 -I -c \"\nimport re\nt=open('2009-08-07_UPLOAD_0000000000-09-042984.txt').read(); t=re.sub(r'\\s+',' ',t); print(t[7000:14000])\nt=open('2007-12-21_CORRESP_0000950134-07-026032.txt').read(); t=re.sub(r'\\s+',' ',t); print(t[:2500])\nt=open('2008-03-0",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; sed -n 100,300p FY2009.txt | cut -c1-600",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; sed -n 300,560p FY2009.txt | cut -c1-500",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; grep -n \"MANAGEMENT’S DISCUSSION\\|Management’s Discussion\\|Critical Accounting\\|Note A\\|NOTE A\" FY2009.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; sed -n 880,1420p FY2009.txt | cut -c1-700 | grep -v \"^\\s*$\" | head -330",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9f8ijkfv/FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; for y in 2005 2006 2007 2008; do echo == $y; grep -n \"Ernst\\|Independent Registered\\|material weakness\\|disagreements\" FY$y.txt | head -12; done; grep -n -i \"legal proceedings\" -A4 FY2005.txt FY2007.txt | head -40; grep -n -i \"antitrust\\|European Commission\\|investiga",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; head -c 3500 external/10q/2009-08-28_2009-06-30_amended.txt; grep -n -i \"amend\\|restat\" external/10q/2009-08-28_2009-06-30_amended.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; grep -n \"Ernst\\|material weakness\\|disagreements\" FY2005.txt FY2006.txt FY2007.txt FY2008.txt | cut -c1-200 | head -30; grep -n -i \"antitrust\\|European Commission\\|investigation\\|Kenworth.*lawsuit\" FY2005.txt FY2006.txt FY2007.txt FY2008.txt FY2009.txt | cut -c1-250 |",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; grep -n \"Net sales and revenues\\|Net income\" FY2005.txt FY2006.txt FY2007.txt | head -12; grep -n -i \"audit fees\\|audit-related\\|tax fees\\|all other fees\" external/proxy/2009-03-12.txt | head; grep -n -i \"Pigott\" external/proxy/2009-03-12.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; P=external/proxy/2009-03-12.txt; sed -n 870,935p $P | tr '\\n' ' ' | cut -c1-3500; echo; sed -n 1310,1340p $P | tr '\\n' ' '; echo; sed -n 1590,1720p $P | tr '\\n' ' ' | cut -c1-6000; echo; sed -n 1900,2000p $P | tr '\\n' ' ' | cut -c1-4500; echo; sed -n 4800,4920p $P | t",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv; python3 -I -c \"\nL=open('external/proxy/2009-03-12.txt').read().split('\\n')\ndef s(a,b,n):\n    print('---',a); print(' '.join(x.strip() for x in L[a-1:b])[:n])\ns(870,935,3000); s(1310,1340,2000); s(1590,1720,5500); s(1900,2000,4000); s(4800,4920,3500)\n\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv/external/8k; python3 -I -c \"\nimport re,glob\nfor f in ['2005-03-16_0000891020-05-000062','2006-06-19_0000950124-06-003296','2006-12-08_0000950124-06-007405','2007-02-05_0000950134-07-002030','2007-10-24_0001104659-07-076525','2007-12-10_0000950134-07-025148','2008-07-24",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_9f8ijkfv/external/8k; python3 -I -c \"\nimport re\nfor f in ['2005-03-16_0000891020-05-000062','2006-06-19_0000950124-06-003296','2006-12-08_0000950124-06-007405','2007-02-05_0000950134-07-002030','2007-10-24_0001104659-07-076525','2007-12-10_0000950134-07-025148','2008-07-24_0001",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "PACCAR (Delaware, HQ Bellevue WA) is a global commercial-truck maker and captive finance company. It designs and builds Kenworth, Peterbilt and DAF light-, medium- and heavy-duty trucks and sells aftermarket parts. Plants are in the U.S. (3), Canada, Mexico, Australia, and Europe (3). It also makes industrial winches (about 1% of sales) and runs PACCAR Financial and PacLease. The business is highly cyclical, driven by economic activity, freight volumes and credit availability. In U.S./Canada Class 8 there are three other principal competitors; PACCAR's 2009 share was 25.1% (26.0% in 2008, 26.4% in 2007). In Europe there are five other principal competitors, and DAF's 2009 share was 14.8% of heavy-duty and 9.3% of light/medium. Competition is on price, quality and service. Financial Services competes with banks and independent finance companies, and its share fell from 29% (2007) to 28% (2008) to 26% (2009). 2009 was a severe downturn. U.S./Canada heavy-duty retail sales fell 29% to 108,000 units, the lowest since 1991. The European market fell from 330,000 to 168,000 units. Truck deliveries fell 52% to 61,000. Trucks had a negative gross margin (-0.9%) and truck-segment pretax income fell to $25.9M from $1.16B. Net income was $111.9M against $1,017.9M in 2008, a record $1,496.0M in 2006 and $1,133.2M in 2005. The company stresses 71 consecutive years of profit. The FY2009 10-K outlook calls for 110-140k U.S./Canada heavy-duty units in 2010. 2010 emissions rules (EPA) and the company's own MX engine plant in Columbus, Mississippi, are a major investment, with first engines due mid-2010.",
+  "revenue_sources": "FY2009 net sales and revenues were $8,086.5M (2008 $14,972.5M; 2007 $15,221.7M; 2006 $15,503.3M; 2005 $13,298.4M). Truck and Other was $7,076.7M (about 86-87%). Within the Truck segment, new trucks were $5,103.3M and aftermarket parts $1,890.7M (2008: $11,281.3M and $2,266.1M). Parts were 23.4% of consolidated revenue in 2009 (15.1% in 2008) and carry about a 33-35% gross margin. Truck revenue by region in 2009: U.S./Canada $3,566.0M, Europe $2,520.2M, Mexico/Australia/other $907.8M. Winches are about 1%. Financial Services revenue was $1,009.8M, made up of loans and finance leases $449.3M, dealer wholesale financing $52.5M, and operating leases and other $508.0M. Financial Services pretax income was $84.6M against $216.9M in 2008. It was 20-30% of PACCAR's pretax profit in good years but exceeded Truck and Other's $68.1M in 2009.",
+  "revenue_recognition": "Note A: substantially all truck and parts sales are recorded when shipped to dealers or customers. Exception: trucks shipped subject to a residual value guarantee are recognised straight-line over the guarantee period (Note F). When a dealer sale is recorded, an estimate of future sales-incentive costs is accrued, based on historical data and announced programs. Interest income on finance receivables uses the interest method. Loan origination costs are deferred and amortised over 3-6 years, straight-line approximating the interest method. Operating-lease rental revenue is straight-line over the lease term. Recognition is suspended when collection is not probable (generally 90 days past due). Trucks are essentially custom, ordered by dealers to customer specification, and sold to independent dealers. Backlog was $1.4B at year-end 2009; the 90-day firm backlog was $1.1B against $0.8B in 2008 and $2.2B in 2007. Dealer wholesale financing is paid when the floored truck is sold, or at maturity (1-2 years). Fraud-risk points: shipment-based recognition to dealers, incentive accruals, and residual-value-guarantee deferral. Dealer-inventory financing is provided by PACCAR's own finance arm.",
+  "customers_and_suppliers": "Customers: substantially all trucks and parts are sold to independent dealers, and the company says it is 'not dependent on any single customer'. In Financial Services no customer exceeds 3% of the portfolio. Retail customers are mid and large trucking fleets and owner-operators. Suppliers: purchased materials are over 85% of the cost of new trucks and parts. Purchased finished components are about 90% of value in North America and about 50% in Europe, where DAF makes its own engines and axles. Key dependency: DAF buys fully assembled cabs for its European light-duty line from a competitor, Renault V.I., under a joint development and long-term supply contract. Trucks with these cabs were about 3% of 2009 revenue. A short-term loss of supply would not be material; an extended one would be. Otherwise there is no single-source dependence. Commodity inputs are steel, copper, aluminium and petroleum, managed through long-term supply agreements. In 2008 the company bought finished goods to secure inventory from a supplier exiting the business.",
+  "financing_and_covenants": "Truck and Other is funded mainly from operating cash flow and has long-term debt of only $172.3M. Cash and marketable debt securities were $2,131.5M at the end of 2009 ($2,130.6M in 2008; $2,636.6M in 2007). Financial Services borrows through commercial paper, medium-term notes and bank loans. Contractual borrowings were $6,053.2M, plus $290.9M interest; $6.14B of the commitments relate to Financial Services. $3,580.5M falls due within 1 year. Credit lines total $3.67B, with $3.35B unused, including $3.0B syndicated facilities ($2.0B maturing June 2010 and $1.0B June 2012), which the company intends to replace. They back up commercial paper, and no borrowings were drawn on them in 2009. PACCAR Inc medium-term notes were $870.0M. PACCAR Financial Corp had $1,148.5M of notes outstanding after issuing $250M of fixed-rate notes in December 2009 under a November 2009 shelf. PACCAR Financial Europe has a EUR1.5B MTN programme (EUR850M available), and Mexico has a 7.0B peso programme. Credit rating is AA-. No financial covenants and no regulatory capital requirements are disclosed. The risk factors say liquidity in credit markets is a risk for Financial Services. Buybacks: $300M authorised in October 2007 ($292M used) plus a further $300M in July 2008 (unused); none in 2009 against $230.6M in 2008. Dividends were $232.1M in 2009 against $629.2M in 2008, because the extra dividend was smaller. Residual value guarantees total $308.0M, and loan and lease commitments $105.3M. The 2008 SEC comment letters asked for interest payments to be added to the contractual obligations table; this was done in FY2009 ('Interest on term debt' $290.9M).",
+  "investments_acquisitions_unconsolidated": "All subsidiaries are wholly owned and consolidated. No unconsolidated entities or SPEs were noted, and Item 13 reports no related-party transactions under Item 404 in 2009. There were no significant acquisitions; goodwill is tested annually and impairments were 'insignificant' in the three years to 2009. The main investments are organic. A new engine plant in Columbus, Mississippi (Memorandum of Understanding with the State of Mississippi, 8-K May 2007) was substantially completed in 2009, and new technology centres were announced in March 2009. Capex was $127.7M in 2009 against $462.8M in 2008, and R&D was $199.2M against $341.8M. Capex of $175-200M and R&D of $225-250M are expected for 2010. Marketable debt securities were $219.5M (reduced from $778.5M in 2007, when $572.1M was liquidated in 2008 to improve liquidity). Derivatives (interest rate contracts, currency hedges) are used. Interest and other expense includes $22.2M for fair-value changes of economic hedges, and the Mexican subsidiaries use the dollar as functional currency, giving $14.2M of translation expense.",
+  "judgemental_policies_and_estimates": [
+   "Allowance for credit losses on Financial Services retail and wholesale receivables: specific and general reserves; probability of non-collection of past-dues 20-80%; 30+ day past dues 3.8% at 2009 year-end (3.3% in 2008, 2.0% in 2007); provision $104.4M, net charge-offs $121.8M; allowance fell $17.4M in 2009 while Europe, Mexico and Australia deteriorated. Loans on non-accrual were $79.9M in 2008, up from $56.4M.",
+   "Operating-lease residual values (30-50% of cost); aggregate residuals $1.14B; a 10% fall in used truck values means about $30M a year of extra depreciation; 2009 extra depreciation of $45.6M against reductions of $15.5M (2007) and $6.9M (2008).",
+   "Revenue recognised on residual-value-guarantee truck sales, and accrual of sales incentives at the time of sale.",
+   "Product warranty: 1.2-1.3% of revenue; +0.2% would be about $17M.",
+   "Pension and postretirement: discount rate (a 0.5% fall adds about $11.5M to expense and $97.1M to the obligation), return on assets; a $66.0M postretirement curtailment gain was recorded in 2009.",
+   "Income taxes: indefinitely reinvested foreign earnings, jurisdictional mix; $11.4M retroactive Mexican tax-law charge; effective rate 36.1% against 29.5% excluding that charge.",
+   "Impairment of long-lived assets and goodwill; derivative and hedge fair values; environmental accruals (PRP at some sites; spending about $1.3M in 2009).",
+   "The SEC (2009) criticised the critical accounting policy disclosures as lacking actual assumptions and sensitivity."
+  ],
+  "performance_measures_and_targets": "Management and the market focus on net income, return on revenues (1.4% in 2009, 6.8% in 2008, 8.1% in 2007), EPS ($0.31), truck market share, deliveries and gross margin (truck segment 8.3%, parts 33.1%), 30+ day past dues, Financial Services pretax income and market share, SG&A as a percentage of sales (4.9%), and cash and liquidity. Compensation (proxy of 12 March 2009, the latest available; the 2010 proxy was filed after the cut-off): (1) annual incentive cash is based on a net profit goal proposed by management and approved by the Committee within the first 90 days of the year. Payout is on a sliding scale (below 70% of goal pays 0; 70% pays 40% of target; 100% pays 100%; 140% or more pays 200%). The plan maximum is $4,000,000 and the Committee can reduce but not increase awards. 2008 target net profit was $1.1B and actual $1.02B (92.5% of goal), so 85% of target was paid. CEO M. C. Pigott declined his $1,147,500 award. Business-unit goals are set by the CEO for some officers. (2) The long-term incentive cash plan is measured over three years against peer companies on compound growth in net income, return on sales and return on capital (equal weights). Target is paid if PACCAR ranks above half of the peers, maximum if above all, and nothing in the bottom 25%. (3) Performance-based restricted stock and options are granted. Because the targets depend on reported net profit, there is an incentive to report earnings, but plans have caps and the Committee has discretion to cut awards. Targets for business units were withheld in the proxy on competitive-harm grounds (SEC comment letters 2007-2008 challenged this). No debt covenants are disclosed.",
+  "changes_over_five_years": [
+   "2005-2006: boom years; net sales and revenues up to $15.5B and net income $1,496.0M in 2006. Restated certificate of incorporation, September 2005.",
+   "2006-2007: Long Term Incentive Plan amended and approved by stockholders April 2006; Mississippi engine plant announced May 2007; 50% stock dividend October 2007.",
+   "2007-2008: the US/Canada truck market fell (Class 8 176,000 in 2007, 153,000 in 2008, 108,000 in 2009). Buybacks of $300M authorised October 2007 and a further $300M July 2008.",
+   "2008: Europe was strong for nine months, then the market slowed abruptly in Q4. Loan losses rose (net charge-offs $104.8M against $25.8M in 2007); a special dividend was paid in 2008.",
+   "2008-2009: management reorganisation (Plimpton to Vice Chairman and CFO, Cardillo to President). Several new directors.",
+   "2009: revenue -46%, net income -89%, a negative truck gross margin, a $66.0M curtailment gain, Mexican tax charge, severance of $19.2M plus $6.4M, capex cut 72%, dividends cut to $232.1M, large net debt repayment of $1.6B, parts mix rose to 23.4% of revenue.",
+   "2009: the Financial Services portfolio shrank 17% in average earning assets. The company began XBRL, and responded to SEC MD&A comments (revised disclosure of cost of sales, interest in the commitments table, segment reporting).",
+   "No acquisitions, restatements or changes in auditor."
+  ],
+  "auditor_by_year": {
+   "2005": "Ernst & Young LLP, Seattle; unqualified opinion on the financial statements; unqualified opinion on internal control",
+   "2006": "Ernst & Young LLP, Seattle; unqualified; internal control unqualified",
+   "2007": "Ernst & Young LLP, Seattle; unqualified; internal control unqualified",
+   "2008": "Ernst & Young LLP, Seattle; unqualified; internal control unqualified",
+   "2009": "Ernst & Young LLP, Seattle (report dated February 26, 2010); unqualified on the statements and on internal control over financial reporting"
+  },
+  "auditor_changes_or_disagreements": "None. Item 9 in every year states that the registrant has had no disagreements with its independent auditors, and E&Y was auditor throughout 2005-2009. Fees in the March 2009 proxy: audit $4.91M (2007: $4.86M), audit-related $0.20M ($0.31M), tax $0.25M ($0.26M), other $0; total $5.36M ($5.43M). Non-audit fees are small (about 8% of total); the Audit Committee pre-approves services. No NT 10-K or NT 10-Q filings (nt.csv is empty). The FY2009 audit fees (in the 2010 proxy) are not in the files.",
+  "internal_control_findings": "None disclosed. Management's report concluded that internal control over financial reporting was effective in each year, and E&Y gave unqualified attestation opinions (FY2009: effective as of December 31, 2009; no material weakness). Disclosure controls were judged effective, with no changes in Q4 2009 that materially affected internal control. The only blemish: a Section 16 report for R. E. Armstrong had a clerical error in the number of options granted, and was corrected. The 10-Q/A of 28 August 2009 only furnished XBRL (Exhibit 101) and changed no financial data.",
+  "management_turnover": "CEO: Mark C. Pigott has been Chairman and CEO since 1997 (no change). CFO: Michael A. Tembreull (Vice Chairman, principal financial officer) announced on 23 July 2008 that he would retire and resign from the Board effective 2 January 2009. Thomas E. Plimpton was elected Vice Chairman (1 September 2008), became principal financial officer on 2 January 2009 and joined the Board on 2 January 2009; he had been President since 2003. James G. Cardillo became President on 1 September 2008. Other changes: Michael T. Barkley became VP and Controller on 1 January 2007, replacing Ronald E. Armstrong, who moved to operations (promoted to Senior VP by 2008). Kenneth Gangl (Senior VP) retired effective 1 January 2008. Counsel: David C. Anderson has been Counsel since December 2004 and is now VP and General Counsel. Directors: Harry Stonecipher resigned in March 2005; Alison Carnwath joined October 2005; Charles Williamson joined July 2006; Gregory Spierkel joined April 2008 (replacing retiring Harold Wagner); Kirk Hachigian and Warren Staley joined December 2008; John M. Pigott (the CEO's brother) joined April 2009; James C. Pigott (the CEO's uncle) was retiring in 2009. No auditor change. The 2008-2009 turnover in the CFO position is an orderly succession, not an unexplained departure.",
+  "management_domination": "There is some concentration. Mark C. Pigott has been Chairman and CEO since 1997 and chairs the Executive Committee, and has family on the Board (brother John M. Pigott, uncle James C. Pigott, who is also an 'independent' director). The Pigott family has historically held a significant stake (not quantified here). Mitigants: eleven directors, including the Audit Committee chair, were designated independent under NASDAQ rules. The Board has four standing committees (Audit, Compensation, Nominating and Governance, Executive), and John Fluke is the Audit Committee financial expert. The Audit Committee reviews related-person transactions, and the written code of ethics for senior financial officers is posted. The Board has a staggered structure (classes I-III). The CEO declined his 2008 bonus. There are no related-party transactions under Item 404. The Compensation Committee approves goals (net profit goal proposed by management). The senior team (Plimpton, Cardillo, Sobic, Armstrong, Christensen, Anderson, Barkley) has long tenure. Overall: a founding-family chairman-CEO with a moderate dominance risk, offset by a long-serving team and an independent audit committee.",
+  "legal_and_regulatory_proceedings": "Item 3 in FY2009 (and the earlier years checked): the company and subsidiaries are parties to various lawsuits incidental to ordinary business that management believes will not materially affect it. There is no disclosed SEC, DOJ or other government investigation, and no material litigation. Environmental: the company is a potentially responsible party at certain sites and has accrued for cleanup (expenditure $1.3M in 2009, $3.8M in 2008, $1.9M in 2007). SEC staff reviews (not enforcement): (a) the proxy and executive compensation review (letters of 26 September 2007 and 10 December 2007, with responses of 24 October and 21 December 2007 asking about undisclosed performance targets and competitive harm; closure letters 2008-03-09). (b) The Form 10-K 2008 review: SEC comment letter of 1 May 2009, responses of 12 May, 26 May, 16 June and 29 July 2009, a second comment letter dated 15 June 2009 (filed 7 August) and a closing letter on 7 August 2009 for the 10-K review, with two documents of the same date. Topics: MD&A analysis (cost of sales, SG&A quantification), liquidity and cash flows, contractual obligations table (interest, periods), critical accounting estimates (credit losses, residual values, pension), allowance policy and non-accrual disclosure (SOP 01-6), reclassifications, finance receivable detail, and segment reporting (why parts are not a separate segment given the annual report said parts achieved 'excellent results' on profit, and the claim that parts and trucks have similar economic characteristics). The segment issue was the most substantive one. The SEC also objected to explanatory disclosure which it called 'single-sentence' and 'not adequately responsive'. Note: the files do not show a resolution beyond the 7 August 2009 letters. FY2009 10-K Item 1B says 'Not applicable'. No enforcement action appears.",
+  "external_events": [
+   "2005-03-16 8-K (file external/8k/2005-03-16_0000891020-05-000062.txt): director Harry C. Stonecipher resigned from the Board.",
+   "2005-09-19 8-K: new director Alison Carnwath elected; restated certificate of incorporation (items 1.01, 5.02, 5.03); amended 8-K/A 2005-12-12.",
+   "2006-04-25/2006-05-01 8-K: stockholders approved the amended LTIP; 2006-06-19 8-K: Charles Williamson elected a director; 2006-12-08 8-K: Michael Barkley named VP and Controller replacing Ronald Armstrong (effective 2007-01-01).",
+   "2007-02-05 8-K: performance-based restricted stock awards to named executives (LTIP).",
+   "2007-05-16 8-K (item 1.01): MOU with State of Mississippi for the engine plant.",
+   "2007-10-24 8-K: Senior VP Kenneth Gangl to retire; 50% stock dividend 9 October 2007. 2007-12-10 8-K: Spierkel elected a director.",
+   "2007-10-24 and 2007-12-21 CORRESP (external/letters): company responses to SEC staff comments on the 2007 proxy (committee roles, director compensation valuation, benchmark companies, undisclosed performance targets). 2008-03-09 SEC closing UPLOADs.",
+   "2008-07-24 8-K: CFO Tembreull to retire and leave the Board 2 January 2009; Plimpton named Vice Chairman and successor CFO; Cardillo named President. 2008-11-07 and 2008-12-12 8-Ks: new directors Hachigian, Staley, Plimpton, John M. Pigott; special and quarterly dividend announced 9 December 2008.",
+   "2009-04-30 8-K item 5.02(f): Compensation Committee actions on 2008 compensation (the CEO's declined bonus). 2009-03-17 and 2009-06-17 8-K Reg FD: technology centres and environmental press releases.",
+   "2009-05-12 UPLOAD (SEC to company, dated 1 May 2009) on the FY2008 10-K; company CORRESP 2009-05-12, 2009-05-26, 2009-06-16 and 2009-07-29 (large response with revised MD&A, 75,888 characters); 2009-08-07 UPLOADs: a closing letter and a second comment letter dated 15 June 2009 (MD&A, segment, 10-Q).",
+   "2009-08-28 10-Q/A for the June 2009 quarter (XBRL exhibit only, no data change). 10-Qs filed on time all years; no NT filings; no 10-K/A.",
+   "2010-01-29 8-K: Q4 2009 results. Quarterly earnings releases (item 2.02) each quarter 2005-2009.",
+   "Form 4 trades (external/form4_quarterly.csv): only open-market sales by officers/directors except one purchase: 4 buys of 130,000 shares ($3.5M) in 2008Q4. Heavy selling in 2007Q1 (87 sells, 349,831 shares, $24.4M), 2006Q1 (55 sells, $7.8M), 2006Q2 ($7.5M). In 2009: Q1 one sale of 310,870 shares ($7.9M) and Q4 seven sales of 453,889 shares ($17.7M), the Q4 2009 sales being before the 10-K was filed, after earnings fell. Likely option exercises with the new low-priced vesting; no sign of unusual selling in 2009 before the earnings release beyond routine.",
+   "Dividends: special and quarterly dividend December 2008; the 2009 total dividend fell to $232.1M from $629.2M because the extra dividend was smaller. No dividend suspension. Buybacks halted in 2009 (none after Q3 2008 and none in 2009)."
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17524489999999998,
+   "duration_ms": 24808,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "reclassif|conform to the current|conform to current",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "reclassif|conform to the current|conform to current",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2002.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "operating activities|held for sale.*(operating|investing)|cash flows? (from|statement)",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_h4oq8j5g/external; ls; ls 8k | tail -5; grep -il \"restat\" 8k/* 10q/* 2>/dev/null | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "transferred? .*(held for sale|held for investment)|(held for sale|held for investment).*transfer",
+     "/tmp/audit_v4_jail_h4oq8j5g/FY2003.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67124,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the FY2003.txt consolidated cash flow statement (about lines 5160-5200). It restates 2002 operating cash flow to -383,710 and 2001 to -238,661, and splits continuing from discontinued operations. Loans purchased for sale (-1,637m) and sale proceeds (+744m) are presented inside operating activities.",
+   "Searched FY2003.txt for 'reclassif'. The only prose is one generic sentence (line 5469): 'Certain reclassifications have been made to prior years' ... to conform with current year presentation.' There is no itemised explanation. FY2002.txt has the same boilerplate.",
+   "Read the FY2003 MD&A liquidity paragraph (about line 3893). It attributes the negative operating cash flow to growth at Matrix Bank, Matrix Asset Management and First Matrix. This is management's own statement.",
+   "Searched FY2003.txt for transfers between held-for-sale and held-for-investment loans. No transfer language or transfer losses were found.",
+   "Listed external/ and checked the notes' record. letters.csv and nt.csv are empty, and there are no amend, letters or nt directories. So there is no SEC comment on classification, no 10-K/A and no late filing.",
+   "Compared first-published and re-published figures from the program's list. The 2001-2002 changes in total assets (+153k, -192k) and net income (0) are tiny. The large changes in revenue, net interest income and pre-tax income trace to the discontinued-operations presentation. The sales were agreed on 2/28/2003 and closed on 8/31/2003 (8-Ks of 3/4, 9/3 and 9/15/2003)."
+  ],
+  "anomalies": [
+   {
+    "item": "FY2001-FY2002 revenue, net interest income, pre-tax income and noninterest expense changed materially between the original and FY2003 filings",
+    "explained": "yes",
+    "why": "The changes match the sale of the wholesale platform. Net income is unchanged (-3,952 for 2002, 8,512 for 2001), the sale is corroborated by the 8-Ks of 3/4/2003 and 9/3/2003, and KPMG's report on FY2003 is unqualified."
+   },
+   {
+    "item": "Operating cash flow for FY2001 and FY2002 differs between versions (-352.8m, -362.1m and -238.7m for 2001; -308.5m and -383.7m for 2002)",
+    "explained": "partly",
+    "why": "The discontinued-operations split and the move of held-for-sale loan flows into operations explain the direction. The filings do not reconcile each step, and 'reclassifications' is the only reason given. The version-to-version changes are not independently confirmed, though the auditor's opinion covers the statements."
+   },
+   {
+    "item": "Small unexplained movements: FY2001 brokerage income 2,959k to 4,815k, other receivables +5.7m, pre-tax income -190k with net income unchanged, FY2000 MSR acquisition cash flow -22.4m to -31.9m",
+    "explained": "partly",
+    "why": "They are small and net-income-neutral and appear to be presentation moves between line items. Only management's boilerplate explains them, so independent evidence is lacking. Nothing shows a loss or an inflation of earnings."
+   },
+   {
+    "item": "Held-for-sale versus held-for-investment classification and lower-of-cost-or-market risk",
+    "explained": "partly",
+    "why": "No transfers or transfer losses are disclosed, and the 2003 allowance, loans, OREO and equity were not cut or hidden. The accretion of premiums and discounts on held-for-sale loans departs from SFAS 91 and remains a judgement. No independent source tests the classification."
+   },
+   {
+    "item": "No SEC comment letter, restatement or 10-K/A exists, and 2003 figures were not yet re-tested in a later 10-K",
+    "explained": "partly",
+    "why": "The absence of letters, NT filings and amendments in the files is consistent with innocence. The FY2004 10-K is not available, and the SEC may not have reviewed the filings."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Note: 'Certain reclassifications have been made to prior years' consolidated financial statements ... to conform with current year presentation.' MD&A: negative operating cash flow results from growth at Matrix Bank, Matrix Asset Management and First Matrix."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "Cash flow statement: net cash used in operations -527,916 (2003), -383,710 (2002), -238,661 (2001). Continuing operations were -881,819, -523,674 and -656,270, and discontinued operations were +353,903, +139,964 and +417,609. KPMG's unqualified opinion, dated March 5, 2004, with explanatory paragraphs on FIN 46 and SFAS 142."
+   },
+   {
+    "file": "external/8k/2003-03-04_0000899078-03-000124.txt; external/8k/2003-09-03_0000899078-03-000464.txt",
+    "kind": "independent",
+    "detail": "The agreement to sell the wholesale platform to AmPro (2/28/2003) and its closing support the discontinued-operations restatement of 2001-2002 figures."
+   },
+   {
+    "file": "external/letters.csv; external/nt.csv; external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, late-filing notices or amended 10-Ks. All 10-Qs were filed on time."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No open-market insider sales or purchases in the window, so there is no sign of insiders trading around the reclassifications."
+   }
+  ],
+  "innocent_explanation": "The restatements follow the sale of the wholesale mortgage platform (SFAS 144 discontinued-operations presentation) and a recast of the cash flow statement. That recast moved loans purchased for sale and sale proceeds into operating activities, as is usual for mortgage banks, and separated discontinued flows. The small line-item moves (brokerage, receivables, and total assets of about $0.2m) are ordinary conforming reclassifications that leave net income unchanged. The large negative operating cash flow reflects loans purchased for sale, not hidden losses."
+ }
+}

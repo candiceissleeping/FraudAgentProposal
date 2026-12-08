@@ -1,0 +1,182 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1261167,
+   "duration_ms": 35442,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "additional financing|highly competitive|sole discretion|valuation allowance of|based on the terms and conditions|Customer A",
+     "/tmp/audit_v4_jail_vd0j4m9q/FY2012.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44527,
+   "rejected": "hypotheses must cover the areas ['unusual_transactions'] (or give revenue_rebuttal for revenue)"
+  },
+  {
+   "attempt": 2,
+   "cost_usd": 0.1356587,
+   "duration_ms": 37319,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "additional financing|significantly greater financial|rejects|highly competitive|valuation allowance of|related party|related-party",
+     "/tmp/audit_v4_jail_80csxt18/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_80csxt18; sed -n 1178,1184p FY2012.txt; grep -n -i \"separat.*chairman\\|Chairman and Chief Executive\\|no off-balance\\|off-balance\" FY2012.txt | head; grep -n -i \"Quarterly bonus\\|25% of\" external/8k/2012-08-01*.txt | head -3",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44674,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Falling revenue and widening losses, with a possible need for new financing and no financing commitment",
+    "file": "FY2012.txt",
+    "quote": "To the extent that we do not generate sufficient cash flows from our operations in the next twelve months, additional financing might be required. Our cash balances are down as compared to 2011."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "No commitment for financing. Management may want to protect the going-concern picture and the stock price on the OTC market.",
+    "file": "FY2012.txt",
+    "quote": "We have no commitment for additional financing and may experience difficulty in obtaining additional financing on favorable terms, if at all."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Competitive pressure and declining demand. Competitors are much larger.",
+    "file": "FY2012.txt",
+    "quote": "Most of our current and potential competitors have significantly greater financial, technology, research and development, marketing,"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "CEO bonus tied to after-tax earnings above a threshold. The pay is partly performance-linked, but the thresholds are far above current results, so the incentive is weak.",
+    "file": "external/8k/2012-08-01_0001145443-12-000897.txt",
+    "quote": "quarterly bonus equal to 25% of the Company's pre-bonus adjusted net after tax quarterly earnings in excess of $25,000 for a total quarterly bonus amount not to exceed $12,500"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Licence revenue under ASC 985/605 is recognised on individually negotiated contracts. It is lumpy and judgemental, and a large share sits with a few customers.",
+    "file": "FY2012.txt",
+    "quote": "License revenue ... recognized ... based on the terms and conditions of individual contracts (revenue recognition policy)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Management is only two people (CEO/Chairman and a CFO of ten years). Segregation of duties is thin and the CEO dominates. The mitigant is four independent directors, including a CPA, on the audit committee.",
+    "file": "FY2012.txt",
+    "quote": "Douglas J. Andrea has been CEO since January 2005 and Chairman since November 2001 (executive officers and directors; the board declines to split the Chairman and CEO roles)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant subjective estimates: inventory reserve of about 51% of gross inventory, deferred tax valuation allowance, and impairment of core technology. The 2011 impairment test was skipped as 'not required'.",
+    "file": "FY2012.txt",
+    "quote": "inventory reserve $654,950 against gross inventory of $1,288,019; full valuation allowance recorded in Q3 2012 (notes to the financial statements)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Prior-year amounts were reclassified without explanation (FY2008 deferred revenue split out, FY2011 cash-flow inventory line, FY2011 segment assets). These are presentation items with no effect on net income.",
+    "file": "FY2012.txt",
+    "quote": "certain prior-year amounts were reclassified to conform to current presentation (generic note; FY2011 segment assets DSP 3,114,849 became 3,178,206 with no reason given)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Reliance on one Asian contract manufacturer (70% of purchases, 58% of payables) and on a few large customers. Concentration with counterparties outside the US limits independent evidence.",
+    "file": "FY2012.txt",
+    "quote": "Supplier A: 70% of purchases in 2012 and 58% of accounts payable at 12/31/2012 (concentration note)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Inconsistent disclosure of customer concentration in receivables: 61% and 8% at 12/31/2011 against 32% at 12/31/2012 in the same note. This suggests weak review of the disclosures.",
+    "file": "FY2012.txt",
+    "quote": "Customer A ... percent of accounts receivable (concentration note, with conflicting percentages for 2011 and 2012)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Third straight year of revenue decline, with management giving optimistic plans for recovery. The text also has minor typos, which suggests limited rigour in reporting.",
+    "file": "FY2012.txt",
+    "quote": "However, there can be no assurance that we will be able to successfully execute the aforementioned plans."
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider selling by director Spaet in 2010 (380,000 shares, holding cut from 409k to 29k). It is small in dollars and two years before the year under review. There were no sales by the CEO or CFO and no trades in 2012. There are no auditor disputes, NT filings, SEC comment letters or restatements anywhere in external/events.md.",
+    "file": "external/form4.csv",
+    "quote": "Spaet sold 300,000 shares in 2010Q2 and 80,000 in 2010Q3 (form4_quarterly.csv)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Inventory reserve and cost of revenue (inventory of $633k, reserve $655k)",
+    "how": "Management could manage the reserve, which is 51% of gross inventory, by releasing reserve or under-reserving slow PC-linked stock. That would hold cost of revenue flat at $1.57m while revenue fell 20%, and it would support gross margin and cut the loss.",
+    "concealment": "The reserve is described only in general terms. Inventory is held at a single Asian contract manufacturer, where counts are hard to see. Q4 inventory dropped by $109k after a Q3 build, which can hide write-downs or reserve movements.",
+    "if_true": "The reserve ratio would fall, or the reserve movement would not match the cash-flow reserve line. Cost of revenue would fall less than product revenue. Scrap or disposals would be low while days on hand stay long. Q4 would show a reserve release. Auditor comments or critical-audit-matter-type language about inventory would appear.",
+    "if_false": "The reserve stays near 50% of gross, write-offs match sales declines, and inventory days stay about 145-165. The reported fall in inventory is consistent with lower purchases. A later 10-K or 10-Q shows no reversal or large write-off of FY2012 inventory. The FY2013 10-K, supplier statements and physical counts would confirm this."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Deferred tax valuation allowance, income tax provision and impairment of core technology and patents ($753k carrying value)",
+    "how": "Management could time the full valuation allowance (booked in Q3 2012 after four loss years) and the impairment test to manage the reported loss. Impairment may be avoided by using optimistic DSP segment gross-margin forecasts, and the 2011 test was skipped. Segment assets of FY2011 were reallocated to the DSP segment by about $63k with no reason given.",
+    "concealment": "The undiscounted-cash-flow test uses management's own forecasts. The test is described briefly, and the segment reallocation is a footnote reclassification.",
+    "if_true": "Later filings would show an impairment charge or a write-off of core technology despite a passing test. Forecast DSP cash flows would be well above actual results. Segment assets would be revised again. The SEC would comment on the valuation allowance or segment reporting.",
+    "if_false": "The core technology amortises on schedule to zero in 2013 with no impairment. DSP segment results match the test assumptions. There are no SEC comments on the tax or impairment, and the allowance matches the Section 382 and NOL disclosures."
+   },
+   {
+    "id": "H3",
+    "area": "unusual_transactions",
+    "account": "Unusual or related-party transactions: bill-and-hold, side letters or non-standard sales to OEMs and collaborators, and any dealings with insiders or the CEO",
+    "how": "With two executives and a dominant CEO, management could book a one-off licence settlement, a patent-sale arrangement, a consignment-type sale to an OEM or distributor, or an arrangement with a related party near year-end to improve results, or hide payments to insiders, for example the CEO bonus, which is paid only when cash flow permits and at the Compensation Committee's sole discretion. The $59k stock-compensation expense and 17.3m outstanding options could also be handled in non-standard ways. Management could also use the Series C/D preferred stock features, such as anti-dilution terms and registration-delay payments, in a transaction that was not recorded.",
+    "concealment": "The company reports no off-balance-sheet arrangements and no related-party transactions. Item 13 holds only director-independence disclosures. A deal could be kept off the books or sit in the note as 'other'. Customer A and Customer B are not named, which makes the counterparties hard to identify.",
+    "if_true": "There would be a Q4 transaction with a named or unnamed customer outside the usual pattern, such as a one-time licence or patent fee. Item 13, proxy and Form 4 disclosures would show payments or loans to insiders. The 8-Ks or proxy would show unusual agreements. Q4 revenue would be loaded, or other income or gains would appear. Series C/D payments would be missing or not accrued.",
+    "if_false": "Q4 2012 revenue was the lowest of eight quarters ($732k), the net loss ties to operating loss plus the tax charge, and there are no unusual gains. The lease is with an unrelated party, and the only 8-K 5.02 items are CEO agreement renewals. The proxy shows no related-party transactions, and the 2012 Form 4 filings show no trades. Later filings show no restated or unexplained transactions."
+   },
+   {
+    "id": "H4",
+    "area": "disclosure",
+    "account": "Customer concentration, liquidity and going-concern disclosures",
+    "how": "Management could understate liquidity risk (cash $1.75m falling to about $1.5m by March 2013, burn of about $0.36m a year before Q1 2013 acceleration) by omitting a going-concern paragraph. It could also leave concentration disclosures inaccurate, since Customer A is shown as 61% of receivables at 12/31/2011 in one place and 32% in another. This would hide dependence on a few OEMs.",
+    "concealment": "The wording is hedged ('might be required') and the auditor gives a clean opinion. The discrepancies sit in a long note and are small, so they look like typos.",
+    "if_true": "A later 10-Q or 10-K would show an urgent financing need, a going-concern paragraph, or a loss of Customer A. The note would be corrected later. Receivable concentration would be restated.",
+    "if_false": "The 2013 10-Qs show cash consistent with burn, no going-concern doubt, and corrected or explained percentages. The auditor's report has no emphasis paragraph, and there are no SEC comment letters."
+   },
+   {
+    "id": "H5",
+    "area": "other",
+    "account": "Accounts receivable and the allowance ($229k, down 59%; allowance $19k, 8.3% of AR)",
+    "how": "AR fell far more than revenue (DSO 25 against 38-62). Management could be writing off or netting receivables against deferred revenue, or reclassifying them, or have collected through factoring or early-pay discounts not disclosed. Alternatively, Q3 2011 revenue (a spike to $1.3m with AR of $808k) may have been pulled forward, with the 2012 fall being the reversal of that.",
+    "concealment": "Movement is shown in only two lines on the balance sheet, and the cash-flow AR line merges changes. A receivable fall looks benign to a reader.",
+    "if_true": "Cash collected would not tie to the AR change. Subsequent receipts would be missing, there would be credit notes in Q1 2013, or a Q3 2011 transaction would be reversed. Disclosures would show a factoring arrangement.",
+    "if_false": "Cash receipts tie to the AR fall (about $334k of operating cash flow benefit), subsequent collections are normal, and the quarterly pattern (412, 546, 278, 229) follows revenue. Customer confirmations and 2013 collections would confirm this."
+   },
+   {
+    "id": "H6",
+    "area": "revenue",
+    "account": "Licence revenue ($642k) and product shipments to OEMs and distributors",
+    "how": "Licence fees under negotiated contracts could be recognised early or on contracts with unfulfilled terms (for example, PC-model volume reports, minimum fees, or multi-element arrangements). Product revenue could be recognised at shipment to distributors where risk of loss has not passed.",
+    "concealment": "The policy says only 'based on the terms and conditions of individual contracts', and licence terms are not disclosed. Deferred revenue is nil at year end, so there is no balance to test.",
+    "if_true": "Licence revenue would hold or spike in Q4, receivables for licences would rise, deferred revenue would stay at zero while contracts include prepayments, and credit notes or returns would follow in 2013.",
+    "if_false": "Licence revenue fell 52% in line with PC unit volumes, Q4 revenue was the lowest of the eight quarters, receivables and DSO fell, and the M-score (-4.64) and F-score (0.21) are far from their thresholds. Customer contracts and royalty reports would confirm this."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

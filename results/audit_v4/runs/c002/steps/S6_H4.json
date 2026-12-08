@@ -1,0 +1,153 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.24151179999999997,
+   "duration_ms": 38554,
+   "num_turns": 14,
+   "n_tool_calls": 13,
+   "tool_calls": [
+    [
+     "Grep",
+     "AmPro",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7o2hmrrd/external; ls 8k | grep -E \"2003-(03|09)|2004\"; grep -il ampro 10q/* 8k/* | head -20",
+     ""
+    ],
+    [
+     "Grep",
+     "escrow|premium|earn-out|earnout|purchase price|loss on (the )?sale",
+     "/tmp/audit_v4_jail_7o2hmrrd/external/8k/2003-09-03_0000899078-03-000464.txt"
+    ],
+    [
+     "Grep",
+     "escrow|earn-out|transition|allocat|loss on (the )?sale|discontinued",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Platform|AmPro|escrow|premium",
+     "/tmp/audit_v4_jail_7o2hmrrd/external/8k/2003-09-15_0000899078-03-000508.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/external/8k/2003-09-15_0000899078-03-000508.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Note 3|NOTE 3|production premium|Transition Period|goodwill allocated|overhead|corporate (costs|expense)",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "production premium|AmPro|Platform",
+     "/tmp/audit_v4_jail_7o2hmrrd/external/8k/2004-02-10_0000899078-04-000114.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7o2hmrrd/external/8k/2004-02-10_0000899078-04-000114.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67363,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read FY2003.txt Item 1 'Discontinued Operations' (lines 142-185) and MD&A (lines 2596-2626) for the sale terms, the effective date and the stated reasons for the sale.",
+   "Read FY2003.txt Note 3 (lines 5965-6108) and traced the purchase price: $3,342k asset payment, $577k subsequently acquired assets, a production premium of $6,836k through 12/31/2003 (capped at $9.1m), $160k locked-loan profit, and an $11,594k transition-period platform profit paid into escrow and booked in the loss on sale.",
+   "Recomputed the loss on sale in FY2003.txt Note 3: after-tax $2,792k plus a $1,806k tax benefit gives a $4.6m pre-tax loss. Operating income of $6,114k less the $2,792k loss gives $3,322k, which ties to the reported $3.3m of discontinued income.",
+   "Read external/8k/2003-09-15_0000899078-03-000508.txt and compared its sale terms and loss with the 10-K. It states a floor of $4.9m and a cap of $9.1m on the premium, with $5.7m earned through 8/31/2003, an approximate $5.8m loss, and an arm's-length buyer with no relationship to insiders.",
+   "Compared external/8k/2004-02-10_0000899078-04-000114.txt, the Q4 earnings release, with the 10-K. It shows a $4.6m pre-tax loss with $6.8m of production premium netted in it, which matches Note 3 and is consistent with the 9/15 8-K once the extra premium earned from September to December is added.",
+   "Searched the 10-Qs and 8-Ks for AmPro: it appears in the 3/4/2003, 9/3/2003, 9/15/2003 and 11/4/2003 8-Ks and in the three 2003 10-Qs. I found no SEC comment letters, NT filings, 10-K/A or later restatement in the file set (letters.csv and nt.csv are empty).",
+   "Checked the Form 4 data and the proxy for related-party ties to AmPro. There are no insider trades, and the 8-K says AmPro has no relationship with the company or its directors and officers.",
+   "Looked for 2004 filings that would show whether the escrow and premium were collected. The file set ends on 2004-03-12, so there are none."
+  ],
+  "anomalies": [
+   {
+    "item": "$2.7m after-tax loss on sale and $3.3m discontinued profit depend on management's cost, funding and overhead allocation; 2001-02 restated with continuing pre-tax income falling from $13.3m to $0.005m (2001) and from -$8.3m to -$17.0m (2002)",
+    "explained": "partly",
+    "why": "The sale terms, the loss arithmetic and the 8-K figures reconcile, and the 10-K says the discontinued results 'adjusted to reflect the impact of the sale' and are not necessarily indicative. The method for allocating overhead and funding to the platform is not described in the filings, and no independent party such as the SEC or the auditor comments on it. The KPMG opinion is clean, but it does not cover the allocation method."
+   },
+   {
+    "item": "Transition-period profit ($11.6m) paid into escrow and the production premium ($6.8m recognised through 12/31/2003, floor $4.9m, cap $9.1m) are both counted in the loss on sale",
+    "explained": "partly",
+    "why": "Netting the transition profit against the price lowers the loss, but it moves income into the discontinued line and does not inflate it. The premium recognised is the amount earned on loans actually originated through year-end ($5.7m at 8/31 to $6.8m at 12/31), and the stated floor is $4.9m. The escrow release and premium collection can't be checked, because no 2004 filings or buyer confirmation exist. The 2003 10-K figures come from management."
+   },
+   {
+    "item": "Loss on sale changed from about $5.8m (9/15/2003 8-K) to $4.6m pre-tax (10-K and 2/10/2004 release)",
+    "explained": "yes",
+    "why": "The change of roughly $1.1m matches the premium earned from September to December ($6.836m less $5.7m), and the 8-K said the premium was still accruing. The 8-K, the release and the 10-K agree with each other."
+   },
+   {
+    "item": "Unusual 8/31/2003 effective date and two-stage closing separate the 10-Qs from the annual report; Q4 revenue computed by subtraction is $1.9m, which is unreadable",
+    "explained": "partly",
+    "why": "The 10-K gives a clear regulatory reason: the buyer was not licensed, so the sale closed in two stages. The 8-K says the platform had to stay in continuing operations from March to August 2003, so the 10-Qs were not restated. This is a presentation break, not a reversal. It rests on management's description, with no outside confirmation."
+   },
+   {
+    "item": "Net income is unchanged by the restatement, but continuing results are worsened (a 2003 continuing loss of $(1.0)m; 2002 pre-tax -$17.0m)",
+    "explained": "partly",
+    "why": "Restating the prior years to the new presentation changes only the split between continuing and discontinued operations, so reported net income stays the same. That is standard under SFAS 144, and it reveals the weak continuing business instead of hiding it. The $3.3m of discontinued profit does make up more than the whole of 2003 net income of $2.3m."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt (Note 3, lines 5965-6108; MD&A line 2596)",
+    "kind": "management",
+    "detail": "Asset payment $3,342k; subsequently acquired assets $577k; production premium $6,836k through 12/31/2003 (cap $9.1m); locked loan $160k; transition profit $11,594k paid into escrow and booked in the loss; after-tax loss $2,792k (tax benefit $1,806k); discontinued income $3,322k."
+   },
+   {
+    "file": "external/8k/2003-09-15_0000899078-03-000508.txt",
+    "kind": "management",
+    "detail": "Premium floor $4.9m and cap $9.1m, $5.7m earned through 8/31/2003; about $5.8m loss at the third-quarter close; arm's-length buyer with no related-party ties; warehouse line to be repaid by 10/31/2003."
+   },
+   {
+    "file": "external/8k/2004-02-10_0000899078-04-000114.txt",
+    "kind": "management",
+    "detail": "Pre-tax loss on platform sale of about $4.6m net of $6.8m of production premium earned through 12/31/2003. Consistent with the 10-K."
+   },
+   {
+    "file": "FY2003.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated 3/5/2004, with explanatory paragraphs on FIN 46 and SFAS 142 only, so no qualification on the discontinued-operations presentation. It is a clean opinion, not a test of the allocation method."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no insider trades, no amended 10-K. Nothing contradicts the sale accounting, but nothing confirms the escrow or premium collection either."
+   }
+  ],
+  "innocent_explanation": "The sale was a real, arm's-length two-stage disposal driven by the buyer's licensing delay. SFAS 144 required the platform to stay in continuing operations from March to August 2003, so the 10-Qs were not restated and a Q4 subtraction of revenue is distorted. The loss on sale is the transition-period profit ($11.6m) set against the price, plus premium earned on actual production. It was disclosed as $5.8m at the third-quarter close and fell to $4.6m as more premium was earned, which the filings trace. Restating 2001-02 changes only the continuing/discontinued split. It exposes weak continuing results and does not hide them. The caveats are that the allocation of overhead and funding is undisclosed and that the premium and escrow could not be checked against 2004 filings."
+ }
+}

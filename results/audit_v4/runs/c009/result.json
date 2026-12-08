@@ -1,0 +1,101 @@
+{
+ "id": "c009",
+ "version": 4,
+ "industry": "general",
+ "U": 6.0,
+ "n_anomalies": 11,
+ "n_triangle": 2,
+ "n_flags": 0,
+ "E": 0.4933,
+ "first_impression": 0.03,
+ "score": 0.2617,
+ "prob_model": 0.04,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H3": true,
+  "S6_H2": true,
+  "S6_H1": true,
+  "S6_H4": true,
+  "S6_H6": true,
+  "S6_H5": true,
+  "S7": true,
+  "S6_F1": true,
+  "S6_F2": true,
+  "S8": true
+ },
+ "n_calls": 17,
+ "cost_usd": 2.75,
+ "minutes_sum": 8.8,
+ "n_tool_calls": 95,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "FY": 15,
+   "index.md": 3,
+   "letters.csv": 1,
+   "10q/": 2,
+   "8k/": 1,
+   "form4": 1,
+   "proxy/": 1
+  },
+  "S2": {},
+  "S3": {
+   "FY": 13,
+   "index.md": 2,
+   "events.md": 1
+  },
+  "S3Q": {
+   "index.md": 1,
+   "events.md": 1
+  },
+  "S4": {},
+  "S5": {
+   "FY": 3,
+   "8k/": 1
+  },
+  "S6_H3": {
+   "FY": 3,
+   "events.md": 1
+  },
+  "S6_H2": {
+   "FY": 5,
+   "10q/": 3
+  },
+  "S6_H1": {
+   "FY": 6,
+   "10q/": 1
+  },
+  "S6_H4": {
+   "FY": 3
+  },
+  "S6_H6": {
+   "FY": 1
+  },
+  "S6_H5": {
+   "FY": 3,
+   "10q/": 3
+  },
+  "S7": {},
+  "S6_F1": {
+   "FY": 4,
+   "10q/": 1
+  },
+  "S6_F2": {
+   "FY": 4,
+   "10q/": 1
+  },
+  "S8": {
+   "FY": 1
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                              FY2008  FY2009  FY2010  FY2011  FY2012\nrevenue                            4,711   4,696   4,916   4,165   3,325\ncost_of_sales                      1,997   2,123   1,810   1,564   1,566\noperating_income                    -331    -322    -113    -505  -1,346\nnet_income                          -327    -167     -78    -516  -1,493\ncash_flow_from_operations            275     913     617     164    -358\naccounts_receivable                  804     514     505     563     229\nallowance_for_doubtful_accounts    7.815   6.262      11      19      19\ninventory                            868     842     774     702     633\ntotal_assets                       5,422   5,827   5,788   5,237   3,730\ntotal_debt                         0.000     121      40   0.000   0.000\nshareholders_equity                4,814   4,954   5,087   4,728   3,295\ndeferred_revenue                     n/a     123     110   0.000   0.000\ndso                                   62      40      38      49      25\ninventory_days                       159     145     156     164     148\ngross_margin                       0.576   0.548   0.632   0.624   0.529\noperating_margin                  -0.070  -0.069  -0.023  -0.121  -0.405\nallowance_ratio                    0.010   0.012   0.023   0.033   0.083\ndebt_to_assets                     0.000   0.021   0.007   0.000   0.000\naccruals_to_assets                -0.111  -0.185  -0.120  -0.130  -0.304\nrevenue_growth                       n/a  -0.003   0.047  -0.153  -0.202\naccounts_receivable_growth           n/a  -0.361  -0.018   0.114  -0.593\ninventory_growth                     n/a  -0.030  -0.082  -0.092  -0.098\nnet_income_growth                    n/a   0.490   0.535  -5.655  -1.893\ncash_flow_from_operations_growth     n/a   2.323  -0.324  -0.735  -3.186\ntotal_assets_growth                  n/a   0.075  -0.007  -0.095  -0.288\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                   revenue  net_income  accounts_receivable  inventory  cash_flow_from_operations\n2011Q1                 999        -138                  638        688                       -216\n2011Q2                 876        -176                  581        629                        102\n2011Q3               1,317         -67                  808        752                         68\n2011Q4 (computed)      972        -135                  563        702                        210\n2012Q1                 765        -358                  412        578                       -188\n2012Q2                 884        -258                  546        614                        -25\n2012Q3                 943        -498                  278        742                         89\n2012Q4 (computed)      732        -378                  229        633                       -233\nFY2011 Q4 share of revenue: 0.233\nFY2011 Q4 share of net_income: 0.263\nFY2012 Q4 share of revenue: 0.220\nFY2012 Q4 share of net_income: 0.254\n\nF-score (Dechow et al. 2011, model 1; 1.00 = unconditional rate, above 1.85 'substantial risk'): 0.21 (rsst -0.220, ch_rec -0.074, ch_inv -0.015, soft 0.460, ch_cs -0.109, ch_roa -0.239, issue 0)\n\nM-score (Beneish 1999, eight variables; above -1.78 suggests manipulation): -4.64 (DSRI 0.51, GMI 1.18, AQI 0.80, SGI 0.80, DEPI 0.94, SGAI 1.26, LVGI 1.20, TATA -0.304)\n\nBenford first-digit test on 509 numbers in the tables of the FY2012 annual report: MAD 0.0158 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}

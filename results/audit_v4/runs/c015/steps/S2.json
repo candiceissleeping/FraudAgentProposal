@@ -1,0 +1,73 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.069136,
+   "duration_ms": 22348,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 23072,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable (trade and finance receivables) vs. revenue",
+    "expected": "Trade receivables from dealers should move roughly in proportion to Truck and Parts revenue, falling sharply in 2009 (revenue -46%) after flat-to-slightly-lower 2007-2008 and a boom peak in 2006. DSO on trade receivables should be stable, perhaps slightly up in 2009 as mix shifts toward parts. Financial Services receivables (loans, leases, dealer wholesale) should not track sales one-for-one: they should decline more slowly, with average earning assets down about 17% in 2009, because they are long-duration portfolios of 3-6 years.",
+    "reason": "Trucks are shipped to independent dealers and revenue is recorded on shipment, so receivables should follow shipments with short collection cycles. The captive finance arm holds multi-year receivables that run off gradually, so a collapse in truck sales shrinks them only with a lag. Receivables falling much less than shipments in the Truck segment would signal channel stuffing or aggressive shipment-based recognition."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "CFO should exceed net income in most years, because depreciation on operating-lease equipment is large (several hundred million dollars) and is added back. In 2009 CFO should be well above the depressed net income of $111.9M, helped by working-capital release (lower inventory and receivables as volumes fall). In boom years such as 2005-2006 and 2008, CFO relative to income may be dampened by the build in receivables and inventory.",
+    "reason": "The business has high non-cash depreciation from leased trucks and a large equipment base. A downturn releases working capital, which boosts CFO relative to earnings. Net income persistently above CFO, with no working-capital build to explain it, would be a red flag for aggressive accruals."
+   },
+   {
+    "relationship": "Inventory vs. revenue and cost of sales",
+    "expected": "Inventories should move with production and sales: rising into 2006-2008 peaks and falling markedly in 2009 (deliveries -52%). Inventory turnover should be stable to slightly slower in 2009. The one exception is a possible 2008 step-up from the purchase of finished goods to secure supply. Inventory should include used trucks taken in trade, which may rise in a downturn. Write-downs for used-truck values should be modest.",
+    "reason": "Trucks are built to dealer orders and the 90-day firm backlog was $1.1B against $0.8B in 2008, so inventory is demand-driven and PACCAR cuts production quickly in downturns. Inventory falling far less than sales would indicate overstatement or obsolescence risk, as would an absence of used-truck valuation adjustments when used prices fell."
+   },
+   {
+    "relationship": "Deferred revenue / residual value guarantee deferrals",
+    "expected": "Deferred revenue should be a small, slowly changing balance relative to sales, tied to trucks sold with residual value guarantees (total guarantees $308.0M). It should not swing with the current year's revenue, though it may drift down as sales with guarantees decrease in 2009.",
+    "reason": "Only sales subject to residual value guarantees are deferred and recognised straight-line over the guarantee period (Note F). All other truck and parts revenue is recognised at shipment, so deferred revenue is structurally minor. A sudden release or jump would suggest a change in recognition policy."
+   },
+   {
+    "relationship": "Gross margin (Truck/Parts) and consolidated margin",
+    "expected": "Truck gross margin should be high single digits to low teens in 2005-2008 and fall sharply in 2009 to near zero or negative (-0.9% reported in the profile), due to under-absorbed fixed costs on 52% fewer deliveries. Parts margin should be stable at about 33-35%. Consolidated gross margin should fall in 2009 as the mix shifts toward parts but truck margin collapses. Financial Services margin should compress due to higher funding and credit costs.",
+    "reason": "Truck manufacturing has high operating leverage, with fixed plant and labour costs, while parts are a high-margin aftermarket product with steadier demand. The margin pattern should therefore follow volume. A 2009 gross margin that held up despite the volume collapse would contradict the cost structure and suggest capitalised costs or understated expenses."
+   },
+   {
+    "relationship": "Operating margin and SG&A / R&D",
+    "expected": "Pretax margin should peak around 2006 (net income about $1.5B on $15.5B), stay elevated in 2007, ease in 2008, and drop to low single digits in 2009 (return on revenue 1.4%). SG&A should fall in absolute terms in 2009 but rise as a percentage of sales (about 4.9%). R&D should fall (2009 $199M against $342M) and capex should drop sharply.",
+    "reason": "Costs are partly fixed and so only partly follow revenue. Cuts to discretionary spending, severance, and a lower variable bonus pool soften the decline in profit but do not fully offset it. Profit holding at 2008 levels would be inconsistent with a 46% sales decline."
+   },
+   {
+    "relationship": "Allowance for credit losses vs. past-dues and charge-offs (Financial Services)",
+    "expected": "The allowance should rise with deterioration through 2008-2009: 30+ day past dues went from 2.0% (2007) to 3.3% (2008) to 3.8% (2009), and net charge-offs from about $26M (2007) to $105M (2008) to $122M (2009). The allowance as a percentage of receivables should therefore increase. The allowance in dollars may be roughly flat to modestly lower in 2009 only because the portfolio shrank. Provision should be near or below charge-offs only if the portfolio is shrinking.",
+    "reason": "Reserves should follow credit quality and loss experience. The profile shows allowance falling $17.4M in 2009 while Europe, Mexico and Australia deteriorated and past dues rose, which does not match the expected direction and means reserve adequacy should be tested. Dollar decline would be acceptable only if the allowance ratio held or increased."
+   },
+   {
+    "relationship": "Operating lease equipment, depreciation and residual values",
+    "expected": "Equipment on operating leases should grow through 2006-2008 and flatten or shrink in 2009 as new originations slow. Depreciation should rise in 2009 because of extra depreciation on lower residual values ($45.6M against $6.9M in 2008), and used-truck gains and losses should deteriorate. Residual value reductions should lag the used-truck price decline in 2008 and become larger in 2009.",
+    "reason": "Used-truck prices fell with the cycle, and residuals of $1.14B are an estimate that management can influence. Delaying write-downs flatters earnings. The 2009 step-up fits the market downturn, but little adjustment in 2008 would suggest the estimate was slow to respond."
+   },
+   {
+    "relationship": "Debt, interest expense and liquidity",
+    "expected": "Truck and Other should carry little debt and substantial cash and securities (about $2.1B), stable year to year. Financial Services debt should follow earning assets: rising through 2008 and falling in 2009 (net repayment of about $1.6B). Interest expense should follow rates and debt levels, falling in 2009 on lower balances, and the interest coverage of the finance arm should stay comfortable.",
+    "reason": "Captive finance is funded by commercial paper and notes in proportion to its portfolio, while the manufacturing side is funded internally. A debt increase unrelated to portfolio growth, or cash that is unusually high against debt, would need explaining."
+   },
+   {
+    "relationship": "Warranty accrual and effective tax rate",
+    "expected": "The warranty accrual should be about 1.2-1.3% of truck revenue and should fall in absolute terms in 2009 with volumes, although there may be a lag from claims on earlier trucks, so the ratio could rise in 2009. The effective tax rate should be about 29-31% in 2005-2008, but higher in 2009 (36.1%) because of the $11.4M Mexican charge and low pretax income.",
+    "reason": "Warranty cost follows units sold with a lag, and the tax rate reflects the jurisdiction mix and discrete items. A warranty ratio that falls sharply while new engines and emission technology are being introduced would suggest under-accrual. An unexplained tax rate drop in 2009 would be suspicious."
+   }
+  ]
+ }
+}

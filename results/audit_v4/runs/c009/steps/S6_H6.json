@@ -1,0 +1,86 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.0976258,
+   "duration_ms": 13963,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_03q554qz; grep -n -i \"license revenue\\|licence revenue\" FY2012.txt | head -20; grep -n -i \"return\\|bill and hold\\|distributor\" FY2012.txt | head -15; ls external/10q | tail -5",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44066,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the revenue-recognition policy in FY2012.txt (line 957 and line 2035). It says licence revenue is 'recognized based on the terms and conditions of individual contracts'. The wording is unchanged from earlier years, and it gives no detail on multi-element terms, minimum fees or returns.",
+   "Compared licence and product revenue by year in the FY2012.txt segment tables. Licence revenue fell from $1,332k to $642k (-52%), which is about $690k of the $840k total decline. Product revenue fell only 5%.",
+   "Checked the quarterly figures from the 10-Qs and the computed Q4. Q4 2012 revenue of $732k was the lowest of the eight quarters, and Q4 was 22% of the year, so there is no year-end spike.",
+   "Compared receivables, DSO and deferred revenue with revenue. AR fell 59% to $229k, DSO fell to 25 days, and deferred revenue was nil. The M-score of -4.64 and F-score of 0.21 are far from their thresholds.",
+   "Searched FY2012.txt for returns, bill-and-hold and distributor terms. It has only generic distributor wording and a risk factor on managing distributor relationships. It discloses no return rights, side agreements or sell-through terms.",
+   "Checked the external folder for independent evidence. There are no SEC comment letters, no NT filings, no auditor change, and no restatement of revenue. The only 10-Q/As were a Part II item and an XBRL-only filing. Marcum gave an unqualified opinion with no going-concern paragraph."
+  ],
+  "anomalies": [
+   {
+    "item": "AR and DSO fell sharply in 2012 (AR -59%, DSO 49 to 25) against revenue down 20%",
+    "explained": "partly",
+    "why": "The direction is the opposite of what early recognition would produce, and it is consistent with the cash balance and the Q4 revenue low. The cause, such as collection of the large Customer A balance, rests only on management's statements. The 2011 note gives Customer A 61% of receivables and the 2012 note gives 32%, and nothing independent explains the difference."
+   },
+   {
+    "item": "Q3 2011 revenue spike ($1,317k against about $900-1,000k in other quarters) with AR rising 11% in a year when revenue fell 15%",
+    "explained": "no",
+    "why": "Lumpy licence contracts are management's explanation only. No independent evidence such as a comment letter or a restatement bears on it. It concerns the comparative year, and FY2012 shows no similar pattern."
+   },
+   {
+    "item": "Licence terms are undisclosed and deferred revenue is nil in 2011 and 2012",
+    "explained": "no",
+    "why": "The policy gives no detail on contract terms. The nil balance cannot be tested from the filings. The 2011 release of $110k of deferred revenue is unexplained, but it is small and did not affect 2012."
+   },
+   {
+    "item": "Licence revenue fell 52%, attributed to fewer PC models using the technology",
+    "explained": "partly",
+    "why": "Product revenue and total revenue also fell, and the Q4 low is consistent with weak demand. Both are consistent with the decline, but the PC-model cause is stated only by management. No third-party data are in the files."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Revenue policy: 'License revenue is recognized based on the terms and conditions of individual contracts'. Licence revenue $641,721 against $1,332,312 (-52%). MD&A attributes the fall to fewer PC models with the technology."
+   },
+   {
+    "file": "external/10q/2012-11-14_2012-09-30.txt and the other 10-Qs",
+    "kind": "management",
+    "detail": "Quarterly revenue in 2012 was 765, 884, 943 and 732 (computed Q4). Quarterly AR was 412, 546, 278 and 229. Q4 was the lowest quarter for revenue, with no year-end loading."
+   },
+   {
+    "file": "FY2012.txt (auditor's report, Marcum LLP)",
+    "kind": "independent",
+    "detail": "Unqualified opinion dated March 29, 2013, with no going-concern or revenue-related emphasis. The audit gives limited independent assurance on licence terms."
+   },
+   {
+    "file": "external/events.md, letters.csv, nt.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices and no auditor change. The 10-Q/As were not revenue restatements. This is absence of evidence only."
+   },
+   {
+    "file": "Program indicators",
+    "kind": "independent",
+    "detail": "M-score -4.64 (DSRI 0.51), F-score 0.21, accruals to assets -0.30. The Benford MAD of 0.0158 is marginal and low-weight."
+   }
+  ],
+  "innocent_explanation": "Licence revenue fell because fewer PC models used the company's technology. Customer A's large 2011 licence and product balance was collected in 2012, which lowered AR and DSO. The Q3 2011 spike and the Q3 2012 inventory build reflect lumpy contracts and batch manufacturing. Revenue fell in every line and Q4 was the weakest quarter, so the pattern fits a shrinking business and not recognition pulled forward."
+ }
+}

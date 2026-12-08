@@ -1,0 +1,122 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1409186,
+   "duration_ms": 23332,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "impairment|valuation allowance|Section 382",
+     "/tmp/audit_v4_jail__8rjmisr/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__8rjmisr; ls external/letters external/amend 2>&1 | head; grep -il \"valuation allowance\" external/10q/* | head -20",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__8rjmisr/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__8rjmisr/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__8rjmisr/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__8rjmisr; for f in FY2009 FY2010 FY2011; do echo $f; grep -n -i \"not required to be tested\\|was not impaired\\|not impaired\\|No impairment\" $f.txt | head -5; done; grep -n -i \"valuation allowance\\|impair\" external/10q/2012-11-14_2012-09-30.txt | head -10; grep -n -i \"deferred ta",
+     ""
+    ],
+    [
+     "Grep",
+     "not required to be tested|not impaired|No impairment",
+     "/tmp/audit_v4_jail__8rjmisr"
+    ],
+    [
+     "Grep",
+     "valuation allowance|impair",
+     "/tmp/audit_v4_jail__8rjmisr/external/10q/2012-11-14_2012-09-30.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44421,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2012 deferred tax note: the allowance rose from $8,707,379 to $9,214,000 (+$506,621). The net deferred tax asset went from $154,621 to nil, which matches the $154,637 provision. (FY2012.txt)",
+   "Read the FY2012 intangibles note and impairment policy: carrying value is $752,973 (core technology $441,421, patents and trademarks $311,552). Amortisation was $481,163, and the core technology balance was $441,421 at year-end. The note says the DSP segment passed an undiscounted gross-margin test at 12/31/2012. (FY2012.txt)",
+   "Compared the impairment wording in FY2008 to FY2012. Every year says 'No impairment charges were recognized'. FY2009 and FY2011 say the DSP segment 'was not required to be tested', and only FY2012 reports a test. (FY2009.txt, FY2011.txt, FY2012.txt)",
+   "Checked timing of the full valuation allowance in the Q3 2012 10-Q. It records a $154,261 provision in the quarter, with the same reasoning as the 10-K. The 10-K figure is $154,637, a difference of about $376 that is probably rounding. (external/10q/2012-11-14_2012-09-30.txt)",
+   "Checked Section 382 disclosure: $30m of $50m NOL may be limited, and the 2007 valuation allowance was cut by $11.7m. FY2012 shows $19.4m net NOLs after Section 382. This is consistent with the allowance table. (FY2012.txt)",
+   "Looked for SEC comment letters and for any later impairment. The external folder has no letters, amended 10-Ks or NT filings, and no filing dated after 2013-03-29 exists to show later results. (external/)",
+   "Noted that the FY2011 segment asset reallocation of about $63k was already flagged in the earlier steps. Total assets are unchanged, and the shift is too small to affect a $441k core technology test. (FY2012.txt)"
+  ],
+  "anomalies": [
+   {
+    "item": "Full valuation allowance booked only in Q3 2012, after four loss years, with the deferred tax asset ($155k) carried until then",
+    "explained": "partly",
+    "why": "The allowance table reconciles arithmetically and the 10-Q and 10-K agree on the amount. The charge hurt FY2012 earnings, so it did not flatter them, and no bonus is reachable. The late timing rests only on management's narrative. No SEC letter or auditor statement questions it. The 2011 allowance change was only $79, which still looks odd."
+   },
+   {
+    "item": "DSP core technology impairment test skipped in 2008-2011 and passed in 2012, with no forecast assumptions disclosed",
+    "explained": "partly",
+    "why": "The $441k core technology carrying value is small and amortises to zero in 2013, so the effect is limited. The test is based on management's own undiscounted gross-margin projections, and the disclosure gives no assumptions. The auditor's unqualified opinion is independent support but not specific to this estimate. Impairment risk rose as DSP and licence revenue fell, and the 'not required to be tested' wording is unsupported."
+   },
+   {
+    "item": "FY2011 segment assets for DSP moved from $3,114,849 to $3,178,206 and Anti-Noise from $2,122,515 to $2,059,158, with no reason given",
+    "explained": "no",
+    "why": "No reason is given and no independent evidence addresses it. Total assets reconcile and the amount is about $63k, so the effect is immaterial to the test."
+   },
+   {
+    "item": "No later impairment or SEC comment is available to confirm or refute the estimates",
+    "explained": "partly",
+    "why": "The provided files stop at 2013-03-29, so the retrospective review cannot be completed. The absence of SEC letters is mildly supportive, but it is not proof of honesty."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Valuation allowance $8,707,379 to $9,214,000. Deferred tax asset net $154,621 to nil. Provision $154,637. Intangibles $752,973. 'not impaired' for DSP segment at 12/31/2012. NOL $19.4m after Section 382."
+   },
+   {
+    "file": "external/10q/2012-11-14_2012-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 2012 provision for income tax of $154,261 for the full valuation allowance. Impairment policy is unchanged and no impairment was recognised."
+   },
+   {
+    "file": "FY2009.txt / FY2011.txt",
+    "kind": "management",
+    "detail": "DSP segment 'was not required to be tested for recoverability' at 12/31/2008-2011."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Marcum LLP unqualified opinion dated 2013-03-29, with no going-concern paragraph. It is not specific to the tax or impairment estimates."
+   },
+   {
+    "file": "external/ (letters.csv, nt.csv)",
+    "kind": "independent",
+    "detail": "No SEC comment letters or late-filing notices. No amended 10-K/A."
+   }
+  ],
+  "innocent_explanation": "The company is a very small loss-making business. It held a deferred tax asset on weak evidence until the Q3 2012 results, which made the negative evidence clear, and then took a full valuation allowance. That charge worsened the reported loss. The core technology was tested only when conditions deteriorated, and a $441k balance that amortises to zero in 2013 passes easily on undiscounted gross margin. The segment asset reallocation is a small housekeeping reclassification."
+ }
+}

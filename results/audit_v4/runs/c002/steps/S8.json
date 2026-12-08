@@ -1,0 +1,121 @@
+{
+ "step": "S8",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2553947,
+   "duration_ms": 20807,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "not probable within FAS 5",
+     "/tmp/audit_v4_jail_nle5ypw5/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "accretes discounts",
+     "/tmp/audit_v4_jail_nle5ypw5/FY2003.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 135497,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "anomalies": [
+   {
+    "item": "Sterling Trust/Adderley judgment (about $6.2m damages plus about $2.8m conditional fees) with no accrual, no loss range, and a policy of accruing only on a final judgment",
+    "account_area": "Litigation contingency / equity",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Item 3 of FY2003 states that management found the loss 'not probable within FAS 5' and booked no accrual, even though two courts ruled against Sterling Trust. The same stance appears in FY2000, so it predates the 2003 covenant amendment. The Texas Supreme Court asked for full briefing, so the case is live. The exposure is disclosed in dollars and the auditor's opinion is clean. A full accrual would leave equity near $60.7m, so the covenant would not be breached. Support for 'not probable' comes from management and counsel only, so this is a policy and disclosure weakness, not shown concealment."
+   },
+   {
+    "item": "Gains on sale of $14.3m, 71% of it gains on repurchased FHA/VA loans, with the continuing operations at a loss. The 10-Qs and 10-K show the gains in different lines.",
+    "account_area": "Revenue / gain on sale",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The apparent 27-fold jump is partly a definitional artefact, since 2002 gains were $5.5m on the company's own basis. FHA/VA gains rose steadily ($1.8m, $4.9m, $10.2m). The quarterly amounts ($3.1m, $4.1m, $1.2m, about $1.8m) show no Q4 bunching. The line placement between the 10-Qs and the 10-K is not reconciled. There are no SEC letters or amendments."
+   },
+   {
+    "item": "MSR valuation allowance: $2.95m net recovery in 2003, with the Q3 recovery of $5.1m at peak prepayments, and a $5.0m direct write-down",
+    "account_area": "Estimates / MSR",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The pattern roughly follows the rate cycle and the write-down gave no earnings benefit. The inputs are management's own and the Q3 timing sits oddly against peak prepayments. No independent price check is available."
+   },
+   {
+    "item": "Allowance, provision and OREO: Q4 2002 negative provision with rising nonaccruals, Q1 2003 allowance drop and rebuild, OREO up $2.5m in Q4 2003, and missing impaired-loan and TDR data",
+    "account_area": "Allowance for loan losses / OREO",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "In 2003 the provision was 1.14x charge-offs and the allowance rose, so there was no release to help earnings. The Q4 2002 item has no explanation. Reserve adequacy cannot be tested without SFAS 114 data, and the only independent evidence is a clean audit opinion."
+   },
+   {
+    "item": "Accretion of discounts and premiums on held-for-sale loans to interest income, contrary to SFAS 91 deferral. Held-for-sale loans of $999m, with no quantified lower-of-cost-or-market allowance. Island Mortgage exposure.",
+    "account_area": "Loans held for sale / interest income",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Note F-13 admits that SFAS 91 requires deferral and that the company accretes instead. The effect is not quantified. KPMG's opinion is unqualified. The Island Mortgage settlements actually paid are small, and the preference action is unresolved."
+   },
+   {
+    "item": "Discontinued-operations restatement of 2001-02 and the platform sale. This covers the overhead allocation, the escrow and premium, the loss changing from $5.8m to $4.6m, and Q4 revenue that cannot be derived.",
+    "account_area": "Discontinued operations / presentation",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The 8-Ks corroborate the agreement date, the closing and the terms, and the loss arithmetic ties across the 8-K, the press release and the 10-K. Net income is unchanged. The allocation method is undisclosed and collection of the escrow and premium cannot be checked."
+   },
+   {
+    "item": "Repeated unexplained reclassifications and recast operating cash flow (FY2001 at -352.8m, -362.1m and -238.7m), brokerage and receivables changes, and the Benford MAD of 0.0157",
+    "account_area": "Presentation / cash flow",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The large changes follow the discontinued-operations presentation and the move of held-for-sale loan flows into operations. The small moves are net-income-neutral. The only explanation is boilerplate. Benford is a weak signal for a bank with many rounded and restated figures."
+   },
+   {
+    "item": "Related parties and regulatory items: First Matrix net capital deficiency, Gibson consulting payments doubling to $500k, Legent competition, the $6.0m joint-venture guarantee",
+    "account_area": "Disclosure / related parties",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The deficiency was found by the NASD, disclosed and cured at once. The consulting payments tie between the notes and the proxy. The amounts are immaterial to the consolidated statements."
+   },
+   {
+    "item": "Auditor independence: KPMG hired in 2001, former KPMG partner Skiba ran the bank until 2003, non-audit fees about 20% with no pre-approval policy",
+    "account_area": "Governance / auditor",
+    "size": "small",
+    "explained": "yes",
+    "reason": "Skiba left KPMG about 1990 and was a director since 1996. The change of auditor rested on competitive bids and Ernst & Young's letters showed no disagreements. Tax fees are modest."
+   }
+  ],
+  "triangle": {
+   "incentive_pressure": {
+    "present": true,
+    "evidence": "Thin covenant cushions (equity floor $60m against $69.7m, bank earnings above $7.5m, classified-asset caps). Continuing operations lost $1.0m, and net income of $2.3m depended on discontinued income and FHA/VA gains. The revolver needs renewal and the senior notes mature in 2004. Executive pay incentives are weak, as no 2002 bonuses were paid and there are no insider trades."
+   },
+   "opportunity": {
+    "present": true,
+    "evidence": "Founders own about 53% and insiders 57%. The same CFO has served since 1993, and there are Co-CEOs and a poison pill. Large judgemental estimates (MSRs, allowance, loans held for sale, litigation, overhead allocation) are not covered by an audit of internal control. Unexplained reclassifications. The audit committee is independent."
+   },
+   "attitude": {
+    "present": false,
+    "evidence": "There are no SEC letters, no NT filings, no 10-K/As and no auditor disagreements. The litigation accrual policy is aggressive but long-standing and fully disclosed. The departure from SFAS 91 is openly disclosed. There is no evidence of a dishonest attitude."
+   }
+  },
+  "flags": [],
+  "red_flags": [
+   "No accrual for the Adderley judgment of about $9m despite adverse rulings, and no loss range",
+   "Net income depends on discontinued income and FHA/VA repurchase gains, while continuing operations lost money",
+   "Disclosed departure from SFAS 91 on held-for-sale loans, with no quantification",
+   "Thin covenant cushions together with estimate-heavy earnings and founder control",
+   "Unexplained reclassifications and recast cash flows"
+  ],
+  "reasoning": "There are real incentive and opportunity factors: covenants, weak continuing earnings, founder control and many estimates. The anomalies are mostly disclosed, tie to corroborated events (the platform sale) or look like presentation changes. There are no SEC comment letters, late filings, amendments, insider trades, auditor disagreements or regulatory actions. The weak points are the litigation accrual policy and the SFAS 91 departure, but both are disclosed and look like GAAP policy weaknesses, not concealment. The probability of an SEC accounting enforcement action for FY2003 is low but above the base rate.",
+  "prob": 0.07
+ }
+}

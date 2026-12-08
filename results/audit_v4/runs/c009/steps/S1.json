@@ -1,0 +1,179 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.4936906,
+   "duration_ms": 73690,
+   "num_turns": 21,
+   "n_tool_calls": 20,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; ls; wc -l FY*.txt; cat external/proxy_index.csv | head -20; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; grep -n \"^## FY2012\" -A60 index.md | head -90; grep -n \"2012-08-08\" external/proxy_index.csv | awk -F, '{print $2,$3}' | head -60; ls external/*",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; grep -n \"^## FY2012\" -A60 index.md | head -90; grep \"2012-08-08\" external/proxy_index.csv | cut -c1-110 | head -70; ls external/*",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fbi943_3/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; sed -n 1877,1990p FY2012.txt | cut -c1-600; sed -n 2639,2689p FY2012.txt | cut -c1-500; sed -n 1650,1680p FY2012.txt | cut -c1-400; ls external/letters external/amend external/nt 2>&1 | head; cat external/letters.csv external/nt.csv | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; for f in 2008 2009 2010 2011; do echo \"=== $f\"; grep -n -i -E \"^/s/ *(Marcum|BDO|Eisner|[A-Z][a-z]+ LLP)|Marcum LLP$|BDO Seidman|Eisner|substantial doubt|material weakness|not effective|restat|Chief Financial Officer since|Chief Executive Officer since\" FY$f.txt | cut",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; for f in 2008 2009 2010 2011; do echo \"=== $f\"; grep -n -E \"Net Revenues \\||Net revenues \\||Net (loss|income|\\(loss\\) income|income \\(loss\\)) \\|\" FY$f.txt | head -6 | cut -c1-250; grep -n -i -E \"Customer [A-D] \\||Supplier [A-D] \\|\" FY$f.txt | head -8; done",
+     ""
+    ],
+    [
+     "Grep",
+     "Marcum|BDO|Eisner|substantial doubt|material weakness|not effective|restate",
+     "/tmp/audit_v4_jail_fbi943_3"
+    ],
+    [
+     "Grep",
+     "^(Net [Rr]evenues|Net (loss|income)[^|]*|Customer [A-D]|Supplier [A-D]) \\|",
+     "/tmp/audit_v4_jail_fbi943_3"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; sed -n 1155,1163p FY2008.txt; sed -n 1666,1716p FY2008.txt | cut -c1-300; sed -n 1206,1244p FY2008.txt | cut -c1-300; sed -n 2326,2345p FY2008.txt | cut -c1-200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; head -60 external/10q/2012-08-21_2012-06-30_amended.txt | cut -c1-400; grep -n -i \"amendment\\|purpose of this\" external/10q/2012-08-21_2012-06-30_amended.txt | head; grep -n -i \"amendment\\|purpose of this\\|restate\" external/10q/2009-03-31_2008-09-30_amended.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; sed -n 105,125p external/10q/2009-03-31_2008-09-30_amended.txt; cat external/8k/2012-08-01*.txt | head -40 | cut -c1-900; cat external/form4.csv | head -30; sed -n 40,80p FY2010.txt >/dev/null",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; sed -n 263,300p external/proxy/2012-08-08.txt | cut -c1-300; sed -n 405,440p external/proxy/2012-08-08.txt | cut -c1-300; grep -n -i \"related\\|transactions with\" external/proxy/2012-08-08.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; grep -n -E \"^License revenues \\||^Net product revenues \\||^Loss from operations|^Income \\(loss\\) from operations|^Cash \\||^Provision for income|going concern|long term debt|Long term debt|customer deposit|Short term customer\" FY2009.txt FY2010.txt FY2011.txt | cut -c1",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbi943_3; sed -n 1505,1530p FY2009.txt | cut -c1-500; sed -n 1190,1200p FY2009.txt | cut -c1-300",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Andrea Electronics Corporation (New York, founded 1934, Bohemia NY, 18 employees plus 11 consultants at 12/31/2012) designs microphone and noise-cancelling technology for speech-based applications: speech recognition, VoIP, conferencing, in-vehicle use and consumer headsets. It is a tiny OTCQB-quoted smaller reporting company (stock $0.02–$0.08, 63.7m shares). The filings call the markets 'highly competitive'. They say most competitors have 'significantly greater financial, marketing, technical and other resources'. The company relies on patents expiring 2013–2030 and on OEM and collaborator channels. Demand depends on PC unit sales, because licence revenue fell 52% in 2012 on 'a decrease in sales of PC models which feature our technology'. Revenue has declined every year since 2010 (FY2010 $4.92m, FY2011 $4.16m, FY2012 $3.32m, down 20%).",
+  "revenue_sources": "FY2012 net revenues were $3,324,916 (FY2011 $4,164,652). Product revenue was $2,683,195 and licence revenue $641,721.\n- Anti-Noise Products segment: $2,111,359 (64% of revenue; 53% in 2011). This is headsets and NC/ANC/ANR products, including OEM sales for educational software of $433k.\n- DSP Microphone and Audio Software segment: $1,213,557 (36%; 47% in 2011). This is automotive array microphones of $314k, other DSP products of $258k and licences of $642k.\nLicence revenue by year: 2008 $1.53m, 2009 $1.14m, 2010 $1.59m, 2011 $1.33m, 2012 $0.64m.\nGeography: US $2.77m, foreign $0.56m.",
+  "revenue_recognition": "Product revenue is recognised when title and risk of loss pass to the customer, generally on shipment. Licence revenue is recognised under ASC 985 (Software) and ASC 605 'based on the terms and conditions of individual contracts'. Fee-based services are short-term, time-and-materials and recognised as performed. Shipping billed to customers was $66k in 2012.\nFactors that raise risk:\n- Licence revenue depends on individually negotiated contracts and is lumpy. It was 28–32% of revenue in 2008, 2010 and 2011, and 19% in 2012.\n- The company has had customer deposits and deferred revenue (a $93k deposit in 2009, $79.6k in 2010–11, nil in 2012).\n- Sales go through OEMs, distributors and collaborators.\nThe policy wording is unchanged across all five years.",
+  "customers_and_suppliers": "Customers (share of revenue):\n- Customer A: 14% (2008), 20% (2009), 25% (2010), 26% (2011), 17% (2012).\n- Customer B: 12% in 2012 and 10% in 2011.\n- Customer C: 22% in 2008 and 20% in 2009.\nCustomer A was 32% of receivables at 12/31/2012. The note also says A and B were 61% and 8% of receivables at 12/31/2011, which is not consistent with the 32% figure and may be a typo.\nSuppliers are highly concentrated. Supplier A (Asian contract manufacturer) supplied 57% of purchases in 2008, 96% in 2009, 75% in 2010, 72% in 2011 and 70% in 2012. It was 58% of accounts payable at 12/31/2012.\nCertain specialised components (microphones, DSP boards) come from a limited number of suppliers with long lead times. Cash is held at three banks and exceeds FDIC limits.",
+  "financing_and_covenants": "There is no bank debt and no covenants. A small unsecured HSBC loan of $121,000 (6.4%, 60 instalments, taken December 2009) was repaid in 2010–11, and none was outstanding at the end of 2011 or 2012.\nHistorical financing was convertible preferred stock:\n- Series C: 44.2 shares, convertible into 2,023,658 common shares at $0.2551, with accrued dividends of $73,921.\n- Series D: 907,144 shares, convertible into 3,628,576 common shares at $0.25.\nBoth series have anti-dilution and variable-price substitution features. The company concluded that the embedded conversion features need no bifurcation.\nSeries D carries registration-delay cash payments. The Series D warrants expired unexercised in 2009.\nCash was $1.75m at 12/31/2012, down from $2.19m, and about $1.5m at 3/22/2013. Operating cash flow was -$358k in 2012 and +$164k in 2011. The company says 'additional financing might be required' and has no financing commitment.\nNo regulatory capital requirements apply. No going-concern paragraph appears in the auditor's reports.",
+  "investments_acquisitions_unconsolidated": "None. There are no acquisitions, equity-method investments or unconsolidated entities in 2008–2012. The company states it has no off-balance-sheet arrangements. The consolidated statements include wholly owned subsidiaries only. The main intangibles are core technology (acquired earlier, $8.57m gross, carrying value $441k and fully amortised in 2013) plus patents and trademarks (carrying value $312k). The HQ lease is from an unrelated party (expires April 2015).",
+  "judgemental_policies_and_estimates": [
+   "Revenue recognition for licence contracts under ASC 985/605, which are contract-specific and lumpy; also product revenue cut-off at shipment",
+   "Deferred tax asset valuation allowance: a full allowance was recorded in Q3 2012, giving a $154,637 tax provision on a pre-tax loss and a $9.2m valuation allowance. Also the Section 382 limitation on NOLs ($30m of $50m possibly limited)",
+   "Inventory reserve: $654,950 against $1,288,019 gross (51%); finished goods are $1.26m against annual cost of revenue of $1.57m",
+   "Impairment of long-lived and intangible assets (ASC 360): core technology is tested on undiscounted gross margin of the DSP segment; the 2011 test was skipped as 'not required'; carrying value $753k",
+   "Allowance for doubtful accounts ($18,980)",
+   "Stock-option valuation (Black-Scholes), with 17.3m options outstanding and $58.6k of expense in 2012",
+   "Classification and embedded-derivative analysis of the Series C/D convertible preferred stock",
+   "Contingencies (asbestos suit)",
+   "Product warranty"
+  ],
+  "performance_measures_and_targets": "Management reviews revenue by segment, gross margin (cost of revenues 47% in 2012 against 38% in 2011), operating loss, cash and working capital ($2.26m). There are no debt covenants and no analyst focus is visible in the filings.\nCEO compensation (Douglas Andrea, employment agreement effective 8/1/2012, expires 7/31/2013):\n- Base salary is $350,000, voluntarily cut by $50,000 a year from December 2012.\n- Quarterly bonus is 25% of pre-bonus after-tax quarterly earnings above $25,000, capped at $12,500 per quarter.\n- Annual bonus is 10% of pre-bonus after-tax earnings above $300,000.\n- Earnings are adjusted to remove the effect of deferred-tax-asset recognition changes. Bonuses are payable when cash flow permits, and the Compensation Committee has sole discretion over any extra bonus.\n- Change-in-control payment is 2x base salary. Severance is 6 months' base salary.\nNo bonuses were paid in 2011 or 2012 and no options were granted in 2011 or 2012. The CFO has a change-in-control agreement of 3x average five-year compensation.\nThe bonus thresholds are well above recent results (net losses of $0.08m in 2010, $0.52m in 2011 and $1.49m in 2012), so the incentive to inflate earnings is weak. The 2012 salary table shows CEO $347,125 and CFO $157,330.",
+  "changes_over_five_years": [
+   "Net revenues fell from $4.71m (2008) and $4.70m (2009) to $4.92m (2010), $4.16m (2011) and $3.32m (2012)",
+   "Licence revenue peaked at $1.59m in 2010 and fell to $0.64m in 2012",
+   "Net loss: $327k (2008), $167k (2009), $78k (2010), $516k (2011), $1.49m (2012)",
+   "Segment mix shifted to Anti-Noise (53% to 64% of revenue) as DSP/licensing declined",
+   "Cost of revenues rose from 38% to 47% of revenue in 2012",
+   "A $121k HSBC loan was taken in December 2009 and repaid by 2011",
+   "Series D warrants expired unexercised in 2009",
+   "Full deferred tax valuation allowance in Q3 2012, a $154.6k charge",
+   "Cash fell from $2.19m to $1.75m in 2012 and operating cash flow turned negative",
+   "An asbestos suit naming the company was filed in December 2010 and served April 2011. FY2008 reported only 'routine litigation'",
+   "The stock moved from OTCBB to OTCQB",
+   "The 10-K's Item 9A(T) heading was dropped after FY2009",
+   "Headcount is now 18",
+   "Supplier A dependence is 70–96% of purchases"
+  ],
+  "auditor_by_year": {
+   "2008": "Marcum & Kliegman LLP, unqualified opinion",
+   "2009": "Marcum LLP (renamed), unqualified",
+   "2010": "Marcum LLP, unqualified",
+   "2011": "Marcum LLP, unqualified",
+   "2012": "Marcum LLP (Melville, NY), unqualified, report dated March 29, 2013; no ICFR audit opinion because the company is a non-accelerated filer; no going-concern paragraph. Audit fees were $122,000 for 2012 and $127,000 for 2011, with no audit-related, tax or other fees."
+  },
+  "auditor_changes_or_disagreements": "None disclosed. Item 9 says 'None' in all five years. The same auditor has served throughout (the name changed from Marcum & Kliegman LLP to Marcum LLP in 2009). The 2012 proxy again proposes Marcum for ratification.",
+  "internal_control_findings": "None disclosed in any year, 2008–2012. Management's COSO-based ICFR report concluded ICFR was effective at 12/31/2012 and disclosure controls were effective, with no changes in Q4 2012. Management concluded the same in earlier years. There is no auditor attestation, which is not required. No material weakness was reported. As a mitigant, the audit committee financial expert is a CPA and former CFO.",
+  "management_turnover": "Very stable. Douglas J. Andrea has been CEO since January 2005, Chairman since November 2001 and Corporate Secretary since 2003. Corisa Guiffre has been CFO since June 2003 (previously Controller from 1999; former Arthur Andersen). The directors are unchanged across all five years: Jones (since 1996), Libin (2002), Migliozzi (2003) and Spaet (2003). There was no change of counsel disclosed. The only 8-K item 5.02 filings are CEO employment agreements, dated 7/14/2010 and 7/26/2012 (renewals).",
+  "management_domination": "Yes, to a moderate degree for a company this size. The CEO, Douglas Andrea, is also Chairman, President and Corporate Secretary and has been CEO for eight years. He holds 13.0% beneficial ownership, almost all of it options (9.166m options against 261k shares). Management is two people (CEO and CFO), so segregation of duties is thin, and the CFO has been in the role for ten years. The board explicitly rejects separating the Chairman and CEO roles.\nMitigants: the four other directors are independent (Nasdaq standard) and form the audit committee, Migliozzi is a CPA and financial expert, the CEO does not vote on related-party transactions, and there are no related-party transactions in Item 13 beyond director independence. The CEO's bonus thresholds are unreachable at current losses, and he voluntarily cut his pay in December 2012.",
+  "legal_and_regulatory_proceedings": "FY2008–2009: only 'routine litigation incidental to business'.\nDecember 2010: Audrey Edwards, Executrix of the Estate of Leon Leroy Edwards, sued 3M and over 90 other defendants, including Andrea, in Providence County, Rhode Island Superior Court. The suit alleges asbestos-containing products contributed to Mr. Edwards' death. Andrea was served in April 2011, retained counsel, filed a response and believes the suit is without merit. This is still the only matter in FY2012 and there is no reserve.\nThe filings show no SEC inquiry, no regulatory agreements, no restatements and no unresolved staff comments (Item 1B is 'None'). The company has received no SEC comment letters, and external/letters.csv and nt.csv contain no entries.",
+  "external_events": [
+   "2008-05-12 to 2012-11-14: 17 10-Qs were filed on schedule, with no NT 10-K or NT 10-Q late-filing notices (external/10q/, nt.csv empty)",
+   "2009-03-31: 10-Q/A for the period ended 2008-09-30. It added Part II Item 4 disclosure of the 8/8/2008 annual meeting vote only and made no financial changes (external/10q/2009-03-31_2008-09-30_amended.txt)",
+   "2010-07-20: 8-K item 5.02, CEO Andrea employment agreement dated 7/14/2010 (external/8k/2010-07-20_0001193125-10-161654.txt)",
+   "2010-09-28, 2011-09-29 and 2012-09-21: 8-K item 5.07 annual meeting votes (external/8k/)",
+   "2012-08-01: 8-K item 5.02, new CEO employment agreement dated 7/26/2012 effective 8/1/2012, $350,000 salary and bonus formula (external/8k/2012-08-01_0001145443-12-000897.txt)",
+   "2012-08-21: 10-Q/A for Q2 2012, filed only to furnish XBRL Exhibit 101, no other changes (external/10q/2012-08-21_2012-06-30_amended.txt)",
+   "Proxy statements dated 2008-07-16, 2009-06-15, 2010-08-20, 2011-08-18 and 2012-08-08 (external/proxy/). The 2012 proxy shows Marcum audit fees of $127k for 2011 and $122k for 2010, a ratification proposal, a combined Chairman/CEO structure and an audit committee of four independent directors",
+   "Insider trades (external/form4.csv, form4_quarterly.csv). Buys: 2009Q3 two buys of 34,886 shares ($4.9k), 2009Q4 two buys of 75,000 shares ($5.3k), 2010Q2 one buy of 50,000 shares ($3.5k), 2011Q3 one buy of 40,000 shares ($2k). Sales: director Spaet sold 300,000 shares in 2010Q2 (about $20k) and 80,000 in 2010Q3 (about $6k), reducing his holding from 409k to 29k shares. There were no trades in 2012 and no CEO or CFO open-market trades. Spaet's sales are small in dollar terms and were two years before the fiscal-2012 year",
+   "No SEC comment letters, no auditor changes, no dividends (common stock pays none, and the Series C dividend was eliminated in 2004), no regulatory actions and no NT filings appear in the external folder"
+  ]
+ }
+}

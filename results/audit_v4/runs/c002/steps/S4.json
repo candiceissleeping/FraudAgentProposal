@@ -1,0 +1,174 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.22461,
+   "duration_ms": 103860,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48069,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Allowance / loans roughly stable to modestly higher (about 1.5-3% of held-for-investment loans, about 2.8% in 2003)",
+    "observed": "Allowance was $6.4m, $8.6m, $9.3m, $9.3m and $9.8m. Against total loans (mostly held for sale) the ratio is 0.6%, 0.8%, 0.7%, 0.7% and 0.7%. On the roughly $345m held-for-investment base it is about 2.8%. The reserve has been flat since 2001 while total loans moved from $1.36bn to $1.35bn. There was no cut in 2003 (+$446k).",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance / nonaccrual loans below 100%, about 25-60%, moving inversely with nonaccruals",
+    "observed": "Coverage was 25%, 30%, 25%, 30% and 31%. It is at the low end of the range. Nonaccruals peaked at $37.3m in 2001 and coverage dipped then, as expected. In 2003 nonaccruals were slightly higher ($31.5m vs $30.8m) yet coverage still rose to 31%, because the allowance grew by 5%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Provision / average loans low and steady (0.2-0.7%), peaking in 2001-02 and lower in 2003",
+    "observed": "The ratio was 0.3%, 0.4%, 0.2%, 0.2% and 0.3%, so the level is within range. The peak was in 2000 ($4.2m), not 2001-02 ($3.0m and $2.8m). The 2003 provision rose 29% to $3.6m, the second highest of the five years, where a decline was expected.",
+    "consistent": false
+   },
+   {
+    "expectation": "Net charge-offs below about 0.5% of loans, highest in 2001-02, improving in 2003",
+    "observed": "The ratio is 0.2% in each of 2001-03, so the level is fine. In dollars, charge-offs rose every year ($0.5m, $2.0m, $2.2m, $2.8m, $3.2m), and 2003 was the highest, not an improvement. Implied quarterly 2003 charge-offs are lumpy: about $1.7m in Q1, $0.1m in Q2, $1.1m in Q3 and $0.2m in Q4.",
+    "consistent": false
+   },
+   {
+    "expectation": "Provision at or modestly above net charge-offs (1.0-1.5x); a provision well below charge-offs in 2003 would be unexpected",
+    "observed": "Coverage was 5.9x in 1999, 2.1x in 2000, 1.34x in 2001, 1.00x in 2002 and 1.14x in 2003. 2002-03 are inside the range and the allowance did not draw down in 2003. 1999-2000 are high, but they come from a low charge-off base.",
+    "consistent": true
+   },
+   {
+    "expectation": "OREO ($8.5m in 2003) about 30-50% of nonperforming assets and 0.3-0.6% of assets, rising through 2001-02 and flat to slightly down in 2003",
+    "observed": "OREO was $0.8m, $2.6m, $8.4m, $8.3m and $8.5m, or 0.5% of assets, within the asset range and flat for 2001-03. OREO is only about 21% of nonaccrual plus OREO ($8.5m of $40.0m), below the expected 30-50% share. It rose $2.5m in Q4 2003 (from $6.1m at Q3), after falling during 2003 to $5.3m at Q2.",
+    "consistent": false
+   },
+   {
+    "expectation": "Impaired loans 1-3% of held-for-investment loans, with a specific allowance covering 10-40%",
+    "observed": "Impaired loans and the specific allowance were not extracted (n/a in all years), so the expectation cannot be tested from the figures supplied. Only nonaccruals ($31.5m, about 9% of the $345m held-for-investment base if all of them sat there) are available as a proxy.",
+    "consistent": true
+   },
+   {
+    "expectation": "Troubled debt restructurings immaterial",
+    "observed": "TDR figures were not extracted (n/a in all years), so the expectation is untested. Nothing in the figures contradicts it.",
+    "consistent": true
+   },
+   {
+    "expectation": "Net interest income about $41-43m, flat in 2002-03; NIM down 15-20 bp; deposits growing modestly",
+    "observed": "The annual table shows $49.2m for 2002 (as first published) against $41.7m for 2003, a 15% drop. Restated for discontinued operations, 2002 is $42.7m, so the change is -2.3%, as expected. NIM fell to 2.88% from 3.06% (-18 bp, per the profile). Deposits grew 4.3% to $974m and total assets 1.3%, which is modest growth.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gains on sale of loans and securities large relative to pre-tax income, volatile, inflated in 2003 by repurchased FHA/VA loan gains",
+    "observed": "The gains line was $3.2m, $1.0m, $1.5m, $0.5m and $14.3m. The 27-fold jump in 2003 matches the $10.2m of repurchased FHA/VA gains. Net income was only $2.3m, and continuing operations lost $1.0m. Without those gains the year would be a clear loss. The direction is as expected, but the size is striking. The 2002 and earlier figures may be a narrower (securities-only) definition than 2003.",
+    "consistent": true
+   },
+   {
+    "expectation": "Matrix Bank well capitalized with a thin cushion; consolidated equity rising slowly against covenants of $60m and $35m",
+    "observed": "Equity was $60.5m, $64.0m, $71.3m, $66.9m and $69.7m. It fell $4.4m with the 2002 loss and rose $2.8m in 2003, so growth is slow, as expected. The cushion over the $60m covenant is $9.7m (16%). Equity / assets is 4.0%, down from 4.7%. Bank-level regulatory ratios were not in the figures, so 'well capitalized' cannot be tested here.",
+    "consistent": true
+   },
+   {
+    "expectation": "Servicing fees fall with the portfolio, amortisation rises, MSR valuation allowance recovers in 2003",
+    "observed": "MSR amortisation, impairment and servicing fee lines are not in the figures supplied, so this cannot be tested. The only indirect evidence is the segment data. Mortgage Banking revenue fell from $94.5m to $37.7m with the platform sale, and Servicing Brokerage and Consulting rose from $9.4m to $11.0m. Net income recovered from -$4.0m to +$2.3m, but the share of that from the $2.95m MSR recovery cannot be determined.",
+    "consistent": true
+   },
+   {
+    "expectation": "Litigation: no accrual for the Sterling Trust/Adderley judgement under the 'not probable' stance, with strong disclosure",
+    "observed": "Litigation figures are not in the data, so the check is on size only. The unaccrued exposure of about $9.0m ($6.2m damages plus $2.8m fees) is 13% of equity, about 3.9 times 2003 net income of $2.3m, and would take pre-tax equity to about $60.7m, just above the $60m covenant. This is consistent with the expectation of an unaccrued, material exposure.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Surge in gains on sale of loans and securities, with no matching change in profitability",
+    "years": "FY2003 (vs FY1999-2002)",
+    "observed": "Gains rose to $14.3m from $0.5m in 2002 and $1.5m in 2001. About $10.2m (71%) came from repurchased FHA/VA loans. Net income was $2.3m and continuing operations had a pre-tax and net loss. These gains are discretionary in timing and sit alongside the bank earnings covenant ($7.5m over four quarters) and the equity floor of $60m. They are the single biggest driver of 2003 earnings.",
+    "why_unexpected": "They are far above any prior year, and the earlier-year series may be defined more narrowly. Without them, earnings would be negative. The business profile explains the source but not why the repurchase gains were so large in 2003.",
+    "size": "large"
+   },
+   {
+    "item": "Discontinued-operations restatement shows continuing operations were around breakeven or loss-making, with allocation judgements",
+    "years": "FY2001-FY2002 restated in FY2003",
+    "observed": "Pre-tax income from continuing operations for 2001 changed from $13,337k to $5k, and for 2002 from -$8,269k to -$17,025k, with net income unchanged. Net interest income for 2001 fell from $40.5m to $30.2m (a 25% cut), and for 2002 from $49.2m to $42.7m (13%). Noninterest expense for 2002 went from $152.1m to $118.8m. Restated continuing NII rises 41% from 2001 to 2002 while year-end loans grew only 3%.",
+    "why_unexpected": "The sold platform produced nearly all reported pre-tax profit in 2001, and corporate overhead and funding cost allocations decide the continuing result. The restated numbers imply the core business earned little for years, which is not what the originally published results showed. The 41% jump in restated NII is not explained by loan growth.",
+    "size": "large"
+   },
+   {
+    "item": "Operating cash flow deeply negative and repeatedly reclassified",
+    "years": "FY2000-FY2003",
+    "observed": "Operating cash flow was -$415m, -$216m, -$353m, -$308m and -$528m against net income of +$2.3m in 2003. Restated values differ materially: FY2002 moved from -$308.5m to -$383.7m (continuing -$523.7m); FY2001 went from -$352.8m to -$362.1m to -$238.7m; FY2000 MSR acquisition moved from -$22.4m to -$31.9m. Reasons are only 'reclassifications'. Q4 2003 operating cash flow was +$71m after three quarters of -$108m to -$275m.",
+    "why_unexpected": "Negative operating cash flow is structural (loans purchased for held-for-sale are in operations), but the size of the swings between versions of the same year, and the Q4 reversal, are not explained. The line is unreliable as a cross-check on earnings quality. The 2003 accruals ratio (0.31 vs 0.18) is not meaningful for a bank.",
+    "size": "large"
+   },
+   {
+    "item": "Q4 2003 revenue of $1.9m (1.3% of the year) from mixed bases",
+    "years": "FY2003 Q4",
+    "observed": "Q1-Q3 revenue is $51.2m, $57.3m and $32.6m, against annual revenue restated for discontinued operations. Q4 computed by subtraction is $1.9m. Net income is unaffected by the restatement, and its Q4 share (44% of $2.3m) is a valid figure.",
+    "why_unexpected": "A collapse to near zero cannot be real. The 10-Qs were not restated for the platform sold on 8/31/2003, so the computed Q4 revenue (and other Q4 flow items) cannot be used for a fourth-quarter test. The Q4 pattern for revenue is therefore unreadable.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reserve release in a loss quarter while problem assets rose",
+    "years": "FY2002 Q4",
+    "observed": "Q4 2002 provision was -$187k, implied charge-offs were about zero, and the allowance fell $176k to $9,343k. This was in a quarter with a net loss of -$1.7m, nonaccruals up $5.2m (from $25.6m to $30.8m) and OREO up to $8.3m. The 2002 provision ratio to charge-offs was just 1.00x.",
+    "why_unexpected": "A negative provision and zero charge-offs sit oddly with rising nonaccruals and OREO. It is the only negative provision in the series, and it came in the year the classified-asset covenants were being negotiated (the loan was amended on 3/29/2003).",
+    "size": "moderate"
+   },
+   {
+    "item": "Credit costs rising rather than improving in 2003",
+    "years": "FY2003",
+    "observed": "Net charge-offs rose to $3.2m (6 times the 1999 level) and were the highest of the period. The provision rose 29%. Nonaccruals were up 2% to $31.5m, and OREO was up $2.5m in Q4. Implied Q1 2003 charge-offs of about $1.7m were more than half of the annual total, and the allowance fell $1.0m in Q1 before being rebuilt.",
+    "why_unexpected": "The expectation was for lower provision and charge-offs in 2003 with stable housing and low rates. OREO at 21% of nonperforming assets, against the expected 30-50%, also does not fit. Allowance coverage of nonaccruals stays around 31%.",
+    "size": "moderate"
+   },
+   {
+    "item": "Impaired loans, specific allowance and TDR data missing",
+    "years": "FY1999-FY2003",
+    "observed": "Impaired loans, specific allowances and troubled debt restructurings are n/a in every year. Only nonaccruals, total allowance and OREO are available.",
+    "why_unexpected": "A thrift holding company should disclose SFAS 114 amounts. Their absence limits testing of reserve adequacy, which management calls a most significant judgement.",
+    "size": "moderate"
+   },
+   {
+    "item": "Segment revenue shifts not explained by the net interest income and fee picture",
+    "years": "FY2002-FY2003; FY2000-FY2001",
+    "observed": "Traditional Banking revenue rose 18% ($59.8m to $70.6m) while net interest income was flat to down. All Others rose 46% ($10.9m to $15.9m), and School Services fell 41% ($13.3m to $7.8m). Mortgage Banking jumped from $33.4m (2000) to $92.8m (2001) while Traditional Banking fell from $95.7m to $77.4m, which suggests segment definitions were reshuffled.",
+    "why_unexpected": "The Traditional Banking increase probably carries the FHA/VA repurchase gains, but the filing does not say so. The recasts in 2001 make the segment series non-comparable, and the 'All Others' growth is unexplained.",
+    "size": "moderate"
+   },
+   {
+    "item": "Unexplained 'reclassifications' of prior-year line items",
+    "years": "FY2000-FY2002",
+    "observed": "FY2001 brokerage income was restated from $2,959k to $4,815k (+63%). FY2001 other receivables went from $71,239k to $76,894k (+$5.7m) with total assets changing by only $153k. FY2001 pre-tax income went from $13,337k to $13,147k (-$190k) with net income unchanged at $8,512k. Total assets moved by +$153k (2001) and -$192k (2002), and FY2000 other liabilities by $656k. Reasons given are only 'certain reclassifications' or 'conform to current presentation'.",
+    "why_unexpected": "Individually small, but a pre-tax change with unchanged net income and shifts between receivables and other balance sheet lines, with no itemised explanation, are not explained by the business profile.",
+    "size": "small"
+   },
+   {
+    "item": "Q2 2003 revenue spike followed by quarterly volatility",
+    "years": "FY2003 Q1-Q3",
+    "observed": "Revenue was $51.2m in Q1 and $57.3m in Q2 (+24% on Q2 2002), against 2002 quarters of about $46m. Net income was only $1.4m in Q2. Q3 revenue fell to $32.6m with the platform sale. Net income swung from a $2.0m loss in Q3 to a $1.0m profit in Q4.",
+    "why_unexpected": "Revenue growth in a falling-margin year is probably refinancing volume and gains at the platform sold in August, but the figures do not show it. Net income pattern (a Q3 loss, then a Q4 profit that is 44% of the year) is mixed with the sale effect.",
+    "size": "small"
+   },
+   {
+    "item": "Thin capital and covenant cushion against unaccrued litigation exposure",
+    "years": "FY2003",
+    "observed": "Equity of $69.7m is 4.0% of assets, down from 4.7% in 1999, and $9.7m above the $60m covenant. The unaccrued Adderley exposure of about $9.0m is 3.9 times 2003 net income. Consolidated net income of $2.3m has a $3.3m contribution from discontinued operations.",
+    "why_unexpected": "Not a deviation from the figures themselves, but the combination of two adverse court rulings, no accrual and a narrow covenant margin is an incentive and opportunity indicator the figures do not resolve.",
+    "size": "moderate"
+   },
+   {
+    "item": "Benford first-digit nonconformity",
+    "years": "FY2003",
+    "observed": "MAD of 0.0157 on 2,122 numbers in the FY2003 annual report tables, above the 0.015 nonconformity threshold. The F-score and M-score were not computed because the models exclude financial firms.",
+    "why_unexpected": "A weak signal on its own, since bank tables with many rounded balances and restated figures can fail Benford. No fraud indicator model is available to corroborate or offset it.",
+    "size": "small"
+   }
+  ]
+ }
+}

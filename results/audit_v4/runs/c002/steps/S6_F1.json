@@ -1,0 +1,137 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17803380000000002,
+   "duration_ms": 26236,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "lower of cost or market|Island Mortgage|accret",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ct2ahd8m/external; ls; grep -il \"island mortgage\" 10q/* 8k/* | head; ls 10q | tail -3",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "held for sale.*(market|valuation|write)|valuation (allowance|adjustment).*held for sale|repurchased",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ct2ahd8m/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Island Mortgage",
+     "/tmp/audit_v4_jail_ct2ahd8m/external/10q/2003-11-04_2003-09-30.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 68005,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the FY2003 10-K note on loans held for sale (F-13): carried at lower of cost or market, with an unrealized-loss valuation allowance charged to operations. The note concedes that SFAS 91 requires premiums and discounts on held-for-sale loans to be deferred until sale, and that the company instead accretes and amortizes them with principal repayments into interest income (FY2003.txt).",
+   "Read the FY2003 legal-proceedings text on Island Mortgage Network: $12.4m of purchased loans, the principals indicted for fraud, about $2.1m and $2.7m of loans under third-party claims, about $930k paid to the trustee in 2003, a pending $6.1m preference action, and a claim against State Bank of Long Island (FY2003.txt).",
+   "Read the FY2003 MD&A on gains on sale: $14.3m, of which $10.2m is gains on repurchased FHA/VA loans, against $4.9m of such gains in 2002. These are delinquent loans bought out of serviced pools and resold (FY2003.txt).",
+   "Checked the filing index and the Island Mortgage text for any quantified premium/discount accretion effect, any LOCOM valuation allowance on held-for-sale loans, or any post-year-end sale results. The 10-K gives no figure for the accretion effect and no separate LOCOM allowance amount, so none could be tested (FY2003.txt).",
+   "Searched the external files for SEC comment letters, NT filings, amended 10-Ks, 10-Q amendments and Form 4 trades. letters.csv and nt.csv are empty, there are no amendments, and there are no insider open-market trades (external/events.md, letters.csv, nt.csv, form4.csv).",
+   "Searched the 8-Ks and 10-Qs for Island Mortgage. The Q3 2003 10-Q mentions it once, consistent with the 10-K, and no 8-K mentions it. No write-down, restatement or regulator action on held-for-sale valuation appears (external/10q/2003-11-04_2003-09-30.txt, external/8k).",
+   "Reviewed the allowance and provision series. Reserve ratios are stable and the Q4 2002 reserve release is a separate item. LOCOM losses would sit outside the provision, so these ratios cannot test the hypothesis (program figures)."
+  ],
+  "anomalies": [
+   {
+    "item": "Policy of accreting discounts and amortizing premiums on held-for-sale loans into interest income, contrary to the SFAS 91 deferral requirement as the note itself states it, with no quantification",
+    "explained": "partly",
+    "why": "The departure is openly disclosed in the notes and the KPMG opinion is unqualified, with no SEC comment. But the auditor's clean opinion is weak evidence on a known departure from GAAP, and the amount is never quantified, so materiality is not independently shown."
+   },
+   {
+    "item": "Net interest income and the held-for-sale book ($999m) are not tested for LOCOM losses visible outside the provision; there is no disclosed valuation allowance amount",
+    "explained": "no",
+    "why": "The only evidence on valuation is management's policy text. Loan sales after year-end are not in the filings, and there is no regulator or SEC statement, so the hypothesis cannot be confirmed or ruled out."
+   },
+   {
+    "item": "Island Mortgage Network exposure ($12.4m of loans, a $6.1m preference action, seven plus seven loans still disputed, $930k paid to the trustee and about $1.3m of settlements) with no accrual or loss amount stated, and loss said to be 'insured'",
+    "explained": "partly",
+    "why": "The settlements actually paid ($930k, $210k and $1.1m) and the trustee's closing of one claim are independent facts that bound the loss at a small level. The insurance recovery and the preference outcome rest only on management's belief, and the preference action is unresolved."
+   },
+   {
+    "item": "2003 gains of $14.3m, 71% of them repurchased FHA/VA loans, sitting beside near-zero continuing earnings and the bank earnings covenant",
+    "explained": "partly",
+    "why": "The source is described in MD&A and 2002 had $4.9m of the same gains, so this is a recurring business line. The 2003 doubling and its timing relative to the covenant are not independently corroborated."
+   },
+   {
+    "item": "Q4 2002 negative provision (-$187k) while nonaccruals and OREO rose, and the Q1 2003 allowance drop of about $1.0m",
+    "explained": "no",
+    "why": "No independent evidence explains these quarter movements. They are loan-loss rather than held-for-sale items and are weak support for this hypothesis, though they show reserve flexibility."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Note on loans held for sale: LOCOM with valuation allowance; 'SFAS No. 91... requires discounts or premiums on loans held for sale be deferred until the related loan is sold. However, the Company accretes discounts and amortizes premiums'."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Island Mortgage text: $12.4m purchased; trustee settlement about $930k; $6.1m preference action; 'any loss... are insured'; liability 'cannot be estimated with certainty'."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "MD&A: gains on sale $14.3m including $10.2m repurchased FHA/VA loans (2002: $4.9m)."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated March 5, 2004; no qualification for the SFAS 91 departure. Weak evidence."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no amended 10-K or 10-Q, no 8-K on a restatement or on write-downs."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No open-market insider purchases or sales across the window."
+   },
+   {
+    "file": "external/10q/2003-11-04_2003-09-30.txt",
+    "kind": "management",
+    "detail": "Island Mortgage mentioned once, in the same terms as the 10-K; no new loss recognised."
+   }
+  ],
+  "innocent_explanation": "The SFAS 91 departure is a disclosed, long-standing simplification. For loans held a short time before sale, and with small net premiums or discounts, accreting with repayments is probably immaterial. The 2003 gains come from a recurring FHA/VA repurchase-and-resale business that has been growing as servicing portfolios prepay. Island Mortgage losses were largely settled in small amounts ($930k plus about $1.3m) and insurance or the State Bank claim may cover the rest. Nothing in the filings shows held-for-sale loans carried above market value."
+ }
+}

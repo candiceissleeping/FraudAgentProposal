@@ -1,0 +1,88 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.07878399999999999,
+   "duration_ms": 24767,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 26853,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Allowance for loan losses / total loans (held for investment)",
+    "expected": "Roughly stable to modestly higher over 1999-2003, in a range of about 1.5% to 3% of held-for-investment loans ($345m in 2003; allowance $9.8m, about 2.8%). Any decline in 2003 should be small and tied to portfolio run-off, not to a lower reserve policy.",
+    "reason": "The loan book is mostly bulk-purchased loans held for sale, which carry no allowance, so the reserve is measured against a small held-for-investment base. Credit conditions are neutral to mildly worse (nonperforming assets 2.32% of assets, the Island Mortgage Network loss exposure, a geographically concentrated portfolio). Management calls the allowance a significant judgement and includes an unallocated component, so a drifting ratio would be a red flag."
+   },
+   {
+    "relationship": "Allowance / nonaccrual (nonperforming) loans",
+    "expected": "Below 100% in most years and moving inversely with nonperforming loans, perhaps 25% to 60%. Coverage should fall if nonaccruals rise (2001-2002 weakness) and recover as problem assets are resolved in 2003.",
+    "reason": "Nonperforming assets of 2.32% of total assets are relatively high for a thrift. Much of the nonperforming base is in loans with government (FHA/VA) guarantees or well-collateralised residential loans, so coverage below 100% is plausible. The bank stock loan caps classified assets at 4% and then 3% of bank assets, which gives management an incentive to keep the nonaccrual and classified numbers low."
+   },
+   {
+    "relationship": "Provision for loan losses / average loans",
+    "expected": "Low and fairly steady, in the range of 0.2% to 0.7% of average loans (and higher if measured against held-for-investment loans only), with a peak in 2001-2002 and a lower figure in 2003.",
+    "reason": "Credit quality is fairly steady and the book is dominated by residential loans held for sale, whose valuation changes are taken through lower of cost or market in gains, not through the provision. The weak 2002 earnings and the Island Mortgage exposure should raise the provision in 2001-02. Falling rates and a smaller held-for-investment book should ease it in 2003."
+   },
+   {
+    "relationship": "Net charge-offs / average loans",
+    "expected": "Small, below about 0.5% of average loans in every year, with the highest level in 2001-2002 and some improvement in 2003.",
+    "reason": "A residential-heavy portfolio with seasoned, partly insured loans and rising house prices in 2002-03 supports low losses. Some commercial, SBA, school and bulk-purchase loans and the Island Mortgage fraud would produce occasional spikes."
+   },
+   {
+    "relationship": "Provision vs net charge-offs",
+    "expected": "Provision at or modestly above net charge-offs (coverage of roughly 1.0x to 1.5x) in most years, with the allowance building a little. A provision well below charge-offs in 2003, which would draw the allowance down, would be unexpected.",
+    "reason": "Management has a conservative stance after the 2002 loss, a stable-to-rising reserve ratio, and sensitivity to covenants on classified assets and bank earnings. If the provision falls far below charge-offs while nonperforming assets are not falling, it would suggest earnings management."
+   },
+   {
+    "relationship": "Other real estate owned (foreclosed real estate, $8.5m in 2003) relative to nonperforming assets and total assets",
+    "expected": "A significant share of nonperforming assets (around 30% to 50%) and about 0.3% to 0.6% of total assets, trending up through 2001-2002 and flat to slightly down in 2003. Writedowns and losses on sales should be small and consistent with the carrying value.",
+    "reason": "Foreclosures follow delinquencies on the residential and bulk loans, and the profile cites foreclosed real estate valuation as a judgemental area. Low rates and a stable housing market in 2003 should slow additions. Gains on OREO sales, or the absence of writedowns while balances stay high, would be unexpected."
+   },
+   {
+    "relationship": "Impaired loans and the specific allowance on them",
+    "expected": "Impaired loans (mainly commercial, SBA and a few large problem credits) should be a small fraction of total loans, perhaps 1% to 3% of held-for-investment loans, with a specific allowance covering about 10% to 40% of them. Both should move in the same direction as nonaccruals.",
+    "reason": "SFAS 114 applies mostly to the commercial and multifamily book, as the residential loans are evaluated collectively. Island Mortgage-related loans and the 2002 stress may have raised the numbers. Collateral values support a modest specific reserve."
+   },
+   {
+    "relationship": "Troubled debt restructurings",
+    "expected": "Immaterial, perhaps zero to a few million dollars, with no large growth over the period.",
+    "reason": "The loan book is residential or purchased and typically resolved by foreclosure, sale or repurchase from investors, not by formal restructuring. No regulatory problem or formal supervisory agreement is reported, so the bank has no reason to rely on restructurings."
+   },
+   {
+    "relationship": "Net interest income vs loans and deposits (net interest margin)",
+    "expected": "Net interest income of about $41-43m, roughly flat in 2002-03, and net interest margin sliding about 15-20 bp (to 2.88% from 3.06%). Interest income should fall faster than interest expense with an asset-sensitive mix, and the average earning assets and deposits ($974m) should grow modestly with total assets ($1.28bn to $1.72bn).",
+    "reason": "Historically low rates in 2002-03 cause fast prepayments, reinvestment at lower yields, and premium amortisation on purchased loans. Deposits are priced competitively and rely partly on custodial and Sterling Trust balances, so funding costs fall more slowly. Growth in securities and FHLB-funded assets adds spread income with low margins."
+   },
+   {
+    "relationship": "Securities and loan sale gains as a share of pre-tax income",
+    "expected": "Gains on sale of loans and securities ($14.3m in 2003) should be large relative to pre-tax income, which is near zero or negative in continuing operations. They should be volatile, and 2003 should be inflated by the $10.2m of gains on repurchased FHA/VA loans (71% of gains). Securities-only gains should be small.",
+    "reason": "Thin and unstable net interest income and heavy servicing amortisation mean pre-tax profit depends on discretionary sales and repurchase gains. Management can choose the timing, which gives an incentive and opportunity to meet the bank earnings covenant ($7.5m over four quarters) and the equity floor of $60m."
+   },
+   {
+    "relationship": "Regulatory capital (Tier 1 / core, risk-based) and equity vs covenants",
+    "expected": "Matrix Bank stays 'well capitalized' throughout, with core capital of roughly 6% to 8% and total risk-based capital of about 10% to 13%, just above the thresholds. Consolidated equity should rise slowly ($60.5m in 1999 to $69.7m in 2003) with no common dividends, while holding-company covenants (equity of at least $60m, tangible equity of at least $35m) have a thin cushion.",
+    "reason": "Retained earnings are small, with a loss in 2002 and little profit in 2003, so capital should be flat. Dividends upstreamed to the parent ($6.6m in 2003) are limited by the 75% payout policy, and the parent has to service $82m of debt. The bank's growth in assets would compress capital ratios if equity does not grow."
+   },
+   {
+    "relationship": "MSR amortisation, impairment/valuation allowance and servicing fees vs servicing portfolio and rates",
+    "expected": "Servicing fees fall with the portfolio ($27.4m to $21.7m as the portfolio shrinks from $5.9bn to $3.2bn). Amortisation rises with prepayments in 2002-03 ($24.2m to $32.5m). The valuation allowance rises sharply in 2002 ($14.4m) when rates fall, with a partial recovery in 2003 ($6.45m, a $2.95m credit) only if hedges and rates stabilise.",
+    "reason": "MSR value moves inversely with prepayment speeds. The 2003 reversal of impairment is a discretionary estimate that boosted income when continuing operations were close to breakeven, so its size relative to pre-tax income is a risk indicator."
+   },
+   {
+    "relationship": "Litigation accrual vs disclosed legal exposure (Sterling Trust/Adderley)",
+    "expected": "A judgement of about $6.2m plus $2.8m in fees against equity of $69.7m and continuing pre-tax results near zero. With adverse rulings, I would expect either an accrual or strong disclosure, but the book to show no reserve under the 'not probable' stance, and legal expenses to be a growing item.",
+    "reason": "Two courts have found against the company, so an unaccrued loss is a judgemental area where management has an incentive to avoid a charge that would reduce equity toward the $60m covenant and cut thin earnings. An absence of an accrual, with a pending appeal, would need strong support."
+   }
+  ]
+ }
+}

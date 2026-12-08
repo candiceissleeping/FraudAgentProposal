@@ -1,0 +1,138 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.20350600000000002,
+   "duration_ms": 31611,
+   "num_turns": 12,
+   "n_tool_calls": 11,
+   "tool_calls": [
+    [
+     "Grep",
+     "valuation allowance|impairment of mortgage servicing|recovery",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "foreclosed real estate|real estate owned",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "prepayment|discount rate",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_z7e89lk8; grep -il \"impairment\" external/8k/2004-02-10* external/8k/2003-11-04* 2>/dev/null; ls external/10q | tail -4; grep -i -n \"fair value of\\|estimated fair value of.*servicing\\|servicing rights\" FY2002.txt | grep -i \"fair value\" | head",
+     ""
+    ],
+    [
+     "Grep",
+     "fair value of (the )?(Company's )?(mortgage )?servicing|estimated fair value.*servicing",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_z7e89lk8/FY2003.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67597,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the MSR rollforward in the FY2003 notes. The impairment allowance went from $14.4m to $6.45m through $2.4m of additions, a $5.35m recovery and a $5.0m direct write-down, so the net P&L recovery is $2.95m (FY2003.txt).",
+   "Read the FY2003 MD&A quarterly narrative on MSR impairment. Q2 2003 had a $2.4m charge, Q3 a $5.1m recovery plus the $5.0m write-down, and Q4 only a $0.25m recovery (FY2003.txt, around line 1005).",
+   "Compared the quarterly prepayment-speed table with the recovery timing. Average prepayments were 35.4% in 2003 versus 23.7% in 2002. They were 38.9% in Q2, 41.2% in Q3 and 30.3% in Q4 (FY2003.txt, around line 854).",
+   "Checked how MSR fair value is reported. The note says aggregate fair value was about $39.7m, equal to the net carrying amount, with a $6.45m allowance still held (FY2003.txt, around line 5653).",
+   "Reviewed the foreclosed-real-estate policy and cash-flow lines. Gains on sale of foreclosed real estate were $925k in 2003 versus $284k in 2002, proceeds from sales were $12.3m, and MD&A mentions an ABS real-estate writedown in 2003 (FY2003.txt).",
+   "Reviewed the allowance and OREO figures from the notes: allowance $9.8m, about 31% of nonaccruals, rebuilt after a Q1 2003 dip. The earlier quarterly pattern, including the negative Q4 2002 provision, is in the program table.",
+   "Searched for evidence independent of management: SEC comment letters, NT filings, amended 10-Ks, regulator findings and insider trades. The notes list none, and the directory listing shows no such folders.",
+   "Looked for later write-downs or OREO losses in 2004. The filings end on 2004-03-12, so there is no subsequent-period evidence."
+  ],
+  "anomalies": [
+   {
+    "item": "A $2.95m net MSR impairment recovery in 2003 when continuing operations were near breakeven",
+    "explained": "partly",
+    "why": "The pattern follows rates and the quarterly prepayment data. There was a charge in Q2 at record-low rates and a recovery in Q3 when rates rose. The company also took a $5.0m direct write-down with no earnings benefit, and the Q4 recovery was only $0.25m. However, the model inputs are management's own, and Q3 prepayments were the year's highest at 41% while a $5.1m recovery was booked. Only the third-party fair-value and prepayment data support the estimate, and they could not be independently verified."
+   },
+   {
+    "item": "Allowance for loan losses stable or growing at about 31% of nonaccruals, with an unallocated component, while charge-offs and provision rose in 2003",
+    "explained": "partly",
+    "why": "The provision was 1.14x charge-offs and the allowance rose $446k, which does not look like a release to help earnings. The only independent support is the unqualified KPMG opinion. No impaired-loan or specific-allowance data were available, and there is no regulator finding either way."
+   },
+   {
+    "item": "OREO rose $2.5m in Q4 2003 to $8.5m, with little visible writedown, and is only about 21% of nonperforming assets",
+    "explained": "partly",
+    "why": "The company reported gains on OREO sales ($925k) and heavy turnover ($12.3m of sales against $12.6m of transfers in), which fits normal churn. A real-estate writedown at ABS is mentioned. No evidence from outside management on appraisals or on prices at later sales is available."
+   },
+   {
+    "item": "Q4 2002 negative provision (-$187k) and zero implied charge-offs while nonaccruals rose $5.2m",
+    "explained": "no",
+    "why": "The filings give no explanation beyond the program table. It is a pre-FY2003 item that bears on reserve conservatism, and independent evidence is lacking."
+   },
+   {
+    "item": "Q1 2003 allowance drop of $1.0m (to $8.3m) followed by a rebuild",
+    "explained": "no",
+    "why": "Implied Q1 charge-offs of about $1.7m (more than half the annual total) explain the drop. The reason for the lumpiness is not shown, and nothing independent confirms it."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "MSR rollforward: allowance $14,400k to $6,450k; additions $2,400k; recovery $5,350k; write-down $5,000k; net recovery $2,950k. MD&A: Q3 recovery $5.1m, Q4 recovery $250k, 'impairment reserve ... $6.5 million'."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Prepayment table: 2003 average 35.43% (2002: 23.73%); Q2 38.90%, Q3 41.23%, Q4 30.27%. Gains on sale of foreclosed real estate $925k (2002: $284k); proceeds from sale $12,306k."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated March 5, 2004, with an explanatory paragraph on FIN 46 and SFAS 142 only; no internal-control or estimate-related qualification. Allowance $9,789k against nonaccruals $31,450k (program figures)."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, NT filings, 10-K/A filings or insider open-market trades in the window. No regulator action on reserves is disclosed."
+   }
+  ],
+  "innocent_explanation": "The MSR impairment moved with mortgage rates in 2002 and 2003. There was a $14.2m charge in 2002 as rates fell, a $2.4m charge in Q2 2003 at the rate low, and a recovery in Q3 2003 when rates rose. The company also wrote off $5.0m of impairment it judged unrecoverable, which hurt book value but not earnings. The allowance stayed flat to slightly higher with provision slightly above charge-offs, and the OREO rise is ordinary foreclosure timing on a residential book. The 2003 gains came mainly from repurchased FHA/VA loans, not from the reserve estimates."
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1378295,
+   "duration_ms": 19876,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "bifurcat|Series D|registration|embedded",
+     "/tmp/audit_v4_jail_f5i605ep/FY2012.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_f5i605ep/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Series [CD]|dividend",
+     "/tmp/audit_v4_jail_f5i605ep/external/10q/2012-11-14_2012-09-30.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f5i605ep; for y in 2008 2009 2010 2011 2012; do echo $y; grep -o -i \"accrued dividends of \\$[0-9,]*\\|convertible into [0-9,]* shares of Common\" FY$y.txt | sort -u; grep -c -i \"Registration Delay Payment\" FY$y.txt; done; ls external/letters | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f5i605ep; grep -o -i -E \"accrued dividends of .[0-9,]*|convertible into [0-9,]+ shares of Common\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt FY2012.txt | sort -u; ls external/letters | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44758,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read Notes 7 and 8 (Series C and D preferred) in FY2012.txt. The conversion prices are unchanged at $0.2551 and $0.25. The notes give the anti-dilution and variable-price terms, the Registration Delay Payment formula and the ASC 815 bifurcation conclusion.",
+   "Compared the Series C accrued dividends and conversion share counts across FY2008–FY2012. Accrued dividends were $149,912 in FY2008, $80,606 in FY2009, then $73,921 in FY2010, FY2011 and FY2012. Series C converts into 2,023,658 shares and Series D into 3,628,576 shares, both unchanged since FY2010.",
+   "Checked FY2012.txt for any conversion-price adjustment or down-round. The note says the price is 'currently $0.2551' and 'currently $0.25', with no adjustment recorded. The balance sheet shows Series D at $9,072 par and a liquidation value of $907,144.",
+   "Searched the Q3 2012 10-Q for the preferred stock notes. They repeat the same terms and show no change.",
+   "Checked the external folder for SEC comment letters, restatements and NT filings. external/letters/ does not exist, and the earlier steps found no letters, no NT filings and no 10-K/A. The only amendments are a 10-Q/A for a Part II Item 4 vote and a 10-Q/A for XBRL, and neither is about the preferred stock."
+  ],
+  "anomalies": [
+   {
+    "item": "The notes say the preferred is 'not indexed to the Company's stock' because of the anti-dilution and variable-price features. The company then concludes the embedded conversion feature would be equity if freestanding, so no bifurcation is needed. The reasoning is brief and the conclusion is favourable.",
+    "explained": "partly",
+    "why": "The conversion price has not moved and the stock is far below the conversion prices, so no down-round has hit earnings. The only support for the 'more akin to equity' conclusion is management's own note. Nothing independent confirms it. The stock-index analysis under ASC 815-40 and the host-contract test look weak on their face."
+   },
+   {
+    "item": "Series D registration-delay payments are not accrued, and the note does not say whether any registration failure occurred.",
+    "explained": "partly",
+    "why": "The payment is triggered only if holders cannot convert or sell. The common stock is quoted on OTCQB and nothing in any filing mentions a trigger. The 2004 registration rights agreement is an exhibit. No independent source confirms that no payment is owed."
+   },
+   {
+    "item": "Series C accrued dividends fell from $149,912 (FY2008) to $80,606 (FY2009) to $73,921 (FY2010), then stayed flat through FY2012.",
+    "explained": "partly",
+    "why": "The dividend was eliminated in 2004, so no new accrual is expected, and a flat balance is consistent with that. The earlier decrease is not explained in the files read. It probably reflects conversions or payments, but this was not verified, and it is old and small."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Notes 7 and 8: Series C $0.2551 and Series D $0.25 conversion prices 'currently' unchanged. Series C converts into 2,023,658 shares and Series D into 3,628,576. Series C accrued dividends are $73,921. The bifurcation conclusion is 'more akin to equity'. The Registration Delay Payment formula is 0.0005 x stated value x days."
+   },
+   {
+    "file": "FY2008.txt, FY2009.txt, FY2010.txt, FY2011.txt",
+    "kind": "management",
+    "detail": "Accrued dividends of $149,912, $80,606, $73,921 and $73,921. The share counts are consistent from FY2010 on. The terms are repeated without change."
+   },
+   {
+    "file": "FY2012.txt (auditor's report, Marcum LLP)",
+    "kind": "independent",
+    "detail": "Unqualified opinion on the FY2012 statements, with no going-concern paragraph and no restatement. The auditor reviewed the equity classification only in the sense of giving an opinion on the whole statements."
+   },
+   {
+    "file": "external/10q/, external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no 10-K/A and no NT filings. The only 10-Q/As are for a vote disclosure and for XBRL. No filing reclassifies the preferred stock."
+   }
+  ],
+  "innocent_explanation": "These are legacy 2000–2004 financings. The conversion prices have not changed, and the stock sits far below them, so no down-round or conversion price adjustment has occurred. The carrying amounts are tiny (Series D $9,072 par, Series C accrued dividends $73,921). The dividend was eliminated in 2004 and nothing is accruing. Registration-delay payments depend on a trigger that never happened. The 'not indexed, so bifurcate-or-not' analysis is a conservative-looking disclosure of a long-settled position. Even if a derivative liability were required, the fair value of an out-of-the-money conversion option at $0.02–0.08 against $0.25 would be small, so the effect on the FY2012 loss would be immaterial."
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1067774,
+   "duration_ms": 14631,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5349cxlp; grep -n -i \"related part\\|certain relationships\" FY2012.txt | head -20; grep -n -i \"off-balance\\|bill-and-hold\\|consign\\|side letter\\|settlement\" FY2012.txt | head -20; head -60 external/events.md | cut -c1-200",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_5349cxlp/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5349cxlp; grep -n -i \"other income\\|gain on\\|patent license\\|settle\" FY2012.txt | head -15",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 45039,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read Item 13 in FY2012.txt. It has only the director-independence statement and no related-party transactions, loans or payments to insiders.",
+   "Searched FY2012.txt for off-balance-sheet arrangements. The company says it has none (line 1140). The searches for bill-and-hold, consignment, side letter, settlement, gain on sale and other income found nothing.",
+   "Read external/events.md. It lists no 8-Ks apart from the CEO agreements (5.02, July 2010 and July 2012) and annual-meeting votes (5.07), and no NT filings, SEC comment letters or auditor changes.",
+   "Checked the Form 4 summary in external/events.md. There were no trades in 2012 and no CEO or CFO open-market trades. The only sales were director Spaet's in 2010.",
+   "Used the program quarterly figures in the notes to check Q4 2012 for loading. Q4 revenue of $732k was the lowest of eight quarters and Q4 was 22% of annual revenue. The net loss of $1,493k is the operating loss of $1,346k plus the tax charge of about $155k, with no unusual gains.",
+   "Compared the CEO bonus terms with results from the notes. No bonuses were paid in 2011 or 2012 and no options were granted, and the thresholds are far above reported results. The $59k stock compensation fits the option count.",
+   "Checked the 2012 equity roll-forward. Equity fell $1,433k against a net loss of $1,493k plus $59k of stock compensation, so there is no unrecorded equity transaction. Debt is nil, and the lease is with an unrelated party."
+  ],
+  "anomalies": [
+   {
+    "item": "AR fell 59% and DSO fell to 25 against revenue down 20%; the Q3 2011 revenue spike to $1,317k with AR of $808k",
+    "explained": "partly",
+    "why": "The direction does not suggest a year-end one-off sale, and the figures reconcile across the statements. Only management's narrative links it to Customer A collections, and the 61% versus 32% receivable concentration conflict is unresolved. The Q3 2011 spike is in the comparative year."
+   },
+   {
+    "item": "Customers A and B are unnamed, and the notes give no related-party detail",
+    "explained": "partly",
+    "why": "Item 13 and the proxy show no insider dealings, and Form 4 shows no 2012 trades. These are management's own statements, and the lack of names limits independent checking. Nothing found points to an unusual transaction."
+   },
+   {
+    "item": "Q3 inventory build followed by a Q4 drop, and cost of sales flat while revenue fell 20%",
+    "explained": "partly",
+    "why": "The pattern repeats in 2011, which fits batch purchasing from a single contract manufacturer. It is not tied to any customer arrangement, and the margin compression matches the licence mix shift. There is no independent confirmation."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Item 13 holds only the director-independence statement. 'The Company has no off-balance sheet arrangements.' The lease is from an unrelated party."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "The 8-K list shows only CEO employment agreements (5.02) and annual-meeting votes (5.07). There are no NT filings, comment letters or auditor changes. No 2012 Form 4 trades."
+   },
+   {
+    "file": "external/form4_quarterly.csv",
+    "kind": "independent",
+    "detail": "The only sales were director Spaet's in 2010 (about $26k). The buys were small, with none in 2012."
+   },
+   {
+    "file": "Program quarterly and annual figures",
+    "kind": "independent",
+    "detail": "Q4 2012 revenue $732k, the lowest of eight quarters. The equity roll-forward reconciles (-1,433 against -1,493 plus 59). The F-score of 0.21 and M-score of -4.64 are well below their thresholds."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Marcum LLP gave an unqualified opinion with no going-concern paragraph. The company is a non-accelerated filer, so there is no ICFR audit opinion."
+   }
+  ],
+  "innocent_explanation": "A very small company with 18 employees has a simple business, with sales on shipment, lumpy licence contracts and no related-party dealings. The 2012 decline comes from fewer PC models using its technology. The unnamed customers follow normal SEC concentration disclosure."
+ }
+}

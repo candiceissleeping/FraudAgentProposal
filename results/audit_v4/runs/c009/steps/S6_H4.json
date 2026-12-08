@@ -1,0 +1,91 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1086722,
+   "duration_ms": 16208,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "going concern|additional financing|61%|32%|Customer A",
+     "/tmp/audit_v4_jail_qe68hejp/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "going concern|61%|concentration",
+     "/tmp/audit_v4_jail_qe68hejp/FY2011.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qe68hejp/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "going concern|additional financing",
+     "/tmp/audit_v4_jail_qe68hejp/external"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44154,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2012 concentration note (F-7) to see how the 32% and 61%/8% receivable figures are worded (FY2012.txt).",
+   "Compared it with the FY2011 concentration note, which says one customer was 26% of 2011 revenue and 61% of receivables at 12/31/2011 (FY2011.txt).",
+   "Searched FY2012 for going-concern language and read the liquidity wording ('additional financing might be required', no commitment) (FY2012.txt).",
+   "Searched the external folder for 'going concern' and 'additional financing' and found that the same liquidity wording appears in the 2008 10-Qs and later, so it is long-standing boilerplate (external/10q/).",
+   "Used the earlier-step notes for the other checks: no NT filings, no SEC comment letters, no auditor change, and a clean opinion with no emphasis paragraph. I did not re-run these searches.",
+   "Did not read any 2013 10-Qs or 10-Ks, because the files end at 2013-03-29. That is the main limit on this test."
+  ],
+  "anomalies": [
+   {
+    "item": "The FY2012 note says Customer A was 32% of receivables at 12/31/2012. It then says 'Customer A and Customer B accounted for approximately 61% and 8%... at December 31, 2012 and 2011', which conflicts with the 32%.",
+    "explained": "partly",
+    "why": "The FY2011 10-K independently gives the 61% as the single largest customer's share of receivables at 12/31/2011. So the FY2012 sentence is a garbled drafting error for 2011, not a different figure. That comparison uses only company filings, so the explanation is not fully independent. The 8% for Customer B at 2011 cannot be checked."
+   },
+   {
+    "item": "The going-concern paragraph is absent although cash fell from $2.19m to $1.75m and to about $1.5m by March 2013, with operating cash flow of -$358k and no financing commitment.",
+    "explained": "partly",
+    "why": "Marcum gave an unqualified opinion with no emphasis paragraph, which is independent evidence. Cash of $1.5m against an annual burn of about $0.4m to $0.5m, no debt and working capital of $2.26m support the absence of substantial doubt. The liquidity wording is unchanged from 2008. Later-period filings are not available to test the outcome."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "F-7: Customer A 17%/26% of revenue; 32% of receivables at 12/31/2012; garbled sentence '61% and 8% ... at December 31, 2012 and 2011'. Also 'additional financing might be required', no commitment."
+   },
+   {
+    "file": "FY2011.txt",
+    "kind": "management",
+    "detail": "Concentration note: one customer 26% (2011) and 25% (2010) of revenue; 61% and 53% of receivables at year-end 2011 and 2010."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Marcum LLP unqualified opinion dated 3/29/2013 with no going-concern or emphasis paragraph. Audit fees $122k."
+   },
+   {
+    "file": "external/10q/2008-05-12_2008-03-31.txt",
+    "kind": "management",
+    "detail": "The same 'additional financing might be required' / no-commitment wording was used in 2008, so it is not new."
+   },
+   {
+    "file": "external/nt.csv and external/letters.csv",
+    "kind": "independent",
+    "detail": "No late-filing notices and no SEC comment letters."
+   }
+  ],
+  "innocent_explanation": "The 61%/8% sentence is a drafting slip. It carries over the 2011 receivable concentration (61% for Customer A, per the FY2011 10-K) and mislabels the dates. The liquidity wording is long-standing boilerplate. Cash of $1.5m or more, no debt and a burn of about $0.4m to $0.5m a year do not raise substantial doubt, so the missing going-concern paragraph is consistent with the facts."
+ }
+}

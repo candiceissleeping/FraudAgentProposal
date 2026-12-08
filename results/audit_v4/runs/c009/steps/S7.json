@@ -1,0 +1,85 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.180252,
+   "duration_ms": 34377,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 83536,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "No test contradicts the overall view of a low-to-moderate fraud-risk profile. There are four partial inconsistencies.\n(1) The H5 and H6 tests treat the Q3 2011 revenue spike differently. H5 shows Q3 2011 revenue was 12% below Q3 2010 and licence revenue was lower, so it looks seasonal. H6 still lists it as unexplained. The better-supported reading is that it is seasonal and not a licence pull-forward, which weakens the expectation-step view that it was a recognition-timing pattern.\n(2) The 61%/8% receivable concentration conflict was first read as possible weak disclosure review. The FY2011 10-K confirms 61% at 12/31/2011, so the FY2012 sentence is a mislabelled-date drafting slip, not a conflicting figure. It still contradicts management's 'effective ICFR / disclosure controls' conclusion. This is a hint of weak disclosure controls that no hypothesis addressed.\n(3) The H1 hypothesis expected a reserve release. The data show the reserve flat at about $655k while gross stock fell, so the ratio rose from 48% to 51%. That is the opposite of a release.\n(4) The H2 tests note that the 2011 valuation allowance changed by only about $79 despite a $516k loss. This sits oddly with the 'late allowance' explanation and was not in the earlier expectations.",
+  "unresolved": [
+   "AR fall (-59%) and DSO of 25: the Customer A explanation rests only on management's own notes. Customer A's balance falls from about $343k to about $73k, a fall of about $270k, which does not fully cover the $334k decline. No subsequent receipts, confirmations or Q1 2013 credit notes are available, because the files stop at 3/29/2013.",
+   "Inventory reserve: no reserve roll-forward with write-offs or scrap, and the Q3 2012 reserve and the Q4 movement were not examined. A Q4 release or write-down is not excluded. Inventory sits at a single Asian contract manufacturer with no independent count evidence.",
+   "Licence revenue: contract terms (minimums, multi-element arrangements, returns) are undisclosed and deferred revenue is nil, so recognition cannot be tested. The $110k deferred revenue release in 2011 is unexplained.",
+   "Core technology impairment: DSP forecast assumptions are undisclosed. The test was labelled 'not required' in 2008-2011. The $63k segment-asset reallocation of FY2011 has no stated reason.",
+   "Deferred tax: the net DTA was carried through four loss years, with an allowance change of only $79 in 2011. The late timing rests on management's narrative.",
+   "Liquidity: cash is falling faster in Q1 2013 (about $1.5m by 3/22/2013), there is no financing commitment, and no later filing shows the outcome. The absence of a going-concern paragraph is supported only by the auditor's clean opinion.",
+   "Governance and control: a two-person management team and a dominant CEO, with an ICFR 'effective' conclusion and no auditor attestation. Disclosure errors suggest the review is thin.",
+   "The Benford MAD of 0.0158 stays marginal and unexplained, though it carries little weight.",
+   "Customers A and B are unnamed, so independent checking of the counterparties is not possible."
+  ],
+  "strengthened": [
+   "Limited independent corroboration: most of the explanations (collection of Customer A's balance, mix-driven margin, the late allowance) rest on management's own documents. The only independent items are an unqualified opinion from a small auditor with no ICFR audit, and absence of SEC letters, NT filings and restatements.",
+   "Weak disclosure-review quality: the garbled concentration sentence, the unexplained reclassifications of FY2008 and FY2011 and the FY2011 segment assets, and the minor typos in the 10-K. These sit against an 'effective ICFR' conclusion in a company whose finance function is two people.",
+   "Impairment and estimate opacity: the DSP impairment test passed only in 2012 after four years of 'not required', and no forecast assumptions are given, while DSP and licence revenue keep falling.",
+   "Liquidity pressure: Q1 2013 burn is above the 2012 average and there is no financing commitment. This is a pressure factor, though bonus thresholds and the CEO's pay cut limit the incentive to inflate earnings."
+  ],
+  "weakened": [
+   {
+    "concern": "Receivables / early recognition (H5, H6): Q3 2011 spike was a licence pull-forward that reversed in 2012",
+    "evidence": "The Q3 2011 10-Q shows revenue of $1,317k, 12% below Q3 2010 ($1,505k), with licence revenue of only $245k against $424k. The quarter was a seasonal product quarter, not a licence-driven one. The cash-flow AR line ties exactly to the balance sheet and Q4 2012 revenue was the lowest of eight quarters. Independent indicators agree: M-score -4.64, F-score 0.21 and accruals to assets -0.30."
+   },
+   {
+    "concern": "Customer concentration conflict (H4)",
+    "evidence": "The FY2011 10-K independently gives 61% of receivables for the largest customer at 12/31/2011, so the FY2012 sentence is a date-labelling slip."
+   },
+   {
+    "concern": "Inventory reserve release / suppressed cost of revenue (H1)",
+    "evidence": "The reserve was stable at $650-700k from FY2008 to FY2012, with Q1 and Q2 2012 10-Q reserves of $655.5k and $646.6k. The reserve ratio rose to 51%. Cost of sales relative to product revenue rose from 55% to 58%. The cash-flow inventory change of +$69,108 equals the balance-sheet fall exactly."
+   },
+   {
+    "concern": "Earnings flattering through the tax allowance (H2)",
+    "evidence": "The allowance table reconciles ($8.71m to $9.21m, DTA of $154.6k to nil), and the Q3 2012 10-Q provision of $154.3k matches the 10-K figure of $154.6k. The charge worsened FY2012 results."
+   },
+   {
+    "concern": "Unusual or related-party transactions and Q4 loading (H3)",
+    "evidence": "Item 13 and the 8-K list show only CEO employment renewals and annual-meeting votes. The 2012 Form 4 filings show no trades and no CEO or CFO open-market trades. Equity rolls forward (-1,433 against -1,493 + 59). Q4 was only 22% of revenue."
+   },
+   {
+    "concern": "Management incentive to inflate results",
+    "evidence": "No bonuses were paid in 2011 or 2012 and the bonus thresholds are unreachable. The 8-K shows the CEO voluntarily cut pay. There were no insider sales in 2012, and the 2010 director sales were about $26k."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "Series C/D convertible preferred stock: classification, embedded conversion and anti-dilution features, accrued dividends ($73,921) and registration-delay payments",
+    "how": "The stock trades at $0.02-0.08 against conversion prices of $0.25-0.26, and both series have anti-dilution and variable-price substitution features. Management could conclude that no bifurcation is needed and keep the instruments in permanent equity when ASC 815 or ASC 480 would require derivative or liability treatment. It could also leave the accrued dividends and Series D registration-delay payments incomplete, which would understate liabilities and the loss.",
+    "concealment": "The company states that the conversion features need no bifurcation and gives the analysis only briefly. The balances are small, the instruments are historic, and the accounting conclusion is a judgement no outsider can check without the agreements.",
+    "if_true": "A later filing or SEC comment would challenge the bifurcation or equity classification. There would be a restatement or reclassification to a derivative liability, or unaccrued dividends or registration penalties would surface. The notes would show a down-round or conversion-price adjustment that was not reflected in earnings.",
+    "if_false": "The note shows a documented ASC 815 analysis with the fixed conversion price unchanged since issue. Dividends and registration payments reconcile to the agreements. Equity roll-forwards show no unrecorded adjustments, and later filings have no SEC comments or reclassifications."
+   },
+   {
+    "id": "F2",
+    "area": "liabilities_and_expenses",
+    "account": "Accounts payable, accrued expenses, purchase commitments to Supplier A (70% of purchases, 58% of payables), warranty and the asbestos contingency",
+    "how": "With a fixed cost base of about $3.1m, cash falling and a single contract manufacturer with long component lead times, management could understate year-end liabilities. It could delay recording supplier invoices, omit a loss on firm purchase commitments for slow-moving PC-linked stock, under-accrue warranty or legal costs, or leave the asbestos suit unreserved. That would narrow the loss and flatter cash and liquidity.",
+    "concealment": "The counterparty is in Asia, so confirmations are hard to get independently. Only the percentage of payables is disclosed, not the balance, and payables and accruals are not among the earlier hypotheses. The asbestos suit has no reserve and the company simply calls it without merit.",
+    "if_true": "The FY2013 filings would show catch-up supplier charges, purchase-commitment losses, warranty accruals or legal costs relating to 2012. Accrued liabilities or payables would show unexplained falls against revenue. Days payable would lengthen while cash falls, and a note would reveal unrecorded commitments.",
+    "if_false": "The payables and accruals balances move in line with purchases and revenue, and the cost of revenue trend is consistent with purchases. No commitment loss, warranty or legal charge relating to 2012 appears in later filings. The asbestos suit is dismissed or has no cost."
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1602635,
+   "duration_ms": 28751,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_p4fwdw3x; grep -n -i -E \"factor|accounts receivable|credit memo|discount|concentration of credit|61%|32%\" FY2012.txt | head -60; grep -n -i -E \"accounts receivable|factor\" FY2011.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_p4fwdw3x; sed -n 1936,1944p FY2012.txt; sed -n 2640,2656p FY2012.txt; sed -n 1150,1170p FY2012.txt | cut -c1-900; ls external/10q | tail -12; grep -n -i -E \"receivable|license rev\" external/10q/2011-1*2011-09-30*.txt | head -20; grep -n -i -E \"write-off|written off|bad debt|all",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_p4fwdw3x; sed -n 1960,1985p FY2012.txt; grep -n -i -E \"third quarter|three months ended september 30, 2011\" external/10q/2011-11-14_2011-09-30.txt | head -8; sed -n 1080,1092p external/10q/2011-11-14_2011-09-30.txt; grep -n -i -E \"Net revenues for the three|increase in.*revenue",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_p4fwdw3x; sed -n 1800,1830p external/10q/2011-11-14_2011-09-30.txt; sed -n 1925,1990p external/10q/2011-11-14_2011-09-30.txt | head -70",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 43881,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2012 balance sheet, cash-flow statement and MD&A liquidity discussion; the 'decrease in accounts receivable' of $333,338 in the cash-flow statement matches the balance-sheet fall from $562,763 to $229,025 (-$333,738, the $400 difference being the allowance increase), and cash used in operations is $357,741 (FY2012.txt).",
+   "Searched FY2012 and FY2011 for factoring, discounting, credit-memo, write-off and netting language; found none. Receivables are reported gross of a $18,980 allowance with no factoring or receivable-sale disclosure (FY2012.txt, FY2011.txt).",
+   "Checked the allowance roll: $18,580 at 12/31/2011 and $18,980 at 12/31/2012, so the allowance is flat. Write-offs were therefore minimal, and a large write-off to explain the AR fall is not supported (FY2012.txt, FY2011.txt).",
+   "Compared the customer-concentration notes: FY2011 states Customer A was 26% of 2011 revenue and 61% of AR at 12/31/2011, and FY2012 says 32% at 12/31/2012. 61% of $563k is about $343k, against an AR fall of $334k, so the decline is almost entirely Customer A's balance. The sentence 'at December 31, 2012 and 2011, respectively' in the FY2012 note is garbled, but the FY2011 filing confirms the 61% (FY2011.txt, FY2012.txt).",
+   "Checked the geographic AR split: US AR fell from $499,679 to $206,575 and foreign AR from $63,084 to $22,450, so the fall is broad-based and not confined to one region (FY2012.txt).",
+   "Tested the Q3 2011 pull-forward theory in the Q3 2011 10-Q: Q3 2011 revenue of $1,317,014 was 12% below Q3 2010 ($1,504,557), and license revenue in the quarter was only $244,603 (against $424,461). So the Q3 2011 'spike' was a seasonal product quarter and not a licence pull-forward (external/10q/2011-11-14_2011-09-30.txt).",
+   "Looked at the quarterly AR pattern with the program's figures (638, 581, 808, 563, 412, 546, 278, 229). Q4 2012 revenue ($732k) was the lowest of the eight quarters and there is no year-end loading. DSO of about 27 at Q3 2012 shows the lower level began before year-end (notes and program figures).",
+   "Checked the external folder for late-filing notices, SEC comment letters, auditor changes and amended annual reports. None exist, and the only amendments (a Q3 2008 10-Q/A and a Q2 2012 XBRL 10-Q/A) do not concern receivables (external/events.md, nt.csv, letters.csv).",
+   "Checked Form 4 trades: there were no insider trades in 2012 and none by the CEO or CFO. This gives no independent signal on receivables (external/form4.csv).",
+   "Could not test subsequent collections or Q1 2013 credit notes, because the Q1 2013 10-Q was filed after the cutoff date and is not in the files."
+  ],
+  "anomalies": [
+   {
+    "item": "AR fell 59% against a 20% revenue decline; DSO 25 against 38-62 in earlier years",
+    "explained": "partly",
+    "why": "Customer A's AR was 61% of the 2011 balance (about $343k) and 32% of the 2012 balance (about $73k), which accounts for roughly the whole fall, and the cash-flow AR line ties to the balance sheet. Both sources are management's, and nothing independent (subsequent receipts, confirmations, auditor comment) confirms the collection or that no write-off or reclassification occurred."
+   },
+   {
+    "item": "Q3 2011 revenue spike ($1.3m) with AR of $808k, and the possibility of a pull-forward reversing in 2012",
+    "explained": "partly",
+    "why": "The Q3 2011 10-Q shows Q3 revenue 12% below Q3 2010 and licence revenue down, so the quarter was not licence-driven or unusual against the prior year. AR had already fallen back to $563k by Q4 2011. The 10-Q is management's own document, and the Q3 2011 AR was not separately verified."
+   },
+   {
+    "item": "Customer A's AR share is garbled in the FY2012 note ('61% and 8% ... at December 31, 2012 and 2011')",
+    "explained": "yes",
+    "why": "The FY2011 10-K independently states 61% at 12/31/2011, so the FY2012 sentence is a drafting slip. It is consistent across filings, and the geographic AR figures reconcile."
+   },
+   {
+    "item": "Allowance flat at $19k while AR fell, so the ratio rose to 8.3%",
+    "explained": "yes",
+    "why": "A flat allowance on a falling balance means no write-offs and no earnings support. The direction is conservative."
+   },
+   {
+    "item": "Possible undisclosed factoring, netting against deferred revenue, or reclassification",
+    "explained": "partly",
+    "why": "No filing mentions factoring, deferred revenue is nil in both 2011 and 2012, and operating cash flow reflects the AR decline, so the cash tie holds. Absence of disclosure is not proof, and no independent receipts evidence is available."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "AR $229,025 vs $562,763; allowance $18,980 vs $18,580; cash-flow AR change $333,338; MD&A: AR decrease $333,738; Customer A 32% of AR; US AR $206,575 vs $499,679, foreign $22,450 vs $63,084."
+   },
+   {
+    "file": "FY2011.txt",
+    "kind": "management",
+    "detail": "Customer A 26% of revenue and 61% of AR at 12/31/2011 (53% at 2010); AR $562,763 vs $505,132; AR increase $64,769; allowance $18,580."
+   },
+   {
+    "file": "external/10q/2011-11-14_2011-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 2011 revenue $1,317,014 vs $1,504,557 (-12%); Q3 licence revenue $244,603 vs $424,461; the decrease is attributed to fewer PC models using the technology."
+   },
+   {
+    "file": "FY2012.txt (Marcum LLP audit report, dated March 29, 2013)",
+    "kind": "independent",
+    "detail": "Unqualified opinion with no going-concern or emphasis paragraph. It is a weak signal on receivables because there is no ICFR audit and no critical audit matters at this date."
+   },
+   {
+    "file": "external/events.md, nt.csv, letters.csv",
+    "kind": "independent",
+    "detail": "No late-filing notices, no SEC comment letters, no auditor change and no restatement. No independent evidence on receivables either way."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No insider trades in 2012 and no CEO or CFO open-market trades."
+   }
+  ],
+  "innocent_explanation": "Customer A, which made up 61% of receivables at the end of 2011 (about $343k), paid its balance in 2012, and its share fell to 32% (about $73k). Revenue was also lower and Q4 2012 was the weakest quarter, so little was billed late in the year. The 2011 balance was elevated by timing of large-customer billings, and the allowance stayed flat because there were no write-offs. The AR decrease flows through operating cash flow, which still tied to the cash balance."
+ }
+}

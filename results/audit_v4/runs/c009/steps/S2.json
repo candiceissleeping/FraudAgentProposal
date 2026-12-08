@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.053844,
+   "duration_ms": 19740,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 15048,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue (and DSO)",
+    "expected": "Receivables should move in the same direction as revenue. Revenue fell 20% in 2012, so year-end AR should be flat to lower, with DSO roughly stable (about 40-70 days) and AR/revenue not rising. Only a small absolute balance (a few hundred thousand dollars) is expected.",
+    "reason": "Product sales are made on shipment to OEMs and distributors on ordinary credit terms. Licence fees are billed under negotiated contracts and are lumpy. Customer A (17-26% of revenue) can swing the year-end balance. A rise in AR or DSO against falling revenue would suggest aggressive licence or late-period shipment recognition."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "CFO should track net income closely, with differences explained by non-cash items such as depreciation and amortisation (core technology and patents, several hundred thousand dollars), stock compensation ($59k) and the deferred tax valuation allowance charge ($155k) plus working-capital swings. With a 2012 net loss of $1.49m, CFO should be a smaller loss than net income, which is consistent with the reported -$358k. In earlier years CFO should be close to or somewhat above small net results (2011 net loss $516k vs CFO +$164k). CFO should not be persistently below net income.",
+    "reason": "A small, cash-based, non-leveraged business with no complex accruals. Net income exceeds CFO only when accruals such as receivables, inventory or unbilled licence fees are inflating earnings. A large non-cash charge such as amortisation should make CFO exceed net income."
+   },
+   {
+    "relationship": "Inventory vs. revenue and cost of revenue",
+    "expected": "Inventory should decline or stay flat as sales fall. Inventory turnover should be low (finished goods are large relative to cost of revenue, about 0.8x annual COGS) and days on hand should be long. The reserve should be a high and rising share of gross inventory (about 50%). Any write-down should appear in cost of revenue.",
+    "reason": "Products are made by a single Asian contract manufacturer in batches with long component lead times, and PC-linked demand is declining. Slow-moving, obsolete stock is likely. Rising inventory without a reserve increase while revenue falls would be a warning sign for overstated assets."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin should be in the 50-60% range and compress in 2012 (from about 62% to about 53%), as licence revenue (nearly 100% margin) shrinks and mix shifts to lower-margin hardware, with possible inventory reserve charges. Margin should be stable in 2008-2011 when licence share was 28-32%.",
+    "reason": "Licence revenue carries almost no cost of revenue, so gross margin is mechanically linked to the licence share, which fell from 32% to 19%. Margin rising while licence revenue falls would be unexplained."
+   },
+   {
+    "relationship": "Operating margin and operating expenses",
+    "expected": "Operating margin should be around break-even or slightly negative in 2008-2011 and clearly negative in 2012 (about -40% to -45%). Operating expenses (R&D, SG&A) should be largely fixed and fall only modestly, so operating losses should widen as revenue and licence income fall. Net loss should be driven by operating results, not by unusual gains.",
+    "reason": "A small company with a fixed cost base (18 employees, patents, lease) has high operating leverage. A revenue decline of about $0.84m with an increase in cost of revenue should flow mostly to operating loss, consistent with the net loss widening to $1.49m, with the tax provision adding to it."
+   },
+   {
+    "relationship": "Deferred revenue and customer deposits",
+    "expected": "Deferred revenue should be small or nil (a few tens of thousands of dollars at most) and not rise materially, consistent with nil at the end of 2012. Any balance should relate to prepayments on licence or OEM contracts.",
+    "reason": "Most licence fees are recognised on the basis of contract terms and shipments, and the business has no subscription or multi-year service model. Deposits of $80-90k appeared only occasionally. A sudden release of deferred revenue into income in a weak year would be a concern."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. receivables",
+    "expected": "The allowance should be small (about $15-50k) and broadly stable as a share of gross AR (roughly 3-10%), with limited write-offs. It should not fall sharply while receivables are concentrated in a few customers.",
+    "reason": "Customers are mostly established OEMs and distributors with low credit losses, but customer concentration (Customer A 32% of AR) justifies a modest reserve. A shrinking allowance while revenue falls and concentration persists would suggest earnings support."
+   },
+   {
+    "relationship": "Licence revenue vs. PC-model sales and total revenue",
+    "expected": "Licence revenue should fall in line with the decline in PC unit volumes and total revenue, which is what was reported (-52% in 2012). Licence revenue should not hold up or spike near year-end while product revenue falls.",
+    "reason": "Management attributes the decline to fewer PC models using the technology, and royalty-type revenue depends on partners' unit shipments. Licence revenue is the most discretionary line, so unexplained strength would be a red flag."
+   },
+   {
+    "relationship": "Cash, working capital and liquidity",
+    "expected": "Cash should decline gradually, by about the operating cash outflow plus small capex (from $2.19m to $1.75m, a $0.44m fall), with no debt. Working capital should shrink by roughly the net loss excluding non-cash items. The balance sheet should be free of borrowings, so there is no covenant pressure.",
+    "reason": "Cash is the main liquid asset, there is no bank debt, and preferred stock financing is historic. Cash movements should reconcile to the cash flow statement and to operating losses. A going-concern note is not expected while cash exceeds annual burn."
+   },
+   {
+    "relationship": "Intangible assets, amortisation and impairment",
+    "expected": "Core technology and patents should decline steadily by scheduled amortisation, with the core technology balance reaching zero in 2013 and no sudden additions. Impairment should not be expected unless DSP segment cash flows fall short of the carrying value, which is now only $0.75m.",
+    "reason": "Intangibles were acquired years ago and no acquisitions occurred. Falling DSP/licence revenue raises impairment risk, so impairment testing deserves attention, but the small carrying value limits the effect."
+   },
+   {
+    "relationship": "Income tax and deferred tax asset",
+    "expected": "Pre-tax losses should produce little or no tax benefit because a valuation allowance is expected against the NOLs, so the net deferred tax asset should be nil and the tax line small (state or foreign taxes). The $154.6k provision in 2012 reflects writing off the remaining deferred tax asset. The allowance should grow by about the loss times the tax rate.",
+    "reason": "Persistent losses since 2008 and shrinking revenue make future taxable income unlikely, so ASC 740 requires a full allowance. A deferred tax benefit on continuing losses would be inconsistent."
+   }
+  ]
+ }
+}

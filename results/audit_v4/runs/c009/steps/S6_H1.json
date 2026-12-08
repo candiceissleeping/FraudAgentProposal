@@ -1,0 +1,134 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1584791,
+   "duration_ms": 29485,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "inventory reserve|reserve for inventory|obsolete|excess inventor|write-?down",
+     "/tmp/audit_v4_jail_bv613ml_"
+    ],
+    [
+     "Grep",
+     "reserve|inventor",
+     "/tmp/audit_v4_jail_bv613ml_/external/10q"
+    ],
+    [
+     "Grep",
+     "Inventory reserve|Inventories|reserve",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "reserve for obsolescence|Inventories, net|Finished goods",
+     "/tmp/audit_v4_jail_bv613ml_"
+    ],
+    [
+     "Grep",
+     "Finished goods|reserve for obsolescence|Inventories, net|Inventory reserve",
+     "/tmp/audit_v4_jail_bv613ml_/external/10q/2012-11-14_2012-09-30.txt"
+    ],
+    [
+     "Grep",
+     "cost of (revenues|sales)|write-?off|scrap|dispos",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bv613ml_/FY2012.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 44497,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2012 inventory note: gross inventory $1,288,019, reserve $654,950 (50.9%), net $633,069. At 12/31/2011 the figures were $1,357,774, $655,597 (48.3%) and $702,177 (FY2012.txt).",
+   "Traced the reserve at each year-end from FY2008 to FY2011: $701,821, $653,008, $678,251 and $655,597. It stays in a $650–700k band with no sharp release (FY2008–FY2011.txt).",
+   "Checked the FY2012 cash-flow inventory line (+$69,108) against the balance-sheet fall in net inventory ($702,177 to $633,069 = $69,108). The two agree exactly (FY2012.txt).",
+   "Compared the 2012 10-Q reserves: $655,544 at Q1 and $646,578 at Q2. They sit in the same narrow band as year-end, and I found no mid-year release in the Q1 and Q2 10-Qs (external/10q/2012-05-14 and 2012-08-14). I did not extract the Q3 figures.",
+   "Computed cost of sales against product revenue: 58.4% in 2012 ($1,566k/$2,683k) and 55.2% in 2011. Product-level cost did not fall relative to sales, so cost of revenue does not look held down (FY2012.txt).",
+   "Read the MD&A on cost of revenues. It attributes the rise from 38% to 47% of revenue to lower licence revenue, Anti-Noise at 59% against 57%, and DSP at 26% against 15% (FY2012.txt).",
+   "Read the critical-accounting-policy and inventory-policy wording. It is unchanged across the years: quarterly review, specific identification plus a general reserve, charges booked in cost of revenues (FY2008–FY2012.txt).",
+   "Looked for SEC comment letters, NT filings and 8-Ks on inventory in the external folder. There are none (external/letters.csv, nt.csv, 8k_events.csv).",
+   "Read the auditor's report. It is unqualified, with no emphasis paragraph and no inventory matter (FY2012.txt)."
+  ],
+  "anomalies": [
+   {
+    "item": "Cost of sales was flat at about $1.57m while revenue fell 20%.",
+    "explained": "partly",
+    "why": "The mix shift is arithmetically consistent: licence revenue, which has almost no cost, fell $690k while product revenue fell only 5%. Product cost per dollar of product revenue rose from 55% to 58%, which argues against cost suppression. The mix explanation rests on management's MD&A, but the figures reconcile."
+   },
+   {
+    "item": "The reserve is 51% of gross inventory, and finished goods are about 0.8x annual cost of sales.",
+    "explained": "partly",
+    "why": "The reserve held at about $655k while gross stock fell $70k, so the ratio rose from 48% to 51%. That is the opposite of a release, and the multi-year band supports it. The reserve amount is still management's estimate, and the filings give no reserve rollforward with write-offs or scrap."
+   },
+   {
+    "item": "Net inventory rose in Q3 2012 (to $742k) and fell in Q4 (to $633k), a drop of about $109k.",
+    "explained": "partly",
+    "why": "The same Q3 build and Q4 drop appeared in 2011, so it looks like a recurring batch-purchase pattern. The year-end net change reconciles to the cash-flow statement. Without a Q3 reserve figure and a Q4 reserve movement, a Q4 write-down or release cannot be ruled out. I did not verify the Q3 reserve."
+   },
+   {
+    "item": "The FY2011 cash-flow reserve line (-$22,654) was merged into the inventory change in the FY2012 filing.",
+    "explained": "yes",
+    "why": "Cash flow from operations is unchanged at $163,675, and the net inventory change ($71,497) ties to the balance sheet. This is a presentation change only."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Inventory note: gross $1,288,019, reserve $(654,950), net $633,069. The critical-policy text says reserves rise as projected demand falls. The MD&A says cost of revenues rose to 47% because of mix and lower licensing."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Cash-flow inventories line +69,108 equals the balance-sheet fall from 702,177 to 633,069. Marcum's unqualified opinion has no inventory emphasis. The auditor is an independent source, but the opinion is a weak test of a single estimate."
+   },
+   {
+    "file": "FY2008.txt, FY2009.txt, FY2010.txt, FY2011.txt",
+    "kind": "management",
+    "detail": "Year-end reserves of $701,821, $653,008, $678,251 and $655,597. They are stable, with no one-year release. The prior-year amounts reconcile across filings."
+   },
+   {
+    "file": "external/10q/2012-05-14_2012-03-31.txt and 2012-08-14_2012-06-30.txt",
+    "kind": "management",
+    "detail": "Reserve of $655,544 at Q1 and $646,578 at Q2 2012, in line with the year-end $654,950."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no restatement. Nothing questions inventory or cost of revenues."
+   }
+  ],
+  "innocent_explanation": "The reserve is a stable 48–51% of slow-moving finished goods and was kept at about $655k as gross stock fell $70k, so the ratio rose slightly. Cost of revenue stayed flat because the loss of nearly zero-cost licence revenue, together with a small rise in product cost ratios, offset the lower product volume. The lower inventory reflects reduced purchases, and the Q3 build and Q4 drop is a recurring batch-ordering pattern, as it was in 2011."
+ }
+}

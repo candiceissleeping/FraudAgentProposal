@@ -1,0 +1,90 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.236432,
+   "duration_ms": 41556,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 110726,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Three points contradict or qualify the earlier view. (1) The earlier comparison called the 27-fold rise in gains (from $0.5m to $14.3m) a large unexpected item. The H3 test found the company's own MD&A gives 2002 gain on sale as $5.5m, of which FHA/VA was $4.9m. The real rise is therefore about $8.8m (160%), and the 'surge' was partly a definitional artefact of the program's securities-only series. (2) The earlier view treated the FHA/VA gains as one gain-on-sale line. The 10-Qs report them inside loan administration fees, while the 10-K reports them in gain on sale. So the 2003 versus 2002 comparison of servicing fees ($21.7m vs $27.4m) and of gains may not be on a consistent basis, which weakens the earlier 'consistent' result for the servicing-fee and gain checks. (3) The expectation that MSR recovery would follow rates and prepayments is not clearly met. A $5.1m recovery was booked in Q3 2003, when prepayments were at their highest of the year (41.2%), and a $2.4m charge in Q2 came at 38.9%. Separately, the earlier covenant-incentive reading of the litigation no-accrual stance is undercut, because the stance dates from 2000, before the March 2003 covenant amendment. The loss on sale also moved from about $5.8m in the 9/15/2003 8-K to $4.6m pre-tax in the 10-K. The filings explain this move (premium earned after August), but it makes the platform-sale figures depend on management's estimates.",
+  "unresolved": [
+   "Sterling Trust/Adderley: the policy of accruing only on a final judgment conflicts with SFAS 5 after trial and appellate losses. No loss range is given, and counsel and auditor support for 'not probable' is not visible. The outcome after 3/2004 is not in the files.",
+   "MSR valuation: the $2.95m net recovery rests on management's inputs. Q3 recovery coincides with peak prepayments, and no independent price or third-party check is available.",
+   "The Q4 2002 negative provision (-$187k) with zero implied charge-offs while nonaccruals rose $5.2m is unexplained. The Q1 2003 allowance drop and charge-off lumpiness are also unexplained.",
+   "Impaired-loan, specific-allowance and TDR data are missing, so reserve adequacy cannot be tested. OREO is only 21% of nonperforming assets and rose $2.5m in Q4 2003. The ABS real-estate writedown is only mentioned in passing.",
+   "FHA/VA gains: the 10-Q versus 10-K line placement is not reconciled. Recoverability of the government guarantees and later claim denials cannot be tested, because there are no 2004 filings.",
+   "Platform sale: the method for allocating overhead and funding costs to discontinued operations is undisclosed. Collection of the escrow and production premium cannot be verified. Q4 revenue and other flow items cannot be derived, because the 10-Qs were not restated.",
+   "Operating cash flow is repeatedly recast with only 'reclassifications' as the reason (for example FY2001 at -352.8m, -362.1m and -238.7m). Brokerage and other receivables changes are unexplained, and the Benford nonconformity (MAD 0.0157) is unexplained.",
+   "The $6.0m joint-venture guarantee text was not confirmed in the notes. Legent/Gibson competition appears only in the proxy. The FY2003 proxy, FY2003 audit fees and bank-level regulatory capital ratios are unavailable.",
+   "The First Matrix net capital deficiency has no aggregate-indebtedness ratio and no outcome of NASD follow-up."
+  ],
+  "strengthened": [
+   "Earnings quality: continuing operations lost $1.0m, and $3.3m of discontinued income plus FHA/VA gains of $10.2m produced all of the $2.3m net income. The FHA/VA gains also sit in a different line in the 10-Qs.",
+   "Estimate-driven earnings: the MSR recovery timing (a Q3 recovery at peak prepayments) and the unreconciled Q4 2002 reserve release add to concern about discretionary estimates near covenant thresholds.",
+   "SFAS 5 policy weakness: the filings show the accrue-on-final-judgment policy openly, with no loss range. This is a confirmed GAAP-compliance gap, even though it is not shown to be concealment.",
+   "Disclosure and control environment: the NASD found two technical exceptions at First Matrix (cash held at an affiliate bank, fidelity bond deductible) that produced a net capital deficiency, which was new in 2003. The reclassification boilerplate is unitemised and the controls are unaudited.",
+   "Restated 2001-02 continuing results show the core business earned little or lost money, so allocation judgements decide reported continuing performance. The allocation basis remains undisclosed."
+  ],
+  "weakened": [
+   {
+    "concern": "H1: the no-accrual stance was adopted to protect the equity covenant",
+    "evidence": "The same no-accrual position appears in the FY2000 report, before the 3/2003 covenant amendment. The Texas Supreme Court's 1/29/2004 request for full briefing shows the case is live. The exposure is fully disclosed with dollar amounts, and a full accrual would still leave equity of about $60.7m. There are no SEC comment letters and no insider sales."
+   },
+   {
+    "concern": "H3: the 27-fold gain surge and a Q4 timing spike",
+    "evidence": "The FHA/VA gains rose steadily ($1.8m, $4.9m, $10.2m). The contemporaneous 10-Qs show $3.1m, $4.1m and $1.2m by quarter, leaving about $1.8m for Q4, so there is no year-end bunching. There are no 10-Q amendments and no SEC letters. Most of this evidence is still management's own."
+   },
+   {
+    "concern": "H4: the platform sale or its presentation was manipulated",
+    "evidence": "The 8-Ks of 3/4, 9/3 and 9/15/2003 corroborate the agreement date, the closing and the sale terms. The 9/15 8-K states the buyer is arm's-length with no insider ties. The loss arithmetic ties across the 10-K, the 8-K and the 2/10/2004 release, and the change from about $5.8m to $4.6m is traced to premium earned after August. Net income is unchanged by the restatement. The KPMG opinion is clean."
+   },
+   {
+    "concern": "H6: the reclassifications hide errors",
+    "evidence": "The large 2001-02 changes trace to the discontinued-operations presentation, corroborated by the 8-Ks. Net income is unchanged and total assets moved by only about $0.2m. No transfers between held-for-sale and held-for-investment are disclosed. There is no comment letter, 10-K/A or late filing."
+   },
+   {
+    "concern": "H2: the allowance was released to help earnings",
+    "evidence": "The 2003 provision was 1.14x charge-offs and the allowance rose $446k. The recovery follows the rate and prepayment cycle in part, with a $5.0m direct write-down that gave no earnings benefit. There is no regulator finding or SEC letter, and the KPMG opinion is clean."
+   },
+   {
+    "concern": "H5: related-party and regulatory exposures are concealed",
+    "evidence": "The NASD exam itself detected the net capital deficiency, which was disclosed in both the business section and the notes and cured at once. The Gibson consulting payments tie between the notes and the proxy. The joint venture is profitable, and no covenant-waiver language appears in the 8-Ks or 10-Qs."
+   },
+   {
+    "concern": "Compensation-driven incentive",
+    "evidence": "The proxy shows no 2002 bonuses and salary cuts. Executive pay is mostly salary. There are no open-market insider trades in the Form 4 data."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "Loans held for sale ($999m, 58% of assets): lower-of-cost-or-market valuation, premium/discount accretion contrary to SFAS 91, and the Island Mortgage Network loans ($12.4m, with third-party claims and a $6.1m preference action)",
+    "how": "Held-for-sale loans are carried above market value, and purchased premiums and discounts are accreted to interest income instead of being deferred to sale. Loans acquired from the Island Mortgage Network may be impaired or have disputed ownership. Together these support net interest income and gains and avoid the write-downs that would breach the bank earnings and classified-asset covenants.",
+    "concealment": "Valuation is described only as lower of cost or market. Any valuation loss falls in the gains line, not the provision, so it does not appear in reserve ratios. Island Mortgage exposure is described as insured and in litigation. The accretion policy is disclosed as a policy choice.",
+    "if_true": "Write-downs on held-for-sale loans or sales below carrying value in 2004. Island Mortgage loans lost to competing claims or insurance denied. An OTS comment on valuation. A restatement of interest income, or an SEC inquiry into SFAS 91 and LOCOM.",
+    "if_false": "Loans sell at or above carrying value shortly after year-end. The accretion effect is immaterial when quantified. The Island Mortgage claims are settled near the $930k trustee amount or are covered by insurance. The OTS raises no valuation findings."
+   },
+   {
+    "id": "F2",
+    "area": "other",
+    "account": "Auditor independence and oversight: the KPMG appointment in April 2001, Stephen Skiba (a former KPMG audit partner) as head of Matrix Capital Bank from May 2001 until July 2003, tax and non-audit fees of about 20% of total fees, and no pre-approval policy",
+    "how": "A founder-controlled board hired an auditor whose former partner then ran the principal subsidiary responsible for reserves, classified assets and covenant earnings. This could weaken the audit's skepticism about bank-level estimates (allowance, OREO, held-for-sale valuation) and make the clean opinions less reliable evidence.",
+    "concealment": "The relationship is disclosed only in biographies and 8-Ks. KPMG's opinion looks routine. Non-audit fees are small in dollars, and the audit committee is made up of independent members.",
+    "if_true": "A cooling-off or independence finding by the SEC or PCAOB. An SEC inquiry into the audit. Skiba's resignation tied to reserve or valuation disputes. Later restatement of bank-level estimates audited by KPMG. Sizable non-audit fees in the FY2003 proxy.",
+    "if_false": "Skiba left KPMG well before the engagement and had no role in the audit. The firm confirms the audit committee's independence review. The FY2003 proxy shows low non-audit fees and a pre-approval policy. The resignation is unrelated to accounting and no later estimate changes appear."
+   }
+  ]
+ }
+}

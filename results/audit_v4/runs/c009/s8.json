@@ -1,0 +1,104 @@
+{
+ "anomalies": [
+  {
+   "item": "Receivables fell 59% and DSO dropped to 25 while revenue fell 20%. Customer A's receivable share is garbled (32% vs 61%/8%).",
+   "account_area": "Accounts receivable / revenue",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The cash-flow AR line ties to the balance sheet. The FY2011 10-K independently gives 61% for Customer A at 12/31/2011, so the FY2012 sentence is a date-labelling slip. The fall is in the benign direction for revenue inflation. No subsequent receipts or confirmations are available."
+  },
+  {
+   "item": "Q3 2011 revenue spike with AR up 11% in a falling year (comparative year)",
+   "account_area": "Revenue (FY2011)",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The Q3 2011 10-Q shows revenue 12% below Q3 2010 and lower licence revenue, so the quarter looks seasonal rather than a pull-forward. This sits in the comparative year, and FY2012 shows no similar pattern."
+  },
+  {
+   "item": "Licence revenue terms undisclosed, deferred revenue nil, 2011 release of $110k",
+   "account_area": "Licence revenue recognition",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The policy is generic and the terms cannot be tested. Licence revenue fell 52%, Q4 2012 was the weakest quarter, and the M-score and F-score are far from their thresholds."
+  },
+  {
+   "item": "Cost of sales flat while revenue fell. The inventory reserve is 51% of gross, with a Q3 build and a Q4 drop.",
+   "account_area": "Inventory / cost of revenue",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The mix shift explains the flat cost of sales. The reserve is stable at $650-700k and the ratio rose. The cash-flow inventory change ties exactly to the balance sheet, and the Q3/Q4 pattern repeated in 2011. There is no reserve roll-forward, and the inventory sits with an Asian contract manufacturer."
+  },
+  {
+   "item": "Full deferred tax allowance booked in Q3 2012 after four loss years, with a 2011 allowance change of only $79",
+   "account_area": "Income tax / DTA",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The allowance table reconciles and the Q3 10-Q agrees with the 10-K. The charge worsened the result rather than flattering it."
+  },
+  {
+   "item": "Core technology impairment test untested in 2008-2011 and passed in 2012, with no assumptions disclosed. FY2011 segment assets reallocated by $63k with no reason.",
+   "account_area": "Intangibles / segments",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The carrying value is $441k and amortises to zero in 2013. Total assets are unchanged. The reasons are given only by management."
+  },
+  {
+   "item": "Unexplained prior-year reclassifications (FY2008 deferred revenue, FY2011 cash-flow inventory line)",
+   "account_area": "Presentation",
+   "size": "small",
+   "explained": "yes",
+   "reason": "These have no effect on net income, CFO or total assets. The figures reconcile across filings."
+  },
+  {
+   "item": "Liquidity pressure: cash about $1.5m by March 2013, no financing commitment, no going-concern paragraph",
+   "account_area": "Liquidity disclosure",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The auditor's clean opinion is independent. There is no debt, and burn is about $0.4-0.5m a year. The risk-factor wording has been boilerplate since 2008."
+  },
+  {
+   "item": "Series C/D preferred stock classification and unaccrued registration-delay payments",
+   "account_area": "Equity / derivatives",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The conversion prices are unchanged and the stock is far below them, so the effect would be immaterial. The conclusion is management's own."
+  },
+  {
+   "item": "Payables and accruals, unreserved asbestos suit, no warranty or commitment disclosure",
+   "account_area": "Liabilities",
+   "size": "small",
+   "explained": "partly",
+   "reason": "Days payable shortened, and the accrual lines are stable. The suit is a nominal mass-tort filing. No independent confirmation exists."
+  },
+  {
+   "item": "Benford MAD of 0.0158 (nonconformity)",
+   "account_area": "Numerical test",
+   "size": "small",
+   "explained": "partly",
+   "reason": "A small company's tables hold many derived and repeated numbers. The test carries little weight, and the F-score and M-score are benign."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "Revenue fell for a third year (-20%) and the net loss widened to $1.49m. Cash is falling, with no financing commitment. Offsetting this, there are no covenants, the bonus thresholds are unreachable and the CEO took a pay cut."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Management is two people and the CEO is also Chairman. Licence contracts are judgemental. The inventory reserve is a large estimate. The main supplier is in Asia. ICFR has no auditor attestation. The audit committee is independent and includes a CPA."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "There are no SEC letters, restatements, auditor disputes or late filings. There were no insider sales in 2012. Only minor drafting sloppiness appears, such as the garbled concentration sentence."
+  }
+ },
+ "flags": [],
+ "red_flags": [
+  "Receivables collapse (-59%) explained only by management",
+  "Concentration note drafting error despite 'effective' ICFR",
+  "Thin management team with a dominant CEO and falling cash",
+  "Judgemental inventory reserve and impairment estimates with little disclosure"
+ ],
+ "reasoning": "The company is a tiny declining business. The reported numbers move in a direction that does not flatter results: the loss widened, a tax charge was taken, and Q4 was the weakest quarter. The F-score and M-score are benign and accruals are negative. There are no SEC letters, restatements, auditor issues or late filings. Incentives to inflate are weak. The remaining concerns are governance thinness, opaque estimates and sloppy disclosure. These are weak signals of fraud, and a small OTC company with these features has a low base rate of an SEC accounting action.",
+ "prob": 0.04
+}

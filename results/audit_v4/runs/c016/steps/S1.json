@@ -1,0 +1,177 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.4974733,
+   "duration_ms": 87338,
+   "num_turns": 21,
+   "n_tool_calls": 20,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fp_2ib_3/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; ls -R | head -80; wc -l *.txt; cat external/proxy_index.csv; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; grep -n \"FY2000\" index.md | head -1; awk '/^## FY2000/,/^## FY2001/' index.md | head -80; grep -n \"=====\" FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fp_2ib_3/FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; grep -n \"ANNUAL REPORT TO SHAREHOLDERS\" FY2000.txt; grep -n -i \"REPORT OF INDEPENDENT\\|MANAGEMENT'S DISCUSSION\\|Summary of Significant\\|Revenue recognition\" FY2000.txt | head -20",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fp_2ib_3/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fp_2ib_3/FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 1490,1522p FY2000.txt; cat external/letters.csv external/nt.csv | head; head -5 external/form4.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 2448,2700p FY2000.txt | grep -n -i -B2 -A12 \"independent auditors' report\\|Deloitte\\|contingenc\\|litigation\\|Quarterly\" | head -120; grep -n -i \"auditors\\|Deloitte\\|Arthur\" FY1996.txt FY1997.txt FY1998.txt FY1999.txt | grep -i \"report\\|LLP\" | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 880,900p FY1996.txt; sed -n 2732,2760p FY1996.txt; sed -n 735,750p FY1996.txt; sed -n 732,740p FY1997.txt; grep -n -i \"ITEM 3. LEGAL\" -A8 FY1998.txt FY1999.txt | head -40; grep -n -i \"Item 9\" -A6 FY1998.txt FY1999.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; grep -n -i \"writedown\\|write-down\\|impairment\\|Nevada\\|restructur\\|extraordinary\" FY1996.txt FY1997.txt FY1998.txt | head -40; cat external/8k/2000-02-01*.txt | head -60; head -40 external/amend/1999-01-19*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; wc -l external/amend/*; grep -n -i \"amend\" external/amend/1999-01-19*.txt | head; grep -n -i \"amend\" external/amend/1996-12-24*.txt | head; sed -n 1,40p external/8k/1997-04-02*.txt | tail -25; grep -n -i \"McCarthy\" external/proxy/1999-12-23.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; wc -l external/amend/*; grep -c \"\" external/proxy/1999-12-23.txt; grep -n -i \"audit committee\\|fees\\|related\\|certain relationships\\|Beazer, Brian\\|consult\" external/proxy/1999-12-23.txt | head -40",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fp_2ib_3/external/proxy/1999-12-23.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 1060,1082p external/proxy/1999-12-23.txt; sed -n 270,360p external/proxy/1999-12-23.txt; sed -n 640,700p external/proxy/1999-12-23.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 1,200p external/amend/1999-01-19*.txt | grep -v \"^\\s*$\" | sed -n 38,80p; sed -n 20,40p external/8k/2000-12-22*.txt; grep -v \"^\\s*$\" external/8k/1997-04-02*.txt | sed -n 18,40p; sed -n 1415,1430p FY1997.txt; grep -n -i \"chief executive\\|chairman\\|resign\\|retire\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 40,117p external/amend/1999-01-19_10-K-A_1998-09-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 20,45p external/8k/2000-12-22_0000912057-00-054653.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 1410,1430p FY1997.txt; sed -n 15,45p external/8k/1997-04-02_0000912057-97-011698.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fp_2ib_3; sed -n 2640,2720p FY2000.txt | cut -c1-220; grep -n -i \"Beazer.*Chairman\\|Chairman of the Board\" FY1996.txt FY1997.txt | head -8; grep -n -i \"Premier\\|GEO\" FY1997.txt FY1998.txt | head -8",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Beazer Homes USA (Atlanta; NYSE: BZH; fiscal year ends 30 Sept) designs, builds and sells single-family homes, mainly to entry-level and first-time move-up buyers. FY2000 average price was $190.7k. It sells in 35 markets in 12 states plus Pennsylvania: Southeast (FL, GA, NC, SC, TN), Southwest (AZ, CA, NV), Central (TX) and Mid-Atlantic (MD, NJ/PA, VA). The Mid-Atlantic was entered in Dec 1998 by buying Trafalgar House. The 10-K calls the industry 'highly competitive and fragmented'. Competitors include national builders with 'greater financial resources and/or lower costs', plus resales and rentals. The industry is cyclical and driven by interest rates, consumer confidence and employment. 1998-2000 was a strong market. The company raised prices, and MD&A says rising labour and materials costs were offset by price increases. MD&A says increased competition cut new orders in the Southeast in FY2000 (-4.9%). Land is mostly bought entitled. Of 28,046 lots controlled, 16,036 are under option (3.6-year supply). Option commitments are $529.5m ($497.8m without specific performance). Non-refundable deposits at risk are $17.8m. Workload is seasonal, with closings concentrated in the 3rd and 4th quarters. The Sept 2000 quarter had revenue of $496.6m, about 33% of the year.",
+  "revenue_sources": "FY2000 total revenue was $1,527.9m (FY1999 $1,394.1m; FY1998 $977.4m; FY1997 $852.1m; FY1996 $866.6m). Homebuilding was $1,498.2m (98%): Southeast $517.9m, Southwest $598.0m, Central $114.1m, Mid-Atlantic $268.2m. Land and lot sales were $19.0m (profit $4.2m). Mortgage origination (Beazer Mortgage) was $17.7m before a $7.0m intercompany elimination. Title services and a new insurance agency (formed FY2000) are minor. Closings were 7,857 homes (FY1999 7,589; FY1998 6,113). Backlog was 2,929 units / $576.5m at year end (+14.5% in units). Design-centre upgrades and options carry gross margins of 25-30%, well above base homes, and are cited as a driver of margin gains. California is the largest market by inventory ($150.5m) and closings (1,475). FY2000 net income was $43.6m (diluted EPS $5.05).",
+  "revenue_recognition": "Policy (Note 1): 'Income from the sale of residential units or land parcels is recognized when closings have occurred and the risk of ownership is transferred to the buyer.' Backlog contracts (contingent on buyer financing) are not revenue until closing. Mortgage fees from third-party lenders are recognised at the closing of the home sale. Beazer Mortgage originates and sells loans and keeps no servicing or retained loans. Sales commissions go to SG&A. Warranty is accrued at 0.5%-1.0% of revenue through cost of sales. Structural warranty is self-insured through the risk retention group UHIC. Incentives (landscaping, options) are used at times. Mortgage origination also helps margins by steering closing costs and discounts to Beazer Mortgage. The company builds spec homes: 982 homes finished or in progress with no contract, 296 completed unsold homes ($41.8m) and 627 finished homes, of which 331 were in backlog. No percentage-of-completion or multiple-element issues. The main revenue-timing risks are closing cut-off at the 30 Sept year end (Q4 is the biggest quarter) and incentives or concessions.",
+  "customers_and_suppliers": "Customers are individual homebuyers, so there is no customer concentration. Almost all buyers use mortgages. Geographic concentration is CA (about 19% of closings; inventory $150.5m), AZ (15%) and FL (12%). Suppliers and subcontractors: the company acts as general contractor, uses many subcontractors on fixed-price bids, and has no long-term commitments. Some regional and national supply contracts exist. No supplier concentration is disclosed. Beazer Mortgage funds loans through a network of third-party lenders arranged by the independent consultant Homebuilders Financial Network. Land comes from many sellers and option grantors. Letters of credit of $31.6m and performance bonds of $119.8m support development obligations.",
+  "financing_and_covenants": "At 30 Sept 2000 debt was $255.0m: 9% Senior Notes $115m due Mar 2004, 8 7/8% Senior Notes $100m due Apr 2008 (issued Mar 1998 at 99.183%), and $40m drawn on a $250m unsecured revolver due Nov 2002 (availability $186m, limited by a borrowing base of contracted homes, unsold homes, improved lots and receivables). Subsidiaries guarantee the notes and the facility. Indenture covenants restrict dividends and repurchases ($63.8m of retained earnings available), and there are change-of-control and minimum tangible net worth put provisions. The revolver has 'various operating and financial covenants' (not detailed). Debt was $115m in FY1993-96, $145m in FY1997 and $215m in FY1998-99. A $300m universal shelf (Form S-3) was filed Jan 2000. On 19 Dec 2000 (8-K filed 22 Dec 2000) a $75m four-year term loan (Bank One agent, due Dec 2004) was closed to refinance part of the revolver. Cash is nil at both year ends, with book overdrafts of $20.1m in payables. Operating cash flow was negative (-$18.7m) in FY2000 as inventory rose $97.1m, funded by the revolver. 500,000 shares were repurchased for $9.2m (avg $18.38) in FY2000. The Series A convertible preferred was converted or redeemed in FY1999. A rights plan has been in place since June 1996. Debt/capital is about 48%.",
+  "investments_acquisitions_unconsolidated": "Trafalgar House Property residential assets (Dec 1998) were bought for about $90m cash plus about $22m of liabilities, with no goodwill, and gave the Mid-Atlantic region. Snow Construction (Orlando, Oct 1998) cost $1.8m. Goodwill is $7.25m, amortised over 15 years. Premier Communities is a 49% equity-method (reported as non-controlling) joint venture with Mexico's Corporacion GEO to build affordable housing, formed in 1997. It had losses from inception and is being wound down. FY2000 other expense includes a $3.3m write-off of the investment plus an expected obligation on guaranteed letters of credit for the JV's debt, plus $2.8m of share of losses (FY1999 $2.1m). $2.7m is accrued for the wind-down, and investment in JVs was $8.0m in FY2000. Management says it expects no further charges. Other assets also include minority investments in technology ventures and a northern Virginia real-estate JV. These are small. Off-balance-sheet items are the option contracts ($529.5m), letters of credit/bonds, and 86 leased model homes under sale-leaseback.",
+  "judgemental_policies_and_estimates": [
+   "Inventory valuation and impairment (SFAS 121). Inventory is $629.7m, 90% of assets, and includes capitalised interest, taxes and development costs. Impairment tests use undiscounted cash flows. A $6.3m Nevada writedown was taken in FY1997 after development cost overruns. The company also holds spec homes and models, and CA is concentrated.",
+   "Estimated total development and construction costs and their allocation to lots and homes (cost of sales). This is critical for margins and can be manipulated.",
+   "Capitalised interest ($13.7m at year end; $27.7m amortised) and its amortisation to cost of sales.",
+   "Warranty accrual of 0.5%-1.0% of revenue, self-insured via UHIC, and other accrued liabilities ($101.1m).",
+   "Cut-off of revenue at closing and risk transfer. Sales incentives, upgrade/option revenue and Beazer Mortgage fee recognition.",
+   "Land option deposits ($17.8m) and abandonment decisions, plus specific-performance commitments ($31.7m).",
+   "Joint venture losses, write-off and wind-down accrual (Premier Communities, $2.7m accrual) and the letters of credit guaranteeing its debt.",
+   "Deferred tax asset realisability ($9.5m) and the effective tax rate (39.0%).",
+   "Goodwill recoverability.",
+   "Incentive and 'bank' compensation accruals under the Value Created plan, and restricted stock/PARS amortisation.",
+   "Classification and reclassifications (an unspecified 'reclassification' note) and capitalisation versus expensing of costs."
+  ],
+  "performance_measures_and_targets": "The company manages by 'Value Created' (a variant of EVA): EBIT less a capital charge of 14% minimum WACC on all capital employed. Most employees are paid on Value Created and its year-on-year change, and for key managers part of the pay is deferred in an at-risk 'bank' paid out over three years. Other measures are return on capital and equity, EBITDA and margin (shown in press releases), gross and operating margin, new orders, backlog, closings, EPS and book value per share. Public targets: FY2001 EPS of $5.75-$6.00, gross and operating margins above FY2000, and a five-year plan from FY1999 for 15,000 closings and over $9.00 diluted EPS by FY2001 (FY2000 had 7,857 closings, so this target looks far off). Proxy (filed 23 Dec 1999, the latest on file; no FY2000 proxy is in the set): under the VCIP, CEO Ian McCarthy receives 3% of Value Created plus 3% of Incremental Value Created as bonus and the same amount into his bank. FY1999 bonuses were $930k for McCarthy (up from $503.8k in FY1998 and none in FY1997; base $465k, raised to $550k) and $1.71m for the other four named officers. There is no cap on the VCIP described in this proxy (the 1999 VCIP proposal mentions a maximum). Part of the bonus is deferred into RSUs at a 20% discount (ESPP). Equity incentives are options and PARS, which vest early if shareholder return exceeds 15% a year. The 1999 Stock Incentive Plan was submitted for approval. Bonuses are therefore tied directly to EBIT (profit before interest and tax) and to growth in it, so incentives are strong to inflate EBIT and the inventory/land capital base. Covenants: dividend and repurchase capacity under the indentures ($63.8m), minimum tangible net worth, and the borrowing base on the revolver. Compensation consultant is Watson Wyatt, with a peer group of Centex, D.R. Horton, Hovnanian, Kaufman & Broad, Lennar, Pulte, Ryland, Toll and U.S. Home.",
+  "changes_over_five_years": [
+   "FY1996: Ernst & Young replaced by Deloitte & Touche (appointed 12 Dec 1995). Revenue $866.6m, net income $18.3m. Shareholder rights plan adopted June 1996.",
+   "FY1997: Net income fell to $11.2m after a $6.3m inventory writedown in Nevada (Craig Ranch, Promontory), announced 31 Mar 1997 after development-cost overruns. Debt rose to $145m. Premier Communities JV formed with Corporacion GEO. Michael Furlow joined as EVP Operations in Oct 1997. Value Created plans (VCIP/MICP) in place.",
+   "FY1998: $100m 8 7/8% Senior Notes issued in Mar 1998. Revenue $977.4m and net income $23.2m. Significant spending on information systems, mortgage operations and design centres was expensed. Equity and cash built up ($67.6m cash at year end). The FY1998 10-K/A was filed to fix an EDGAR error in Exhibit 13.",
+   "FY1999: Acquisition of Trafalgar House (Mid-Atlantic) in Dec 1998 and of Snow Construction. Revenue rose 43% to $1,394m, closings 7,589 and net income $36.9m. Preferred stock converted or redeemed (1,997,836 shares converted, $1.3m inducement). Cash drawn down to nil. Moved to a revolver ($250m) and later to a debt-funded buyback.",
+   "FY2000: Revenue $1,527.9m (+9.6%), net income $43.6m, diluted EPS $5.05. Growth is now organic: closings +3.5% and average price +5.1%. Operating cash flow turned negative (-$18.7m) as inventory rose $97.1m and $40m was borrowed. 500,000 shares repurchased ($9.2m). $3.3m write-off of Premier Communities JV plus $2.8m of losses. Insurance agency formed and e-business strategy (MyBeazerHome.com). $300m shelf filed. Dec 2000 $75m term loan. The same layout and policies continue throughout, and no restatements are disclosed."
+  ],
+  "auditor_by_year": {
+   "FY1996": "Deloitte & Touche LLP, unqualified opinion (covers FY1996 only; FY1995 and FY1994 were audited by Ernst & Young, whose report is referred to as unqualified, dated 27 Oct 1995)",
+   "FY1997": "Deloitte & Touche LLP, unqualified",
+   "FY1998": "Deloitte & Touche LLP, unqualified",
+   "FY1999": "Deloitte & Touche LLP, unqualified",
+   "FY2000": "Deloitte & Touche LLP, unqualified (opinion on the three years to 30 Sept 2000)"
+  },
+  "auditor_changes_or_disagreements": "FY1996 10-K Item 9: on 12 Dec 1995, on the recommendation of the Audit Committee, the Board selected Deloitte & Touche to replace Ernst & Young (auditor for FY1994 and FY1995) for the year to 30 Sept 1996. E&Y's reports had no adverse opinion or disclaimer, and there were no disagreements. FY1997-FY2000 10-Ks state there were no disagreements. No other change. Deloitte has been auditor for five years, and CFO David Weiss was a Deloitte senior audit manager (1982-Nov 1991) and Skelton also worked at Deloitte, which is a familiarity point. The latest proxy on file (23 Dec 1999) only recommends Deloitte for FY2000 and discloses no audit or non-audit fees (the audit-fee disclosure requirement had not yet started), so independence and non-audit fees cannot be assessed.",
+  "internal_control_findings": "None disclosed. Each year's annual report has a management report (FY2000: CEO McCarthy, CFO Weiss and Controller Michael Rand). It says management assessed internal control at 30 Sept 2000 against the COSO framework and 'believes' the controls meet these criteria, acknowledges the 'possibility of the overriding of controls', and says Deloitte tests controls only to the extent it needs for its audit. It also says the Audit Committee (made up of non-officer directors) oversees financial reporting and that the auditors have unrestricted access. There is no auditor attestation on internal control and no material weakness or reportable condition is mentioned in any year. The FY1998 10-K/A was filed only to correct an EDGAR exhibit error. A 10-Q/A was filed on 29 Aug 1997 (period 30 Jun 1997) and a 10-K/A on 24 Dec 1996. Their reasons are not clear from the file names and were not read.",
+  "management_turnover": "Very stable. CEO Ian J. McCarthy (47), CFO David S. Weiss (40) and Brian C. Beazer (non-executive Chairman since March 1994) all date from the 1994 IPO and are unchanged through FY2000. Directors Howard, Mefferd, Mundell and Solari have served since the IPO, so the board has not changed. Michael Furlow joined Oct 1997 as EVP Operations and is now COO. John Skelton, formerly CFO of the predecessor, became Senior VP Financial Planning in FY1999 (shown as Controller in the 1999 proxy). Michael T. Rand is VP and Controller and principal accounting officer (he signed the FY1998 10-K/A). Peter Simons became SVP E-Business Development in Oct 2000. No change of general counsel is disclosed. The auditor changed in FY1996 (Dec 1995).",
+  "management_domination": "Moderate concentration, with some mitigating features. McCarthy is President, CEO and a director, and sets the company's strategy ('five-year plan'). He proposes pay for other executives (the Compensation Committee chair, Beazer, bases salaries on CEO input) and recommends equity grants. CFO Weiss also sits on the board. Insiders as a group own 5.93% (McCarthy 2.37%, 215,682 shares), and 62 holders of record exist. There is no controlling shareholder. The board has six members, of whom four are outside directors (Howard, Mefferd, Mundell, Solari) and the Chairman is non-executive, which separates the Chairman and CEO roles. There is no nominating committee. The audit committee has four independent directors (Howard, Mefferd [chair, ex-Fluor CFO], Mundell, Solari), and met only 3 times in FY1999. The Compensation Committee includes the Chairman Beazer. Only seven formal committee and board meetings a year suggests modest oversight. The outside directors have been in place since the 1994 IPO, so there are no long-tenure independence checks. Item 13 reports no related-party transactions (FY2000 10-K: 'None'). Executive employment agreements run in one-year renewing terms. Pay is performance-heavy and CEO-weighted (bonus about 2x salary).",
+  "legal_and_regulatory_proceedings": "None material in any year. Item 3 in FY1996-FY2000 says only that the company is in 'various legal proceedings... in the ordinary course of business', some insured, none expected to have a material adverse effect. Note 13 (FY2000) says the company is a defendant or plaintiff in normal-course actions, and describes letters of credit ($31.6m) and bonds ($119.8m) not expected to be drawn. There is no SEC investigation, no SEC comment letter (external/letters.csv is empty), no late-filing notice (external/nt.csv is empty), no consent decree and no restatement in the filings. Normal homebuilding regulation (entitlements, permits, environmental, impact fees, moratoria) applies. Construction-defect claims are managed through warranty accruals and subcontractor indemnities.",
+  "external_events": [
+   "1996-05-31 8-K (0000912057-96-011284): board amended the by-laws (Exhibits 3.1/3.2).",
+   "1996-06-21 8-K (0000912057-96-012895): shareholder rights plan adopted; one preferred share purchase right per common share; agreement with First Chicago Trust.",
+   "1996-12-24 10-K/A for FY1996 (external/amend/1996-12-24_10-K-A_1996-09-30.txt) and DEF 14A (external/proxy/1996-12-24.txt). Reason for the amendment not identified.",
+   "1997-04-02 8-K (0000912057-97-011698): press release of 31 Mar 1997 announcing a roughly $6m writedown of two Nevada properties (Craig Ranch, North Las Vegas; Promontory, Reno/Sparks) from cost overruns and adverse ground conditions. Quarter ended 31 Mar 1997. FY1997 inventory writedown was $6,326k.",
+   "1997-08-29 10-Q/A for period ended 1997-06-30 (external/10q/1997-08-29_1997-06-30_amended.txt). An amended quarterly filing, not read in detail, so reason unconfirmed.",
+   "1997-12-29, 1998-12-24 and 1999-12-23 DEF 14A (external/proxy/*). 1998-12-24 proposed the 1999 Value Created Incentive Plan, and the 1999-12-23 proxy proposed the 1999 Stock Incentive Plan.",
+   "1998-03-10 8-K: new orders up 55% for the two months to Feb 1998. 1998-03-19 8-K: security ownership of management. 1998-03-31 8-K: close of the $100m Senior Notes offering.",
+   "1998-11-10 8-K (0001047469-98-039848) and 1998-12-18 8-K (0001047469-98-044491): announcement and completion on 4 Dec 1998 of the Trafalgar House acquisition (about $90m). 1999-02-17 8-K also on file (not read).",
+   "1999-01-19 10-K/A for FY1998 (external/amend/1999-01-19_10-K-A_1998-09-30.txt): filed only to correct an EDGAR error in Exhibit 13.",
+   "2000-02-01 8-K (0000912057-00-003223): record Q1 FY2000 results, diluted EPS $0.85 (+60%), net income $7.5m, EBITDA $19.6m, new orders +12%.",
+   "2000-12-22 8-K (0000912057-00-054653): $75m four-year term loan (Bank One agent) closed 19 Dec 2000, to refinance part of the revolver.",
+   "10-Qs were filed regularly for all quarters (1996-05-15 through 2000-08-11), with no late-filing notices (NT 10-K/10-Q) and no SEC comment letters in the window.",
+   "Insider trades: Form 4 data show no open-market purchases or sales by officers or directors in the window (external/events.md). Executives hold large restricted stock and option positions (for example McCarthy 81,000 exercisable and 160,000 unexercisable options in FY1999) but exercised none.",
+   "Dividends: no common dividends are paid. The $4m annual preferred dividend ended in FY1999 on conversion and redemption of the preferred stock. The company bought back 500,000 shares in FY2000."
+  ]
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.6593751,
+   "duration_ms": 110460,
+   "num_turns": 31,
+   "n_tool_calls": 30,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_frarylcz; ls -R | head -100; wc -c FY*.txt; cat external/proxy_index.csv; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_frarylcz; awk '/^## /{p=($2==\"FY2003.txt\")} p' index.md | head -150; cat external/letters.csv external/nt.csv | head; ls external/letters external/amend 2>&1 | head",
+     ""
+    ],
+    [
+     "Grep",
+     "^\\s+\\d+: (Item|Note|Report|Critical|Summary|Business|Regulation|Risk)",
+     "/tmp/audit_v4_jail_frarylcz/index.md"
+    ],
+    [
+     "Grep",
+     "^\\s*(Item \\d+A?\\.|Critical Accounting|Report of Independent)",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Competition|Regulatory Agreement|Memorandum of Understanding|Supervisory Agreement|cease and desist|well capitalized|covenant",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Ernst|KPMG|Arthur Andersen|PricewaterhouseCoopers|Deloitte|Grant Thornton|BKD",
+     "/tmp/audit_v4_jail_frarylcz"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/external/8k/2001-05-04_0000922907-01-500060.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2002.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Revenue Recognition|revenue is recognized|Mortgage Servicing Rights|^\\s*\\(?\\d+\\)? ?(Summary of Significant|Significant Accounting)|restate",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_frarylcz/external; cat letters.csv nt.csv | head -20; ls letters amend nt 2>&1 | head; cat 8k_events.csv | cut -c1-200 | head -40; cat form4_quarterly.csv | head",
+     ""
+    ],
+    [
+     "Grep",
+     "Related Party|related part|Tier 1|leverage capital|risk-based capital|Dividends|dividend",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/external/proxy/2003-04-16.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/external/proxy/2003-04-16.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/external/proxy/2003-04-16.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_frarylcz/FY2003.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_frarylcz; grep -n -i -E \"supervisory agreement|memorandum of understanding|cease and desist|OTS (has|required|directive)|material weakness|reportable condition|restate|goodwill impairment|Southwest Securities|SWS|Fidelity National|Guy A. Gibson\" FY2000.txt FY2001.txt FY2002.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_frarylcz; grep -n -i -E \"concentration|significant customer|largest (customer|client)|Fannie Mae.*% of|Tier 1 .*%|total risk-based capital ratio\" FY2003.txt | cut -c1-200 | head -20; sed -n 6600,6635p FY2003.txt; grep -n -i -E \"variable interest|FIN 46\" FY2003.txt | head -5",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Matrix Bancorp, Inc. (Denver, Colorado; Nasdaq: MTXC) is a unitary thrift holding company. Its subsidiaries do banking, mortgage banking (servicing), trust and clearing, broker-dealer and brokerage consulting, real-estate disposition and charter-school services. It is regulated by the OTS (Matrix Capital Bank), a Texas trust-company regulator (Sterling Trust), the NASD and others. The 10-K says it competes nationally for bulk loan portfolios with mortgage companies, savings associations, commercial banks and other institutional investors. For deposits it competes mainly on price. In mortgage servicing-rights brokerage it competes with mortgage-banking consulting firms and investment banks. Conditions changed in three ways. (1) Historically low interest rates in 2002-03 drove heavy prepayments. MSR amortization rose to $32.5m in 2003 from $24.2m in 2002, and net interest margin fell to 2.88% from 3.06%. (2) Management called wholesale mortgage origination 'highly competitive, lower margin' and sold that platform to AmPro Mortgage (effective 8/31/2003, after a 2/28/2003 agreement). (3) The company is shifting toward core banking, SBA lending, trust and clearing (the Matrix Settlement & Clearance joint venture) and real-estate disposition. In January 2004 it agreed to sell its two Las Cruces, NM bank branches (about $84.1m of deposits).",
+  "revenue_sources": "Net interest income is the primary revenue source: $41.7m in 2003 and $42.7m in 2002 (total interest income $73.7m). Noninterest income was $69.3m in 2003 (2002: $61.9m; 2001: $58.4m; 2000: $53.0m; 1999: $54.2m). Its 2003 components were: loan administration (servicing) fees $21.7m (2002: $27.4m); gain on sale of loans and securities $14.3m (of which $10.2m was gains on repurchased FHA/VA loans); brokerage $10.9m; trust services $6.8m; real-estate disposition $6.6m; other $6.7m; school services $2.4m (2002: $4.6m); gain on MSR sales $0. Noninterest expense was $111.0m, including MSR amortization of $32.5m. Continuing operations had a loss of $(1.0)m in 2003 and $(9.3)m in 2002. Discontinued operations (the wholesale production platform) earned $3.3m in 2003, $5.3m in 2002 and $7.6m in 2001. Net income was $2.3m in 2003, a loss of $(4.0)m in 2002 and income of $8.5m in 2001. Total assets were $1.72bn. Loans held for sale were $999m, loans held for investment $345m and MSRs $39.7m.",
+  "revenue_recognition": "Interest income is accrued over the loan term. Loan origination fees are deferred and amortised as a yield adjustment. For loans held for sale, however, the company accretes or amortises premiums and discounts over loan repayments rather than deferring them to sale, which departs from the SFAS 91 literal deferral. Gains on loan sales are recorded when control is surrendered. They equal proceeds, including the fair value of any newly created assets (MSRs), less the allocated cost basis. Loan servicing fees are recognised when payments are received (a contractual percentage of principal balance plus late and ancillary fees). Brokerage, real-estate disposition and school-services fees are recognised when the services are performed. Trust fees are recognised over the contract period. MSRs are capitalised on sale or purchase and amortised in proportion to estimated net servicing income. They are carried at the lower of amortised cost or fair value, with stratified valuation allowances. The gain on sale of MSRs is recorded on transfer of title and risk. No unusual multi-element contracts, bill-and-hold or channel arrangements were noted. The main revenue-timing judgements are gain-on-sale allocation, MSR capitalisation and loan-sale accounting.",
+  "customers_and_suppliers": "No customer concentration is disclosed. Customers are retail and institutional depositors, bulk-loan sellers and buyers, mortgage servicing investors (Fannie Mae, Freddie Mac, Ginnie Mae and private investors), banks, trust companies, broker-dealers and third-party administrators. These use Sterling Trust (about 36,000 accounts and $2.3bn of assets) and the Matrix Settlement & Clearance joint venture (126 customers; $26.2bn of eligible funds; $11.0bn held in custody at Matrix Bank), plus charter schools (ABS/GEO Group). Funding concentration: Matrix Bank deposits include custodial escrow balances of $85.5m, Sterling Trust money-market deposits of $179.0m and settlement customers' deposits of $85.3m. The Federal Home Loan Bank is the major wholesale lender ($458m of FHLBank borrowings). The loan portfolio is geographically concentrated in Missouri, Texas, California, Arizona, New Mexico and Florida. The buyer of the wholesale platform (AmPro) is a new counterparty.",
+  "financing_and_covenants": "The holding company had $82.1m of debt at 12/31/2003. This comprised: an 11.5% senior notes issue (originally $20m, due September 2004, $9.5m outstanding after repurchases); a bank stock loan of an $8.2m term loan ($6.1m outstanding, maturing 12/31/2004) plus a $12m revolver ($0 drawn, maturity 3/31/2004, 'in the process of renewing... no assurances'); and $66.5m of junior subordinated debentures to Capital Trusts I-V (issued 1999, 2001 and 2002). A $10m ten-year subordinated debt (LIBOR + 2.75%) was issued in February 2004 to repay the senior notes. Matrix Bank also has FHLBank borrowings of $458m, deposits of $974m and other borrowings of $48m. Covenants are tested quarterly. The bank stock loan requires: consolidated tangible capital / shareholders' equity of at least $60.0m (actual equity was $69.7m); Matrix Bank classified assets below 4% of total assets through 3/31/2004 and below 3% after; Matrix Bank earnings above $7.5m over the prior four quarters; and Matrix Bank 'well capitalized'. The senior notes require tangible equity of at least $35m, plus well-capitalized status and restrictions on payments, debt, liens and affiliate transactions. Matrix Bank was 'well capitalized' at 12/31/2003, and the company reported compliance with all covenants. The holding company relies on dividends from its subsidiaries ($6.6m in 2003, $8.5m in 2002 and $12.0m in 2001, per the parent-only statements). Matrix Bank's dividend policy is 75% of cumulative earnings. No dividends have been paid on common stock in the last three years. The company guarantees up to $6.0m of the joint venture's line of credit. The thin margin on the earnings covenant, the equity cushion and the pending renewals create incentive to manage reported results.",
+  "investments_acquisitions_unconsolidated": "Matrix Settlement & Clearance Services, L.L.C. is a 45% equity-method joint venture (formed 9/1999; 2003 revenue $9.1m, pre-tax income about $2.6m; the company's equity income was $1.1m in 2003 vs $0.2m in 2002). Matrix Bancorp guarantees up to $6.0m of its credit line. Acquisitions: The Vintage Group / Sterling Trust (Feb 1997, pooling), ABS School Services (March 1999, purchase; ABS goodwill of about $1.0m was written off in 2002; the business was downsized from mid-2002). Disposals and reorganisations: United Capital Markets sold 8/2000 to an officer of that company; Matrix Financial became a subsidiary of Matrix Bank in 8/2000; First Matrix became a subsidiary of Matrix Bancorp Trading in 10/2001; a failed 1998 merger with Fidelity National Financial led to arbitration. A stock option agreement with Southwest Securities (SWS) was signed 7/2000 after an agreement in principle on 7/13/2000. The wholesale origination platform was sold to AmPro in 2003 (after-tax loss of $2.7m). Two Las Cruces branches were agreed for sale on 1/30/2004. The company bought a Denver office tower (Matrix Tower Holdings, June 2002). It bought $20.6m of bank-owned life insurance in 2003 and $152.5m of investment securities (2002: $29.1m). Five trust-preferred subsidiary trusts (Capital Trusts I-V) were deconsolidated under FIN 46 in Q4 2003, and the securities are now shown as junior subordinated debentures of $66.5m.",
+  "judgemental_policies_and_estimates": [
+   "Allowance for loan and valuation losses ($9.8m; includes an unallocated component; the company says it needs the 'most significant judgments')",
+   "Valuation and impairment of mortgage servicing rights ($39.7m): discounted cash flow model using third-party prepayment speeds (91 to 1,316 PSA), discount rates of 9% to 22% and default rates; valuation allowance of $6.45m at 2003 versus $14.4m at 2002; a $2.95m recovery was booked in 2003 versus a $14.2m impairment in 2002; the MSR derivative hedge is not designated for hedge accounting",
+   "Litigation contingencies under SFAS 5: management states it generally accrues only on definitive settlement or final judgment. For the Sterling Trust/Adderley judgement (about $6.2m actual damages plus about $2.8m of conditional appeal fees) it has concluded that loss is 'not probable' and has booked no accrual, even though trial and appeals courts have ruled against it; the Texas Supreme Court asked for full briefing on 1/29/2004. This is a significant judgemental area for the FY2003 statements",
+   "Lower of cost or market valuation of $999m of loans held for sale (over 75% of bulk purchases are classified as held for sale), including the practice of accreting discounts and premiums to interest income",
+   "Gain on sale of loans, including the allocation of cost to retained MSRs, and the gains on repurchased FHA/VA loans ($10.2m, 71% of 2003 gains)",
+   "Discontinued-operations presentation and the loss on sale of the production platform (allocation of costs and corporate overhead)",
+   "Consolidation/deconsolidation (FIN 46 adopted Q4 2003) and equity-method accounting for the 45% joint venture",
+   "Goodwill and intangible impairment (ABS goodwill written off in 2002)",
+   "Foreclosed real estate valuation ($8.5m)",
+   "Deferred tax assets and income tax benefit",
+   "Derivatives and commitments (SFAS 133)",
+   "Stock compensation under APB 25 with pro forma disclosure"
+  ],
+  "performance_measures_and_targets": "Management and creditors focus on: net interest margin (2.88%); the operating efficiency ratio (73.33%); returns on assets and equity (continuing ROE was -1.45%, falling from 20.87% in 1999); earnings per share ($0.36 in 2003 versus $(0.61) in 2002); regulatory capital ('well capitalized' status); servicing portfolio size ($3.2bn) and MSR amortization and impairment; nonperforming assets (2.32% of assets); trust assets under administration ($13.3bn); and the earnings-to-fixed-charges ratio (0.89x including deposit interest). Covenants: equity of at least $60m (actual $69.7m); the bank earning more than $7.5m over four quarters; classified assets below 4%/3%; the senior notes' tangible equity floor of $35m. Compensation (2003 proxy, FY2002): a formula 'Incentive Plan' was adopted in Feb 2001. Bonus criteria may include return on equity, net income, or actual versus budgeted pre-tax net income. For 2002 the holding-company principals could earn 35% of salary at target and up to 70% at maximum. The targets were not met and no cash bonuses were paid to the named executives (2001 bonuses were about $61k each for Schmitz, Spencer and Gibson). For 2003 bonuses were set at the sole discretion of the Compensation Committee, with a return to a formula plan expected for 2004. Salaries were cut in October 2002 to $300k for Schmitz and Spencer and $245k for Kloos. Executive pay is mostly salary, with modest options and no employment agreements, so direct incentive to inflate results appears modest. However, officers and directors own over 50% of the stock (57.27%), and 2003-04 plan details were not available.",
+  "changes_over_five_years": [
+   "1999: ABS School Services acquired (March 1999); Matrix Settlement & Clearance joint venture formed (September 1999); the Fidelity National merger had been terminated and arbitration began in early 1999; name changed from Matrix Capital Corp. to Matrix Bancorp on 12/29/1998; Capital Trust I issued in 1999. Net income peaked: continuing income was $11.4m and ROE 20.9%.",
+   "2000: United Capital Markets sold (8/2000); Matrix Financial became a subsidiary of Matrix Bank (8/2000); SWS option agreement (7/2000); the Sterling Trust adverse jury verdict (spring 2000); continuing income fell to $6.4m.",
+   "2001: auditor changed from Ernst & Young to KPMG (April 2001); Capital Trusts II-IV issued; First Matrix moved under Matrix Bancorp Trading (10/2001); Incentive Plan adopted (Feb 2001); continuing income was only $0.9m; SFAS 133 adopted; new independent directors Slezak and Ravitz joined (June 2001).",
+   "2002: continuing loss of $(9.3)m driven by a $14.2m MSR impairment, a $1.0m ABS goodwill write-off and spending on the Denver tower; Gibson resigned as CEO (June 2002) and became a consultant, with Schmitz and Spencer becoming Co-CEOs; Matrix Bank domicile moved to Denver; Capital Trust V issued; shareholder rights plan adopted (November 2002); goodwill accounting changed (SFAS 142); a Nominating/Governance Committee formed (December 2002); bank-wide hedging of MSRs.",
+   "2003: sale of the wholesale platform (restated as discontinued operations for 2001-03); FIN 46 adopted and trust-preferred securities reclassified as junior subordinated debentures; branch sale agreed; $20.6m of bank-owned life insurance bought; bank stock loan amended 3/29/2003 with new earnings and classified-asset covenants; Skiba (head of Matrix Bank) resigned (July 2003); Dr James Bullock appointed outside director (June 2003); Kloos left the board (February 2003); Sterling Trust lost its Court of Appeals decision in part (July 2003); subordinated debt of $10m issued in February 2004.",
+   "Balance sheet: total assets grew from $1.28bn (1999) to $1.72bn (2003); the servicing portfolio shrank from $5.9bn to $3.2bn; equity rose from $60.5m to $69.7m; trust assets under administration grew from $2.5bn to $13.3bn; the mix shifted toward held-for-sale bulk loans and securities."
+  ],
+  "auditor_by_year": {
+   "FY1999": "Ernst & Young LLP (Phoenix) - unqualified opinion, report dated March 20, 2000",
+   "FY2000": "Ernst & Young LLP (Phoenix) - unqualified opinion, report dated February 23, 2001",
+   "FY2001": "KPMG LLP (Denver) - unqualified opinion, with the 2000 statements covered by Ernst & Young's earlier report; explanatory paragraph on the 2001 change to SFAS 133 derivative accounting",
+   "FY2002": "KPMG LLP (Denver) - unqualified opinion dated February 10, 2003, with an explanatory paragraph on adoption of SFAS 142 (goodwill); Ernst & Young's report covers 2000",
+   "FY2003": "KPMG LLP (Denver) - unqualified opinion dated March 5, 2004, with explanatory paragraph on adoption of FIN 46 (2003) and SFAS 142 (2002). The statements say fairness is under U.S. GAAS; there was no internal-control audit opinion, which was not yet required for this year."
+  },
+  "auditor_changes_or_disagreements": "April 2001: the Audit Committee recommended on 4/3/2001, and the Board accepted, not renewing Ernst & Young and appointing KPMG LLP, effective 4/16/2001 (8-K of 4/20/2001; amended 8-K/A of 5/4/2001). The stated basis was competitive bids from the two firms. Ernst & Young's 1999 and 2000 reports were clean; no disagreements were reported for 1999, 2000 or the interim period; no consultation with KPMG before engagement; Ernst & Young furnished letters (4/19/2001 and 5/3/2001). Item 9 says 'None' for 2003. There were no auditor changes in 2002 or 2003. Proxy audit fees: 2000 $445,237 audit; 2001 $460,000 audit plus $12,000 audit-related and $92,000 tax; 2002 $484,000 audit plus $10,000 audit-related and $121,800 tax, total $615,800 (tax fees were about 20% of the total, audit-related and tax services were not pre-approved, and the committee had no formal pre-approval policy in April 2003). The FY2003 audit fees were not available in the 2003 proxy.",
+  "internal_control_findings": "None disclosed. There are no reports from the auditors on internal control, no material weaknesses and no reportable conditions in any year. FY2002 10-K (first year of Item 14, 'Controls and Procedures'; there are also certifications): management concluded disclosure controls were effective. FY2003 Item 9A: management, including the Co-CEOs and CFO, concluded disclosure controls were effective as of 12/31/2003, with no significant changes in internal control over financial reporting in Q4 2003. No SEC comment letters, NT 10-K/NT 10-Q filings or amended 10-Ks exist in the files (letters.csv and nt.csv are empty). Observations (not findings): the control environment has the controlled-company features described under management domination below; the audit committee is composed of three independent directors; the committee only formed a governance/nominating committee in December 2002; and the company relies on management estimates (MSRs, litigation) that are not controlled by an auditor sign-off on controls.",
+  "management_turnover": "CEO: Guy A. Gibson, the founder and CEO since June 1993, resigned in June 2002 (8-K of 6/6/2002) and stayed on the board and as a consultant ($250k in 2002 'other compensation'; $500k paid in 2003). Richard V. Schmitz (Chairman) and D. Mark Spencer (previously Vice Chairman) became Co-CEOs in June 2002. CFO: David W. Kloos has been CFO since the company's formation in 1993; he left the board in February 2003 but remains CFO. General counsel T. Allen McConnell has been in post since October 1997. Subsidiary: Stephen G. Skiba, a former KPMG audit partner and ex-director who became President and CEO of Matrix Capital Bank in May 2001, resigned on 7/18/2003 (8-K of 7/21/2003) and became a consultant. Directors: Slezak and Ravitz joined June 2001; Dr James Bullock was added as an outside director effective June 2003 (8-K of 7/2/2003); Frank has served since 1996; Peter Weinstock, a Jenkens & Gilchrist lawyer and advisory director, serves with the firm acting as outside counsel. Counsel: Jenkens & Gilchrist has remained outside counsel. Auditor change: April 2001. A second Co-CEO structure and the departure of the bank CEO in a year of restructuring are factors to weigh.",
+  "management_domination": "Yes, to a significant degree. The three founders Gibson, Schmitz and Spencer each own about 17.8% (1.15m shares each), about 53% together. All directors, advisory directors and executive officers as a group own 57.27% (3,781,912 shares), so management has voting control. The proxy states that management and the board 'beneficially own in excess of 50%' of the vote and intend to vote for their nominees. The board has six members: the two Co-CEOs (Chairman Schmitz and President Spencer), Gibson (the former CEO and a paid consultant) and three independent directors (Frank, Ravitz, Slezak, who make up the audit, compensation and nominating committees), plus an advisory director who is a partner of the company's outside law firm. The board is classified into three-year terms, and a poison-pill rights plan was adopted in November 2002. Co-CEOs, with the same CFO since 1993, run the company. Mitigating facts: independent audit committee members with financial backgrounds (Slezak is a former CFO of Ameritrade); the audit committee met 10 times in 2002; there is a modest compensation structure (no 2002 bonuses; salaries cut); and no insider trades occurred. Related-party items: the Gibson consulting agreement ($500k in 2003); a roughly $80k loan to Spencer from 1994, renewed January 2002 and repaid December 2002; mortgage loans to executives made at market terms and sold on (about $874k sold in 2002); Gibson chairs Legent Corp./Legent Clearing, a possible competitor to the clearing business; Jenkens & Gilchrist fees. The 2003 proxy covers FY2002; the FY2003 proxy was not available.",
+  "legal_and_regulatory_proceedings": [
+   "Early 1999 - present: arbitration with Fidelity National Financial over the Merger Termination Agreement; the panel held the agreement unenforceable and the releases valid, awarded Fidelity about $500k in attorney fees, and the company has appealed; a second arbitration began October 2001",
+   "Spring 2000 - present: Adderley v. Advanced Financial Services (Tarrant County, TX), a jury verdict against Sterling Trust; judgment of about $6.4m; the Court of Appeals affirmed about $6.2m of actual damages and removed about $250k of punitive damages on 7/31/2003 (conditional appeal attorneys' fees about $2.8m); petition for review filed 10/31/2003; the Texas Supreme Court requested full briefing on 1/29/2004; no accrual recorded",
+   "November 2000 - present: Adderley v. Gibson et al., seeking to hold Matrix Bancorp, Vintage Group, Matrix Bank and officers Gibson, Schmitz and Spencer jointly liable (control-person and fraudulent-transfer claims, Texas Securities Act); abated pending Adderley I",
+   "November 2000 - present: class and arbitration claims against Sterling Trust (Wheeler, Jared, Rehrig, Christman, Veneziale, Glazer) over self-directed IRAs; abated pending Munoz (California class action filed December 2001); a New Mexico case (Davis v. Sanchez, August 2002) dismissed November 2003",
+   "Island Mortgage Network bankruptcy (EDNY): Matrix Bank purchased $12.4m of loans from the bankrupt customer, whose principals were indicted for fraud; third parties claim interests in loans; the trustee settled for about $930k in 2003; a preference action seeking $6.1m is pending; Matrix Bank has claims against State Bank of Long Island and believes any loss is insured",
+   "September 17, 2003: arbitration, Veteran Home Loans v. Matrix Financial (alleged underpayment)",
+   "Regulatory: no cease-and-desist order, supervisory agreement, MOU or SEC proceeding is disclosed in any of the five annual reports; Matrix Bank was 'well capitalized' at the end of 2003; the OTS supervises the bank and holding company. Lawsuit disclosure is the main exposure; ordinary course claims are noted but are not material."
+  ],
+  "external_events": [
+   "1999-01-04 8-K (external/8k/1999-01-04_0000899078-99-000002.txt): name change from Matrix Capital Corp. to Matrix Bancorp, effective 12/29/1998",
+   "1999-03-23, 2000-03-23, 2001-03-14 8-Ks (external/8k/): annual risk-factor disclosures",
+   "2000-06-30 8-K (external/8k/2000-06-30_0000927356-00-001355.txt): corrects a 'scrivener's error' in Exhibit 10.32 of the annual report",
+   "2000-07-26 8-K (external/8k/2000-07-26_0000922907-00-000146.txt): stock option agreement with Southwest Securities Group (SWS) dated 7/25/2000 following an agreement in principle on 7/13/2000",
+   "2001-04-20 8-K item 4 and 2001-05-04 8-K/A (external/8k/2001-04-20_0000922907-01-500040.txt; external/8k/2001-05-04_0000922907-01-500060.txt): change of auditor from Ernst & Young to KPMG, on competitive bids, with no disagreements; the 8-K/A clarified that the no-disagreement statement covers the interim period",
+   "2001 proxy (external/proxy/2001-04-20.txt): audit fees of $445,237; Incentive Plan terms",
+   "2002-06-06 8-K (external/8k/2002-06-06_0000922907-02-000206.txt): Gibson resigns as President and CEO; consulting agreement filed",
+   "2002-11-06 8-K (external/8k/2002-11-06_0000930661-02-003763.txt): shareholder rights plan (poison pill) adopted",
+   "2003-03-04 8-K (external/8k/2003-03-04_0000899078-03-000124.txt): agreement of 2/28/2003 to sell the wholesale origination platform to AmPro",
+   "2003-04-16 DEF 14A (external/proxy/2003-04-16.txt): KPMG fees of $615,800 for 2002, tax and non-audit services not pre-approved; no 2002 bonuses; 2003 bonuses discretionary; related-party items; insiders hold 57.27%",
+   "2003-07-02 8-K (external/8k/2003-07-02_0000899078-03-000394.txt): Dr James Bullock appointed outside director effective 6/13/2003",
+   "2003-07-21 8-K (external/8k/2003-07-21_0000899078-03-000407.txt): Skiba, President and CEO of Matrix Capital Bank, resigns",
+   "2003-08-04 8-K (external/8k/2003-08-04_0000899078-03-000422.txt): Texas Court of Appeals ruling on the Sterling Trust jury verdict",
+   "2003-09-03 and 2003-09-15 8-Ks (external/8k/2003-09-03_0000899078-03-000464.txt; external/8k/2003-09-15_0000899078-03-000508.txt): final closing of the platform sale (effective 8/31/2003)",
+   "2003-05-02, 2003-08-12, 2003-11-04 and 2004-02-10 earnings 8-Ks (external/8k/): quarterly results; 2004-01-30 8-K (external/8k/2004-01-30_0000899078-04-000066.txt): sale of the two Las Cruces branches",
+   "10-Q filings: all on time (1999-05-11 through 2003-11-04); the 2003 10-Qs for 3/31, 6/30 and 9/30 were filed 5/2, 8/12 and 11/4/2003 (external/10q/); no 10-Q amendments",
+   "No late-filing notices (NT 10-K / NT 10-Q), no SEC staff comment letters, no amended 10-Ks (letters.csv and nt.csv are empty; no external/amend, external/nt or external/letters directories)",
+   "Insider trades (form4.csv, form4_quarterly.csv): no open-market purchases or sales by officers or directors in the whole window",
+   "Dividends: no dividends on common stock in the last three years; none paid in 2003 (FY2003 10-K Item 5); subsidiary dividends to the parent were $6.6m in 2003"
+  ]
+ }
+}

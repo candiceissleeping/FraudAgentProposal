@@ -1,0 +1,187 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1693936,
+   "duration_ms": 35878,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "not probable|beneficially own in excess|net capital|well capitalized",
+     "/tmp/audit_v4_jail_00bvwaoc/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "beneficially own in excess|no formal|pre-approv",
+     "/tmp/audit_v4_jail_00bvwaoc/external/proxy/2003-04-16.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 68546,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Holding-company covenants with thin cushion (equity floor $60m vs $69.7m; bank earnings over $7.5m for four quarters; classified assets capped at 4%/3%) tested quarterly, plus revolver renewal and 2004 senior-note maturity",
+    "file": "FY2003.txt",
+    "quote": "Matrix Bank 'well capitalized' ... consolidated tangible capital/shareholders' equity of at least $60.0m ... revolver ... 'in the process of renewing... no assurances' (from profile of bank stock loan; amended 3/29/2003)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings depend on discretionary gains. Continuing operations lost money, and $10.2m of the $14.3m gain on sale came from repurchased FHA/VA loans",
+    "file": "FY2003.txt",
+    "quote": "Continuing operations loss $(1.0)m; net income $2.3m only through discontinued operations $3.3m and gains of $14.3m (of which $10.2m repurchased FHA/VA loans)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Operating cash flow deeply negative against positive earnings (-$528m in 2003). Structural for loans held for sale, but unreliable as a cross-check",
+    "file": "FY2003.txt",
+    "quote": "Cash flow from operations -527,916 vs net income 2,325 (program figures)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Broker-dealer net capital deficiency, found by the NASD",
+    "file": "FY2003.txt",
+    "quote": "First Matrix had a net capital deficiency of $(211) thousand, which was $281 thousand under its required net capital"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Unaccrued litigation exposure of about $9.0m against equity only about $9.7m above the covenant floor",
+    "file": "FY2003.txt",
+    "quote": "...is not probable within FAS 5; accordingly, no accrual for loss with respect to..."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant judgemental estimates: MSR valuation (a $2.95m allowance recovery in 2003 vs a $14.2m charge in 2002), the allowance (with an unallocated component), foreclosed real estate, lower of cost or market on $999m of loans held for sale",
+    "file": "FY2003.txt",
+    "quote": "MSR valuation allowance $6.45m at 2003 vs $14.4m at 2002; recovery $2.95m (profile of critical estimates)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Q4 2002 reserve release (provision -$187k, allowance down $176k) while nonaccruals rose $5.2m and OREO rose. In 2003, OREO rose $2.5m in Q4",
+    "file": "FY2003.txt",
+    "quote": "2002Q4 provision -187; nonaccrual 25,596 -> 30,818; 2003Q4 OREO 6,081 -> 8,538 (program quarterly table)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Platform sale and discontinued-operations presentation: allocation of overhead and funding cost decides the continuing result. 2001 pre-tax continuing income was restated from $13,337k to $5k",
+    "file": "FY2003.txt",
+    "quote": "Pre-tax income from continuing operations FY2001 13,337 -> 5; FY2002 -8,269 -> -17,025; net income unchanged"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Repeated unexplained 'reclassifications' of prior-year lines (brokerage income +63%, other receivables +$5.7m, cash flow from operations moving between versions)",
+    "file": "FY2002.txt",
+    "quote": "Brokerage income FY2001 2,959 -> 4,815; other receivables 71,239 -> 76,894, 'certain reclassifications'"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Management and board control: insiders own over 50%, the three founders hold about 53% together, a poison pill is in place, the board is classified, and the same CFO has served since 1993. The Co-CEO structure is recent",
+    "file": "external/proxy/2003-04-16.txt",
+    "quote": "beneficially own in excess of 50% of the outstanding Common Stock entitled to ..."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related parties and affiliates: Gibson consulting ($500k in 2003); outside counsel Jenkens & Gilchrist, where an advisory director is a partner; a 45% equity-method joint venture with a $6.0m guarantee; loans to executives",
+    "file": "external/proxy/2003-04-16.txt",
+    "quote": "Gibson consulting agreement; mortgage loans to executives at market terms; advisory director Weinstock, partner of Jenkens & Gilchrist"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Turnover and restructuring: CEO resigned in 2002, the bank CEO (a former KPMG partner) resigned 7/2003, the auditor changed in 2001, and there were new directors",
+    "file": "external/events.md",
+    "quote": "8-K 2002-06-06 Gibson resigns; 8-K 2003-07-21 Skiba resigns; 8-K 2001-04-20 auditor change E&Y to KPMG"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Audit committee had no formal pre-approval policy; tax and other non-audit fees were about 20% of total fees",
+    "file": "external/proxy/2003-04-16.txt",
+    "quote": "currently has no specific pre-approval policies and procedures for the provision ... The Audit Committee will implement a pre-approval policy in ..."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex year-end and unusual transactions: FIN 46 deconsolidation of the trusts in Q4 2003, $20.6m of bank-owned life insurance, the Las Cruces branch sale agreed 1/30/2004, an AmPro platform sale with an escrow and earn-out, and a $10m subordinated debt issue in 2/2004",
+    "file": "FY2003.txt",
+    "quote": "Five trust-preferred subsidiary trusts deconsolidated under FIN 46 in Q4 2003; junior subordinated debentures $66.5m"
+   },
+   {
+    "group": "attitude",
+    "factor": "Aggressive litigation stance: management accrues only on definitive settlement or final judgment, though two courts have ruled against Sterling Trust",
+    "file": "FY2003.txt",
+    "quote": "...is not probable within FAS 5; accordingly, no accrual for loss with respect to..."
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating: no NT filings, SEC comment letters, 10-K/As or insider sales, and no auditor disagreements. No compensation incentive was evident (no 2002 bonuses; 2003 bonuses discretionary). Disclosure controls were reported effective",
+    "file": "external/events.md",
+    "quote": "No late-filing notices, no SEC staff comment letters, no amended 10-Ks; no open-market insider trades"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Litigation contingency (Sterling Trust/Adderley judgement) and the covenant-sensitive equity",
+    "how": "Management keeps an SFAS 5 'not probable' conclusion and books no accrual for a judgement of about $6.2m plus about $2.8m of fees, despite adverse trial and appellate rulings. This avoids a charge that would cut thin earnings and push equity toward the $60m covenant.",
+    "concealment": "The conclusion is justified by pending Texas Supreme Court review and disclosed as an unaccrued loss. Counsel at Jenkens & Gilchrist, a firm with an advisory-director partner, provides the support. Lack of a quantified range makes the loss look uncertain.",
+    "if_true": "Court rulings or a settlement after 3/2004 at close to the judgement amount. A subsequent-event or later-year charge. The auditor's legal-letter reservations. An SEC comment on loss-contingency disclosure.",
+    "if_false": "The Texas Supreme Court reverses or denies review, or a settlement is well below the judgement. Counsel's letters support 'not probable'. Equity stays well above the covenant even after an accrual."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "MSR valuation allowance, allowance for loan losses and OREO valuation",
+    "how": "A reversal of MSR impairment ($2.95m) and a stable or growing allowance are tuned to reach breakeven and covenant earnings. Prepayment speeds and discount rates are chosen favourably. The allowance is flat at about 31% of nonaccruals, with an unallocated component, and OREO is not written down while it rises $2.5m in Q4.",
+    "concealment": "Third-party prepayment data and an unhedged derivative portfolio are cited. Sensitivity tables are shown. Estimate changes are blamed on interest rates. Q4 provision and charge-offs are smoothed.",
+    "if_true": "Subsequent MSR impairment or valuation write-downs in 2004 when assumptions revert. OREO sold at losses. Higher charge-offs or provisions. An OTS finding on reserve adequacy. Valuation inputs outside market-data ranges.",
+    "if_false": "MSR fair values agree with third-party or sale prices. OREO sells near carrying value. The allowance is adequate under OTS review. The recovery matches the rate and prepayment movement."
+   },
+   {
+    "id": "H3",
+    "area": "revenue",
+    "account": "Gain on sale of loans: $10.2m of gains on repurchased FHA/VA loans (71% of the $14.3m total) and gain allocation to MSRs",
+    "how": "Gains are recognised on loans repurchased from Ginnie Mae pools and resold, with cost basis, accrued interest, insurance claims or guarantee recoverability overstated. Timing is chosen to lift 2003 earnings and the bank's four-quarter earnings covenant.",
+    "concealment": "Reported in a single gains line. The prior-year comparison is not on the same basis. Government guarantee presented as low risk. Discontinued-operations presentation distorts the series.",
+    "if_true": "Later FHA/VA claim denials or indemnification losses. Reversals of gains in 2004. A footnote that does not reconcile to the gains line. Unexplained jumps in Q2 or Q4 gains in the 10-Qs and 8-K press releases.",
+    "if_false": "Gains are explained by pool-buyout accounting, with a documented cost basis. They reconcile to the 10-Q details. There are no later losses on the loans. Peers show similar 2003 gains."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "AmPro platform sale and discontinued operations (earn-out, transition escrow, overhead allocation)",
+    "how": "The sale loss ($2.7m after tax) and the $3.3m discontinued profit are shaped by allocating costs and funding to continuing or discontinued operations, and by recognising a transition-period profit escrow and production premium early. Continuing losses are moved or hidden.",
+    "concealment": "Restating 2001-02 to the new presentation hides the effect. Net income is unchanged. The unusual 8/31/2003 effective date cuts the 10-Qs off from the annual report. The Q4 revenue computation is unreadable.",
+    "if_true": "Escrow or premium amounts that are reversed or not collected in 2004. Allocations that differ between the 8-K and the 10-K. A 2004 re-presentation. AmPro disputes.",
+    "if_false": "The AmPro agreements, the 8-Ks of 3/4, 9/3 and 9/15/2003, and later 10-Qs show collection as described. Allocations follow a stated, consistent method."
+   },
+   {
+    "id": "H5",
+    "area": "disclosure",
+    "account": "Related-party transactions, the 45% joint venture and the FIN 46 trusts, and broker-dealer net capital and regulatory status",
+    "how": "Guarantees ($6.0m of the venture's credit line), the Gibson consulting payments, executive loans, the Legent/Gibson competition and the First Matrix net capital deficiency are under-described. Off-balance-sheet exposure is not presented in full, or compliance statements (well capitalized, covenant compliance) are optimistic.",
+    "concealment": "Items are scattered across notes and proxy sections. The 2003 proxy, which covers FY2002, is the only source, and the FY2003 proxy was not available at the filing date.",
+    "if_true": "The FY2003 proxy or 10-Qs for 2004 show larger related payments. The NASD or OTS discloses violations. Venture losses fall on the company. Covenant waivers appear in 2004 8-Ks.",
+    "if_false": "Related-party amounts are small and consistent between proxy and notes. The net capital deficiency is cured. Covenants are in compliance in 2004 filings."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Reclassifications and cash flow classification across years (loans held for sale in operating cash flow; brokerage and other receivables restated), with weak control environment under founder control",
+    "how": "Line items and cash flows are moved between versions of the same year without itemising reasons. This could hide errors, misclassified assets (receivables) or a change in classification of loans held for sale versus investment that affects lower of cost or market.",
+    "concealment": "Describes changes as 'reclassifications' and 'conform to current presentation'. Net income and total assets move by tiny amounts. A clean opinion with explanatory paragraphs only for accounting standards.",
+    "if_true": "A restatement, an SEC comment on classification, or a 2004 10-K showing a further changed 2003 figure. Held-for-sale transfers at a loss.",
+    "if_false": "The 2004 10-K carries unchanged 2003 figures. There is no comment letter. The reclassifications are small and explained by the discontinued-operations presentation."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.137822,
+   "duration_ms": 62429,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 28904,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs. revenue (and DSO): AR flat to lower as revenue falls 20%, DSO roughly stable at about 40-70 days, AR/revenue not rising",
+    "observed": "AR fell 59% (563 to 229) against revenue down 20%. DSO dropped to 25, below the 38-62 range of earlier years and below the expected 40-70. AR did not rise against revenue in 2012, so there is no sign of aggressive recognition. The size of the fall is not explained by the profile. In 2011 AR rose 11% while revenue fell 15% (DSO 38 to 49).",
+    "consistent": false
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: CFO above net loss because of non-cash charges, and not persistently below net income",
+    "observed": "CFO exceeds net income in every year: 2008 275 vs -327, 2009 913 vs -167, 2010 617 vs -78, 2011 164 vs -516, 2012 -358 vs -1,493. Accruals to assets are negative every year (-0.30 in 2012). 2012 is explained by the tax charge (about 155), stock compensation (59), amortisation and the AR reduction (334).",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory vs. revenue and cost of revenue: declining or flat, long days on hand, high reserve",
+    "observed": "Inventory fell 3%, 8%, 9% and 10% in successive years, from 868 to 633. Days on hand were stable at 145-164 (148 in 2012). Inventory fell with revenue, there was no build against falling sales at year-end, and the reserve is about 51% of gross inventory.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross margin: stable at about 55-63% in 2008-2011, compressing to about 53% in 2012 as licence revenue shrinks",
+    "observed": "Gross margin was 57.6%, 54.8%, 63.2%, 62.4% and then 52.9% in 2012. The 2009 dip matches the lower licence share (24%). The 2012 compression matches the licence share falling from 32% to 19%. Cost of sales was flat in dollars (1,566 vs 1,564).",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin and operating expenses: near break-even or slightly negative in 2008-2011, about -40% to -45% in 2012, fixed cost base",
+    "observed": "Operating margin was -7.0%, -6.9%, -2.3% and -12.1%, then -40.5% in 2012. Implied operating expenses (gross profit less operating income) were about 3,045, 2,895, 3,219, 3,106 and 3,105, so the cost base is essentially fixed. The 2012 net loss of 1,493 is the operating loss of 1,346 plus the tax charge, with no unusual gains.",
+    "consistent": true
+   },
+   {
+    "expectation": "Deferred revenue and customer deposits: small or nil, no material rise, no sudden release into income in a weak year",
+    "observed": "Deferred revenue was n/a in 2008 (40k split out in the 2009 filing), 123 in 2009, 110 in 2010, and nil in 2011 and 2012. The 2009-2010 balances are a little above the $80-93k deposits in the profile. The 2011 release of 110 occurred in a year with revenue down 15%, which is small but worth a look. Nil in 2012 matches the expectation.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts: small (about $15-50k), 3-10% of gross AR, not falling while receivables are concentrated",
+    "observed": "The allowance was 7.8, 6.3, 11, 19 and 19. It did not fall. The ratio to AR rose from 1.0% to 8.3% in 2012, within the 3-10% band, because AR fell while the allowance stayed flat. Before 2011 the ratio (1-2%) was below the expected band.",
+    "consistent": true
+   },
+   {
+    "expectation": "Licence revenue vs. PC-model sales and total revenue: falls with PC volumes and does not spike near year-end",
+    "observed": "Licence revenue fell from 1,332 to 642 (-52%) and was 19% of revenue. This accounts for about 690 of the 840 total decline. Product revenue fell only 5% (2,832 to 2,683). Q4 2012 revenue (732) was the lowest of the eight quarters, so there is no year-end spike.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash, working capital and liquidity: cash falls by about the operating outflow plus capex, no debt, no covenant pressure",
+    "observed": "Total debt is nil in 2011 and 2012. Cash fell about 0.44m against CFO of -358, which is consistent. Equity fell 1,433, about equal to net loss -1,493 plus stock compensation of 59, so the equity roll-forward reconciles. Total assets fell 28.8%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Intangible assets, amortisation and impairment: steady scheduled amortisation, no sudden additions, impairment unlikely given the small carrying value",
+    "observed": "The figures supplied contain no intangible-asset lines, so this cannot be tested directly. Total assets fell 1,507, more than the declines in cash, AR, inventory and deferred tax assets together. The remainder fits scheduled amortisation, and nothing contradicts the expectation. The restated FY2011 segment assets are noted separately.",
+    "consistent": true
+   },
+   {
+    "expectation": "Income tax and deferred tax asset: little tax benefit on losses, with the $155k provision reflecting a valuation allowance",
+    "observed": "Net loss exceeds operating loss by about 147, which is consistent with a provision of about 155 net of small other income. There is no tax benefit on the losses. The allowance was recorded only in Q3 2012 (Q3 net loss -498), after losses in each of 2008-2011.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Receivables and DSO collapse",
+    "years": "FY2012",
+    "observed": "AR fell 59% (563 to 229) against revenue down 20%, and DSO fell from 49 to 25 (38-62 in earlier years). Quarterly AR was 412, 546, 278 and 229 in 2012. The Q3 2012 level of 278 on revenue of 943 implies DSO of about 27.",
+    "why_unexpected": "The profile expects receivables to track revenue with DSO in the 40-70 range. The fall may reflect collection of large licence or Customer A balances (Customer A was 61% of receivables at 12/31/2011), but the filings do not confirm this. The direction does not suggest inflated revenue.",
+    "size": "moderate"
+   },
+   {
+    "item": "2011 receivables rose while revenue fell",
+    "years": "FY2011",
+    "observed": "AR rose 11.4% (505 to 563) while revenue fell 15.3%, and DSO went from 38 to 49. Q3 2011 revenue spiked to 1,317 (999, 876 and 972 in the other quarters) with AR of 808 and a net loss of only -67. The note giving Customer A 61% of receivables at 12/31/2011 conflicts with the 32% figure in the filing.",
+    "why_unexpected": "Receivables and revenue moved in opposite directions, and the Q3 revenue spike runs against the declining trend. The profile attributes lumpiness to licence contracts, but this is the pattern where recognition timing would matter. It relates to FY2011, the comparative year.",
+    "size": "moderate"
+   },
+   {
+    "item": "Large gap between operating cash flow and net income in earlier years",
+    "years": "FY2009-FY2010",
+    "observed": "CFO was 913 against net loss -167 in 2009, and 617 against -78 in 2010. The gap was about 1,080 in 2009 and 695 in 2010. In 2009 the AR decline (290) accounts for part of it.",
+    "why_unexpected": "Amortisation, stock compensation and working capital explain only part of the gap. The direction is benign for earnings inflation, because cash is stronger than reported earnings, so this is a minor point.",
+    "size": "small"
+   },
+   {
+    "item": "Quarterly inventory build in Q3 followed by a Q4 drop",
+    "years": "FY2011, FY2012",
+    "observed": "Inventory rose from 614 (Q2) to 742 (Q3) in 2012 (+21%) while revenue was falling, then fell to 633 in Q4. In 2011 it rose from 629 to 752 in Q3 and fell to 702 in Q4. Cost of sales was flat year over year (1,566 vs 1,564) although revenue fell 20%.",
+    "why_unexpected": "A seasonal or batch-manufacturing build could explain the Q3 rises, but the profile expects inventory to shrink with sales. The Q4 drop of about 109 may include reserve charges, which the figures do not show. The FY2011 cash-flow inventory line was later restated by merging the reserve line.",
+    "size": "small"
+   },
+   {
+    "item": "Late full valuation allowance on deferred tax assets",
+    "years": "FY2012 (Q3)",
+    "observed": "A tax provision of about 155 was booked in Q3 2012, producing the largest quarterly loss (-498). Losses had run in every year from 2008 to 2011.",
+    "why_unexpected": "The profile expects a full allowance given persistent losses. A net deferred tax asset was carried through four loss years before being written off, which could indicate delayed loss recognition. This did not flatter FY2012 itself.",
+    "size": "small"
+   },
+   {
+    "item": "Prior-year figures changed without explanation",
+    "years": "FY2008, FY2011",
+    "observed": "(1) FY2008 other current liabilities were restated from 185,252 to 145,252 when 40,000 was split out as short-term deferred revenue. (2) The FY2011 cash-flow inventory change moved from 94,151 to 71,497 by merging the -22,654 reserve line into it; CFO is unchanged at 163,675. (3) FY2011 segment assets were reallocated: DSP rose from 3,114,849 to 3,178,206 and Anti-Noise fell from 2,122,515 to 2,059,158, with total assets unchanged at 5,237,364 and no reason given.",
+    "why_unexpected": "All three are reclassifications with no effect on revenue, net income or total assets. The unexplained move of about 63k into the DSP segment is relevant because the core technology impairment test uses DSP segment cash flows, and the 2011 test was skipped.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test nonconformity",
+    "years": "FY2012",
+    "observed": "MAD of 0.0158 on 509 numbers, above the 0.015 nonconformity threshold.",
+    "why_unexpected": "It is the only quantitative indicator that flags. The F-score (0.21) and M-score (-4.64, DSRI 0.51, TATA -0.304) are well below their thresholds. Tables with many repeated, derived and rounded numbers in a very small company can distort the test, so it carries little weight alone.",
+    "size": "small"
+   },
+   {
+    "item": "Deteriorating liquidity and widening losses",
+    "years": "FY2012 and early 2013",
+    "observed": "Revenue fell for a third straight year (-20%) and the net loss widened to 1,493 (operating margin -40.5%). CFO turned negative for the first time in the period (-358), with Q4 2012 at -233. Cash fell from 2.19m to 1.75m by year-end and to about 1.5m by 3/22/2013. The company says additional financing might be required, and no going-concern paragraph was issued.",
+    "why_unexpected": "The profile expected a gradual cash decline. The Q1 2013 burn is faster than the 2012 average, which adds pressure and a possible incentive to support results. Offsetting this, there is no debt, bonus thresholds are unreachable and the CEO took a pay cut. The 2012 revenue and earnings pattern does not show Q4 loading (Q4 was 22% of revenue and 25% of the net loss).",
+    "size": "moderate"
+   }
+  ]
+ }
+}
