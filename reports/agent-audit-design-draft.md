@@ -1,6 +1,6 @@
 # 照審計準則順序設計的 agent：流程草案
 
-2026-12-08，草案，**還沒有寫進程式，也沒有跑模型**。依據見 `reports/auditor-fraud-procedures.md`（準則原文整理與文獻查核）。
+2026-12-08。第 1–4 節是單一 agent 版的草案；使用者決定改用**程式控制的分步流程（做法 B）**，實作與預先寫好的判讀方式在 `experiment/fraudus/audit_agent.py` 的說明裡。第一次試跑用 10 組配對。依據見 `reports/auditor-fraud-procedures.md`（準則原文整理與文獻查核）。
 
 ## 1. 設計原則
 
