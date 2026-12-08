@@ -119,3 +119,4 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 - `reports/us-fraud-pilot-full-reports.md`：同樣 60 家改用含財務報表的原始年報重跑單次提問與最簡 agent（2026-12-08）。Agent 0.744、單次提問 0.702，看不出差別；和沒有報表時幾乎相同。追加「只給公司名、不給年報」：0.708，和讀年報的兩種做法也看不出差別
 - 重現：`python -m experiment.fraudus.edgar texts`、`check`（需要環境變數 `SEC_CONTACT`）；`python -m experiment.fraudus.pilot run <single_5y|agent_5y|name_only> --source full`；`python -m experiment.fraudus.pilot report --source full`
 - `reports/auditor-fraud-procedures.md`：審計準則（PCAOB AS 2401、AS 2110、AS 2810）裡審計人員怎麼查舞弊，哪些步驟只看年報做得到；設計 agent 用（2026-12-08，沒有跑模型）
+- `reports/agent-audit-design-draft.md`：照審計準則順序設計的 agent 流程與提示草稿（2026-12-08，草案，還沒寫進程式、沒有跑模型）
