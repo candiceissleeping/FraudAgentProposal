@@ -1,0 +1,140 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19880849999999997,
+   "duration_ms": 35657,
+   "num_turns": 10,
+   "n_tool_calls": 9,
+   "tool_calls": [
+    [
+     "Grep",
+     "regulatory external audit|more than adequately secured|substandard",
+     "/tmp/audit_v4_jail_gp7_fjj4/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "foregone|forgone|past due 90|90 days or more|still accruing",
+     "/tmp/audit_v4_jail_gp7_fjj4/FY2010.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_gp7_fjj4; sed -n '1286,1292p;1308,1340p' FY2010.txt | cut -c1-2500; grep -n -i \"foregone\\|interest income that would\" FY2010.txt | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_gp7_fjj4/external/10q; ls; for f in *2010*; do echo == $f; grep -n -i \"impaired loans totaling\\|90 days and still\\|past due 90\\|90 days or more\\|substandard.*impaired\\|approximately \\$30\" $f | cut -c1-700; done | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_gp7_fjj4; grep -n -i \"interest income.*impaired\\|impaired.*interest income\\|interest recognized\\|\\$1,2[0-9][0-9],\\|cash basis\" FY2010.txt | cut -c1-500 | head -20; grep -n -i \"impaired\" external/events.md | head",
+     ""
+    ],
+    [
+     "Grep",
+     "impaired loans totaling|still accruing|approximately \\$30|substandard",
+     "/tmp/audit_v4_jail_gp7_fjj4/external/10q"
+    ],
+    [
+     "Grep",
+     "interest income (recognized|received)|cash basis",
+     "/tmp/audit_v4_jail_gp7_fjj4/FY2010.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_gp7_fjj4/external/10q; sed -n '4576,4582p' 2010-03-31.txt 2>/dev/null; sed -n '4576,4580p' 2010-05-14_2010-03-31.txt; sed -n '5676,5680p' 2010-08-13_2010-06-30.txt; sed -n '5761,5764p;5660,5663p' 2010-11-12_2010-09-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_gp7_fjj4/external/10q; sed -n '4468,4474p' 2010-05-14_2010-03-31.txt; sed -n '5574,5580p' 2010-08-13_2010-06-30.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59747,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2010 10-K nonperforming-assets and impaired-loan narrative (FY2010.txt, about lines 1286-1335) for the $30m reclassification, the 90+ day accruing loans, TDRs and foregone interest.",
+   "Recomputed foregone interest from the FY2010 loan note (FY2010.txt, about line 2334): $1,202,900 contractual minus $521,431 recognized equals $681,469, which matches the MD&A figure.",
+   "Traced impaired loans, nonaccruals and 90+ day accruing balances through the 2010 10-Qs (external/10q, Q1 to Q3). Impaired was $24.79m at Q1, $19.50m at Q2 and $22.66m at Q3, against $19.30m at year-end.",
+   "Checked whether the impaired total is consistent with the nonaccrual, 90+ day and TDR balances that the 10-K says are all 'included' in impaired (FY2010.txt).",
+   "Looked for independent corroboration: no SEC comment letter, auditor emphasis paragraph or regulator document covers the 2010 reclassification. No filings after 2011-03-29 are available, so the FY2011 outcome cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "About $30m of loans removed from 'impaired'; specific allowance down from $3.76m to $0.56m",
+    "explained": "partly",
+    "why": "The 10-K and 10-Qs consistently attribute this to a 'regulatory external audit'. The only evidence is management's own wording; the audit is not in any regulator document or SEC letter in the file. The 2010 charge-offs of $7.55m of impaired loans, the Bank MOU and the unchanged auditor opinion are consistent with it. The Q1 10-Q already disclosed the removal (about $20m) and impaired loans equalled nonaccruals ($24.79m), so the change was disclosed during the year and not introduced at year-end."
+   },
+   {
+    "item": "Year-end impaired loans ($19.30m) are below nonaccruals ($19.87m), although the text says all nonaccrual, 90+ day and TDR loans are in impaired",
+    "explained": "no",
+    "why": "Nonaccrual $19.87m plus 90+ day $1.91m plus TDRs $2.18m exceeds $19.30m. Overlap between the groups could explain part of the gap, but the filing does not reconcile it, and nothing independent addresses it. The difference is small (about $0.6m)."
+   },
+   {
+    "item": "Loans 90+ days still accruing rose to $1.91m from $0.04m, in the same nonperforming-assets discussion that says nonaccrual applies at 90 days",
+    "explained": "no",
+    "why": "'More than adequately secured' is management's assertion only. The balance was $0.0006m at Q1, then $2.26m at Q2 and $1.91m at Q3 and Q4. Four loans stayed accruing for several quarters, which is an interest-income-timing risk, and no independent evidence supports the collectability claim."
+   },
+   {
+    "item": "TDRs rose to $2.18m from $0.42m",
+    "explained": "partly",
+    "why": "Rising workouts during a downturn and under MOU pressure fit the trend. The 10-K says the loans are 'performing' and renegotiated at lower rates, but there is no independent performance data. The amount is small against $354m of loans."
+   },
+   {
+    "item": "Foregone interest ($681k) versus $1.2m contractual interest (earlier reading)",
+    "explained": "yes",
+    "why": "The $681,469 is contractual interest of $1,202,900 less $521,431 collected. It reconciles within the filing, so there is no interest-income mismatch."
+   },
+   {
+    "item": "Reserve release: allowance down 36% and zero Q4 provision while nonaccruals and OREO remained near peak",
+    "explained": "no",
+    "why": "The specific-reserve drop ($3.2m) is linked to the reclassification. The specific reserve covers only 2.9% of impaired loans ($0.56m on $19.3m), and no independent party (SEC, regulator or auditor) has validated the collateral values. The retrospective test cannot be completed for 2010 reserves. Looking back, FY2008-FY2009 provisions ran 2.5x and 1.1x net charge-offs, which is consistent with prudent reserving before 2010."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Impaired loans $19,301,570 vs $48,692,632; 'removal of approximately $30,000,000'; 'A regulatory external audit identified the need to separate these categories'; specific allocation $559,564 vs $3,755,475; four 90+ day loans $1,910,413 'more than adequately secured'; TDRs $2,183,635, 'performing'."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Foregone interest: $1,202,900 contractual, $521,431 recognized, so $681,469 shortfall; this reconciles."
+   },
+   {
+    "file": "external/10q/2010-05-14_2010-03-31.txt",
+    "kind": "management",
+    "detail": "Q1 2010: impaired $24,787,204 equals nonaccrual $24,787,204; about $20m already removed; 90+ day accruing only $635."
+   },
+   {
+    "file": "external/10q/2010-08-13_2010-06-30.txt and external/10q/2010-11-12_2010-09-30.txt",
+    "kind": "management",
+    "detail": "Impaired $19.50m (Q2) and $22.66m (Q3); 90+ day accruing $2.26m and $1.91m; the same $30m reclassification wording is repeated."
+   },
+   {
+    "file": "FY2010.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Elliott Davis unqualified opinion dated 2011-03-29, no emphasis paragraph. ICFR was not audited, so this offers limited comfort on the reclassification."
+   },
+   {
+    "file": "FY2010.txt (Bank MOU, FDIC/SC Board, 8/2010)",
+    "kind": "independent",
+    "detail": "The MOU requires a plan to reduce classified assets and an adequate ALLL. This is regulator pressure to reserve more, not less, and it supports the existence of an exam. The file has no examiner report on the impaired-loan definition."
+   }
+  ],
+  "innocent_explanation": "The bank had used 'substandard' and 'impaired' as the same category, and an exam, or an external loan review, told it to apply the ASC 310 definition. About $30m of substandard loans that were not collateral-dependent or doubtful moved out of impaired. They stay in the general pool with qualitative and loss factors, so the specific reserve fell mechanically while risk grades did not change. $7.55m of impaired loans were also charged off in 2010. The 90+ day loans are a handful of well-secured real-estate loans in the process of renewal or collection, and the TDR rise reflects loss-mitigation workouts. The reclassification was disclosed from Q1 2010, which is not typical of concealment. The foregone-interest figures reconcile. What remains unresolved is the zero Q4 provision and the low specific coverage, and the file contains no FY2011 data to test them."
+ }
+}

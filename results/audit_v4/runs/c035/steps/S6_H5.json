@@ -1,0 +1,102 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17703950000000002,
+   "duration_ms": 22082,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2hb58gi6; grep -n -i \"memorandum of understanding\\|MOU\" FY2010.txt | head -30; grep -n -i \"leverage\" external/10q/*2010* | head -10; ls external/10q | tail -5; grep -n -i \"memorandum\" external/10q/* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2hb58gi6; grep -n -i \"8.94\\|classified assets\\|criticized\\|going concern\" FY2010.txt | cut -c1-260 | head -15; grep -n -i \"no longer subject\\|lifted\\|terminated\" FY2010.txt | head -3; tail -15 external/events.md | cut -c1-200",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59434,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the MOU disclosure in FY2010.txt (Item 1 supervision section, lines ~532-538, and the risk factors, lines ~732-736). Both MOUs are described, including the 8% Tier 1 leverage floor, the ALLL requirement, the adversely classified assets plan, and the dividend and trust-preferred pre-approval requirement.",
+   "Checked FY2010.txt for the Bank's Tier 1 leverage ratio. It is disclosed as 8.94% against 9.99% for the Company (line ~1595 and the capital table at line ~2780). The ratio is given as a figure but with no discussion of the narrow 0.94-point cushion over the 8% MOU floor.",
+   "Searched FY2010.txt for 'going concern' and for any statement that the MOUs were lifted. No going-concern language appears, and nothing says the MOUs ended.",
+   "Compared the 10-K with the 10-Qs for 6/30/2010 and 9/30/2010 (external/10q). The Bank MOU is described in the 10-Q filed 8/13/2010, with the 8% leverage requirement and an 8.39% Bank leverage ratio. The 10-K therefore continues the disclosure made in the 10-Qs.",
+   "Reviewed the 8-K timeline (external/events.md and the prior notes). No 8-K was filed for either MOU, and no 8-Ks were filed after 6/22/2010. The 10-Q and 10-K did disclose the MOUs, but Item 1.01/8.01 current-report treatment is missing.",
+   "Checked the disclosure of the examination findings. The 10-K gives the MOU terms but no amount of classified or criticized assets, no regulator view of the ALLL, and no description of the regulatory 'external audit' behind the ~$30m impaired reclassification beyond the note wording.",
+   "Reviewed the prior notes for independent evidence of weak controls: the 2008 SEC comment letter ('this disclosure was not accurate'), the 2010 regulator finding that all substandard loans were treated as impaired, and no ICFR attestation. Evidence of later events (FY2011 10-K, a comment letter on the 2010 10-K, a formal order) is not in the files, which end 2011-03-29, so the 'if true' outcomes cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "No 8-K for the August 2010 Bank MOU or the December 2010 Company MOU, and no earnings releases after Q3 2009",
+    "explained": "partly",
+    "why": "The MOUs were disclosed promptly in the 10-Q filed 8/13/2010 and in the 10-K, and the 10-Q/10-K filings are independent facts. MOUs are informal and often not 8-K-reportable. The 8-K gap still reduces timeliness. The Company MOU of December 2010 appears first in the 10-K."
+   },
+   {
+    "item": "Bank Tier 1 leverage of 8.94% is only 0.94 points above the 8% MOU floor, with little discussion of the cushion",
+    "explained": "partly",
+    "why": "The figure and the floor are both disclosed in the 10-K, and the ratio fell from 8.39% in Q2 2010 on a 10-Q basis, then rose. The sensitivity is not discussed. The cushion depends on an ALLL that fell $3.5m and a $6.8m DTA, both of which are management estimates."
+   },
+   {
+    "item": "ICFR reported 'effective' despite the 2010 regulator finding that all substandard loans were treated as impaired, and despite the 2008 SEC comment that the provision disclosure 'was not accurate'",
+    "explained": "no",
+    "why": "The SEC letter and the regulator finding are independent evidence of control or disclosure weaknesses. The 'effective' conclusion is management's own statement, with no auditor ICFR attestation, so nothing independent supports it."
+   },
+   {
+    "item": "No quantification of classified assets or the regulators' view of the ALLL in the 10-K",
+    "explained": "no",
+    "why": "The MOU requires a plan to reduce adversely classified assets, but the 10-K does not give the amount. The reader cannot tell the size of the examination findings, and only management's own text describes them."
+   },
+   {
+    "item": "No going-concern or emphasis paragraph from the auditor",
+    "explained": "partly",
+    "why": "The unqualified Elliott Davis opinion dated 3/29/2011 is independent. The company is 'well capitalized' with 9.99% leverage and $25.6m of cash, so a going-concern paragraph is not clearly warranted. Liquidity tightness (a negative one-year gap of $(70.7)m, brokered deposits of $111.9m) adds some doubt."
+   },
+   {
+    "item": "Prior-year figures were changed without explanation (2009 net interest income, 2008 total assets, 2006 trust investment)",
+    "explained": "no",
+    "why": "The changes appear in later annual reports with no stated reason. They show weak reporting controls, but their size is small and the net income effect appears nil."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "MOU terms disclosed (8% Tier 1 leverage, adequate ALLL, reduce adversely classified assets, no dividends without approval). Bank leverage 8.94%, Company 9.99%. ICFR reported effective. Fed approval of dividends obtained for Q1 2011 only."
+   },
+   {
+    "file": "external/10q/2010-08-13_2010-06-30.txt",
+    "kind": "management",
+    "detail": "Bank MOU described, with 8% leverage and a Bank leverage ratio of 8.39%. This shows the MOU was disclosed before the 10-K."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "Timeline shows no 8-K for either MOU, no 8-Ks after 6/22/2010, no NT filings, and 10-Qs filed on time."
+   },
+   {
+    "file": "external/letters",
+    "kind": "independent",
+    "detail": "The SEC comment letter of 11/2008 led the company to state that its provision disclosure 'was not accurate'. No SEC comment letter on the FY2010 10-K is in the file (the cutoff is 3/29/2011)."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "The auditor's unqualified opinion dated 3/29/2011, with no going-concern or emphasis paragraph and no ICFR audit. The note about a regulatory 'external audit' of impaired-loan classification is management's account of a regulator finding."
+   }
+  ],
+  "innocent_explanation": "A small, well-capitalized community bank under informal MOUs (not formal orders) disclosed them in its 10-Qs and 10-K. MOUs are commonly not reported on 8-K, and the Company MOU followed the Q3 10-Q. The impaired-loan reclassification was a correction made after the regulators' review, and the thin leverage cushion is shown in the capital table. The filings do not show that exam findings were hidden. The missing items, such as the classified asset amount and a discussion of the leverage cushion, are disclosure gaps typical of small filers, not evidence of concealed fraud. The H5 follow-up evidence (the FY2011 10-K, later orders) is outside the files, so the hypothesis cannot be confirmed or rejected from them."
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "step": "S8",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.25912840000000004,
+   "duration_ms": 22911,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_w9736knf/external; ls letters; grep -i \"letters\\|comment\" events.md | head -20",
+     ""
+    ],
+    [
+     "Grep",
+     "regulatory external audit",
+     "/tmp/audit_v4_jail_w9736knf/FY2010.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_w9736knf/external/letters; head -c 1800 2008-11-13_UPLOAD*; echo ----; head -c 1500 2008-12-11_UPLOAD*",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 129339,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "anomalies": [
+   {
+    "item": "ALLL cut from $9.80m to $6.27m (2.41% to 1.77% of loans), provision 0.5x net charge-offs, and a zero Q4 provision while NPAs stayed at peak",
+    "account_area": "Allowance for loan losses / provision",
+    "size": "large",
+    "explained": "partly",
+    "reason": "Net charge-offs of $7.07m and a 13% drop in loans explain part of the fall. Most of the fall came in Q1 2010, when $3.3m of charge-offs used up the specific reserves. The look-back cut from 8 to 4 quarters and the 'stabilization' rationale are management's own claims. No regulator, auditor or post-year-end data confirms the level, and the clean audit opinion is only weak support."
+   },
+   {
+    "item": "About $30m removed from impaired status after a 'regulatory external audit'. Impaired loans fell 60% to $19.3m, below nonaccruals of $19.9m, and the specific reserve fell from $3.76m to $0.56m",
+    "account_area": "Impaired loans / specific reserve / ICFR",
+    "size": "large",
+    "explained": "partly",
+    "reason": "The 10-Qs disclosed the change from Q1 2010, and it fits the FDIC exam and the MOU. Most of the reclassified loans carried no specific reserve at 12/31/2009, so the release was small. The regulator audit itself is documented only by management. The gap between impaired loans and nonaccruals is not reconciled."
+   },
+   {
+    "item": "Pooled reserve rate flat at about 1.7% although substandard loans moved into the pool and the look-back was shortened",
+    "account_area": "Allowance for loan losses",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The reclassified loans mostly had no reserve before the move, so a flat rate is not clearly an under-reserve. The qualitative factors are not quantified, and no independent party supports the loss factors."
+   },
+   {
+    "item": "Loans 90+ days past due and still accruing rose to $1.9m from $0.04m, and TDRs rose to $2.18m",
+    "account_area": "Nonaccrual timing / interest income",
+    "size": "moderate",
+    "explained": "no",
+    "reason": "The claim that the loans are 'more than adequately secured' is management's alone. It contradicts the stated nonaccrual policy at 90 days. The loans stayed in accrual status for three quarters. Foregone interest does reconcile ($681k)."
+   },
+   {
+    "item": "Net DTA of $6.8m with a valuation allowance of only $137k after losses in 2009 and 2010 and an $8.2m federal NOL",
+    "account_area": "Deferred taxes / income tax benefit",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "About 60% of the 2010 benefit comes from permanent items (tax-exempt interest and BOLI). The 2009 loss was carried back, and the DTA is mostly reversing temporary differences. The 'more likely than not' conclusion rests on no disclosed forecast, and only the auditor's opinion supports it."
+   },
+   {
+    "item": "Securities gains of $0.80m (2010) and $1.88m (2009) against a pre-tax loss of $(1.59)m",
+    "account_area": "Securities gains",
+    "size": "small",
+    "explained": "yes",
+    "reason": "The 10-Qs show the gains were booked in Q2 and Q3 with none in Q4, so there was no year-end window dressing. The sales are consistent with the portfolio shrinking to raise liquidity."
+   },
+   {
+    "item": "OREO of $14.7m with only $0.2m of write-downs",
+    "account_area": "OREO valuation",
+    "size": "small",
+    "explained": "partly",
+    "reason": "Sales of $6.27m closed at a net gain of $0.5m, which is independent evidence that carrying values were close to realisable values. Appraisal quality for the remaining coastal OREO cannot be verified."
+   },
+   {
+    "item": "Unexplained changes to prior-year figures (2009 interest expense +$299k, 2008 assets and liabilities +$771k, 2006 trust investment)",
+    "account_area": "Financial statement presentation / controls",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The changes reconcile internally. Net income and equity are unaffected, and the changes are gross-ups or reclassifications. No reason is stated for them."
+   },
+   {
+    "item": "ICFR reported effective despite the 2008 SEC finding ('not accurate') and the 2010 regulator-found misclassification, with no auditor attestation, and the company filed no 8-Ks for the MOUs or earnings after Q3 2009",
+    "account_area": "Internal control / disclosure",
+    "size": "moderate",
+    "explained": "no",
+    "reason": "The 'effective' conclusion is management's own. The MOUs were disclosed in the 10-Qs and the 10-K, and the filings were on time. Classified-asset amounts and the thin leverage cushion (Bank 8.94% against the 8% floor) are not discussed."
+   },
+   {
+    "item": "Insider participation in the 4/2010 capital raise, with a late 8-K",
+    "account_area": "Related parties / equity",
+    "size": "small",
+    "explained": "yes",
+    "reason": "Insiders took about 23% of the proceeds. The Forms 4 were filed on time, and the $4.50 price was above the observed $3.40 trade. The late 8-K was a compliance lapse."
+   },
+   {
+    "item": "Cash flow from operations and Benford nonconformity (MAD 0.0163)",
+    "account_area": "Cash flow / data tests",
+    "size": "small",
+    "explained": "partly",
+    "reason": "Bank cash flow depends on loans held for sale and non-cash items, and bank tables contain many ratios. These are weak signals."
+   }
+  ],
+  "triangle": {
+   "incentive_pressure": {
+    "present": true,
+    "evidence": "The Bank leverage ratio of 8.94% is close to the 8% MOU floor. There are two MOUs, TARP obligations and Federal Reserve pre-approval of dividends. There were losses in 2009 and 2010, and a 94% efficiency ratio. Funding is fragile: brokered deposits are 24.6% of deposits and the one-year gap is negative."
+   },
+   "opportunity": {
+    "present": true,
+    "evidence": "The ALLL, impairment, DTA and appraisal estimates are highly judgmental, and the 2010 methodology change cut reserves. Management is founder-led and the CFO sits on the board. The finance staff is small, there is no ICFR attestation, and prior-year figures were changed without explanation."
+   },
+   "attitude": {
+    "present": true,
+    "evidence": "In 2008 the company admitted that a disclosure the SEC questioned 'was not accurate'. The 'effective' ICFR conclusion sits beside a regulator-found misclassification. There was less transparency (no 8-Ks for the MOUs, late 8-Ks). Insider buying in 2010 and the lack of insider selling temper this."
+   }
+  },
+  "flags": [
+   {
+    "flag": "sec_comments_on_revenue_or_estimates_two_or_more_rounds: letters on Form 10-K (December 31, 2007)",
+    "holds": true,
+    "note": "The SEC letter of 11/4/2008 (filed 11/13) on the 2007 10-K and the Q1–Q2 2008 10-Qs raised the allowance and provision wording. The company replied on 11/18/2008 and admitted the disclosure 'was not accurate'. The staff closed the review on 12/11/2008 with no further comments. There was a round of comments, a response and a closing letter, so it is arguably two rounds. The comments were about disclosure, they were resolved quickly, and no restatement followed. The flag holds only weakly."
+   }
+  ],
+  "red_flags": [
+   "ALLL down 36% with a zero Q4 2010 provision and provision at 0.5x net charge-offs while NPAs were at peak and the Bank leverage ratio was close to the MOU floor",
+   "About $30m moved out of impaired status and the specific reserve cut 85%, with the only support a management-described 'regulatory external audit'",
+   "Loans 90+ days past due and still accruing ($1.9m) contradict the stated nonaccrual policy",
+   "A $6.8m DTA with almost no valuation allowance after two years of losses",
+   "The ICFR 'effective' conclusion sits beside the 2008 SEC finding and the 2010 regulator-found misclassification",
+   "Unexplained prior-year restatements and no 8-Ks for the MOUs"
+  ],
+  "reasoning": "Revenue fraud is implausible. Revenue is spread income, and it moves with loans and yields. The risks are aggressive estimates of the allowance, impairment and DTA. All three fraud-triangle groups are present, though the attitude evidence is mild. Most anomalies are partly explained by 10-Q disclosure made during the year, by reconciling figures and by an unqualified opinion. No later regulator, auditor or SEC action is visible. The SEC reviewed only disclosure in 2008 and closed it without a restatement. Loss-reserve under-estimation at a stressed community bank is common, but SEC enforcement over such a year is rare. The probability is therefore modest and above the base rate.",
+  "prob": 0.08
+ }
+}

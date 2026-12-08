@@ -1,0 +1,182 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.16081600000000001,
+   "duration_ms": 36834,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "regulatory external audit|four quarters|not accurate|subjectively|informally",
+     "/tmp/audit_v4_jail_5yuj3hvp"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60297,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Regulatory capital floor and MOUs. The Bank's leverage ratio of 8.94% sits close to the 8% MOU minimum, so reserve and DTA choices directly affect compliance.",
+    "file": "FY2010.txt",
+    "quote": "Bank MOU (effective 8/19/2010) requires Tier 1 leverage ratio of at least 8% and well-capitalized status; Bank leverage 8.94% (from earlier-step notes; I did not re-quote it from the file)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings pressure after the 2009 loss of $(5.8)m. 2010 was held to a $(149)k loss by a $1.44m tax benefit, $0.8m of securities gains and a Q4 provision of $0.",
+    "file": "FY2010.txt",
+    "quote": "Net loss $(149)k; Q4 2010 provision $0 and Q4 net income +$111k (program quarterly table)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Dependence on regulators for dividends and trust-preferred interest, and TARP obligations. Approval was granted for Q1 2011 only.",
+    "file": "FY2010.txt",
+    "quote": "Company MOU (Federal Reserve Bank of Richmond, Dec 2010): prior approval required for preferred/common dividends and trust-preferred interest (earlier-step notes)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Liquidity and funding pressure. Brokered deposits are 24.6% of deposits, the one-year gap is negative at $(70.7)m, and the MOU asks for less reliance on volatile funding.",
+    "file": "FY2010.txt",
+    "quote": "Brokered time deposits $111.9m; one-year gap $(70.7)m (earlier-step notes)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Change-in-control and fixed-pay entitlements for the CEO and CFO (3x pay with 280G gross-up). Bonuses are discretionary, so the incentive tied to results is weak, but job and entitlement preservation is a pressure.",
+    "file": "external/proxy/2007-04-30.txt",
+    "quote": "Compensation Committee determined bonuses subjectively, after reviewing 2005"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Highly judgmental ALLL with a methodology change in 2010 (look-back shortened from 8 quarters to 4, geographic segmentation) and a self-described informal peer comparison.",
+    "file": "FY2009.txt",
+    "quote": "allowance for loan losses. In addition, on a quarterly basis we informally"
+   },
+   {
+    "group": "opportunity",
+    "factor": "About $30m of loans reclassified out of impaired status after a regulatory audit. Impaired loans fell from $48.7m to $19.3m and the specific reserve from $3.76m to $0.56m while nonperforming assets stayed at peak.",
+    "file": "FY2010.txt",
+    "quote": "Impaired loans $48.7m to $19.3m; the reclassification was attributed to a 'regulatory external audit' that found all substandard loans had been treated as impaired (earlier-step notes; exact wording not re-quoted)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Heavy reliance on appraisals for collateral-dependent loans and OREO ($14.7m). Coastal real estate values are uncertain, and reserves can be shifted through the timing of write-downs.",
+    "file": "FY2010.txt",
+    "quote": "Our use of appraisals in deciding whether to make a loan on or secured by real property or how to value such loan in the future may not accurately describe the net value of the real property collateral that we can realize."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Deferred tax asset of $6.8m with a valuation allowance of only $137k after two loss years. Realisation depends on projected profit.",
+    "file": "FY2010.txt",
+    "quote": "Net DTA $6.8m; valuation allowance $137k (state NOLs); federal NOL $8.2m (earlier-step notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Management concentration and limited segregation of duties. The founder-CEO has led since 1999 and the CFO sits on the board. A relative of the CEO is an SVP and director. There is a small finance staff of about 135 employees in total, and no auditor attestation of ICFR.",
+    "file": "external/proxy/2009-04-30.txt",
+    "quote": "Paul C. Saunders (SVP and director), relative of the CEO (earlier-step notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unexplained changes to prior-year figures. FY2009 interest expense was raised by $299k and noninterest expense cut by $233k, and 2008 assets and liabilities were grossed up by $771k, with no reason given.",
+    "file": "FY2010.txt",
+    "quote": "2009 total interest expense 15,640 as repeated vs 15,341 first published; no explanation stated"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party dealings. Related-party loans were $3.09m, and a director received real-estate commissions of $73.5k in 2009 and $25k in 2010. Insiders also took part in the 4/2010 private placement alongside Series C purchases.",
+    "file": "external/proxy/2010-04-29.txt",
+    "quote": "Related-party commission to director Jebaily ($73,500 on 1/13/2009) (earlier-step notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Repeated SEC comments on the allowance and impairment disclosures, in 2006 and in 2008. In 2008 the company admitted that a disclosure was inaccurate.",
+    "file": "external/letters/2008-11-18_CORRESP_0001144204-08-065148.txt",
+    "quote": "further review, we have determined that this disclosure was not accurate."
+   },
+   {
+    "group": "attitude",
+    "factor": "The impaired-loan misclassification found by regulators in 2010 sits alongside a management ICFR 'effective' conclusion. This points to a control-environment tone that is optimistic about controls.",
+    "file": "FY2010.txt",
+    "quote": "management reports ICFR effective as of December 31, 2010; no auditor attestation (earlier-step notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Reduced transparency. No 8-K was filed for the Q4 2009 results or for either MOU, and no 8-K was filed after 2010-06-22. The Series C 8-K was six weeks late and the COO 8-K was also late.",
+    "file": "external/events.md",
+    "quote": "No 8-K between 2009-10-27 and 2010-04-27; 2010-05-28 8-Ks for the 4/9/2010 issue (earlier-step notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider purchases rather than sales in 2010. This is not a negative sign for insider selling, but insiders had sold $673k in 2006. The 2010 purchases coincided with the regulatory exam and capital raise.",
+    "file": "external/form4.csv",
+    "quote": "2010-04-09: 13 insiders bought about $1.05m at $4.50 (earlier-step notes)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Allowance for loan losses and provision (Q4 2010 zero provision)",
+    "how": "Management under-reserved. It cut the look-back period from 8 to 4 quarters, which drops the heaviest 2009 loss quarters, and used geographic loss factors, a small specific reserve and optimistic appraisals. The result was a provision of $3.5m against net charge-offs of $7.1m. The Q4 provision was $0 and turned a 9-month loss into a near-breakeven year, protecting the capital ratios.",
+    "concealment": "The change is described as a refinement. The auditor's opinion is clean and the regulators' MOU wording is generic. Coverage of 29-32% is presented as supported by charge-offs. Q4 charge-offs were allowed to slow.",
+    "if_true": "Early 2011 provisions and charge-offs jump; the FY2011 10-K or 10-Q shows a large ALLL build, restated or revised 2010 loss factors, regulator exam findings, or a later FDIC/Fed exam that required a higher ALLL. The Q1 2011 10-Q shows large charge-offs on loans carried at 2010 values. Appraisals obtained after year-end come in much lower.",
+    "if_false": "Post-year-end charge-offs are modest and consistent with the reserve, the specific reserves on remaining impaired loans match the appraisals, and the ALLL held steady or rose in 2011. Independent sources: FY2011 10-K, the 2011 10-Qs, FDIC call reports and exam results."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Impaired-loan classification, specific reserves, nonaccrual and TDR status",
+    "how": "About $30m of loans were moved out of 'impaired' and the specific allowance cut by $3.2m. Loans over 90 days past due still accruing rose to $1.9m, and TDRs were increased, which keeps loans off nonaccrual. Some loans may be carried at stale values or kept in accrual status to hold interest income.",
+    "concealment": "The change is attributed to a regulator's finding that earlier practice was wrong. The disclosure labels the loans 'more than adequately secured'. The impaired total falls below nonaccruals without explanation.",
+    "if_true": "Those reclassified loans are later charged off, put on nonaccrual or moved to OREO in 2011. Loans 90+ days still accruing move to nonaccrual. The FY2011 filings restate impaired totals. Foregone interest and interest income do not reconcile (the first reading found $681K vs $1.2M).",
+    "if_false": "The reclassified loans stay performing and pay under their terms, the collateral supports their balances, and the 90+ day loans cure. Independent sources: FY2011 10-K loan tables and credit-quality rollforward, SEC comment letters."
+   },
+   {
+    "id": "H3",
+    "area": "estimates",
+    "account": "Deferred tax asset valuation allowance and income tax benefit",
+    "how": "Management kept a $6.8m net DTA with a valuation allowance of $137k despite losses in 2009 and 2010 and an $8.2m federal NOL, relying on a profit forecast that depends on a low provision. The $1.44m tax benefit reduced the 2010 loss to $(149)k and kept regulatory capital higher.",
+    "concealment": "It cites projected income and tax-exempt income, with no reconciliation of the forecast to the 94% efficiency ratio. The auditor's opinion is unqualified.",
+    "if_true": "Losses continue in 2011 and a valuation allowance is booked in FY2011 or later. The tax footnote's projected profit assumptions are inconsistent with the actual results. The regulator limits DTA in capital.",
+    "if_false": "Profits return in 2011 with taxable income, and there are tax strategies such as municipal-to-taxable shifts that support the asset. Independent sources: FY2011 10-K tax note, SEC comment letters."
+   },
+   {
+    "id": "H4",
+    "area": "other",
+    "account": "Securities gains and OTTI, plus OREO valuation",
+    "how": "Management sold AFS securities in 2010 for $0.8m of gains (and $1.9m in 2009) to offset the loss. It may also have held OREO ($14.7m) at appraised values that were too high, with write-downs recorded late, and understated OTTI on securities with unrealised losses held more than 12 months.",
+    "concealment": "The sales are presented as liquidity and portfolio management. The OREO valuation allowance is described as small and appraisals are called Level 2.",
+    "if_true": "OREO sales in 2011 produce large losses relative to carrying values, and OREO write-downs jump in 2011 filings. Gains are timed for quarter ends and are larger than the portfolio strategy requires. Municipal securities show OTTI later.",
+    "if_false": "OREO sales are at or near book, the gains are spread across the year, and no later impairments occur. Independent sources: 10-Qs in 2010 and 2011, FY2011 OREO rollforward."
+   },
+   {
+    "id": "H5",
+    "area": "disclosure",
+    "account": "Controls, regulatory and going-concern disclosure",
+    "how": "Management's ICFR 'effective' conclusion, the absence of any 8-K for the 2010 MOUs, and thin disclosure of the Bank's closeness to the 8% leverage floor may omit risks or the size of examination findings, such as classified assets and the regulators' view of the ALLL.",
+    "concealment": "The MOUs are described in the 10-K as in compliance. There is no going-concern language and no auditor ICFR attestation, and external sources are limited.",
+    "if_true": "Later filings disclose a formal regulatory order, a capital-restoration plan, an adverse ICFR conclusion or a restatement. A material weakness around the ALLL or impairment is reported in FY2011. The SEC sends a comment letter on the 2010 10-K about the ALLL or the MOUs.",
+    "if_false": "Later filings show the MOUs lifted, ICFR effective and no comment letters. Independent sources: FY2011 10-K, SEC EDGAR letters, bank regulatory orders."
+   },
+   {
+    "id": "H6",
+    "area": "unusual_transactions",
+    "account": "Related parties and the 4/2010 capital raise",
+    "how": "The 4/2010 private placement ($3.83m at $4.50) was largely taken by insiders ($1.05m). It may have been priced at a level that did not reflect book or fair value and may have been timed to boost the Bank's capital ahead of the exam findings. Related-party loans ($3.09m) and director commissions might not be on arm's-length terms.",
+    "concealment": "Insider participation is reported in Forms 4 and the 8-K, filed six weeks late. Related-party loans are described as made in the ordinary course.",
+    "if_true": "Related-party loans turn out to be nonperforming or are renegotiated, the placement price is challenged, or the Series C terms or the 8-K delay draw SEC comment. The proxy shows terms differing from the market.",
+    "if_false": "Related-party loans perform and terms match those of unrelated borrowers, and the placement was open to outside investors at a market price. Independent sources: 2011 proxy, Form 4s, FY2011 related-party note."
+   }
+  ],
+  "revenue_rebuttal": "Revenue fraud is implausible for this company. Revenue is almost entirely net interest income, accrued on a simple-interest basis on about $354m of loans. It has no multi-element contracts, bill-and-hold or channel sales, and interest income moves in line with average loans and yield (interest income down 12.7% with the loan book). Fee income is small ($4.9m) and mortgage gains fell with volume (221 loans sold against 933). Securities gains and interest accrued on loans that should be on nonaccrual are risks that I treat under estimates (H2, H4) rather than revenue recognition. The first reading's 7% probability seems reasonable and I would not move it up much. The ALLL, impairment and DTA flags point to aggressive estimates, which are more often an accounting-error or regulatory issue than an SEC fraud action. Several 'quotes' above are paraphrased from the earlier-step notes, not verbatim, and are marked as such."
+ }
+}

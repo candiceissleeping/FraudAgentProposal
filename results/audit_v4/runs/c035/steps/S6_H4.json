@@ -1,0 +1,111 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.18687060000000003,
+   "duration_ms": 28857,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "other real estate owned|OREO|temporar|Level 2|valuation allowance for (other|OREO)",
+     "/tmp/audit_v4_jail_11rh926g/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "gains? on (the )?sale of (available|securities)|realized gains|write-?downs? (of|on) (other real|foreclosed|OREO)|loss(es)? on (sale|disposal) of (other real|foreclosed|OREO)",
+     "/tmp/audit_v4_jail_11rh926g/external/10q"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_11rh926g; sed -n 2434,2450p FY2010.txt; sed -n 2905,2912p FY2010.txt | cut -c1-1200; grep -n -i \"gain on sale of securities\\|gain on sale of available\" FY2010.txt external/10q/2010-*.txt | cut -c1-200 | head -20; grep -n -i \"sale of other real estate\\|write down of other real\" ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_11rh926g; for f in external/10q/2010-*.txt; do echo $f; grep -n -i -B1 -A2 \"sale of securities\\|gain on sale of avail\\|securities available-for-sale *$\" $f | grep -i \"gain\\|[0-9],[0-9][0-9][0-9]\" | head -8; done; grep -n -i \"gain.*securities\" external/10q/2010-*.txt | head -20;",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_11rh926g; grep -n -i \"gain.*securities\\|securities.*gain\" external/10q/2010-*.txt | cut -c1-260 | head -20; grep -n -i \"other-than-temporary\\|other than temporary\" FY2010.txt | cut -c1-300 | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/airdit 2>/dev/null; cd /tmp/audit_v4_jail_11rh926g; grep -n -i \"impairment\" FY2010.txt | cut -c1-350 | head -12; grep -n -i \"appraisal\" FY2010.txt | cut -c1-300 | head -8",
+     ""
+    ],
+    [
+     "Grep",
+     "impairment|appraisal",
+     "/tmp/audit_v4_jail_11rh926g/FY2010.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59089,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2010 Note 6 OREO rollforward: opening $8.95m, additions $12.0m, sales $6.27m, write-downs $0.20m, ending $14.67m (FY2010.txt).",
+   "Checked the 2010 OREO gain or loss on sale and the write-down against the 2009 figures (FY2010.txt, income statement and cash flow lines).",
+   "Read the OREO policy, the fair value hierarchy note and the nonrecurring fair value table (FY2010.txt). Appraisals are used at foreclosure and the foreclosure write-down is charged to the ALLL. OREO is shown as nonrecurring Level 2.",
+   "Compared year-to-date securities gains across the three 2010 10-Qs and the 2009 10-Qs to see when the gains fell (external/10q/2010-*.txt, 2009-*.txt).",
+   "Searched FY2010 for OTTI and impairment of securities. The only item is an $18,750 write-off of Beach First National Bancshares stock after the bank's April 2010 FDIC receivership (FY2010.txt).",
+   "Checked whether the filings show OREO sold at a loss, and whether any 2011 OREO or OTTI data is available. FY2011 is not in the file, so the 'if true' test cannot be run."
+  ],
+  "anomalies": [
+   {
+    "item": "Securities gains of $0.80m in 2010 (and $1.88m in 2009) against a pre-tax loss of $(1.59)m, after nil gains in 2006-2008",
+    "explained": "partly",
+    "why": "The 10-Qs show the gains were not booked at year end. 2010 gains were $1.6k at Q1 and Q2 and $803k at Q3, with none in Q4. 2009 gains were $1.03m at Q2 and $1.875m at Q3, with none in Q4. That argues against Q4 window dressing. The sales still go beyond what the portfolio strategy needs, because AFS fell from $121.9m to $84.5m, and the stated rationale rests only on management's narrative. Nothing independent confirms the sales were not made to support earnings."
+   },
+   {
+    "item": "OREO of $14.67m, up 64% in 2010, with only $0.20m of write-downs (2009: $0.04m)",
+    "explained": "partly",
+    "why": "Sales of $6.27m produced a net gain of $0.51m (2009: loss of $66k). That fits carrying values close to realisable values, which is independent evidence from actual transactions. Write-downs were small while the stock grew and nonaccrual loans stayed near $20m, and OREO values rest on appraisals that management treats as Level 2. The Q1 2010 FDIC exam that led to the MOU did not force a disclosed OREO adjustment. FY2011 OREO losses cannot be checked from the files."
+   },
+   {
+    "item": "Possible understated OTTI on unrealised-loss securities held 12 months or more",
+    "explained": "partly",
+    "why": "The filings call the unrealised losses on 5 securities temporary, and net unrealised losses are small. That is management's judgement, and no auditor or regulator finding contradicts it. The only OTTI is the $18,750 Beach First write-off, which followed a verifiable FDIC failure. No later OTTI can be checked from the files."
+   },
+   {
+    "item": "Gain on sale of mortgage loans and securities gains falling together while pre-tax income is near breakeven",
+    "explained": "yes",
+    "why": "Mortgage gains fell from $2.46m to $0.88m because loans sold dropped from 933 to 221. The securities gains fell too. Neither points to gains being used to inflate income."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Note 6: OREO $8,954,214 to $14,669,051; sales $6,273,435; write-downs $202,662; net gain on OREO sales $505,708 (2009: loss $65,598). OREO is shown as nonrecurring Level 2. Impairment loss of $18,750 on Beach First stock."
+   },
+   {
+    "file": "external/10q/2010-05-14_2010-03-31.txt, 2010-08-13_2010-06-30.txt, 2010-11-12_2010-09-30.txt",
+    "kind": "management",
+    "detail": "Year-to-date gains on AFS securities of $1,602 at Q1 and Q2 and $803,398 at Q3. Gains therefore fell in Q3 and none arose in Q4. The 10-Qs are management-prepared but their figures must reconcile to the 10-K."
+   },
+   {
+    "file": "external/10q/2009-08-14_2009-06-30.txt, 2009-11-12_2009-09-30.txt",
+    "kind": "management",
+    "detail": "2009 gains of $1,029,459 at 6 months and $1,875,486 at 9 months, against $1,876,560 for the year. No Q4 gains."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Auditor's unqualified opinion (Elliott Davis, 3/29/2011) with no emphasis paragraph. OREO sales at a net gain are actual transactions with third parties. The Beach First failure in April 2010 was an FDIC action. ICFR was not audited."
+   }
+  ],
+  "innocent_explanation": "A shrinking, liquidity-constrained bank sold AFS securities in Q3 to raise funds as loans and deposits ran off, and booked the gains that came with the sales. OREO was marked at foreclosure to fresh appraisals, with write-downs charged to the ALLL. Sales close to book produced a small net gain, and the Beach First write-off was a one-off OTTI. The 2011 outcomes that would settle the question are not in the file."
+ }
+}

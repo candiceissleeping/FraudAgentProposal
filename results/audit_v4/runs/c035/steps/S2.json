@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.072506,
+   "duration_ms": 20772,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 25668,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Allowance for loan losses / total loans, FY2006-FY2010",
+    "expected": "About 1.1-1.3% in 2006-2007, rising to roughly 2-2.5% by 2008-2009 as NPAs climb, and staying elevated or rising in 2010 (about 2.4-3%+). A fall in 2010 would be contrary to expectation.",
+    "reason": "The incurred-loss model requires reserves to rise with nonperforming assets (NPAs rose from $3.6m to $36.5m) and falling collateral values. Regulators in the MOUs require an adequate ALLL. Loans shrinking in 2010 should push the ratio up even with a flat dollar allowance."
+   },
+   {
+    "relationship": "Allowance / nonaccrual (nonperforming) loans",
+    "expected": "High coverage (well over 100%) in 2006-2007, falling sharply in 2008-2009 to 30-60% as nonaccruals jump. Coverage may fall further in 2010, but a dollar allowance that is flat or higher is expected. A drop in the allowance while NPLs stay near the peak would need support from charge-offs or written-down collateral values.",
+    "reason": "Nonaccrual loans rise faster than reserves when losses are charged off against collateral-dependent loans. Low coverage is acceptable only if loans are written down to appraised values, so coverage should be read with charge-offs and the specific allowance."
+   },
+   {
+    "relationship": "Provision / average loans and provision vs. net charge-offs",
+    "expected": "Provision near 0.3-0.4% of average loans in 2006-2007, rising to about 1.2% in 2008 and about 3.5% in 2009 (peak). In 2010 it should stay high (above 1.5-2%) while NPAs are still near their peak. Provision should be about equal to or above net charge-offs in the build years 2008-2009, and in 2010 roughly equal to net charge-offs, not far below. A provision well below charge-offs, or a zero provision in Q4 2010, would be unexpected.",
+    "reason": "Provision follows credit deterioration with a lag. In a downturn the provision must cover charge-offs and rebuild the reserve. A sharp cut while NPAs and OREO are rising suggests a lower reserve rate."
+   },
+   {
+    "relationship": "Net charge-offs / average loans",
+    "expected": "Very low (0.1-0.2%) in 2006-2007, then rising to about 0.8-1% in 2008, about 3% in 2009 and 2-3.5% in 2010, with most of it from coastal construction and commercial real estate.",
+    "reason": "Charge-offs lag nonaccrual and impairment recognition and come mainly from real-estate collateral shortfalls and foreclosure write-downs. They should stay high while OREO is being liquidated."
+   },
+   {
+    "relationship": "Other real estate owned",
+    "expected": "Small (under $1m) in 2006-2007, growing in 2008-2010 to above $10m by 2010, with some write-downs and losses on sale in noninterest expense.",
+    "reason": "Foreclosures follow nonaccruals by 6-18 months, and OREO should keep growing while NPAs are high. It should be broadly consistent with the NPA rise and with the coastal real-estate concentration."
+   },
+   {
+    "relationship": "Impaired loans and specific allowance on them",
+    "expected": "Impaired loans rise from near zero (2006-2007) to a peak in 2009-2010, and are not below nonaccrual loans (impaired normally includes nonaccrual commercial loans plus TDRs and some substandard loans). The specific allowance should increase with them, though at a lower rate because collateral shortfalls are charged off. Impaired loans should not fall by about 60% in one year while NPAs and nonaccruals stay near their peaks.",
+    "reason": "ASC 310-10 impairment covers nonaccrual and restructured loans. A large decline in the impaired population with unchanged nonperforming balances would signal a classification or methodology change rather than credit improvement, and it would cut the specific reserve."
+   },
+   {
+    "relationship": "Troubled debt restructurings and loans 90+ days still accruing",
+    "expected": "TDRs near zero before 2008, then increasing in 2009-2010 as workouts and loss mitigation expand under regulatory pressure. Loans 90+ days past due and still accruing should be small, since policy puts them on nonaccrual at 90 days.",
+    "reason": "Banks under stress restructure loans to avoid foreclosure. Rising 90+ day accruing balances would be a flag on nonaccrual timing and interest income."
+   },
+   {
+    "relationship": "Net interest income vs. loans and deposits; margin",
+    "expected": "Net interest income rises with loan growth in 2006-2007 (about $17-19m), then falls as loans shrink in 2010 and as nonaccrual loans stop earning interest. Margin falls from about 4.3% (2006) to about 2.7-3.0% in 2009-2010. Interest income should move closely with average loans and the loan yield (falling), and interest expense should fall with deposits and rates. Brokered and jumbo CDs repricing downward mean margin recovers only slightly.",
+    "reason": "Revenue is almost all spread income. Lost interest from nonaccruals, lower rates, a shift to lower-yielding securities and a funding mix with costly wholesale deposits compress the margin. Net interest income should shrink broadly with earning assets, so a flat or rising net interest income in 2010 with shrinking assets would need explanation."
+   },
+   {
+    "relationship": "Securities gains as a share of pre-tax income",
+    "expected": "Immaterial in 2006-2007 (under 5% of pre-tax income). Gains increase in 2009-2010 as management sells AFS securities to support earnings, and in 2010, with a pre-tax result near breakeven, gains may be large relative to pre-tax income or exceed the loss shown.",
+    "reason": "Troubled banks with shrinking loan books often realize securities gains to support capital and earnings. Gains that turn a result from loss to near breakeven are a recognized earnings-management indicator."
+   },
+   {
+    "relationship": "Regulatory capital (Tier 1 leverage, risk-based) and net income / DTA",
+    "expected": "Ratios strong in 2006-2007 (leverage about 8-9%, total risk-based above 10-11%), supported in 2009 by TARP ($15.35m) and in 2010 by the $3.8m raise. Because 2009 had a big loss and assets shrank, ratios should stay 'well capitalized' but near MOU thresholds (Tier 1 leverage 8%) and trending down after the TARP boost. A net deferred tax asset should grow after losses, with a valuation allowance expected after two years of losses unless future profit is well supported.",
+    "reason": "Losses erode equity, and shrinking risk-weighted assets and new capital offset this. The MOUs set an 8% floor. Management has an incentive to protect the capital ratios, so reserve levels, DTA realization and gains deserve scrutiny."
+   },
+   {
+    "relationship": "Net income, efficiency ratio and cost lines",
+    "expected": "Net income about $3m in 2006, falling to a large loss in 2009 (provision-driven). 2010 should be a loss or near breakeven only if the provision stays high, since the efficiency ratio is above 90% with high OREO costs, FDIC premiums and professional fees. Noninterest expense should rise in 2009-2010 from OREO, legal and FDIC costs.",
+    "reason": "Credit costs and collection costs rise in a downturn, and mortgage gains fall with volume (221 loans in 2010 vs 933 in 2009). A rapid recovery in profit with NPAs near peak would be inconsistent."
+   }
+  ]
+ }
+}

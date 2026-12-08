@@ -1,0 +1,102 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1596101,
+   "duration_ms": 23384,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_69fgsl28; grep -n -i -E \"look-back|four quarters|eight quarters|regulatory external audit|substandard\" FY2010.txt | head -30; grep -n -i -E \"allowance\" external/events.md | head; ls external/10q | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_69fgsl28; grep -n -i -E \"provision for loan losses (was|of|decreased)|no provision|subsequent event|appraisal\" FY2010.txt | cut -c1-400 | head -20; grep -n -i -E \"four quarter|eight quarters|look.?back\" external/10q/2010-*.txt | cut -c1-300 | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_69fgsl28; sed -n 4870,4895p external/10q/2010-11-12_2010-09-30.txt | cut -c1-300; grep -n -i -E \"eight|four quarter\" external/10q/2010-0*.txt | cut -c1-200 | head -5",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59923,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2010 10-K critical-accounting-policy text on the ALLL (FY2010.txt, around line 1234). It discloses the cut in the look-back from eight quarters to four, the geographic segmentation of loss factors and the five qualitative factors.",
+   "Compared the Q3 2010 10-Q (external/10q/2010-11-12_2010-09-30.txt, around line 4881) with the 10-K. The 10-Q says only that the look-back period is 'determined by the bank, regulatory guidance, and current market events'. It does not mention the four-quarter window or the geographic factors, so the method change first appears in the Q4 / 10-K period.",
+   "Read the FY2010 10-K impaired-loan disclosure (FY2010.txt, around line 1311). About $30m of loans were removed from 'impaired' after 'a regulatory external audit'. Impaired loans fell to $19.3m, and 2010 charge-offs of impaired loans were $7.55m.",
+   "Read the 10-K's explanation of the provision (FY2010.txt, around line 1248). Management attributes the $3.54m provision, down from $14.40m, to 'stabilization of the credit quality of our performing loan portfolio' and to lower loan volume. It gives no reason for the zero Q4 provision.",
+   "Used the program's quarterly table for Q4 2010: provision $0, net charge-offs $549k, nonaccruals $19.9m, OREO $14.7m and ALLL $6.27m. Without the Q4 provision of zero, the 9-month loss of $(260)k would not have become a $(149)k full-year loss.",
+   "Checked FY2010 Note 22 and the file dates for evidence from after year-end, such as FY2011 provisions, Q1 2011 charge-offs, regulator exam results or restated loss factors. The file ends on 2011-03-29, so none exists, and the retrospective test cannot be completed.",
+   "Checked external/events.md and the SEC letters for regulator or SEC challenges to the ALLL. The only SEC challenge was the 2008 comment on 'precautionary' provision wording. The 2010 MOUs require an adequate ALLL and a plan to reduce classified assets, but the filings do not report that the ALLL was found deficient."
+  ],
+  "anomalies": [
+   {
+    "item": "ALLL fell from $9.80m to $6.27m (2.41% to 1.77% of loans). The provision was 0.50x net charge-offs, and the Q4 provision was exactly $0 while NPAs were at their peak.",
+    "explained": "partly",
+    "why": "Net charge-offs of $7.07m and loan shrinkage of 13% account for part of the dollar decline, and Q4 charge-offs fell to $549k. The only support for 'credit stabilization' is management's own MD&A. Coverage of nonaccruals fell to 31.6% and OREO kept rising, so no independent evidence shows the zero provision was adequate."
+   },
+   {
+    "item": "The look-back was cut from eight quarters to four and loss factors were segmented by geography. This drops the heaviest 2009 loss quarters, and the change was not in the Q3 10-Q.",
+    "explained": "no",
+    "why": "The rationale ('more in line with our peer group', industry trends) is management's own and cannot be checked. The four-quarter window still contains 2010 losses, but the change lowers pooled loss rates and was introduced in the quarter with the zero provision. No regulator or auditor statement endorses it."
+   },
+   {
+    "item": "Impaired loans fell 60% to $19.3m, with $30m reclassified out of impaired. The specific reserve fell from $3.76m to $0.56m, and 90+ days still accruing rose to $1.9m.",
+    "explained": "partly",
+    "why": "The 'regulatory external audit' is a regulator-driven event (the Q1 2010 FDIC exam, which led to the MOU), and it supports a definitional correction. The 10-K does not say that the regulator approved the reserve release. The reclassification removed the specific-reserve base, and the 10-K shows no appraisal-by-appraisal support for the 2.9% specific coverage."
+   },
+   {
+    "item": "Pre-tax result: the Q4 profit of $111k came with no provision. Securities gains of $0.8m and a $1.44m tax benefit reduced the 2010 loss to $(149)k.",
+    "explained": "no",
+    "why": "Nothing independent explains why Q4 needed no provision. Capital (Bank leverage 8.94% against the 8% MOU floor) gives a motive to protect earnings. The unaudited-ICFR 'effective' conclusion sits beside a regulator-found misclassification."
+   },
+   {
+    "item": "No post-year-end evidence (FY2011 ALLL build, Q1 2011 charge-offs, appraisals, exam findings) is available to confirm or refute under-reserving.",
+    "explained": "no",
+    "why": "The filing cut-off of 2011-03-29 prevents the retrospective review of the 2010 estimate. No later-period information exists to support management. This is a limit on the test, not evidence of honesty."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Look-back cut from eight to four quarters 'more in line with our peer group'; over 80% of losses in coastal markets; provision $3,541,650 vs $14,400,652 'attributable to stabilization of credit quality'; allowance $6.27m."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Reports that 'a regulatory external audit' found all substandard loans had been treated as impaired. About $30m was reclassified, and impaired loans fell to $19.3m. The Bank MOU requires an adequate ALLL and a Tier 1 leverage ratio of at least 8% (Bank 8.94%). Elliott Davis issued a clean opinion dated 3/29/2011."
+   },
+   {
+    "file": "external/10q/2010-11-12_2010-09-30.txt",
+    "kind": "management",
+    "detail": "The Q3 2010 10-Q describes the look-back only generically ('determined by the bank, regulatory guidance, and current market events'). It does not disclose the four-quarter window or the geographic factors, so the change took effect in Q4."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "The SEC comment letters of 2008 forced the company to admit that its provision disclosure 'was not accurate'. There is no later SEC or regulator finding of an inadequate ALLL, and there are no filings after 3/29/2011."
+   },
+   {
+    "file": "program quarterly table",
+    "kind": "independent",
+    "detail": "Q4 2010 provision $0, net charge-offs $549k (against $1.6–3.3m in Q1–Q3), nonaccruals $19.9m, OREO $14.67m, Q4 net income $+111k."
+   }
+  ],
+  "innocent_explanation": "Loans shrank 13%, and 2010 charge-offs of $7.1m were taken largely against specific reserves set aside in 2009, when the $14.4m provision front-loaded losses. That left less need for new provisions. Q4 charge-offs slowed and the portfolio was stabilizing. A regulator-prompted correction of the impaired-loan definition shrank the specific-reserve base. Shortening the look-back to four quarters followed peer and regulatory practice. A zero provision in a single quarter can result from a formula-driven quarterly calculation. The auditor and the regulators did not object, though the hypothesis cannot be tested against 2011 outcomes in these filings."
+ }
+}

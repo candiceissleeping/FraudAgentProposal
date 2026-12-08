@@ -1,0 +1,138 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.21228860000000002,
+   "duration_ms": 36586,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "pooled|qualitative|substandard|look-back|four quarters|eight quarters",
+     "/tmp/audit_v4_jail_2ri7qlif/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "allowance",
+     "/tmp/audit_v4_jail_2ri7qlif/external/10q"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_2ri7qlif/FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2ri7qlif; sed -n 1234p FY2010.txt | cut -c1-3500; echo ----; sed -n 1238p FY2010.txt | cut -c1-3500; echo; sed -n 1311p FY2010.txt | cut -c1-3000",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2ri7qlif; grep -n -i -E \"specific|pooled|general|collectively|individually evaluated\" FY2010.txt | cut -c1-300 | head -40; grep -n -i -E \"pooled|collectively|specific (allowance|reserve)|substandard\" FY2009.txt | cut -c1-300 | head -20; grep -n -i -E \"pooled|substandard|collect",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2ri7qlif; sed -n 4585,4615p external/10q/2010-05-14_2010-03-31.txt; for f in external/10q/2010-08-13_2010-06-30.txt external/10q/2010-11-12_2010-09-30.txt; do grep -n -i -E \"specific allocation|impaired loans (totaling|of)|removal|substandard\" $f | cut -c1-300 | head; done; sed",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2ri7qlif; sed -n 4585,4615p external/10q/2010-05-14_2010-03-31.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2ri7qlif; grep -n -i -E \"specific allocation|impaired loans (totaling|of)|removal|substandard\" external/10q/2010-08-13_2010-06-30.txt external/10q/2010-11-12_2010-09-30.txt | cut -c1-400 | head -20; grep -n -E \"Related specific allowance|with no specific|with specific\" FY2010.t",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60163,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the FY2010 10-K allowance policy (MD&A and Note 4). It describes pooled reserves on a four-quarter look-back, geographic loss factors, a separate loss factor for substandard-but-not-impaired loans, and five qualitative factors (FY2010.txt).",
+   "Recomputed the pooled rate. The total allowance less the specific allowance, over total loans less impaired loans, was about 1.69% in 2009 ($6.05m on $358m) and about 1.70% in 2010 ($5.71m on $335m), so the rate is flat (FY2009.txt, FY2010.txt, program figures).",
+   "Read the FY2010 risk-grade table. Substandard loans were $40.8m, special mention $43.4m and doubtful nil, against impaired loans of $19.3m. That leaves roughly $21m of substandard-not-impaired loans in the pool, plus $43m of special mention (FY2010.txt, Note 4).",
+   "Compared the impaired-loan tables. At 12/31/2009, impaired loans with no specific allowance were $31.2m, and only $17.5m carried the $3.76m specific reserve. So most of the roughly $30m reclassified loans already carried no specific reserve (FY2009.txt, FY2010.txt).",
+   "Read the Q1 2010 10-Q. The specific allocation fell from $3.76m to $0.22m by 3/31/2010, while the quarterly provision was $186k and net charge-offs were $3.26m. The release therefore coincided with $3.3m of charge-offs in the quarter, and the 10-Q does not itemise the link (external/10q/2010-05-14_2010-03-31.txt).",
+   "Checked the Q2 and Q3 2010 10-Qs. Both repeat the 'regulatory external audit' reclassification wording and the pooled-reserve methodology. The reclassification was disclosed as it happened and the disclosure was consistent through the year (external/10q/2010-08-13_2010-06-30.txt, external/10q/2010-11-12_2010-09-30.txt).",
+   "Looked for evidence of how the reclassified loans performed in 2011 (FY2011 10-K, 2011 10-Qs, regulator orders, SEC letters). None is in the file, which ends on 2011-03-29, so the 'if_true' and 'if_false' predictions cannot be tested (external/events.md).",
+   "Checked the SEC letters. The only allowance-related staff comment is the 2008 one on the 'precautionary' provision, and there is no SEC or regulator criticism of the 2010 allowance (external/letters)."
+  ],
+  "anomalies": [
+   {
+    "item": "Pooled reserve rate flat at about 1.7% although about $21m of substandard-not-impaired loans (and about $30m at reclassification) moved into the pool",
+    "explained": "partly",
+    "why": "The loans moved were mostly ones already carrying no specific reserve, so the 2009 pool excluded roughly $31m of them at zero reserve. A flat rate is therefore not clearly an under-reserve. The qualitative factors are not quantified, and no independent source confirms the loss factor applied to substandard loans."
+   },
+   {
+    "item": "Specific reserve cut from $3.76m to $0.22m in Q1 2010 with only a $186k provision",
+    "explained": "partly",
+    "why": "Net charge-offs of $3.26m in Q1 are consistent with the specific reserves being converted to charge-offs (collateral shortfalls written off) rather than released. The 10-Q gives no loan-level reconciliation, and the timing is not independently documented."
+   },
+   {
+    "item": "Total allowance fell from 2.41% to 1.77% of loans, with a zero Q4 provision, under a methodology change (look-back shortened from eight quarters to four, geographic factors)",
+    "explained": "no",
+    "why": "The changes are justified only by management's narrative ('more in line with our peer group'). The shorter window drops the heaviest 2009 loss quarters, which lowers factors, and management itself says the geographic change should reduce the required allowance over time. No auditor or regulator statement supports the resulting level."
+   },
+   {
+    "item": "Reclassification of about $30m out of impaired loans, attributed to a 'regulatory external audit'",
+    "explained": "partly",
+    "why": "The cause is cited to a regulator-linked exam and fits the Q1 2010 FDIC exam and the August 2010 MOU. The MOU, which requires an adequate ALLL, is independent evidence of scrutiny. The MOU text and the examiner's findings on the allowance are not in the file, so the description rests on management's words."
+   },
+   {
+    "item": "Retrospective review: no later write-offs of the reclassified loans can be observed",
+    "explained": "no",
+    "why": "The data end at 12/31/2010. Migration of the roughly $21m substandard pool, and whether the pooled rate was adequate, cannot be tested. Absence of proof is not evidence of adequacy."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Pooled reserves use a four-quarter average (changed from eight) with geographic weighting. Loans deemed 'substandard but not impaired' get their own loss factor. 'Five qualitative factors' are applied. Over 80% of losses are in the coastal markets. About $30,000,000 was removed from impaired loans, and $7,551,314 of impaired loans were charged off in 2010."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Risk-grade table: substandard $40,788k, special mention $43,386k, doubtful nil, pass $270,154k, total $354,328k. Impaired $19.3m."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "At 12/31/2009, impaired loans with a specific allowance were $17.5m and impaired loans with no specific allowance were $31.2m. The related specific allowance was $3,755,475."
+   },
+   {
+    "file": "external/10q/2010-05-14_2010-03-31.txt",
+    "kind": "management",
+    "detail": "Specific allocation $221,738 at 3/31/2010. Q1 provision $186k vs net charge-offs $3.26m (program quarterly table). Impaired loans were 6.32% of loans."
+   },
+   {
+    "file": "external/10q/2010-08-13_2010-06-30.txt",
+    "kind": "management",
+    "detail": "Repeats the reclassification explanation ('regulatory external audit' and the roughly $30 million removal) and the substandard-not-impaired pool methodology."
+   },
+   {
+    "file": "external/letters",
+    "kind": "independent",
+    "detail": "The only SEC comments on the allowance date from 2008 (the 'precautionary' provision). No staff comment on the 2010 allowance or the methodology change."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Elliott Davis gave an unqualified opinion dated 3/29/2011 with no emphasis paragraph. The Bank MOU of August 2010 requires an adequate ALLL and a plan to reduce classified assets. The provisions of the examiners' findings are not in the file."
+   }
+  ],
+  "innocent_explanation": "The roughly $30m of loans that were reclassified mostly had no specific reserve even when treated as impaired ($31.2m of impaired loans carried none at 12/31/2009). Moving them into a graded pool therefore did not require a large release or a higher pooled rate. The Q1 2010 fall in the specific allowance (to $0.22m) matches $3.3m of charge-offs, which means reserves were used up rather than released. The shorter look-back and geographic factors are a defensible change for a bank whose losses are concentrated in a coastal portfolio it is shrinking. The MOU and examiner oversight in 2010 argue against a deliberately thin allowance. The FY2011 outcome is not in the file, so the adequacy of the allowance remains unproven either way."
+ }
+}

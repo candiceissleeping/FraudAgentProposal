@@ -1,0 +1,109 @@
+{
+ "id": "c035",
+ "version": 4,
+ "industry": "bank",
+ "U": 11.0,
+ "n_anomalies": 11,
+ "n_triangle": 3,
+ "n_flags": 1,
+ "E": 0.9,
+ "first_impression": 0.07,
+ "score": 0.485,
+ "prob_model": 0.08,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H1": true,
+  "S6_H3": true,
+  "S6_H2": true,
+  "S6_H5": true,
+  "S6_H4": true,
+  "S6_H6": true,
+  "S7": true,
+  "S6_F2": true,
+  "S6_F1": true,
+  "S8": true
+ },
+ "n_calls": 16,
+ "cost_usd": 3.61,
+ "minutes_sum": 10.3,
+ "n_tool_calls": 124,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [
+  {
+   "flag": "sec_comments_on_revenue_or_estimates_two_or_more_rounds",
+   "found": "letters on Form 10-K (December 31, 2007)"
+  }
+ ],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "FY": 24,
+   "index.md": 5,
+   "10q/": 1,
+   "letters.csv": 2,
+   "letters/": 4,
+   "form4": 2,
+   "8k_events": 1,
+   "8k/": 1
+  },
+  "S2": {},
+  "S3": {
+   "FY": 12,
+   "index.md": 1,
+   "events.md": 1
+  },
+  "S3Q": {
+   "index.md": 2,
+   "events.md": 1,
+   "10q/": 3
+  },
+  "S4": {},
+  "S5": {},
+  "S6_H1": {
+   "FY": 2,
+   "events.md": 1,
+   "10q/": 2
+  },
+  "S6_H3": {
+   "FY": 3,
+   "10q/": 1
+  },
+  "S6_H2": {
+   "FY": 5,
+   "events.md": 1
+  },
+  "S6_H5": {
+   "FY": 2,
+   "10q/": 1,
+   "events.md": 1
+  },
+  "S6_H4": {
+   "FY": 5,
+   "10q/": 3
+  },
+  "S6_H6": {
+   "FY": 5,
+   "8k/": 3
+  },
+  "S7": {},
+  "S6_F2": {
+   "FY": 6
+  },
+  "S6_F1": {
+   "FY": 5,
+   "10q/": 3
+  },
+  "S8": {
+   "events.md": 1,
+   "FY": 1
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                                  FY2006  FY2007  FY2008  FY2009  FY2010\ntotal_loans                          353,491 468,138 468,990 406,627 354,328\nallowance_for_loan_losses              4,002   5,271   8,224   9,801   6,271\nprovision_for_loan_losses              1,392   1,643   4,935  14,401   3,542\nnet_charge_offs                          809     374   1,982  12,824   7,071\nnonaccrual_loans                         671   1,658  19,592  25,406  19,866\nimpaired_loans                         1,314   1,876  26,184  48,693  19,302\nspecific_allowance_on_impaired_loans     n/a   0.000   3,659   3,755     560\nother_real_estate_owned                1,386     197     380   8,954  14,669\ntroubled_debt_restructurings             137     219     566     420   2,184\nnet_interest_income                   17,503  19,107  18,944  16,684  16,291\nsecurities_gains                       0.000   5.996   0.000   1,877     803\nnet_income                             3,246   2,560     626  -5,844    -149\ncash_flow_from_operations                336 -10,698  16,174   3,948   9,123\ntotal_assets                         456,211 591,704 603,434 645,508 530,095\ntotal_deposits                       372,938 449,498 461,135 552,763 455,250\nshareholders_equity                   34,093  37,028  37,426  45,224  48,592\nallowance_to_loans                     0.011   0.011   0.018   0.024   0.018\nallowance_to_nonaccrual                5.967   3.180   0.420   0.386   0.316\nprovision_to_loans                     0.004   0.004   0.011   0.035   0.010\ncharge_offs_to_loans                   0.002   0.001   0.004   0.032   0.020\nprovision_to_charge_offs               1.721   4.393   2.490   1.123   0.501\nspecific_allowance_to_impaired           n/a   0.000   0.140   0.077   0.029\noreo_to_assets                         0.003   0.000   0.001   0.014   0.028\nloans_to_deposits                      0.948   1.041   1.017   0.736   0.778\nequity_to_assets                       0.075   0.063   0.062   0.070   0.092\naccruals_to_assets                     0.006   0.022  -0.026  -0.015  -0.017\ntotal_loans_growth                       n/a   0.324   0.002  -0.133  -0.129\nnonaccrual_loans_growth                  n/a   1.472      11   0.297  -0.218\nnet_income_growth                        n/a  -0.211  -0.756     -10   0.974\ncash_flow_from_operations_growth         n/a     -33   2.512  -0.756   1.311\ntotal_assets_growth                      n/a   0.297   0.020   0.070  -0.179\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                   revenue  net_income  provision_for_loan_losses  net_charge_offs  allowance_for_loan_losses  nonaccrual_loans  other_real_estate_owned  total_loans  cash_flow_from_operations\n2009Q1               9,516          14                      1,300            2,193                      7,331            20,953                    1,424      464,125                    -13,279\n2009Q2              10,116      -1,155                      3,555            3,345                      7,541            26,393                    3,902      447,853                      9,577\n2009Q3              11,513        -331                      3,266            2,972                      7,836            25,012                    7,144      427,672                      6,516\n2009Q4 (computed)    8,425      -4,372                      6,278            4,314                      9,801            25,406                    8,954      406,627                      1,134\n2010Q1               8,789         530                        186            3,262                      6,725            24,787                    7,249      392,193                      8,707\n2010Q2               8,316        -479                      1,880            1,556                      7,049            19,501                   12,268      375,344                        -20\n2010Q3               8,661        -311                      1,476            1,705                      6,820            21,117                   12,742      364,400                     -1,687\n2010Q4 (computed)    7,077         111                      0.000              549                      6,271            19,866                   14,669      354,328                      2,123\nFY2009 Q4 share of revenue: 0.213\nFY2009 Q4 share of net_income: 0.748\nFY2010 Q4 share of revenue: 0.215\nFY2010 Q4 share of net_income: -0.742\n\nF-score and M-score: not computed (both models were estimated without financial firms).\n\nBenford first-digit test on 2150 numbers in the tables of the FY2010 annual report: MAD 0.0163 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}

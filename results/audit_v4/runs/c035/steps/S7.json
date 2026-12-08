@@ -1,0 +1,92 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.228012,
+   "duration_ms": 40306,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 105284,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Partly. (1) The earlier view treated the reserve release and the reclassification as year-end or Q4 events. The 10-Q evidence shows otherwise. About $20m was already removed from impaired by Q1 2010, when impaired loans equalled nonaccruals at $24.79m. The Q1 allowance fell from $9.80m to $6.73m on a $0.19m provision against $3.26m of charge-offs. That Q1 drop roughly matches the $3.2m fall in specific reserves, so the allowance decline was driven mainly by the reclassification, not the Q4 look-back change or the zero Q4 provision. (2) The earlier view implied securities gains were timed to prop up earnings. The 10-Qs show the 2010 gains ($0.80m) were booked in Q3 and the 2009 gains in Q2-Q3, with none in Q4. That argues against year-end window dressing. (3) H6 said the placement was 'largely taken by insiders'. Insiders took about 23% of proceeds, and the $4.50 price was above the observed $3.40 trade. (4) The 2010 tax benefit is mostly permanent items (tax-exempt interest and BOLI, about 60%) rather than an aggressive forecast. (5) The foregone-interest mismatch is resolved: $681k reconciles. None of this overturns the overall picture of aggressive, discretionary estimates, and the revenue-fraud rebuttal stands.",
+  "unresolved": [
+   "Whether the 2010 allowance was adequate. No post-year-end data (FY2011 provisions, charge-offs, appraisals, exam results) is in the file, so H1, H2, H3 and H4 cannot be tested retrospectively.",
+   "Why the Q4 provision was exactly $0 while nonaccruals were about $20m, OREO rose $1.9m and the Bank leverage ratio was only 0.94 points above the MOU floor. No independent support exists beyond management's 'stabilization' language.",
+   "The pooled reserve rate stayed flat at about 1.7% (about $5.7m on about $335m, versus $6.05m on $358m in 2009), even though about $30m of substandard loans moved into the pool and the look-back was shortened. Nothing in the filings explains how the pool absorbed these loans.",
+   "Year-end impaired loans ($19.30m) are below nonaccruals ($19.87m), although nonaccrual, 90+ day and TDR loans are said to be included. This is not reconciled.",
+   "Loans 90+ days past due and still accruing ($1.91m, four loans for several quarters) contradict the stated 90-day nonaccrual policy. The 'more than adequately secured' claim is management's alone.",
+   "The 'regulatory external audit' behind the reclassification is not documented by any regulator or SEC document. Whether regulators approved the resulting reserve release is unknown.",
+   "The DTA 'more likely than not' conclusion rests on no disclosed forecast or tax-planning strategy, against cumulative losses, a 94% efficiency ratio and two MOUs.",
+   "The ICFR 'effective' conclusion sits uneasily with the 2008 SEC finding ('not accurate') and the 2010 regulator-found misclassification. The ICFR was not audited, and the unexplained prior-year changes (2008 balance sheet, 2009 interest expense) are not reconciled.",
+   "Classified-asset amounts and the regulators' view of the allowance are not disclosed. There is no 8-K for either MOU and no 8-Ks after 6/2010.",
+   "Appraisal quality for coastal CRE and OREO ($14.7m) cannot be verified. Foreclosure write-downs are charged to the allowance, so the small OREO write-downs ($0.2m) say little."
+  ],
+  "strengthened": [
+   "The reclassification of about $30m out of impaired (H2) is the main driver of the allowance decline, so it becomes the central concern. The specific reserve fell 85% to 2.9% of impaired loans while nonperforming assets stayed at peak. The pooled rate did not rise to compensate.",
+   "Weak impairment and ALLL controls. The 2010 misclassification came on top of the 2008 SEC finding. The earlier-year figure changes are unexplained, and in particular the 2008 balance sheet grossed up by $771k with equity unchanged despite a $204k cumulative-effect adjustment.",
+   "Nonaccrual timing risk. Loans 90+ days still accruing rose from $0.04m to $1.9m and stayed there for three quarters, and TDRs rose to $2.18m.",
+   "Reduced transparency. There was no 8-K for either MOU, no earnings releases after Q3 2009, and late 8-Ks. The 10-K quantifies neither the classified assets nor the thin leverage cushion.",
+   "The earnings-protection motive. Without the Q4 zero provision, the $1.44m tax benefit and the $0.8m of gains, the 2010 result would have been a materially larger loss. The Bank leverage ratio of 8.94% is close to the 8% MOU floor.",
+   "The absence of independent corroboration. For most of the key estimates (impaired reclassification, DTA, OREO values, 'stabilization') the only independent support is an unqualified auditor opinion with no ICFR attestation."
+  ],
+  "weakened": [
+   {
+    "concern": "Securities gains timed to window-dress year-end earnings (H4)",
+    "evidence": "The 10-Qs show 2010 gains of $1.6k at Q1 and Q2 and $803k at Q3 with none in Q4, and 2009 gains in Q2-Q3 with none in Q4. Mortgage gains fell with volume (221 loans against 933)."
+   },
+   {
+    "concern": "OREO overstated or late write-downs (H4)",
+    "evidence": "OREO sales of $6.27m in 2010 (third-party transactions) produced a net gain of $0.51m, against a $66k loss in 2009. This suggests carrying values were close to realisable values."
+   },
+   {
+    "concern": "The 2010 tax benefit rests on an aggressive forecast (H3)",
+    "evidence": "The rate reconciliation shows $0.83m of tax-exempt interest plus BOLI income, about 60% of the benefit, as permanent items. The 2009 loss was carried back (a current federal benefit of $2.67m). The DTA is mainly reversing temporary differences."
+   },
+   {
+    "concern": "Insider-dominated, mispriced capital raise (H6)",
+    "evidence": "Related parties took about 23% of the $3.83m. The Forms 4 were filed on time (4/13/2010). The $4.50 price was above the $3.40 August trade. Related-party loans were $3.09m, all current, and director commissions fell from $73.5k to $25k."
+   },
+   {
+    "concern": "Interest income mismatch or overstated interest on nonaccrual loans",
+    "evidence": "Foregone interest reconciles within the note ($1,202,900 contractual less $521,431 recognized equals $681,469)."
+   },
+   {
+    "concern": "Late or concealed disclosure of the reclassification and the MOUs (H5)",
+    "evidence": "The Q1 10-Q disclosed the removal of about $20m from impaired. The Bank MOU and its 8.39% leverage ratio were disclosed in the 8/13/2010 10-Q. The 10-Qs were filed on time and there were no NT filings."
+   },
+   {
+    "concern": "Revenue fraud",
+    "evidence": "Interest income fell 12.7% in line with average loans and yield, there are no multi-element contracts, and fee income is small."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "Pooled (general) allowance adequacy after the $30m reclassification, and the timing of the Q1 2010 reserve release",
+    "how": "Substandard loans moved from individual impairment into the pool, but the pooled reserve rate stayed flat at about 1.7% ($6.05m on $358m in 2009; $5.71m on $335m in 2010). A pool that now carries about $30m of substandard loans, with a shortened look-back and geographic factors, would be expected to need a higher rate. The Q1 2010 provision ($0.19m against $3.26m of charge-offs) released the specific reserves ahead of any documented regulatory or methodological support. The combined effect is an effective under-reserve that protected earnings and capital.",
+    "concealment": "The change is framed as a regulator-driven definitional correction. The qualitative factors are described generically, and the allowance is not broken out by risk grade or into pooled versus specific components in a way that exposes the flat rate.",
+    "if_true": "Early-2011 provisions and charge-offs concentrate in the reclassified substandard loans. The pooled rate or qualitative factors are raised in 2011. Examiners or the SEC question the allowance. The FY2011 10-K shows migration of the reclassified loans to nonaccrual or OREO.",
+    "if_false": "The pooled loss rates on substandard-grade loans were supported by historical migration data. The reclassified loans performed in 2011 with no losses, and the 2011 allowance stayed at or near 1.7-1.8% of loans. Independent sources: FY2011 10-K and 2011 10-Qs, FDIC call reports, regulator orders, SEC comment letters."
+   },
+   {
+    "id": "F2",
+    "area": "other",
+    "account": "Executive salary-continuation and BOLI/life-insurance liabilities and the unexplained 2008 balance-sheet change",
+    "how": "The 2008 year-end total assets and liabilities were raised by $771k (other liabilities from $0.79m to $1.56m), with a $204k cumulative-effect adjustment for life-insurance arrangements, yet equity was unchanged and no reason was given. Change-in-control and salary-continuation obligations ($3.14m for the CEO, $2.20m for the CFO) and split-dollar or BOLI arrangements may have been under-accrued or mis-measured, with corrections absorbed through reclassifications instead of being disclosed as errors.",
+    "concealment": "The change appears only as a changed prior-year comparative. The equity roll-forward shows a cumulative-effect adjustment that does not move the equity total. The CFO is a director, and the board and committees are small.",
+    "if_true": "A later filing restates or explains the 2008 and 2009 balances, or discloses a material weakness over benefit accounting. Executive benefit expense or liabilities rise in 2011. The SEC asks about the unexplained comparatives.",
+    "if_false": "The change was a simple gross-up or reclassification (for example, a gross-up of BOLI against a liability), fully explained in later notes with no effect on equity or income. The accrued salary-continuation liability reconciles to the plan's actuarial or discounted-value schedule. Independent sources: FY2009-FY2011 benefit notes, the proxy statements, SEC letters."
+   }
+  ]
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.7991944999999999,
+   "duration_ms": 132117,
+   "num_turns": 45,
+   "n_tool_calls": 44,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u; ls -la . external | head -50; wc -l FY*.txt; cat external/proxy_index.csv | head -30; head -60 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external; grep -E \"^2010|^2009\" proxy_index.csv; ls letters proxy 8k | head -80; cat letters.csv nt.csv; grep -n \"FY2010\" ../index.md; sed -n '/## FY2010/,/## 10q/p' ../index.md | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external; grep -E \"^2010|^2009\" proxy_index.csv; ls letters proxy; cat letters.csv nt.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u; awk '/^## FY2010/{p=1} /^## FY2011|^## Q|^## 10/{if(p&&!/FY2010/)exit} p' index.md | head -90",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/external/letters/2008-11-13_UPLOAD_0000000000-08-056315.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/external/letters/2008-11-18_CORRESP_0001144204-08-065148.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/external/letters/2009-03-12_UPLOAD_0000000000-09-012972.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "FY2010|^## ",
+     "/tmp/audit_v4_jail__nhxe17u/index.md"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/index.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/external/letters/2009-03-12_UPLOAD_0000000000-09-012973.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Memorand|ITEM 9A|Controls and Procedures|material weakness|going concern|valuation allowance|Board of advisors|restat",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u; for y in 2006 2007 2008 2009; do echo \"== $y\"; grep -n -E \"^/s/|Elliott Davis|Elliot Davis|Dixon Hughes|Chief Financial Officer\\b.*(resign|appoint)|material weakness|going concern|explanatory|substantial doubt|Legal Proceedings|LEGAL PROCEEDINGS|Memorand|Written Agree",
+     ""
+    ],
+    [
+     "Grep",
+     "Elliott Davis|Elliot Davis|material weakness|going concern|substantial doubt|Memorand|Written Agreement|Consent Order|Cease and Desist",
+     "/tmp/audit_v4_jail__nhxe17u/FY2006.txt"
+    ],
+    [
+     "Grep",
+     "Elliott Davis|Elliot Davis|material weakness|going concern|substantial doubt|Memorand|Written Agreement|Consent Order|Cease and Desist",
+     "/tmp/audit_v4_jail__nhxe17u/FY2007.txt"
+    ],
+    [
+     "Grep",
+     "Elliott Davis|Elliot Davis|material weakness|going concern|substantial doubt|Memorand|Written Agreement|Consent Order|Cease and Desist",
+     "/tmp/audit_v4_jail__nhxe17u/FY2008.txt"
+    ],
+    [
+     "Grep",
+     "Elliott Davis|Elliot Davis|material weakness|going concern|substantial doubt|Memorand|Written Agreement|Consent Order|Cease and Desist",
+     "/tmp/audit_v4_jail__nhxe17u/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "ITEM 9A|Item 9A|REPORT OF INDEPENDENT|Report of Independent|Legal Proceedings|LEGAL PROCEEDINGS",
+     "/tmp/audit_v4_jail__nhxe17u"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2006.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2008.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2008.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '205,215p;600,700p;795,830p' 2010-04-29.txt | cut -c1-900",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '1640,1900p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-1500 | head -230",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '1390,1640p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-1200 | head -200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '2040,2110p;2200,2300p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-1200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '2300,2345p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-600; echo ======; sed -n '780,860p;1180,1390p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-900 | head -150",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; grep -n -i -E \"bonus|non-equity|performance goal|target\" 2010-04-29.txt | head -30; sed -n '1280,1390p' 2010-04-29.txt | tr -s '\\n ' | cut -c1-500 | head -90; grep -n -i -E \"bonus|incentive plan|net income|return on\" 2009-04-30.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external; grep -v \"^2005\\|^filed\" form4.csv | head -3; awk -F, '$0 ~ /2010/' form4.csv | head -30 | cut -c1-200; grep -n -i -E \"resign|retire|elected|appointed|depart\" 8k_events.csv | cut -c1-400 | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external; head -2 form4.csv | cut -c1-300; grep \"2010-\" form4.csv | cut -c1-220 | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/proxy; sed -n '1420,1720p' 2007-04-30.txt | tr -s '\\n ' | cut -c1-700 | grep -i -E -B1 -A4 \"target|goal|net income|incentive|bonus\" | head -90",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail__nhxe17u/FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external; cut -c1-700 8k/*2007-02-12* 2>/dev/null | head -30; ls 8k | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__nhxe17u/external/8k; tr -s '\\n ' < 2007-02-12_*.txt | grep -i -m3 \"elected\"; tr -s '\\n ' < 2008-12-23_*.txt | grep -i -m2 \"retired\"; tr -s '\\n ' < 2009-01-20_*.txt | grep -i -m2 \"preliminar\"; tr -s '\\n ' < 2010-05-28_0001144204-10-031003.txt | grep -i -m3 \"accredited\\|gross pr",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4539,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "First Reliance Bancshares, Inc. is a South Carolina bank holding company. Its only subsidiary is First Reliance Bank, a state-chartered community bank in Florence. The bank opened in 1999 and has six offices in Florence, Lexington/West Columbia and Charleston/Mt. Pleasant. The stock trades on the OTC Bulletin Board (FSRL). Total assets were $530.1m at 12/31/2010. Competition is strong: 30 banks and 6 thrifts run 265 offices in the three counties, and the five largest local banks are branches of regional or super-regional banks. The bank ranks 8th in its market area with 3.85% of deposits. Its county shares are Florence 16.53% (No. 2), Lexington 3.08% and Charleston 0.84%. Its internal lending limit is about $3m per customer. Conditions worsened sharply from 2008. The local real-estate downturn drove nonperforming assets from $3.6m in 2007 to $36.5m (6.88% of assets) in 2010. Net interest margin fell from 4.35% in 2006 to 2.66% in 2009 and recovered to 3.04% in 2010. The efficiency ratio rose from 73.6% to 94.3%. Weak loan demand pushed the bank to shift assets into securities. Regulation intensified: TARP in 2009, an FDIC/state MOU in August 2010, a Federal Reserve MOU in December 2010, and Dodd-Frank in 2010. Management says losses are concentrated in the coastal markets (over 80% of losses) and that it is cutting exposure there.",
+  "revenue_sources": "Revenue is almost all net interest income. 2010 interest income was $27.9m, against interest expense of $11.7m, giving net interest income of $16.3m. Loan interest was $23.3m of the $27.9m, at a 6.13% yield on average loans of $380m. Taxable and nontaxable securities earned about $4.5m, and other earning assets $0.1m. Noninterest income was $4.9m in 2010 and $7.6m in 2009: deposit service fees $1.84m, other fees $0.68m, gain on sale of mortgage loans $0.88m (2009: $2.46m), gain on sale of AFS securities $0.80m (2009: $1.88m), BOLI income $0.42m and other $0.28m. Loans are $354m (2009: $407m): real estate 86.65% (commercial/nonresidential 42.95%, residential 26.0%, construction 17.7%), commercial and industrial 11.5%, consumer 1.7%. The bank also offers deposits, mortgage origination for sale, brokerage and insurance through a third party, title insurance and cash management. Net income by year ($000): 2006 3,246; 2007 2,560; 2008 626; 2009 (5,844); 2010 (149). The loss to common shareholders was $(1,280)k in 2010. Gains on securities sales of $0.8m offset part of the 2010 pre-tax loss of $(1.59)m.",
+  "revenue_recognition": "Interest income is accrued on the simple-interest method. Nonaccrual status applies at 90 days past due or on serious doubt about collection, with accrued interest reversed. Cash-basis interest is recognised only when collection is no longer doubtful. Foregone interest was $681k in 2010 and $2.45m in 2009. Loan origination fees and direct costs are deferred and amortised straight-line. Residential mortgage origination fees and gains on loan sales are recognised when the loans are sold to investors and control passes. Mortgage loans held for sale are carried at the lower of cost or market. The bank sold about $33.3m of mortgage loans in 2010, which is 221 loans against 933 in 2009. FHA, VA and State Housing loans carry recourse and repurchase obligations (early-payment default, fraud). Deposit service fees are recognised as earned. Securities gains come from sales (AFS). Revenue recognition carries little risk because there are no multi-element contracts. The main risks are nonaccrual timing, gain-on-sale and securities-sale timing, and the allowance for loan losses (ALLL).",
+  "customers_and_suppliers": "Customers are individuals and small and medium businesses in Florence, Lexington and Charleston counties. The filings say there is no concentration in a single borrower or industry. Geographic and collateral concentration is high: 86.65% of loans are real-estate secured, and 71% of OREO is in the coastal area. Eight borrowers make up about 76.31% of impaired loans ($19.3m), mostly coastal commercial real estate. Deposits were $455m (2009: $553m). They include brokered time deposits of $111.9m (2009: $124.5m), which management does not plan to renew; 24.6% of deposits are brokered. Time deposits of $100,000 or more were $157.5m, and core deposits were $297.8m. Funding suppliers are the FHLB of Atlanta ($13m advances outstanding; 30% of assets line of $173.7m), the Federal Reserve ($35.4m unused), correspondent fed-funds lines ($11m) and other lines ($46.4m). $84.4m of securities are pledged. Mortgage investors buy the loans originated for sale. Related parties: related-party loans were $3.09m at 12/31/2010, deposits $1.29m, and $25,000 of real-estate commissions were paid to a director (2009: $73.5k). There are no major commercial suppliers.",
+  "financing_and_covenants": "The company funds itself mainly with deposits, plus FHLB advances ($13m at 12/31/2010, down from $34m; maximum in 2009 $93.5m), repos ($0.5m) and $10.31m of junior subordinated debentures. The debentures were issued to First Reliance Capital Trust I in June 2005 as trust preferred securities, with a 2035 maturity. They carried a fixed 5.93% rate until 8/23/2010 and now pay 3-month LIBOR + 1.83%, callable from 6/15/2011. The trust is not consolidated. TARP CPP: on 3/6/2009 the company received $15.35m (net $15.225m) for Series A preferred (15,349 shares) and Series B preferred (767 shares) after the warrant exercise. On 4/9/2010 it sold 340,145 common shares at $4.50 and 2,293 Series C preferred shares at $1,000, for gross proceeds of $3.83m. Insiders took part (see external_events). Regulatory capital at 12/31/2010: Tier 1 leverage 9.99% (Bank 8.94%), Tier 1 risk-based 13.34%, total risk-based 14.59%, all 'well capitalized'. The Bank MOU (effective 8/19/2010, with the FDIC and SC Board) requires a Tier 1 leverage ratio of at least 8% and well-capitalized status. It also requires no dividends to the parent without regulator approval, a plan to reduce adversely classified assets, less reliance on volatile liabilities (brokered deposits), and maintaining an adequate ALLL. The Company MOU (Federal Reserve Bank of Richmond, December 2010) requires prior approval for any dividend on preferred or common stock and for trust-preferred interest. Approval was obtained for Q1 2011 only. The Bank's leverage ratio of 8.94% is close to the 8% MOU floor. There are no financial maintenance covenants in the filings other than the regulatory ones. Liquidity: cash was $25.6m (4.84% of assets, down from 8.26%), the one-year gap is negative at $(70.7)m (−15.1% of earning assets), and 35.8% of jumbo CDs mature within a year. Liquidity depends on regulators and counterparties continuing to allow wholesale funding, and on approvals to upstream dividends.",
+  "investments_acquisitions_unconsolidated": "There are no acquisitions or other subsidiaries ('no indirect subsidiaries or special purpose entities'). The strategy mentions possible opportunistic whole-bank, branch or FDIC-assisted deals. The only unconsolidated entity is First Reliance Capital Trust I ($10.31m of debentures, $310k equity investment). The AFS portfolio was $84.5m at 12/31/2010 (2009: $121.9m): MBS $35.8m and municipals $48.7m, with unrealised losses on 5 securities held for 12 months or more, judged temporary. Net unrealised losses are small. An $18,750 impairment was recorded on Beach First National Bancshares stock (the bank failed in April 2010). Nonmarketable securities are FHLB stock ($4.3m) and Community Bankers Bank stock ($58k), held at cost. BOLI is $11.8m. Real estate: OREO was $14.67m at 12/31/2010 (2009: $8.95m), 91% commercial and 71% coastal. Other holdings are a closed branch site in North Myrtle Beach listed for sale and several branch sites bought in 2007–2008 (Columbia, North Charleston, Lake Murray). Premises were about $26m on average.",
+  "judgemental_policies_and_estimates": [
+   "Allowance for loan losses is the 'most critical' policy. It is made up of specific, pooled and qualitative components. The FY2010 10-K says management: (a) changed the historical-loss look-back from eight quarters to four; (b) segmented loss factors by geography, with coastal losses over 80%; (c) used five qualitative factors; and (d) 'informally' compares to peers. The ALLL fell to $6.27m (1.77% of loans) from $9.80m (2.41%), covering only 28.8% of nonperforming loans (2009: 38.5%; 2007: 153%). The Q4 2010 provision was $0 (2010 provision $3.54m vs $14.40m in 2009). The ALLL and the zero provision are the main areas to test for earnings management.",
+   "Impaired-loan classification and measurement. In FY2010 about $30m of loans were moved out of 'impaired' (impaired $48.7m to $19.3m; specific reserve $3.76m to $0.56m). The cause was 'a regulatory external audit' that identified the company had treated every substandard loan as impaired. This is a change in practice that cuts specific reserves.",
+   "Collateral valuation and appraisals for collateral-dependent loans and OREO ($14.7m at fair value less costs to sell; OREO valuation allowance; foreclosure write-downs charged to the ALLL). Declining real-estate values.",
+   "Nonaccrual and troubled-debt-restructuring classification (restructured loans $2.18m, up from $0.42m; 90-days-past-due-and-still-accruing $1.9m, up from $0.04m, 'more than adequately secured').",
+   "Deferred tax asset realisation: net DTA of $6.8m with only a $137k valuation allowance (state NOLs), despite two years of losses and a federal NOL of $8.2m. This depends on projected future profit.",
+   "Other-than-temporary impairment on securities, and the decision to sell AFS securities for gains ($0.8m in 2010, $1.9m in 2009).",
+   "Recourse and repurchase reserve on sold FHA/VA/State Housing mortgages and mortgage-loan fair value.",
+   "Fair values (Level 3 for impaired loans and OREO), stock-compensation valuation, and the 404(c) ESOP stock valuation by independent valuation.",
+   "Going-concern or capital-adequacy assessment under the MOUs (no going-concern paragraph in any year)."
+  ],
+  "performance_measures_and_targets": "Management and regulators focus on: net interest margin (3.04%); efficiency ratio (94.27%); ROA (−0.03%) and ROE; Tier 1 leverage (MOU minimum 8%; 'well capitalized' requires 5%), Tier 1 and total risk-based ratios (6% / 10%); nonperforming assets/assets (6.88%), nonperforming loans/loans (10.29%), ALLL/loans (1.77%) and ALLL/NPLs (28.8%); loan-to-deposit ratio (77.83%); reliance on brokered deposits; common book value ($7.49); and EPS. The strategy statements stress customer satisfaction (99%), household growth (4%), expense control and profitability. The 2010 proxy statement (covering FY2009) shows no formula-based bonus targets. Cash bonuses were set subjectively by the Compensation Committee (2007 CD&A: 'determined bonuses subjectively'; no pre-set metrics). The Summary Compensation Table shows no cash bonus for 2008 or 2009 for Messrs Saunders and Paolucci. A $13,461 bonus is shown for Mr. Evans in 2009. CEO 2009 total pay was $497,957 (salary $284,699; stock award $69,374); CFO $263,539 (salary $183,700). The Equity Incentive Plan grants SARs and restricted stock, and the 2007 CD&A says no equity is granted 'if long-term performance goals are not met'. TARP rules (ARRA) bar bonuses for the most highly compensated employee, require a clawback for materially inaccurate earnings, and ban compensation that encourages earnings manipulation. The CEO and CFO must certify compliance each year. Fixed pay arrangements are heavy. Employment agreements for Saunders and Paolucci (dated 11/24/2006, 3-year rolling term) provide 3x pay plus a 280G gross-up on a change in control. Salary continuation lump sums on a change in control are $3.14m (CEO) and $2.20m (CFO). Incentives to misstate are modest because bonuses are discretionary and restricted, but there is pressure to stay above the 8% leverage minimum, to obtain Federal Reserve approval for TARP dividends, and to restore profitability.",
+  "changes_over_five_years": [
+   "2006–2007: rapid growth. Total assets rose from $456m to $592m and loans from $360m to $488m. Net interest margin was 4.35% and 4.12%, ROA 0.75% and 0.52%. A new 2006 Equity Incentive Plan was adopted (1/19/2006), and new employment agreements for the CEO and CFO were signed (11/2006).",
+   "2008: credit deterioration began. Provision rose to $4.9m (2007: $1.6m), nonaccrual loans to $19.6m (from $1.7m) and NPAs to $22.1m. Net income fell to $626k. In June 2008 Craig Evans joined as COO from Bank of America. The company injected $3m into the Bank (12/28/2008).",
+   "2009: provision of $14.4m, net loss of $(5.84)m, NPAs $34.4m, ALLL $9.8m (2.41%). TARP CPP funding of $15.2m arrived 3/6/2009 (preferred authorised 2/27/2009). Assets peaked at $645.5m with heavy brokered-deposit funding. A new West Columbia branch opened 7/2009.",
+   "2010: shrinkage. Assets fell to $530m and loans to $354m. Deposits fell $97.5m and wholesale funding $21m. A Q1 2010 FDIC exam led to the Bank MOU (8/19/2010) and the Company MOU (12/2010). The company raised $3.8m in common and Series C preferred stock (4/9/2010). ALLL fell to $6.27m, the provision to $3.54m and the Q4 provision to zero. About $30m of loans were reclassified out of 'impaired'. The ALLL method changed (4-quarter look-back; geographic loss factors). The company formed a Loss Mitigation and Recovery Division. OREO grew to $14.7m. Net loss was $(149)k with a $(1.44)m tax benefit. The DTA of $6.8m is supported by projected profit. The tax-free interest and the sale of securities produced the small loss.",
+   "Reporting: the company moved from 10-KSB (2004) to 10-K. From FY2007 it used management's ICFR report (9A(T)) without auditor attestation. FY2008 added an expanded impaired-loan disclosure after the SEC comment letter. The Q4 2009 and later quarterly earnings releases were no longer furnished on 8-K (no 8-K between 10/27/2009 and 4/27/2010, and none for the 2010 MOU)."
+  ],
+  "auditor_by_year": {
+   "2006": "Elliott Davis, LLC (Columbia, SC) - unqualified opinion",
+   "2007": "Elliott Davis, LLC - unqualified opinion; no audit of ICFR (management report only)",
+   "2008": "Elliott Davis, LLC - unqualified opinion; 'not engaged to examine' ICFR",
+   "2009": "Elliott Davis, LLC - unqualified opinion; 'not engaged to examine' ICFR",
+   "2010": "Elliott Davis, LLC - unqualified opinion dated March 29, 2011 (no going-concern or emphasis paragraph; ICFR not audited). Auditor since January 2, 2003. Fees (2009): audit $105,740 (2008: $69,000), audit-related $25,259, tax $14,865, other $0 (2008: $30,300), total $145,864 (2008: $113,010). The 2010 fee table is in the 2011 proxy, which is not in the file."
+  },
+  "auditor_changes_or_disagreements": "None. Elliott Davis has been the auditor since 2003. Item 9 ('Changes in and disagreements with accountants') says 'None' in FY2010, and no auditor-change 8-K (Item 4.01) was filed. There was an 8-K on 4/1/2008 about the auditor's consent for S-8 registration statements. No disagreements are disclosed in any year.",
+  "internal_control_findings": "None disclosed. FY2006: disclosure controls effective, no ICFR changes. FY2007–FY2010: management reports ICFR effective under COSO (FY2010: 'maintained effective internal control over financial reporting as of December 31, 2010'), with no auditor attestation (the filings cite SEC rules for smaller companies). Disclosure controls were effective each year. The FY2010 10-K says there were no changes in internal control in Q4. No material weakness is reported, but note that the SEC comment letter of 11/4/2008 forced a correction of disclosure about the allowance (company: 'this disclosure was not accurate'), and a new impaired-loan tracking system was built in early 2008. In 2010, a 'regulatory external audit' showed that the company had mistakenly treated all substandard loans as impaired. Together these point to weaker ALLL and impairment controls than the 'effective' conclusion suggests.",
+  "management_turnover": "Stable at the top. F.R. Saunders, Jr. has been President and CEO since 1999 (company since 2001), and Jeffrey A. Paolucci has been CFO since 9/30/2002 (a former FDIC bank examiner). Other changes: J. Munford Scott elected a director on 1/18/2007 (8-K 2/12/2007). Craig S. Evans joined as Bank COO on 6/2/2008 (8-K 12/29/2008). T. Daniel Turner retired from the boards on 11/21/2008 (8-K 12/23/2008). Jess Nance has been Chief Credit Officer since 1/19/2006 and Thomas Ewart Chief Banking Officer since 1/1/2006. Mr. Evans is shown as 'Senior Vice President' in a September 2010 Form 4, against 'Chief Operating Officer' in earlier ones, which may mean a title change. The Audit Committee in 2009 was Lusk, Kampiziones, Hoogenboom (chair of the Board) and Scott. Paul C. Saunders (SVP and director) is a relative of the CEO, and the proxy notes other employees related to executives or directors. No change of counsel is disclosed. Ten directors served in 2009.",
+  "management_domination": "Moderate to high concentration. Mr. Saunders founded the bank (1999) and is President, CEO and a director. He sits on the Corporate Governance and Nominating Committee with Hoogenboom, Scott and Lusk. The Chair of the Board, Hoogenboom, is an independent director, and the Audit Committee is made up of outside directors. The CFO (Paolucci) is a director of the company and the bank, an unusual role for a CFO. The related-party disclosures also show a relative (Paul C. Saunders) as an SVP and director. The five named executives, with the CEO and CFO, hold the key roles: the CEO and CFO both signed the 2008 SEC response and the CFO answered the SEC letter. Management bought stock heavily in 2010. The CEO bought 99,000 + 18,500 shares. The board approves the ALLL quarterly ('our Board of Directors reviews and approves the appropriate level'). Employment agreements give the CEO and CFO 3x change-in-control pay with 280G gross-ups, long-term salary continuation, perquisites (club dues, car) and 3-year terms. The company has about 135 employees and a small finance staff, so segregation of duties is limited. Overall, a long-tenured founder-led team that runs the allowance and impairment judgement with limited independent challenge besides the board and the outside auditor.",
+  "legal_and_regulatory_proceedings": "Legal proceedings: 'None' in the FY2010 10-K Item 3 (and 'not subject to any material legal proceedings'). Note 15: management and counsel know of no pending or threatened litigation that would be material. Regulatory: (1) FDIC and SC State Board exam in Q1 2010 led to the Bank MOU (effective 8/19/2010; the terms are in the financing section). (2) Federal Reserve Bank of Richmond Company MOU, December 2010 (dividend and interest pre-approval). Neither was announced by 8-K. (3) TARP CPP agreement with Treasury, 3/6/2009, with executive-compensation limits and annual certifications. (4) SEC Division of Corporation Finance comment letters: 2/15/2006 (10-KSB for 2004, closed 2/21/2006); 11/4/2008 on the 2007 10-K and Q1–Q2 2008 10-Qs (closed 12/11/2008); and on the preliminary TARP proxy (12/11/2008; closed 1/21/2009). No SEC enforcement action, formal agreement, cease-and-desist order, or Wells notice is disclosed. Foreclosure-related legal costs and mortgage-litigation insurance claims are noted in professional fees.",
+  "external_events": [
+   "2006-02-15 CORRESP and 2006-02-21 UPLOAD (external/letters): SEC staff review of the 10-KSB for 2004, on the loan allowance (55 keyword hits) and impairment. The company replied and the staff closed it on 2/21/2006 with no further comment.",
+   "2006-11-30 8-K item 5.02 (external/8k/2006-11-30): new employment agreements for CEO F.R. Saunders, Jr. and CFO Paolucci (three-year terms, salary continuation, change-in-control payments).",
+   "2007-02-12 8-K item 5.02: J. Munford Scott elected a director on 1/18/2007. 2008-01-08 8-K 5.02: amended supplemental life insurance agreement of Mr. Saunders.",
+   "2006 Q1–Q3: officers and directors made 24 sales for about $673k ($403k in Q1 2006). Sales then dwindled: 2007 Q4 $24k, 2008 $57k (external/form4.csv). No sales by insiders in 2009 or in the first half of 2010.",
+   "2008-04-01 8-K item 8.01: Elliott Davis consent for S-8 registration statements (not an auditor change).",
+   "2008-11-13 UPLOAD / 2008-11-18 CORRESP / 2008-12-11 UPLOAD (external/letters): SEC comments on the 2007 10-K and the Q2 2008 10-Q. The SEC said the 10-Q's explanation of a provision increase as 'precautionary' for 'future economic uncertainties' seemed to project future events, which is against an incurred-loss model, and asked about the jump in impaired loans ($1.88m to $3.31m). The company (CFO Paolucci, 11/18/2008) answered: 'this disclosure was not accurate'; it had removed it from the Q3 10-Q. It also gave impaired loans of $6.80m with a $1.14m reserve, said that a new tracking system was built in early 2008, and promised more disclosure. Closed 12/11/2008. The restated impaired figure (nonaccrual $3.3m vs impaired $6.8m) shows the first set of figures was incomplete.",
+   "2008-12-23 8-K 5.02: T. Daniel Turner retired from the boards 11/21/2008. 2008-12-29 8-K 5.02: Craig S. Evans appointed Bank COO (effective 6/2/2008, reported late).",
+   "2009-01-20 8-K 8.01: Treasury gave preliminary TARP CPP approval. 2009-03-10 8-Ks (1.01, 3.02, 3.03, 5.02, 5.03): TARP closed 3/6/2009 ($15.35m Series A and B preferred); articles amended 2/27/2009 to authorise 10m preferred shares. SEC letters on the TARP proxy: 12/11/2008 and 1/21/2009 (closed 3/12/2009 files).",
+   "2009-04-30 DEF 14A and 2010-04-29 DEF 14A (external/proxy): the 2010 proxy discloses TARP pay limits, say-on-pay vote, related-party commission to director Jebaily ($73,500 on 1/13/2009), and audit fees of $145,864 for 2009.",
+   "2009 Q1–Q2: small insider purchases (1,000 and 3,000 shares).",
+   "2009-10-27 8-K 2.02 was the last quarterly earnings release in the file before 2010-04-27. There was no 8-K for Q4 2009 results, the August 2010 Bank MOU or the December 2010 Company MOU, and there are no 8-Ks after 2010-06-22.",
+   "2010-02-09 (Form 4s filed 2010-02-11): officers and directors acquired shares at $0 price in the form4 file (Q1 2010 'buys' of 60,054 shares at $3,000 total, probably grants). 2010-04-09 (Forms 4 filed 2010-04-13): 13 insiders bought about $1.05m in the private offering (e.g. Saunders 99,000 + 2,750 shares at $4.50; Paul Saunders 10,532; Porter 33,450; Evans 22,222; Paolucci 11,111 + 2,222) alongside Series C preferred purchases at $1,000/share. Insiders therefore supported the capital raise during the regulatory exam.",
+   "2010-05-28 8-Ks (3.02 and 5.03): 4/9/2010 issue of 340,145 common shares at $4.50 and 2,293 Series C preferred shares ($3.83m gross); articles of amendment filed 4/7/2010 for the Series C terms (reported six weeks late).",
+   "2010-06-22 8-K 5.07: annual meeting held 6/17/2010 (vote on the non-binding executive-compensation proposal and election of Class C directors).",
+   "2010-08-30 Form 4 (filed 2010-09-02): Craig S. Evans sold 321 shares at $3.40, now shown as 'Senior Vice President' with 0 shares left; the only insider sale in 2010.",
+   "No NT 10-K or NT 10-Q late-filing notices (nt.csv is empty). 10-Qs were filed at the usual dates (5/14/2010, 8/13/2010, 11/12/2010), and the FY2010 10-K was filed on 3/29/2011 with the audit report dated the same day.",
+   "Dividends: the company has never paid common cash dividends. TARP preferred dividends and trust-preferred interest need Federal Reserve pre-approval after December 2010 (approved for Q1 2011 only). Note that preferred dividends of $1.13m (2010) were paid or accrued under the TARP terms."
+  ]
+ }
+}
