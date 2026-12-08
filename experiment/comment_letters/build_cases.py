@@ -1,7 +1,7 @@
 """Build test cases for predicting SEC staff comments on a Form 10-K.
 
 Usage: python build_cases.py <data_dir> <n_cases> [seed]
-Reads <data_dir>/first_round.json and letters.jsonl (from find_letters.py).
+Reads <data_dir>/first_round.json (from build_index.py).
 For each chosen letter, downloads the 10-K it reviews and the earnings press release that preceded it, and
 writes <data_dir>/cases/<SYMBOL>/{case.json, tenk.txt, press_release.txt, comments.txt}.
 """
@@ -49,7 +49,7 @@ def comment_section(text):
 def main(data_dir, n_cases, seed="20261208"):
     first = json.load(open(os.path.join(data_dir, "first_round.json")))
     pool = [x for x in first if x["date"] >= "2025-01-01" and 2 <= x["ncom"] <= 5
-            and not re.search("10-Q|8-K", x["re"]) and not FINANCIAL.search(x["sic"] or "")]
+            and not x["other_forms"] and not FINANCIAL.search(x["sic"] or "")]
     pool.sort(key=lambda x: (x["date"], x["symbol"]))
     random.Random(int(seed)).shuffle(pool)
     print("eligible letters:", len(pool))
