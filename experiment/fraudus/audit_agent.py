@@ -43,6 +43,12 @@ FIRST TRIAL: 10 PAIRS (written before any run of this arm)
     2. Cost, time, calls and tool calls per case.
     3. AUC of agent_audit and of single_5y, agent_5y and name_only on the same 20 cases, with pair-bootstrap
        intervals. Descriptive only: no reading of "ahead" or "behind" is made on 10 pairs.
+  CHANGE AFTER THE FIRST CASE (2026-12-08, version 2). In c004 (run with version 1) step S8 answered in one turn
+  without opening any report, so the instruction to read management's explanations was not followed. At the
+  user's request, S8 now must make at least one Grep or Read call (code check, one retry), and its prompt says so.
+  Nothing else changed; in particular the generic ratio table, which does not fit banks and insurers, is kept.
+  The next case run with version 2: the first fraud case of the 10 pairs, in id order, outside banking and
+  insurance (SIC 60-67), chosen so that the unsuitable ratio table does not hide the effect of the change.
   Whether to run the other 20 pairs is the user's decision after this trial. If it is run, the reading rule of
   pilot.py applies to the 30 pairs (agent_audit vs single_5y main, agent_audit vs agent_5y second).
 """
@@ -65,6 +71,8 @@ SEED = 20261208
 N_PAIRS = 10
 MAX_TESTS = 6
 MAX_FURTHER = 2
+VERSION = 2          # 1: c004 only. 2: S8 must read the reports (see the change note in the docstring)
+MUST_READ = {"S8"}   # steps whose answer is rejected if the model made no Grep or Read call
 
 FIELDS = ["revenue", "cost_of_sales", "gross_profit", "sga_expense", "operating_income", "net_income",
           "cash_flow_from_operations", "capital_expenditure", "accounts_receivable", "allowance_for_doubtful_accounts",
@@ -225,7 +233,9 @@ S8 = ("Step: overall evaluation (AS 2810.05-.09, .24-.28).\n"
       "each is specific and consistent with the figures. Consider the innocent explanations too (AS 2401.11): "
       "business deterioration, losses, an economic shock or risk-factor boilerplate are not evidence of fraud by "
       "themselves; numbers that move in ways the business explanation does not account for are. Then weigh what "
-      "points towards and what points against fraudulent misstatement of the fiscal-{t} statements.\n\n")
+      "points towards and what points against fraudulent misstatement of the fiscal-{t} statements. You must "
+      "search and read the reports with Grep or Read before answering; an answer given without reading them is "
+      "rejected.\n\n")
 
 
 def subset():
@@ -358,6 +368,10 @@ class Case:
                 why = f"call failed ({repr(ex)[:120]})"
             else:
                 why = check(step, js) if v.get("completed") else "the call did not complete"
+                if why is None and step in MUST_READ and not any(n in ("Read", "Grep") for n, _ in
+                                                                  dq.tool_calls(ev)):
+                    why = ("you answered without reading the reports; search and read management's explanations "
+                           "in the reports with Grep or Read before answering")
             rec.setdefault("calls", []).append({
                 "attempt": attempt, "cost_usd": v.get("cost_usd"), "duration_ms": v.get("duration_ms"),
                 "num_turns": v.get("num_turns"), "n_tool_calls": len(dq.tool_calls(ev)),
@@ -432,7 +446,7 @@ def run(ids=None, limit=None, workers=2):
         with open(f"{OUT}/steps/{c.id}.json", "w", encoding="utf-8") as fh:
             json.dump({"id": c.id, "steps": k.steps, "ratio_table": k.res.get("ratio_table")}, fh,
                       ensure_ascii=False, indent=1)
-        return {"id": c.id, "arm": ARM, "prob": pilot.prob(final), "parsed": final,
+        return {"id": c.id, "arm": ARM, "version": VERSION, "prob": pilot.prob(final), "parsed": final,
                 "steps_ok": {s["step"]: s["ok"] for s in k.steps}, "n_calls": len(calls),
                 "cost_usd": sum(x["cost_usd"] or 0 for x in calls),
                 "duration_ms_sum": sum(x["duration_ms"] or 0 for x in calls),
