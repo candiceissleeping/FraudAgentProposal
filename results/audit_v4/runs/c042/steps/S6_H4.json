@@ -1,0 +1,107 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17889480000000002,
+   "duration_ms": 22361,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "PC OEM|Carestream|reserved capacity|reserved-capacity",
+     "/tmp/audit_v4_jail_tbi9b3zl/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_tbi9b3zl/external; grep -n \"2012-12\\|2013\" events.md | head -40; ls 8k | grep 2012-12",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_tbi9b3zl/external; cat 8k/2012-12-07*.txt | head -60; grep -n -i \"license fee\\|licens\" ../FY2012.txt | head -30; grep -n -i \"PC \\|license\\|OEM\" 8k/2013-02-26*.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_tbi9b3zl; grep -n -i \"multi-million\\|subsequent event\\|confidential\\|10\\.[0-9]* .*license\\|license agreement\" FY2012.txt | head -20; grep -n -i \"multi-million\\|fee\" external/8k/2012-12-07*.txt | head; grep -n -i \"receiv\\|deferred\" FY2012.txt | sed -n 1,30p; ls external/10q | ta",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_tbi9b3zl; sed -n 1480,1520p FY2012.txt | cut -c1-200; sed -n 1888,1895p FY2012.txt | cut -c1-400; grep -n -i \"exhibit\\|10\\.[0-9]\\+ \" FY2012.txt | grep -i \"carestream\\|license\\|agreement\" | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48361,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the Business section of FY2012.txt, which describes the undisclosed PC OEM licence ('We intend to utilize the license fee to expand our production capacity') and the Carestream partnership.",
+   "Read the 7 Dec 2012 8-K (external/8k/2012-12-07) and checked what it says about the licence terms and the counterparty.",
+   "Read the 26 Feb 2013 results press release (external/8k/2013-02-26), which calls the agreement 'multi-million dollar'.",
+   "Checked the FY2012 cash flow statement (FY2012.txt) for an unusual receipt, a deferred-revenue movement or a non-cash credit. I recomputed that operating (-5,647K), investing (-942K) and financing (+12,372K) flows sum to the +5,784K cash change and tie to year-end cash of $13,000,372.",
+   "Checked FY2012.txt for subsequent events (Note 9 says 'None') and for the exhibit index. The index lists no PC OEM or Carestream agreement.",
+   "Compared quarterly figures in the notes (Q4 2012 revenue $2K, receivables 0, Q4 CFO -1,554K against about -1,300K to -1,500K in Q1 to Q3) for a Q4 receipt or revenue spike.",
+   "Read the revenue recognition policy in FY2012.txt: licence and up-front fees are recognised ratably over the term, and advance payments are deferred until shipment."
+  ],
+  "anomalies": [
+   {
+    "item": "A 'multi-million dollar' licence signed in Dec 2012, and the 10-K says the licence fee will fund capacity, yet deferred revenue and receivables are 0 and revenue is only $76K.",
+    "explained": "partly",
+    "why": "The cash flow reconciles and shows no unusual Q4 receipt, deferred-revenue change or receivable, which independently points to no fee being booked or received in 2012. Whether the fee is payable in 2013 is not stated anywhere in the filings, so the lack of a footprint rests largely on management's own wording."
+   },
+   {
+    "item": "The counterparty, the fee and the terms are confidential, and the agreement is not in the exhibit list.",
+    "explained": "no",
+    "why": "The 8-K and 10-K give no terms (fee amount, refundability, payment timing, exclusivity period). The confidentiality is management's own statement. No SEC comment letter or confidential-treatment request exists in the window to test it, so nothing independent shows whether omission of the terms is appropriate."
+   },
+   {
+    "item": "Q4 2012 net loss (-2,890K) is above the Q1 to Q3 run-rate (about -2,040K), and CFO-to-loss gap widened.",
+    "explained": "no",
+    "why": "Any link to the licence is unproven. The larger Q4 loss runs against income inflation, and there is no revenue, no other income and no offset to R&D visible in the figures. The cause (stock comp after the price spike, accruals, litigation costs) is not independently documented."
+   },
+   {
+    "item": "Q4 2012 share-price run-up and the strong press-release language (e.g. 'multi-million dollar') have no matching financial-statement effect.",
+    "explained": "partly",
+    "why": "The balance sheet, the cash flow and Form 4 trades (one 1,500-share sale) show no cash or revenue effect and no insider selling at the peak. The promotional framing remains management's own statement."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt (cash flow statement)",
+    "kind": "independent",
+    "detail": "Operating -5,646,617; investing -941,679; financing +12,372,005; cash 7,216,663 to 13,000,372. This reconciles with the balance sheet, shows no unusual receipt and no deferred-revenue movement in 2012 (the line is '—')."
+   },
+   {
+    "file": "external/8k/2012-12-07_0001185185-12-002734.txt",
+    "kind": "management",
+    "detail": "The company granted a 'limited exclusive license in the notebook market segment'. 'The terms of the agreement and name of the PC maker are confidential.'"
+   },
+   {
+    "file": "external/8k/2013-02-26 (press release)",
+    "kind": "management",
+    "detail": "'multi-million dollar preferred price and capacity license agreement'. The company plans to 'execute additional preferred price and capacity license agreements' in 2013."
+   },
+   {
+    "file": "FY2012.txt (Business section and Note 9)",
+    "kind": "management",
+    "detail": "'We intend to utilize the license fee to expand our production capacity.' Note 9 Subsequent Events: 'None.' Policy: licence and up-front fees are recognised ratably over the term."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No 10-K/A, NT 10-K, auditor change or SEC comment letter appears after the Dec 2012 8-K up to 2013-02-26. No form 4 trades suggest insider exploitation (one 1,500-share sale in Q4 2012)."
+   }
+  ],
+  "innocent_explanation": "The licence is a signed agreement whose fee, if any, is payable on later milestones or in 2013, so nothing was received or recognised in 2012. If any fee were received, ratable recognition over the term, or deferral, would apply, and it would show up in 2013 filings. The terms are kept confidential for commercial reasons, which is common for an OEM deal. The language 'multi-million dollar' refers to the expected value of the agreement, not cash collected."
+ }
+}

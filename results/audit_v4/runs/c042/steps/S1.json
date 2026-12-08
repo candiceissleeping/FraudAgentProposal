@@ -1,0 +1,189 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5847281999999999,
+   "duration_ms": 89649,
+   "num_turns": 23,
+   "n_tool_calls": 22,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; ls; wc -l *.txt; cat external/proxy_index.csv | head -30; head -80 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -A45 \"^## FY2012\" index.md | head -90; grep -n -A40 \"^## FY2011\" index.md | head -5",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -i \"legal proceedings\\|ITEM 7\\|Item 9A\\|ITEM 9\\.\\|Item 8\" FY2012.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_60a1l_5a/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; sed -n 1525,1760p FY2012.txt | cut -c1-1500; sed -n 1876,1893p FY2012.txt | cut -c1-1200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; sed -n 1591,1625p FY2012.txt | cut -c1-900; sed -n 1710,1750p FY2012.txt | cut -c1-700; sed -n 1888,1893p FY2012.txt|cut -c1-900; grep -n -i \"going concern\\|license fee\\|deferred revenue\\|concentrat\" FY2012.txt | cut -c1-250 | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; ls external/letters external/amend external/nt 2>/dev/null; cat external/letters.csv | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a/external; cat letters/2008-07-17*.txt | cut -c1-1500; echo ----; cat letters/2008-08-20*.txt | cut -c1-1200; echo ---; cat letters/2010-10-06*.txt letters/2010-10-25*.txt | cut -c1-1200; echo; ls 8k | grep -E \"2012-07-20|2012-12-20\"; ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; cut -c1-1500 external/8k/2012-07-20*.txt | head -40; for y in 2008 2009 2010 2011; do echo == $y; grep -n -i \"LLP\\b\" FY$y.txt | grep -i -E \"helin|malone|bailey|pmb|ernst|grant|whitley|ham, langston|weaver|/s/\" | head -5; grep -n -i \"going concern\" FY$y.txt | head -3; ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; cut -c1-1500 external/8k/2012-07-20*.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -i -E \"helin|malone|bailey|pmb|ernst|grant thornton|whitley|ham, langston|weaver\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-200 | head -30; grep -n -i \"going concern\\|substantial doubt\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-220 | he",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; for y in 2009 2010 2011; do echo == $y; grep -n -i \"going concern\\|substantial doubt\" FY$y.txt | cut -c1-200 | head -4; done; sed -n 3056,3130p FY2008.txt | cut -c1-300 | grep -v '^$' | head -50; grep -n -i \"effective\" FY2009.txt FY2010.txt FY2011.txt | grep -i \"contr",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -i -E \"^\\s*(Revenues?|Net loss|Total assets|Cash and cash equivalents)\\b\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-200 | head -30; grep -n -i -E \"Rambus|Philips|Targus|sale of.*TMOS|gain on sale\" FY2010.txt | cut -c1-300 | head -10",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -i \"going concern\\|substantial doubt\" FY2009.txt FY2010.txt FY2011.txt | cut -c1-200 | head -10; grep -n -i \"effective\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | grep -i \"control\" | cut -c1-260 | head -14; grep -n -i -E \"^(Revenues?|Net loss|Total assets|C",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; ls external/amend 2>&1 | head; grep -n -i -E \"Revenues? (increased|decreased|stayed|were)|Net loss (increased|decreased)|Cash and cash equivalents \\||working capital of|net proceeds|convertible\" FY2010.txt FY2011.txt | cut -c1-330 | head -24; grep -n -i \"2012-0\\|DEF 1",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; sed -n 1,400p external/proxy/2012-06-26*.txt | grep -n -i -E \"bonus|target|incentive|related|Raptor|Altar|Douglas\" | cut -c1-300 | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_60a1l_5a; grep -n -i -E \"bonus|target|performance goal|related part|audit fees\" external/proxy/2012-06-26.txt | cut -c1-300 | head -30; sed -n 1,2p index.md >/dev/null; grep -n -i \"2012\" FY2011.txt | grep -i -E \"revenues (decreased|increased)|net loss\" | cut -c1-250 | head -4",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Uni-Pixel, Inc. (UNXL, Nasdaq Capital Market since 10 Dec 2010; OTCBB before that) is a development-stage / 'production stage' thin-film company in The Woodlands, Texas. It develops Performance Engineered Film (PEF) for the flat-panel display, touch-screen and flexible-electronics markets. The FY2012 products are UniBoss roll-to-roll printed ITO-less projected-capacitive touch sensors (still at prototype stage) and Diamond Guard protective cover films (fingerprint-resistant and hard-coat). The 10-K says the industry 'is highly competitive'. ITO-based touch screens 'currently dominate the marketplace'. UniBoss competes with other emerging touch technologies, and the 10-K says 'we currently do not yet represent a significant competitive presence in our industry'. The company is a pre-revenue technology story. Its prospects depend on design wins with PC and OEM makers in the mobile and tablet boom. Competition shifted over the period. In FY2008-09 the company was developing TMOS (time-multiplexed optical shutter) color displays. After selling the TMOS patents to Rambus in May 2010, it moved to films (FPR and hard coat from 2010) and to UniBoss touch sensors in 2011-12.",
+  "revenue_sources": "Revenue is immaterial and has not been a driver. FY2008: $0. FY2009: $0. FY2010: $243,519, mostly thin-film product sales. FY2011: $195,237. FY2012: $76,154, mainly engineering services and some thin-film sales; the decrease was due to lower engineering-services revenue. Cost of revenue was $26,292 in 2012 and $46,985 in 2011. Planned revenue sources are licences, film sales (UniBoss, protective cover films, optical films) and funded engineering services. Operating costs far exceed revenue. FY2012 R&D was $5.11M, SG&A $3.96M and net loss $9.02M (FY2011 net loss $8.57M; FY2010 $3.82M after a $2.09M gain on the Rambus IP sale; FY2009 $5.37M; FY2008 $10.58M). The accumulated deficit was $71.3M at 31 Dec 2012. Non-revenue funding came from equity raises and, in 2010, a $2.25M sale of the TMOS IP.",
+  "revenue_recognition": "The four SAB 104 criteria apply: persuasive evidence of an arrangement, delivery or services rendered, fee fixed and determinable, collectability reasonably assured. The policy text says revenue is recognised 'over the period the service is performed or when the product is delivered, depending on shipping method'. Advance payments are deferred until shipment. Licence and up-front fees are recognised ratably over the agreement term. An 'undisclosed PC OEM' signed a 'preferred pricing and reserved capacity license agreement'. The company intends to use the licence fee to expand capacity, so licence-fee timing is a judgement area. The FY2012 cash flow shows a $(85,906) decrease in deferred revenue in the prior year. Earlier filings also mention development-contract revenue (FlexTech Alliance, Samsung JDA) and multiple-element arrangements. With revenue this small, there is little revenue-recognition pressure in FY2012, but the licence and ratable-deferral policy would matter if large licence fees appear.",
+  "customers_and_suppliers": "No customer concentration is reported, because revenue is tiny. Current partners named in the FY2012 10-K are Carestream Tollcoating (film manufacturing partner for Diamond Guard; agreement 12 Mar 2012) and an undisclosed PC OEM (licence and reserved-capacity agreement; 7 Dec 2012 8-K). Earlier partners were Samsung (JDA, Feb 2009), Targus (licence and supply, Jul 2009), Avery Dennison (Feb 2010), Rambus (TMOS IP buyer plus engineering services, 2010), Texas Instruments (MOU, Feb 2012) and SKYFIBER (May 2011). The 10-K says it uses contract manufacturers and toll coaters and has 'consolidated our vendors to a small group'. Item 7A warns that 'the slightest disruption in our supply chain' could hurt. Supplier dependence is high and R&D lab/prototype expense rose by about $1.09M in 2012 to $1.69M, and these costs are accrued on estimates because third-party invoices lag. Stockholder concentration: Kevin Douglas affiliates 7.5%, Merrill Lynch 8.8%, Columbus Capital 6.4%, Goldberg 6.2%, FMR 6.0%, Wellington 5.0%. Directors and officers as a group hold 15.6%.",
+  "financing_and_covenants": "There was no bank debt and no covenants at 31 Dec 2012. The company has financed itself with equity and convertible notes. A $12M Series B preferred round (Feb 2007) came from Raptor, Altar Rock and Tudor. Convertible notes ($2.325M in 2009 plus $775K in 2010) were repaid in 2010 ($2.06M). The Nov 2009 $2.1M convertible offering was placed through Fordham. A secured Guarantee and Collateral Agreement was dated 15 Mar 2010 (8-K 19 Mar 2010). A Dec 2010 underwritten public offering sold 3.45M shares at $5.00 (net $15.28M) and moved the stock to Nasdaq. In Aug 2012 the company sold shares at $5.25 in an offering with two selling stockholders (Craig-Hallum underwriter). FY2012 financing cash flow was $12.37M, including $12.27M net proceeds from 2,520,585 shares. Cash was about $13.0M and working capital $12.8M at year-end 2012, and management projects cash sustains operations 'through at least December 31, 2013'. FY2008 and FY2009 carried going-concern opinions (cash $2.0M at end-2008, $0.31M at end-2009). The going concern language is absent in FY2010 onward. It is a small, loss-making company that is dependent on capital markets, so the pressure is to keep the stock price and equity access up. There are no regulatory capital requirements. Nasdaq continued listing requirements apply. 3.30M warrants and options were outstanding at a $6.86 weighted average exercise price.",
+  "investments_acquisitions_unconsolidated": "No acquisitions or unconsolidated entities. The only subsidiary is the wholly owned Uni-Pixel Displays, Inc., and the company reports 'no off-balance sheet transactions'. In May 2008 it bought a block of patents from Philips for TMOS. In May 2010 it sold the TMOS patent portfolio to Rambus for $2.25M (carrying value $161,165 net; gain $2,088,835), with an engineering services agreement. Capital spending is on R&D and production equipment (investing outflow $0.94M in 2012, $1.51M in 2011). There are no significant investments in other entities.",
+  "judgemental_policies_and_estimates": [
+   "Stock-based compensation (Black-Scholes inputs, forfeiture estimate). It is the largest non-cash expense: about $2.5M option expense in 2012 and $4.0M in 2011. SG&A stock comp was $1.27M and R&D stock comp $1.21M in 2012. Equity issued to non-employees is also valued this way.",
+   "Accrual of third-party R&D and prototype contractor costs, estimated because invoices lag several months (lab expense rose to $1.69M in 2012).",
+   "Revenue recognition: licence and up-front fees ratable over the term, advance payments deferred until shipment, and engineering-service revenue over the service period.",
+   "Allocation of facility and labour costs between cost of sales and R&D.",
+   "Impairment and useful lives of R&D and production fixed assets, and of capitalised patents. Management states it does not believe fixed assets are impaired.",
+   "Valuation allowance on deferred tax assets (full allowance; Section 382 limits on NOLs).",
+   "Warrant and convertible note accounting (discounts and warrants issued to note holders, in 2009-2010).",
+   "Going-concern and liquidity assessment (a going-concern opinion in FY2008-09)."
+  ],
+  "performance_measures_and_targets": "Key measures are cash runway and liquidity, net loss and cash burn (cash used in operations $5.65M in 2012 and $4.39M in 2011), product milestones (UniBoss prototype and design wins; 'commercial UniBoss touch screens within six to twelve months'), the stock price and Nasdaq listing, and the number of partner agreements. There are no bank covenants. Executive pay is not tied to financial targets: the FY2012 10-K and 2012 proxy show no non-equity incentive plan compensation. Bonuses were token ($1,000 each in 2011 and $5,000 each in 2012; none in 2010). Pay is salary plus stock options. CEO Killion's salary is $250,000, with option expense of $419,241 in 2012 and $725,580 in 2011, totalling $686,241 in 2012. CFO Tomz's salary is $180,000, total $517,316. There are no employment agreements. Directors get equity only and no cash fees. Option grants vest by time (25% a year), not by performance. The pay structure creates little direct incentive to inflate reported results, but the equity-heavy pay gives an incentive to support the share price (also relevant to a possible equity raise).",
+  "changes_over_five_years": [
+   "2008: Killion promoted to CEO and Marren named Chairman (1 May 2008). CFO Tassone presented to investors. Robert Petcavich joined (Jan 2008). Ross Young joined the board (20 May 2008). The company bought the Philips patent block (May 2008). It had $2.0M cash and a going-concern paragraph.",
+   "2009: Raptor/Tudor board designees Broggi and Calaba resigned (3 Apr 2009). The company was nearly out of cash ($0.31M at year-end) and issued $2.1M-$2.3M convertible notes. Going-concern paragraph again. Samsung JDA, Targus licence and first film purchase orders.",
+   "2010: Pivot from TMOS displays to films. TMOS patents sold to Rambus for $2.25M (May 2010). CFO Tassone resigned (effective 14 May 2010; Tomz became principal financial officer and was named CFO on 1 Jul 2010). 1-for-15 reverse split, Nasdaq listing and $17.25M public offering (Dec 2010). First revenue ($243,519).",
+   "2011: Two independent directors, Patterson and LeVecchio (both CPAs/finance executives), joined the board (9 May 2011). COO Seong Shin joined (Sept 2011). Compensation and audit committee strengthened. A new Liolios IR program. Stock option expense peaked at about $4M.",
+   "2012: Revenue fell to $76K. R&D lab spend rose. Aug 2012 equity offering at $5.25 raised $12.3M net. Stock rose sharply in Q4 2012 (high $16.33 vs about $6.70 in Q3). Carestream manufacturing deal, TI MOU and PC OEM licence. CIT (Carclo) litigation began in Dec 2012. VP of global sales Berg appointed Feb 2013. A July 2012 8-K corrected the affiliate status of Raptor/Altar Rock holders."
+  ],
+  "auditor_by_year": {
+   "FY2008": "PMB Helin Donovan, LLP (formerly Helin, Donovan, Trubee & Wilkinson), unqualified opinion with a going-concern explanatory paragraph",
+   "FY2009": "PMB Helin Donovan, LLP, unqualified opinion with a going-concern explanatory paragraph",
+   "FY2010": "PMB Helin Donovan, LLP, unqualified opinion (no going-concern language found)",
+   "FY2011": "PMB Helin Donovan, LLP, unqualified opinion",
+   "FY2012": "PMB Helin Donovan, LLP (Houston, report dated 26 Feb 2013), unqualified opinion on 2012 and 2011 statements; no ICFR audit opinion because the company is a non-accelerated filer"
+  },
+  "auditor_changes_or_disagreements": "None. The same firm audited all five years. Item 9 reads 'None' in FY2012. No 8-K Item 4.01 appears in the events time line. Audit fees were small: $82,410 for 2012 versus $54,615 for 2011, plus tax fees of $7,275 and $5,450 (no audit-related or other fees). A small regional auditor and low fees point to limited audit capacity for a company with growing complexity (equity raise, stock comp).",
+  "internal_control_findings": "Management's reports on ICFR concluded 'effective' as of 31 Dec for FY2008, FY2009, FY2010 and FY2012 (FY2011 not separately read; FY2010 and later disclosure controls were also effective). Disclosure controls were concluded effective. No material weakness is disclosed in any year. The FY2012 report has no auditor attestation, which SEC rules permit for non-accelerated filers. One SEC finding: in July 2008 the SEC staff (comment letter 17 Jul 2008) reviewed the FY2007 10-KSB and found management had not included its assessment of ICFR (Item 308T). It asked for an amendment within 30 days, and the second letter (20 Aug 2008) asked how this affected the disclosure-controls conclusion, noting the annual report was 'materially deficient'. The company responded 11 Aug and 3 Sep 2008. The SEC closed the review on 8 Oct 2008. This is a past lapse in compliance rather than a current material weakness. Other control features: a small team (27 employees), CFO also acts as Secretary and principal accounting officer, and the Code of Ethics is an exhibit filed in 2006.",
+  "management_turnover": "CEO: Killion has been President since Sept 2004 and CEO since 1 May 2008, with no change. CFO: Tassone resigned effective 14 May 2010 (8-K 19 Mar 2010), succeeded by Jeffrey Tomz (VP Finance since 2005, CPA, ex-Isolagen CFO), and there has been no change since. Chairman: Marren since 1 May 2008. Directors: Young added 20 May 2008. Two Series B investor designees (Broggi, Calaba) resigned 3 Apr 2009 and were not replaced. Patterson and LeVecchio added 9 May 2011. Berkoff, Yankowski and Marren have served since March 2007. Officers: Petcavich joined Jan 2008, Shin (COO) Sept 2011. Berg (VP global sales) Feb 2013. No auditor or counsel change disclosed (counsel in the 2010 SEC correspondence: Jones Walker). Turnover is low apart from the 2010 CFO change.",
+  "management_domination": "Management is concentrated but not obviously dominated. Killion is CEO, President and a director, and the only management director. He owns 3.9% (399,334 shares including exercisable options) and the officers and directors as a group own 15.6%. The Chairman (Marren) is independent and separate from the CEO. All six non-employee directors are determined independent. The audit committee is Yankowski (chair), Patterson and LeVecchio, with Yankowski and LeVecchio designated financial experts, and Patterson is also a CPA. The compensation committee is Marren, Berkoff and Young. There are no employment agreements. Related-party disclosure: 'We are currently not a party to any such related party transactions'. The audit committee reviews any Item 404 matter. Risks: very small senior team (27 employees), long-tenured founders and officers who also hold options, a CFO with a combined CFO/Secretary role and thin accounting staff, and the board was largely appointed in 2007. This is not dominance by one person, but concentrated decision-making.",
+  "legal_and_regulatory_proceedings": "FY2012 10-K, Item 3: on or around 12 Dec 2012 the company was served with two suits by Conductive Inkjet Technology Ltd (CIT, a Carclo PLC subsidiary) in the UK Patent Courts (HC12E02467 and HC12F02468). They allege breach of contract, causing loss by unlawful means and breach of confidence, and claim that Uni-Pixel included CIT's confidential information in two PCT patent applications (relief sought: change of inventorship, return of materials, damages, fees). On 3 Jan 2013 the company filed an Acknowledgement of Service contesting UK jurisdiction (hearing set 13-15 Mar 2013). On 18 Jan 2013 it sued CIT in Montgomery County, Texas. CIT removed the case to federal court on 25 Jan 2013, and a motion to remand and a motion to dismiss are pending. The company calls the claims 'without merit', damages are unspecified and the impact is 'uncertain'. No accrual is recorded. The company issued a press release on 20 Dec 2012 denying the allegations. FY2008-09 and FY2010-11 10-Ks show no material proceedings. There is no SEC enforcement action, investigation or regulatory agreement disclosed. The only SEC matters are the 2008 ICFR comment letter and the 2010 S-1 comments. Bankruptcy history: predecessor Super Shops filed Chapter 11 in 1999 (plan approved 31 Jul 2000).",
+  "external_events": [
+   "2008-01-22 8-K: Petcavich hired as VP for Opcuity film development.",
+   "2008-05-05 8-K 5.02: Marren elected Chairman, Killion named CEO. 2008-05-20 8-K: Ross Young elected director (external/8k).",
+   "2008-05-06 8-K: Philips patent block acquisition agreement (TMOS).",
+   "2008-07-17 SEC comment letter (external/letters/2008-07-17_UPLOAD): no management ICFR report in the FY2007 10-KSB. Asked for an amendment within 30 days and a view on disclosure controls. 2008-08-11 company reply, 2008-08-20 SEC follow-up (is the 10-KSB 'materially deficient'; asked when it will amend), 2008-09-03 company reply, 2008-10-08 SEC closing letter.",
+   "2009-04-07 8-K 5.02: directors Broggi and Calaba (Series B investor designees) resigned effective 3 Apr 2009.",
+   "2009-11-10 8-K: $2.1M gross convertible debt offering (Fordham). 2009 going-concern paragraph in the audit report.",
+   "2009-02-02, 2009-07-29 8-Ks: Samsung JDA and Targus licence and supply agreements.",
+   "2010-03-19 8-K 1.01 and 5.02: Guarantee and Collateral Agreement (15 Mar 2010) and CFO Tassone resignation effective 14 May 2010. 2010-09-07 8-K 5.02: Tomz principal financial officer from 14 Mar 2010 and formally CFO from 1 Jul 2010.",
+   "2010-05-27 8-K: Rambus acquires TMOS IP portfolio ($2.25M).",
+   "2010-10-06 and 2010-10-25 SEC comment letters on Form S-1: confirm 1-for-15 reverse split before effectiveness, prospectus-cover offering information, and eligibility to incorporate by reference (the Form S-8 of 4 Jun 2010 was cited). Company responses on 2010-12-07 (two CORRESP letters). These are routine registration-statement comments, with no accounting questions.",
+   "2010-12-10 and 2010-12-21 8-Ks: Pricing of the 3,000,000-share public offering at $5.00, plus 450,000 over-allotment shares (MDB Capital underwriter). Nasdaq listing 10 Dec 2010.",
+   "2011-05-09 8-K 5.02: Patterson and LeVecchio elected independent directors. 2011-09-08 8-K 5.02: Shin offer letter (COO).",
+   "2011-06-28 and 2012-06-26 DEF 14A: annual meetings 2011-08-16 and 2012-08-15; 2011 Stock Incentive Plan approved.",
+   "2012-07-20 8-K 8.01: corrects reporting of securities held by the Raptor and Altar Rock funds and their treatment as affiliates (affiliate status ended after designees resigned 3 Apr 2009).",
+   "2012-07-31, 2012-08-09 and 2012-08-14 8-Ks: public offering of 3,000,000 shares by the company and two selling stockholders (Altar Rock and Raptor liquidating trusts), priced at $5.25 with Craig-Hallum as underwriter. The underwriter exercised its option in part or in full. Net proceeds $12.27M for 2,520,585 company shares.",
+   "2012-12-07 8-K: partnership with a PC manufacturer (undisclosed PC OEM). 2012-12-20 8-K: company denies the UK suit by CIT/Carclo.",
+   "2013-02-19 8-K: Berg hired as VP of global sales. 2013-02-26 8-K: FY2012 results press release. No 10-K/A, no NT 10-K late-filing notices, and no auditor change appear. All 10-Qs appear to have been filed on time.",
+   "Form 4 trades (external/form4_quarterly.csv): 2011Q2: two officer/director buys, 3,500 shares, $23,220; 2012Q3: one buy, 4,000 shares, $24,720; 2012Q4: one sale, 1,500 shares, $10,275 (about the time the stock reached $16.33). Insider trading is negligible and not suspicious.",
+   "Dividends: none ever paid and none planned."
+  ]
+ }
+}

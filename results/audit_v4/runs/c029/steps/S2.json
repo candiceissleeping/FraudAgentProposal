@@ -1,0 +1,68 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.06197,
+   "duration_ms": 20321,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 20147,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Net claims and claim expense reserves / net premiums earned",
+    "expected": "High and volatile, well above 1x. Peaks at the end of 1998-1999 (Nobel reserve strengthening, nine 1999 catastrophe events). Falls in 2000 as premiums grow and claims are paid. Rises in 2001 with the WTC loss, but net premiums earned also grew about 24% (to $333m), so the ratio should be roughly flat to modestly up. Gross reserves (about $573m) should be well above the net ($355m).",
+    "reason": "Property catastrophe reserves are lumpy. They are driven by event timing and long reporting lags and are not proportional to premiums. A rising ratio in a year without a large event, or a falling ratio while premiums and risk grow, would be a warning sign of under-reserving."
+   },
+   {
+    "relationship": "Prior-year reserve development (favourable or adverse) as % of opening reserves and of pre-tax income",
+    "expected": "Small relative to reserves (low single digits, within about +/-5-10% of opening reserves) and mixed in sign. Adverse in 1998-1999 (Nobel, 1999 events), small in 2000, modest adverse or neutral in 2001. The notes already show +$34.6m, -$8.4m and +$16.0m, so no steady one-way trend is expected.",
+    "reason": "For a short-tail but slow-reporting catastrophe book, estimates for large events settle within a few years, so development should be noisy rather than systematically favourable. Consistent favourable releases that lift earnings to hit EPS/ROE targets would be unusual and would need explanation. Large adverse development after a year of apparent redundancy would suggest the earlier estimates were light."
+   },
+   {
+    "relationship": "Loss ratio (net claims / net premiums earned) and combined ratio",
+    "expected": "Loss ratio about 25-35% in benign years (1997, 2000) and about 35% in 1999. It is elevated in 1998 (Nobel charge) and about 45% in 2001 (WTC). The combined ratio should be about 55-70% in 1997-2000, with 1999 near 63%, 2000 near 69% and 2001 near 70%. Expense and acquisition ratios should be fairly stable and rise slightly with growth in primary and specialty business.",
+    "reason": "Catastrophe reinsurers carry low expense ratios and their results swing with event frequency. A 2001 combined ratio of only about 70% in a year with a $30bn industry loss is plausible only because of higher prices and limited exposure to WTC. Combined ratios that look too steady across loss years, or a WTC loss that looks too small compared with the 8-K estimates, would point to a problem."
+   },
+   {
+    "relationship": "Net investment income as a share of pre-tax income, and investment yield",
+    "expected": "Net investment income of $50-75m a year. It is a significant but non-dominant share (about 25-50%) of pre-tax income, higher in loss years (1998, 1999) and lower in 2000-2001 when underwriting profit is strong. Yield should be about 5-6% on a short-duration, AA portfolio. In 2001 income should rise less than assets, because $874m of cash from the late-2001 raises was not yet invested.",
+    "reason": "Investment income comes from float on a fixed-income portfolio and moves with asset growth and interest rates, not with catastrophes. Because loss payments are lumpy, investment income is the stable base of earnings."
+   },
+   {
+    "relationship": "Realised gains as a share of pre-tax income",
+    "expected": "Small and variable, about 0-15% of pre-tax income. Positive in most years, and $18.1m in 2001 is about 10% of net income. A lower or negative value is possible in a year with write-downs or rate changes.",
+    "reason": "Management reports 'operating income' excluding realised gains, so there is an incentive to keep gains out of the focus measure. If gains are large or timed to fill earnings gaps in weaker years (1998-1999), that would indicate earnings management. Gains rising in years when underwriting disappoints would be a red flag."
+   },
+   {
+    "relationship": "Gross and net premiums written and earned growth vs. rates and capacity",
+    "expected": "Gross premiums written grow every year: $351m (1999), $433m (2000), $501m (2001), up about 15-25% a year. Net earned premium grows faster than written in 2001 as unearned premium is released and retrocession costs rise. Premiums stay concentrated in property catastrophe (about 75%), with fast growth in specialty and primary, and in reinstatement premiums (which rise with losses). The four largest brokers should account for about 80% of premium.",
+    "reason": "Prices rose after 1999 and again after 9/11 while capacity shrank, so growth in 2000-2001 is plausible. Premium growth in 1997-1998, when prices were soft, should be flat or lower. Premium growth well beyond market conditions, or growth in the reinstatement premium and estimated premium components that outpaces losses, would raise questions about estimates."
+   },
+   {
+    "relationship": "Reinsurance recoverables / gross reserves, and the allowance",
+    "expected": "Recoverables about 30-40% of gross reserves ($217.6m against $572.9m in 2001) with a small allowance (about 3-4%). The ratio rises after major events (1999, 2001) and falls when claims are collected. Retrocession cost per unit of cover should rise in 2001.",
+    "reason": "Recoverables come from retrocessionaires on large events, so they spike with those events. They should track gross-to-net reserve differences. Rising recoverables without a corresponding event, or a falling allowance as the balance rises, would indicate overstated net reserves."
+   },
+   {
+    "relationship": "Net income, operating ROE and book value per share vs. cumulative cash flow and equity",
+    "expected": "Net income is volatile: $139m (1997), $75m (1998), $104m (1999), higher in 2000, and $164m (2001). Operating ROE falls from 25% (1997) to a low in 1998-1999 and recovers to about 18-21%. Equity rises in line with retained earnings less dividends and buybacks. In 2001 it rises sharply (from about $0.70bn to $1.23bn) because of the capital raises. Operating cash flow should be positive and track earnings plus reserve growth, because premiums are collected before claims are paid.",
+    "reason": "Cash flow from a growing reinsurer with increasing reserves usually exceeds earnings. A decline in operating cash flow while earnings and premiums rise would suggest uncollectible premiums, overstated recoverables or deferred acquisition cost problems. Compensation based on EPS and ROE gives a motive for upward pressure on earnings."
+   },
+   {
+    "relationship": "Deferred acquisition costs and acquisition expense ratio",
+    "expected": "Deferred acquisition costs rise roughly in line with unearned premium (about 10-15% of unearned premium), with the acquisition ratio stable at about 15-20% of net premiums earned. Expect no large write-offs in this profitable period.",
+    "reason": "Commissions and brokerage are paid as a fixed share of premium and deferred and amortised pro rata. A faster rise in deferred costs than in unearned premium, or a falling expense ratio in a year of high losses, would indicate overcapitalising costs."
+   }
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1292021,
+   "duration_ms": 18245,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)stock.based compensation|volatility|forfeiture",
+     "/tmp/audit_v4_jail_v2ghis9p/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_v2ghis9p/external; ls 10q | tail -8; grep -i -n \"2012-1\\|2013\" form4.csv | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_v2ghis9p/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)stock.based compensation|legal",
+     "/tmp/audit_v4_jail_v2ghis9p/external/8k"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48614,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the FY2012 stock-compensation note (FY2012.txt, lines ~1767-1823): option expense of about $2.5M, split $1.3M SG&A and $1.2M R&D, against $4.0M in 2011. It gives Black-Scholes inputs of 5-year life and volatility of 63.63% (2012) against 98.78% (2011). The forfeiture rate is shown as '—', and $2.7M of cost is unrecognised, to be expensed over 0.78 years.",
+   "Did a rough recomputation from the option tables (FY2012.txt). 2012 grants were 199,000 options at a fair value of $6.69, about $1.33M in total. 2011 grants were 1,458,334 at $6.94, about $10.1M in total, vesting over three years. Expense of about $2.5M in 2012 is the right order of magnitude. I did not do a full graded-vesting recomputation.",
+   "Checked grant dates and prices against Form 4 data (external/form4.csv). On 2012-11-27, eight officers and directors were granted 4,000 shares each at $7.13, which is 32,000 in total. On 2013-01-15 they were granted options at $16.35, after year-end. The Nov 2012 grants are too small to explain a Q4 catch-up of about $0.6-0.8M. The Jan 2013 grants fall outside FY2012.",
+   "Checked for a Q4 explanation in the FY2012 10-K and the 2013-02-26 results 8-K (external/8k). The search for stock-compensation or legal-cost wording in the 8-K returned nothing, and I found no stated reason for the Q4 step-up in net loss.",
+   "Looked for restatements, 10-K/As, NT 10-K notices and SEC comment letters on equity compensation (external/events.md, external/letters). There are none after 2008. The only SEC letters are on ICFR (2008) and the S-1 (2010). The 2013 10-Qs are not available, because the cut-off is 2013-02-26, so the 'later restated expense' test cannot be run."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 2012 net loss of $2.89M against about $2.04M in Q1-Q3, with an extra non-cash or accrual charge of about $0.6-0.8M",
+    "explained": "partly",
+    "why": "Form 4s show only small Nov 2012 grants of 32,000 at $7.13, and the Jan 2013 grants fall after year-end. CIT litigation costs and lab accruals are plausible but are not documented in the filings I read. The step-up increases the loss, which is the opposite of the usual income-inflation motive."
+   },
+   {
+    "item": "Volatility assumption fell from 98.78% to 63.63%, and the forfeiture rate is blank",
+    "explained": "partly",
+    "why": "Lower volatility reduces expense, but the 2012 grants were small (199,000 options, about $1.3M of fair value). The 2012 expense is mostly 2011 grants valued at the earlier higher volatility, so the effect on FY2012 is limited. There is no independent peer benchmark in the filings, and the SEC never questioned the inputs."
+   },
+   {
+    "item": "Total option expense fell from $4.0M to $2.5M",
+    "explained": "yes",
+    "why": "Grants fell from 1.46M to 0.2M options. The note shows $2.7M of unrecognised cost, so the numbers are internally consistent."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Stock-compensation note: $2.5M (2012) and $4.0M (2011); volatility 63.63% and 98.78%; 199,000 options granted at $6.69 fair value; forfeiture '—'; $2.7M unrecognised."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "2012-11-27 grants of 4,000 each to 8 insiders at $7.13. 2013-01-15 grants at $16.35. These match the market price path, with no sign of backdating or mis-dating."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No restatement, 10-K/A, NT 10-K, auditor change or SEC comment on stock compensation. An unqualified audit opinion was issued by PMB Helin Donovan."
+   }
+  ],
+  "innocent_explanation": "The 2012 expense is mostly the graded amortisation of the large 2011 grants. The Q4 increase most likely comes from year-end accrual true-ups, such as R&D and lab costs and CIT litigation fees, plus the small Nov 2012 grants. The lower volatility reflects a different historical window now that the stock trades on Nasdaq. This would be an estimate-driven change in the loss, not income inflation."
+ }
+}

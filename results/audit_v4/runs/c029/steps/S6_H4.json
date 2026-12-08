@@ -1,0 +1,118 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1516319,
+   "duration_ms": 24097,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "reinstatement premium|adjustment premium|risk transfer|finite",
+     "/tmp/audit_v4_jail_zp4xriny/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_zp4xriny; ls external external/10q | head -40; head -c 1500 external/letters.csv; wc -l external/form4.csv",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_zp4xriny/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "premiums? receivable|estimated premium|Premiums written include|retroactive",
+     "/tmp/audit_v4_jail_zp4xriny/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_zp4xriny/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_zp4xriny/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56344,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2001 MD&A passage on reinstatement and adjustment premiums (FY2001.txt ~2943-2951). It ties the $6.8m, $20.3m and $35.3m figures to the 1999 events and WTC, and it combines reinstatement and adjustment premiums into one number.",
+   "Read the FY2001 'Premiums and related expenses' note (FY2001.txt ~4546-4556). Premiums include estimates from cedants and insureds, and later differences are booked in the period they are determined. No quantified true-up of prior estimates is given.",
+   "Read the FY2001 reinsurance note on retroactive contracts (FY2001.txt ~4570-4576 and ~4827-4837). The only retroactive contract is a Stonington cession, where the company is the buyer of cover. Its deferred recovery fell from $13.9m to $8.4m. This is not assumed finite business that inflates revenue.",
+   "Searched FY2001.txt for 'finite' and 'risk transfer'. Finite appears only as a listed specialty line, with no separate amount, no risk-transfer discussion and no reserve split for specialty.",
+   "Checked the balance sheet line 'Reinsurance premiums receivable' (FY2001.txt 4253): $102.2m against $95.4m. Receivables did not grow with the specialty premium, so there is no sign of uncollected estimated premium.",
+   "Checked the program's indicators. Receivables grew 7.1% against revenue growth of 26%, and DSO fell from 100 to 85 days. Operating cash flow was above net income in every year.",
+   "Scanned external/ for independent scrutiny. letters.csv is empty (no SEC comment letters), nt.csv has no entries, there is no 10-K/A, and form4.csv has no trades. No SEC or AICPA query on finite re appears in the filings.",
+   "Compared the quarterly revenue pattern from the program. Q1 2001 was $113.0m and Q4 was $123.4m, which is 28.0% of the year against 30.0% in 2000, so Q4 is not out of line."
+  ],
+  "anomalies": [
+   {
+    "item": "Specialty GPW rose from $2.7m (1999) to $37.7m (2000) to $77.5m (2001), including finite lines, reported under one caption",
+    "explained": "partly",
+    "why": "Growth fits the market hardening, and receivables and cash flow show no sign of uncollected premium. But the only support is the company's own narrative. The filings give no risk-transfer analysis, no specialty reserve data and no independent confirmation, so the contracts' risk transfer cannot be tested."
+   },
+   {
+    "item": "Reinstatement and adjustment premiums rose from $6.8m (1999) to $20.3m (2000) to $35.3m (2001), although 1999 was the nine-event year",
+    "explained": "partly",
+    "why": "Management says premiums are booked on notification of a claim, so the 1999 events would feed 2000 through reporting lags. Total recoveries netted against premiums and claims ($255.3m in 1999, $52.0m in 2000, $160.4m in 2001) follow loss events, but this is also the company's own disclosure. The combined 'adjustment' caption means estimate true-ups cannot be separated out."
+   },
+   {
+    "item": "Quarterly revenue shape in 2001 (Q1 $113.0m, Q2 $100.8m, Q3 $103.7m, Q4 $123.4m) and the 2000 jump of 29%",
+    "explained": "partly",
+    "why": "Q4's share of revenue and net income is similar to 2000, and the 2000 jump in revenue sits alongside rising GPW (23%). Q1 and Q2 were not decomposed into reinstatement, joint-venture income and realised gains, so the Q1 peak remains unexplained."
+   },
+   {
+    "item": "Year-end receivables fall sharply from Q3 (42% in 2000, 33% in 2001), with no allowance for doubtful premiums shown",
+    "explained": "partly",
+    "why": "A low year-end balance is not a sign of inflated revenue. It is consistent with Jan-1 renewal timing and with cash collected exceeding earnings. The seasonal explanation is management's and was not verified from independent data."
+   },
+   {
+    "item": "No quantified true-up of prior-year premium estimates",
+    "explained": "no",
+    "why": "The 10-K gives no premium-estimate reconciliation, so the hypothesis's 'if false' test (small differences) cannot be run from these filings. It would need the 2002 10-K, which is outside the allowed sources."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: reinstatement and adjustment premiums $35.3m, $20.3m and $6.8m; 'we record reinstatement premiums after an insured notifies us of a claim'; the note says premiums 'include estimates' and differences are booked when determined."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Balance sheet: premiums receivable $102.2m (2000: $95.4m). The balance sheet must reconcile with the cash flow statement. Operating cash flow was $326.5m against net income of $165.8m. These show no sign of uncollected revenue."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "The retroactive reinsurance contract is a Stonington cession, with a deferred recovery of $8.4m (2000: $13.9m). It is not an assumed finite contract."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no insider trades, and no 10-K/A. There is no regulator or lender action on premium recognition or finite business."
+   },
+   {
+    "file": "FY2001.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Ernst & Young unqualified opinion dated January 23, 2002, with no explanatory paragraph. It offers weak comfort, since it is only a clean opinion on estimates."
+   }
+  ],
+  "innocent_explanation": "Rising prices and capacity shortages after 1999 and after 9/11 led to growth in premiums, including a small, newly built specialty book. Reinstatement premiums lag loss events, because they are recorded when claims are notified. The 1999 events were reported and reinstated mostly in 2000-01. Q1 revenue reflects the Jan-1 renewal cycle and lumpy joint-venture income and realised gains. Year-end receivables are low because renewal premiums are collected over the year."
+ }
+}

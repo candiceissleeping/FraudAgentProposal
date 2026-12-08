@@ -1,0 +1,246 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.6510041,
+   "duration_ms": 107814,
+   "num_turns": 36,
+   "n_tool_calls": 35,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; ls -la . external/*; cat external/proxy_index.csv; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n \"^## \" index.md | head -30; awk '/^## FY2001.txt/,/^## 10q|^## external/' index.md | head -150",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n \"^## \" index.md; cat external/form4.csv external/nt.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; sed -n 292,364p index.md; grep -n \"Item 9\\|ITEM 9\\|REPORT OF INDEPENDENT\\|Report of Independent\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"net income\\b.*million\\|operating income\\|september 11\\|return on\\|book value\\|net premiums earned\\|combined ratio\\|claims and claim expenses.*million\\|retrocession\\|statutory\\|minimum solvency\\|capital and surplus\" FY2001.txt | sed -n 1,90p",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; sed -n 3384,3560p FY2001.txt | grep -v \"^$\" | head -150",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"world trade center\" FY2001.txt | sed -n 1,40p; grep -n -i \"net claims\\|\\$.*million.*net.*world trade\\|gross.*World Trade\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"world trade\" external/8k/2001-10-03*.txt external/8k/2001-10-24*.txt | head -12",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/proxy/2001-04-05.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/proxy/2001-04-05.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/proxy/2001-04-05.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/proxy/2001-04-05.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/external/proxy/2001-04-05.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; for y in 1997 1998 1999 2000; do echo \"=== $y\"; grep -n -i \"^/s/ *ernst\\|ernst & young\\|Ernst &\\|KPMG\\|Arthur Andersen\\|Deloitte\\|PricewaterhouseCoopers\" FY$y.txt | head -8; done; for y in 1997 1998 1999 2000; do echo \"== $y\"; grep -n -A8 \"LEGAL PROCEEDINGS\" FY$y.txt ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"ernst\\|KPMG\\|Arthur Andersen\\|Deloitte\\|PricewaterhouseCoopers\\|Coopers & Lybrand\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | grep -v \"^.*Exhibit\" | head -40",
+     ""
+    ],
+    [
+     "Grep",
+     "LEGAL PROCEEDINGS|DISAGREEMENTS WITH ACCOUNTANTS",
+     "/tmp/audit_v4_jail_ynr1tmm4"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"Nobel\\|Stonington\" FY1998.txt | head -30; grep -n -i \"net income.*million\\|gross premiums written.*million\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; sed -n 2519,2580p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; grep -n -i \"chief financial officer\\|general counsel\\|Secretary\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -30; cat external/8k_events.csv | cut -c1-400 | sed -n 1,5p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; sed -n 1,40p external/8k/1999-01-11_0000899140-99-000022.txt | cut -c1-300; sed -n 20,60p external/8k/2001-02-20_0000899140-01-000125.txt | cut -c1-300",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ynr1tmm4/FY1997.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ynr1tmm4; sed -n 40,80p external/8k/1999-01-11_0000899140-99-000022.txt | cut -c1-400; grep -n -i \"Kingsway\\|PT Investments\\|USF&G\" FY2000.txt | head -12; grep -n -i \"Overseas Partners\\|OP Cat\" external/8k/2001-02-20*.txt external/8k/2001-03-05*.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Bermuda-based property catastrophe reinsurer (RenaissanceRe Holdings, NYSE: RNR). It sells excess-of-loss cover that pays when a customer's claims from a catastrophe exceed a retention. The business is cyclical and volatile, and results depend on how often and how severe earthquakes, hurricanes, windstorms and similar events are. FY2001 10-K: 'Prior to 1999, excess capacity placed competitive pressures'. Insured losses of about $33bn in 1999 (nine events) cut capacity and raised prices through 2000 and into 2001. September 11, 2001 (insured loss of at least $30bn) pushed terms and prices up further, and demand for reinsurance rose. At the same time retrocession got dearer and scarcer. New Bermuda start-ups and capital raises followed, and new entrants and capital-market alternatives could erode pricing. Brokers and cedants have consolidated, and larger cedants retain more risk. The company markets only through brokers. Its edge is the proprietary REMS(C) modelling system. Ratings are A+ (A.M. Best), A+ (S&P) and A1 (Moody's) for Renaissance Reinsurance. Some contracts allow cedants to cancel on a rating downgrade.",
+  "revenue_sources": "FY2001 gross premiums written (GPW) were $501.3m, against $433.0m in 2000 and $351.3m in 1999.\n- Property catastrophe reinsurance: $373.9m (75% of GPW). Within the reinsurance table, catastrophe excess of loss was $225.9m, excess-of-loss retrocession $132.1m and proportional retrocession $15.9m.\n- Specialty reinsurance (accident and health, aviation, finite, satellite, workers compensation): $77.5m, up from $37.7m in 2000 and $2.7m in 1999.\n- Primary insurance: $50.0m (Glencoe $12.9m, DeSoto/DeSoto Prime $11.2m, Stonington $25.9m). Most of it is ceded.\nNet premiums earned were $333.1m (2000: $267.7m). Net investment income was $75.2m. Other income was $16.2m, including $18.0m of joint-venture profit from Top Layer Re and OP Cat. Realised gains were $18.1m.\nFY2001 net income was $164.4m, or $7.90 per share. Operating income was $146.3m. Combined ratio was 70.2% (2000: 69.1%; 1999: 63.0%).\nJoint ventures (Top Layer Re, OP Cat, DaVinci) wrote $98.9m of premium, for which RenRe earns management fees and profit participation.",
+  "revenue_recognition": "Premiums are earned pro rata over the contract term, net of retrocession. Written premium includes estimates from cedants and insureds. Later differences are booked in the period they are determined. This estimation of premiums is a judgemental area.\nUnearned premium is calculated pro rata, from statistical data or cedant reports.\nReinstatement premiums are recorded when the insured notifies a claim. They were $35.3m in 2001, $20.3m in 2000 and $6.8m in 1999. They are therefore linked to loss events, including World Trade Center (WTC) in 2001.\nAcquisition costs (commissions, brokerage) are deferred and amortised, with a recoverability test that considers anticipated losses and investment income.\nRetroactive reinsurance gains are deferred and amortised.\nJoint-venture profit is recorded as other income. Top Layer Re (50%) is on the equity method. DaVinci is consolidated. Fee and profit commission on quota-share cessions are also income.\nSome contracts let cedants cancel or not renew on a ratings downgrade.\nNo SAB 101-type revenue issue is apparent.",
+  "customers_and_suppliers": "Premium comes through brokers. The four largest brokers supplied 79.9% of premium assumed in 2001 (78.3% in 2000, 78.8% in 1999). In 2001 Benfield was 28.0%, Marsh 23.0%, Willis Faber 14.0% and AON Re 11.9%. Customers are insurers and reinsurers worldwide. The US and Caribbean account for 36% of GPW ($180.3m). Related-party cedants include affiliates of PT Investments/GE Capital ($14m of premium in 2000) and St. Paul/USF&G ($0.4m). Bates Turner, a GE Capital affiliate, supplied 2.4% of premium in 2000. Suppliers are the retrocessionaires. Losses recoverable were $217.6m at year-end 2001 and the valuation allowance was $8m. About 50% of limits are bought on multi-year terms. Investment managers and the banks that supply credit and letters of credit ($125.8m outstanding) are also key counterparties.",
+  "financing_and_covenants": "- Revolving credit and term loan: $310m committed, undrawn at 12/31/01. Covenants: debt to capital of no more than 0.35:1; net worth above the greater of $100m or 125% of debt; and 80% of invested assets rated BBB-/Baa3 or better. The company says it was in compliance. $200m was repaid in Q4 2000, and the balance at 12/31/00 was $8m.\n- 7.0% Senior Notes: $150m due 2008, issued July 2001. Covenants limit mergers and liens on subsidiary stock.\n- Renaissance U.S. term and revolving loans: $33.5m, guaranteed by the parent, with a covenant of 4:1 liquid assets to debt service. About $9m is due in each of 2002 and 2003, and the $15m revolver is due in 2003.\n- 8.54% Capital Securities: $87.6m outstanding (originally $100m, issued 3/97), carried as minority interest and due 2027. $12.4m was repurchased in 1999 and 2000.\n- Equity raised in 2001: 2.5m common shares for $233m net (Oct 2001) and 6m 8.10% Series A preference shares for $145m net (Nov 2001).\n- Bank debt of $250m at 12/31/99 and $100m at 12/31/98 funded buybacks and growth.\n- Regulation: the statutory capital of the Bermuda subsidiaries was $1,490.3m against a requirement of $259.7m. The US subsidiaries held $32.6m against a requirement of $24.3m, a thin margin. Dividend limits apply. Renaissance Reinsurance paid $147.1m of dividends to the parent in 2001.\n- Guarantee of employee share-purchase loans from Bank of America of up to $25m ($24.1m outstanding).\n- DaVinci's $100m bridge financing is to be replaced with bank debt in H1 2002, which will add to consolidated debt.\n- Top Layer Re: $37.5m collateral committed.\n- Total capital resources were $1,806m (2000: $1,140m).",
+  "investments_acquisitions_unconsolidated": "- Nobel Insurance (US operating subsidiaries) bought 6/25/98 for $56.1m (8-K of 1/6/98 said $54.1m) and renamed Stonington. A $40.1m charge followed in Q4 1998: $29.6m of adverse reserve development, plus a goodwill writedown. The company then decided to exit most of its business, and A.M. Best cut its rating to B+. The company also lent $8.9m, limited recourse, to Nobel Limited. A $22m deferred tax asset was booked in 1998 and valuation allowances of $8.2m (2000) and $14.0m (2001) have since been taken, leaving $4.2m net.\n- Glencoe (Bermuda) and DeSoto (Florida homeowners), with $135m of capital added to Glencoe after 9/11.\n- Top Layer Re: formed January 1999 with State Farm, 50% owned, equity method, investment $23.4m. Distributions were $7.5m in 2001.\n- OP Cat: managed for Overseas Partners from 1999. In February 2001 and again in February 2002 RenRe agreed to assume the business ($60m of 2001 premium).\n- DaVinci Re: formed October 2001. RenRe owns about 25% of the equity but controls a majority of the votes, so it is consolidated. The minority interest comes from third-party equity of $275m of the $300m raised. RenRe put in $100m of equity plus a $100m bridge loan. The vote-control structure is a judgemental consolidation point.\n- Portfolio: total invested assets of $2.19bn, of which $873.6m (40%) was cash and short-term. This was 'unusually large' because the 2001 capital raises had not yet been invested. Investments are mostly fixed income, AA average, with duration of 1.9 years. Cat-linked index instruments gave $2.7m of recoveries.\n- Buybacks: 2,226,700 shares ($80.1m) in 1999, 671,900 shares ($25.1m) in 2000 and none in 2001.\n- The company says it has no off-balance-sheet guarantees or non-consolidated SPEs, but it notes the employee loan guarantee.",
+  "judgemental_policies_and_estimates": "1. Claims and claim expense reserves ($572.9m gross, $355.3m net, at 12/31/01; IBNR $286.7m). They rest on cedant reports, underwriters' experience, models and industry data. Large events carry long reporting and settlement lags. Prior-year development moved results by +$34.6m (1999), -$8.4m (2000) and +$16.0m (2001). The WTC loss is estimated at about $48-50m (8-Ks of 10/3/01 and 10/24/01), the MD&A calls it 'relatively limited', and it is not quantified in the 10-K excerpts read.\n2. Premiums written and earned estimates, plus reinstatement premiums.\n3. Reinsurance recoverables ($217.6m; $8m allowance) and retrocession.\n4. Deferred tax asset valuation allowance (net $4.2m after a $14.0m charge in 2001).\n5. Deferred acquisition cost recoverability.\n6. Goodwill (20-year amortisation; SFAS 142 adopted 2002).\n7. Investment fair values and other-than-temporary impairment.\n8. Consolidation of DaVinci and equity accounting for Top Layer Re.\n9. APB 25 for stock options, with SFAS 123 disclosure only.\n10. The retroactive reinsurance and finite business that was growing.\n11. Operating income is a non-GAAP measure that excludes realised gains.",
+  "performance_measures_and_targets": "Management and analysts focus on operating income, operating ROE (17.8% in 2001; 21.0% in 2000; 25.0% in 1997), book value per share ($47.50, up from $35.72), EPS, the combined ratio (70.2%), managed catastrophe premiums ($441.8m), and ratings. Bank covenants are listed above. The 2001 proxy (for FY2000) sets the incentive terms. The Long Term Incentive Bonus Plan pays over four-year cycles. 50% of target depends on operating EPS targets and 50% on cumulative ROE targets, which the Compensation Committee sets. Shortfalls in one measure or year can be offset by outperformance in the other. Estimated LTIP payments for Stanard are $105,275 a year for 2001-03 and $52,650 for 2004. CEO Stanard's employment agreement (4th amended, 3/13/01, term to 7/1/2005) gives a base salary of $450,000 and an Additional Bonus of $815,000 plus a tax gross-up. The Additional Bonus is paid each June 30 from 2002 to 2005. It moves 2.5% for each 1% the EPS target is beaten or missed, within a floor of $407,500 and a cap of $1,222,500. There is also an Incentive Bonus of $475,000 a year tied to cumulative ROE targets. His 2000 bonus was $2,079,640, of which $1,349,640 was the Additional Bonus and taxes. Total pay for 2000 was about $3.4m including 200,000 options. Other officers: Riker bonus $542,288, Eklund $431,844 and Lummis (CFO) $330,000. Annual discretionary cash bonuses are set by the Sub-Committee (Bahr and Cooper). Employees may take up to 50% of their bonus in shares with matching restricted shares. The Compensation Committee names ROE and EPS growth as the financial performance factors. May 2000 option grants (200,000 to Stanard, 103,000 each to Riker and Eklund, 77,000 to Lummis) replace annual grants for 2000-02. A new 2001 plan reserves 950,000 shares. The pay is heavily equity-based and tied to EPS and ROE, which gives some incentive to manage reported earnings. A 2002 proxy was not in the files.",
+  "changes_over_five_years": [
+   "1997: $100m 8.54% Capital Securities issued 3/97. Follow-on share offering in July 1997. Bye-laws changed 12/96 and the dividend raised 25% in 2/97. Net income was $139.2m and operating ROE 25.0%. CFO Hynes moved to run Glencoe and Lummis became CFO (September 1997). Nobel purchase agreed in December 1997.",
+   "1998: Nobel acquired 6/98 for about $56m. Q4 charge of $40.1m and a decision to exit Nobel's lines. Net income fell to $74.6m. Reserves jumped to $298.8m gross after the catastrophe-linked and Nobel increases. Hynes left (announced 1/11/99). Bank loans $100m.",
+   "1999: Nine major catastrophe events, with the claims ratio up to 34.9% and gross reserves of $478.6m. Top Layer Re formed with State Farm. OP Cat management began. Heavy buybacks of $80.1m. Bank debt increased to $250m (August 1999). Net income $104.2m.",
+   "2000: Prices rose. Bank loans were cut to $50m ($200m repaid in Q4). Specialty premiums grew to $37.7m. The valuation allowance on the deferred tax asset began ($8.2m). Large option grants in May 2000. Fourth amended CEO agreement followed in March 2001.",
+   "2001: Gross premium written up 16% to $501m. WTC loss of about $48-50m, with claims of $149.9m and loss ratio of 45.0%. $150m senior notes, $233m common equity, $145m preference shares, and DaVinci consolidated. Total assets rose from $1.47bn to $2.64bn and equity from $0.70bn to $1.23bn. USF&G sold out and the shareholder agreement ended (4/3/01). Kingsway became an investor. 2001 deferred tax allowance of $14.0m. SFAS 142 adopted 2002."
+  ],
+  "auditor_by_year": {
+   "1997": "Ernst & Young, unqualified opinion",
+   "1998": "Ernst & Young, unqualified opinion",
+   "1999": "Ernst & Young, unqualified opinion",
+   "2000": "Ernst & Young, unqualified opinion",
+   "2001": "Ernst & Young, Hamilton, Bermuda, unqualified opinion dated January 23, 2002, with no going-concern or explanatory paragraph"
+  },
+  "auditor_changes_or_disagreements": "None. Item 9 says 'None' in every year, 1997-2001, and Ernst & Young audited throughout. Director W. James MacGinnitie was an Ernst & Young partner until September 1997. His independence was not tested in the proxy statement. Audit fees for FY2000 were $292,000 and other fees were $355,800 (tax), so non-audit fees were higher than audit fees. No financial-systems-design fees. The Audit Committee (Hall, Greene, Lee, Pardee) was described as independent under NYSE standards.",
+  "internal_control_findings": "None disclosed. The 10-Ks of 1997-2001 contain no management report on internal control and no material weakness disclosure. The only reference is a statement of E&Y's work on the audit. The 2001 Audit Committee Report says it met E&Y with and without management and discussed 'their evaluations of the Company's internal controls'. The audit report is on the financial statements only. There was no internal control opinion (not required then).",
+  "management_turnover": "- CEO James N. Stanard has been Chairman, President and CEO since the company was founded in 1993 (contract to 7/1/2005).\n- CFO: Keith Hynes moved from CFO to head Glencoe in September 1997. John Lummis has been CFO since September 1997, and EVP since February 2001. He was a director until December 1997.\n- Hynes left in March 1999.\n- William Riker has been President/COO of Renaissance Reinsurance since February 1998 (employment agreement and 75,000 restricted shares in 1998). David Eklund has been Chief Underwriting Officer since February 1999 (employment agreement July 1999).\n- Directors: Liska and Igou did not stand again in 2001, Lee announced he would resign after the 2001 meeting, and the board is being reduced in size. USF&G left the shareholders agreement in March 2001. Kingsway got information rights from April 2001.\n- No change of auditor, and no counsel change disclosed.",
+  "management_domination": "Moderate concentration. Stanard is Chairman, President and CEO, and he sits on the Nominating Committee and the Special Transaction Committee. Four named executives (Stanard, Riker, Eklund, Lummis) run the business. The five senior executives average about 20 years of experience. Riker also sits on the Investment Committee. Stanard's compensation is set by a Compensation Committee of Cooper, Bahr and Liska, and he has a contract with a tax gross-up to 2005. Option grants are made at the Sub-Committee's 'sole discretion'. The CEO and Riker are the only insiders on the board. The board is classified (three classes) and was being cut in size in 2001. The audit committee has four directors who are described as independent. The Underwriting is model-driven and concentrated in a few people. A small team can influence the reserve and premium estimates (which have a large judgemental component), and there is no outside actuary mentioned. Those facts raise the risk modestly. Related-party items: a $2.06m prepaid 21-year house lease with a trust where Riker is trustee and has an indirect economic interest (1998); an employee loan guarantee of $24.1m; and reinsurance with the affiliates of two major holders.",
+  "legal_and_regulatory_proceedings": "None material. Item 3 of every 10-K, 1997-2001, says only that the company is party to ordinary-course litigation and arbitration that is not likely to have a material adverse effect. No SEC investigation, no regulatory agreement, no restatement or amended 10-K. The external folder holds no 10-K/A, no NT filing and no SEC comment letters. The Bermuda Insurance Act and US state insurance regulation apply (dividend limits, solvency margins), and A.M. Best cut Nobel's rating to B+ in 1998-99.",
+  "external_events": [
+   "1997-01-07 8-K (0000899140-97-000026): shareholders voted on bye-law changes at a special meeting of 12/23/96.",
+   "1997-02-20 8-K: quarterly dividend raised 25% to $0.25 from $0.20.",
+   "1997-03-19 8-K: $100m 8.54% Capital Securities sold 3/7/97.",
+   "1997-03-20 DEF 14A, then 10-Q 1997-05-14 and a 10-Q/A for Q1 1997 filed 1997-05-15 (a one-day amendment, the only amended periodic report; the content was not examined).",
+   "1997-05-23 and 1997-07-11 8-Ks: planned S-3 and a public share offering.",
+   "1998-01-06 8-K: agreement to buy Nobel Insurance Limited's operating subsidiaries.",
+   "1999-01-11 8-K (0000899140-99-000022): press release warning of a Q4 1998 loss from a $40m after-tax Nobel charge ($30m adverse reserve development, $5m goodwill writedown and $5m other). A.M. Best cut Nobel's rating to B+, Nobel units to be sold, and Hynes was to leave effective 3/31/99.",
+   "2001-02-20 8-K: press release of 2/16/01 on a registration statement.",
+   "2001-03-05 8-K: press release.",
+   "2001-04-05 DEF 14A: proposals for a new 2001 stock incentive plan (950,000 shares), a smaller board, and no more subsidiary vote; E&Y named auditor.",
+   "2001-04-23 8-K (0000950136-01-500005): risk factors filed, 27KB.",
+   "2001-07-17 8-K: $150m 7.0% Senior Notes due 2008.",
+   "2001-09-18, 10-03 and 10-10 8-Ks: 9/11 press releases. On 10/3 the WTC loss is expected to be about $50m.",
+   "2001-10-16 8-K: 2.5m common shares sold by prospectus.",
+   "2001-10-24 8-K: Q3 results, WTC loss of about $48m.",
+   "2001-11-16 8-K: 6,000,000 8.10% Series A preference shares.",
+   "10-Q filings: all quarterly reports were filed on time between 1997 and November 2001 (no NT 10-K or NT 10-Q).",
+   "Insider trades: form4.csv shows no open-market purchase or sale by any officer or director in the whole window.",
+   "SEC staff comment letters: none (letters.csv is empty).",
+   "Dividends: raised every year, from $0.20 a quarter early 1997 to $0.25, and then $0.35 (1999), $0.375 (2000) and $0.40 (2001), with none cut."
+  ]
+ }
+}

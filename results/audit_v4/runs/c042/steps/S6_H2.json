@@ -1,0 +1,112 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15907580000000002,
+   "duration_ms": 29115,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; grep -n -i -E \"accounts payable|accrued|total liabilities|total current liabilities\" FY2012.txt FY2011.txt | head -50; ls external/10q | tail -8",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; grep -h -i -E \"^Accounts payable|^Total liabilities \\|\" external/10q/2011-*.txt external/10q/2012-*.txt; grep -n -i -E \"lab expense|invoice|prototype\" FY2012.txt | head -15; grep -n -i -E \"unrecorded|accrued expenses\" external/letters/*.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; grep -i -E \"accounts payable|accrued|total liabilities\" external/10q/2011-*.txt external/10q/2012-*.txt | cut -c1-200 | head -30; grep -n -i -E \"lab expense|laborator\" FY2012.txt | sed -n 1,12p | cut -c1-300; ls external/8k | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; for f in external/10q/2011-*.txt external/10q/2012-*.txt; do echo $f; grep -A2 -E \"^ ?Accounts payable|Total liabilities *$|^Total liabilities \\|\" $f | head -4|cut -c1-150; done; grep -n -i -E \"research and development|lab expense\" external/8k/2013-02-26*.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; grep -h -A3 \"Accounts payable\" external/10q/2012-11-07_2012-09-30.txt external/10q/2012-07-30_2012-06-30.txt | head -14; grep -n -i \"payable\" external/8k/2013-02-26*.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; for f in external/10q/2012-0*.txt external/10q/2012-11*.txt; do echo $f; grep -A8 \"Accounts payable\" $f | tr -d '\\n' | cut -c1-200; echo; done; grep -c . external/8k/2013-02-26*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_8y1jwi7_; grep -A8 \"Accounts payable\" external/10q/2012-11-07_2012-09-30.txt | tr -d '\\n' | cut -c1-250; echo; grep -A8 \"Accounts payable\" external/10q/2012-07-30_2012-06-30.txt | tr -d '\\n' | cut -c1-250; echo; grep -A8 \"Accounts payable\" external/10q/2012-05-11_2012-03-31.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48496,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2012 balance sheet (FY2012.txt): the only liability line is accounts payable of $348,683, which is also total current and total liabilities. There is no separate accrued-liabilities line and no accrued-liability note.",
+   "Compared year-end accounts payable across the annual reports (FY2011.txt, FY2012.txt): $341,541 at FY2010, $87,468 at FY2011 and $348,683 at FY2012.",
+   "Read the cash-flow statements (FY2011.txt, FY2012.txt): accounts payable fell $254,073 in 2011 and rose $261,215 in 2012. The 2012 rise is the direction expected if expenses were being recorded.",
+   "Read the 2012 10-Q balance sheets (external/10q/2012-*): accounts payable was $101.7K at 31 Mar, $154.6K at 30 Jun and $103.6K at 30 Sep 2012, against $87.5K at the prior year-end. Year-end AP then rose to $348.7K, so the Q4 balance is more than three times the Q3 balance.",
+   "Read the R&D policy and MD&A (FY2012.txt, around lines 749 and 800): the policy says third-party contractor invoices 'can lag several months' and costs are accrued on estimates. Lab expense rose $1,086K to $1,689K.",
+   "Searched the SEC comment letters (external/letters) and the 8-K list for any challenge to accruals or R&D estimates. I found none, and there is no 10-K/A or NT 10-K.",
+   "Checked whether data exist for the post-year-end test in the hypothesis (Q1 2013 R&D catch-up, 2013 accrued-liability roll-forward, vendor confirmations). The corpus ends on 2013-02-26, so none exist. The retrospective review cannot be completed."
+  ],
+  "anomalies": [
+   {
+    "item": "Total liabilities of $349K, about three weeks of cash operating spend of $5.6M, with no accrued-liabilities line despite a stated multi-month invoice lag",
+    "explained": "partly",
+    "why": "AP rose 4x in FY2012 (+$261K) and Q4 AP was well above the Q1 to Q3 levels of $100K to $155K. That is independent, internally reconciling evidence that costs were not obviously pushed out of the year. But the small balance, the missing accrual line and the multi-month invoice lag are explained only by management's own policy text, and no independent evidence (post-year-end invoices, vendor confirmations) is in the corpus."
+   },
+   {
+    "item": "Q4 2012 net loss of $2.89M, against about $2.04M in each of Q1 to Q3",
+    "explained": "partly",
+    "why": "The Q4 loss is higher, not lower, and AP jumped in Q4. This is the opposite of an under-accrual that flatters the loss. The Q4 step-up is still not itemised, and the cause (stock-comp true-up, accrual catch-up or litigation cost) rests on management's statements alone."
+   },
+   {
+    "item": "No post-year-end evidence is available to test for an FY2012 cost catch-up in 2013",
+    "explained": "no",
+    "why": "The filings stop on 2013-02-26. The hypothesis's key prediction (Q1 2013 R&D jump, vendor balances above the books) can be neither confirmed nor refuted."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Balance sheet: accounts payable $348,683 = total liabilities (FY2011 $87,468). Cash flow: increase in AP $261,215. R&D policy: 'Invoicing from third-party contractors ... can lag several months.' Lab expense up about $1,086,000 to $1,689,000."
+   },
+   {
+    "file": "FY2011.txt",
+    "kind": "management",
+    "detail": "Accounts payable $87,468 at FY2011 versus $341,541 at FY2010. Decrease in AP $(254,073) in 2011."
+   },
+   {
+    "file": "external/10q/2012-05-11_2012-03-31.txt, 2012-07-30_2012-06-30.txt, 2012-11-07_2012-09-30.txt",
+    "kind": "management",
+    "detail": "AP of $101,694, $154,626 and $103,588 at the three 2012 quarter-ends. Year-end AP of $348,683 is a Q4 step-up, consistent with the recorded Q4 loss increase. These figures reconcile across filings."
+   },
+   {
+    "file": "FY2012.txt (PMB Helin Donovan report dated 26 Feb 2013)",
+    "kind": "independent",
+    "detail": "Unqualified opinion. There was no ICFR audit as a non-accelerated filer, and no unrecorded-liability finding is disclosed. This gives limited comfort, since the auditor is small and the fees are $82K."
+   },
+   {
+    "file": "external/letters, external/8k",
+    "kind": "independent",
+    "detail": "No SEC comment on accruals or R&D estimates. No 10-K/A, NT 10-K or auditor change through 2013-02-26. Post-year-end quarterly data are absent."
+   }
+  ],
+  "innocent_explanation": "The company outsources little prototyping to a 'small group' of vendors and pays them quickly, so it carries little in payables. It has $13M of cash and no financing pressure, which removes any reason to delay payment. AP rose 4x in Q4 as spending rose, and the Q4 loss was the largest of the year, so costs were not obviously shifted into 2013. The balance sheet likely lumps accruals into 'accounts payable'."
+ }
+}

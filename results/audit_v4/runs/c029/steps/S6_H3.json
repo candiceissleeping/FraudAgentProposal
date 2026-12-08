@@ -1,0 +1,86 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1306617,
+   "duration_ms": 16897,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "valuation allowance",
+     "/tmp/audit_v4_jail_2nv9rgzf"
+    ],
+    [
+     "Grep",
+     "valuation allowance",
+     "/tmp/audit_v4_jail_2nv9rgzf"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56101,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the FY2001 MD&A and tax note on the valuation allowance. The 2001 addition is $14.0m, the cumulative allowance is $22.2m (2000: $8.2m), and the net deferred tax asset is $4.2m (2000: $18.6m) (FY2001.txt).",
+   "Read the FY2000 MD&A and tax note. The $8.2m allowance was first recorded in 2000, against a gross asset of $26.8m, and the 1999 allowance was nil (FY2000.txt).",
+   "Compared the NOL carryforward in the two tax notes. It grew from $42.8m to $49.9m, so the US operations kept producing losses (FY2000.txt, FY2001.txt).",
+   "Checked the direction of the movement across years. The allowance only increased (0, then 8.2, then 22.2) and was never reversed in any filing through FY2001, so the retrospective test shows no release that lifted income (FY2000.txt, FY2001.txt).",
+   "Checked the timing. 2000 and 2001 were strong years, with net income of $127m and $165m, and the charges reduced earnings in those years. This does fit a cushion pattern, but it is also the conservative direction. The company disclosed the amounts and the reasoning each year (FY2001.txt).",
+   "Searched the external folder summary in the notes for SEC comment letters, 10-K/As, NT filings and late filings. The notes record none, so no regulator questioned the estimate."
+  ],
+  "anomalies": [
+   {
+    "item": "A $14.0m valuation allowance was added in 2001, a strong year. The 2000 addition ($8.2m) was also taken in a strong year. This could be a cushion or smoothing.",
+    "explained": "partly",
+    "why": "The tax-note facts support it: US operations did not generate significant taxable income in 2000 and 2001, and the NOL rose from $42.8m to $49.9m. Those are management's own statements, backed only by reconciling figures across the two years. There is no independent confirmation of the amount, and there is no reversal, which is the observable sign that would point to smoothing."
+   },
+   {
+    "item": "The allowance is described as a judgement, with no sensitivity analysis or forecast schedule of US taxable income.",
+    "explained": "partly",
+    "why": "The disclosure is thin, but the reasoning is consistent in both years: 'until the Company's U.S. operations begin to generate significant taxable income'. The language moved from 'prudent' in FY2000 to 'necessary' in FY2001. The amounts are small, about 8% of 2001 net income. The auditor gave an unqualified opinion, which is weak independent support."
+   },
+   {
+    "item": "The 2001 allowance followed a reduction of US operations (the Nobel/Stonington run-off). The earlier $22m asset booked in 1998 was therefore later written down in two steps.",
+    "explained": "partly",
+    "why": "A later write-down of an asset booked in 1998 points to an optimistic original estimate, which raised earnings then rather than later. The Nobel charge, the A.M. Best downgrade to B+ and the exit decision are independent facts that support the deterioration. The 1998 asset recognition itself was not retested here."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: 'U.S. insurance operations have not generated taxable income in the last few years... during 2001 and 2000 we recorded valuation allowances of $14.0 million and $8.2 million... net balance $4.2 million'."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Tax note: net DTA before allowance $26,403 (2000: $26,771); allowance $(22,155) (2000: $(8,218)); net $4,248 (2000: $18,553); NOL of $49.9m available through 2020."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Tax note: allowance $8,218 against a gross asset of $26,771; 1999 allowance nil and net asset $23,503; NOL $42.8m. It was 'prudent to establish and maintain a valuation allowance'."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "independent",
+    "detail": "Figures reconcile across the FY2000 and FY2001 filings: gross DTA of $26,771 and allowance of $8,218 match, and the NOL rises consistently. There was no reversal in any year, and no SEC comment letters, restatements or NT filings."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "E&Y's unqualified opinion dated 1/23/02, with no explanatory paragraph. The A.M. Best cut of Nobel to B+ in 1998-99 shows the US business was impaired."
+   }
+  ],
+  "innocent_explanation": "The US subsidiaries (Nobel/Stonington, Glencoe, DeSoto) were in run-off and kept making taxable losses, with the NOL growing from $42.8m to $49.9m. Management therefore moved the allowance to cover most of the deferred tax asset, as SFAS 109 requires. The allowance only increased and was not reversed. The amounts are small compared with income, and the charges reduced earnings in strong years. This is conservative, not income-inflating."
+ }
+}

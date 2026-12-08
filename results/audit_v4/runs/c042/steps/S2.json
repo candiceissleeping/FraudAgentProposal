@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.061272,
+   "duration_ms": 18194,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 20405,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue",
+    "expected": "Receivables should be very small in absolute terms (tens of thousands of dollars at most) and should move in the same direction as revenue. Revenue fell from about $243K (FY2010) to $195K (FY2011) to $76K (FY2012), so year-end receivables and days sales outstanding should be flat or lower. FY2008-09 had zero revenue, so receivables should be near zero. A rise in receivables in FY2012 would be unexpected.",
+    "reason": "The company is pre-revenue. Revenue is small engineering services and sample film sales to a handful of partners, billed on short terms. There is no channel, distributor or large-customer build-up. Falling revenue means falling billings."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts",
+    "expected": "Zero or negligible, with no meaningful change. Any write-offs should be immaterial.",
+    "reason": "Customers are a few known corporate partners (Samsung, Targus, Carestream and similar), so credit risk is low. The receivable balance is too small for a material reserve."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash outflow should be smaller than the net loss each year, with a stable gap. For FY2012, cash used in operations was about $5.7M against a net loss of about $9.0M. For FY2011, it was about $4.4M against $8.6M. The gap is mostly non-cash stock compensation (about $2.5M in 2012 and $4.0M in 2011), plus depreciation, and some working-capital swings. FY2010 should show a net loss reduced by the non-cash gain of about $2.1M on the Rambus sale, so cash used should be larger than net loss after adjusting for that gain, and the sale proceeds should sit in investing activities. FY2008-09 should show net losses larger than cash burn (note and warrant discounts in 2009).",
+    "reason": "A development-stage company with heavy option-based pay and little revenue has no earnings to convert to cash. Losses are real cash burn net of non-cash items. Cash from operations that was positive, or larger than net income in absolute terms without a known one-off, would be a red flag."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Not meaningful, and unstable. Revenue is tiny, so margin percentages could swing widely from year to year. Cost of revenue was about $26K on $76K of revenue in FY2012 (roughly 65% gross margin) and about $47K on $195K in FY2011 (roughly 76%). There was no revenue in FY2008-09. Gross profit should be immaterial compared with operating expenses.",
+    "reason": "Sales are mostly engineering services and prototype film, with fixed lab and labour costs, and costs are partly allocated between cost of sales and R&D. Small volumes make margins noisy and sensitive to allocation judgements."
+   },
+   {
+    "relationship": "Operating margin / operating expenses vs. revenue",
+    "expected": "Operating margin should be hugely negative (worse than -100x revenue in FY2012). Operating expenses (R&D about $5.1M and SG&A about $4.0M in FY2012) should dominate the result. R&D should rise in FY2011-12 as the company scaled UniBoss and film development and lab expense. FY2008 should show the largest loss (about $10.6M) from TMOS work, then fall in FY2009-10 as cash ran short, then rise again in FY2011-12. Net loss in FY2010 is helped by the Rambus gain.",
+    "reason": "The company is funding product development and has no scale revenue. Spending follows funding availability: tight in FY2009, a pivot to films in FY2010, and larger raises in FY2010 and FY2012."
+   },
+   {
+    "relationship": "Deferred revenue",
+    "expected": "Small (tens of thousands of dollars or less) and stable or falling, with changes consistent with immaterial revenue. A large increase would be a surprise unless the PC OEM reserved-capacity licence fee was received in late 2012. Even then, ratable recognition would defer most of it.",
+    "reason": "Policy defers advance payments until shipment and licence fees over the term. Prior-year deferred revenue was already declining by about $86K. A late-2012 licence payment is the only plausible source of a jump."
+   },
+   {
+    "relationship": "Inventory",
+    "expected": "Little or no inventory, at most a small balance of film and materials, with no significant build-up. Any write-downs should be minor.",
+    "reason": "Production is by toll coaters and contract manufacturers, and the products are still at prototype or sample stage. There is no mass production to stock."
+   },
+   {
+    "relationship": "Cash, financing and liquidity",
+    "expected": "Cash should rise after each equity raise (Dec 2010 about $15M net, Aug 2012 about $12.3M net) and fall by roughly the annual operating burn plus capex between raises. Year-end cash should be about $0.3M for 2009 and about $13.0M for 2012. Financing inflows should match the offering proceeds. Debt should be nil after 2010. Going-concern doubt should appear only in FY2008-09.",
+    "reason": "With no revenue and no bank facility, the company survives on capital markets. Cash balances should follow the raise-and-burn cycle, and stock prices and equity access matter more than earnings."
+   },
+   {
+    "relationship": "Stock-based compensation and equity accounts",
+    "expected": "Stock compensation should be the largest non-cash charge, near $4M in FY2011 and about $2.5M in FY2012. Paid-in capital should rise by the offering proceeds plus stock compensation. The accumulated deficit should grow by about each year's net loss, ending near $71M in FY2012. Share count should rise with offerings, and there should be a 1-for-15 reverse split in 2010.",
+    "reason": "Pay is salary plus options, with no cash bonuses beyond tokens and no cash director fees. The company has no profits, so the deficit and paid-in capital move almost one-to-one with losses and raises."
+   },
+   {
+    "relationship": "Accrued liabilities and accounts payable vs. R&D spend",
+    "expected": "Accrued expenses and payables should rise in line with the increase in contractor and lab spending in FY2012, but stay modest relative to cash. There should be no unusual gap between R&D growth and accrual growth.",
+    "reason": "Third-party prototype and lab costs are accrued on estimates because invoices lag. Under-accrual would flatter the loss, so accruals should track activity."
+   },
+   {
+    "relationship": "Fixed assets and capitalised patents",
+    "expected": "Property and equipment should grow modestly with capex of about $0.9M in FY2012 and $1.5M in FY2011, offset by depreciation. Patent balances should be small, as the TMOS patents were sold in 2010 (carrying value about $161K). There should be no large impairment.",
+    "reason": "The company is building pilot lines and lab equipment, not a large plant. Patents are mostly expensed or small, and the TMOS sale removed the main intangible."
+   }
+  ]
+ }
+}

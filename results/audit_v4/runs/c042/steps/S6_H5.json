@@ -1,0 +1,86 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.11315019999999999,
+   "duration_ms": 15653,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)revenue.{0,80}(engineering|recogni)|accounts receivable|deferred revenue",
+     "/tmp/audit_v4_jail_qu02n6jh/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qu02n6jh/external; ls 10q | tail -5; grep -il \"revenue\" letters/* | head; tail -5 events.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qu02n6jh/FY2012.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48219,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2012 balance sheet (FY2012.txt, F-2). Accounts receivable at 31 Dec 2012 is nil (2011: $4,550) and there is no deferred revenue line.",
+   "Read the revenue-recognition policy in the FY2012 10-K, in both the MD&A critical-policy text and the notes (FY2012.txt, lines ~736-741 and ~1591-1597). I compared them for changes.",
+   "Read the FY2012 cash flow statement (FY2012.txt, line ~1492-1495). The decrease in receivables is $4,550 and deferred revenue shows no movement in 2012. The prior-year deferred revenue release of $85,906 matches the FY2010 deferred balance.",
+   "Used the program's quarterly series. Q4 2012 revenue is $2,030, or 2.7% of the $76K annual total. Q2 2012 is $71K, about 93% of the year. Receivables are nil in Q1, Q3 and Q4 2012, and Q2 2012 receivables are $48K against revenue of $71K.",
+   "Checked external/events.md and the Form 4 data. There are no 10-K/A filings, NT 10-K notices, SEC revenue comment letters or auditor changes. The only 2012-Q4 insider trade is a 1,500-share sale of about $10K.",
+   "Looked for FY2013 10-Qs to test for Q1 2013 reversals. The latest 10-Q in external/10q is for Q3 2012, because the filing cut-off is 2013-02-26, so post-year-end reversals cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "Revenue fell 61% to $76K, with 93% of it in Q2 2012 and nearly none in Q3 and Q4, while the company's Q4 announcements (PC OEM licence, Carestream) suggested commercial traction",
+    "explained": "partly",
+    "why": "The balance sheet and quarterly receivables are consistent with a real drop in engineering-services billings. Nil receivables and no deferred revenue show no year-end revenue loading. The explanation for the drop comes only from management's MD&A (lower engineering services), and no independent source corroborates it."
+   },
+   {
+    "item": "Policy wording changed. MD&A says 'over the period the service is performed or when the product is delivered, depending on shipping method', while the note says only 'over the period the service is performed'.",
+    "explained": "no",
+    "why": "The two texts are inconsistent. This looks like boilerplate drift rather than a change in practice, since the amounts are tiny and there are no receivables. No independent evidence confirms the practice."
+   },
+   {
+    "item": "No balance-sheet footprint (deferred revenue or receivable) from the Dec 2012 PC OEM licence or the Carestream deal",
+    "explained": "yes",
+    "why": "Nil deferred revenue and nil receivables show that no licence fee or milestone was booked or deferred at year-end. This is balance-sheet evidence, which has to reconcile with cash, and it argues against early recognition."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Revenue policy: 'over the period the service is performed or when the product is delivered'. Licence and up-front fees are ratable. Revenue fell because of lower engineering-services revenue."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Balance sheet: AR nil (2011: $4,550). Cash $13,000,372 reconciles to the cash flow statement. Auditor PMB Helin Donovan gave an unqualified opinion dated 26 Feb 2013."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No 10-K/A, NT 10-K, auditor change or SEC revenue comment letter in the period. The Form 4 data show a 1,500-share sale of $10,275 in 2012Q4 and no other sales."
+   },
+   {
+    "file": "external/10q/2012-11-07_2012-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 2012 revenue is $0 and AR is $0, which is consistent with the annual figures. This is the last quarterly report available before the cut-off."
+   }
+  ],
+  "innocent_explanation": "The company is pre-revenue. Its few small engineering-services and sample-film billings were lumpy, and they fell as the funded engineering work ended. Receivables were collected and nothing was deferred, because the partner agreements signed in late 2012 had not produced billings by year-end. The $76K is immaterial against a $9.0M loss. The policy wording difference is boilerplate."
+ }
+}

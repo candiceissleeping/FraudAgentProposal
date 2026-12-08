@@ -1,0 +1,175 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.220908,
+   "duration_ms": 116266,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 35742,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Net reserves / net premiums earned: high and volatile, peaking in 1998-99, falling in 2000, roughly flat to modestly up in 2001",
+    "observed": "The program's reserves_to_premiums (it appears to be gross reserves over net premiums earned) was 0.52 (1997), 1.46 (1998), 2.16 (1999), 1.51 (2000) and 1.72 (2001). That is the expected peak in 1999, the fall in 2000 and a rise of about 14% in 2001. The 2001 rise is more than 'flat', but it fits the WTC loss and gross reserves of $573m against $355m net. The 1997 level of 0.52 is well below 1x, which is lower than the 'well above 1x' expected, but it comes before the Nobel and 1999 events.",
+    "consistent": true
+   },
+   {
+    "expectation": "Prior-year reserve development small (within about ±5-10% of opening reserves) and mixed in sign, with no steady one-way trend",
+    "observed": "The sign alternates: 1998 +16.3m, 1999 -34.6m, 2000 +8.4m, 2001 -16.0m, with 1997 shown as 0. The program's signs are the reverse of the notes (notes: +34.6 in 1999, -8.4 in 2000, +16.0 in 2001), so the program appears to use positive = favourable. Development is 1.8% of opening reserves in 2000 and about 4% in 2001. The 1999 adverse figure of $34.6m is about 11.6% of the 1998 closing gross reserves of $298.8m, a little above the band. Adverse development in 1999 and 2001 is the conservative direction, so there are no steady favourable releases to hit targets.",
+    "consistent": false
+   },
+   {
+    "expectation": "Loss ratio about 25-35% in benign years and 1999, elevated in 1998, about 45% in 2001; combined ratio about 63% (1999), 69% (2000), 70% (2001)",
+    "observed": "Loss ratio was 23.6% (1997), 55.0% (1998), 34.9% (1999), 40.6% (2000) and 45.0% (2001). 1997, 1998, 1999 and 2001 fit. 2000, a supposedly benign year, is 40.6%, above the 25-35% range and higher than in 1999, the nine-event year. The combined ratios in the notes (63.0, 69.1, 70.2) match the expected levels. The loss ratio rose only 4.4 points in 2001 despite a WTC loss of about $48-50m (see unexpected items).",
+    "consistent": false
+   },
+   {
+    "expectation": "Net investment income about 25-50% of pre-tax income, yield about 5-6%, 2001 income lagging asset growth because $874m of cash was not yet invested",
+    "observed": "The figures give only 2001 investment income of $75.2m against operating income of $188.3m, which is about 40% and inside the range. Total assets rose 80% in 2001, and the cash raised in Oct-Nov was not yet invested, which fits the notes. Earlier years cannot be tested from the data supplied.",
+    "consistent": true
+   },
+   {
+    "expectation": "Realised gains small and variable, about 0-15% of pre-tax income",
+    "observed": "Realised gains were $18.1m in 2001, about 10% of operating income of $188.3m and of net income. No earlier-year figures were supplied, so any use of gains to fill weaker years (1998-99) cannot be tested. There is no contrary evidence.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross premiums written grow every year by about 15-25%, are about 75% property catastrophe, and soft-market years (1997-98) are flat; the four largest brokers supply about 80%",
+    "observed": "GPW was $351.3m, $433.0m (+23%) and $501.3m (+16%), reconciling to the segment data (382.8+50.2 and 373.9+77.5+50.0). Revenue was flat in 1998 (+2.3%) and 1999 (+3.7%), then +29.4% and +26.1%. Property catastrophe was 74.6% of 2001 GPW and the top-four brokers 79.9%. All fit. Growth is increasingly in specialty (see unexpected items), and revenue grew faster than GPW in 2000.",
+    "consistent": true
+   },
+   {
+    "expectation": "Reinsurance recoverables about 30-40% of gross reserves with an allowance of about 3-4%",
+    "observed": "From the notes, recoverables of $217.6m are 38% of gross reserves of $572.9m, and the $8m allowance is 3.7% of recoverables. Both fit. Earlier years and the trend were not supplied.",
+    "consistent": true
+   },
+   {
+    "expectation": "Net income volatile; operating cash flow positive and tracking earnings plus reserve growth; equity growth consistent with retained earnings and raises",
+    "observed": "Net income was 139.2, 74.6, 104.2, 127.2 and 165.8. Operating cash flow was positive every year and exceeded net income every year, so accruals to assets were negative (-1.5% to -8.4%), the opposite of income-inflating accruals. 2001 operating cash flow of $326.5m is explained roughly by net income plus the $169m rise in gross reserves. The 2000 operating cash flow of $250.8m (twice net income) happened while reserves were falling, which is not explained (see unexpected items). Equity rose $524m in 2001 against $378m of new equity plus retained earnings, which fits. Debt of $183.5m equals the $150m notes plus $33.5m of US loans.",
+    "consistent": false
+   },
+   {
+    "expectation": "Deferred acquisition costs rise in line with unearned premium; acquisition ratio stable; no large write-offs",
+    "observed": "No DAC or acquisition-cost figures were supplied. Deferred revenue (unearned premium) grew 57.0, 94.5, 98.4, 112.5 and 125.1, which is smooth. Cost of sales rose with revenue, and no write-off shows in the margins. This expectation could not be tested directly, and nothing contradicts it.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Revenue pattern: 2000 jump and 2001 quarterly shape",
+    "years": "FY2000, FY2001 (quarters)",
+    "observed": "Revenue was flat from 1997 to 1999 (254.7 to 270.2), then +29.4% in 2000 and +26.1% in 2001, which is faster than GPW growth of 23% and 16%. In 2001, Q1 revenue was $113.0m, then $100.8m in Q2 and $103.7m in Q3, before $123.4m in Q4.",
+    "why_unexpected": "Property catastrophe premium is earned pro rata and rates were rising, so quarterly revenue should climb steadily. A 10.8% drop from Q1 to Q2, and Q3 only flat despite WTC reinstatement premiums, is not explained by the profile. Realised gains, joint-venture income or reinstatement premiums may be lumpy; the cause was not identified.",
+    "size": "small"
+   },
+   {
+    "item": "Specialty reinsurance (finite, accident and health, aviation, workers compensation) growth",
+    "years": "FY1999-FY2001",
+    "observed": "Specialty GPW went from $2.7m (1999) to $37.7m (2000) to $77.5m (2001). Property catastrophe GPW grew only about 8% in 2001 (about $345m to $373.9m), so specialty and the Dec 2001 DaVinci/Glencoe growth supplied much of the increase.",
+    "why_unexpected": "The expectation called for fast specialty growth, but this is a new, less modelled business with estimated premiums, retroactive and finite accounting and long-tail reserves. It is a judgemental area where the company has little history and no outside actuary is mentioned. The segment disclosure was also reshaped each year (geographic in 1997, reinsurance/primary in 1998-2000, three lines in 2001).",
+    "size": "moderate"
+   },
+   {
+    "item": "Reinstatement premiums tripled in a benign year",
+    "years": "FY1999-FY2000",
+    "observed": "From the notes, reinstatement premiums were $6.8m (1999), $20.3m (2000) and $35.3m (2001). 1999 had nine major events and yet the lowest figure; 2000 was expected to be benign yet the figure tripled.",
+    "why_unexpected": "Reinstatement premiums are recorded on notification of a claim, so they should be highest in loss years. The pattern is the reverse for 1999-2000. It is also an estimate that lifts revenue, so it is worth testing.",
+    "size": "small"
+   },
+   {
+    "item": "Premiums receivable: 1998 spike and year-end/quarterly pattern",
+    "years": "FY1998; FY2000-FY2001 (quarters)",
+    "observed": "Receivables rose 71% in 1998 against revenue +2.3%, with DSO of 136 days against 81 the year before (the Nobel acquisition may explain this). In both 2000 and 2001, quarterly receivables ran high (150-167m in 2000, 125-153m in 2001) and then fell sharply at year end (95.4m and 102.2m, down 42% and 33% from Q3). In every 2001 quarter, receivables were below the same quarter of 2000 despite more premium. DSO fell from 100 to 85 days and receivables grew 7.1% against revenue +26%.",
+    "why_unexpected": "The year-end drop is probably seasonal (renewals written in Q1, collected over the year), and lower receivables is not a revenue-inflation signal. But the very low year-end level compared with the quarters is a pattern worth confirming, as are the unexplained lower 2001 levels. No allowance for doubtful premiums is shown (the allowance figures are n/a).",
+    "size": "small"
+   },
+   {
+    "item": "Operating cash flow of twice net income in 2000 while reserves fell",
+    "years": "FY2000",
+    "observed": "Operating cash flow was $250.8m (+92.5%) against net income of $127.2m (+22%). Accruals to assets were -8.4%. Reserves-to-premiums fell from 2.16 to 1.51, which means gross reserves fell by roughly $75m (about $479m to $404m).",
+    "why_unexpected": "Paying down reserves consumes cash, so operating cash flow should have been at or below earnings, not about $124m above. Unearned premium growth ($14m) and receivable collections explain only part. A classification change or large one-off collections (e.g. retrocession recoveries on 1999 events) may be responsible. The 2000 cash flow statement should be examined. The 2001 excess ($326.5m versus $165.8m) is largely explained by the $169m reserve build.",
+    "size": "moderate"
+   },
+   {
+    "item": "Quarterly cash flow swings in 2001",
+    "years": "FY2001 Q3-Q4",
+    "observed": "Operating cash flow was $112.0m in Q2, $19.5m in Q3 and $120.1m in Q4 (37% of the year). Q4 was 2.4 times Q4 net income of $50.6m. The Q4 2000 figure was $51.1m.",
+    "why_unexpected": "Timing of premium collection and claim payments does make cash flow lumpy, but the Q3 low and the large Q4 reversal, around the capital raises and the DaVinci consolidation, are not explained. Part of the Q4 amount may be DaVinci's opening cash and premium.",
+    "size": "small"
+   },
+   {
+    "item": "2000 loss ratio above the 1999 loss ratio",
+    "years": "FY1999-FY2000",
+    "observed": "Loss ratio was 34.9% in 1999 (nine events, $33bn industry loss) and 40.6% in 2000. The combined ratio was 63.0% and 69.1%. Gross margin fell from 70.5% in 1997 to 55.7% in 2001, while operating margin rose from 39.9% to 42.7% in 2001.",
+    "why_unexpected": "A benign year should have a lower loss ratio than a major-loss year. Either 1999 was released too favourably, or 2000 contains strengthening or growth in finite business. Rising gross margin pressure with rising operating margin implies investment income is covering the gap, which is plausible but worth checking.",
+    "size": "moderate"
+   },
+   {
+    "item": "WTC loss looks small in the financials",
+    "years": "FY2001 (Q3, annual)",
+    "observed": "The company's 8-Ks put the WTC loss at about $48-50m. Net claims of about $149.9m (45.0% of net premiums earned) are up only about $41m from 2000 (about $108.7m) while earned premium rose 24%, so the ex-WTC loss ratio was only about 31%, 10 points below 2000. Net income fell $10.4m from Q2 to Q3 (40.3m to 29.9m), roughly $12m below the Q1-Q2 run rate, far less than $48m. Q4 net income of $50.6m was the highest quarter in the data, and the notes say the 10-K excerpts read do not quantify the WTC loss.",
+    "why_unexpected": "The WTC figure may be net of reinstatement premiums, retrocession and tax, which would explain much of the gap, and the reinstatement premiums did rise $15m. But the implied improvement in underlying losses, and the lack of a quantified WTC loss in the annual report, should be checked against the reserve note. This is the most important reserve-adequacy question for FY2001.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reserve development data and sign convention",
+    "years": "FY1997-FY2001",
+    "observed": "The program's reserve_development has the opposite signs to the notes (the notes show +34.6 in 1999, -8.4 in 2000, +16.0 in 2001). FY1997 is 0.000, which looks like missing data. 1998 shows +16.3 in the program, which under the program's own convention (positive = favourable) would be favourable in the year of the $29.6m Nobel adverse development charge. The 1999 adverse amount is about 11.6% of opening reserves.",
+    "why_unexpected": "The expectation was adverse development in 1998-99. The 1998 figure is inconsistent with the Nobel charge unless the Nobel reserves were treated as acquisition or purchase adjustments. The convention should be confirmed before any conclusion about earnings management.",
+    "size": "small"
+   },
+   {
+    "item": "Q4 2001 earnings",
+    "years": "FY2001 Q4",
+    "observed": "Q4 revenue was 28.0% of the year and net income 30.5%; for 2000 the shares were 30.0% and 29.7%. Net income was $50.6m, up 69% on Q3, and above every other quarter of 2001 (Q1 $44.9m).",
+    "why_unexpected": "The shares are not abnormal for a reinsurer, and Q3 was depressed by WTC. But a record quarter after a $30bn industry loss, together with new capital and the reserves question above, is worth a look at Q4 reserve releases, reinstatement premiums and realised gains.",
+    "size": "small"
+   },
+   {
+    "item": "Unearned premium growth below written and earned growth",
+    "years": "FY2001",
+    "observed": "Deferred revenue (unearned premium) rose 11.1% to $125.1m, while GPW grew 15.8% and net premiums earned about 24%. Unearned premium was about 25% of GPW against 26% in 2000.",
+    "why_unexpected": "This is a mild difference and is consistent with mix and with Jan-1 renewals. It could also mean more premium was earned faster, or ceded, so it is a small note.",
+    "size": "small"
+   },
+   {
+    "item": "Net income and revenue differ slightly from reported figures",
+    "years": "FY2001",
+    "observed": "The program shows net income of $165.8m against $164.4m in the notes, and revenue of $440.9m against about $442.6m from the components. The $1.4m difference in net income is about the size of the preference dividend on the November 2001 issue (about $1.5m), so it may be net income before preference dividends.",
+    "why_unexpected": "Probably definitional, but it should be reconciled.",
+    "size": "small"
+   },
+   {
+    "item": "Prior-year reclassifications without explanation",
+    "years": "FY1997-FY2000 (restated in later filings)",
+    "observed": "Thirteen items were changed in later filings. They include: FY1998 cash flow, where the $58.9m Nobel acquisition moved from financing to investing (investing -31.4m to -90.3m; financing -78.3m to -19.4m); $27.6m moved from reinsurance balances payable to other liabilities; and 'other investments' moved into other assets in successive years ($15.0m for FY1999 and $7.2m for FY2000), which lowered reported investments and cash each time. None gave a reason.",
+    "why_unexpected": "Net income, equity and operating cash flow were unchanged, so this does not point to misstatement. But the repeated reclassification of the same asset caption in consecutive years, with no disclosure, suggests presentation instability. The Nobel price also differs between the 8-K ($54.1m), the notes ($56.1m) and the cash flow ($58.9m).",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test",
+    "years": "FY2001 annual report",
+    "observed": "MAD of 0.0222 across 1,457 numbers, in the non-conformity range (above 0.015).",
+    "why_unexpected": "Insurance tables contain many repeated and rounded figures, percentages, limits and multi-year schedules, so this is weak evidence on its own. It does not point to a specific account, and it should be read alongside the other items.",
+    "size": "small"
+   },
+   {
+    "item": "Inventory and allowance data not applicable",
+    "years": "All",
+    "observed": "Inventory, inventory days, inventory growth and the allowance ratio are n/a. The F-score and M-score were not computed for financial firms.",
+    "why_unexpected": "Not an anomaly: these tests do not apply to a reinsurer. The relevant allowances (reinsurance recoverables $8m and the deferred tax valuation allowance of $14.0m charged in 2001) are in the notes. The tax allowance and the 1998 Nobel items should be considered with the reserve estimates.",
+    "size": "small"
+   }
+  ]
+ }
+}

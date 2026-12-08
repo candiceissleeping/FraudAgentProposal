@@ -1,0 +1,170 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1383753,
+   "duration_ms": 34429,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__avmgje2; grep -n -i -E \"significant quantities|through at least December|slightest disruption|without merit|do not yet represent|invoices|forfeiture|reserved capacity\" FY2012.txt | head -30; head -c 2500 external/events.md",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 48763,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Dependence on capital markets and the share price. The company is pre-revenue and burns cash. It raised equity in Aug 2012 and says it may need more.",
+    "file": "FY2012.txt",
+    "quote": "We expect to fund our operations with our net product revenues from our commercial products, cash and cash equivalents supplemented by proceeds from equity or debt financings, and loans or collaborative agreements with corporate partners"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Optimistic forward-looking claims about the PC OEM licence, backed by no revenue, deferred revenue or receivable. They could support the stock price.",
+    "file": "FY2012.txt",
+    "quote": "believe that we will sell significant quantities of UniBoss™ touch sensors through this relationship."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Liquidity statement that depends on the cash estimate being right. Going-concern doubt was raised in FY2008-09, and the company is judged to be a small, loss-making issuer.",
+    "file": "FY2012.txt",
+    "quote": "We project that current cash reserves will sustain our operations through at least December 31, 2013"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Revenue fell 61% and the net loss is large. Investors judge milestones and design wins, not earnings. There is no earnings-based pay, so pressure is on the narrative and the cash runway.",
+    "file": "FY2012.txt",
+    "quote": "We currently do not yet represent a significant competitive presence in our industry."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant estimates: stock compensation (Black-Scholes, forfeiture rate) is the largest non-cash expense at about $2.5M. The forfeiture-rate line in the option table is blank.",
+    "file": "FY2012.txt",
+    "quote": "Forfeiture rates are estimated at grant date based on historical experience and adjusted in subsequent periods for any differences in actual forfeitures from those estimates."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Third-party R&D and lab costs are accrued on estimates. Lab spend rose by $1.09M while total liabilities are only about $349K, which points to possible under-accrual.",
+    "file": "FY2012.txt",
+    "quote": "The slightest disruption in our supply chain could also significantly increase our losses"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Year-end unusual transaction: the Dec 2012 PC OEM reserved-capacity licence and the Carestream agreement. The licence fee treatment is a judgement, and no deferred revenue appears at year-end. The Q4 net loss also stepped up by about $0.85M.",
+    "file": "FY2012.txt",
+    "quote": "We have signed a preferred pricing and reserved capacity license agreement with this PC OEM. We intend to utilize the license fee to expand our production capacity"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Litigation contingency with no accrual. The CIT suits were served in Dec 2012, and the damages are unquantified.",
+    "file": "FY2012.txt",
+    "quote": "We believe these allegations to be without merit and intend to vigorously defend this action. The potential impact of this action, which seeks unspecified damages, attorneys’ fees and expenses, is uncertain."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak audit and accounting capacity. A small regional auditor (PMB Helin Donovan, audit fees $82K), a thin finance team with the CFO also acting as Secretary and principal accounting officer, and a 27-person company. No ICFR audit is required. A footing error in FY2010 current assets was fixed in a later filing.",
+    "file": "FY2012.txt",
+    "quote": "PMB Helin Donovan, LLP (Houston) unqualified opinion; no auditor attestation of internal control (non-accelerated filer)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Concentrated management. Killion is CEO, President and a director, and no employment agreements exist. Offsetting this, the Chairman is independent and the audit committee has CPA financial experts. Related-party transactions are none.",
+    "file": "FY2012.txt",
+    "quote": "We are currently not a party to any such related party transactions"
+   },
+   {
+    "group": "attitude",
+    "factor": "Past regulatory lapse. In 2008 the SEC found the FY2007 10-KSB 'materially deficient' for omitting the management ICFR report. The review was closed in Oct 2008 and the company has had no later comments on accounting. This is a compliance-attitude signal that is old and not repeated.",
+    "file": "external/events.md",
+    "quote": "2008-07-17 SEC comment letter: no management ICFR report in FY2007 10-KSB; 2008-08-20 follow-up asking whether the report was 'materially deficient'; closed 2008-10-08"
+   },
+   {
+    "group": "attitude",
+    "factor": "Self-correction of a disclosure error. The July 2012 8-K corrected how Raptor and Altar Rock holders were treated as affiliates. It indicates sloppiness in disclosure, not an intent to mislead.",
+    "file": "external/events.md",
+    "quote": "2012-07-20 8-K 8.01: corrects reporting of securities held by the Raptor and Altar Rock funds and their treatment as affiliates"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management states ICFR and disclosure controls are effective, with no material weakness in any year. The statements come from self-assessment only, with no audit of ICFR. This is a mildly aggressive stance for a company this size.",
+    "file": "FY2012.txt",
+    "quote": "Management's report on ICFR concluded 'effective' as of 31 Dec 2012; no material weakness disclosed"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider trading is negligible and gives no signal. One sale of 1,500 shares ($10,275) in Q4 2012, near the $16.33 high, and small buys in 2011-12. No late filings (NT), no auditor change and no 10-K/A.",
+    "file": "external/form4_quarterly.csv",
+    "quote": "2012Q4: one sale, 1,500 shares, $10,275"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "disclosure",
+    "account": "Description of the PC OEM licence, the Carestream deal and the CIT litigation (promotional disclosure and contingencies)",
+    "how": "Management overstates commercial prospects ('significant quantities', 'six to twelve months') and leaves the PC OEM unnamed while the stock rose to $16.33. It may understate the CIT exposure and the dependence on a few partners. The aim is to support the share price and a later equity raise. Concealment would rely on not naming the counterparty, on unspecified damages and on the lack of any audited number tied to the claims.",
+    "concealment": "The counterparty is not named. Terms are not quantified. The 8-K and press releases are not audited. The litigation outcome is called 'uncertain', and no accrual or range is given.",
+    "if_true": "The licence fee shows no cash, deferred revenue or receivable. Later filings show the OEM agreement with no volumes or revenue. Later 10-Qs or 8-Ks show the CIT claims growing, or the UniBoss timetable slipping. The SEC sends comment letters on the OEM, or a later enforcement action cites misleading statements.",
+    "if_false": "The OEM agreement is later named, a fee is received, and UniBoss revenue starts. The CIT case is dismissed or settled for a small amount. Disclosures in the FY2013 10-K are consistent with the FY2012 text. Independent sources: the counterparty's own announcements, UK court records and the Texas federal docket."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Accrued R&D and lab costs, accounts payable and total liabilities (about $349K)",
+    "how": "Third-party prototype and lab invoices lag by months. Management under-accrues at year-end to reduce the loss or to keep cash-runway and burn figures flattering. Liabilities of about three weeks of spend are low for a company with lab spend up $1.09M.",
+    "concealment": "Accruals are not itemised in the notes. The auditor is small and fees are low. There is no ICFR audit. Small amounts look immaterial against a $9M loss.",
+    "if_true": "Q1 2013 R&D jumps with prior-period invoices. The accrued-liability note is thin or the balance grows sharply in 2013. Unrecorded-liability testing at the auditor would find items. The vendor statements (Carestream and others) show balances above those booked.",
+    "if_false": "Accrued liabilities and payables roll forward in line with the 2013 spend. There is no catch-up of FY2012 costs in the 10-Qs. Vendor balances at 31 Dec 2012 agree to the books."
+   },
+   {
+    "id": "H3",
+    "area": "estimates",
+    "account": "Stock-based compensation (about $2.5M) and equity accounts",
+    "how": "Black-Scholes inputs (volatility, term, forfeiture rate) are chosen to lower expense or to hide a Q4 true-up. The Q4 net loss was $2.89M against about $2.04M in Q1-Q3, so there may be a catch-up, or grants made after the price spike may be mis-valued or mis-dated. The effect would be to change the loss, not to inflate income, which is not the usual fraud motive.",
+    "concealment": "The assumptions are disclosed only in ranges. The forfeiture line is blank ('—'). The expense is non-cash and sits in both R&D and SG&A.",
+    "if_true": "Grant dates and strike prices do not match the stock price. The weighted volatility is out of line with peers. The 2013 10-Qs show restated or reversed expense. The Q4 charge is not explained in the 10-K. A recomputation from option tables gives a materially different number.",
+    "if_false": "The recomputed expense is within a few percent of the reported number. The Q4 step-up is explained by new grants after the price rise and by CIT legal costs. Grant dates match board minutes and Form 4s."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "PC OEM licence fee, Carestream agreement and other year-end agreements (deferred revenue and other income)",
+    "how": "A licence or reserved-capacity fee could be recognised or hidden. The 10-K says the fee will fund capacity, so cash may have been received, yet deferred revenue is 0 and revenue is $76K. Possible misstatements are fees booked as a reduction of R&D or equity, a side agreement, or omitted terms such as refundability.",
+    "concealment": "The counterparty is unnamed. The agreement may not be filed as an exhibit. The terms are not given.",
+    "if_true": "Cash or receipts are not reconciled with the 8-K. The 2013 filings show a fee or deferred revenue. The agreement is filed late or with a confidential treatment request. The SEC asks about its terms and accounting.",
+    "if_false": "No fee was received in 2012 (the cash flow shows no unusual receipt). The 10-K says the fee is due later. The 2013 10-Qs record it correctly, and the agreement is filed with the 10-Q."
+   },
+   {
+    "id": "H5",
+    "area": "revenue",
+    "account": "Engineering-services and thin-film revenue ($76K)",
+    "how": "Revenue recognition for engineering services over the service period and for sample film sales. Possible manipulation is cutting off sales early or booking milestone fees early to show commercial traction. The amounts are immaterial, and Q4 revenue is only 2.7% of the year, so this is the weakest hypothesis.",
+    "concealment": "Small invoices. Few counterparties. Policy language that allows recognition either 'over the period the service is performed or when the product is delivered'.",
+    "if_true": "Receivables or deferred revenue at 31 Dec 2012 are non-zero despite the tiny balance. Credits or reversals follow in Q1 2013. Counterparty confirmations differ. Revenue is booked on partners' sample orders without delivery.",
+    "if_false": "AR and deferred revenue are zero. Q4 revenue is tiny ($2K). Cash receipts match revenue. 2013 10-Qs show no reversals."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Fixed assets, capitalised patents and capitalised costs (about $1.7M of non-cash assets)",
+    "how": "Capex was $0.94M in 2012. R&D or prototype costs could be capitalised as production equipment or patents, to reduce the reported loss. There is no impairment test disclosed for equipment bought for lines that are not yet in production.",
+    "concealment": "Asset detail is not separately seen in the figures. Management states 'we do not believe fixed assets are impaired'.",
+    "if_true": "Equipment additions are out of line with the pilot-line scale or are not in service. Impairment follows in 2013. Depreciation is low relative to additions. Capitalised patent costs rise sharply.",
+    "if_false": "The asset note matches the capex in the cash flow. Equipment is in use and depreciation is consistent. No impairment is recorded later."
+   }
+  ],
+  "revenue_rebuttal": "Revenue fraud is largely implausible but not impossible, so H5 is only a weak hypothesis. Revenue is $76K (down 61%) against opex of about $9M. It is not used in any pay target, because pay is salary plus time-vested options. Q4 revenue is only $2K, receivables and deferred revenue are zero, and there are no distributors, channel or bill-and-hold features. Inflating $76K would not change the picture for investors, who focus on design wins and cash runway. The real risk is in promotional disclosure (H1) and in estimates (H2, H3)."
+ }
+}

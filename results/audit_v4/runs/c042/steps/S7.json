@@ -1,0 +1,84 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.202976,
+   "duration_ms": 48370,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 86638,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "No test overturns the earlier low-to-moderate view of revenue and income-inflation fraud. Several tests do contradict specific earlier statements. (1) The profile and H2 treated total liabilities of about $349K as accrued R&D plus payables. The balance sheet has one liability line, accounts payable, with no accrued-liabilities line, even though the stated policy is to accrue lagging contractor invoices on estimates. The policy and the presentation do not match. (2) H1 suggested the licence fee 'may be small or unpaid'. The 26 Feb 2013 press release calls the deal 'multi-million dollar', yet nothing is booked, Note 9 says 'None' and the agreement is not in the exhibit index. 'Small' is therefore not supported. (3) The profile expected the Q4 step-up to come from stock-comp grants after the price spike. The Form 4 data show only 32,000 shares granted on 27 Nov 2012 at $7.13, and the January 2013 grants fall after year-end, so grants do not explain it. (4) The earlier steps said fixed-asset and patent balances could not be tested. H6 showed net PP&E of $1.54M, no patent asset and an exact roll-forward. (5) The MD&A and note revenue-policy wording differ (the MD&A adds 'or when the product is delivered'). This contradicts the earlier view that the policy was consistent.",
+  "unresolved": [
+   "The cause of the Q4 2012 net-loss step-up (about $0.85M above the run-rate). AP rose about $245K in Q4 and the Nov grants are too small, so roughly $0.4-0.6M of non-cash or accrual charge is still unexplained and not disclosed in the 10-K or the results 8-K.",
+   "The PC OEM licence: counterparty, fee, payment timing, refundability and exclusivity period are all confidential and the agreement is not filed. Whether the 'multi-million dollar' fee was received, and where it will be recognised, cannot be tested from the filings.",
+   "Completeness of year-end liabilities. There is no accrued-liabilities line, the invoice lag is several months, and post-year-end invoices and vendor confirmations are unavailable. The Q1 2013 catch-up test cannot be run because the corpus ends on 26 Feb 2013.",
+   "The stock-compensation recomputation is only an order-of-magnitude check. There is no graded-vesting recomputation, the forfeiture rate is blank, volatility fell from 98.78% to 63.63%, and $2.7M is left to expense over 0.78 years.",
+   "The CIT litigation. 'Without merit' and 'no accrual' rest on management's view alone, and the case was only at the jurisdiction stage.",
+   "The management ICFR 'effective' conclusion is a self-assessment with no audit, from a thin finance team and a small auditor ($82K fee). The FY2010 footing error and the single-line liabilities presentation suggest weak review.",
+   "Whether the forward-looking claims ('significant quantities', 'six to twelve months') have a reasonable basis. Nothing independent confirms or contradicts them before the cut-off.",
+   "The Benford nonconformity (MAD 0.0180) is assumed to come from share counts and strike prices but was not tested."
+  ],
+  "strengthened": [
+   "Promotional-disclosure risk (H1/H4). The press release says 'multi-million dollar' while the financial statements show no fee, no deferred revenue, no exhibit and no subsequent-event note. The stock rose from about $6.70 to $16.33 on this narrative with no financial footprint.",
+   "Weak accrual and presentation practice (H2). AP is the only liability line despite a stated accrual policy, and the Q4 AP balance is more than three times the Q3 level. This is not evidence of under-accrual, but it is thin disclosure of an estimate area.",
+   "The unexplained Q4 charge (H3). The Nov 2012 grants are too small to explain it and no other cause is documented.",
+   "Policy-wording inconsistency between the MD&A and the note, and the blank forfeiture rate, add to the picture of a thin, low-quality review process at a small issuer."
+  ],
+  "weakened": [
+   {
+    "concern": "Early or inflated revenue (H5)",
+    "evidence": "The balance sheet shows AR of $0 and no deferred revenue. Q4 revenue is $2K (2.7% of the year). The cash flow reconciles to cash of $13,000,372 with no unusual receipt. No 10-K/A, NT 10-K or SEC revenue comment letter appears."
+   },
+   {
+    "concern": "Recognition or hiding of the PC OEM licence fee in 2012 (H4)",
+    "evidence": "The operating, investing and financing flows tie to the cash change. The deferred-revenue line is nil and there is no other income. The licence-fee policy is ratable recognition."
+   },
+   {
+    "concern": "Capitalisation of costs to reduce the loss (H6)",
+    "evidence": "The Note 3 gross additions of $941,680 equal the cash-flow capex of $941,679. The net PP&E roll-forward reconciles exactly. There is no patent asset. Depreciation is not unusually low and the useful lives are short at 3-5 years."
+   },
+   {
+    "concern": "Under-accrual to flatter the loss (H2)",
+    "evidence": "The 10-Qs show AP of $102K, $155K and $104K in Q1-Q3, rising to $349K at year-end, and the Q4 loss was the largest of the year. The direction is the opposite of income flattering. There was no financing pressure, with $13M of cash."
+   },
+   {
+    "concern": "Option backdating or mis-dating, and insider exploitation of the price spike (H3)",
+    "evidence": "The Form 4 grant dates and strike prices ($7.13 in Nov 2012, $16.35 in Jan 2013) follow the market price path. The only Q4 sale was 1,500 shares ($10,275). There was no restatement, 10-K/A or SEC comment on equity compensation after 2008."
+   },
+   {
+    "concern": "The fall in stock-comp expense from $4.0M to $2.5M",
+    "evidence": "Grants fell from 1.46M to 0.2M options, and the $2.7M unrecognised-cost disclosure is internally consistent."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "disclosure",
+    "account": "Timing of equity issuances and grants relative to the undisclosed PC OEM negotiations (Aug 2012 offering, 27 Nov 2012 insider grants, 20 Jul 2012 affiliate-status correction 8-K, 7 Dec 2012 announcement)",
+    "how": "Management knew of advanced OEM licence talks while the Aug 2012 prospectus sold company and selling-stockholder shares at $5.25. Eight insiders then received grants at $7.13 ten days before the 7 Dec 8-K, after which the stock reached $16.33. Prospectus or MD&A omissions, or spring-loaded grants, would be misleading disclosure. The July 2012 correction of Raptor and Altar Rock affiliate treatment, just before the offering with those holders as sellers, could also reflect inaccurate registration-statement information. The financial-statement effect is small, but the SEC could treat it as a disclosure or offering violation.",
+    "concealment": "The OEM talks are confidential and undated in the filings. The grants are small and look routine. The affiliate error is presented as a clerical correction. No audited number is affected.",
+    "if_true": "Board or compensation-committee minutes show OEM talks before Aug or Nov 2012. The Nov grants were approved outside the usual calendar. The Aug prospectus has no mention of the talks or of the affiliate treatment. The SEC raises comment letters on the S-3 or the grants. Later filings date the first OEM contact before the offering.",
+    "if_false": "The OEM contact began after the Aug offering. The Nov grants follow a regular annual or director-grant schedule used in prior years. The July 8-K merely tidied a Schedule 13D or Section 16 status issue. No comments or inquiries follow."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Unitemised Q4 2012 non-cash and accrual charge (about $0.4-0.6M beyond the AP increase), including remeasurement of non-employee awards and warrants and litigation costs",
+    "how": "The Q4 net loss was $2.89M against about $2.04M in Q1-Q3 and the net-loss-to-CFO gap was about $1.34M. A possible cause is the remeasurement of non-employee options or warrants after the price spike, an accelerated vesting or modification charge, or year-end audit or true-up entries. If the charge is misclassified between R&D and SG&A, or if some of it is a deferred or hidden item, the quarterly and annual numbers are misstated. The reverse is also possible: expenses that should fall in 2013, such as Jan 2013 grants at $16.35 or CIT costs, could be misplaced.",
+    "concealment": "The 10-K does not give a quarterly bridge. The stock-comp note shows only annual totals and ranges, and the forfeiture line is blank. Small non-cash entries sit inside a $9M loss and the auditor is small.",
+    "if_true": "A recomputation of non-employee and modified awards at the Q4 price gives a charge that is not in the books or is larger than booked. Q4 stock comp per the cash-flow adjustments is out of line with the Q1-Q3 pace. The 2013 10-Qs show a reversal or catch-up. Audit adjustments are not mentioned in the 10-K.",
+    "if_false": "The Q4 step-up reconciles to named items (AP increase, remeasured non-employee awards, CIT legal fees, new grants), the quarterly cash-flow adjustments tie to the note, and 2013 quarterly results show no reversal or catch-up."
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15220080000000002,
+   "duration_ms": 22307,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "recoverable",
+     "/tmp/audit_v4_jail_yotr9i9w"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yotr9i9w/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yotr9i9w/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yotr9i9w/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "valuation allowance.{0,80}(recover|reinsur)|written off|write-off",
+     "/tmp/audit_v4_jail_yotr9i9w/FY2000.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yotr9i9w; grep -n -i \"retrocession\\|collateral\" FY2000.txt | head -20; ls external/letters external/amend | head; python3 -c \"print(217.6/572.9,166.6/403.6,303.7/478.6,8/217.6,217556/166604-1)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56237,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2001 critical-accounting text (FY2001.txt lines 2792-2804) on how management estimates uncollectible recoverables and sets the $8m allowance.",
+   "Read the FY2001 MD&A on retrocession purchases (FY2001.txt lines 2985-2998). It says most of the $217.6m relates to outstanding case reserves that cannot be collected until the company pays the claim.",
+   "Read Note 4 (FY2001.txt lines 4820-4837) for the total recoveries netted against premiums and claims, the $7.5m valuation allowance against them, and the retroactive Stonington contract.",
+   "Read the Note 5 reserve rollforward (FY2001.txt lines 4865-4889) and computed recoverables as a share of gross reserves for 1999-2001.",
+   "Searched FY2000.txt for write-offs of recoverables and for a prior-year allowance. I found only a $1.0m Nobel goodwill write-off.",
+   "Looked for 8-Ks, NT filings and SEC letters in external/. The notes say there are none. The external/letters and external/amend directories do not exist."
+  ],
+  "anomalies": [
+   {
+    "item": "Recoverables rose 30.6% in 2001 (from $166.6m to $217.6m) against 2000, and the allowance is a single figure of $8m (3.7%).",
+    "explained": "partly",
+    "why": "Recoverables grew more slowly than gross reserves (up 42%). The ratio of recoverables to gross reserves fell from 63% in 1999 to 41% in 2000 and 38% in 2001, which is the opposite of the hypothesis. The only support for the allowance is management's statement that it is based on 'specific facts and circumstances', with no independent confirmation from the auditor, rating agencies or later write-offs."
+   },
+   {
+    "item": "The $7.5m valuation allowance against recoveries netted in premiums and claims ($160.4m in 2001) is a separate figure from the $8m. Recoveries were $160.4m, $52.0m and $255.3m in 2001, 2000 and 1999.",
+    "explained": "partly",
+    "why": "The large swings follow the 1999 events and the WTC loss, and total recoveries in 2001 are well below 1999. The allowance is about 4.7% of 2001 recoveries. The two allowances are described differently and there is no ageing or reinsurer-level detail, so this rests mostly on management's account."
+   },
+   {
+    "item": "The retroactive Stonington reinsurance recoverable ($14.4m, down from $23.2m) has a deferred recovery of $8.4m.",
+    "explained": "yes",
+    "why": "The balance fell year on year, which shows collections from the reinsurer are being received. The gain is deferred under SFAS 113, so it does not lift current income."
+   },
+   {
+    "item": "Reserve development in 2001 was favourable by $16.0m, after adverse development of $8.4m in 2000. The note attributes it to net additional recoveries on 1999 events.",
+    "explained": "partly",
+    "why": "Favourable development helps earnings, and the cause given (recoveries on 1999 events) bears directly on recoverables. The explanation comes only from management. The size is small (about 4% of opening reserves) and it reverses the 2000 sign."
+   },
+   {
+    "item": "The 2001 WTC loss looks small, and the ex-WTC loss ratio looks low. This could be consistent with large retrocession recoveries.",
+    "explained": "no",
+    "why": "Net recoverables rose only $51m, but the WTC loss is not quantified in the 10-K. Nothing independent shows that the retrocession recoveries are collectible."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "'to date we have not written off any significant reinsurance recoveries'; 'We expect to fully collect on all of this recorded reinsurance balance recoverable'; $8 million valuation allowance 'based on specific facts and circumstances'; the majority relates to outstanding claims reserves."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 4: recoveries netted were $160.4m, $52.0m and $255.3m (2001, 2000, 1999); $7.5m valuation allowance against them; Stonington recoverable fell from $23.2m to $14.4m."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "The reserve rollforward reconciles: losses recoverable of $217,556k, $166,597k and $303,688k, with net reserves of $355,321k and gross reserves of $572,877k. Recoverables were 38.0%, 41.3% and 63.5% of gross reserves in 2001, 2000 and 1999. Unqualified E&Y opinion dated 1/23/02. The notes record no NT filings, no 10-K/A and no SEC comment letters."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Losses and premiums recoverable were $167.6m at 12/31/00, down from $328.6m at 12/31/99. The filing shows no write-offs of recoverables."
+   }
+  ],
+  "innocent_explanation": "Recoverables follow catastrophe events. They peaked after the 1999 losses and were collected in 2000. They then rose in 2001 as more retrocession was bought and the WTC loss was ceded. The ratio to gross reserves fell as the company grew. A reserve for uncollectible amounts of about 3.7% is typical for a book of reinsurers that were evaluated individually. No later write-offs can be checked here because no filing after the FY2001 10-K was available."
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "anomalies": [
+  {
+   "item": "PC OEM licence: unnamed counterparty, undisclosed fee and terms, agreement not filed. The press release calls it 'multi-million dollar', yet the statements show no deferred revenue, no receivable and no revenue, and the subsequent-events note says 'None'.",
+   "account_area": "unusual transactions / disclosure",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The cash flow ties to the year-end cash balance and shows no unusual receipt, so nothing was booked early. That is evidence from figures that must reconcile. Whether a fee was received or is due in 2013 rests only on management's confidentiality claim. The risk is promotional disclosure, not a misstated number."
+  },
+  {
+   "item": "Q4 2012 net loss of $2.89M against about $2.04M in Q1-Q3.",
+   "account_area": "estimates / stock compensation / accruals",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Q4 option expense of about $0.64M is in line with the earlier quarters. The $228K restricted stock grant and the Q4 rise in accounts payable explain part of the step-up. About $0.4M is unitemised. The larger loss runs against income inflation."
+  },
+  {
+   "item": "Year-end liabilities are only accounts payable of $349K. There is no accrued-liabilities line, although the policy says contractor invoices lag several months and are accrued.",
+   "account_area": "accrued R&D / liabilities",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Accounts payable rose from $87K to $349K, and from about $104K at Q3. The direction is not income-flattering, and cash of $13M removes any motive to delay payment. Completeness cannot be tested because there are no filings after 26 Feb 2013."
+  },
+  {
+   "item": "Revenue fell 61% to $76K, with 93% of it in Q2. Nothing in revenue reflects the Q4 partnership announcements. The revenue policy wording differs between the MD&A and the note.",
+   "account_area": "revenue",
+   "size": "small",
+   "explained": "yes",
+   "reason": "Receivables and deferred revenue are zero, Q4 revenue is $2K, and the cash flow reconciles. The amount is immaterial and the wording difference looks like boilerplate drift."
+  },
+  {
+   "item": "CIT/Carclo litigation: no accrual, damages unspecified, claims called 'without merit'.",
+   "account_area": "contingencies",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The suits were served only weeks before filing and were at the jurisdiction stage. The disclosure is detailed. The merits view is management's own."
+  },
+  {
+   "item": "Stock-compensation inputs: volatility fell from 98.78% to 63.63%, the forfeiture rate is blank, and a $2.7M unrecognised cost remains.",
+   "account_area": "stock compensation",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The expense fell with grants, from 1.46M to 0.2M options. Grant dates and prices on Form 4 follow the market. There is no SEC comment on equity compensation. The recomputation was only an order-of-magnitude check."
+  },
+  {
+   "item": "Timing of the Aug 2012 offering (insiders and liquidating trusts selling), the 27 Nov 2012 grants, and the 7 Dec OEM announcement. The July 2012 affiliate-status correction 8-K.",
+   "account_area": "disclosure / offering",
+   "size": "small",
+   "explained": "partly",
+   "reason": "Form 4 shows no insider selling into the run-up to $16.33. There is no SEC inquiry. The date the OEM talks began is unknown."
+  },
+  {
+   "item": "Weak review and control capacity: a footing error in FY2010 current assets, a small auditor ($82K fee), no ICFR audit, and a 2008 SEC comment that the 10-KSB was 'materially deficient' for omitting the management ICFR report.",
+   "account_area": "internal control",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The errors are immaterial and the SEC letters are old and closed. The auditor's opinion is unqualified. There is no restatement."
+  },
+  {
+   "item": "Benford MAD of 0.0180, and low M-score and F-score.",
+   "account_area": "indicators",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The scoring models are uninformative with no receivables or inventory. The Benford result is probably caused by share counts and strike prices."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "The company is pre-revenue, loss-making and dependent on equity raises (Aug 2012 raise of $12.3M). The share price and Nasdaq listing matter. Pay is equity-heavy. There are no earnings-based bonuses or covenants."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Thin finance team, small auditor, no ICFR audit. Estimate areas are stock compensation and accruals. The unnamed OEM and unfiled licence agreement. A single liability line with no accruals note."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "No evidence of an aggressive attitude. The 2008 ICFR omission and the July 2012 affiliate-status correction are old or minor. There was no restatement, no late filing, no auditor change and no insider selling."
+  }
+ },
+ "flags": [],
+ "red_flags": [
+  "The press release says 'multi-million dollar' for the undisclosed OEM licence, but the statements show no fee, deferred revenue or exhibit, and Note 9 says no subsequent events.",
+  "The Q4 net loss step-up of about $0.85M is only partly explained.",
+  "The only liability is accounts payable despite a stated multi-month invoice lag.",
+  "The stock rose to $16.33 on a narrative with no financial footprint, with promotional forward-looking claims."
+ ],
+ "reasoning": "This is a pre-revenue micro-cap with immaterial revenue. Receivables and deferred revenue are zero. The cash flow, PP&E and equity roll-forwards reconcile. The Q4 anomalies increase the loss, which is the opposite of income inflation. The auditor is unqualified, and there are no SEC comments on accounting, no restatement or late filing, and no insider selling. The remaining risk is promotional disclosure around the OEM licence and thin accrual disclosure. Neither is likely to lead to an enforcement action on FY2012 accounting.",
+ "prob": 0.04
+}

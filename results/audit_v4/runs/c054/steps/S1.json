@@ -1,0 +1,178 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5236523000000001,
+   "duration_ms": 83315,
+   "num_turns": 21,
+   "n_tool_calls": 20,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; ls -R | head -100; cat external/events.md | head -150; wc -c *.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; cat external/proxy_index.csv; head -c 1500 external/8k_events.csv external/letters.csv external/nt.csv; grep -n \"\" index.md | grep -i FY2000 | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 1,400p FY2000.txt | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 400,800p FY2000.txt | cut -c1-300",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; grep -n \"ANNUAL REPORT TO SHAREHOLDERS\" FY2000.txt; awk 'NR>=800' FY2000.txt | grep -n \"\" | sed -n 1,5p >/dev/null; grep -n -i \"Management's Discussion\\|NOTES TO CONSOLIDATED\\|INDEPENDENT AUDITORS' REPORT\" FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; grep -n \"ANNUAL REPORT TO SHAREHOLDERS\" FY2000.txt; grep -n -i \"Management's Discussion\\|NOTES TO CONSOLIDATED\\|INDEPENDENT AUDITORS' REPORT\" FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 1454,1480p FY2000.txt|cut -c1-200; sed -n 2170,2330p FY2000.txt | cut -c1-220",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 2591,3000p FY2000.txt | cut -c1-200 | grep -v \"^\\s*$\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 1480,1620p FY2000.txt | cut -c1-200; sed -n 1619,1700p FY2000.txt | cut -c1-200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; sed -n 1700,2170p FY2000.txt | cut -c1-200 | grep -v \"^\\s*$\" | grep -v \"^---\" ",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ns4h246e/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ns4h246e/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ns4h246e/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ns4h246e/external/proxy/2001-03-13.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ns4h246e/external/proxy/2001-03-13.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; for f in FY1996 FY1997 FY1998 FY1999; do echo \"== $f\"; grep -n -i -A4 \"ITEM 3.  *LEGAL\\|^ITEM 9\\.\\|extraordinary\" $f.txt | cut -c1-200 | head -60; grep -n -i \"Deloitte\\|Arthur Andersen\\|Ernst\\|Coopers\\|KPMG\" $f.txt | head -8; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ns4h246e; grep -n -i \"Deloitte\" FY2000.txt | head; grep -n -i \"certain relationships\\|CERTAIN TRANSACTIONS\" external/proxy/2001-03-13.txt external/proxy/2000-03-10.txt | head; grep -n -i \"fiscal year 1999\\|fees\" external/proxy/2000-03-10.txt | head",
+     ""
+    ],
+    [
+     "Grep",
+     "extraordinary|Deloitte|Arthur Andersen|Ernst &|Coopers|KPMG|Price Waterhouse",
+     "/tmp/audit_v4_jail_ns4h246e"
+    ],
+    [
+     "Grep",
+     "ITEM 3\\.|ITEM 9\\.|no changes in or disagreements|legal proceedings",
+     "/tmp/audit_v4_jail_ns4h246e"
+    ],
+    [
+     "Grep",
+     "beneficial|%|related|Melvin",
+     "/tmp/audit_v4_jail_ns4h246e/external/proxy/2001-03-13.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "M/I Schottenstein Homes (NYSE: MHO, Columbus, Ohio) is a US single-family homebuilder. It was ranked the 16th largest US single-family builder in 1999 (Builder Magazine). It builds in 11 markets: Columbus, Cincinnati, Indianapolis, Tampa, Orlando, Palm Beach County, Charlotte, Raleigh, Virginia/Maryland (Washington, D.C. suburbs) and Phoenix. It has been #1 in Columbus for 12 years, with a market share above 20%, and about 40% of 2000 operating income came from Columbus. Competition is described as 'highly competitive': national, regional and local builders, some with greater resources, plus the resale market. Competition is for buyers, land, financing, materials and subcontractors. The business is cyclical and depends on interest rates and local economies. Prime rate rose four times from Q4 1999 through 2000, and the company says this, plus higher material and labor costs, lowered new contracts slightly. New contracts were 4,027 in 2000, 4,072 in 1999 and 4,108 in 1998, yet January 2001 contracts were 34% above January 2000. Other cited risks: land development, moratoriums (Florida, Raleigh), labor shortages (plumbing, foundation) and regulation. Expansion was by opening new divisions (Phoenix 1996), not acquisitions. Industry-wide, 2000 was a strong year with record earnings.",
+  "revenue_sources": "2000 revenue was $935.0M (1999 $852.4M; 1998 $739.6M; 1997 $614.0M; 1996 $577.2M). Homebuilding was $920.1M: housing sales $900.5M (97.9% of homebuilding), lot and land sales $18.3M (1999 $15.0M; 1998 $21.9M) and other $1.3M. Financial services was $19.7M before a $4.7M intersegment elimination: loan origination fees $5.1M, sale of loans $8.8M, other (mainly title) $5.8M. Financial services pre-tax income was $12.2M of $72.6M total (homebuilding $52.4M, unallocated $7.9M). 4,070 homes were delivered in 2000 (3,941 in 1999; 3,629 in 1998) at an average price of about $221K. Backlog was 2,111 homes / $492M. By region: Ohio/Indiana 2,567 homes, Florida 725, NC/VA/MD/AZ 778. Product lines: Horizon $90-205K, M/I Homes $135-280K, Showcase $200-400K, M/I Custom (Phoenix only) $430K-$1.1M, plus townhomes. Net income was $44.4M (1999 $41.6M; 1998 $27.7M; 1997 $17.4M; 1996 $14.1M).",
+  "revenue_recognition": "Note 1: 'Revenue and cost of revenue from the sale of real estate are recognized at the time title is transferred to the buyer'. Discounts and incentives reduce revenue. A home counts as delivered only when the closing has occurred and title has passed. Backlog is not revenue. Backlog cancellations were about 11-13% (12.2%, 11.1%, 12.8%), mostly buyers who cannot get financing. Contracts can be contingent on the buyer selling an existing home or on financing. The company builds a limited number of speculative homes (107 at 12/31/00, 135 at 12/31/99, 159 at 12/31/98). Lot and land sales to outside builders are lumpy and high-margin (Washington D.C., Maryland, Phoenix). Lot and land margin was about 17% in 2000 versus 29% in 1999. Revenue is heavily weighted to Q3/Q4: 2000 quarterly revenue was $173.9M, $234.7M, $245.6M and $280.9M. M/I Financial recognizes application fees when received and origination fees when the loan closes. Gains on loan sales are recorded when the loans and servicing rights are sold to outside investors. Hedge gains and losses are deferred and included in the gain or loss on sale ($3.9M of hedging gains deferred at year end 2000). Title agency income is equity-method. Cash flows and revenue timing around year end (the Q4 delivery bulge) are a potential manipulation point.",
+  "customers_and_suppliers": "Customers are individual home buyers, so there is no customer concentration. About 92% of financed buyers use M/I Financial in the eight markets where it operates. Geographic concentration: Columbus is about 40% of operating income, and Ohio/Indiana is about 60% of deliveries. Suppliers and subcontractors: independent subcontractors build under written, fixed-price agreements of 6-12 months. The company cites shortages and price pressure in materials and labor, with no single named supplier. Land comes from internal development (about 70% of lots), outside developers under option contracts (5,400 lots, about $132M) and 27 JVs/LLCs. M/I Financial sells all loans, with servicing rights, to outside investors and sub-services a small retained portfolio. Cash and escrow cash are held primarily in one bank. The company has ten bank lenders.",
+  "financing_and_covenants": "At 12/31/00: total assets $567.6M, shareholders' equity $228.9M, bank notes payable $142.5M, mortgage notes $16.7M, and $50M of 9.51% Senior Subordinated Notes due 8/29/2004 (issued Aug 1997; $25M of subordinated notes in 1996, with a $1.3M extraordinary loss on a 1996 redemption). The bank facility is unsecured (LIBOR plus margin) and was renewed 8/23/2000: $280M limited to a borrowing base, with $35M letters of credit, maturing 9/30/2004, and $115.8M drawn. A separate $30M M/I Financial warehouse line ($26.7M drawn) expires 6/22/2001 and needs renewal. Unused availability was $167.5M. Covenants: minimum net worth and working capital, financial ratios, limits on additional debt, land acquisition, dividends and certain inventory. Only about $2.15M of retained earnings was available for dividends and buybacks at 12/31/00, so covenant capacity is tight given the buyback programme. The subordinated notes have similar restrictions. Three $25M interest rate swaps (6.25-6.40% fixed) run to 2003. Letters of credit and completion bonds were about $44.9M. Capitalized interest was $10.3M (1999 $8.9M), interest incurred $19.8M versus $18.4M expensed. Debt/equity improved to about 0.9 from 1.1 in 1999. The Feb 2000 buyback of up to 2M shares had repurchased 1.4M shares by year end at about $17. Dividends were $0.20 a share annually since 1998 ($0.15 in 1998). No regulatory capital requirement beyond FHA/VA/FNMA/FHLMC approvals for M/I Financial.",
+  "investments_acquisitions_unconsolidated": "27 land joint ventures/LLCs with 33-50% interests are equity-method (not consolidated). Company equity in them was $21.3M (1999 $19.1M). They hold $53.7M of lots and land, have no debt in 2000 and tiny reported losses ($259K in 2000). The company took $20.2M of developed lots as distributions in 2000 ($19.0M 1999; $17.4M 1998). It has letters of credit of about $5.2M as completion bonds for the JVs. It owns 49.9% of two title agencies (equity method, about $10K investment, $1.9M of fees paid to them in 2000) and a majority of two others (consolidated). There were no acquisitions; growth was by new divisions. The home office was leased from an LLC in which the company held 1/3, and it bought the other 2/3 in Sept 1998 (rent $849K in 1998). The company bought 1.2M shares from the Melvin Schottenstein family and trusts in 1997 at $11.85 (resold publicly 5/5/1998). In Nov 2000 it bought 75,000 shares from director and President Robert Schottenstein at $22.875, which was the closing price less $0.125 (Board unanimously approved). Options and contracts for 5,400 lots (about $132M) are off-balance-sheet commitments.",
+  "judgemental_policies_and_estimates": [
+   "Inventory valuation and impairment: cost not in excess of net realizable value. Reserves are 'deemed adequate' and the deferred tax asset for the inventory reserve is $2.9M. Impairment is tested annually on undiscounted cash flows (land, lots, development costs).",
+   "Allocation of land, development, capitalized interest and real estate taxes to lots by relative estimated market value, then to cost of sales at closing. Costs to complete are estimated on closing, so margin is affected.",
+   "Capitalized interest ($10.3M at year end, up from $8.9M), released as homes close.",
+   "Warranty reserve: expense $7.1M in 2000 ($6.5M 1999), with 2-year and 30-year structural warranties; warranty, insurance and other reserves of $5.7M (deferred tax asset).",
+   "Timing of revenue at closing and the Q4 delivery bulge. Lot and land sales margins are volatile, and one Maryland sale in 1999 had an 'unusually high margin'.",
+   "Mortgage banking: gain on sale of loans and servicing, fair value of loan commitments, hedge accounting and deferral of $3.9M of hedge gains. SFAS 133 adoption in Jan 2001 gave a $2.7M after-tax cumulative adjustment.",
+   "Equity-method JV accounting and allocation of lots at cost.",
+   "Deferred tax asset ($9.0M net) and effective tax rate (38.8%, 39.5%, 40.6%).",
+   "Deferred compensation and incentive accruals (bonus accruals tied to net income).",
+   "Stock option fair value (immaterial)."
+  ],
+  "performance_measures_and_targets": "Management and analysts focus on net income (record $44.4M), EPS ($5.52 diluted), revenue, homes delivered, new contracts, backlog (units and value), gross margin (19.2% homebuilding), return on equity (above 20%), homeowner satisfaction (above 98%), debt levels and land position. Compensation (2001 proxy): the Executive Officers Compensation Plan (approved by shareholders in 1999) sets an Award Formula and Performance Goals in three areas: (i) specified levels of net income, (ii) return on shareholders' equity, (iii) homeowner satisfaction ratings from company surveys. Bonus caps are 5x salary for the CEO, 3.5x for the President and COO, and 1.75x for the CFO. Actual targets are not disclosed. For 2000 all officers 'earned nearly the maximum': CEO $2.81M bonus on $575K salary (about 4.9x), Robert Schottenstein $1.10M, Steven Schottenstein $1.01M, CFO Creek $430K including a $50K bonus for taking over as CFO. 1999 CEO bonus was $2.875M, exactly 5x salary, so the cap was fully reached. 1998 was $2.09M. Part of the bonus is auto-invested in stock under the Executives' Deferred Compensation Plan. Annual manager incentives are based on financial performance, income growth and customer satisfaction. Covenants are net worth, working capital and ratios (retained earnings available for dividends only $2.2M). The 50% year-over-year 1999 net income increase and 9% revenue growth in 2000 give strong incentive to hit net income targets.",
+  "changes_over_five_years": [
+   "Revenue grew 62% from $577M (1996) to $935M (2000). Net income grew 215% from $14.1M to $44.4M; diluted EPS rose from $1.60 to $5.52.",
+   "Phoenix division opened in 1996. Title JVs formed in 1996 (Columbus/Indianapolis), 1997 (Tampa/Orlando) and 1998 (Cincinnati/VA/MD), and a Washington D.C. title agency expansion in early 1999.",
+   "1996: $25M subordinated notes redeemed (extraordinary loss $1.3M). Aug 1997: $50M 9.51% senior subordinated notes issued.",
+   "1997: repurchased 1.2M shares from the Melvin Schottenstein family. 5/1998: those treasury shares resold to the public, raising equity ($115.5M in 1997 to $166.6M in 1998). Dividends began in 1998 ($0.15), then $0.20 a year.",
+   "Gross margin rose from 18.9% (1996) to 21.3% in 2000 consolidated. Homebuilding margin was 18.3% in 1998, 19.5% in 1999 and 19.2% in 2000.",
+   "Sept 1998: bought remaining 2/3 of home-office LLC.",
+   "Nov 1998: Executives' Deferred Compensation Plan adopted and 1993 stock plan amended (shareholder approval April 1999). Executive Officer Compensation Plan and committee adopted in 1999 (Section 162(m)).",
+   "Jan 1999: Robert and Steven Schottenstein became Vice Chairmen; Steven became COO.",
+   "Feb 2000: board authorized repurchase of up to 2M shares (1.4M bought in 2000, share count down from 8.8M to 7.5M). Diluted shares fell from 8.9M to 8.1M, boosting EPS.",
+   "Aug 2000: bank facility refinanced and expanded to $280M, maturity extended to 9/30/2004.",
+   "Sept 2000: CFO Kerrii Anderson (CFO since 1987) resigned to become Wendy's CFO, and Phillip Creek was appointed.",
+   "Jan 2001: SFAS 133 adopted ($2.7M cumulative effect).",
+   "Land holdings and development rose substantially (inventory up 12.6% in 2000; 11,400 owned lots and 5,400 optioned). Debt rose from $105M in 1998 to $162M in 1999, then fell to $159M in 2000.",
+   "Data quality item: the FY2000 annual report's Q4 1999 quarterly net income is shown as $1,228K, but the four quarters must sum to $41,611K, so it should be $11,228K. This is a typographical error in the filing."
+  ],
+  "auditor_by_year": {
+   "FY1996": "Deloitte & Touche LLP (Columbus), unqualified",
+   "FY1997": "Deloitte & Touche LLP, unqualified",
+   "FY1998": "Deloitte & Touche LLP, unqualified",
+   "FY1999": "Deloitte & Touche LLP, unqualified",
+   "FY2000": "Deloitte & Touche LLP, unqualified (report dated Feb 16, 2001, GAAS, no explanatory paragraph)"
+  },
+  "auditor_changes_or_disagreements": "None. Item 9 in every year (FY1996 to FY2000) states 'no changes in or disagreements with accountants'. Deloitte & Touche was the sole auditor for all five years and was re-selected for FY2001. Audit fees for 2000 were $191,000 for the audit and 10-Q reviews, plus $50,000 of other fees (about 26% of the total, non-audit). No financial information systems design fees. The audit committee said the other services were compatible with independence. The audit fee is small for a $935M-revenue company.",
+  "internal_control_findings": "None disclosed. No management report on internal control and no auditor's internal control report was filed (none required in 2000). No material weaknesses or reportable conditions are mentioned in the 10-Ks, the 10-Qs or the proxy. The audit committee report says it discussed 'the quality and adequacy of the Company's internal controls' with management, internal auditors and Deloitte, and reviewed the internal audit results. The company has an internal audit function. Contextual weaknesses: the CFO changed in Sept 2000, and the audit committee gained a non-independent member (ex-CFO Anderson, on 2/13/2001). The Q4 1999 net income typo in the annual report suggests limited proofreading, though it is not a control finding.",
+  "management_turnover": "CEO: Irving E. Schottenstein (age 72) has been CEO since Aug 1986 and Chairman since 1976 (no change). President: Robert H. Schottenstein since May 1996, Vice Chairman since Jan 1999. COO: Steven Schottenstein, Vice Chairman and COO since Jan 1999 (Senior Executive VP from May 1996). CFO: Kerrii B. Anderson was CFO from 1987 to Aug 31, 2000 (about 14 years), resigned to join Wendy's International as CFO and stayed as a director (since 1998). Phillip G. Creek was appointed CFO Sept 1, 2000 and got a $50,000 special bonus. Directors: Thomas D. Igoe joined in 2000 and became Audit Committee chairman on April 19, 2000. Jeffrey Miro and Anderson joined in 1998, Traeger in 1997, Bohm in 1994, and Smoot in 1993. The CFO change in the audit year (new CFO for Q4 and year-end 2000) is a point to note. There was no change of auditor or disclosed change of counsel.",
+  "management_domination": "Yes, family-dominated. Irving E. Schottenstein (CEO and Chairman) and his two sons (President and COO, both Vice Chairmen and directors) hold the three top roles; the proxy states 'Irving E. Schottenstein is the father of Robert H. Schottenstein and Steven Schottenstein'. The Schottenstein family owns about 36% of the shares (the company says its executive officers and directors and family 'have significant voting power'), and the three named officers each hold about 7%. The three family members sit on the Executive Committee, which can exercise all Board powers between meetings (took five written actions in 2000), and the full Compensation Committee includes the CEO and President (and Steven from Feb 2001). The Board has no nominating committee ('the full Board selects the nominees'). Of 10 directors, 3 are family executives, one is the ex-CFO and 6 are outsiders. The Board met only four times in 2000. The Executive Officer Compensation Committee consists of outside directors only (162(m)). Bonuses are very large (CEO $2.8M at nearly the 5x cap; about $5M for the three family members), as are perks ($101K personal use of company property for the CEO). Related-party dealings include the 75,000 shares bought from the President at a $0.125 discount to market. Offsetting mitigants: institutional holders (FMR 14.9%, Dimensional 9.3%, Heartland 5.9%) and an audit committee of outside directors with a bank/finance background. Centralized family control raises management-override risk.",
+  "legal_and_regulatory_proceedings": "Only 'routine litigation incidental to our business', not material (Item 3 and Note 14, repeated in all five years). No SEC investigation, regulatory agreement, consent decree or class action disclosed in any filing through 2001-03-28. The company is subject to FHA/VA/HUD, FNMA/FHLMC approval requirements for M/I Financial, and zoning/environmental regulation (building moratoriums in Florida and Raleigh). External files show no 8-Ks, no SEC comment letters, no late-filing notices.",
+  "external_events": [
+   "1996-04-04, 1997-03-31, 1998-03-24, 1999-03-17, 2000-03-10, 2001-03-13: DEF 14A proxy statements filed on time each spring (external/proxy/). The 2001 one shows CFO change, Anderson's non-independent audit committee seat, the 75,000 share purchase from the President, and audit fees of $191K plus $50K other.",
+   "1996-05-13 through 2000-11-14: 15 Form 10-Qs filed (external/10q/), apparently all on time (no NT 10-Q), with no amendments.",
+   "8-K filings: none (external/8k_events.csv is empty). SEC staff comment letters: none (letters.csv is empty). Late-filing notices (NT 10-K/10-Q): none (nt.csv is empty). Amended 10-K/As: none (no external/amend directory contents).",
+   "Insider trades: no open-market purchases or sales by officers or directors (external/form4.csv and the quarterly file report none). There were private transactions: Nov 10, 2000 the President sold 75,000 shares to the company at $22.875 (proxy 2001-03-13); CFO Anderson exercised 14,400 options on Sept 18, 2000 for $125K on resignation. The Section 16 compliance statement says no late filings.",
+   "Dividends: $0.05 quarterly ($0.20 a year) in 1999 and 2000, with the Nov 15, 2000 and Feb 13, 2001 dividends confirmed. No dividend change, but a buyback was authorized Feb 15, 2000 (1.4M shares bought by 12/31/00).",
+   "2000-08-23: new bank loan agreement ($280M, covenants modified 'minor', described in FY2000 Note 5 and the 2000-08-11/2000-11-14 10-Qs timing).",
+   "2000-08-31/09-01: CFO Anderson resigned and Creek appointed (no 8-K filed, disclosed in the 2001 proxy and 10-Q/10-K only). Audit committee gained Anderson on 2001-02-13, not independent under NYSE rules."
+  ]
+ }
+}

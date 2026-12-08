@@ -1,0 +1,107 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1891878,
+   "duration_ms": 30938,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; grep -n -i -E \"stock.based compensation|stock compensation|accounts payable|accrued|non-employee|nonemployee|modif\" FY2012.txt | head -80; ls external/10q | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; sed -n 1395,1415p FY2012.txt; sed -n 1480,1510p FY2012.txt; sed -n 1615,1635p FY2012.txt; sed -n 1771,1800p FY2012.txt; for f in external/10q/2012-05-11* external/10q/2012-07-30* external/10q/2012-11-07*; do echo $f; grep -n -i -E \"stock compensation expense|accounts ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; grep -n -i -E \"legal|professional|fourth quarter|restricted\" FY2012.txt | sed -n 1,40p; grep -n -i -E \"legal|restricted|stock\" external/8k/*2013-02-26* | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; sed -n 1484,1500p FY2012.txt; sed -n 1623,1630p FY2012.txt; for f in external/10q/2012-05-11* external/10q/2012-07-30* external/10q/2012-11-07*; do echo $f; grep -n -i -E \"stock compensation|restricted stock|accounts payable\" $f | head -8; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; sed -n 1484,1500p FY2012.txt; sed -n 1623,1630p FY2012.txt; grep -n -i -E \"stock compensation|restricted stock|accounts payable\" external/10q/2012-05-11_2012-03-31.txt external/10q/2012-07-30_2012-06-30.txt external/10q/2012-11-07_2012-09-30.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; f=external/10q/2012-11-07_2012-09-30.txt; sed -n 191p $f; sed -n 685,690p $f; sed -n 713,718p $f; grep -n -i \"nine months ended September 30, 2012\" $f | grep -i -E \"compensation|research|legal\" | head -6",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7gyd89b9; sed -n 191,193p external/10q/2012-11-07_2012-09-30.txt; sed -n 685,690p external/10q/2012-11-07_2012-09-30.txt; sed -n 713,718p external/10q/2012-11-07_2012-09-30.txt; grep -n -i -E \"total compensation expense recognized\" external/10q/2012-11-07_2012-09-30.txt; sed -n",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 49047,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the FY2012 cash flow statement (FY2012.txt). Stock compensation was $2,482,911, restricted stock issuance $228,160, depreciation $554,675, and the AP increase $261,215. These are itemised, not a lump.",
+   "Compared the 10-Q year-to-date option expense with the annual figure (external/10q/2012-05-11, 2012-07-30, 2012-11-07, and FY2012.txt). Option expense was about $0.6M in Q1, $1.2M for six months, $1.846M for nine months and $2.483M for the year. Implied Q4 option expense is about $0.64M, in line with the Q1-Q3 pace of about $0.6M a quarter. So there is no remeasurement or modification spike in options.",
+   "Searched FY2012.txt for the restricted stock grant. It shows 32,000 shares granted on 27 Nov 2012 that vested immediately, valued at $228,160 (Summary Compensation and Director tables, and the equity statement). It was booked in Q4 and is split into SG&A $200K and R&D $29K in MD&A. This explains about $0.23M of the Q4 step-up.",
+   "Checked the MD&A expense bridges and the stock-comp and non-employee notes (FY2012.txt). SG&A and R&D stock comp tie to the $2.5M note total of $1.27M plus $1.21M. Legal expense rose only $120K to $349K for the year, so CIT costs (suit served Dec 2012) are small. The note and policy text mention non-employee awards but show no specific non-employee or warrant remeasurement charge.",
+   "Tied the Q4 AP movement to the balance sheet. AP was $305K at 30 Sep 2012 (10-Q) and $349K at year end ($87K a year earlier), so the AP build in Q4 is modest and the year-end accrual is not unusually large.",
+   "Looked for 2013 reversals or catch-ups, audit adjustments and late filings. No 10-K/A, NT 10-K or auditor change appears in the events list, and no post-2013-02-26 filing exists in the set. The 2013 retrospective test is therefore impossible, and I note the audit report is unqualified.",
+   "Searched for a Q4 bridge in the 10-K (FY2012.txt). There is no quarterly bridge, and Item 9A reports no changes in internal control in Q4."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 2012 net loss of $2.89M against about $2.04M in Q1-Q3, with a wider net-loss-to-CFO gap",
+    "explained": "partly",
+    "why": "Filed figures that must reconcile show the Q4 option charge at about $0.64M, in line with the earlier quarters, plus a $228K immediately vested restricted stock grant on 27 Nov 2012 (also in the proxy tables). That leaves roughly $0.4-0.5M unitemised, likely year-end R&D, lab and legal accruals and the AP build. The 10-K gives no quarterly bridge, and there is no independent confirmation such as audit-adjustment disclosure."
+   },
+   {
+    "item": "Possible remeasurement of non-employee awards or warrants, or a modification charge, after the Q4 price spike",
+    "explained": "partly",
+    "why": "Option expense in Q4 is not out of line, and no warrant or non-employee remeasurement line appears in the cash flow or equity statement. Management's notes are silent on non-employee awards, so the absence is only weakly informative."
+   },
+   {
+    "item": "Quarterly stock-comp pace and misplacement of 2013 items (Jan 2013 grants, CIT costs) cannot be tested for reversal",
+    "explained": "no",
+    "why": "No 2013 filings are available. Legal expense of $349K for the year suggests CIT costs are small, but no independent evidence confirms cut-off."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Cash flow: stock comp $2,482,911; restricted stock $228,160; AP +$261,215. MD&A: SG&A stock comp $1,270K plus restricted $200K; R&D stock comp $1,214K plus restricted $29K; legal $349K vs $229K. Proxy tables: restricted stock vested immediately on 27 Nov 2012."
+   },
+   {
+    "file": "external/10q/2012-11-07_2012-09-30.txt",
+    "kind": "management",
+    "detail": "Nine-month option expense of about $1.8M ($1,846,492 in the cash flow); AP of $305,474. Q1 and Q2 10-Qs show $0.6M and $1.2M year to date. These reconcile with the annual figure, so Q4 option expense is about $0.64M."
+   },
+   {
+    "file": "FY2012.txt (audit report)",
+    "kind": "independent",
+    "detail": "PMB Helin Donovan, unqualified opinion dated 26 Feb 2013. There is no ICFR audit because the company is a non-accelerated filer, and the auditor is small. This gives only limited comfort."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No 10-K/A, NT 10-K, auditor change or SEC comment on stock compensation or estimates in the FY2012 period. The 2008 and 2010 SEC letters did not concern estimates."
+   }
+  ],
+  "innocent_explanation": "In Q4 2012 the company granted 32,000 shares of restricted stock that vested immediately, a charge of $228K. It also recorded ordinary year-end increases in R&D and lab accruals and legal fees (CIT suits served Dec 2012), and some seasonality in costs. Option expense continued at its normal pace of about $0.6M a quarter. Together these account for most of the roughly $0.85M step-up in the Q4 loss, and the rest is small and consistent with a development-stage company's lumpy spending."
+ }
+}

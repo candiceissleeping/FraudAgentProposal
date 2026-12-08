@@ -1,0 +1,143 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.159024,
+   "duration_ms": 72683,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 31961,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable small and moving with revenue; no rise in FY2012",
+    "observed": "AR was 78 in FY2010, 4.55 in FY2011 and 0 in FY2012 (thousands), against revenue of 244, 195 and 76. DSO fell from 117 days to 8.5 to 0. Quarterly AR follows revenue: Q4 2011 AR of 4.55 against Q4 revenue of 4.94, and AR of 0 in Q1, Q3 and Q4 2012. Q2 2012 AR was 48 on revenue of 71. AR growth was -94% and then -100%. There is no receivable build-up.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts zero or negligible and stable",
+    "observed": "No allowance is reported in any year (n/a). With AR at 0 to 78 and no reported write-offs, no allowance is needed. The figures give no sign of reserve manipulation. This cannot be tested further.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash used in operations smaller than net loss, with a stable gap driven by stock compensation",
+    "observed": "FY2012 CFO was -5,647 against NI of -9,018 (gap 3.4M, in line with stock comp of about 2.5M plus depreciation and accruals). FY2011 CFO was -4,394 against NI of -8,569. FY2009 CFO was -3,747 against NI of -5,373 and FY2008 CFO was -9,040 against NI of -10,584. TATA is -0.229 in FY2012 (negative accruals). CFO is never positive and never above the loss. FY2010 is the exception: see the unexpected items.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross margin not meaningful and unstable, about 65% in FY2012 and 76% in FY2011",
+    "observed": "Gross margin was 91.5% in FY2010, 75.9% in FY2011 and 65.5% in FY2012. Cost of sales was 21, 47 and 26. The FY2011 and FY2012 values match the expectation. Gross profit is immaterial next to opex of about 9M.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin hugely negative (worse than -100x in FY2012); opex dominates; loss falls in FY2009-10 and rises again in FY2011-12",
+    "observed": "Operating margin was -21x in FY2010, -44x in FY2011 and -119x in FY2012. Operating income was -10,769 (FY2008), -5,131, -5,077, -8,581 and -9,025 (FY2012). The path is the expected one: peak loss in FY2008, trough in FY2009-10, then a rise as UniBoss and film development scaled up.",
+    "consistent": true
+   },
+   {
+    "expectation": "Deferred revenue small and stable or falling; a large rise only if the PC OEM licence fee was received",
+    "observed": "Deferred revenue was 33, 33, 86, 0 and 0 for FY2008 to FY2012. The 86 at FY2010 was released in FY2011, matching the earlier $(85,906) cash-flow movement. There is no deferred balance at FY2012, so no licence fee from the Dec 2012 PC OEM agreement sits on the balance sheet.",
+    "consistent": true
+   },
+   {
+    "expectation": "Little or no inventory",
+    "observed": "No inventory is reported in any year (n/a), and there are no inventory days or write-downs. This fits toll coating and prototype-stage production.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash follows the raise-and-burn cycle; no debt after 2010; going-concern doubt only in FY2008-09",
+    "observed": "Total assets were 1,177 at FY2009, 13,216 at FY2010 (Dec 2010 raise), 8,388 at FY2011 and 14,715 at FY2012 (+75% after the Aug 2012 raise). Debt was 2,283 at FY2009 and 0 in FY2010 and later. Equity was -12,667 and -2,128 in FY2008-09 and turned positive at 12,788 in FY2010. Equity rolls forward sensibly: FY2011 8,301 plus about 12.3M raised plus about 2.5M stock comp less 9.0M loss gives about 14.1M, against 14,366 reported. Cash is the bulk of FY2012 assets.",
+    "consistent": true
+   },
+   {
+    "expectation": "Stock compensation is the largest non-cash charge; paid-in capital and deficit move with raises and losses; reverse split visible",
+    "observed": "Equity roll-forwards reconcile within a few hundred thousand dollars. The FY2009 common stock and APIC figures were re-presented in the FY2010 file (common stock 52.101 to 3.474, APIC 47,728 to 47,777, total equity unchanged at -2,128). This fits the 1-for-15 reverse split (52.1M shares to 3.47M). The net loss path of -10.6M, -5.4M, -3.8M, -8.6M and -9.0M matches the profile.",
+    "consistent": true
+   },
+   {
+    "expectation": "Accrued liabilities and payables rise in line with higher contractor and lab spend but stay modest",
+    "observed": "Only total liabilities can be derived (assets less equity): about 428 at FY2010, 87 at FY2011 and 349 at FY2012. They rose about fourfold in FY2012 while lab and prototype spend rose about 1.09M. The level is modest, as expected. It is very low relative to cash opex of about 5.7M and the stated lag of several months in third-party invoices. The direction fits and the level is flagged below.",
+    "consistent": true
+   },
+   {
+    "expectation": "Fixed assets grow modestly with capex; patents small; no large impairment",
+    "observed": "Fixed-asset and patent balances are not in the figures supplied. Total assets are about 14.7M, of which most is cash of about 13.0M. This leaves roughly 1.7M of non-cash assets, so fixed assets must be modest. No impairment or asset-quality anomaly shows up in the ratios (AQI 0.57). This cannot be tested further.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Fourth-quarter net loss larger than the run-rate, with a wider gap to operating cash flow",
+    "years": "FY2012",
+    "observed": "Q4 2012 net loss was -2,890, against about -2,040 in each of Q1 to Q3 (a rise of about 42%; Q4 is 32% of the annual loss against 25% if evenly spread). Q4 CFO was -1,554, so the net loss minus CFO gap was about 1.34M against 0.52M to 0.76M in Q1 to Q3. The extra non-cash or accrual charge in Q4 is roughly 0.6M to 0.8M.",
+    "why_unexpected": "The profile expects steady quarterly burn with stock comp of about 2.5M for the year. A Q4 step-up suggests a year-end true-up or catch-up: stock comp on new grants after the share-price spike (high $16.33), lab or R&D accrual true-ups, CIT litigation costs, or audit adjustments. It is not obviously explained by the profile. The direction (a larger loss) is not income-inflating.",
+    "size": "moderate"
+   },
+   {
+    "item": "Very low total liabilities relative to activity",
+    "years": "FY2011, FY2012",
+    "observed": "Total liabilities (assets minus equity) were about 87 at FY2011 and about 349 at FY2012, against cash operating spend of 4.4M and 5.6M. That is about one week of spend in FY2011 and about three weeks in FY2012. LVGI is 2.27, but only because the base is tiny.",
+    "why_unexpected": "The profile says third-party prototype and lab costs are accrued on estimates because invoices lag by several months, and lab expense rose by 1.09M. Such a small liability balance may mean aggressive payment timing or under-accrual, which would flatter the loss. The size is small in dollar terms but the area is judgemental.",
+    "size": "moderate"
+   },
+   {
+    "item": "Revenue collapse and lumpiness against a commercialisation narrative",
+    "years": "FY2011, FY2012",
+    "observed": "Revenue was 244 (FY2010), 195 (FY2011) and 76 (FY2012), declines of 20% and 61%. Quarterly revenue is lumpy: Q2 2012 was 71 (about 93% of the year), Q3 2012 was 0 and Q4 2012 was 2.0. In 2011, Q1 and Q2 were 52 and 138 and Q3 and Q4 were 0.7 and 4.9. Q4 shares of annual revenue are only 2.5% and 2.7%. Deferred revenue is 0 at FY2012 and AR is 0, so there is no financial-statement footprint from the Dec 2012 PC OEM licence or the Carestream deal.",
+    "why_unexpected": "The profile expects tiny, lumpy revenue, so the collapse is explained (lower engineering services) and there is no Q4 revenue loading. It is notable only because the Q4 2012 share-price run-up and the partnership announcements are not matched by any revenue or deferred-revenue effect. That is a disclosure and promotion risk more than a revenue-recognition risk.",
+    "size": "small"
+   },
+   {
+    "item": "FY2010 operating cash flow smaller than the net loss despite a non-cash gain",
+    "years": "FY2010",
+    "observed": "CFO was -3,379 against NI of -3,818. NI includes the Rambus IP gain of about 2,089, so the loss excluding the gain is about 5.9M. That implies about 2.5M of non-cash add-backs and working-capital inflows. Operating income of -5,077 against NI of -3,818 also leaves about 0.8M of net other items (interest and note discount amortisation).",
+    "why_unexpected": "The expectation was that cash burn after removing the gain would be at least as large as the reported loss. The gap is probably stock comp and note and warrant discount amortisation, but it is not shown in the figures supplied. It falls outside the FY2012 target year.",
+    "size": "small"
+   },
+   {
+    "item": "High FY2010 DSO and gross margin, then receivables disappear",
+    "years": "FY2010, FY2011",
+    "observed": "FY2010 AR was 78 on revenue of 244 (DSO 117 days), with gross margin of 91.5% on cost of sales of only 21. AR then fell to 4.55 at FY2011 and 0 at FY2012. Gross margin has fallen each year (91.5%, 75.9%, 65.5%). Cost of sales fell 44% in FY2012 against a revenue fall of 61%.",
+    "why_unexpected": "The profile expects short billing terms and unstable margins, but 117 days is long for a small partner billing book. Margins are sensitive to how facility and labour costs are allocated between cost of sales and R&D. Both effects are tiny in dollars and fall outside FY2012.",
+    "size": "small"
+   },
+   {
+    "item": "Q1 2011 net loss much larger than later quarters",
+    "years": "FY2011",
+    "observed": "Q1 2011 net loss was -3,092 against about -1,730 to -1,875 in Q2 to Q4. Q1 CFO was -1,326, so the gap was about 1.8M. FY2011 stock comp was about 4.0M, so the Q1 gap is probably front-loaded option grants.",
+    "why_unexpected": "A seasonal or grant-timing effect is plausible but not described in the profile. It is not part of FY2012.",
+    "size": "small"
+   },
+   {
+    "item": "Prior-year figures changed in later filings",
+    "years": "FY2010, FY2009",
+    "observed": "FY2010 total current assets were first published as 13,109.897 and repeated in the FY2011 file as 13,127.335. The repeated figure equals cash plus receivables, so the original looks like an arithmetic or footing error of about 17K, with no reason given. The FY2009 common stock and APIC were re-presented after the reverse split (common stock 52.101 to 3.474, APIC 47,728.226 to 47,776.853, total equity unchanged).",
+    "why_unexpected": "The FY2009 change is mechanical and expected from the reverse split. The FY2010 footing error is immaterial but shows a weakness in review of the statements at a small issuer with a small audit firm.",
+    "size": "small"
+   },
+   {
+    "item": "Negative equity in FY2008-09 with no debt in FY2008",
+    "years": "FY2008, FY2009",
+    "observed": "Equity was -12,667 (FY2008) and -2,128 (FY2009) on total assets of 2,851 and 1,177. Reported debt was 0 in FY2008, so about 15.5M of liabilities or mezzanine claims sit outside 'debt'. This is probably the Series B preferred and related items. Equity turned positive in FY2010.",
+    "why_unexpected": "The profile does not explain the classification. It is outside FY2012 and consistent with preferred stock classified outside equity, but it should be confirmed.",
+    "size": "small"
+   },
+   {
+    "item": "Fraud-risk indicators are not informative for a pre-revenue company",
+    "years": "FY2012",
+    "observed": "The F-score is 0.26 (low) and the M-score is -5.76 (well below -1.78). DSRI is 0 because AR is 0 and SGI is 0.39 because revenue fell. SGAI is 2.43 and LVGI is 2.27, driven by the revenue collapse and tiny liabilities. The Benford first-digit MAD on 575 numbers is 0.0180, which is nonconformity (above 0.015).",
+    "why_unexpected": "The scoring models rest on receivables, revenue growth and inventory, which barely exist here, so the low scores give little comfort. The Benford result is more likely caused by the many share counts, option strike prices, ranges and small-dollar numbers in the tables than by fabricated figures. It is a weak signal in either direction.",
+    "size": "small"
+   }
+  ]
+ }
+}
