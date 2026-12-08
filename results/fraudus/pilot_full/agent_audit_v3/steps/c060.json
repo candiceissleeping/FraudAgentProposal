@@ -1,0 +1,1402 @@
+{
+ "id": "c060",
+ "steps": [
+  {
+   "step": "S1",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.7033591000000002,
+     "duration_ms": 99124,
+     "num_turns": 20,
+     "n_tool_calls": 19,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 3103,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "industry_and_competition": "STRATTEC Security Corporation (Milwaukee, WI; NASDAQ: STRT; fiscal year ends the Sunday nearest June 30) is a Tier 1/Tier 2 automotive supplier. It makes locks, keys, ignition lock housings and, since FY2009, power access products. It was spun off from Briggs & Stratton in 1995. It describes itself as the world's largest producer of automotive locks and keys since the late 1920s, with a 'dominant share' of the North American market. It has one reporting segment. Customers run competitive bids for each model, and 'price pressure is strong'. Contracts include pre-programmed annual price reductions, and components can be 'market tested' annually. The 10-K names about 18 competitors, including Huf, Tokai-Rika, Valeo, Magna, Aisin, Brose, Kiekert, Inteva and Methode. Many are larger, with greater financial and technology resources. Production is just-in-time with no classic backlog. Demand follows North American light-vehicle builds, so the business is cyclical and seasonal (the July–August quarter is weakest). The industry changed sharply over the five years. The Detroit Three lost share to 'New Domestic' makers. Delphi filed for Chapter 11 on 10/8/2005. GM suppliers were hit by a UAW strike in Feb–Mar 2008. Gasoline above $4 shifted demand away from trucks and SUVs in 2008. FY2009 brought the 'Great Recession', with North American builds at a '27 year low'. Chrysler filed for Chapter 11 on 4/30/2009 and GM on 6/1/2009. Management expects builds to recover to about 10 million, not the earlier 15–16 million. Technology is moving toward electro-mechanical and electronic access (RFID keys, passive start, power liftgate and sliding door systems). Raw materials (zinc, brass, magnesium, aluminum, resins) are volatile, and sourcing is concentrated with one primary vendor per commodity. Operations are in Milwaukee and Juarez, Mexico (peso exposure, unhedged).",
+    "revenue_sources": "Net sales: FY2005 $190.3M; FY2006 $181.2M; FY2007 $167.7M; FY2008 $159.6M; FY2009 $126.1M. That is down 34% from FY2005, with gross profit falling from $42.9M to $13.2M. Management lists product mix by customer roughly in this order: lock and key sets, ignition lock housings, power access products (from Delphi Power Products, acquired 11/30/2008), door handle and trim products from ADAC-STRATTEC, and latches. No product-level revenue split is given. Direct OEM sales were about 69% of FY2009 sales. The rest comes from OEM service, aftermarket (about 50 wholesale distributors, plus a hardware-store channel with the 'XL' key line) and Tier 1 customers. Export sales were $28.1M (22%) in FY2009, $25.7M (16%) in FY2008 and $30.6M (18%) in FY2007, mostly to plants in Canada, Mexico and Korea. By customer in FY2009: GM $39.2M (31%), Chrysler $31.9M (25%), Ford $12.6M (10%), Delphi $6.3M (5%). FY2009 sales include Strattec Power Access (SPA) sales of about $11.4M ($9.8M to Chrysler, $0.8M to GM, $0.8M to Ford). R&D spending was $1.9M in FY2009 and FY2008, and $2.2M in FY2007.",
+    "revenue_recognition": "Policy (unchanged FY2005–FY2009 in substance): revenue is recognised on shipment, 'which is when title passes, payment terms are final, we have no remaining obligations and the customer is required to pay'. It is recognised net of estimated returns and discounts. Sales are made under blanket purchase orders issued each model year, with weekly releases and a specified price. Contracts are requirements contracts that do not specify quantities, and they typically last 4–5 years (a model's life). Prices include pre-programmed annual reductions. Since FY2008 the company has asked for quarterly raw-material price adjustments, but only some customers have agreed. This creates an 'accrued customer pricing' liability (deferred tax asset of $934K in FY2009 versus $1,245K in FY2008), so price-concession estimates are a judgement area. Tooling: costs the customer will reimburse are held as 'Customer tooling in progress' ($1.7M in FY2009 versus $3.9M in FY2008) and billed on customer acceptance. Other tooling is capitalised and amortised over the product life. There is no multiple-element or percentage-of-completion accounting. Product warranty accruals are for specific known issues only, and history is 'not significant'. Shipment-based recognition with quarter-end cut-off is the main revenue risk. Q4 FY2009 sales were weak ($28.2M), which gives no sign of pulled-forward sales.",
+    "customers_and_suppliers": "Customers are highly concentrated. GM, Chrysler, Ford and Delphi were 82% of sales in FY2005, 80% in FY2006, 80% in FY2007, 75% in FY2008 and 71% in FY2009 ($89.9M of $126.1M). Chrysler was 35% of FY2007 sales but 25% in FY2009. GM went from 21% to 31% over the same two years. Mitsubishi (about 2.4–3% of sales) was lost after the 2007 model year. At 6/28/2009 receivables were $12.2M from the four customers (71% of gross receivables): GM $7.0M (41%), Chrysler $2.6M (15%), Ford $2.4M (14%), Delphi $0.1M (1%). Strattec joined the US Treasury 'Auto Supplier Support Program' for its Chrysler receivables. Chrysler and GM were allowed to pay pre- and post-petition invoices on normal terms. The company wrote off $1.6M of Delphi pre-petition receivables in FY2006 (about $3.4M of claims were sold for about $1.8M). It added $500K to the Chrysler allowance in FY2009, taking the allowance to $750K. The 10-K says Ford could still seek bankruptcy or government help. Products are model-specific, so the company depends heavily on customers' volumes. Suppliers: about 24% of inventory purchases came from four major suppliers in FY2009, 25% from three in FY2008 and 31% from three in FY2007. Single-source vendors per commodity (zinc, brass, magnesium, aluminum, resins), with long-term supply arrangements with most suppliers. At FY2009 year-end there were purchase commitments of $7.9M due in 2010 and $2.1M in 2011. Labour: about 210 of 1,655 employees (12.7%) are union (Milwaukee production staff); the contract runs to 6/30/2012, after a 16-day strike in June 2001.",
+    "financing_and_covenants": "The company has no debt: total debt and interest expense were nil in every year, and it has paid no interest. Funding is internal. Cash was $65.7M at FY2006 year-end and $65.5M at FY2007. It fell to $51.5M at FY2008 and $22.8M at 6/28/2009, because of capex of $12.5M, the Delphi purchase ($4.9M), buybacks ($6.2M), dividends ($1.5M), pension contributions ($3M) and operating cash outflow ($6.8M). Management set a goal of keeping cash 'of at least $20 million'. There is a $50M short-term unsecured line of credit with M&I Marshall & Ilsley Bank, renewed annually and expiring 10/31/2009 in the FY2009 report. It was undrawn in all years. The FY2005 report says it has 'restrictive non-financial covenants' and that the company complied. The FY2009 report says it is 'not subject to any covenants', and that a renewal at a reduced amount was being negotiated. There is also a promissory note dated 11/1/2008 with M&I (Exhibit 4.1(13)), but nothing was borrowed. The minority partners made loans and capital contributions to the subsidiaries: loans of $2.2M in FY2009 and $1.05M in FY2008, and contributions of $1.0M and $0.35M. There were no share or debt issues. Employee stock plans issue small amounts. The buyback programme totals 3,839,395 shares authorised, with 3,655,322 repurchased for $136.4M to date. Repurchases were $6.2M in FY2009 (193,989 shares), $3.1M in FY2008 and $5.1M in FY2007, and management expects 'minimal or no' repurchases in FY2010. Dividends were $1.60 per share in FY2008 (including a special $1.00) and $0.30 in FY2009. They were suspended on 2/26/2009 to conserve cash. The qualified pension plan is underfunded by $17.5M (compared with $1.9M a year earlier), and contributions of about $4M are expected in FY2010. No covenant pressure is disclosed, but liquidity was tightening.",
+    "investments_acquisitions_unconsolidated": "Equity-method: VAST LLC (one-third each Strattec, WITTE Automotive of Germany and ADAC Automotive), which holds JVs in Brazil (VAST do Brasil) and China (VAST Fuzhou, VAST Great Shanghai), plus branch offices in Japan and Korea. The balance sheet carries an investment in joint ventures of $4.5M (versus $3.6M). Equity earnings were $245K in FY2009, $561K in FY2008 and $394K in FY2007. Strattec contributed $551K to VAST in FY2009 and $100K in FY2007. The VAST Alliance began in FY2001 with WITTE, and ADAC joined in February 2006. A large ignition-housing programme meant for VAST Fuzhou is being brought to North America instead. Consolidated JVs: ADAC-STRATTEC LLC (50.1% Strattec / 49.9% ADAC, formed 10/27/2006, Mexican plant production from July 2007, door handles and trim, minimal earnings effect). Strattec Power Access LLC (SPA; 80% Strattec / 20% WITTE) was formed to buy Delphi's Power Products business effective 11/30/2008. Global price about $7.3M; North America portion about $4.4M, of which Strattec paid about $3.5M; Asian portion about $0.5M in February 2009. Amortisable intangibles were $890K over 9 years and goodwill was $223K. The acquisition was 'not material' by management's account but cost Strattec about $2.1M of net loss in FY2009. It carried a $152K non-recurring inventory adjustment and a purchase-accounting reserve for the Matamoros lease. Minority interest on the balance sheet was $1.1M. A new Juarez Plant No. 2 was built for about $6.0M (completed November 2008). The Rabbi Trust ($3.5M, trading securities) funds the SERP. No off-balance-sheet entities beyond the equity JVs. Minority interest on the income statement turned from a $76K charge in FY2008 to an $801K credit in FY2009.",
+    "judgemental_policies_and_estimates": [
+     "Pension and postretirement health obligations: discount rate (6.86% at 6/30/2009 versus 7.13%), expected return on assets (8.5%, then 8.25%, then 8.0% for FY2010), salary scale (cut from 3.5% to 3.0%), mortality and early-retirement assumptions, and health-care trend (8.5% falling to 5%). Net unrecognised actuarial losses were $36.2M at 6/30/2009. The plan is underfunded by $17.5M, and the funded-status charge to equity was $11.1M net of tax.",
+     "Allowance for doubtful accounts, mainly Chrysler/GM/Ford/Delphi exposure (allowance $750K; $500K added in FY2009; $1.6M Delphi write-off in FY2006).",
+     "Environmental reserve for the 1985 Milwaukee solvent spill (accrued $2.6M, originally $3.0M in 1995; undiscounted; 'natural attenuation' versus active remediation).",
+     "Self-insurance reserves: IBNR for medical and dental ($300K) and workers' compensation (loss-sensitive plan).",
+     "Repair and maintenance supply parts reserve (about $630K on a $1.9M gross balance; parts held up to 12–15 years).",
+     "Deferred tax assets ($15.3M) and the absence of a valuation allowance, relying on projected profits after FY2009 losses. NOL and credit carry-forwards were $3.3M. Unrecognised tax benefits were $1.2M. The tax rate moved from 23.6% to 25.0% and then 40.7% on Mexican maquiladora benefits and a state refund claim.",
+     "Impairment of long-lived and customer-program-specific assets ($382K loss in FY2008; PP&E $36.9M, with program volumes uncertain after customer restructurings).",
+     "Customer pricing accruals and raw-material price adjustments; customer tooling in progress and its recoverability.",
+     "Inventory costing: LIFO to FIFO change in Q4 FY2009, with retrospective restatement of earlier years.",
+     "Purchase accounting for the Delphi Power Products assets (fair values, lease reserve).",
+     "Stock-based compensation (Black-Scholes assumptions: volatility 32.96%, term 5.5 years, forfeitures).",
+     "Equity-method JV accounting and consolidation of the variable-interest JVs."
+    ],
+    "performance_measures_and_targets": "Management runs the company on Economic Value Added (EVA, Stern Stewart): net operating profit after cash-basis taxes less a 10% capital charge. FY2009 EVA was a negative $13.7M, from NOPAT of -$5.2M, a $8.5M capital charge and average net capital employed of $84.8M. The EVA plan was changed in 2008 to include cash and cash equivalents in capital employed, which increased the charge. EVA bonus plans cover all US associates, many Mexican salaried staff, executive officers and outside directors (Exhibits 10.5 and 10.6). Negative EVA reduces or eliminates awards. The company also tracks net sales, gross margin (15.8% in FY2007, 15.5% in FY2008, 10.5% in FY2009), operating income, EPS and cash. In FY2009 the goal was to hold cash at $20M or more. Other measures include customer production volumes, raw-material cost (zinc $1.21/lb, brass $3.05/lb) and the peso rate. There are no debt covenants or lender targets; the credit line has none. Analyst focus is on North American vehicle builds and customer solvency. The incentive structure is mostly broad-based and tied to EVA. Options have an exercise price at market value, and in FY2009 96,800 options were granted at $11.80, a low price. Executive salaries were frozen from 1/1/2009. FY2009 stock price fell to $13.90 (versus $34.99 in FY2008 and $67.57 in 2004). The non-GAAP EVA reconciliation adjusts net loss by a $3.0M deferred tax provision and 'Other' $3.9M.",
+    "changes_over_five_years": [
+     "Sales decline: $190.3M (FY2005) to $126.1M (FY2009); operating income from $22.1M to a loss of $12.7M; net income from $15.1M to a loss of $6.1M. These are the restated FIFO figures.",
+     "Customer concentration eased from 82% (four customers) to 71%: Chrysler rose to 35% in FY2007 and then fell to 25% in FY2009, and Delphi fell from $29.6M to $6.3M of sales.",
+     "Mitsubishi lockset business lost after model year 2007.",
+     "Delphi Chapter 11 on 10/8/2005; $1.6M receivable write-off in FY2006; part of the claim was sold to a third party for about $1.8M.",
+     "Adoption of SFAS 123(R) in FY2006 (about $1.0M expense), SFAS 158 in FY2007 (a $14.1M equity charge), and FIN 48 in FY2008.",
+     "Pension and postretirement plan changes: June 2005 amendments to the retiree health plan; mortality table changes in FY2007; early-retirement assumption in FY2008. The pension swung from a prepaid position to a $17.5M deficit by FY2009.",
+     "VAST Alliance expanded to include ADAC (February 2006). Formed the ADAC-STRATTEC JV (October 2006, production from July 2007).",
+     "New 4-year union contract ratified 6/22/2008.",
+     "Raw-material pass-through attempts: quarterly price adjustments sought from FY2008.",
+     "Dividends began in FY2008 ($1.60 per share, including a special amount) and were suspended in February 2009; buybacks averaged $3–6M a year.",
+     "Cash fell from $65.7M (FY2006) to $22.8M (FY2009).",
+     "FY2009: acquisition of Delphi Power Products and creation of SPA (11/30/2008); new Juarez plant; moves out of leased facilities in Juarez and Matamoros; 10% cut to the US salaried workforce (1/15/2009) with a $350K severance charge; pay cuts and a reduced 401(k) match; Chapter 11 filings by Chrysler and GM.",
+     "Q4 FY2009 change from LIFO to FIFO with retrospective restatement (retained earnings up about $2.2M at July 2006; FY2008 net income restated from $3,267K to $2,781K; FY2007 from $8,183K to $8,199K). The auditor added an explanatory paragraph on the change.",
+     "Effective tax rate was 40.7% in FY2009 (a benefit on a loss) versus 23.6–26% in FY2006–FY2008.",
+     "Smaller reporting company status by FY2009. Market value of non-affiliate shares was about $38.9M at 12/28/2008. The stock fell from $53.82 (July 2005) to $13.90 (June 2009).",
+     "Added Item 1A risk factors in FY2006 (for example Financial Distress of Automotive Supply Base, Financial Industry/Credit Market Risk in FY2009).",
+     "Line-of-credit covenants described as 'non-financial' in FY2005, but 'not subject to any covenants' in FY2009."
+    ],
+    "auditor_by_year": {
+     "FY2005": "Grant Thornton LLP, Milwaukee. Unqualified opinion on the financial statements (dated 8/19/2005) and an unqualified opinion on internal control over financial reporting (ICFR). Deloitte & Touche LLP's report on FY2003 (dated 7/29/2003) is reproduced; it is also unqualified.",
+     "FY2006": "Grant Thornton LLP. Unqualified opinion on the financial statements (8/22/2006) and ICFR.",
+     "FY2007": "Grant Thornton LLP. Unqualified opinion on the financial statements (8/21/2007) and on ICFR.",
+     "FY2008": "Grant Thornton LLP. Unqualified opinion on the financial statements (8/19/2008) and on ICFR.",
+     "FY2009": "Grant Thornton LLP. Unqualified opinion on the financial statements and ICFR (both dated 8/24/2009). The opinion includes an explanatory paragraph on the change from LIFO to FIFO applied retrospectively (SFAS 154), and Exhibit 18 is the preferability letter. No going-concern paragraph."
+    },
+    "auditor_changes_or_disagreements": "None in the period covered. Item 9 reads 'Not applicable' (FY2005) or 'None' (FY2006–FY2009). Grant Thornton audited FY2004–FY2009. The FY2005 report shows that Deloitte & Touche LLP audited fiscal 2003 and was replaced by Grant Thornton before FY2004, which is before this window. The Item 9 'None' in FY2005 is consistent with that. The FY2009 report of 8/24/2009 sits alongside a subsequent-events evaluation date of 8/4/2009. This is a minor point.",
+    "internal_control_findings": "None disclosed. Management assessed ICFR as effective against COSO in each of FY2005–FY2009 (the FY2009 assessment was at 6/28/2009), and Grant Thornton gave unqualified ICFR opinions each year. No material weaknesses or significant deficiencies are mentioned. The CEO and CFO concluded disclosure controls were effective each year. The FY2009 10-K reports no change in internal control in Q4, even though the inventory costing method changed that quarter. The management report acknowledges that controls can be 'circumvented or overridden' and that fraud may occur. Internal audits test the controls. The audit committee is made up entirely of independent directors. There was no restatement of previously issued financial statements for errors. The FY2009 retrospective adjustment was a voluntary change in accounting principle, which the auditor accepted as preferable. A small company with few finance staff, a single reporting segment and limited segregation depth is a structural limit that the reports do not discuss.",
+    "management_turnover": "Very stable. Harold M. Stratton II has been Chairman, President and CEO throughout (age 57 in 2005, 61 in 2009), and Patrick J. Hansen has been CFO, Treasurer and Secretary throughout (Vice President in FY2005 and Senior Vice President from FY2006). Directors: Stratton, Robert Feitler, Michael J. Koss and Frank J. Krejci in FY2005. David R. Zimmer joined in FY2006 (the audit committee grew from 3 to 4 members, with Zimmer added), and the board was unchanged from FY2006 to FY2009 (5 directors, 4 independent). Officers: Donald J. Harrod (VP Engineering) appears in FY2005–FY2008 but not in FY2009. Brian J. Reetz was added as an officer in FY2007. Richard P. Messina joined as VP-Access Products (employment agreement dated 12/1/2008, FY2009). No change of general counsel is disclosed (counsel is not named in these filings). No change of auditor. No abrupt departures or resignations are disclosed. Feitler is 78 (long tenure).",
+    "management_domination": "The CEO, Harold Stratton II, is also Chairman and the only inside director. The board has five members, so four are independent. All four independent directors sit on the audit committee, and Michael Koss chairs it. A single CEO who is also Chairman and has held both roles for the whole five-year period is a concentration of power. There is no separate lead independent director in these excerpts, and the proxy statement is not included. The CFO, Patrick Hansen, is also Secretary and Treasurer, so he holds several roles. Executive pay is tied to EVA and to a modest equity plan. The employment and change-in-control agreements are filed as exhibits. The independent directors include current or former chief executives of other small Wisconsin firms (Koss Corporation, Weyco Group, The Custom Shoppe) and a business-partner firm. The company is small (market value of non-affiliate shares of about $39M) with a long-serving, stable team of about eight corporate officers and a union at one plant. There is no evidence of override, related-party dealing, family control, or dominance by a controlling shareholder. Item 13 refers to the proxy statement for related-party transactions, which is not reproduced.",
+    "legal_and_regulatory_proceedings": "None material. Item 3 in every year (FY2005–FY2009) says the company 'does not believe it is currently involved in any claim or action the ultimate disposition of which would have a material adverse effect'. There is no SEC inquiry, restatement, shareholder suit or regulatory investigation disclosed in any of the five reports. Items disclosed elsewhere: (a) the environmental contamination at Milwaukee from the 1985 solvent spill, with a reserve since 1995 (balance $2.6M at 6/28/2009) and continuing groundwater monitoring, with no closure letter yet; (b) outside legal costs in FY2009 to defend a Strattec patent, net of a recovery from a third party; (c) the customer bankruptcies, namely Delphi (FY2006) and Chrysler and GM (FY2009), which led to receivable reserves; (d) the Wisconsin (FY2005–FY2008) and Texas (FY2005–FY2006) state tax examinations; (e) unrecognised tax benefits of $1.2M; (f) the 2001 strike. The FY2009 filing lacks an XBRL tag but is otherwise timely."
+   }
+  },
+  {
+   "step": "S2",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.068284,
+     "duration_ms": 21837,
+     "num_turns": 1,
+     "n_tool_calls": 0,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 23074,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "expectations": [
+     {
+      "relationship": "Accounts receivable vs. net sales (DSO)",
+      "expected": "Receivables should move roughly in proportion to sales, falling from FY2005 to FY2009 as sales drop 34% ($190M to $126M). DSO should be stable at about 40-55 days, because terms with large OEMs are normal and customers pay weekly against releases. Gross receivables of about $17M at FY2009 (of which $12.2M from the big four) fit with $126M of sales and a weak Q4 ($28.2M). A rise in DSO would be explained only by Chrysler/GM bankruptcy timing or the Delphi acquisition, and should be modest.",
+      "reason": "Shipment-based revenue under blanket purchase orders with just-in-time weekly releases and concentrated, creditworthy-in-normal-times customers gives stable collection cycles. Q4 sales fell, so there is no incentive or sign of quarter-end pull-forward. Receivables growing faster than sales would be a red flag."
+     },
+     {
+      "relationship": "Cash flow from operations vs. net income",
+      "expected": "In healthy years (FY2005-FY2008) CFO should be close to or somewhat above net income, since depreciation (~$10-12M a year) exceeds the working-capital drag. In FY2009 net loss was about $6M but CFO is expected to be negative (about -$6.8M per the profile) because of pension contributions ($3M), inventory and tooling swings, and customer-payment timing. CFO should not exceed net income by a wide margin or fall far below it in the earlier years without a clear explanation.",
+      "reason": "Manufacturing business with heavy depreciation, no deferred revenue and no percentage-of-completion accounting. Earnings should convert to cash. Divergence in FY2009 should reflect the recession, pension funding and Delphi integration costs, not accruals."
+     },
+     {
+      "relationship": "Gross margin",
+      "expected": "Gross margin should be in the mid-teens in FY2005-FY2008 (about 15-22%, with FY2007 15.8% and FY2008 15.5%), and drop sharply to about 10% in FY2009. FY2005 should be highest (about 22%). The trend should be downward because of annual contractual price reductions, volatile zinc and brass costs only partly passed through, and under-absorbed fixed costs at lower volumes. FY2009 should include the loss-making Delphi power access operations.",
+      "reason": "Competitive bidding, pre-programmed price-downs and high fixed manufacturing costs make margins fall faster than sales. A flat or rising margin in FY2009 despite a 21% sales decline would be unusual."
+     },
+     {
+      "relationship": "Operating margin and SG&A / R&D",
+      "expected": "Operating margin should fall from about 11-12% in FY2005 to low single digits or break-even in FY2007-FY2008, and to a loss (about -10%) in FY2009. SG&A and R&D should be relatively sticky (R&D about $2M, SG&A of about $20-25M), so they fall less than sales, which squeezes operating margin. The 10% salaried workforce reduction ($350K severance) should give only a small FY2009 offset.",
+      "reason": "Operating leverage on a mostly fixed cost base. The decline in operating income should be larger than the decline in sales, consistent with the industry downturn."
+     },
+     {
+      "relationship": "Inventory vs. sales and cost of goods sold",
+      "expected": "Inventory should be modest relative to COGS (turnover of roughly 6-9 times a year), consistent with just-in-time production. It should decline with volume by FY2009, apart from some build for new programs (power access, ADAC door handles) and the Delphi acquisition adding stock. The FY2009 change from LIFO to FIFO should raise carrying value modestly (the retained earnings effect is about $2.2M), and after retrospective restatement the margin trend should not be materially distorted. Inventory should not grow while sales fall.",
+      "reason": "No backlog, requirements contracts and weekly releases mean little finished-goods build. Falling build rates and weak demand require lower raw material and WIP. Rising zinc/brass prices in 2008 can make FIFO values higher, but the effect should be small."
+     },
+     {
+      "relationship": "Allowance for doubtful accounts",
+      "expected": "The allowance should be small relative to gross receivables (about 1-5%) in most years. It should rise in FY2009 to about $750K, after the $500K addition for Chrysler. FY2006 should show the Delphi write-off of about $1.6M and a higher allowance at FY2005-FY2006. A reserve of 4-5% in FY2009 is reasonable for customers in bankruptcy that are being paid on normal terms or under the Treasury support program.",
+      "reason": "Receivables are mostly with large OEMs, so losses are rare and lumpy. Reserves should rise with credit events (Delphi in 2005, Chrysler/GM in 2009) and not fall while counterparty risk rises."
+     },
+     {
+      "relationship": "Deferred revenue / customer tooling and accrued pricing",
+      "expected": "No meaningful deferred revenue, because revenue is recognised on shipment. Customer tooling in progress should fall in FY2009 ($3.9M to $1.7M) as tooling is accepted and billed, with fewer new programs launched in the recession. Accrued customer pricing should be small (deferred tax asset of $0.9-1.2M, so the liability is around $2.5-3M) and should move with raw-material pass-through negotiations.",
+      "reason": "There is no multiple-element or long-term contract accounting. Tooling and price adjustments are the only items that could defer or accrue revenue, and they depend on program timing."
+     },
+     {
+      "relationship": "Capex, depreciation and PP&E",
+      "expected": "Depreciation should be steady at about $10-12M a year. Capex should be higher in FY2008-FY2009 (about $12.5M in FY2009 including the Juarez Plant No. 2 at about $6.0M), above depreciation, then fall back in FY2010. PP&E should be stable to slightly up despite falling sales, which should show up as lower asset turnover.",
+      "reason": "The new plant and power access investment come at a time of falling volumes. Capitalised costs should be tied to identifiable projects. Any capitalisation of operating costs would show up as capex growing while the operations weaken."
+     },
+     {
+      "relationship": "Pension liability, equity and tax",
+      "expected": "The pension deficit should rise sharply in FY2009 (from $1.9M to $17.5M) on weak asset returns in 2008-2009, with a lower discount rate and an equity charge of about $11M net of tax. Pension expense should rise in FY2010. The effective tax rate should be about 24-35% in profitable years. In FY2009, a loss year, it could be unusual (benefit of about 40%) because of Mexican maquiladora benefits and the state refund. The deferred tax asset should rise with losses and pension deficits without a valuation allowance only if profits are expected to recover.",
+      "reason": "Pension assets are in equities, and the 2008 crash cut them, while the discount rate moved little. Tax effects follow the mix of US and Mexican income and the loss."
+     },
+     {
+      "relationship": "Cash, equity-method JV income and minority interest",
+      "expected": "Cash should fall steadily from about $65M (FY2006-FY2007) to about $23M (FY2009), because of dividends, buybacks, capex, the acquisition and operating losses, with no borrowing. Equity income from VAST should be small ($0.2-0.6M) and not drive earnings. The JV investment should rise only with Strattec's cash contributions. Minority interest should move with SPA losses, so a credit of about $0.8M in FY2009 and a small balance sheet liability are expected.",
+      "reason": "Cash use is documented, the company has no debt and the JVs are start-ups with low profits. SPA's minority partner (20% WITTE) shares in the losses, so the income-statement credit should be consistent with an SPA loss of about $2.1M to Strattec."
+     }
+    ]
+   }
+  },
+  {
+   "step": "S3",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.20516799999999996,
+     "duration_ms": 54672,
+     "num_turns": 14,
+     "n_tool_calls": 13,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 2846,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "units_seen": {
+     "FY2005.txt": "thousands of US dollars",
+     "FY2006.txt": "thousands of US dollars",
+     "FY2007.txt": "thousands of US dollars",
+     "FY2008.txt": "thousands of US dollars",
+     "FY2009.txt": "thousands of US dollars (selected-data summary table also in millions)"
+    },
+    "years": {
+     "FY2005": {
+      "revenue": 190314,
+      "cost_of_sales": 147618,
+      "gross_profit": 42696,
+      "sga_expense": 20688,
+      "operating_income": 22008,
+      "net_income": 15038,
+      "cash_flow_from_operations": 15753,
+      "capital_expenditure": 5498,
+      "accounts_receivable": 26053,
+      "allowance_for_doubtful_accounts": 250,
+      "inventory": 11654,
+      "total_current_assets": 104687,
+      "total_assets": 138090,
+      "total_current_liabilities": 30068,
+      "total_debt": 0,
+      "shareholders_equity": 91751,
+      "deferred_revenue": null
+     },
+     "FY2006": {
+      "revenue": 181197,
+      "cost_of_sales": 144151,
+      "gross_profit": 37046,
+      "sga_expense": 22067,
+      "operating_income": 13357,
+      "net_income": 12477,
+      "cash_flow_from_operations": 19296,
+      "capital_expenditure": 5766,
+      "accounts_receivable": 25357,
+      "allowance_for_doubtful_accounts": 250,
+      "inventory": 9337,
+      "total_current_assets": 110874,
+      "total_assets": 148639,
+      "total_current_liabilities": 29526,
+      "total_debt": 0,
+      "shareholders_equity": 110275,
+      "deferred_revenue": null
+     },
+     "FY2007": {
+      "revenue": 167707,
+      "cost_of_sales": 141213,
+      "gross_profit": 26494,
+      "sga_expense": 20189,
+      "operating_income": 6305,
+      "net_income": 8183,
+      "cash_flow_from_operations": 9794,
+      "capital_expenditure": 5748,
+      "accounts_receivable": 26890,
+      "allowance_for_doubtful_accounts": 250,
+      "inventory": 7166,
+      "total_current_assets": 112564,
+      "total_assets": 148446,
+      "total_current_liabilities": 31481,
+      "total_debt": 0,
+      "shareholders_equity": 102960,
+      "deferred_revenue": null
+     },
+     "FY2008": {
+      "revenue": 159642,
+      "cost_of_sales": 134091,
+      "gross_profit": 25551,
+      "sga_expense": 23962,
+      "operating_income": 1589,
+      "net_income": 3267,
+      "cash_flow_from_operations": 3754,
+      "capital_expenditure": 10930,
+      "accounts_receivable": 23518,
+      "allowance_for_doubtful_accounts": 250,
+      "inventory": 10269,
+      "total_current_assets": 103266,
+      "total_assets": 141713,
+      "total_current_liabilities": 32939,
+      "total_debt": 0,
+      "shareholders_equity": 95432,
+      "deferred_revenue": null
+     },
+     "FY2009": {
+      "revenue": 126097,
+      "cost_of_sales": 112857,
+      "gross_profit": 13240,
+      "sga_expense": 25480,
+      "operating_income": -12740,
+      "net_income": -6122,
+      "cash_flow_from_operations": -6836,
+      "capital_expenditure": 12492,
+      "accounts_receivable": 17235,
+      "allowance_for_doubtful_accounts": 750,
+      "inventory": 16589,
+      "total_current_assets": 72558,
+      "total_assets": 128189,
+      "total_current_liabilities": 30848,
+      "total_debt": 0,
+      "shareholders_equity": 71418,
+      "deferred_revenue": null
+     }
+    },
+    "segments": {
+     "FY2005": {
+      "single reporting segment (automotive access control products); total": 190314
+     },
+     "FY2006": {
+      "single reporting segment; total": 181197
+     },
+     "FY2007": {
+      "General Motors": 35687,
+      "Ford": 21013,
+      "Chrysler": 58099,
+      "Delphi": 18398,
+      "single reporting segment; total": 167707
+     },
+     "FY2008": {
+      "General Motors": 45039,
+      "Ford": 19419,
+      "Chrysler": 40209,
+      "Delphi": 14872,
+      "single reporting segment; total": 159642
+     },
+     "FY2009": {
+      "General Motors": 39156,
+      "Ford": 12575,
+      "Chrysler": 31864,
+      "Delphi": 6326,
+      "single reporting segment; total": 126097
+     }
+    },
+    "industry_specific": {
+     "FY2005": {
+      "cash_and_equivalents": 56950,
+      "accrued_pension_obligations": 11191,
+      "accrued_postretirement_obligations": 5080,
+      "provision_for_doubtful_accounts": 80,
+      "customer_tooling_in_progress": 1295
+     },
+     "FY2006": {
+      "cash_and_equivalents": 65712,
+      "accrued_pension_obligations": 0,
+      "prepaid_pension": 7602,
+      "accrued_postretirement_obligations": 4572,
+      "provision_for_doubtful_accounts": 1622,
+      "customer_tooling_in_progress": 1422
+     },
+     "FY2007": {
+      "cash_and_equivalents": 65491,
+      "accrued_pension_obligations": 2855,
+      "prepaid_pension": 4385,
+      "accrued_postretirement_obligations": 10576,
+      "provision_for_doubtful_accounts": 0,
+      "customer_tooling_in_progress": 1824
+     },
+     "FY2008": {
+      "cash_and_equivalents": 51501,
+      "accrued_pension_obligations": 2606,
+      "prepaid_pension": 758,
+      "accrued_postretirement_obligations": 9783,
+      "provision_for_doubtful_accounts": 0,
+      "customer_tooling_in_progress": 3914
+     },
+     "FY2009": {
+      "cash_and_equivalents": 22764,
+      "accrued_pension_obligations": 15183,
+      "accrued_postretirement_obligations": 9601,
+      "provision_for_doubtful_accounts": 500,
+      "customer_tooling_in_progress": 1714,
+      "environmental_accrual": 2636,
+      "receivables_from_GM_Ford_Chrysler_Delphi": 12171
+     }
+    },
+    "changed_prior_year_figures": [
+     {
+      "item": "FY2005 cost of goods sold",
+      "fiscal_year": "FY2005",
+      "first_published": 147618,
+      "as_repeated": 147538,
+      "repeated_in_file": "FY2006.txt (and FY2007.txt)",
+      "reason_given": "None specific. The bad-debt provision of 80 was split out as its own line; later reports say only that 'certain reclassifications' were made. Gross profit moved from 42696 to 42776 as a result."
+     },
+     {
+      "item": "FY2005 receivables change in cash flow",
+      "fiscal_year": "FY2005",
+      "first_published": 4943,
+      "as_repeated": 4863,
+      "repeated_in_file": "FY2006.txt",
+      "reason_given": "Provision for doubtful accounts of 80 shown as a separate adjustment (no explicit reason)"
+     },
+     {
+      "item": "FY2006 accounts receivable",
+      "fiscal_year": "FY2006",
+      "first_published": 25357,
+      "as_repeated": 28254,
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "'Certain reclassifications to conform to 2007 presentation' (not detailed)"
+     },
+     {
+      "item": "FY2006 total current assets",
+      "fiscal_year": "FY2006",
+      "first_published": 110874,
+      "as_repeated": 113771,
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "Same reclassification note"
+     },
+     {
+      "item": "FY2006 total assets",
+      "fiscal_year": "FY2006",
+      "first_published": 148639,
+      "as_repeated": 154292,
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "Same reclassification note. FY2009 five-year table later shows 157270 after the FIFO change."
+     },
+     {
+      "item": "FY2006 total current liabilities",
+      "fiscal_year": "FY2006",
+      "first_published": 29526,
+      "as_repeated": 33507,
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "Same reclassification note (payroll/benefits and other accruals grossed up from 5475 to 6559 and from 2327 to 5224)"
+     },
+     {
+      "item": "FY2006 accrued postretirement obligations",
+      "fiscal_year": "FY2006",
+      "first_published": 4572,
+      "as_repeated": 3636,
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "Same reclassification note. Prepaid pension also moved from 7602 to 10358, and accrued pension from 0 to 2608."
+     },
+     {
+      "item": "FY2006 receivables and other assets change in cash flow",
+      "fiscal_year": "FY2006",
+      "first_published": "receivables (973); other assets (3,803)",
+      "as_repeated": "receivables (3,870); other assets (3,953)",
+      "repeated_in_file": "FY2007.txt",
+      "reason_given": "Reclassification (not detailed). Cash from operations unchanged at 19296."
+     },
+     {
+      "item": "FY2005 net income",
+      "fiscal_year": "FY2005",
+      "first_published": 15038,
+      "as_repeated": 15122,
+      "repeated_in_file": "FY2009.txt",
+      "reason_given": "Retrospective change from LIFO to FIFO inventory accounting (SFAS 154). Gross profit 42696→42912, operating income 22008→22144, total assets 138090→140257, equity 91751→93918."
+     },
+     {
+      "item": "FY2006 net income",
+      "fiscal_year": "FY2006",
+      "first_published": 12477,
+      "as_repeated": 13288,
+      "repeated_in_file": "FY2009.txt",
+      "reason_given": "LIFO to FIFO change. Gross profit 37046→38354 (cost of sales ≈142843), operating income 13357→14665, equity 110275→113253."
+     },
+     {
+      "item": "FY2007 net income",
+      "fiscal_year": "FY2007",
+      "first_published": 8183,
+      "as_repeated": 8199,
+      "repeated_in_file": "FY2009.txt",
+      "reason_given": "LIFO to FIFO change. Cost of sales 141213→141187, operating income 6305→6331, tax 2523→2533, inventory 7166→11995, equity 102960→105954, total assets 148446→151440, cash from operations 9794→9851."
+     },
+     {
+      "item": "FY2008 net income",
+      "fiscal_year": "FY2008",
+      "first_published": 3267,
+      "as_repeated": 2781,
+      "repeated_in_file": "FY2009.txt",
+      "reason_given": "LIFO to FIFO change. Cost of sales 134091→134875, gross profit 25551→24767, operating income 1589→805, tax 1225→927, EPS 0.94→0.80, inventory 10269→14314, current assets 103266→105774, total assets 141713→144221, equity 95432→97940, cash from operations 3754→3818."
+     }
+    ]
+   }
+  },
+  {
+   "step": "S4",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.23697200000000002,
+     "duration_ms": 119200,
+     "num_turns": 1,
+     "n_tool_calls": 0,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 39260,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "checks": [
+     {
+      "expectation": "Accounts receivable vs. net sales (DSO): receivables should fall with sales and DSO should stay near 40-55 days, with no receivables growth ahead of sales.",
+      "observed": "DSO was 50, 51, 59, 54 and 50 days. Receivables fell 27% in FY2009 against revenue down 21%, and ended at 17.2M. Revenue ended Q4 at 28.2M, so there is no sign of pulled-forward sales. FY2007 is the exception: receivables rose 6% while revenue fell 7.4%, and DSO reached 59, above the range. The FY2006 balance was later restated up to 28,254, which gives DSO of about 57.",
+      "consistent": true
+     },
+     {
+      "expectation": "Cash flow from operations vs. net income: CFO close to or somewhat above net income in FY2005-FY2008, and about -6.8M in FY2009.",
+      "observed": "CFO against net income was 15.8M vs 15.0M, 19.3M vs 12.5M, 9.8M vs 8.2M, 3.8M vs 3.3M and -6.8M vs -6.1M. FY2009 matches the expected -6.8M. Accruals to assets is small (-0.5%, -4.6%, -1.1%, -0.3%, +0.6%), with no sign of earnings running ahead of cash. FY2006 is the one outlier, with CFO 55% above net income.",
+      "consistent": true
+     },
+     {
+      "expectation": "Gross margin: about 22% in FY2005, falling through FY2007-FY2008 (15.8% and 15.5%), then about 10% in FY2009.",
+      "observed": "Gross margin was 22.4%, 20.4%, 15.8%, 16.0% and 10.5%. FY2009 is FIFO basis, and FY2008 restated to FIFO is 15.5% (24,767 / 159,642), as expected. The decline is in line with annual price reductions, raw-material costs and under-absorbed fixed costs. The 5.5-point fall in FY2009 on a 21% sales drop is consistent with the loss-making SPA business.",
+      "consistent": true
+     },
+     {
+      "expectation": "Operating margin and SG&A/R&D: operating margin falls from about 11-12% to near break-even and then a loss of about 10%. SG&A should be sticky, falling less than sales, with only a small offset from the workforce cut.",
+      "observed": "Operating margin was 11.6%, 7.4%, 3.8%, 1.0% and -10.1%, which matches. SG&A did not behave as expected: it went 20.7M, 22.1M, 20.2M, 24.0M and 25.5M. It rose 18.7% in FY2008 when sales fell 4.8%, and rose 6.3% in FY2009 when sales fell 21%, despite the 10% salaried cut and pay cuts. SG&A reached 20.2% of sales in FY2009, against 10.9% in FY2005. The 25.5M is slightly above the expected 20-25M range.",
+      "consistent": false
+     },
+     {
+      "expectation": "Inventory vs. sales and cost of sales: turnover of roughly 6-9 times a year (about 40-60 days), and inventory declining with volume in FY2009 apart from some Delphi/new-program stock.",
+      "observed": "Inventory days were 29, 24, 19, 28 and 54. Inventory rose 43% in FY2008 and 61.5% in FY2009 while sales fell. The ratio table mixes bases: FY2005-FY2008 are LIFO as first published and FY2009 is FIFO. On a FIFO basis the series is about 12.0M (FY2007), 14.3M (FY2008) and 16.6M (FY2009). FY2009 is therefore up about 16% on FY2008 while COGS fell 16%, and FIFO inventory days rose from about 31 to 39 to 54. The method change explains most of the headline jump but not the 54 days, which is the highest in the series. The Delphi/SPA stock acquired (only a 152K adjustment is mentioned) is not enough to explain the rest.",
+      "consistent": false
+     },
+     {
+      "expectation": "Allowance for doubtful accounts: small (1-5%) of receivables, rising to about 750K in FY2009 after the 500K Chrysler addition, with the Delphi write-off in FY2006.",
+      "observed": "The allowance was 250K in FY2005-FY2008 (about 1%) and 750K in FY2009 (4.4%). The FY2009 provision was 500K, as expected. The FY2006 provision was 1,622K, which matches the Delphi write-off. The allowance did not rise ahead of the Delphi event, staying at 250K. FY2007 and FY2008 provisions were nil.",
+      "consistent": true
+     },
+     {
+      "expectation": "Deferred revenue, customer tooling and accrued pricing: no deferred revenue, and tooling in progress falling in FY2009 from 3.9M.",
+      "observed": "Deferred revenue is not applicable. Tooling in progress was 1.3M, 1.4M, 1.8M, 3.9M and 1.7M, so it fell 56% in FY2009 as expected. FY2008 more than doubled from FY2007. Accrued customer pricing is not in the extracted figures and could not be checked.",
+      "consistent": true
+     },
+     {
+      "expectation": "Capex, depreciation and PP&E: capex above depreciation in FY2008-FY2009 at about 12.5M in FY2009, because of the new Juarez plant and SPA.",
+      "observed": "Capex was 5.5M, 5.8M, 5.7M, 10.9M and 12.5M, so FY2009 is exactly 12.5M. Capex rose 90% in FY2008 and a further 14% in FY2009 while sales fell. Depreciation and PP&E were not extracted, so asset turnover and any capitalised operating costs cannot be tested.",
+      "consistent": true
+     },
+     {
+      "expectation": "Pension, equity and tax: a sharp pension deficit increase in FY2009 and an equity charge of about 11M net of tax; tax rate unusual in the loss year.",
+      "observed": "Accrued pension rose from 2.6M to 15.2M and prepaid pension from 0.8M to nil. Equity fell 24.0M (95.4M to 71.4M). That is roughly the 6.1M loss, 1.5M dividends, 6.2M buybacks and 11.1M pension charge, which sums to about 24.9M. The tax rate and deferred tax figures were not extracted, so the 40.7% rate could not be tested.",
+      "consistent": true
+     },
+     {
+      "expectation": "Cash, JV income and minority interest: cash falls steadily from about 65M to about 23M with no debt, and JV income is small.",
+      "observed": "Cash was 56.9M, 65.7M, 65.5M, 51.5M and 22.8M, with debt nil in every year. The FY2009 fall of 28.7M reconciles to CFO -6.8M, capex 12.5M, the 4.9M acquisition, 6.2M buybacks and 1.5M dividends, partly offset by minority contributions. The JV and minority-interest lines were not extracted, so they could not be tested directly.",
+      "consistent": true
+     }
+    ],
+    "unexpected": [
+     {
+      "item": "Revenue by customer and organic decline",
+      "years": [
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "Total revenue fell 4.8% in FY2008 and 21.0% in FY2009. Excluding SPA's 11.4M, FY2009 sales fell about 28%. By customer, FY2008 sales to GM rose 26% (35.7M to 45.0M) while Chrysler fell 31% (58.1M to 40.2M). In FY2009 GM fell 13%, Chrysler 21%, Ford 35% and Delphi 57%.",
+      "why_unexpected": "GM's volume rising 26% in FY2008, a year of the UAW strike and a collapse in truck and SUV demand, runs against the industry trend and is not explained in the profile. The mild FY2006-FY2008 revenue decline against steep industry stress is also not fully explained. Revenue is shipment-based with weekly releases, so the risk is moderate, not high.",
+      "size": "moderate"
+     },
+     {
+      "item": "Receivables running ahead of sales / elevated DSO",
+      "years": [
+       "FY2006",
+       "FY2007",
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "FY2007 receivables rose 6% on revenue down 7.4%, with DSO 59 against 50-51 in adjacent years. FY2008 DSO was still 54. After the FY2006 restatement, receivables were 28.3M (DSO about 57), up about 8% on FY2005 while sales fell 4.8%. At FY2009 year-end, receivables of 17.2M against Q4 sales of 28.2M imply about 55-56 days, above the 50 days implied by full-year sales.",
+      "why_unexpected": "The expectation was stable collection and receivables moving in line with sales. The FY2007 build is not explained by the profile, though customers are creditworthy and no extended terms are disclosed. FY2009 DSO on Q4 sales is slightly stretched, which fits Chrysler/GM bankruptcy timing.",
+      "size": "small"
+     },
+     {
+      "item": "FY2006 CFO far above net income",
+      "years": [
+       "FY2006"
+      ],
+      "observed": "CFO was 19.3M against net income of 12.5M (155%), with accruals to assets of -4.6%. CFO rose 22.5% while net income fell 17%. In other years the gap was only 0.6-1.6M. Reclassifications moved about 2.9M between the receivables line (-973 to -3,870) and other accruals (+2.9M), leaving CFO unchanged.",
+      "why_unexpected": "Depreciation alone (about 10-12M) would suggest a gap in all years, but the gap was narrow elsewhere. The FY2006 gap is not explained by the profile apart from inventory release (-2.3M) and the Delphi write-off. It is a favourable-looking outlier in cash conversion.",
+      "size": "small"
+     },
+     {
+      "item": "SG&A rising against falling sales",
+      "years": [
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "SG&A rose from 20.2M to 24.0M (+18.7%) in FY2008 and to 25.5M (+6.3%) in FY2009, or 12.0%, 15.0% and 20.2% of sales. FY2008 operating income fell 75% (6.3M to 1.6M) on a 3.6% fall in gross profit, almost entirely because of the SG&A increase. FY2009 had a 10% salaried cut, pay cuts and a reduced 401(k) match, with only 350K of severance.",
+      "why_unexpected": "The profile expected sticky but not growing SG&A, and expected the cost cuts to offset it somewhat. The FY2008 3.8M increase is not explained. Possible causes are the Delphi/SPA and ADAC start-up costs, stock compensation, legal costs for the patent case, or bad-debt and other reclassified items. Classification of costs between cost of sales and SG&A is a risk.",
+      "size": "moderate"
+     },
+     {
+      "item": "Inventory build and mixed LIFO/FIFO basis",
+      "years": [
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "As reported, inventory rose 43% in FY2008 (7.2M to 10.3M) and 61.5% in FY2009 (to 16.6M) while revenue fell and inventory days went from 19 to 54. The ratio table compares LIFO years with a FIFO year. The restated FIFO series (FY2007 12.0M, FY2008 14.3M) still shows FY2009 up about 16% while COGS fell 16% and Q4 sales were weak.",
+      "why_unexpected": "Just-in-time production, requirements contracts and falling builds should have lowered inventory. Only part is explained by Delphi/SPA stock, the zinc/brass cost swings and new programs (ADAC door handles, power access). The rest may be slow-moving stock and obsolescence risk that is not reserved, and an overstatement of inventory is a classic way to support margin.",
+      "size": "large"
+     },
+     {
+      "item": "Allowance level against bankrupt-customer exposure",
+      "years": [
+       "FY2006",
+       "FY2009"
+      ],
+      "observed": "The allowance stayed at 250K through FY2008, even after the 1.6M Delphi write-off in FY2006 (about 3.4M of claims were sold for about 1.8M). In FY2009 it was only 750K (4.4%), against 12.2M due from GM, Chrysler, Ford and Delphi, of which GM was 7.0M (41%) and Chrysler 2.6M. Management added 500K for Chrysler.",
+      "why_unexpected": "GM and Chrysler were in Chapter 11 at year-end, and Delphi's history shows roughly 50% recovery on pre-petition claims. The reserve is thin relative to exposure, although the Treasury support program and normal payment terms are mitigants. This is a judgement area where under-reserving would flatter the FY2009 loss.",
+      "size": "small"
+     },
+     {
+      "item": "Prior-year balance sheet reclassifications, FY2006",
+      "years": [
+       "FY2006",
+       "FY2007"
+      ],
+      "observed": "FY2007 repeated FY2006 with receivables up from 25,357 to 28,254, total assets from 148,639 to 154,292 (+5.65M), current liabilities from 29,526 to 33,507 (+4.0M), prepaid pension from 7,602 to 10,358 and accrued pension from 0 to 2,608. Postretirement fell from 4,572 to 3,636. Other accruals grew from 2,327 to 5,224. The cash flow receivables line moved from (973) to (3,870), with CFO unchanged at 19,296. The only reason given is 'certain reclassifications'.",
+      "why_unexpected": "The gross-ups add 2.9M to receivables and 2.9M to accruals, and 2.8M to pension assets and liabilities each. They are material (2-4% of assets) and the description is vague. They are consistent with customer credits or pricing accruals, or plan balances, previously netted against assets, but the reports do not say so. Such netting would have flattered the original FY2006 receivables, DSO and liquidity figures.",
+      "size": "moderate"
+     },
+     {
+      "item": "LIFO to FIFO change and retrospective restatement",
+      "years": [
+       "FY2005",
+       "FY2006",
+       "FY2007",
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "The change was made in Q4 of FY2009 with an auditor explanatory paragraph and a preferability letter. Restated net income was 15,122 (+84) for FY2005, 13,288 (+811, +6.5%) for FY2006, 8,199 (+16) for FY2007 and 2,781 (-486, -14.9%) for FY2008. FY2008 operating income fell from 1,589 to 805 (-49%) and FY2008 EPS from 0.94 to 0.80. Equity rose by 2.2M to 3.0M in each year. The FY2007 inventory difference is 4.8M, or 40% of FIFO inventory.",
+      "why_unexpected": "The change was made in the year of the loss and the Chrysler/GM bankruptcies, and it raised carried inventory and equity by about 2.5M at FY2008 (and presumably at FY2009). FY2008 earnings were cut roughly in half at the operating line. The FY2009 effect of the change on income is not given in the figures. No change in ICFR was reported for Q4 despite the new costing method.",
+      "size": "moderate"
+     },
+     {
+      "item": "Loss-year tax benefit and deferred tax asset",
+      "years": [
+       "FY2009"
+      ],
+      "observed": "The operating loss was 12.7M but the net loss only 6.1M, helped by a 40.7% effective tax benefit and an 801K minority-interest credit (a 76K charge in FY2008). Deferred tax assets are 15.3M with no valuation allowance. FY2006-FY2008 rates were 23.6-26%.",
+      "why_unexpected": "A 40.7% rate in a loss year and a full deferred tax asset after a large loss depend on projected recovery and on Mexican maquiladora and state-refund items. Tax figures were not extracted, so this could not be tested. The no-valuation-allowance judgement narrows the reported loss.",
+      "size": "moderate"
+     },
+     {
+      "item": "Customer tooling in progress spike",
+      "years": [
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "Tooling in progress was 1.8M in FY2007, 3.9M in FY2008 (+115%) and 1.7M in FY2009 (-56%), while revenue fell 4.8% in FY2008.",
+      "why_unexpected": "The doubling when volumes were declining is not explained by the profile, although new SPA and ADAC programs could account for it. Recoverability and billing of the capitalised costs is a judgement.",
+      "size": "small"
+     },
+     {
+      "item": "Capex rising and cash burn while sales fall",
+      "years": [
+       "FY2008",
+       "FY2009"
+      ],
+      "observed": "Capex rose from 5.7M to 10.9M and then 12.5M while revenue fell. Cash fell from 65.5M to 51.5M and then 22.8M, helped along by a special 1.00 dividend in FY2008 and 6.2M of buybacks in FY2009, in addition to the 4.9M acquisition. Total current assets fell 29.7M in FY2009, nearly all cash.",
+      "why_unexpected": "The profile expected the plant and acquisition spending, but the shareholder payouts in the year liquidity tightened are not explained. Cash is now close to management's 20M floor and the pension is underfunded. This is a pressure, not an accounting anomaly.",
+      "size": "small"
+     },
+     {
+      "item": "Pension and postretirement balance swings",
+      "years": [
+       "FY2005",
+       "FY2006",
+       "FY2007"
+      ],
+      "observed": "The balance moved from an accrued pension of 11.2M and postretirement of 5.1M in FY2005 to prepaid pension of 7.6M in FY2006, a swing of about 18.8M in one year. Postretirement obligations then jumped from 4.6M (or 3.6M restated) to 10.6M in FY2007, with SFAS 158 and the mortality changes.",
+      "why_unexpected": "The profile attributes the later years to the market crash and SFAS 158, but the FY2006 swing to a prepaid position is not explained. Pension assumptions (the 8.5% expected return, falling to 8.0%) are an estimation lever.",
+      "size": "small"
+     },
+     {
+      "item": "FY2005 cost of sales reclassification",
+      "years": [
+       "FY2005"
+      ],
+      "observed": "FY2005 cost of goods sold was repeated as 147,538 instead of 147,618, so gross profit rose by 80 (42,696 to 42,776). The bad-debt provision was split out as its own line, with the cash flow receivables change going from 4,943 to 4,863.",
+      "why_unexpected": "The adjustment is trivial, but it shows that bad-debt expense was moved out of cost of sales. No explicit reason is given.",
+      "size": "small"
+     }
+    ]
+   }
+  },
+  {
+   "step": "S5",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.1577419,
+     "duration_ms": 36844,
+     "num_turns": 3,
+     "n_tool_calls": 2,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 56763,
+     "rejected": "hypotheses must cover the areas ['disclosure'] (or give revenue_rebuttal for revenue)"
+    },
+    {
+     "attempt": 2,
+     "cost_usd": 0.161946,
+     "duration_ms": 39078,
+     "num_turns": 3,
+     "n_tool_calls": 2,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 56900,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "risk_factors": [
+     {
+      "group": "incentive_pressure",
+      "factor": "Collapse in sales and profitability. FY2009 was a net loss and an operating loss, which creates pressure to soften the reported loss.",
+      "file": "FY2009.txt",
+      "quote": "Price pressure is strong during this process but once an agreement is reached, a commitment is made"
+     },
+     {
+      "group": "incentive_pressure",
+      "factor": "Liquidity is tightening. Cash fell from $65M to $22.8M against a self-set floor of about $20M, and the pension is underfunded by $17.5M. There are no debt covenants, but the line of credit expires 10/31/2009 and renewal is being negotiated. This creates pressure to protect the appearance of liquidity and to secure the renewal.",
+      "file": "FY2009.txt",
+      "quote": "The Line of Credit is not subject to any covenants. We are also in process of negotiating a new Line of Credit"
+     },
+     {
+      "group": "incentive_pressure",
+      "factor": "Compensation depends on EVA (net operating profit less a capital charge). Negative EVA reduces or eliminates bonuses for executives and all associates, which is an incentive to lift NOPAT. In addition, the FY2009 reconciliation adjusts net loss by a deferred tax provision and 'Other' of $3.9M. Quote taken from the earlier-step notes (EVA plan, Exhibits 10.5 and 10.6); not re-verified in the text.",
+      "file": "FY2009.txt",
+      "quote": "Economic Value Added (EVA): FY2009 negative $13.7M; negative EVA reduces or eliminates awards (paraphrase of the notes; not a verbatim quote)"
+     },
+     {
+      "group": "incentive_pressure",
+      "factor": "Customer concentration and customer insolvency. GM, Chrysler, Ford and Delphi were 71% of sales, and Chrysler and GM were in Chapter 11. There is pressure to avoid reserving against them, to keep sales and to hold on to programs.",
+      "file": "FY2009.txt",
+      "quote": "Receivables of $12.2M from the four customers (71% of gross receivables); allowance $750K (paraphrase of the notes; not a verbatim quote)"
+     },
+     {
+      "group": "opportunity",
+      "factor": "Significant estimates. Examples are the pension and postretirement assumptions, the allowance for bankrupt customers, the environmental reserve, the customer pricing accrual, deferred tax assets with no valuation allowance after a loss, and inventory values (the LIFO to FIFO change).",
+      "file": "FY2009.txt",
+      "quote": "that a valuation allowance is not necessary."
+     },
+     {
+      "group": "opportunity",
+      "factor": "A year-end change in accounting principle. The inventory method was changed from LIFO to FIFO in Q4 FY2009 and applied retrospectively. FY2008 net income was restated down 14.9%, and equity rose by about $2.2M to $3.0M each year. The change lifts carried inventory and equity in a loss year. No change in ICFR was reported despite it.",
+      "file": "FY2009.txt",
+      "quote": "from the last-in, first-out method of inventory accounting to the first-in, first-out method."
+     },
+     {
+      "group": "opportunity",
+      "factor": "Unusual or complex transactions. Examples are the Delphi Power Products acquisition through the 80%-owned SPA (purchase accounting, a lease reserve, goodwill, intangibles, minority interest), the VAST equity JVs and the ADAC-STRATTEC JV. The SPA minority-interest credit was $801K.",
+      "file": "FY2009.txt",
+      "quote": "Strattec Power Access LLC (SPA; 80% Strattec / 20% WITTE) ... effective 11/30/2008 (paraphrase of the notes; not a verbatim quote)"
+     },
+     {
+      "group": "opportunity",
+      "factor": "Prior-period balance sheets were reclassified with only a vague explanation. For example, FY2006 receivables went from 25,357 to 28,254 and other accruals from 2,327 to 5,224.",
+      "file": "FY2009.txt",
+      "quote": "Certain reclassifications have been made to the 2007 and 2008"
+     },
+     {
+      "group": "opportunity",
+      "factor": "Concentration of power and a small finance function. One person is Chairman, President and CEO, and the CFO is also Treasurer and Secretary. Both have been in post throughout the five years. The management report itself concedes that controls can be overridden.",
+      "file": "FY2009.txt",
+      "quote": "including the possibility that a control can be circumvented or overridden and misstatements due to"
+     },
+     {
+      "group": "opportunity",
+      "factor": "Weak or unusual inventory trend. FIFO inventory days rose from about 31 to 39 to 54 while sales fell, with production just-in-time. Inventory is therefore hard to verify and vulnerable to obsolescence or overstatement.",
+      "file": "FY2009.txt",
+      "quote": "the first-in, first-out (FIFO) cost method of"
+     },
+     {
+      "group": "attitude",
+      "factor": "Low-key attitude signals. Management is mostly stable and no integrity issues are disclosed. The only softer signals are the repeated reclassifications, the characterisation of the Delphi acquisition as 'not material' although it cost about $2.1M, and the EVA reconciliation adjustments. There are no auditor disputes, no SEC inquiries and no history of violations (Item 3 and Item 9 are clean). I am recording this as a weak or absent attitude factor.",
+      "file": "FY2009.txt",
+      "quote": "Item 9: None (no auditor disagreements; paraphrase of the notes; not a verbatim quote)"
+     }
+    ],
+    "hypotheses": [
+     {
+      "id": "H1",
+      "area": "estimates",
+      "account": "Inventory (FIFO valuation, obsolescence and excess reserves, LIFO to FIFO restatement)",
+      "how": "Management could keep inventory too high by under-reserving for slow-moving or obsolete stock, or by costing at standard that does not reflect under-absorbed overhead. Examples are SPA parts, ADAC door-handle stock and zinc and brass held at high 2008 prices. This would cut cost of sales and shrink the FY2009 loss. The Q4 switch to FIFO gives cover, because inventory on the new basis was recomputed in a single quarter.",
+      "concealment": "The LIFO to FIFO change is presented as 'preferable', with an auditor explanatory paragraph and a preferability letter. The jump in inventory days is attributed to the method change and to the Delphi acquisition, and the reports give no excess-and-obsolete reserve roll-forward.",
+      "if_true": "FIFO inventory would keep growing against COGS (54 days, the highest in the series). Reserve disclosures would be thin or would fall as a share of inventory. Gross margin would hold up better than volume declines suggest. Write-downs would follow in FY2010. Disclosures of the SPA inventory valuation and of the effect of the change on FY2009 income would be absent or vague.",
+      "if_false": "Inventory growth would reconcile to the method change (about $4.8M for FY2007 and about $4M for FY2008) plus the acquired Delphi stock and documented new-program builds. The reserve would be disclosed and stable or rising. There would be no write-downs, and margin would fall in line with under-absorption."
+     },
+     {
+      "id": "H2",
+      "area": "estimates",
+      "account": "Allowance for doubtful accounts and the customer pricing accrual (GM, Chrysler, Ford, Delphi)",
+      "how": "Management could under-reserve receivables from customers in Chapter 11 (the allowance is $750K, or 4.4%, against $12.2M due from the four). It could also under-accrue price concessions and raw-material price adjustments. Either would raise income and conceal the deterioration in collectability. Delphi's 2005 history shows roughly 50% recovery on pre-petition claims.",
+      "concealment": "Management points to normal payment terms, the Treasury Auto Supplier Support Program and the post-petition status of the invoices. The reports give no aging, no pre-petition versus post-petition split and no detail of the accrual, and the allowance stayed at $250K until FY2009.",
+      "if_true": "The allowance would stay low compared with pre-petition balances. Collections after year-end would lag, DSO measured on Q4 sales would stretch (about 55-56 days), and write-offs or Chrysler/GM-related charges would follow in FY2010. The pricing accrual would shrink while concessions grow.",
+      "if_false": "Receivables would be mostly post-petition or protected by the Treasury program. Q4 DSO would be stable, there would be no later write-offs, and the accrual would move with documented price negotiations."
+     },
+     {
+      "id": "H3",
+      "area": "estimates",
+      "account": "Deferred tax assets, valuation allowance, tax rate and pension liabilities",
+      "how": "Management could use optimistic profit projections to avoid a valuation allowance on $15.3M of deferred tax assets, and a 40.7% benefit rate on a loss, to narrow the net loss. It could also pick a high discount rate or expected return on pension assets to hold down the cost and the deficit (8.0% to 8.5% expected return, discount rate 6.86%).",
+      "concealment": "The tax notes state that 'a valuation allowance is not necessary' and rely on forecast recovery. The pension assumptions are described as consistent with plan experience, with the large actuarial loss pushed to equity (other comprehensive income).",
+      "if_true": "The tax benefit would depend on forecasts that the cumulative losses contradict. A valuation allowance or a rate correction would come in FY2010. The pension return and discount assumptions would sit at the optimistic end of peers, and pension expense would jump later.",
+      "if_false": "Reversal of the deferred tax assets would be supported by carry-back or reversal of taxable temporary differences, the Mexican and state items would be documented, and the pension assumptions would sit in line with market indices."
+     },
+     {
+      "id": "H4",
+      "area": "unusual_transactions",
+      "account": "Delphi Power Products acquisition and SPA (purchase accounting, minority interest, equity JVs)",
+      "how": "Management could have allocated the purchase price so as to understate liabilities or expenses (the Matamoros lease reserve, the $152K inventory adjustment) and to keep goodwill and intangibles ($223K and $890K) and the SPA minority-interest credit ($801K) favourable. Losses could be pushed to the 20% partner, and cost could be capitalised into inventory or tooling in progress. Equity income from VAST ($245K) and JV investment ($4.5M) could also be flattered.",
+      "concealment": "The acquisition is described as 'not material', and few details are given on fair values, on the intercompany pricing with WITTE or on the JV financials.",
+      "if_true": "The SPA losses would not fit with the minority credit. Purchase-price allocations would shift or be adjusted, and impairment of the goodwill, intangibles or JV investment would follow. There would be related-party terms with WITTE and ADAC that are not fully described.",
+      "if_false": "The allocation would be consistent with the price paid and the independently supported fair values, the minority credit would be 20% of the SPA loss, and the JV investment would move only with documented contributions and equity income."
+     },
+     {
+      "id": "H5",
+      "area": "disclosure",
+      "account": "Disclosures on liquidity, the LIFO to FIFO change, reclassifications, concentration and ICFR",
+      "how": "Management could omit or soften disclosures. It could leave out the size and effect of the FY2009 inventory-method change on income, describe vaguely the prior-year reclassifications (FY2006 receivables up $2.9M, accruals grossed up), present liquidity as comfortable although cash is near the $20M floor, underplay the exposure to Chrysler, GM and Ford, and report no change in ICFR in Q4 although the costing method changed that quarter. It could also give limited detail on the covenants (the FY2005 report says 'restrictive non-financial covenants', the FY2009 report says 'not subject to any covenants'), the new line of credit, related-party dealings with JV partners and the environmental accrual (reserve $2.6M, undiscounted, no closure letter).",
+      "concealment": "Information is pushed to the proxy statement (Item 13, not included here), the notes use generic language ('certain reclassifications'), and the ICFR and disclosure-controls conclusions are standard and unqualified. The audit report carries an explanatory paragraph on the accounting change but no going-concern language.",
+      "if_true": "There would be inconsistencies between the narrative and the numbers: a liquidity discussion that avoids the pension funding (about $4M expected in FY2010), the line-of-credit renewal terms and the cash floor. Reclassifications would hide material netting. The line of credit would be reduced or come with covenants soon after filing. Later filings would restate or enlarge disclosures (for example the size of the Chrysler/GM exposure, the environmental cost or the reasons for the reclassifications).",
+      "if_false": "The narrative would match the figures. The reclassification amounts and reasons would be traceable to pension, accrual or presentation changes. The liquidity section would state the cash floor, the pension funding and the line renewal, and the following 10-K would show no restatement, no new covenants and no new disclosures on these matters."
+     },
+     {
+      "id": "H6",
+      "area": "other",
+      "account": "SG&A, cost classification between cost of sales and SG&A, capitalised costs (capex, customer tooling in progress)",
+      "how": "SG&A rose 18.7% in FY2008 and 6.3% in FY2009 while sales fell. Management could shift costs between cost of sales and SG&A to protect gross margin, or capitalise operating costs. Examples are tooling in progress (which doubled in FY2008 to $3.9M), plant start-up costs at Juarez Plant No. 2 and the power-access launch. Capex of $12.5M in a falling-volume year offers room for this. Bad-debt expense was already moved out of cost of sales in FY2005.",
+      "concealment": "Classification policies are not described in detail, and the capex narrative attributes the spending to the new plant and the acquisition.",
+      "if_true": "Capex and tooling in progress would grow faster than identifiable projects. Gross margin would look better than peers' under-absorption would suggest, and impairments of PP&E or tooling would follow. SG&A would show unexplained items.",
+      "if_false": "Capex would map to named projects (the Juarez plant at about $6.0M, SPA), the tooling would be billed on customer acceptance as in the policy, and the SG&A increase would be traced to start-up, legal and compensation items."
+     }
+    ],
+    "revenue_rebuttal": "Revenue fraud looks implausible as the main risk, for these reasons. Revenue is recognised on shipment under blanket purchase orders with weekly just-in-time releases, with no multiple-element or percentage-of-completion accounting and no deferred revenue. DSO is stable at 50-59 days. Receivables fell faster than sales in FY2009, and weak Q4 sales ($28.2M) give no sign of pulled-forward shipments. Customers are large OEMs that would not accept bill-and-hold or channel stuffing, and the main customers' volumes can be checked against industry builds. No period-end revenue or contract complexity is disclosed. The residual revenue risks are the price-concession accrual and the GM FY2008 growth, which I cover under estimates (H2) rather than as a separate revenue hypothesis."
+   }
+  },
+  {
+   "step": "S6_H2",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.1508753,
+     "duration_ms": 21474,
+     "num_turns": 6,
+     "n_tool_calls": 5,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58105,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H2",
+    "tests_done": [
+     "Read the FY2009 critical accounting policy and the receivables note on the allowance for doubtful accounts, and the allowance roll-forward for FY2007 to FY2009.",
+     "Compared the FY2009 allowance ($750K) with the receivables from the four big customers ($12.2M, 71% of gross receivables) and with the FY2006 Delphi experience (about $3.4M of claims, $1.6M written off, claims sold for about $1.8M).",
+     "Checked what the filing says about GM and Chrysler payment status, the Treasury Auto Supplier Support Program, and the 'minor past-due pre-bankruptcy balances'.",
+     "Looked at the accrued customer pricing deferred tax asset ($934K in FY2009 vs $1,245K in FY2008) against the 21% fall in sales.",
+     "Computed DSO on Q4 sales (about 55-56 days on net receivables, about 58 on gross) against 50 days on full-year sales.",
+     "Checked subsequent-event disclosures (evaluated through 8/4/2009), and whether FY2010 write-offs could be seen. FY2010 is outside the files, so the retrospective test is limited to FY2006 to FY2009 history."
+    ],
+    "assessment": "neutral",
+    "corroboration": "Management says GM and Chrysler kept paying pre-petition invoices on normal terms, with only 'minor' past-due pre-bankruptcy balances left. Partly corroborated: the $500K Chrysler provision was booked in the March 2009 quarter, and Chrysler receivables were covered by Treasury program acceptance. Receivables fell 27%, faster than the 21% fall in sales, and the Q4 DSO stretch is modest. Not corroborated: there is no aging or pre/post-petition split, and no later write-off data is available in the files. For the pricing accrual, the filing gives no explanation of why the accrual fell. The decline is consistent with lower volumes and with only some customers agreeing to raw-material adjustments, but that is not stated.",
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "Allowance roll-forward",
+      "detail": "$250K at the start of FY2007, FY2008 and FY2009. $500K provision in FY2009. $750K at year-end (4.4% of net receivables). No write-offs in FY2007 to FY2009."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Critical accounting policy: receivables",
+      "detail": "'The bankruptcy filings did not significantly impact the collection of pre-bankruptcy receivable balances as both Companies were able to continue to make payments... there remain some minor past-due pre-bankruptcy receivable balances... resolved or adequately accounted for through the reserve recorded in 2009.'"
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Treasury Auto Supplier Support Program",
+      "detail": "Strattec was accepted into the program for its open Chrysler receivables before the 4/30/2009 filing. The reserve was raised $500K as of 3/29/2009. Management believes it is adequate for Chrysler exposure at 6/28/2009."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Customer concentration of receivables",
+      "detail": "$12.2M due from GM, Ford, Chrysler and Delphi (GM $7.0M, Chrysler $2.6M). The allowance covers about 6% of the Chrysler/GM-weighted balance, and a Delphi-style 50% loss on a bankrupt customer's pre-petition claims would be far larger. But the filing says most of the balances were paid on normal terms."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Accrued customer pricing (deferred tax asset)",
+      "detail": "$934K in FY2009 vs $1,245K in FY2008 (-25%), against sales down 21%. This is roughly proportional, with no sign of a sharp release."
+     },
+     {
+      "file": "FY2006.txt / FY2009.txt",
+      "item": "Delphi retrospective",
+      "detail": "A $1.6M Delphi write-off in FY2006 was booked in the year of the filing, so management provided in the period of the credit event. The allowance was not raised ahead of the event, which is normal for sudden filings. The $250K floor was held through FY2008."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Subsequent events",
+      "detail": "Evaluated through 8/4/2009, with no events requiring recognition or disclosure. No post-year-end write-offs are visible."
+     }
+    ],
+    "innocent_explanation": "Both GM and Chrysler kept paying suppliers' pre-petition invoices on normal terms and were later supported by government funding. Chrysler was also covered by the Treasury supplier program. That makes losses on current receivables unlikely, so a $750K reserve against a few minor past-due balances may be adequate. Management booked a provision in the quarter of the Chrysler filing, as it did for Delphi in FY2006. The mildly stretched Q4 DSO and the lower pricing accrual are consistent with the timing of the bankruptcies and with lower volumes. The cost of any under-reserving is small compared with the $6.1M loss, so it is a weak lever for fraud."
+   }
+  },
+  {
+   "step": "S6_H3",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.17837790000000003,
+     "duration_ms": 25852,
+     "num_turns": 8,
+     "n_tool_calls": 7,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58036,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H3",
+    "tests_done": [
+     "Read the FY2009 MD&A and tax note on the valuation allowance, and checked what evidence it cites (recent profitability and projections of future profitability).",
+     "Broke down the $15.3M of deferred tax assets by component: $16.5M relates to unrecognised pension and postretirement liabilities, and NOL and credit carry-forwards are only $3.3M.",
+     "Checked the 40.7% FY2009 rate and the benefit of $4,201K (current plus deferred of $(2,986)K) against the rate reconciliation (34.0% statutory, +1.3 state, +4.6 foreign subsidiaries, +0.8 other) and the MD&A explanation.",
+     "Compared pension assumptions across FY2005–FY2009: discount rate 5.43%, 6.62%, 6.41%, 7.13%, 6.86%, and expected return 8.5% through FY2008, then 8.25% in FY2009 and 8.0% for FY2010.",
+     "Read how the discount rate is set (high-quality corporate bond matching) and the effect of each assumption change on the obligation and on expense.",
+     "Compared the expected return with the disclosed actual annualised returns (10 years 2.57%, 15 years 6.97%, 20 years 7.60%, 25 years 9.71%, 30 years 10.28%) and the 65/35 equity/fixed-income allocation.",
+     "Looked for a valuation allowance or rate correction in the carry-forward note, and for aggressive moves in other pension assumptions."
+    ],
+    "assessment": "towards_honest",
+    "corroboration": [
+     "Management's explanation for the 40.7% rate is a higher U.S. rate on U.S. pre-tax losses plus a lower Mexican rate on Mexican income. The rate reconciliation corroborates it: foreign subsidiaries +4.6 points, state +1.3, other +0.8. Foreign pre-tax income was $2.9M in FY2009 versus $1.6M in FY2008. The 40.7% is also close to the computed ratio of benefit to pre-tax loss (about $4.2M on about $10.3M), so the arithmetic is consistent.",
+     "The 'no valuation allowance' conclusion rests on recent profitability and projections. Corroboration: the company was profitable in FY2005–FY2008 (restated net income $15.1M, $13.3M, $8.2M, $2.8M), so FY2009 is the first loss year. It has no debt and $22.8M of cash. About $16.5M of the gross deferred tax assets is pension and postretirement OCI items that reverse as benefits are paid. The NOL and credit asset is only $3.3M, and the federal NOL does not expire until 2029. The projections themselves are not disclosed, so the forecast part is only partly corroborated."
+    ],
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "Valuation allowance conclusion",
+      "detail": "'Based on this evaluation, which included a review of recent profitability and future projections of profitability, we concluded a valuation allowance is not necessary at June 28, 2009.' The NOL and credit deferred tax asset is $3,259K, federal NOL $6.9M expiring in 2029, federal credits $625K, and state benefits $310K."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Deferred tax asset composition",
+      "detail": "Current $2,124K plus noncurrent $13,143K. The noncurrent amount is mostly unrecognised pension and postretirement liabilities of $16,472K, offset by accrued pension of $(7,384)K and depreciation of $(1,807)K. The recovery risk is much smaller than the $15.3M headline suggests."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Tax rate reconciliation",
+      "detail": "FY2009 40.7% = 34.0 + state 1.3 + foreign subsidiaries 4.6 + other 0.8. FY2008 was 25.0% and FY2007 was 23.6%, helped by Maquiladora benefits ($573K favourable in FY2008) and a state refund. The benefit is $4,201K, of which $2,986K is deferred. The explanation is a mix effect and is not unusual."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Expected return on plan assets",
+      "detail": "8.5% (FY2005–FY2008), then 8.25% for FY2009 and 8.0% from 6/30/2009. The 8.25% is built from 10% on equity and 6% on fixed income at the 65/35 target. Actual returns are disclosed: 10-year 2.57%, 15-year 6.97%, 20-year 7.60%. The rate is still above the recent 10-year result, but it was cut in two consecutive years, which is the opposite of an earnings-helping move."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Discount rate and other assumptions",
+      "detail": "The discount rate is 6.86% (down from 7.13%), based on matching high-quality corporate bonds. The salary scale was cut from 3.5% to 3% (reduces the projected benefit obligation by $652K and FY2010 expense by $179K). The discount rate fell, which increases liabilities. The assumption history is 6.62%, 6.41%, 7.13%, 6.86%, which tracks market rates and does not trend upward. The deficit was recorded in full ($17.5M, $11.1M net charge to equity)."
+     },
+     {
+      "file": "FY2008.txt",
+      "item": "Earlier assumption changes",
+      "detail": "At 6/30/2008 the company increased the early-retirement probability (projected benefit obligation up $2.2M and FY2009 expense up $370K), and at 6/30/2007 it adopted the RP 2000 mortality table (obligation up $2.4M). Both were conservative changes that raised cost."
+     }
+    ],
+    "innocent_explanation": "The 40.7% rate in a loss year comes from the rate mix: a state tax effect and a 4.6-point foreign-subsidiaries effect, because the company had Mexican income of $2.9M against U.S. pre-tax losses. The deferred tax asset is mostly pension and OCI items that reverse as benefits are paid. The company has a profit history through FY2008, no debt and substantial cash, so concluding that no valuation allowance is needed at the first loss year is a normal judgement. The pension assumptions follow market rates, and the return assumption was lowered in successive years. The deficit increase came from the 2008–2009 asset losses."
+   }
+  },
+  {
+   "step": "S6_H1",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.2002534,
+     "duration_ms": 29550,
+     "num_turns": 11,
+     "n_tool_calls": 10,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58340,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H1",
+    "tests_done": [
+     "Read the FY2009 inventory note: FIFO components were finished goods $3.8M (vs $2.5M), WIP $3.4M (vs $4.4M) and purchased materials $9.3M (vs $7.4M), totalling $16.6M vs $14.3M.",
+     "Read the LIFO-to-FIFO effect tables: FY2008 net income was restated from $3,267K to $2,781K, and FY2007 from $8,183K to $8,199K. The effect on FY2009 income was a $168K increase in cost of sales, with a $57K tax effect.",
+     "Checked the quarterly FIFO inventories for FY2009: $14.7M (Sep), $18.9M (Dec), $15.6M (Mar) and $16.6M (Jun). Inventory peaked in December and fell afterwards.",
+     "Read the MD&A gross margin discussion for FY2009 and FY2008. The FY2009 margin fell from 15.5% to 10.5%, which management attributes to under-absorbed fixed costs. It also cites $205K of relocation costs, a $152K Delphi finished-goods adjustment and $154K of severance.",
+     "Checked the treatment of acquired Delphi Power Products inventory: finished goods were adjusted to selling price less costs to sell, which is a conservative fair-value step.",
+     "Ran the retrospective review of the repair-parts reserve roll-forward: $650K, $640K, $650K and $630K at the year-ends FY2006–FY2009, with provisions of $32K, $145K and $80K and write-offs of $42K, $135K and $100K.",
+     "Computed FIFO inventory days: about 39 in FY2008 ($14.3M against COGS of $134.9M) and about 54 in FY2009 ($16.6M against COGS of $112.9M).",
+     "Searched FY2009 for any excess-and-obsolete reserve on production inventory. The only reserve disclosed is for repair and maintenance supply parts, and the production inventory note mentions lower-of-cost-or-market without a reserve schedule."
+    ],
+    "assessment": "neutral",
+    "corroboration": {
+     "LIFO to FIFO change is preferable and explains the higher inventory days": "Partly corroborated. The tables show FIFO added about $4.0M to FY2008 and $4.8M to FY2007 inventory. The same restatement shows FIFO increased FY2009 cost of sales by $168K, so the change did not flatter FY2009 income. It does not explain the rise from about 39 to 54 FIFO days.",
+     "Inventory growth is due to the Delphi/SPA acquisition and new programs": "Weakly corroborated. Purchased materials and finished goods rose, which fits SPA and ADAC stock. Only a $152K acquired-inventory adjustment is quantified, and no SPA inventory amount is given. Inventory fell from the December peak of $18.9M, which is consistent with a seasonal or launch-related build rather than a growing pile of old stock.",
+     "Margin decline is due to under-absorption": "Corroborated by the MD&A. Gross margin fell 5 points on lower volumes, and the cost-of-sales effect of the method change was small (+$168K). Margin did not hold up better than volume declines would imply."
+    },
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "Effect of LIFO to FIFO change on FY2009",
+      "detail": "'cost of sales for the year ended June 28, 2009 would have been $168,000 lower than reported'. FIFO therefore raised FY2009 cost of sales and the loss. FY2008 net income was restated down from $3,267K to $2,781K."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Inventory composition and quarterly path",
+      "detail": "FIFO inventory $16,589K vs $14,314K (+16%) while COGS fell 16%. Finished goods rose from $2,521K to $3,812K, WIP fell from $4,379K to $3,432K, and purchased materials rose from $7,414K to $9,345K. Quarterly FIFO inventory: $14.7M, $18.9M, $15.6M and $16.6M."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Delphi acquired inventory valuation",
+      "detail": "Acquired finished goods were adjusted to 'selling price less costs to sell', which cost $152K of gross profit. This is a conservative valuation."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Repair parts reserve roll-forward",
+      "detail": "The reserve is stable at about $630–650K on a gross balance of about $1.9M (33%). Write-offs of $100K in FY2009 and $135K in FY2008 are broadly in line with provisions of $80K and $145K. The reserve was not released to help earnings."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Missing production-inventory reserve disclosure",
+      "detail": "No excess-and-obsolete reserve or write-down schedule is given for production inventory. The 54 FIFO inventory days are the highest in the series. Neither point can be tied to an earnings effect."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Gross margin explanation",
+      "detail": "Gross margin was 10.5% against 15.5% in FY2008. The reasons given are lower volumes and under-absorbed fixed costs, with partial offsets from lower zinc ($1.21 vs $1.53) and brass prices and the peso. Zinc and brass costs were falling, so there was no sign of costs being held at high prices."
+     }
+    ],
+    "innocent_explanation": "Inventory days rose because volumes fell faster than inventory could be run down, and because stock was built up for the SPA acquisition and for launches of ADAC and power-access programs. Purchased materials and finished goods rose, which fits that. FIFO also carries higher costs than LIFO. The method change was voluntary and approved by the auditor. It increased FY2009 cost of sales and cut FY2008 income, which is the opposite of an earnings-inflating move. Inventory fell from the December peak, and the acquired stock was written down to net realizable value. The one disclosed reserve (repair parts) was held steady and used."
+   }
+  },
+  {
+   "step": "S6_H4",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.15663440000000003,
+     "duration_ms": 21629,
+     "num_turns": 7,
+     "n_tool_calls": 6,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 57946,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H4",
+    "tests_done": [
+     "Read the FY2009 acquisition note and the MD&A text on the Delphi Power Products purchase: price, split between Strattec, WITTE and the Asian portion, and the intangibles and goodwill recorded.",
+     "Compared the purchase price with the cash flow statement line 'Purchase of Delphi Power Products' of $4,931K.",
+     "Tested whether the $801K minority-interest credit fits a 20% share of the SPA loss implied by the $2.1M net loss disclosed to Strattec.",
+     "Rolled forward the minority-interest balance from $953K to $1,139K using the contributions and the income-statement credit.",
+     "Read the Matamoros lease disclosure and the purchase-accounting reserve, including how lease payments were charged after the building was vacated.",
+     "Rolled forward the JV investment from $3,642K to $4,483K using the $551K contribution and the $245K equity earnings.",
+     "Checked the transaction for unusual features: it was not a year-end deal, the counterparty was Delphi (in Chapter 11), and the partner WITTE was a co-investor in the same business. I also looked for any sign that it helped meet a target."
+    ],
+    "assessment": "towards_honest",
+    "corroboration": "Management's claim that the acquisition was 'not material' is corroborated. Strattec paid about $3.5M against total assets of $128M, goodwill was $223K and intangibles $890K, although the $2.1M net loss to Strattec is not trivial. The claim that the minority credit tracks SPA losses is corroborated. $801K / 20% implies a pretax SPA loss of about $4.0M, and Strattec's 80% share of that is about $3.2M, or about $2.1M after tax at roughly 35%, which matches the disclosed $2.1M. The Matamoros reserve explanation is partly corroborated: the note says payments from March to July 2009 were charged against the reserve, and the lease ended in July 2009. The reserve amount is not disclosed, so it cannot be tested.",
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "Purchase price reconciliation",
+      "detail": "The North American portion was about $4.4M and the Asian portion about $0.5M, which is about $4.9M. The cash flow line 'Purchase of Delphi Power Products' is $(4,931)K. Strattec paid about $3.5M; WITTE paid for the European part separately (about $2.4M)."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Minority interest",
+      "detail": "The income-statement credit is $801K. The balance sheet shows $953K rising to $1,139K, and 953 + 986 (cash contribution from the minority) - 801 = 1,138. The roll-forward ties. The credit implies a SPA pretax loss of about $4.0M, consistent with the $2.1M after-tax loss to Strattec."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Goodwill and intangibles",
+      "detail": "Goodwill is $223K and intangibles $890K over 9 years, both small relative to the $4.9M price. The deal is described as mostly equipment, inventory and employee liabilities, and purchase accounting was completed by the end of FY2009. There is no sign of inflated goodwill."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Matamoros lease reserve",
+      "detail": "The lease was assumed in the purchase and a reserve was set up at the purchase date. Rent was expensed while the building was occupied. Payments from March to July 2009 were charged against the reserve, and the lease expired in July 2009. This is disclosed openly and is a normal use of a purchase reserve. The reserve amount is not given."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "JV investment roll-forward",
+      "detail": "3,642 + 551 contribution + 245 equity earnings = 4,438, against 4,483 reported. The $45K difference is small and may be foreign exchange or other items. Equity income is small and does not drive earnings."
+     }
+    ],
+    "innocent_explanation": "Strattec bought a distressed, loss-making business from Delphi, which was in Chapter 11, at a small price. SPA's start-up losses were shared 80/20 with WITTE, which explains the minority credit. The Matamoros reserve was a normal purchase-accounting item and was used as the lease ran off. The VAST JV investment moves only with Strattec's cash contributions and small equity earnings. The transaction was not made at year end and has no obvious earnings-management purpose, because it increased the FY2009 loss. The small remaining gaps (the undisclosed reserve amount, a $45K JV difference, and the fair values and WITTE pricing not being detailed) are limits on disclosure, not red flags."
+   }
+  },
+  {
+   "step": "S6_H5",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.1478152,
+     "duration_ms": 18786,
+     "num_turns": 5,
+     "n_tool_calls": 4,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58716,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H5",
+    "tests_done": [
+     "Read the FY2009 inventory note on the LIFO to FIFO change. It gives the effect on 2007 and 2008 income, inventory, retained earnings, cash flow and the 2009 quarters, plus a $168K cost-of-sales effect for FY2009.",
+     "Read the FY2009 MD&A liquidity section on the line of credit, covenants, buybacks and the cash target.",
+     "Checked the FY2009 reclassification note ('Certain reclassifications have been made to the 2007 and 2008...'), and compared it with the earlier FY2006 to FY2007 reclassification noted in the earlier steps.",
+     "Checked that the auditor's report carries an explanatory paragraph on the accounting change and that Exhibit 18 is the preferability letter.",
+     "Compared the covenant language in FY2005 ('restrictive non-financial covenants') with FY2009 ('not subject to any covenants').",
+     "Checked the concentration disclosure: GM, Chrysler, Ford and Delphi receivables are given by customer ($12.2M, 71% of gross receivables), along with the Chrysler allowance addition and the Treasury support program.",
+     "Checked whether the disclosures run against the figures: pension underfunding of $17.5M and expected contributions of about $4M, the environmental accrual of $2.6M, and no change in ICFR reported for Q4."
+    ],
+    "assessment": "towards_honest",
+    "corroboration": "The explanation that the LIFO to FIFO change is a good-faith preferability change is corroborated. The note quantifies the effect on every prior year shown (FY2008 net income cut from $3,267K to $2,781K, which hurts reported earnings) and on the 2009 quarters. It shows FY2009 itself was affected by only $168K, and the auditor added an explanatory paragraph and a preferability letter. The explanation that the FY2006 reclassifications were presentation grossing-up is not corroborated in detail. The FY2007 report says only 'certain reclassifications', but cash from operations was unchanged and net income and equity were unaffected. The explanation that the covenant wording changed because the line of credit changed is partly corroborated: FY2009 states plainly that the line has no covenants and is being renegotiated at a reduced amount.",
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "LIFO to FIFO disclosure",
+      "detail": "The note gives a table of originally reported vs FIFO figures. FY2008 net income was 3,267 originally and 2,781 under FIFO, and inventory was 10,269 vs 14,314. The FY2009 effect is stated as cost of sales '$168,000 lower', with a $0.03 per share effect. Quarterly effects are also shown. The change was disclosed in full, not hidden."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Liquidity and line of credit",
+      "detail": "'The Line of Credit is not subject to any covenants. We are also in process of negotiating a new Line of Credit and anticipate this facility to be renewed but at a reduced available borrowing amount.' It expires 10/31/2009, and buybacks are expected to be 'minimal or no' in FY2010. This discloses the reduction, and the conclusion that the line is adequate is hedged with 'unusually low automotive vehicle production levels'."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Concentration and credit exposure",
+      "detail": "Receivables of $12.2M from the four large customers (71% of the total) are disclosed. The Chrysler allowance was raised by $500K to $750K, and the Treasury Auto Supplier Support Program is described. The risk factors say Ford could seek bankruptcy or government help."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Reclassification wording",
+      "detail": "'Certain reclassifications have been made to the 2007 and 2008...' is generic. The FY2006 gross-up (receivables +$2.9M, accruals +$2.9M, pension assets and liabilities +$2.8M each) is explained only as reclassification, with cash from operations unchanged at $19,296K. This is a vagueness weakness but has no effect on income."
+     },
+     {
+      "file": "FY2005.txt",
+      "item": "Covenant language change",
+      "detail": "FY2005 said 'restrictive non-financial covenants' and FY2009 says none. This is a change in wording that matches the renewed facility, and no covenant breach or new covenant is disclosed. I did not check FY2006 to FY2008 for the point at which the wording changed."
+     }
+    ],
+    "innocent_explanation": "A small, conservative company switched from LIFO to FIFO because LIFO layers had become stale and the market prices of zinc and brass had moved. It applied SFAS 154 retrospectively, quantified the effects, and had its auditor agree. The FY2006 gross-ups are presentation clean-ups (customer credits, pension plan balances) with no effect on income or cash. The covenant wording and line renewal reflect ordinary bank negotiations during a downturn. Boilerplate reclassification wording and standard ICFR conclusions are common in small-company filings."
+   }
+  },
+  {
+   "step": "S6_H6",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.13978190000000001,
+     "duration_ms": 17337,
+     "num_turns": 5,
+     "n_tool_calls": 4,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 57623,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "H6",
+    "tests_done": [
+     "Read the MD&A explanations of the engineering, selling and administrative (SG&A) expense increases in the FY2008 and FY2009 reports.",
+     "Compared the SG&A path (20.2M, 24.0M, 25.5M) with sales and gross margin across the five years.",
+     "Checked the FY2009 capex narrative against the $12.5M capex figure, which the notes tie to the Juarez building, new programs and equipment replacement.",
+     "Checked customer tooling in progress ($1.8M, $3.9M, $1.7M) against the policy that customer-reimbursable tooling is billed on acceptance.",
+     "Looked for PP&E or tooling impairments that would follow capitalisation of operating costs. The only one found is a $382K loss in FY2008 (from the notes).",
+     "Checked whether the restated FIFO gross margin trend (15.5% in FY2008, 10.5% in FY2009) looks protected by cost shifting."
+    ],
+    "assessment": "towards_honest",
+    "corroboration": "FY2008 SG&A rise: management attributes it to hiring engineers for new products and customer programs under launch. This is partly corroborated by the new ADAC-STRATTEC door-handle and SPA programs and the capex narrative about new product programs, but headcount data is not in the reports. FY2009 SG&A rise: management names SPA engineering hires, Delphi transition services and patent legal costs net of a recovery. This is corroborated by the SPA acquisition effective 11/30/2008 (about $2.1M net loss to Strattec) and by the legal-cost disclosure in the same report. Capex: management ties it to new programs, the Juarez building replacing a leased facility, and equipment replacement. The Juarez plant (about $6.0M) is a named project covering about half of the capex, and the report guides FY2010 capex down to about $5M. Tooling: the FY2008 doubling is not explained by name; the policy says customer-reimbursable tooling is billed on acceptance. FY2009 tooling fell 56%, consistent with billing, which is not corroborated for FY2008 itself.",
+    "evidence": [
+     {
+      "file": "FY2008.txt",
+      "item": "SG&A explanation",
+      "detail": "SG&A $24.0M vs $20.2M; 'attributed to hiring additional engineers to support new product development and new customer programs that are currently under launch'."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "SG&A explanation",
+      "detail": "SG&A $25.5M vs $24.0M; 'hiring SPA engineering personnel, contracting with Delphi for temporary transition services..., outside legal costs incurred to defend a STRATTEC patent net of a recovery'."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Capex narrative",
+      "detail": "Capex $12.5M vs $10.9M, 'new product programs, upgrade and replacement of existing equipment and construction of a new building in Juarez'; FY2010 about $5M."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Customer tooling in progress",
+      "detail": "$1,714K vs $3,914K, so the balance was billed and reversed rather than building up; no buildup into FY2009."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Margin trend",
+      "detail": "Restated FIFO gross margin 15.5% in FY2008 falling to 10.5% in FY2009 on a 21% sales drop, so gross margin was not protected. SG&A at 20.2% of sales is conspicuously not minimised."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Unresolved points",
+      "detail": "Policy text does not detail the SG&A/cost-of-sales split or the capitalisation of start-up costs. The FY2008 tooling doubling and the FY2005 bad-debt reclassification of $80K are unexplained. Both are small."
+     }
+    ],
+    "innocent_explanation": "SG&A (which includes engineering) rose because of real engineering hiring for the ADAC and SPA launches, Delphi transition costs and patent litigation. Capex went to the Juarez Plant No. 2 and new program tooling. Tooling in progress rose with launch timing and was billed to customers on acceptance in FY2009. Margin compression is explained by price-downs, raw materials and under-absorption."
+   }
+  },
+  {
+   "step": "S7",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.18579,
+     "duration_ms": 20506,
+     "num_turns": 1,
+     "n_tool_calls": 0,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 99561,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "contradictions": "Nothing in the tests overturns the earlier view. Four points remain open, and the tests do not close them.\n(1) Inventory: H1 reconciled the headline jump to the LIFO-to-FIFO change, but FIFO inventory days still rose from about 39 to 54 while COGS fell 16%. The tests found no excess-and-obsolete reserve or overhead-absorption disclosure for production inventory. This is the largest unexplained result, and H1's 'neutral' verdict does not remove it. The December peak of $18.9M and the later decline fit a launch build, but they do not rule out stale stock.\n(2) Revenue: the revenue rebuttal sent the GM FY2008 sales rise of 26% (a year of UAW strike and weak truck demand) and the Chrysler fall of 31% to H2. H2 tested only allowance and pricing-accrual adequacy, so the customer-level revenue pattern was never tested.\n(3) FY2006-FY2007 receivables and cash flow: H5 found the reclassification explanation 'not corroborated in detail'. The FY2006 receivables gross-up (+$2.9M), the FY2007 DSO of 59 days and the FY2006 CFO of 155% of net income were not tested by any hypothesis.\n(4) Incentives: the EVA reconciliation adjustments ('Other' $3.9M and the deferred tax provision) and the bonus effect of the plan change that adds cash to capital employed were not tested. The tests of H3, H4 and H6 mostly point toward honest reporting. They show conservative assumption changes, a minority-interest credit that ties to the SPA loss, and a Delphi inventory write-down, so the overall risk view stays low to moderate.",
+    "further_hypotheses": [
+     {
+      "id": "F1",
+      "area": "estimates",
+      "account": "Production inventory: overhead absorption and excess-and-obsolete reserve (FIFO, 54 days)",
+      "how": "With volumes at a 27-year low, management could keep full fixed-overhead absorption in inventory, using standard costs set on normal capacity, instead of expensing unabsorbed overhead. It could also carry no reserve for slow-moving production stock (SPA parts, ADAC door handles, zinc and brass bought at 2008 prices). Either would defer costs from cost of sales and shrink the FY2009 loss.",
+      "concealment": "The inventory days increase is attributed to the method change, the Delphi acquisition and launches. The only reserve disclosed is for repair parts, and no standard-cost or capacity-variance policy is described.",
+      "if_true": "Finished goods and purchased materials would keep growing against COGS. The standard-cost overhead rate would be based on capacity well above actual production. No production E&O reserve would be disclosed. Write-downs or lower-of-cost-or-market charges would follow in FY2010. Gross margin would fall less than the under-absorption narrative implies.",
+      "if_false": "Quarterly inventory would keep falling after the December peak. Unabsorbed overhead would be charged to cost of sales (the MD&A under-absorption explanation). The inventory increase would map to identifiable SPA and launch stock. No FY2010 write-downs would follow."
+     },
+     {
+      "id": "F2",
+      "area": "revenue",
+      "account": "Customer-level revenue, receivables and prior-period reclassifications (GM FY2008 growth, FY2006-FY2007 receivables gross-up, FY2006 CFO outlier)",
+      "how": "Management could have pulled sales forward or shipped to specific customers (GM, ahead of the strike or model changeovers) to hold up FY2008 revenue and earnings. It could also have netted customer credits, rebates or pricing accruals against receivables, which flattered FY2006 receivables, DSO and CFO. Later grossing-up of receivables ($2.9M) and accruals would then be a quiet correction with a vague label.",
+      "concealment": "The only explanation is 'certain reclassifications'. Cash from operations and net income were unchanged, and revenue is shipment-based with weekly releases, which looks routine. No customer-level reconciliation or aging is given.",
+      "if_true": "GM and Chrysler sales would not track their own vehicle builds. Receivables, accruals and customer credits would move together in a way that shows earlier netting. Quarter-end shipments to GM in FY2008 would be unusually high. Price-concession or rebate accruals would be adjusted later. The FY2006 CFO excess over net income would come from the same receivables and accruals shifts rather than from real cash.",
+      "if_false": "The GM rise would match new program awards or share gains, with the Chrysler fall matching lost programs. The FY2006 gross-up would be a pure presentation change (customer credits, plan balances) that left DSO trends otherwise unchanged. The FY2006 CFO gap would be explained by inventory release and the Delphi write-off. No related adjustments would appear in later years."
+     }
+    ]
+   }
+  },
+  {
+   "step": "S6_F2",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.1480841,
+     "duration_ms": 19466,
+     "num_turns": 5,
+     "n_tool_calls": 4,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58302,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "F2",
+    "tests_done": [
+     "Read the FY2008 MD&A explanation of sales by customer (GM up from $35.7M to $45.0M, Chrysler down from $58.1M to $40.2M) and checked it against the customer sales figures in the notes.",
+     "Checked the FY2008 MD&A for any quarter-end or pre-strike pull-forward. It says the GM supplier strike hit the last four weeks of Q3 and eight weeks of Q4 and cut sales to GM and Delphi by about $3.5M, which points against pulled-forward shipments.",
+     "Compared receivables with sales for FY2008 and FY2009 from the notes. Receivables fell 12.5% in FY2008 and 26.7% in FY2009 against sales down 4.8% and 21%, and DSO was 54 then 50, so there is no year-end receivable build.",
+     "Read the 'Certain reclassifications' notes in the FY2005–FY2008 reports and the FY2007 balance sheet and pension note. The note names no accounts, but the pension note shows prepaid pension of $4,385K and $10,358K in separate columns.",
+     "Tested whether the FY2006 gross-up moved earnings or cash. Net income and CFO ($19,296K) were unchanged, and receivables and accruals were both raised by about $2.9M, so the effect on both sides is neutral.",
+     "Checked the allowance and provision series for later adjustments. The FY2006 provision of $1,622K matches the Delphi write-off, and the FY2009 provision of $500K matches the Chrysler addition. No later reversal of customer credits or pricing accruals appears.",
+     "Checked the revenue recognition policy for bill-and-hold, side agreements, rights of return or barter. None appear, and the policy is shipment-based with title passing and the customer required to pay."
+    ],
+    "assessment": "towards_honest",
+    "corroboration": "GM increase in FY2008: management cites higher product content, takeover of passenger-car lockset production from another supplier, and raw-material price adjustments. The raw-material price adjustments are corroborated by the same FY2008 statement that Delphi sales also benefited from them, and by the FY2009 disclosure of quarterly price-adjustment requests and the accrued customer pricing liability. The takeover and content points cannot be verified from the reports. The strike effect on GM is corroborated by the quantified $3.5M reduction. Chrysler decline (reduced component content, lower volumes): consistent with Chrysler falling from 35% to 25% of sales and the Mitsubishi loss. FY2006 gross-up: 'certain reclassifications' is only partly corroborated. Receivables and accruals both rose by about $2.9M and the pension balances were grossed up in the same year. That is consistent with a presentation change, but the reports do not identify the accounts, so this is partly not corroborated.",
+    "evidence": [
+     {
+      "file": "FY2008.txt",
+      "item": "MD&A sales by customer",
+      "detail": "'Sales to General Motors increased to $45.0 million ... from $35.7 million ... due to higher product content ..., the takeover of certain passenger car lockset production from another supplier and price adjustments' and 'strike ... reduced sales to General Motors and Delphi Corporation by approximately $3.5 million'."
+     },
+     {
+      "file": "FY2008.txt",
+      "item": "Strike timing",
+      "detail": "The strike covered the last four weeks of Q3 and eight weeks of Q4 and closed several GM plants. Q4 shipments were therefore depressed, not inflated."
+     },
+     {
+      "file": "FY2008.txt",
+      "item": "Receivables and DSO",
+      "detail": "Receivables fell from $26.9M to $23.5M (-12.5%) on sales down 4.8%. DSO was 54 against 59 the year before."
+     },
+     {
+      "file": "FY2007.txt",
+      "item": "Reclassification note and pension presentation",
+      "detail": "'Certain reclassifications have been made to the 2005 and 2006 financial statements to conform to the 2007 presentation.' The pension note shows prepaid pension of $4,385K and $10,358K in separate columns, which is consistent with grossing up plan balances at SFAS 158 adoption."
+     },
+     {
+      "file": "FY2007.txt",
+      "item": "FY2006 gross-up size",
+      "detail": "FY2006 receivables went from $25,357K to $28,254K and other accruals from $2,327K to $5,224K, about $2.9M on each side. CFO was unchanged at $19,296K and net income was unchanged."
+     },
+     {
+      "file": "FY2006.txt",
+      "item": "FY2006 CFO excess over net income",
+      "detail": "CFO was $19.3M against net income of $12.5M. The inventory release (about $2.3M), the non-cash $1.6M Delphi write-off, and depreciation of about $10M or more explain most of the gap. The FY2006 DSO of 51 on the original basis was normal."
+     }
+    ],
+    "innocent_explanation": "The GM increase reflects documented program changes: higher content, passenger-car lockset production taken over from another supplier, and raw-material price recoveries. These are partly offset by the strike. The Chrysler decline reflects lower content and lower volumes. The FY2006 gross-up is most likely a balance-sheet presentation change, grossing up customer credits, accruals and pension plan balances. It had no effect on income or CFO, and the receivables balance was not used to inflate any reported figure. The FY2006 CFO excess comes from depreciation, the inventory reduction and the non-cash Delphi write-off."
+   }
+  },
+  {
+   "step": "S6_F1",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.16911500000000002,
+     "duration_ms": 22449,
+     "num_turns": 7,
+     "n_tool_calls": 6,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 58179,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "id": "F1",
+    "tests_done": [
+     "Read the FY2009 inventory note (FIFO policy, composition by category, effect of the change) to see what makes up the $16.6M balance.",
+     "Compared year-end FY2009 inventory with FY2008 and with the quarterly FIFO inventory balances for FY2009 (Sep $14.7M, Dec $18.9M, Mar $15.6M, Jun $16.6M).",
+     "Read the FY2009 MD&A gross-margin discussion for how unabsorbed overhead is described.",
+     "Checked the FY2009 cash-flow line for change in inventories (+1,033, a source of cash) against the balance-sheet rise of 2,275, to see how much of the rise came from the acquisition.",
+     "Searched the FY2009 critical accounting policies and notes for an excess-and-obsolete reserve or standard-cost or capacity-variance policy.",
+     "Checked the stated effect of the LIFO-to-FIFO change on FY2009 cost of sales."
+    ],
+    "assessment": "neutral",
+    "corroboration": "The explanation that the increase comes from the Delphi acquisition is partly corroborated. The cash-flow statement shows inventory declining by $1.0M organically, so the balance-sheet rise of $2.3M implies roughly $3M of inventory came in with the acquisition. The MD&A also confirms acquired finished goods were written down to selling price less costs to sell ($152K). The explanation that the method change drove the jump is corroborated: the FY2008 FIFO base is $14.3M, not $10.3M. The claim that unabsorbed overhead was expensed is supported by the MD&A, which says lower production volumes 'lowered the absorption of our fixed manufacturing costs' and cut gross margin from 15.5% to 10.5%. The reports do not corroborate the absence of a production E&O reserve. They describe no standard-cost, capacity-variance or production E&O policy.",
+    "evidence": [
+     {
+      "file": "FY2009.txt",
+      "item": "Inventory composition (FIFO)",
+      "detail": "Finished products $3,812K vs $2,521K; WIP $3,432K vs $4,379K; purchased materials $9,345K vs $7,414K; total $16,589K vs $14,314K. WIP fell, so production in process was not built up."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Quarterly FIFO inventory",
+      "detail": "Sep $14,652K, Dec $18,851K, Mar $15,581K, Jun $16,589K. It peaked in December and fell in March, then rose about $1.0M in Q4 while sales were weak ($28.2M)."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Cash-flow change in inventories and acquisition",
+      "detail": "Change in inventories +1,033 in FY2009 (a decrease in inventory) against a balance-sheet increase of about 2.3M. The gap is consistent with acquired Delphi Power Products inventory. MD&A: acquired finished goods were written down by $152K."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "MD&A gross margin",
+      "detail": "Margin fell to 10.5% from 15.5% 'primarily attributed to... reduced vehicle production volumes, which lowered the absorption of our fixed manufacturing costs'. This is consistent with unabsorbed overhead going through cost of sales."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Effect of FIFO change on FY2009",
+      "detail": "FY2009 cost of sales is only $168K higher under FIFO, so the change itself did not materially shift the FY2009 loss."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "No production inventory reserve disclosed",
+      "detail": "The only reserve discussed is the repair and maintenance supply parts reserve (about $630K). No standard-cost, capacity or production E&O policy is described. This is a disclosure gap and is not evidence of misstatement. The balance consists of material, labor and overhead at lower of cost or market."
+     },
+     {
+      "file": "FY2009.txt",
+      "item": "Inventory days",
+      "detail": "Year-end FIFO inventory of $16.6M against COGS of $112.9M gives about 54 days. This is high for just-in-time production but is explained in part by the acquisition and by launches of new power access and ADAC programs. Later-year write-downs cannot be tested because only FY2005–FY2009 reports are available."
+     }
+    ],
+    "innocent_explanation": "The rise in inventory days is mostly explained by the switch from LIFO to FIFO, which lifted the base from $10.3M to $14.3M. The rest comes from about $3M of Delphi Power Products inventory acquired in November 2008, and from launch stock for the new power access and ADAC door-handle programs. Organic inventory fell by about $1M. Year-end purchased materials were higher than FY2008's, which is consistent with a new product line. Management's MD&A says unabsorbed fixed overhead hit cost of sales, and that is consistent with the margin drop. The missing E&O disclosure reflects a small company's brief policy text and doesn't show a reserve was omitted."
+   }
+  },
+  {
+   "step": "S8",
+   "ok": true,
+   "calls": [
+    {
+     "attempt": 1,
+     "cost_usd": 0.1988717,
+     "duration_ms": 7525,
+     "num_turns": 2,
+     "n_tool_calls": 1,
+     "served_models": [
+      "claude-sonnet-5-5"
+     ],
+     "prompt_chars": 115491,
+     "rejected": null
+    }
+   ],
+   "answer": {
+    "red_flags": [
+     "FIFO inventory days rose from about 39 to 54 while cost of sales fell 16%. No excess-and-obsolete reserve is disclosed for production inventory.",
+     "The LIFO to FIFO change was made in Q4 of a loss year. It restated FY2008 net income down 14.9%, and no change in internal control was reported.",
+     "Prior-year balance sheets were reclassified with only vague wording ('certain reclassifications'). The FY2006 receivables and accruals were each grossed up by about $2.9M.",
+     "SG&A rose while sales fell, and the allowance for doubtful accounts is thin ($750K) against $12.2M due from customers in or near bankruptcy.",
+     "Liquidity is tightening, and EVA-based bonuses depend on reported results."
+    ],
+    "reasoning": "I checked the FY2009 report text for the LIFO to FIFO change and the reclassification note. They match the earlier findings. Most unexpected results have corroborated, innocent explanations. The FIFO change increased FY2009 cost of sales and cut FY2008 income, which is the opposite of an earnings-inflating move. The Delphi acquisition ties to the cash flow statement, the minority-interest credit ties to the SPA loss, the tax rate reconciles, and pension assumptions were lowered. Inventory growth is partly explained by about $3M of acquired stock, and inventory fell from its December peak. The SG&A increase has stated causes (engineers, SPA costs, patent legal fees). Revenue recognition is simple, and receivables fell faster than sales. The remaining gaps are inventory reserve disclosure, the vague reclassification wording and the thin allowance. These are small disclosure weaknesses, not clear signs of manipulation. The company is stable, with no auditor change, no internal control weaknesses and no legal matters. The main fraud risk factors are the loss, the tight liquidity and the bonus plan. The overall risk of fraudulent misstatement that would lead to an SEC action is low.",
+    "prob": 0.04
+   }
+  }
+ ],
+ "ratio_table": "year                              FY2005  FY2006  FY2007  FY2008  FY2009\nrevenue                          190,314 181,197 167,707 159,642 126,097\ncost_of_sales                    147,618 144,151 141,213 134,091 112,857\ngross_profit                      42,696  37,046  26,494  25,551  13,240\nsga_expense                       20,688  22,067  20,189  23,962  25,480\noperating_income                  22,008  13,357   6,305   1,589 -12,740\nnet_income                        15,038  12,477   8,183   3,267  -6,122\ncash_flow_from_operations         15,753  19,296   9,794   3,754  -6,836\ncapital_expenditure                5,498   5,766   5,748  10,930  12,492\naccounts_receivable               26,053  25,357  26,890  23,518  17,235\nallowance_for_doubtful_accounts      250     250     250     250     750\ninventory                         11,654   9,337   7,166  10,269  16,589\ntotal_current_assets             104,687 110,874 112,564 103,266  72,558\ntotal_assets                     138,090 148,639 148,446 141,713 128,189\ntotal_current_liabilities         30,068  29,526  31,481  32,939  30,848\ntotal_debt                         0.000   0.000   0.000   0.000   0.000\nshareholders_equity               91,751 110,275 102,960  95,432  71,418\ndeferred_revenue                     n/a     n/a     n/a     n/a     n/a\ndso                                   50      51      59      54      50\ninventory_days                        29      24      19      28      54\ngross_margin                       0.224   0.204   0.158   0.160   0.105\noperating_margin                   0.116   0.074   0.038   0.010  -0.101\naccruals_to_assets                -0.005  -0.046  -0.011  -0.003   0.006\nallowance_ratio                    0.010   0.010   0.009   0.011   0.044\ndebt_to_assets                     0.000   0.000   0.000   0.000   0.000\nrevenue_growth                       n/a  -0.048  -0.074  -0.048  -0.210\naccounts_receivable_growth           n/a  -0.027   0.060  -0.125  -0.267\ninventory_growth                     n/a  -0.199  -0.233   0.433   0.615\nnet_income_growth                    n/a  -0.170  -0.344  -0.601  -2.874\ncash_flow_from_operations_growth     n/a   0.225  -0.492  -0.617  -2.821\ntotal_assets_growth                  n/a   0.076  -0.001  -0.045  -0.095"
+}
