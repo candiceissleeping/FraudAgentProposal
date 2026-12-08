@@ -1,0 +1,147 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19157839999999998,
+   "duration_ms": 31040,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_2jsmwo4w/external/8k/2001-12-04_0000891554-01-506769.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_2jsmwo4w/external/8k/2001-12-07_0000891554-01-506828.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_2jsmwo4w/external/8k/2000-11-28_0000930661-00-003071.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "liquidated damages|Plotkin|subsequent event|Item 9|CHANGES IN AND DISAGREEMENTS",
+     "/tmp/audit_v4_jail_2jsmwo4w/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_2jsmwo4w/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "liquidated damages|registration (statement|rights)",
+     "/tmp/audit_v4_jail_2jsmwo4w/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2jsmwo4w/external; ls 10q | tail -5; ls 8k | tail -8; ls letters nt | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_2jsmwo4w; grep -n -i -E \"penalt|accrued liquidated|going concern|subsequent event|Exhibit 16|16\\.1\" FY2001.txt | head -40; grep -n -i \"Deloitte\" external/10q/2001-05-15_2001-03-31.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55712,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the KPMG 8-K of 28 Nov 2000 and its press release (external/8k/2000-11-28_0000930661-00-003071.txt) and compared them with Item 9 of the FY2001 10-K. The 8-K names the disputed transaction (35 servers and 840 licences, $701K), and the 10-K does not.",
+   "Read the Deloitte 8-K of 4 Dec 2001 and the 8-K/A of 7 Dec 2001 (external/8k/2001-12-04_0000891554-01-506769.txt and 2001-12-07_0000891554-01-506828.txt). Both say Deloitte resigned on 4 Oct 2001, that no reports were issued, and that there were no disagreements. Neither gives a reason, and both refer to an Exhibit 16.1 letter that is not in the file set.",
+   "Read Item 9 in FY2001.txt (lines 2997-3033). It repeats the Deloitte facts, says the KPMG resignation 'was the result of an initial dispute', and adds 'The Company has no disputes resolved or unresolved with its current or previous auditors.' The no-disagreement statement for Deloitte covers only the Dec 2000 and Mar 2001 interim periods in the original 8-K and the 10-K. The 8-K/A widens it to the whole engagement.",
+   "Checked the timing of the Deloitte disclosure. The resignation was on 4 Oct 2001 and the 8-K was dated 4 Dec 2001, so it was filed about 2 months late against the 5-business-day rule. The 8-K/A followed on 7 Dec, and the 10-K came on 12 Dec. The auditor letter (Exhibit 16.1) is not in the files.",
+   "Looked at how FY2001.txt treats the liquidated damages and registration penalties (lines ~1475, ~2522, ~2568). It says the company is 'currently accruing' 2% a month on the debentures and 'has incurred, and continues to incur' penalties on the March 2001 placement. It gives no dollar amount, so the accrual cannot be tied to the contract terms.",
+   "Checked going-concern disclosure (FY2001.txt lines ~762-790, 1397, 2304) and the Plotkin suit (Item 3). The going-concern risk factor is prominent, and the Lazar opinion has the explanatory paragraph. The Plotkin suit is described, but no loss estimate is given.",
+   "Listed external/10q, 8k, nt and the letters files. There is no 10-Q for the period ended 30 Sep 2000 (it was filed late on 20 Nov 2000, after an NT 10-Q), and none for 31 Dec 2000 or 31 Mar 2001 beyond those listed. There is no NT 10-K for FY2001 and no SEC comment letters. The FY2001 10-K was filed 12 Dec 2001, about 2.5 months after its due date."
+  ],
+  "anomalies": [
+   {
+    "item": "Deloitte resigned after about 9 months without issuing any report, and no reason is given in the 8-K, the 8-K/A or the 10-K",
+    "explained": "no",
+    "why": "The only sources are management's own filings, which give no reason. The Exhibit 16.1 letter is not available, so nothing independent explains why a Big 5 firm left before the first audit report. The no-disagreement statement is limited to interim periods or, in the 8-K/A, the engagement period."
+   },
+   {
+    "item": "The 8-K on Deloitte was filed on 4 Dec 2001, about two months after the 4 Oct resignation, and just before the 10-K (12 Dec) that carries the new auditor's opinion",
+    "explained": "no",
+    "why": "The late filing is a fact, not a stated reason. The company gave no explanation, and the timing does look like clearing the disclosure just before the 10-K. The 8-K/A changed the no-disagreement wording three days later, and no reason is given for the change."
+   },
+   {
+    "item": "The KPMG dispute is written up as an 'initial dispute' that was 'resolved', and the 10-K says there are no disputes 'resolved or unresolved' with auditors",
+    "explained": "partly",
+    "why": "The 8-K and the press release (both management's) give the substance: $701K, 35 servers and 840 licences, and KPMG's resignation. They also show the company did adopt KPMG's position. The 10-K itself omits the amount and calls it 'resolved' even though KPMG resigned. The 'no disputes resolved or unresolved' sentence conflicts with the KPMG disagreement that the same item discloses."
+   },
+   {
+    "item": "Three auditors in 12 months, KPMG and then Deloitte both resigning, with a late NT 10-Q before KPMG left and a late FY2001 10-K",
+    "explained": "no",
+    "why": "The resignations and late filings are independent facts, and no outside evidence says why. A pattern of auditor resignations is a recognised fraud-risk indicator. However, no reportable event other than the KPMG revenue dispute is documented."
+   },
+   {
+    "item": "Liquidated damages and registration penalties (2% a month on the debentures, penalties since 31 May 2001 on the March placement) are described as accruing, with no amounts",
+    "explained": "partly",
+    "why": "The 10-K says the company accrues them, which supports recording. The amount cannot be checked against the contract terms from the text. The penalties on the March placement may be paid in stock, and the debenture penalties began 2 Oct 2001, after year-end, so they are a subsequent event."
+   },
+   {
+    "item": "Going-concern and post-year-end financing terms (conversion at 50% of the 5 lowest bids, security over all assets, equity line)",
+    "explained": "yes",
+    "why": "The going-concern doubt is disclosed in detail, in a risk factor, the MD&A and the notes, and the auditor's opinion carries the paragraph. The toxic terms, the security interest and the warrant overhang are all written out. This is the opposite of understatement."
+   },
+   {
+    "item": "Contingent liabilities (Plotkin suit, HT default) are given without a loss estimate",
+    "explained": "partly",
+    "why": "Both are disclosed. The Plotkin case is early (discovery not begun), and management calls it without merit. HT is a receivable already written off. No independent evidence on the outcome appears in the files."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "kind": "management",
+    "detail": "Item 4: the company 'initially disagreed with KPMG's position on revenue recognition' on a Q1 FY2001 shipment, then complied. The press release gives 35 servers and 840 licences valued at $701,000 and says the 'auditors today informed the Company that they intend to resign'. The Exhibit 16.1 KPMG letter is not in the files."
+   },
+   {
+    "file": "external/8k/2001-12-04_0000891554-01-506769.txt",
+    "kind": "management",
+    "detail": "Deloitte resigned on 4 Oct 2001 and had issued no reports. The no-disagreement statement covers only the Dec 2000 and Mar 2001 interim periods. No reason is given, and the filing is dated 4 Dec 2001."
+   },
+   {
+    "file": "external/8k/2001-12-07_0000891554-01-506828.txt",
+    "kind": "management",
+    "detail": "8-K/A widens the no-disagreement statement to 10 Jan to 4 Oct 2001. It still gives no reason, and the Exhibit 16.1 letter is not in the set."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Item 9 (lines 2997-3033): 'initial dispute', 'The Company has no disputes resolved or unresolved'. Lines ~1475 and ~2522: 'currently accruing liquidated damages at the rate of 2%', with no amount. Going-concern risk factor at line ~762."
+   },
+   {
+    "file": "external/nt/2000-11-15_NT_10-Q.txt",
+    "kind": "independent",
+    "detail": "The NT 10-Q for Sep 2000 was filed days before KPMG resigned (20 Nov 2000). It confirms the late filing as a fact, though the stated reason ('evaluating disclosure matters') is management's."
+   },
+   {
+    "file": "FY2001.txt (Lazar Levine & Felix report dated 2 Nov 2001)",
+    "kind": "independent",
+    "detail": "Unqualified opinion with a going-concern explanatory paragraph. It supports the going-concern disclosure but says nothing on the earlier resignations."
+   },
+   {
+    "file": "external/letters.csv and external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters. No open-market insider trades in the window. Neither supports or contradicts the hypothesis."
+   }
+  ],
+  "innocent_explanation": "A micro-cap with $9K of cash, Nasdaq delisting and a staff cut from 77 to 6 is a high-risk client. Deloitte plausibly resigned for client-risk, non-payment or fee reasons, which is the pattern for many small distressed issuers in 2001. The company itself brought the KPMG revenue dispute into view in an 8-K and a press release and adopted KPMG's position, which reduced revenue, so that is conservative rather than concealing. The late Deloitte 8-K and the brief Item 9 reflect a depleted finance staff (the CFO is also acting president), not intent. The going-concern doubt, the toxic financing terms and the penalties are all disclosed in detail."
+ }
+}

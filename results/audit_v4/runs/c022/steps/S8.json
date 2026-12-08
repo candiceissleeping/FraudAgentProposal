@@ -1,0 +1,142 @@
+{
+ "step": "S8",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.24173680000000003,
+   "duration_ms": 21828,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "resign|no disputes",
+     "/tmp/audit_v4_jail_d6d5c540/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 127677,
+   "rejected": "anomalies must be a list, each with size large/moderate/small and explained yes/partly/no"
+  },
+  {
+   "attempt": 2,
+   "cost_usd": 0.2377957,
+   "duration_ms": 18802,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "resigned|initial dispute|no disputes",
+     "/tmp/audit_v4_jail_mq7wr0gf/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 127818,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "anomalies": [
+   {
+    "item": "Auditor turnover: KPMG resigned in Nov 2000 after a revenue-recognition dispute. Deloitte resigned in Oct 2001 without a report and gave no reason. The 8-K was filed about two months late and was later amended. Item 9 says 'no disputes resolved or unresolved' while also describing the KPMG 'initial dispute'.",
+    "account_area": "Auditor changes and disclosure",
+    "size": "large",
+    "explained": "no",
+    "reason": "The resignations are independent facts. The Deloitte reason is not given and its Exhibit 16.1 letter is not in the files. The 10-K wording is internally inconsistent. I read Item 9 (FY2001.txt lines 3002-3032) and it confirms this."
+   },
+   {
+    "item": "Inventory rose from $0.25M to $2.88M against $63K of revenue. The reserve is about $1.0M. MD&A cites a 'retail' value of $4-7M. Q4 inventory fell $465K with no reserve roll-forward.",
+    "account_area": "Inventory valuation",
+    "size": "large",
+    "explained": "no",
+    "reason": "Only management's own narrative supports realisability. There is no aging, turnover or later sale data. The balance reconciles across the statements, but net realisable value cannot be tested, and units have already come back from customers."
+   },
+   {
+    "item": "Revenue-recognition disputes and gross-up: $701K of beta shipments, LYNUX $365K, a $625K reseller shipment, AR of $682K and deferred revenue of $364K against $6K of revenue in Q1.",
+    "account_area": "Revenue and receivables",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The revenue was not recognised or was reversed. KPMG's resignation and the year-end AR of $2K, fully reserved, reconcile to this, and there is no Q4 spike. Management initially took the aggressive position, and the customers are unnamed."
+   },
+   {
+    "item": "Convertible notes and debentures are carried at cash proceeds ($1.07M) with no discount or beneficial-conversion charge. About 18.5M warrants are given no value. No interest expense line appears, and net loss is below operating loss.",
+    "account_area": "Equity instruments and debt",
+    "size": "moderate",
+    "explained": "no",
+    "reason": "The accounting appears incomplete, and the new auditor's report is silent on it. The likely direction is an understated loss, but the amount is probably modest next to the $15.9M loss."
+   },
+   {
+    "item": "Completeness of liabilities: no warranty accrual, no visible accrual for March 2001 registration penalties, no severance or lease-exit accrual. A $1.18M impairment was booked for a lease terminated after year-end.",
+    "account_area": "Accruals and liabilities",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Most items arose after year-end or are tiny, and the impairment increases the loss. The penalties that began before 6/30/01 are not visibly accrued, and the amounts are unverified."
+   },
+   {
+    "item": "The FY2001 10-K was filed on 12 Dec 2001, about 2.5 months late with no NT 10-K. The report is dated 2 Nov 2001. The 10-Q series stops after March 2001.",
+    "account_area": "Reporting timeliness and subsequent events",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The auditor transition and the cash shortage explain the delay. The subsequent events are disclosed in the 10-K. Reliability under pressure cannot be tested further."
+   },
+   {
+    "item": "Prior-year restatement for discontinued operations, the HT note and deferred gain write-off, the FY1999 allowance release, and unit and typo differences.",
+    "account_area": "Discontinued operations and receivables",
+    "size": "small",
+    "explained": "yes",
+    "reason": "Net loss is unchanged and the cash-flow lines reconcile. The HT gain was deferred and never taken to income. The amounts are immaterial."
+   },
+   {
+    "item": "Stock compensation: the $0.01-strike options ($177K charge), consultant stock in FY1999-FY2000, and the repricing of options.",
+    "account_area": "Equity compensation",
+    "size": "small",
+    "explained": "partly",
+    "reason": "Charges reconcile between the cash flow and the equity statements. The valuations rest on management's inputs and the amounts are small."
+   },
+   {
+    "item": "Fraud-model scores: F-score of 4.35 against M-score of -9.15, with accruals/assets of -0.375.",
+    "account_area": "Analytical indicators",
+    "size": "small",
+    "explained": "yes",
+    "reason": "Both are distorted by the collapse in revenue and by the financing. Cash flow from operations tracks the loss, so there is no sign of earnings inflation."
+   }
+  ],
+  "triangle": {
+   "incentive_pressure": {
+    "present": true,
+    "evidence": "Cash of $9K, negative equity and working capital, a going-concern doubt, Nasdaq delisting, toxic convertible debt and an equity line that depend on a presentable balance sheet, and missed revenue goals."
+   },
+   "opportunity": {
+    "present": true,
+    "evidence": "Subjective estimates (inventory, warrants, the debt discount), complex financing, a thin finance staff with the CFO also acting as president, a chairman who is conflicted, and three auditors in 12 months."
+   },
+   "attitude": {
+    "present": true,
+    "evidence": "Management initially disagreed with KPMG on revenue. Auditors resigned, one without a reason. The 8-K was filed late and the Item 9 wording is inconsistent. There is a history of a securities class action and of the Plotkin suit, and of optimistic statements such as a 30-day sales cycle."
+   }
+  },
+  "flags": [
+   {
+    "flag": "auditor_change_last_year",
+    "holds": true,
+    "note": "The 8-Ks of 2001-01-12 (Deloitte engaged) and 2001-12-04/12-07 (Deloitte resigned, Lazar Levine & Felix engaged) fall in the fiscal year or just after it. FY2001.txt Item 9 confirms the Deloitte resignation on 4 Oct 2001 and the KPMG resignation after a revenue dispute. The Deloitte reason is not given."
+   }
+  ],
+  "red_flags": [
+   "Three auditors in 12 months; KPMG resigned over a revenue dispute and Deloitte resigned without a report and without a reason",
+   "Inventory of $2.9M, 79% of assets, against $63K of revenue, supported by a 'retail' value claim",
+   "Going-concern doubt, $9K cash and toxic financing give strong pressure",
+   "Convertible debt and warrants recorded without a discount or beneficial-conversion charge",
+   "The 10-K was filed late with no NT 10-K, and Item 9 contradicts itself",
+   "Management first resisted its auditor on revenue recognition"
+  ],
+  "reasoning": "The pressure and opportunity indicators are strong, and the auditor turnover is the most serious sign. The tested revenue risk is weak: revenue is only $63K, year-end AR is $2K, there is no Q4 spike, and the disputed shipments were not recognised. Cash flow tracks the loss and the impairment increases it, so there is no evidence of earnings inflation. The identified weaknesses (inventory valuation, unrecorded discount on the debt, incomplete accruals) are more likely sloppy accounting than deliberate fraud, but the inventory exposure is large. An SEC action covering FY2001 is possible but not likely. No SEC letters or insider trades appear in the files.",
+  "prob": 0.12
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5070454999999999,
+   "duration_ms": 96164,
+   "num_turns": 31,
+   "n_tool_calls": 30,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; ls -R | head -100; wc -l *.txt; cat external/proxy_index.csv; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; grep -n \"FY2001\" index.md | head -3; awk '/^## FY2001/{f=1} /^## FY2000/{f=0} f' index.md | head -150; head -60 FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; grep -n \"^## \" index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; sed -n 183,228p index.md; sed -n 138,182p index.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; grep -n -i -E \"competit|customer.*(%|percent)|sole source|single source|backlog|employees\" FY2001.txt | head -50; sed -n 1093,1110p FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525/external; cat 8k/2000-11-28*.txt | head -80; echo =====; cat 8k/2001-12-07*.txt | sed -n 1,120p; echo ====; sed -n 1,60p 8k/2001-07-24*.txt; cat letters.csv | head; ls letters 2>/dev/null",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525/external; cat 8k/2000-11-28*.txt | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525/external; cat 8k/2001-12-07*.txt | head -120",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525/external; head -60 8k/2001-07-24*.txt; cat letters.csv | head -5; cat nt/2000-11-15*.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; sed -n 80,110p external/8k/2000-11-28*.txt; sed -n 615,660p external/proxy/2000-10-03.txt; sed -n 541,562p external/proxy/2000-10-03.txt; sed -n 1005,1030p external/proxy/2000-10-03.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; for f in FY1997 FY1998 FY1999 FY2000; do echo \"#### $f\"; grep -n -i -E \"KPMG|going concern|Sabratek|restat|material weakness|SEC |Securities and Exchange Commission.*(inquiry|investigat)|class action|lawsuit\" $f.txt | head -30; done",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/external/proxy/2000-10-03.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "KPMG|going concern|Sabratek|restate|material weakness|class action|lawsuit|investigation",
+     "/tmp/audit_v4_jail_syeaq525/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "KPMG|going concern|Sabratek|restate|material weakness|class action|lawsuit|investigation",
+     "/tmp/audit_v4_jail_syeaq525/FY1998.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY1998.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_syeaq525/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "^(ITEM 1\\. BUSINESS|DATA RACE.*(designs|develops)|The Company (designs|develops))",
+     "/tmp/audit_v4_jail_syeaq525/FY1997.txt"
+    ],
+    [
+     "Bash",
+     "head -c 2500 /tmp/audit_v4_jail_syeaq525/external/amend/1997-10-16_10-K-A_1997-06-30.txt; grep -n -i -E \"ITEM 9|disagree\" /tmp/audit_v4_jail_syeaq525/FY1999.txt | head",
+     ""
+    ],
+    [
+     "Grep",
+     "substantial doubt|KPMG (Peat Marwick )?LLP$|Chief Executive Officer since|resigned|appointed .*(President|Chief)",
+     "/tmp/audit_v4_jail_syeaq525/FY1999.txt"
+    ],
+    [
+     "Grep",
+     "substantial doubt|KPMG (Peat Marwick )?LLP *$|resigned|Chief Executive Officer (since|and)|President and Chief Executive",
+     "/tmp/audit_v4_jail_syeaq525/FY1997.txt"
+    ],
+    [
+     "Grep",
+     "Sabratek|% of (total )?(net )?(revenue|sales)|NASDAQ|delist",
+     "/tmp/audit_v4_jail_syeaq525/FY1999.txt"
+    ],
+    [
+     "Grep",
+     "Chief Executive Officer|disagree|resign",
+     "/tmp/audit_v4_jail_syeaq525/FY1998.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_syeaq525; sed -n 1805,1820p FY1999.txt; sed -n 3077,3090p FY1999.txt; sed -n 1976,1995p FY1997.txt; grep -n -i -E \"Barker|McDonnell|Witt|Skalla\" FY1999.txt | head -15; sed -n 1085,1110p FY2000.txt | head -5; grep -n -i -E \"Chief Executive Officer\" FY2000.txt | head -8; grep -n ",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Data Race, Inc. (Plano, TX; d/b/a IP AXESS from about 2000) is a small communications-equipment company founded in 1983. In FY2001 it sold its VocalWare IP remote-access system. The server gives teleworkers and mobile professionals simultaneous voice, data and fax access to the office over dial-up or broadband (DSL, cable, ISDN, ATM, frame relay). It describes the industry as 'intensely competitive'. Several competitors have 'far more extensive financial, engineering' resources, greater brand recognition and lower cost structures. The FY2001 10-K says VocalWare IP historically had 'little to no other direct competition'. Competition is mainly partial solutions such as PBX extenders, remote-access servers, fax servers and carrier services. Over five years the company moved out of two shrinking lines. OEM custom notebook modems stopped when notebooks no longer used them, and it did not bid on more modem business in 1H FY1999. Network multiplexers were declining, were discontinued by the board in January 2000, and were sold to HT Communications in March 2000 for $350,000. It then bet on first-generation Be There! remote access and then VocalWare IP. Telecom and IT spending fell in 2000–2001. The 10-K cites a sales cycle of up to a year versus the 30 days planned. It also says customers doubt the company's viability as a going concern, which delays or kills orders.",
+  "revenue_sources": "Continuing-operations revenue (VocalWare IP, previously Be There!, plus residual custom modem) shrank each year: $1,951K in FY1998, $836K in FY1999, $316K in FY2000 and $63K in FY2001. FY1997 continuing revenue is shown as nil because the modem and multiplexer businesses were later reclassified to discontinued operations (FY1997 loss from discontinued operations was $6.5M). Discontinued multiplexer revenue was $1,999K in FY1999 and $720K in FY2000. The company has effectively no revenue base. It spent $5.0M on R&D, $4.8M on sales and marketing and $5.2M on G&A in FY2001. Net loss was $15.9M in FY2001 versus $8.8M in FY2000, $8.5M in FY1999, $9.0M in FY1998 and $6.3M in FY1997. Accumulated deficit is $71.7M.",
+  "revenue_recognition": "The FY2001 policy cites SAB 101. Revenue is recognised on shipment to end users when title has passed, the fee is fixed or determinable and collectibility is reasonably assured. For resellers it is recognised when title has passed and a reseller agreement exists. Title is reserved on some reseller and foreign shipments until the reseller pays or sells through. Most reseller agreements give 20% stock-balancing returns per quarter, with a liability recorded for up to 20%, and 180-day price protection. Service and licence revenue is deferred and recognised ratably. Evaluation units are recognised only on payment or customer acceptance. The sales process is conditional PO, then a 30–60 day trial, then invoice. The revenue-recognition risk is high and is documented. In Q1 FY2001 the company initially disagreed with KPMG, then followed KPMG's advice not to recognise 35 servers and 840 licences of about $701K shipped under beta agreements. A $365K exclusive licence to LYNUX was reversed (receivable and deferred revenue) in Q2 when LYNUX did not pay and the servers came back in January 2001. A further $625K shipment to a reseller in Q2 FY2001 was not recorded as revenue because it did not meet the criteria. The reseller had extended terms, and the goods were returned in July 2001. No warranty accrual was held at 6/30/01 although 1–2 year warranties are offered.",
+  "customers_and_suppliers": "Customer concentration is extreme. Three customers made up 85% of FY2001 revenue, which was only $63K. Sabratek was 50% of FY1999 continuing revenue per the FY2001 note (the FY1999 10-K itself says 15% of total revenue), and 65.2% in FY2000. Sabratek went bankrupt and shipments fell. The company notes it has no minimum purchase commitments. Beta customers named only generically (a global carrier, a cable provider, an airline, a federal agency) and the reseller / LYNUX deals produced returns. Export sales were 4% in FY1999 and not significant after. On suppliers, in FY2001 it bought unique components (about 400 board units and about 210 chassis units) in advance of orders. Inventory rose from $0.25M to $2.88M (finished $1.05M, WIP $0.32M, raw $1.50M), net of about $1.0M reserves. The MD&A says the inventory has a 'retail' value of $4–7M. At the same time accounts payable rose from $0.5M to $2.3M. Sales are slow, so inventory obsolescence and valuation are a key exposure.",
+  "financing_and_covenants": "The company has never funded itself from operations and has relied on a string of dilutive private placements: $5M Series C preferred (Nov 1997); Series D (Jul 1998); Series E/F preferred ($750K at each of two closings) to First Capital Group of Texas II, the chairman's fund; $2.2M common stock plus warrants (Nov 1998); $6M (Jun 1999); $4M (Dec 1999); $6M (Jun 2000); $2.0M (Mar 2001, with repricing of 1,265,317 prior warrants from $3.56 to $0.98 and a $687K charge, plus penalties for late registration). Cash fell from $11.06M at 6/30/00 to $9K at 6/30/01. In May 2001 it issued $700K of 10% secured convertible notes with warrants ($350K from the chairman's fund). Further financing: $1.0M 6% convertible debentures from June 2001 (amended Jul and Oct 2001, issued $500K, $240K, $130K and $277K; secured on all assets in Oct 2001; conversion at the lesser of a 10% premium and 50% of the average of the 5 lowest bids; 2% a month liquidated damages accruing because registration was not effective by 2 Oct 2001) and a $30M equity line with Grenville (17.5% discount; 16.4M warrants at $0.07027). There are 20.6M warrants outstanding versus 34.4M shares, and authorised shares are only 70M (an increase to 130M is needed). At 6/30/01 working capital is -$1.27M and equity is -$0.56M. The 10-K discloses a going-concern doubt and Nasdaq delisting on 11 Jul 2001 for unpaid fees of $44,125 and a bid price below the minimum. There is no bank debt, so there are no financial covenants. Workforce cut from 77 to 6 in July 2001. NOLs are about $71M, restricted under s.382.",
+  "investments_acquisitions_unconsolidated": "No acquisitions and no unconsolidated entities or equity investments are disclosed (the 10-K says it owned no equity investments at 6/30/01). The main transaction is the March 2000 sale of the multiplexer business to HT Communications for $350,000. Only about $6K of principal and $4.5K of royalty were received, HT defaulted, and the $331.6K deferred gain and note receivable were removed from the books (suit being filed). Related-party financing comes from the chairman's fund (First Capital Group of Texas II; see management_domination). The June 1999 consulting arrangement with Liviakis Financial Communications paid in stock (1,406,475 shares to LFC and 468,825 to its officer, plus 200,000 more in Nov 1998; LFC also bought $1.1M of stock; ended Jan 2000). FY2001 includes impairment of $1.18M (San Antonio leasehold improvements $778K and e-business hardware/software $403K) booked in G&A.",
+  "judgemental_policies_and_estimates": [
+   "Revenue recognition on trials, beta/evaluation units, reseller sales with extended terms, returns (20% stock balancing), price protection and licence deals. Includes cut-off and side-agreement risk, and the Q1/Q2 FY2001 disputes.",
+   "Inventory valuation and reserve (about $1.0M reserve on $2.9M net; MD&A talks of 'retail' value of $4–7M against slow sales and a stated one-year sales cycle).",
+   "Going-concern assumption and classification of debentures and liabilities.",
+   "Impairment of long-lived assets ($1.18M in FY2001) and useful lives.",
+   "Accounting for equity instruments: beneficial conversion features of convertible preferred stock, warrant repricing ($687K), Black-Scholes values, warrants and shares issued to consultants (Consultant and Advisor Stock Plan) and to investor-relations firms, and a $0.01-strike option grant, together with APB 25 / SFAS 123 and the 1998 option repricing (3 for 4 at $3.625).",
+   "Accrual of liquidated damages (2% a month) on late registrations, and anti-dilution adjustments.",
+   "No warranty accrual.",
+   "Collectibility of receivables and notes (Sabratek, LYNUX, HT Communications).",
+   "Deferred tax valuation allowance (100%)."
+  ],
+  "performance_measures_and_targets": "With near-zero revenue, the focus is on cash runway, funding, VocalWare IP design wins and large reference customers, and on keeping the Nasdaq listing (minimum bid, and later unpaid fees). The company said it did not achieve its revenue goals in FY2001. Compensation (2000 proxy): base salary and stock options mainly. Cash bonuses are discretionary, set by the Compensation Committee (Blanchard, Grumbles, Smith) by reference to the 'Annual Operating Plan' and individual objectives; none were paid to senior executives in FY2000. The Transaction Bonus Plan (Feb 1999) pays a pool of 4% rising to 8% of the gross price above a threshold ($58.1M at 6/30/00) in a change of control, with the percentage tied to a per-share price of $4 or less versus $8 or more. FY2001 bonuses were small, $11,583–$37,337. FY2001 option grants carried exercise prices of $5.09 and $7.38, and a $0.01-strike grant fully vested on 2 Jan 2001. All options are out of the money at the $0.10 June 2001 price. There is no explicit revenue or EPS bonus target. The pressure on management and the board is to find financing and survive. The 2001 proxy is not in the files, and Part III is in the 10-K.",
+  "changes_over_five_years": [
+   "FY1997: net loss of $6.3M with discontinued operations; going-concern paragraph in the KPMG report; NT 10-K because of SFAS 123 difficulties and a 10-K/A in Oct 1997.",
+   "Nov 1997: $5M Series C preferred private placement; Jul 1998 Series D.",
+   "FY1998: going-concern paragraph again. Shareholder class action (filed Nov 1995) settled in May 1998 for about $800K paid by insurers.",
+   "Aug 1998: patent suit against Lucent filed. Court ruled in Oct 1999 that Lucent did not infringe, and the company dropped the appeal.",
+   "Dec 1998: repricing of directors' and CEO's options. Feb 1999: Transaction Bonus Plan.",
+   "FY1999: first clean opinion (no going-concern paragraph) after equity raises of $2.2M and $6M. Late 10-K (NT in Sep 1999).",
+   "Jan 2000: multiplexer segment discontinued (late 10-Q); Mar 2000 sold to HT Communications, which later defaulted.",
+   "FY2000: raised $4M and $6M; cash $11.1M; Sabratek bankruptcy; renamed IP AXESS; new CEO.",
+   "FY2001: revenue $63K, net loss $15.9M, cash $9K, equity of -$0.6M; revenue-recognition dispute and KPMG resigned; Deloitte resigned; Nasdaq delisting; CEO resigned; staff cut from 77 to 6; toxic convertible debt, equity line and warrant overhang.",
+   "Shares outstanding grew from about 5.5M (Sep 1997) to 34.4M (Jun 2001); 20.6M warrants outstanding."
+  ],
+  "auditor_by_year": {
+   "FY1997": "KPMG Peat Marwick LLP – unqualified opinion with going-concern explanatory paragraph",
+   "FY1998": "KPMG Peat Marwick LLP – unqualified with going-concern paragraph",
+   "FY1999": "KPMG LLP (San Antonio) – unqualified, no going-concern paragraph",
+   "FY2000": "KPMG LLP (San Antonio), report dated 11 Sep 2000 – unqualified, no going-concern paragraph",
+   "FY2001": "Lazar Levine & Felix LLP (New York), report dated 2 Nov 2001 – unqualified opinion with going-concern paragraph (substantial doubt). KPMG's FY2000 report is included as the predecessor report."
+  },
+  "auditor_changes_or_disagreements": "Two auditor changes in FY2001, both resignations by the auditor. 1) KPMG LLP resigned on 20 Nov 2000 (8-K filed 28 Nov 2000). The 8-K discloses a disagreement: the company 'initially disagreed' with KPMG on revenue recognition for a Q1 FY2001 shipment (35 servers and 840 user licences). It then followed KPMG and did not recognise revenue. The press release says non-recognition was at KPMG's recommendation. The FY2001 10-K Item 9 says the resignation 'was the result of an initial dispute concerning revenue recognition'. Late filings preceded it: NT 10-Q on 15 Nov 2000 for 'evaluating disclosure matters'. 2) Deloitte & Touche was engaged on 10 Jan 2001 and resigned on 4 Oct 2001 without issuing any report (8-K of 4 Dec 2001, amended 7 Dec 2001). The 8-K says there were no disagreements and gives no reason for the resignation. Lazar Levine & Felix was appointed on 12 Oct 2001. This means three auditors in 12 months, with the last two resigning, and a new auditor signed the FY2001 opinion. Earlier years: Item 9 'None' in FY1999; KPMG had been auditor since June 1989.",
+  "internal_control_findings": "No report on internal control, and no material weakness, is disclosed in any year's 10-K (this is before SOX 404). However, there are signs of weak reporting capacity and control. NT 10-K in Sept 1996 and Sept 1997 (the company said it had to 'contract for additional financial labor' and struggled with SFAS 123), NT 10-K in Sept 1999, and NT 10-Q in Nov 1998, Feb 2000 and Nov 2000. The FY2001 10-K was filed 12 Dec 2001, well after the 28 Sep due date, with no NT 10-K in the file list. The Q1 FY2001 revenue dispute is a cut-off/judgement indicator. The finance team is small (CFO James Scogin since 1997 as controller, and 6 employees after July 2001).",
+  "management_turnover": "CEO: W. B. Barker was CEO from April 1996 (check) through FY1999 (signed the Oct 1999 10-K). Michael McDonnell joined as COO in Nov 1999, became President and CEO in April 2000 and resigned on 11 Jul 2001. CFO James Scogin (controller from 1997) has been CFO since Jan 2000 (earlier CFO Gregory T. Skalla, signed FY1999). Scogin became Acting President in July 2001 and also acts as CFO, so there is no independent CEO/CFO split. Two officers resigned in FY2000 with severance of about $480K, including Kenneth Witt in Jul 2000. New executives hired in July 2000 (Kissell, Frohman) left in June–July 2001. Directors: Thomas Bishop and Byron Smith added January 2000; Gen. Harold Adams February 2001; Kenny and Grumbles since 1995; Blanchard a director since 1985, chairman since October 1996. Auditor turnover as above. Legal counsel: no change is disclosed in the filings I read.",
+  "management_domination": "No single person dominates operations, because there is a large turnover of executives. However, governance is concentrated and conflicted. Chairman Jeffrey Blanchard (director since 1985) controls First Capital Group of Texas II, L.P., which bought the Series E/F preferred ($1.5M total), lent $150K in Feb 2001 and put $350K into the May 2001 convertible notes. It and its related entity received consulting fees of $71K (FY2000) and $74K (FY2001), and he sits on the three-person Compensation Committee. The proxy states his 'ability to make fair compensation decisions' is not compromised. He holds about 3.9% of the shares (excl. a convertible note for 4.67M shares). The management group (10 directors and officers) owns 5.5%. Since July 2001, one person (Scogin) is both Acting President and CFO. Officers have no employment agreements. No audit committee, independent-director percentage or audit-fee disclosure appears in the 2000 proxy or the FY2001 10-K, so the audit committee is not evidenced beyond a reference to an 'Audit Committee' in the KPMG 8-K. The Lazar appointment was approved by the board.",
+  "legal_and_regulatory_proceedings": "May 2001: Robert Plotkin and relatives (shareholders) sued the company, two executive officers and a significant shareholder in N.D. Illinois, alleging they were induced to buy stock by misrepresentations and omissions; management calls it without merit and discovery has not begun (10-K Item 3). Settled earlier: In re Data Race Securities Litigation (filed 28 Nov 1995, Rule 10b-5 class action) was dismissed on 22 May 1998 for about $800K paid by insurers plus $5,940 from the company. Lucent patent case: filed Aug 1998 and lost in Oct 1999. Planned suit against HT Communications for non-payment. No SEC investigation, formal order, SEC comment letter or consent decree is shown in the files (letters.csv shows no staff comment letters). Nasdaq delisting on 11 Jul 2001. Registration-rights breach penalties accruing (March 2001 placement, effective date not met by 31 May 2001; debentures, 2 Oct 2001).",
+  "external_events": [
+   "1996-09-26 NT 10-K (FY1996), extra financial staff needed to complete the 10-K. File external/nt/1996-09-26_NT_10-K.txt",
+   "1997-09-29 NT 10-K (FY1997), difficulties applying SFAS 123. File external/nt/1997-09-29_NT_10-K.txt. 1997-10-16 10-K/A for FY1997 (Part III ownership table). File external/amend/1997-10-16_10-K-A_1997-06-30.txt",
+   "1997-11-19, 1998-04-15, 1998-06-02, 1998-06-12 8-K item 5: $5M Series C 8% convertible participating preferred and warrants with four investors; 1998-08-04 8-K: Series D placement. Files external/8k/",
+   "1998-11-17 NT 10-Q (Sep 1998), tied to a binding commitment for a $2.2M placement. File external/nt/1998-11-17_NT_10-Q.txt",
+   "1999-07-07, 1999-12-17, 2000-06-21, 2001-03-07/08 8-K item 5: private placements of common stock and warrants ($6M, $4M, $6M, $2M). The March 2001 8-K and its amendment show warrant repricing and anti-dilution terms. Files external/8k/",
+   "1999-09-29 NT 10-K (FY1999): audited statements not yet available, promised by 12 Oct 1999. File external/nt/1999-09-29_NT_10-K.txt",
+   "2000-02-15 NT 10-Q (Dec 1999): discontinuing the network multiplexer segment. File external/nt/2000-02-15_NT_10-Q.txt",
+   "2000-11-15 NT 10-Q (Sep 2000): 'evaluating disclosure matters'. File external/nt/2000-11-15_NT_10-Q.txt. 10-Q filed 2000-11-20",
+   "2000-11-28 8-K item 4: KPMG resigned 20 Nov 2000 after a revenue-recognition disagreement (35 VocalWare servers and 840 licences, not recognised); press release 21 Nov. File external/8k/2000-11-28_0000930661-00-003071.txt",
+   "2001-01-12 8-K item 4: Deloitte & Touche engaged 10 Jan 2001. File external/8k/2001-01-12_0000930661-01-000061.txt",
+   "2001-07-24 8-K item 5: Nasdaq National Market delisting effective 11 Jul 2001 (unpaid fees of $44,125, bid price); CEO McDonnell resigned 11 Jul 2001 and Scogin became President. File external/8k/2001-07-24_0000930661-01-501290.txt",
+   "2001-12-04 8-K item 4 and 2001-12-07 amendment: Deloitte resigned 4 Oct 2001 without having issued a report; Lazar Levine & Felix engaged 12 Oct 2001. Files external/8k/2001-12-04_0000891554-01-506769.txt and 2001-12-07_0000891554-01-506828.txt",
+   "Proxy statements: 1996-11-07, 1997-12-17, 1998-10-14, 1999-10-12, 2000-10-03 (no proxy after the FY2000 one; the FY2001 Part III is in the 10-K). The 1999 and 2000 proxies describe the Transaction Bonus Plan, the LFC consulting arrangement and the chairman's consulting fees. Files external/proxy/",
+   "Form 4: no open-market trades by officers or directors in the window (external/form4.csv); no SEC comment letters (external/letters.csv)",
+   "Dividends: none paid; a net loss in every year and negative equity in FY2001",
+   "FY2001 10-K filed 2001-12-12, after the 28 Sep due date, with no NT 10-K in the file set (FY2001.txt)"
+  ]
+ }
+}

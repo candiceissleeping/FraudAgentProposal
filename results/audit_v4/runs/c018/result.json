@@ -1,0 +1,120 @@
+{
+ "id": "c018",
+ "version": 4,
+ "industry": "general",
+ "U": 14.0,
+ "n_anomalies": 11,
+ "n_triangle": 3,
+ "n_flags": 3,
+ "E": 1.0,
+ "first_impression": 0.07,
+ "score": 0.535,
+ "prob_model": 0.17,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H2": true,
+  "S6_H1": true,
+  "S6_H3": true,
+  "S6_H5": true,
+  "S6_H4": true,
+  "S6_H6": true,
+  "S7": true,
+  "S6_F1": true,
+  "S6_F2": true,
+  "S8": true
+ },
+ "n_calls": 16,
+ "cost_usd": 2.94,
+ "minutes_sum": 9.1,
+ "n_tool_calls": 79,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [
+  {
+   "flag": "late_filing_last_year",
+   "found": "2012-05-15 NT 10-Q; 2012-08-14 NT 10-Q; 2012-11-14 NT 10-Q; 2013-03-29 NT 10-K"
+  },
+  {
+   "flag": "auditor_change_last_year",
+   "found": "2013-02-26 8-K item 4.01"
+  },
+  {
+   "flag": "insider_net_selling_6_months_before_T",
+   "found": "sales 28,000 USD, purchases 0 USD"
+  }
+ ],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "FY": 11,
+   "index.md": 2,
+   "form4": 1,
+   "letters.csv": 1,
+   "8k/": 2,
+   "letters/": 3
+  },
+  "S2": {},
+  "S3": {
+   "FY": 6,
+   "index.md": 4,
+   "events.md": 1
+  },
+  "S3Q": {
+   "events.md": 1
+  },
+  "S4": {},
+  "S5": {
+   "FY": 1
+  },
+  "S6_H2": {
+   "FY": 4,
+   "form4": 1
+  },
+  "S6_H1": {
+   "FY": 3,
+   "letters/": 1,
+   "events.md": 1
+  },
+  "S6_H3": {
+   "FY": 5,
+   "10q/": 2
+  },
+  "S6_H5": {
+   "FY": 2,
+   "events.md": 1,
+   "letters/": 1
+  },
+  "S6_H4": {
+   "FY": 4,
+   "letters/": 2,
+   "8k/": 2,
+   "10q/": 1
+  },
+  "S6_H6": {
+   "FY": 3,
+   "letters/": 1
+  },
+  "S7": {},
+  "S6_F1": {
+   "form4": 3,
+   "FY": 3,
+   "8k/": 5,
+   "letters/": 2
+  },
+  "S6_F2": {
+   "FY": 10,
+   "10q/": 1
+  },
+  "S8": {
+   "FY": 1,
+   "form4": 2
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                              FY2008  FY2009  FY2010  FY2011  FY2012\nrevenue                               19   1.375   0.000   0.000   0.000\ncost_of_sales                        n/a     n/a     n/a     n/a   0.000\noperating_income                    -692    -326    -398     -86    -700\nnet_income                          -428    -320    -398     -86    -660\ncash_flow_from_operations           -635    -281    -374     -21    -932\naccounts_receivable                  n/a     n/a     n/a     n/a     n/a\nallowance_for_doubtful_accounts      n/a     n/a     n/a     n/a     n/a\ninventory                            n/a     n/a     n/a     n/a     n/a\ntotal_assets                         725     435      43      20   1,636\ntotal_debt                         0.000   0.000   0.000   8.019   1,000\nshareholders_equity                  659     339     -58    -144     471\ndeferred_revenue                     n/a     n/a     n/a     n/a     n/a\ndso                                  n/a     n/a     n/a     n/a     n/a\ninventory_days                       n/a     n/a     n/a     n/a     n/a\ngross_margin                         n/a     n/a     n/a     n/a     n/a\noperating_margin                     -37    -237     n/a     n/a     n/a\nallowance_ratio                      n/a     n/a     n/a     n/a     n/a\ndebt_to_assets                     0.000   0.000   0.000   0.393   0.611\naccruals_to_assets                 0.285  -0.090  -0.555  -3.211   0.166\nrevenue_growth                       n/a  -0.927  -1.000     n/a     n/a\naccounts_receivable_growth           n/a     n/a     n/a     n/a     n/a\ninventory_growth                     n/a     n/a     n/a     n/a     n/a\nnet_income_growth                    n/a   0.253  -0.244   0.783  -6.665\ncash_flow_from_operations_growth     n/a   0.558  -0.332   0.945     -44\ntotal_assets_growth                  n/a  -0.400  -0.901  -0.528      79\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                   revenue  net_income  accounts_receivable  inventory  cash_flow_from_operations\n2011Q1               0.000         -24                  n/a        n/a                        -18\n2011Q2               0.000         -16                  n/a        n/a                     -0.213\n2011Q3               0.000      -7.525                  n/a        n/a                     -0.233\n2011Q4 (computed)    0.000         -39                  n/a        n/a                     -1.834\n2012Q1               0.000         -11                  n/a        n/a                     -0.976\n2012Q2               0.000         -29                  n/a        n/a                        -12\n2012Q3               0.000         -20                  n/a        n/a                     -3.000\n2012Q4 (computed)    0.000        -600                  n/a        n/a                       -917\nFY2011 Q4 share of revenue: n/a\nFY2011 Q4 share of net_income: 0.458\nFY2012 Q4 share of revenue: n/a\nFY2012 Q4 share of net_income: 0.909\n\nF-score (Dechow et al. 2011, model 1; 1.00 = unconditional rate, above 1.85 'substantial risk'): n/a (missing fields)\n\nM-score (Beneish 1999, eight variables; above -1.78 suggests manipulation): n/a (missing fields)\n\nBenford first-digit test on 460 numbers in the tables of the FY2012 annual report: MAD 0.0295 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}

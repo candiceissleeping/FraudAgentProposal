@@ -1,0 +1,113 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1589158,
+   "duration_ms": 26277,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "warrant(y|ies)|impairment|severance|liquidated damages",
+     "/tmp/audit_v4_jail_fbx8zbuj/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbx8zbuj/external; ls 10q | tail -5; ls letters | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbx8zbuj; sed -n 2380,2400p FY2001.txt; sed -n 2920,2960p FY2001.txt; sed -n 1280,1290p FY2001.txt; sed -n 1470,1480p FY2001.txt; grep -n -i \"restructur\\|lease\\|layoff\\|reduction in force\" FY2001.txt | head -30; grep -n -i \"impair\" external/10q/2001-05-15_2001-03-31.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbx8zbuj; sed -n 2400,2425p FY2001.txt; sed -n 2886,2903p FY2001.txt; grep -n -i \"accrued\\|liquidated\" FY2001.txt | sed -n 1,30p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fbx8zbuj; grep -n -i \"subsequent event\\|77 \\|reduced.*employees\\|employees to\" FY2001.txt | head; grep -n -i \"penalt\" FY2001.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55689,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2001 Note 7 (accrued expenses) and the balance sheet in FY2001.txt. Accrued expenses fell from $960,346 to $638,167: payroll $400K, vacation $134K, other $105K. There is no line for severance, warranty, returns, lease exit or liquidated damages.",
+   "Read the impairment note in FY2001.txt. The $1,180,978 charge is the $778,278 San Antonio leasehold improvements plus $402,700 of e-business assets. It sits in G&A, and the note ties it to a lease termination in September 2001, after year-end.",
+   "Read the warranty policy in FY2001.txt, line 2201 onwards. It offers 1–2 year warranties, says costs are accrued when revenue is recognised, and states there was no warranty accrual at 6/30/01.",
+   "Checked the 77-to-6 workforce cut in the going-concern notes and Item 2 in FY2001.txt (lines 1433, 2342, 1085). The cut and the August 2001 lease termination are post-year-end, with no severance or lease-exit accrual at 6/30/01.",
+   "Read the registration-penalty disclosures in FY2001.txt (lines 1475, 2522, 2568). The March 2001 placement missed its 31 May 2001 effectiveness date and penalties are accruing, yet no accrued line item shows them.",
+   "Compared the prior-year severance in the related-party note. About $480K for two officers was expensed in FY2000, so the company has booked severance when it was incurred.",
+   "Looked in external/10q for FY2001 quarterly impairment charges. The files show no impairment before the year-end, so the whole charge lands in Q4.",
+   "Checked external/ for SEC comment letters. The earlier notes found none, and the external/letters directory does not exist, so there is no regulator challenge to any estimate."
+  ],
+  "anomalies": [
+   {
+    "item": "$1.18M impairment booked in FY2001 for a lease terminated in Aug/Sep 2001, after year-end, and placed in G&A",
+    "explained": "partly",
+    "why": "The e-business write-off and the lease termination are real, and the cash shortage independently supports impairing the assets. Booking a post-year-end lease termination in FY2001 shows judgement about timing, and the 6/30/01 recognition rests only on management's note. It also makes FY2001 loss larger, not smaller, so the direction does not help earnings."
+   },
+   {
+    "item": "No warranty accrual despite stated 1–2 year warranties",
+    "explained": "partly",
+    "why": "FY2001 revenue was only $63K and most shipments were reversed or returned, so any warranty exposure is mechanically tiny. But the note's claim of no accrual rests on management's statement alone, and about $4M of inventory and units were returned. The size of the omission cannot be checked."
+   },
+   {
+    "item": "No severance or lease-exit accrual at 6/30/01 for the July 2001 cut from 77 to 6 employees and the lease termination",
+    "explained": "partly",
+    "why": "The decision came after year-end, so the lack of an accrual may be proper under SFAS 146/EITF 94-3 timing rules. But the layoffs followed the 11 Jul CEO resignation and the cash exhaustion, which existed at 30 June. The post-year-end cost is not quantified in the filings I read, and I did not find a subsequent-events note."
+   },
+   {
+    "item": "Liquidated damages and registration penalties accruing with no visible accrual line",
+    "explained": "no",
+    "why": "The notes say penalties are accruing, 2% a month on the debentures after 2 Oct 2001 and on the March placement after 31 May 2001. Note 7 shows no such accrual at 6/30/01, and the amount is not disclosed. The debenture penalties start after year-end, but the March placement penalties began before it."
+   },
+   {
+    "item": "Accrued expenses fell 34% while the company was running out of cash and accounts payable rose from $0.5M to $2.3M",
+    "explained": "partly",
+    "why": "The fall comes largely from removing the $335K deferred gain on the HT default, so the real accruals were roughly flat. HT's default is a verifiable event, but the stretching of payables and the completeness of liabilities cannot be tested from filings alone. 'Other' fell from $328K to $105K without explanation."
+   },
+   {
+    "item": "Q4 loss versus cash flow gap of about $2.5M, with all estimates concentrated in Q4",
+    "explained": "partly",
+    "why": "The $1.18M impairment accounts for about half of the gap, and stretched payables probably account for the rest. No Q4 revenue spike or reversal pattern is visible. The reconciliation depends on management's figures."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 7: accrued expenses $638,167 vs $960,346 (payroll 399,651, vacation 133,764, other 104,752). Impairment $1,180,978 in G&A. 'no accrual for warranty costs' at 6/30/01. Workforce 77 to 6 and liquidated damages at 2% a month."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Lazar Levine & Felix unqualified opinion with going-concern paragraph (2 Nov 2001). The balance sheet figures must reconcile. The HT default removed a $331,601 deferred gain and its note, which is a verifiable counterparty event."
+   },
+   {
+    "file": "external/10q/2001-05-15_2001-03-31.txt",
+    "kind": "management",
+    "detail": "The Q3 10-Q shows no impairment charge or warranty reserve before the year-end, so the impairment is entirely a Q4 item."
+   },
+   {
+    "file": "external/8k/2001-07-24_0000930661-01-501290.txt",
+    "kind": "independent",
+    "detail": "Nasdaq delisting for unpaid fees of $44,125 and CEO resignation on 11 Jul 2001 show the cash shortage and stretched payables existed at year-end."
+   }
+  ],
+  "innocent_explanation": "A company with almost no revenue, no cash and an imminent lease termination had real impairments and wrote them off in its last quarter. The warranty accrual is absent because there were almost no sales and most shipped units came back. Severance, lease-exit costs and penalties arose after year-end and were treated as FY2002 items. The impairment and the weak accrual detail also fit a tiny finance team under a new auditor, working late (filed 12 Dec 2001). The charge increased the loss, which is the opposite of what earnings management would do. The gaps are more likely incomplete liability recognition than a motivated misstatement."
+ }
+}

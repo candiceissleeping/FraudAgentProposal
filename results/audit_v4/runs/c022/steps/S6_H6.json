@@ -1,0 +1,112 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1409193,
+   "duration_ms": 20042,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "HT Communications|Sabratek|LYNUX",
+     "/tmp/audit_v4_jail_milc3lu1/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_milc3lu1/external; ls 8k | head -50; grep -il \"HT Communications\" 8k/* 10q/* | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_milc3lu1/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_milc3lu1/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_milc3lu1; grep -n -i \"HT Communications\\|gain on sale\\|deferred gain\" FY2000.txt external/10q/2000-05-15_2000-03-31.txt external/10q/2001-05-15_2001-03-31.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_milc3lu1/FY2000.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55225,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the HT Communications sale accounting in the FY2000 note 2 (FY2000.txt). The $335K gain was deferred under the installment method, and the note was $350K payable in 15 monthly installments from September 2000.",
+   "Read the FY2001 MD&A and note 2 (FY2001.txt). The company wrote off the unrecognized deferred gain of $331,601 against the note receivable after HT defaulted. Only about $6K of principal and $4.5K of royalties were received.",
+   "Searched the March 2001 10-Q (external/10q/2001-05-15_2001-03-31.txt). It still carried a deferred gain of $331,602 (June 2000: $334,788), so the gain was never taken into income.",
+   "Compared the restated FY1998 and FY1999 figures with the originals using the changed_prior_year_figures list. The restatement moves multiplexer results to discontinued operations, net loss is unchanged, and the FY1999 net loss splits into continuing -9,165K and discontinued +620K.",
+   "Searched the FY2001 file for LYNUX and Sabratek. The LYNUX $365K deal was reversed when the servers came back in January 2001. Sabratek's bankruptcy is disclosed as the reason for lower shipments.",
+   "Checked the 8-K list in external/8k. It has no 8-K for the HT sale, and the March 2000 filings are only the 10-Q. I could not check the sale agreement or court filings.",
+   "Checked the program's AR and allowance data. FY2001 AR is $2K with a $2K allowance (99%), so no receivable on distressed counterparties is carried at a high value."
+  ],
+  "anomalies": [
+   {
+    "item": "HT note and deferred gain written off (about $332K), with the sale deferred under the installment method",
+    "explained": "partly",
+    "why": "The gain was deferred, never recognised, and removed against the note. This is conservative and consistent across the 10-Q and the 10-K, and the amount is immaterial. The default rests mainly on management's narrative, and the lawsuit is described only as 'in process'."
+   },
+   {
+    "item": "Prior-year figures restated for discontinued operations (FY1998/FY1999 revenue, gross profit, AR, inventory, CFO)",
+    "explained": "partly",
+    "why": "The restatement is explained and reconciles to net loss, which is unchanged, and to the separate discontinued cash flow lines. KPMG audited the FY2000 figures. Items such as the FY1999 allowance of 11,000 against 11,500 are not explained, but they are tiny."
+   },
+   {
+    "item": "LYNUX $365K licence and the Q1 FY2001 beta/reseller shipments of about $701K and $625K, with AR of 682K in Q1 falling to 103K in Q2",
+    "explained": "partly",
+    "why": "Revenue was reversed or not recognised, so there was no overstatement. KPMG's resignation 8-K and the return of the servers are independent evidence that the entries were corrected. The Q1 gross-up and the initial disagreement with KPMG still show weak revenue-recognition judgement."
+   },
+   {
+    "item": "Allowance equal to 99% of AR in FY2001, and the FY1999 allowance falling from $154K to $11K",
+    "explained": "partly",
+    "why": "The FY2001 AR of $2K is fully reserved, so there is no overvaluation risk. The FY1999 release is small and has no stated reason, but it was before Sabratek's bankruptcy and was audited."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 2: multiplexer business sold to HT for a $350,000 note, 15 installments from Sept 2000, $335,000 gain deferred (installment method). Balance sheet deferred gain $334,788. KPMG's opinion on these statements was unqualified."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A and note 2: received about $6,000 principal and $4,500 royalties. Deferred gain of $331,601 and the related note removed from the books. Suit against HT 'in the process of filing'."
+   },
+   {
+    "file": "external/10q/2001-05-15_2001-03-31.txt",
+    "kind": "independent",
+    "detail": "The 10-Q shows deferred gain $331,602 against $334,788 at June 2000, which shows the gain was not recognised in income during the year. The auditor reviewed the 10-Q."
+   },
+   {
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "kind": "independent",
+    "detail": "KPMG's resignation 8-K says the company initially disagreed on revenue recognition for 35 servers and 840 licences, then did not recognise the revenue. This shows revenue was not inflated, but the control weakness is real."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "The Lazar Levine & Felix unqualified opinion with a going-concern paragraph covers the FY2001 statements. The KPMG FY2000 report is included as the predecessor report."
+   }
+  ],
+  "innocent_explanation": "The company exited a shrinking multiplexer line and sold it to a small buyer on instalment terms. It deferred the gain, as is prudent when collection is uncertain, and wrote off the deferred gain and the note when the buyer defaulted. The prior-year figures were restated mechanically for discontinued operations, with net loss unchanged. The receivables are tiny and fully reserved, and the revenue-recognition disputes led to less revenue being recorded, not more."
+ }
+}

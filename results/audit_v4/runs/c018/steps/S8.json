@@ -1,0 +1,158 @@
+{
+ "step": "S8",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2514783,
+   "duration_ms": 24282,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "tier 3|Long-term contract|accrued interest of",
+     "/tmp/audit_v4_jail_xacr52eq/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "Meriwether",
+     "/tmp/audit_v4_jail_xacr52eq/external/form4.csv"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_xacr52eq/external; head -3 form4.csv; grep -i \"2012-10\\|2013-01\" form4.csv | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 130294,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "anomalies": [
+   {
+    "item": "Reverse acquisition accounting: Note 9 (acquisition method, $500,636 patents, DTL, shell shares at $0.05) conflicts with Note 12 (historical cost, no intangibles)",
+    "account_area": "Business combination / intangibles",
+    "size": "large",
+    "explained": "no",
+    "reason": "Only management's notes address it. The company admits it had no expertise for this accounting. The $500,636 equals consideration plus liabilities assumed plus the DTL, which looks like a plug. The auditor is new and the opinion has no comment on it."
+   },
+   {
+    "item": "Share valuation: Meriwether's 3,000,000 shares and the shell's shares are valued at $0.05 ('tier 3'), but the Form 4 and the Jan 2013 sale show $0.20",
+    "account_area": "Equity / share-based compensation",
+    "size": "large",
+    "explained": "no",
+    "reason": "Form 4 is independent of management and shows $0.20, about $600K against $150K recorded. The OTC quote contradicts the claim that no tier 1 price was available. Expense may be understated by about $450K."
+   },
+   {
+    "item": "Unexplained $318,246 'long-term contract' asset, built up through operating cash flow. It makes operating cash outflow $272K worse than the net loss",
+    "account_area": "Capitalised costs / prepaid",
+    "size": "large",
+    "explained": "partly",
+    "reason": "It is near the $333K Meriwether consulting prepayment, but only management's narrative says so. No note describes it. Accretion of about one month over about 2.8 months of service suggests expense is deferred."
+   },
+   {
+    "item": "About $260K of the $699,594 G&A is not traced to named agreements. The MD&A cost description does not match the Meriwether-driven expense. The shell's pre-merger results are not reconciled",
+    "account_area": "Expense completeness",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Cash reconciles in total and the audit opinion covers all periods. The expense breakdown comes from management only."
+   },
+   {
+    "item": "Newmark funding: verbal loan; $1.0M debt on the balance sheet against $1.7M-$1.75M in the text; $855,772 'contributed capital' not itemised; accrued interest $3,123 against about $4.9K-$9.7K expected; no analysis of the conversion feature",
+    "account_area": "Related-party debt / equity",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The $1.75M mostly reconciles with the post-year-end draws of $250K and $500K. The interest does not reconcile to the draw dates. No written instrument or confirmation exists. The $0.20 floor limits any beneficial-conversion charge."
+   },
+   {
+    "item": "$758,785 of equipment bought back from Planar for $750K, 'not yet in service', no impairment test, no valuation. The same equipment gave a $248K gain in 2008",
+    "account_area": "PP&E / related counterparty",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The 8-Ks and the investing cash flow agree with the price. The SEC asked about funding only. No insider link to Planar was found."
+   },
+   {
+    "item": "Lund suit ($750K, $200K and 3,000,000 shares) not accrued. The share count equals Meriwether's award, and 1,000,000 of his shares were transferred on the day of issue (Form 4 code J) to undisclosed recipients",
+    "account_area": "Contingencies / related party",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The suit is independent of management, but a claim does not prove a liability. The recipients of the transferred shares are not disclosed. Payments to a director who negotiated the deal were not independently approved."
+   },
+   {
+    "item": "Disclosure inconsistencies: 'no changes in ICFR' beside the remediation; unverified REDD claims (stage 5 of 9, appraisals); no response on file to the SEC letters of Oct 2012 and Jan 2013",
+    "account_area": "Disclosure / controls",
+    "size": "moderate",
+    "explained": "no",
+    "reason": "The SEC letters are independent evidence of deficient disclosure. Nothing resolves them."
+   },
+   {
+    "item": "Q4 and transition-period spike in loss and operating cash flow; discontinuity from the reverse acquisition and change of year-end",
+    "account_area": "Presentation",
+    "size": "small",
+    "explained": "yes",
+    "reason": "Mostly an artefact of mixing the shell's calendar quarters with the recast six-month period. Opening balances and the cash roll-forward reconcile."
+   },
+   {
+    "item": "2008 silent reclassification of the $248K gain, the FY2010 cumulative-loss mismatch of $4.5K, and the Benford MAD of 0.0295",
+    "account_area": "Historical presentation / numeric screens",
+    "size": "small",
+    "explained": "partly",
+    "reason": "These are old or small. Net loss was unchanged and the SEC closed its review. The Benford result likely reflects round contract amounts."
+   },
+   {
+    "item": "Revenue and receivable screens (F-score, M-score) not computable",
+    "account_area": "Revenue",
+    "size": "small",
+    "explained": "yes",
+    "reason": "There is no revenue, so revenue fraud is implausible and the screens give no signal."
+   }
+  ],
+  "triangle": {
+   "incentive_pressure": {
+    "present": true,
+    "evidence": "Going-concern doubt, a sole related-party funder (Newmark, about 92%), a planned AIM or GEM listing that needs asset value, no revenue, and a $750K lawsuit."
+   },
+   "opportunity": {
+    "present": true,
+    "evidence": "One officer is CEO, President, CFO and Treasurer. There are two directors, no audit committee and no independent directors. Material weaknesses include no expertise for the reverse merger. A new auditor took the complex combination weeks before filing. The loan is verbal. About 97% of assets are judgemental (patents, contract, idle equipment). Related-party payments went to the former CEO."
+   },
+   "attitude": {
+    "present": true,
+    "evidence": "Chronic late filings (NT 10-K every year from FY2007, many NT 10-Qs). A 2008 restatement and SEC comments. Repeated 8-K/As. Inconsistent notes. Late Section 16 filings. Insider sales at $0.20 while shares were valued at $0.05 in the statements."
+   }
+  },
+  "flags": [
+   {
+    "flag": "late_filing_last_year: 2012-05-15 NT 10-Q; 2012-08-14 NT 10-Q; 2012-11-14 NT 10-Q; 2013-03-29 NT 10-K",
+    "holds": true,
+    "note": "Three NT 10-Qs and an NT 10-K are on file, and the 10-K was filed 24 Apr 2013. Late filing is chronic and fits a weak closing process."
+   },
+   {
+    "flag": "auditor_change_last_year: 2013-02-26 8-K item 4.01",
+    "holds": true,
+    "note": "Mantyla McReynolds was dismissed on 20 Feb 2013 and Anderson Bradshaw engaged. No disagreement was reported. The change followed the change of control, and the new auditor handled the reverse acquisition."
+   },
+   {
+    "flag": "insider_net_selling_6_months_before_T: sales 28,000 USD, purchases 0 USD",
+    "holds": true,
+    "note": "Form 4 shows Meriwether sold 140,000 shares at $0.20 ($28,000) on 9 Jan 2013 and made no purchases. The amount is small. The transfers of 1,000,000 shares on 8 Oct 2012 (code J, 600,000 at $0.20 and 400,000 at $0) are not counted as sales."
+   }
+  ],
+  "red_flags": [
+   "Shares valued at $0.05 in the statements against $0.20 on Form 4 and in actual trades, so expense is understated by about $450K and the shell's consideration is understated",
+   "Notes 9 and 12 contradict each other on the reverse acquisition. The $500,636 of patents looks like a plug, and management admits it lacked the expertise",
+   "Unexplained $318K long-term contract capitalised through operating cash flow",
+   "Verbal related-party loan with an unreconciled interest figure and a debt/contributed-capital split that cannot be verified",
+   "No independent governance: one officer signs as CEO and CFO, with a 92% holder who is also the sole funder",
+   "Chronic late filings, an auditor change weeks before the 10-K, and SEC comment letters with no response on file",
+   "1,000,000 of Meriwether's 3,000,000 shares were transferred to undisclosed recipients, and the same count is claimed in the Lund suit"
+  ],
+  "reasoning": "There is no revenue, so the usual revenue-fraud routes do not apply. The risk lies in asset valuation, share valuation, expense deferral and related-party items. Management admits control weaknesses over exactly this accounting, and the Form 4 data independently contradict the $0.05 share value. Most anomalies look like incompetence in a tiny shell: the statements are internally reconciled and the cash roll-forward agrees. No restatement, SEC enforcement action or auditor disagreement appears through 24 Apr 2013. A tiny OTC shell with one-off deal accounting errors seldom leads to an SEC accounting enforcement action about the year. The risk is still above the base rate because of the governance gaps, the promotional REDD claims, the related-party flows and the late-filing history.",
+  "prob": 0.17
+ }
+}

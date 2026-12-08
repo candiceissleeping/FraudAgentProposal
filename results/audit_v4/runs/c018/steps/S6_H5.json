@@ -1,0 +1,101 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.125534,
+   "duration_ms": 17370,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_mr1xzitj; grep -n -i -E \"Lund|no changes in (our )?internal|stage 5|appraisal\" FY2012.txt | head -40; ls external/letters | tail -5; grep -n -i -E \"Lund\" external/events.md | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_mr1xzitj; sed -n 1450,1465p FY2012.txt | cut -c1-600; grep -n -i -E \"contingen|cannot predict|unable to predict\" FY2012.txt | cut -c1-300 | head; grep -n -i -E \"fraud|appraisal|stage\" external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt | cut -c1-300 | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 52199,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the Lund litigation text in the FY2012 Item 3 and in the notes (Contingencies/legal action). The filing says the company will defend vigorously, denies liability, gives no accrual or range, and notes a pending attachment motion.",
+   "Read the FY2012 REDD description. Carbon Strategic says the projects are not on its balance sheet and rests their 'substantial value' on 'appraisals it has obtained', with no established market and no credits awarded. The filing says all projects are at Stage 5 of 9. I found no appraisal supplied in the filing.",
+   "Read FY2012 Item 9A. It reports 'There have been no changes in internal control over financial reporting', while the same item reports material weaknesses and says an in-house CPA was engaged as remediation. The two statements conflict.",
+   "Read external/letters/2013-01-25_UPLOAD (SEC comments on 8-K/A No. 3). Staff ask about REDD fraud risks, the basis for product claims and competitors. No company response is in the files, so the comments are not shown as resolved.",
+   "Searched external/events.md for Lund. It shows only the 2012-12-31 8-K. No later settlement, judgment or docket outcome appears up to 2013-04-24.",
+   "Checked for 10-K/A filings and a response to the SEC letter. There is no 10-K/A, and nothing in the files shows the claims being cut back."
+  ],
+  "anomalies": [
+   {
+    "item": "Lund claim ($750K, $200K and 3,000,000 shares, punitive damages) not accrued and no estimate or range given",
+    "explained": "partly",
+    "why": "Only management's statements support non-accrual (denial, 'cannot predict'), with no counsel letter or court ruling in the files. The auditor's unqualified opinion and the early stage of the case are mildly supportive but are not an independent explanation."
+   },
+   {
+    "item": "REDD portfolio of 22 PNG and 8 Indonesian projects (22.2M ha) described with large hectare figures and 'substantial value based on appraisals', while credit ownership and awards are not established",
+    "explained": "no",
+    "why": "The appraisals are not supplied and the SEC staff comment of 25 Jan 2013 asked about REDD fraud risks and the basis for claims. There is no response in the files and no independent verification of the contracts or of Stage 5."
+   },
+   {
+    "item": "Stage 5 of 9 stated uniformly for all projects",
+    "explained": "no",
+    "why": "This rests only on management's narrative. No third-party standard body (VCS) filing or verification is cited."
+   },
+   {
+    "item": "'No changes in internal control' conflicts with the material weaknesses and the remediation (in-house CPA hired)",
+    "explained": "no",
+    "why": "This is an internal contradiction in the filing. Mantyla's dismissal, the late NT 10-K and the repeated 8-K/As suggest weak reporting discipline."
+   },
+   {
+    "item": "Repeated 8-K/A amendments (three) and SEC staff comments on shell status and REDD disclosures",
+    "explained": "partly",
+    "why": "The SEC letters are independent evidence that the disclosure was deficient. The amendments themselves show the company responding, but the responses and any resulting changes are not in the files."
+   },
+   {
+    "item": "Contingency note describes the case as a dispute over a finder's fee on the Carbon Strategic deal, while Meriwether received about $483K and 3,000,000 shares on that deal",
+    "explained": "no",
+    "why": "The suit's alleged shortfall relates to payments to a related party. Whether the claimed 3,000,000 shares is a contingent liability or equity is not analysed in the note."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Item 3 and the contingency note: 'intends to vigorously defend'. REDD: 'appraisals it has obtained', 'Stage 5 of the 9', not on the balance sheet. Item 9A: 'no changes in internal control' next to the material weaknesses."
+   },
+   {
+    "file": "external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt",
+    "kind": "independent",
+    "detail": "SEC staff: 'Please describe the types of fraud that may be involved in the REDD trading scheme'. Also asks about the basis for claims. No response is on file."
+   },
+   {
+    "file": "external/letters/2012-10-26_UPLOAD_0000000000-12-059289.txt",
+    "kind": "independent",
+    "detail": "Staff say the company is a shell company and must provide Form 10-type information."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "8-K of 2012-12-31 on the Lund complaint. No outcome or settlement before 2013-04-24. Auditor dismissal 8-K 2013-02-26."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Anderson Bradshaw's unqualified opinion with a going-concern paragraph, dated 19 Apr 2013, with no mention of the litigation or the REDD claims."
+   }
+  ],
+  "innocent_explanation": "A tiny, newly reverse-merged shell with one executive and no accounting staff produced hurried, boilerplate-heavy disclosure. The Lund suit looks like a speculative finder's-fee claim that management reasonably considers unaccruable. The REDD hectare figures and Stage 5 claims are promotional but caveated ('no assurance', not on the balance sheet), and the ICFR 'no changes' line is a drafting error. Nothing in the files shows a misstatement of the financial statements."
+ }
+}

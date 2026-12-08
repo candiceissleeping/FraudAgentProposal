@@ -1,0 +1,105 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.24574200000000002,
+   "duration_ms": 64781,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 100634,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Mostly the tests confirmed the earlier concerns. Four points do conflict with the earlier work. (1) The comparison step marked related-party debt and cash flows as 'consistent', but the H3 recomputation shows accrued interest of $3,123 against an expected $4.9K to $9.7K, so the interest line is not consistent. (2) The expectation that operating cash outflow would be smaller than the loss because of share-based costs is reversed. The $318,246 'long-term contract' was built up through operating cash flow, and it accounts for most of the $272K gap. (3) H6 concludes that about $630K of the $699,594 G&A traces to the Meriwether termination, shares and consulting accretion. H2 shows $318K of the $333K consulting payment is still capitalised. Only about $15K of consulting is expensed, so the traceable Meriwether cost is roughly $315K, not $630K. Adding patent amortisation of about $122K still leaves roughly $260K of G&A without a named source. H6's 'partly explained' verdict on G&A is therefore too generous. (4) The Q4 spike was first seen as a possible signal. H6 shows it is largely an artefact of mixing the shell's calendar quarters with the recast six-month period, so it carries little weight. Separately, the $318K asset is about 95.6% of the $333K consulting payment. At a 24-month accretion that implies only about one month was expensed over roughly 2.8 months of service.",
+  "unresolved": [
+   "Whether the Note 9 acquisition method (patents $500,636, DTL, $0.05 shares) or the Note 12 reverse-acquisition basis is correct. Nothing independent resolves it, and the auditor is new.",
+   "The $318,246 'long-term contract' is not described in any note. Whether it is prepaid Meriwether consulting, and whether capitalising it is appropriate, rests only on management's account and an arithmetic match.",
+   "About $224K to $260K of the operating cash outflow and of G&A is not traced to any named agreement. Operating cash outflow is $932K against a $660K loss. Non-cash stock ($150K) and amortisation ($122K) lower the cash-basis loss, and the $318K contract explains part of the rest. No note covers what remains, which could be payables paid down or shell liabilities settled.",
+   "The accrued interest of $3,123 does not reconcile to the draw dates, and the undated draws are not disclosed. The verbal loan has no written instrument, no Newmark confirmation and no bank evidence. The debt/contributed-capital split ($1.0M against $855,772) is unverified.",
+   "No beneficial-conversion or derivative analysis of the 50%-discount conversion feature is disclosed.",
+   "There is no impairment analysis for the $758,785 of idle equipment. The $750K repurchase price from Planar has no valuation, and any link between Planar and insiders is not examined. The 2008 sale proceeds were not compared with the buy-back price.",
+   "The Lund claim ($750K, $200K and 3,000,000 shares, attachment motion) is not accrued, and no counsel letter or outcome is available. Lund's claim for 3,000,000 shares and Meriwether's receipt of 3,000,000 shares has not been examined.",
+   "The REDD portfolio (stage 5 of 9, 'appraisals') is not verified. No response to the Jan 2013 SEC comments is on file, and the Oct 2012 shell-company Form 10-type information request has no reply on file.",
+   "The 'no changes in ICFR' statement conflicts with the remediation. The Carbon Strategic pre-merger auditor is unnamed, so reliance on prior-period and opening balances is untested.",
+   "The 'very substantial' mid-2012 settlement with a large pharmaceutical company is mentioned, but no proceeds appear in the statements. Who received it, and whether anything belongs on the company's books, is untested.",
+   "The functional-currency change (AUD to USD) and the foreign currency translation are untested.",
+   "The 2008 silent reclassification of the $248K gain, and the $4.5K cumulative-loss mismatch in FY2010, are unexplained. Both are old and small relative to FY2012.",
+   "The Benford nonconformity (MAD 0.0295) is unexplained. It is probably round contract amounts."
+  ],
+  "strengthened": [
+   "Share valuation. The Form 4 shows 3,000,000 shares at $0.20 ($600K), against $0.05 ($150K) in the statements. Stock-settled expense is understated by about $450K. The shell consideration would be about $574K at market, not $143K. The claim that a Tier 1 price was unavailable is contradicted by an OTCBB quote and the insiders' own trades.",
+   "The patents look like a plug. Consideration of $143,478 plus debt assumed of $186,409 plus DTL of $170,749 equals $500,636, with no goodwill. Notes 9 and 12 contradict each other, and management admits it lacked expertise for exactly this accounting.",
+   "Capitalisation of costs. The undescribed $318K long-term contract flows through operating cash flow and explains most of the cash-versus-loss gap. This fits the H2 pattern of deferring expense.",
+   "Understated interest. 6% on the dated draws alone gives about $4.9K, and about $9.7K if $1.0M was out from 2 Nov. The reported $3,123 is lower than either.",
+   "Weak governance. One officer signs as both CEO and CFO. There are two directors, no audit committee and a 92.6% holder who is also the only funder, on a verbal loan. A new auditor took on a complex combination and the filing was late. The tests found no independent challenge to any judgement.",
+   "Disclosure reliability. 'No changes in ICFR' sits next to the remediation. The MD&A cost description (rent, utilities, travel) does not match the Meriwether-driven expense. There is no on-file response to two SEC staff letters.",
+   "The Meriwether payments (about $483K plus 3,000,000 shares, a retained board seat, later a VP role, and sales at $0.20) look more like a related-party benefit. His 3,000,000 shares match the number Lund claims, which is a link between two separate findings.",
+   "Because no revenue exists, risk concentrates in asset valuation, expense capture and related-party items. About 97% of assets are judgemental (patents, contract, idle equipment)."
+  ],
+  "weakened": [
+   {
+    "concern": "A revenue or receivable misstatement",
+    "evidence": "There is no revenue, receivable or deferred revenue in any year. The statements are consistent with the 8-K and Form 4 record, and no SEC comment questions revenue after 2009."
+   },
+   {
+    "concern": "DTL discrepancy ($170,749 in the note against $128,062 on the balance sheet)",
+    "evidence": "The two figures reconcile arithmetically: $170,749 less the $42,687 benefit, which is 35% of the $121,964 amortisation. The gap is not a misstatement in itself, although the DTL depends on the contested patent step-up."
+   },
+   {
+    "concern": "Debt of $1.0M against $1.7M to $1.75M in the text",
+    "evidence": "The subsequent-events note shows $250K advanced in Jan 2013 and $500K in Mar 2013. $1.0M plus $0.75M equals $1.75M, so most of the difference is post-year-end draws. The '$1.7M' and '$250,000 remaining' wording stays loose."
+   },
+   {
+    "concern": "The Q4 spike in loss and operating cash flow",
+    "evidence": "The opening balances ($1,408 and $1,600) agree with the shell-era figures. The cash roll-forward (financing $1,855,772, operating -$932,185, investing -$758,785) agrees with cash of $165.8K within about $1K. The audit report covers the periods presented. The spike is a basis-mixing artefact."
+   },
+   {
+    "concern": "Equipment repurchase as a disguised payment",
+    "evidence": "The Nov and Dec 2012 8-Ks and the Apr 2013 8-K/A document $350K plus $400K to Planar, which matches the $750K investing outflow and the PP&E of $758,785. The equipment sits in the leased Melbourne lab. The SEC letter asked about funding only and did not challenge value. No insider link to Planar was found."
+   },
+   {
+    "concern": "A large beneficial-conversion charge on the Newmark loan",
+    "evidence": "The conversion floor of $0.20 equals the observed trading and Form 4 price of $0.20, so the discount is largely illusory at current prices."
+   },
+   {
+    "concern": "Aggressive patent life",
+    "evidence": "A one-year life with $121,964 amortised in about 3 months is conservative. It reduces, not inflates, reported earnings."
+   },
+   {
+    "concern": "Intent to conceal in the Newmark funding split",
+    "evidence": "The cash flow, equity and balance-sheet figures for the $1.0M and the $855,772 agree with each other. The notes tie the contribution to the $150K termination payment and the consulting and trust payments."
+   },
+   {
+    "concern": "Severity of the 2008 gain reclassification and the FY2009 reverse-split changes",
+    "evidence": "Net loss and total equity were unchanged. The reverse-split changes are mechanical and explained, and the SEC closed its review on 24 Feb 2009."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "unusual_transactions",
+    "account": "Meriwether's 3,000,000 shares, his onward share transfers (600,000 and 400,000), and the Lund finder's-fee claim for 3,000,000 shares and $200,000",
+    "how": "The 3,000,000 shares and cash paid to Meriwether were labelled a 'termination' payment, but they may partly be a finder's or success fee for the Carbon Strategic deal. The share count equals Lund's claim, and 1,000,000 shares were passed to others straight after issue. If so, the cost is a deal cost or an undisclosed related-party arrangement. It would be misclassified, valued at $0.05 instead of $0.20, and tied to an unaccrued contingent liability. The mid-2012 pharma settlement proceeds could also sit outside the statements.",
+    "concealment": "The payment is described as an employment termination and consulting, with a 'capital contribution' from Newmark. The Lund suit is described as unpredictable. The recipients of the transferred shares are not named.",
+    "if_true": "The Form 4 transfers go to Lund, the finder or affiliates. The Lund complaint or any settlement links the share count to the termination. Disclosure of an undisclosed agreement follows, and the loss grows by $450K or more. Related-party disclosure is incomplete.",
+    "if_false": "The employment agreement and the Form 4 footnotes show the transfers were personal gifts or sales, unrelated to Lund. Lund's claim is dismissed or settled for a small amount. The settlement proceeds belong to a third party. Independent sources are the Form 4 footnotes, the Lund docket (Salt Lake County 120908658) and the SPA exhibits."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Completeness and classification of transition-period expenses ($699,594 G&A and the operating cash outflow of $932K), including costs paid directly by Newmark and deal costs",
+    "how": "About $260K of G&A and $220K to $270K of the operating cash outflow cannot be traced to named agreements. Costs paid directly by Newmark ($855,772 'contributed capital', e.g. $45,175 of legal fees wired to counsel, the $550K trust payment) may have been netted against equity as 'reverse-acquisition costs' or capitalised instead of expensed. Other payments may have been parked in the $318K contract or in the equipment. The loss could be understated, or assets overstated, with the debt/equity split affected.",
+    "concealment": "MD&A gives only generic cost categories. A single officer closes the books with a stated closing-process weakness. There is no breakdown of the contributed capital and no reconciliation of the shell's own pre-merger results.",
+    "if_true": "A schedule of Newmark-paid costs shows items charged to equity that should be expensed. Accounts payable and accrued liabilities at the shell date do not reconcile. The 10-K/A or auditor adjustments raise the loss or reduce assets.",
+    "if_false": "A reconciliation traces the G&A to the Meriwether termination, the accretion, the amortisation, legal and engineering fees (Mesdi, LBE) and listing costs. The operating cash residual is paid-down shell payables. Independent sources are the Carbon Strategic audited statements in the 8-K/A, the legal-fee invoices and the Newmark bank records."
+   }
+  ]
+ }
+}

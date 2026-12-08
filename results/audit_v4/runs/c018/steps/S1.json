@@ -1,0 +1,166 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5782621,
+   "duration_ms": 86326,
+   "num_turns": 16,
+   "n_tool_calls": 15,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ykvynpjw/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; ls -la . external external/*/ | head -100; wc -l FY*.txt index.md; cat external/proxy_index.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; grep -n \"FY2012\\|FY2008\" index.md | head -60; cat external/letters.csv external/form4.csv",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ykvynpjw/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ykvynpjw/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ykvynpjw/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; for f in FY2008 FY2009 FY2010 FY2011; do echo \"=== $f\"; head -30 $f.txt | grep -i \"fiscal year\\|FORM\"; grep -n -i \"going concern\\|Mantyla\\|Pritchett\\|HJ &\\|PLLC\\|LLC, CPA\\|Report of Independent\\|ITEM 9\\|not effective\\|material weakness\\|Net loss of\\|net loss for\" $f.t",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; grep -n -i \"going concern\\|Mantyla\\|Pritchett\\|Report of Independent\\|not effective\\|material weakness\\|restate\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-260 | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; sed -n 1095,1150p FY2008.txt | cut -c1-900; sed -n 500,525p FY2009.txt | cut -c1-900; sed -n 480,500p FY2011.txt | cut -c1-1200; grep -n -i \"net loss\\|total assets\\|cash\" FY2008.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; for f in FY2008 FY2009 FY2010 FY2011; do echo \"=== $f\"; grep -n -i \"disclosure controls\\|internal control over financial reporting.*\\(effective\\|not\\)\\|were effective\\|was effective\" $f.txt | cut -c1-400 | head -8; done; cat external/8k/2008-11-14_0001010412-08-000339",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; grep -n -i \"disclosure controls\\|were effective\\|was effective\\|not effective\\|ineffective\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-420 | head -24; sed -n 1,40p external/8k/2008-11-14_0001010412-08-000339.txt | cut -c1-1500",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw/external; cut -c1-1800 letters/2008-12-08_UPLOAD_0000000000-08-060354.txt | head -70; cut -c1-1500 letters/2009-01-15_UPLOAD_0000000000-09-002362.txt | head -50",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw/external; cat letters/2012-10-26_UPLOAD_0000000000-12-059289.txt | cut -c1-1500; cut -c1-1800 letters/2013-01-25_UPLOAD_0000000000-13-004578.txt | head -90",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; sed -n 70,140p external/letters/2008-12-08_UPLOAD_0000000000-08-060354.txt | cut -c1-300; sed -n 55,100p external/letters/2009-01-15_UPLOAD_0000000000-09-002362.txt | cut -c1-300; sed -n 1,30p external/letters/2009-02-24_UPLOAD_0000000000-09-009512.txt | tail -12",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ykvynpjw; sed -n 861,880p FY2010.txt | cut -c1-1200; sed -n 828,845p FY2011.txt | cut -c1-1200; sed -n 1810,1860p FY2008.txt | tr '\\n' ' ' | cut -c1-2500; echo; grep -n -i \"Planar\" FY2008.txt | head -5; sed -n 1030,1062p FY2008.txt; grep -n -i \"net loss of\\|Cash on hand\" FY2009",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Oak Ridge Micro-Energy, Inc. (OKME; Colorado company, OTCBB) is a development-stage company with no revenue in the filing period. Through FY2011 it was a thin-film lithium battery technology company whose business was to license its patented ORNL-derived technology. Its competitors are the other ORNL licensees: Infinite Power Solutions, Front Edge, Cymbet, Teledyne, Excellatron and Planar Energy Devices. Large firms such as Panasonic, Samsung, Sony, LG Chem and A123 also compete. FY2012 says its 'present competitive position in this industry is nil'. It also says that 'since 2008' it has tried to license the technology 'without success' and could not raise funding in the downturn. The FY2012 report is a transition report (six months to 31 Dec 2012, after a change from a June year-end). It describes a second, unrelated line of business, REDD carbon-credit project development in Papua New Guinea and Indonesia, acquired through Carbon Strategic Pte Ltd (Singapore) on 8 Oct 2012. That market has no established trading market for the credits, the voluntary market was 'flat' with prices 'at all time lows', and the UN regime is not expected before 2015. The company says competitors have 'substantially more assets' and that competition is 'intense'.",
+  "revenue_sources": "No revenue in FY2012 (six months to 31 Dec 2012: $0; years to June 2012 and June 2011: $0). Before the 2012 reverse acquisition the registrant had only small consulting revenue: $18,872 in 2008, $1,375 in 2009, and $0 in 2010 and 2011. Planned sources are thin-film battery licence royalties and, for Carbon Strategic, 20% of gross REDD carbon-credit sales, with the forest owner taking 80%. REDD credits have not yet been awarded; the projects are at stage 5 of 9. Carbon Strategic holds 22 PNG projects (18.3 million ha) and 8 Indonesian projects (3.9 million ha). These are not on its balance sheet. Operating expenses (G&A) were $699,594 for the six months to Dec 2012, against $11,002 for the year to June 2012. Net loss was $660,020 for the six months, $10,989 for FY June 2012 and $25,505 for FY June 2011. The operating history is Carbon Strategic's, not Oak Ridge's.",
+  "revenue_recognition": "The policy note is generic. Revenue is measured at fair value and recognised on sale of goods when risks and rewards have transferred, the price is final and collectability is reasonably assured. Nothing is recognised as no revenue has arisen. The note does not cover carbon-credit service fees or licence royalties, which are the actual planned streams. In 2008 SEC staff asked how consulting revenue ($11,740 for nine months) complied with SAB 104. Staff also asked about the March 2008 sale-leaseback of R&D equipment to Planar (SFAS 13 gain recognition). The company restated the 10-Qs for Q1 and Q2 2008 (gain on sale understated by $54,948). Carbon Strategic contracts (service agreements, 20-year terms, power of attorney over credits, an original agreement with a 30%-first-year-sale termination right later removed) could affect future revenue timing.",
+  "customers_and_suppliers": "No customers ('we do not have any customers at this time'), so there is no customer concentration. Raw materials and equipment are described as readily available. Equipment came from Planar Energy Devices: $350,000 on 31 Oct 2012 (equipment the company had sold to Planar in March 2008) and $400,000 on 30 Nov 2012, both funded by Newmark. The company also uses engineering vendors: Mesdi Systems ($92,500, Feb 2013) and Lithium Battery Engineering ($3,500 every two weeks). The Melbourne, Florida facility is leased from North Dow LLC for 36 months, with a $265,829 minimum commitment. It has one full-time employee, the CEO, plus five consultants. Funding is concentrated in one related party, Newmark Investment Limited (Hong Kong).",
+  "financing_and_covenants": "Before Oct 2012 the company was funded by the sale of stock, with cash falling from $698,509 (2008) to $394,037 (2009), $12,664 (2010) and about nil (2011). Since Oct 2012 it has been funded by Newmark, its 92%+ shareholder. The $2 million loan commitment is verbal, with no written instrument. It carries 6% interest paid quarterly, a 12-month initial term from first advance (about 2 Nov 2012), extendable to 24 months. It is convertible at Newmark's request at a 50% discount to the 50-day VWAP, with a floor of $0.20 per share. Advances were $1.0M on the balance sheet at 31 Dec 2012 and $1.75M by the filing date. The 10-K also states '$1,700,000 advanced' and '$250,000 remaining', and a further $250,000 (Jan 2013) and $500,000 (Mar 2013) are noted. These figures are inconsistent. The balance-sheet debt is labelled current and has accrued interest of $3,123. No financial covenants, bank debt or regulatory capital requirements are disclosed. Cash was $165,800 at 31 Dec 2012. The auditor included a going-concern paragraph. The company says it may consider a listing on AIM or Hong Kong GEM and direct investment in Carbon Strategic. No dividends have been paid except the 2004 three-for-one forward split.",
+  "investments_acquisitions_unconsolidated": "(1) Reverse acquisition of Carbon Strategic Pte Ltd (SPA signed 2 Oct 2012, closed 8 Oct 2012). The company issued 94,130,440 shares to Newmark and designees, about 92-94% of the company, which was a change of control. Carbon Strategic is the accounting acquirer. The notes are internally inconsistent: Note 9 applies the acquisition method with $143,478 consideration (2,869,560 shares at $0.05, a 'tier 3' valuation). It records $500,636 of patents, a $170,749 deferred tax liability and $186,409 of debt assumed. Note 12 says the assets are recorded at historical carrying amounts with no intangibles. The shell's shares were valued at $0.05 while the stock traded around $0.18-0.20. (2) Repurchase of equipment from Planar for $750,000 in total, giving PP&E of $758,785 'not yet placed in service'. (3) A 'long-term contract' asset of $318,246 that is not explained. (4) Earlier: the March 2008 sale of equipment to Planar with a leaseback; the loss on sale of an investment ($15,710 in FY June 2011); a failed 2010 letter of intent to buy Defense Technology Corporation, which expired 7 Oct 2010; a non-controlling interest in Oak Ridge Nevada, whose 10% held by Dr Bates was bought for $10,000. In Nov 2011 the company repurchased 810,898 shares from Bates. (5) The Carbon Strategic REDD project contracts are off-balance-sheet, based on 'appraisals it has obtained'. There are no unconsolidated entities as such.",
+  "judgemental_policies_and_estimates": [
+   "Accounting for the Oct 2012 reverse acquisition (acquirer and acquiree, consideration, purchase price allocation); Note 9 and Note 12 conflict",
+   "Fair value of shares issued ($0.05 per share 'tier 3' versus a market price of about $0.18-0.20) for the shell and for the 3,000,000 shares issued to Meriwether",
+   "Valuation of the patents acquired ($500,636), a useful life of only 1 year, and the related deferred tax liability and tax benefit ($42,687)",
+   "Recognition and recoverability of the $318,246 'long-term contract' and the $758,785 of equipment not in service",
+   "Classification and measurement of the related-party convertible debt, including the 50% discount conversion feature (no beneficial-conversion or derivative analysis disclosed) and the unwritten terms",
+   "Consulting and termination payments to Meriwether ($150,000 plus 3,000,000 shares; about $333,062 consulting) and the allocation between expense and capital contribution (Newmark funding recorded as 'contributed capital' of $855,772)",
+   "Going-concern assessment",
+   "Contingent liability for the Lund lawsuit ($750,000 claim, no accrual)",
+   "Functional currency change from the Australian dollar to the US dollar, and foreign currency translation",
+   "Whether REDD credits have value and when future revenue will be recognised (nothing recorded)",
+   "Valuation allowance on deferred tax assets",
+   "Historical: sale-leaseback gain recognition (2008), technology licence fee accrual ($15,000), impairment of patents"
+  ],
+  "performance_measures_and_targets": "There are no bonus targets, incentive plans or equity compensation plans, and no proxy statement (the proxy index is empty). Salary, bonus and stock awards for the officers were $0 in the summary compensation table, and directors received no pay. One-off payments: Meriwether got $150,000 and 3,000,000 shares to terminate his employment agreement, and a $500,000 consulting agreement that netted about $333,062. Flood, the new CEO, was to sign a one-year employment agreement 'at a salary yet to be determined'. There are no covenants. The measures management cites are non-financial: progress through the 9-stage REDD process (stage 5), securing a licence or joint-venture partner for the battery technology, and raising funding (Newmark loan, possible AIM or GEM listing, a Carbon Strategic listing). The company speaks of 'revenue opportunities' and an intended listing. This points to an incentive to show progress and asset value to support fund-raising and a share-price listing.",
+  "changes_over_five_years": [
+   "2008: sold R&D equipment to Planar (10 Mar 2008) with leaseback; Q1 and Q2 2008 10-Qs restated (Item 4.02 8-K, 14 Nov 2008; $54,948); SEC comment letters on the FY2007 10-KSB (Dec 2008 to Feb 2009), closed 24 Feb 2009",
+   "2008-2009: cash fell from $698,509 to $394,037; revenue fell from $18,872 to $1,375; net loss of $427,779 (2008) and $319,658 (2009)",
+   "Nov 2009: co-founder and CTO Dr John Bates resigned as officer and director",
+   "2010: going-concern paragraph from the auditor for the first time (FY2010); cash $12,664; net loss $397,596; non-binding LOI to acquire Defense Technology Corporation (Aug 2010) expired Oct 2010",
+   "2011: no revenue, cash nil, net loss $86,106; Nov 2011 repurchase of 810,898 shares from Bates by share exchange; the company is a shell with a working-capital deficit",
+   "Apr 2012: 312,000 shares issued to Meriwether at $0.10 to settle $31,200 owed",
+   "Aug-Oct 2012: LOI and SPA with Carbon Strategic; change in control (Newmark about 92-94%); the business changed from battery licensing to also include REDD carbon projects; the company moved from Salt Lake City to Florida facilities (Nov 2012); equipment bought back from Planar for $750,000",
+   "Oct 2012: change of CEO from Meriwether to Flood; the accounting acquirer changed to Carbon Strategic, so the financial statements are recast; the year-end changed from 31 Dec (pre-merger) and June 30 (Carbon Strategic) to 31 Dec, giving a six-month transition period",
+   "Feb 2013: auditor changed from Mantyla McReynolds to Anderson Bradshaw PLLC; Mar 2013: Meriwether named Vice President",
+   "ICFR went from 'effective' (2008-2011) to 'not effective' with material weaknesses (FY2012); total assets rose from about $1,600 (June 2011) to $1.64M; related-party debt began in Nov 2012; ownership changed to 92%+ held by Newmark",
+   "Dec 2012: Lund civil lawsuit"
+  ],
+  "auditor_by_year": {
+   "FY2008": "Mantyla McReynolds, LLC (Salt Lake City), report dated 15 Apr 2009; unqualified, no going-concern paragraph",
+   "FY2009": "Mantyla McReynolds, LLC, report dated 15 Apr 2010; unqualified",
+   "FY2010": "Mantyla McReynolds, LLC; unqualified with going-concern explanatory paragraph (Note 9)",
+   "FY2011": "Mantyla McReynolds, LLC; unqualified with going-concern explanatory paragraph (Note 9)",
+   "FY2012": "Anderson Bradshaw PLLC (Salt Lake City, 19 Apr 2013; logo 'abcpas.net'); unqualified with going-concern paragraph (Note 5); covers the six months to 31 Dec 2012, the years to June 2012 and 2011 and the period from 8 Oct 2008. Audit fees were $23,785 (2012) and $17,072 (2011); no audit-related, tax or other fees."
+  },
+  "auditor_changes_or_disagreements": "Mantyla McReynolds LLC was dismissed effective 20 Feb 2013 (8-K Item 4.01, 26 Feb 2013), a few weeks before the late FY2012 10-K, and Anderson Bradshaw PLLC was engaged to audit 2012. The 10-K says there were no disagreements or reportable events in 2010-2011 and the interim period, and that Mantyla's reports contained only a going-concern qualification. The dismissal came after the change of control and the reverse acquisition, which suggests new owners wanted a different firm, but it also meant a new auditor handled a complex business combination. The Carbon Strategic financial statements were previously audited by a different firm that is not named. No disagreement was disclosed in any year.",
+  "internal_control_findings": "FY2008 to FY2011: management concluded that disclosure controls and ICFR were effective. No attestation report, as the company is a smaller reporting company. In 2008 SEC staff questioned the 'effective subject to limitations' wording and asked why controls were effective given the restated 10-Qs; the staff letter was closed on 24 Feb 2009. 2008 restatement: Q1 and Q2 2008 10-Qs were restated on 14 Nov 2008 (Item 4.02) because $54,948 of sale proceeds on assets was misrecorded. FY2012 (transition report): disclosure controls and ICFR were NOT effective. Material weaknesses: (1) no in-house accounting expertise to account for the 'reverse' merger of the Singapore subsidiary; (2) period-end consolidated closing procedures; (3) segregation of duties because of the small number of people. Remediation: 'engaged an in-house certified public accountant'. The 'no changes in ICFR' statement conflicts with the new remediation. Section 16 filings were late (Form 3 for Newmark due 19 Oct 2012, filed 10 Nov 2012; Meriwether Form 4s due 7 Jan 2009 and 20 Apr 2011, filed 24 Jan 2011 and 24 Apr 2012). The company has no audit committee and no independent directors. Late filings are frequent: NT 10-K for FY2007, FY2008, FY2009, FY2010, FY2011 and FY2012, and NT 10-Qs for many quarters; the FY2012 10-K was filed 24 Apr 2013 after an NT dated 29 Mar 2013.",
+  "management_turnover": "Nov 2009: Dr John B. Bates resigned as Chief Technical Officer and director. Oct 2012: Meriwether (President, Secretary, Treasurer; director since 2001) resigned as officer on closing the SPA and stayed as a director; Jeffrey J. Flood (Managing Director of Carbon Strategic) became CEO, President, Secretary, Treasurer and director. Mar 2013: Meriwether elected Vice President. The board has only two directors (Flood and Meriwether). There is no separate CFO; the CEO also signs as CFO, although the 10-K mentions a 'former CFO' consultant and a new 'in-house CPA'. Counsel: Leonard Burningham (cc'd on the SEC letters); the Lund suit alleges unpaid finder's services for the Carbon Strategic deal. Auditor change in Feb 2013. A change of control occurred in Oct 2012.",
+  "management_domination": "Yes. Through 2012 Meriwether alone (President, CEO, Secretary, Treasurer and director, in office since 2001-2002, running his residence as the company's office at no cost) dominated; the 10-K says the company has only 'two directors and executive officers'. After 8 Oct 2012 Flood holds CEO, President, Secretary, Treasurer and director, so one person holds all executive roles and signs both the CEO and CFO certifications. The board has two members, no independent directors, no audit committee, no nominating committee. Newmark (Hong Kong) holds about 92.6% (including conversion shares) and is also the sole source of funding, on an unwritten loan. Meriwether received payments of about $483,000 plus 3,000,000 shares on the deal he negotiated, and retains a board seat. The sole financing source and a controlling shareholder with no written terms is an additional related-party concern.",
+  "legal_and_regulatory_proceedings": "21 Dec 2012: Roger P. Lund v. the Company, Flood, Meriwether, Oak Ridge Nevada and David Floor (Third Judicial District Court, Salt Lake County, Civil No. 120908658). It has 10 causes of action and claims $750,000 plus punitive damages, $200,000 and 3,000,000 shares for allegedly arranging the Carbon Strategic acquisition. It includes an alleged Utah Uniform Securities Act claim over 140,000 shares sold for $15,000 and a pending motion for a writ of attachment on the company's unissued stock. No accrual; management says it cannot predict the outcome. A Sept 2009 federal court decision (D. Utah) on confidentiality and a mid-2012 settlement 'for a very substantial amount' with a large pharmaceutical company are mentioned, but the settlement proceeds do not appear in the financial statements. SEC staff reviews: Dec 2008 to Feb 2009 comments on the FY2007 10-KSB (technology licence liability, revenue recognition, sale-leaseback, controls conclusions), closed 24 Feb 2009; 26 Oct 2012 letter on the Form 8-K saying the company was a shell company and must file Form 10-type information; 25 Jan 2013 comments on 8-K/A No. 3 (REDD mechanism and fraud risks, how the equipment purchases were funded, basis for the 0.62 mm cell and 'readied for manufacturing' claims, omitted non-ORNL competitors, and 'emerging growth company' status). No SEC enforcement action, investigation or regulatory agreement is disclosed through 24 Apr 2013.",
+  "external_events": [
+   "2008-03-14 8-K 1.01/7.01 (external/8k/2008-03-14_0001010412-08-000065.txt): sale of R&D equipment to Planar with leaseback",
+   "2008-03-31 NT 10-K for FY2007; 2008-05-15 and 2008-08-14 NT 10-Qs (external/nt/): late periodic filings",
+   "2008-11-14 8-K 4.02 non-reliance (external/8k/2008-11-14_0001010412-08-000339.txt) and 10-Q/As for Q1 and Q2 2008: restatement, $54,948 gain on sale and PP&E understated",
+   "2008-12-08 to 2009-02-24 SEC UPLOAD and CORRESP (external/letters/): comments on the FY2007 10-KSB and 2008 10-Qs (licence fee accrual, revenue recognition for consulting, sale-leaseback accounting, ambiguous disclosure controls conclusion, controls given the restatement); closing letter 2009-02-24",
+   "2009-03-26 NT 10-K (FY2008), 2010-03-29 NT 10-K (FY2009), 2011-03-31 NT 10-K (FY2010), 2012-03-29 NT 10-K (FY2011), 2013-03-29 NT 10-K (FY2012); NT 10-Qs on 2010-08-16, 2010-11-12, 2011-05-13, 2011-08-15, 2011-11-14, 2012-05-15, 2012-08-14, 2012-11-14: chronic late filing",
+   "2009-11-13 8-K 5.02 (external/8k/2009-11-13_0001010412-09-000282.txt): Bates resigns as CTO and director",
+   "2010-09-29 8-K 8.01: LOI to acquire Defense Technology Corporation (later expired)",
+   "2011-01-07 Form 4 (filed 2011-02-02): Meriwether sold 50,000 shares at $0.07 (form4.csv); filed late",
+   "2011-11-09 8-K 1.01 and Form 4 (external/8k/2011-11-09_0001010412-11-000609.txt): Bates exchanges 810,898 shares with the company",
+   "2012-04-24 8-K 3.02 (external/8k/2012-04-24_0001010412-12-000208.txt): 312,000 shares at $0.10 to Meriwether for $31,200 debt; Form 4 filed the same day, 6 days late",
+   "2012-08-15 8-K 8.01: LOI with Carbon Strategic",
+   "2012-10-09 and 2012-10-12 8-Ks 1.01/2.01/3.02/5.01/5.02 (external/8k/2012-10-09_0001010412-12-000352.txt, 2012-10-12_0001010412-12-000360.txt): SPA, 94,130,440 shares issued, change in control, Meriwether replaced by Flood; 8-K/As on 2012-11-26, 2012-12-31 and 2013-04-18 (amended repeatedly)",
+   "2012-10-10 Form 4: Meriwether received 3,000,000 shares at $0.20 and transferred 600,000 and 400,000 shares; 2013-01-09 Form 4 (filed 2013-01-10): Meriwether sold 140,000 shares at $0.20 ($28,000) (form4.csv)",
+   "2012-10-26 SEC UPLOAD (external/letters/2012-10-26_UPLOAD_0000000000-12-059289.txt): staff says the company was a shell company and requires Form 10-level information",
+   "2012-11-06 and 2012-12-06 8-Ks: $350,000 and $400,000 equipment purchases from Planar funded by Newmark; 2012-11-21 8-K: Florida lease",
+   "2012-12-31 8-K 8.01: Lund civil complaint served 21 Dec 2012",
+   "2013-01-25 SEC UPLOAD (external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt): eight comments on 8-K/A No. 3 (REDD mechanism, fraud types, fund source for equipment, product claims, competitors, emerging-growth status); no response in the files",
+   "2013-02-07 8-K 1.01: consulting and engineering agreements (LBE, Mesdi)",
+   "2013-02-26 8-K 4.01 (external/8k/2013-02-26_0001010412-13-000043.txt): dismissal of Mantyla McReynolds, engagement of Anderson Bradshaw",
+   "2013-03-06 8-K 5.02: Meriwether elected Vice President",
+   "No dividends were paid or changed in the period. No SEC enforcement action appears in the filings up to 2013-04-24."
+  ]
+ }
+}

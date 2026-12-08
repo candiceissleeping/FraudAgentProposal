@@ -1,0 +1,123 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1670336,
+   "duration_ms": 28199,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_knz_y_d0; grep -n -i -E \"transition period|six months ended|reverse acqui|recapitaliz\" FY2012.txt | head -40; ls external/8k | tail -15; ls external/letters | tail -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_knz_y_d0; ls external/10q | tail -4; grep -n -i -E \"total operating|general and admin|professional|consulting\" FY2012.txt | sed -n 1,25p | cut -c1-260; sed -n 825,870p FY2012.txt | cut -c1-200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_knz_y_d0; sed -n 1189,1191p FY2012.txt|cut -c1-900; sed -n 1285,1300p FY2012.txt; sed -n 1404,1426p FY2012.txt|cut -c1-700; grep -n -i -E \"operating activities|financing activities|investing\" FY2012.txt | head; grep -n -i \"shell\\|Form 10\" external/letters/2012-10-26_UPLOAD_0000",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 51985,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the FY2012 balance sheet, income statement and cash flow (FY2012.txt, lines 825-976). The opening balances do reconcile: June 2012 and June 2011 assets are $1,408 and $1,600, and G&A is $11,002 and $13,312. These agree with the shell-era cash and G&A in the notes and MD&A.",
+   "Compared the six-month G&A of $699,594 with the named agreements in Notes 1 and 10 and the pro forma adjustments (FY2012.txt, lines 1006, 1189, 1285-1424). Meriwether's $150,000 termination fee, his 3,000,000 shares at $0.05 and his consulting agreement (about $333K accreted, from a $550,000 trust payment) add up to roughly $630K. That is most of the G&A. The note's own words, 'rent, utilities, travel... legal and professional', do not describe these items.",
+   "Checked how the $855,772 'contribution' and the Newmark funding feed the cash flow (FY2012.txt, lines 952-976, 1189). Financing of $1,855,772 less operating outflow of $932,185 less investing outflow of $758,785 leaves about $164.8K. That matches cash of $165,800 within about $1K, so the cash flows are internally consistent. The operating outflow of $932K exceeds the $660K loss by $272K, and no note explains the gap.",
+   "Compared the shell's quarterly results with the recast annual figures (external/10q/2012-11-16_2012-09-30.txt, FY2012.txt). The program's Q4 loss of $600K is a difference between two accounting bases: the shell's calendar 10-Qs and the recast Carbon Strategic six-month period. It is not a true fourth quarter, and no reconciliation of the shell's own results is given in the 10-K.",
+   "Read the SEC staff letters (external/letters/2012-10-26_UPLOAD_0000000000-12-059289.txt and 2013-01-25_UPLOAD_0000000000-13-004578.txt). The October 2012 letter says the company was a shell and must give Form 10-level information. The January 2013 letter asks how the equipment purchases were funded. I found no company response in the files.",
+   "Checked Note 9 against Note 12 and the pro forma note (FY2012.txt, lines 1006-1008, 1345, 1424). Note 9 applies the acquisition method with $143,478 of consideration and patents. The recapitalisation notes describe a reverse acquisition at historical cost. Pro forma adjustment (a) also uses the acquisition method, so the entity basis is internally inconsistent.",
+   "Checked the 2008 reclassification of the $248K gain on sale (FY2008.txt and FY2009.txt, from the earlier steps). The gain moved from other income into operating expenses with no reason given, and net loss did not change. It relates to the same Planar transaction the SEC questioned in 2008-09 and that led to the restated 10-Qs.",
+   "Checked Form 4 data for the value of Meriwether's 3,000,000 shares (external/form4.csv). The Form 4 shows them received and sold at $0.20, against $0.05 in the financial statements."
+  ],
+  "anomalies": [
+   {
+    "item": "Transition-period presentation: the recast Carbon Strategic history is shown as the registrant's, with a six-month period against June years. The program's Q4 loss of $600K (91% of the year) and Q4 operating cash flow of -$917K mix the shell's bases with the recast base.",
+    "explained": "partly",
+    "why": "Opening balances ($1,408 and $1,600) and the cash roll-forward reconcile, and the audit report covers the periods presented. The Q4 spike is mostly an artefact of mixed bases, but the 10-K gives no reconciliation of the shell's own results, so the explanation rests largely on management's notes and the auditor's report."
+   },
+   {
+    "item": "G&A of $699,594 against one employee and five consultants, and its traceability to named agreements",
+    "explained": "partly",
+    "why": "About $630K can be traced to the Meriwether termination fee, the shares and the consulting accretion, and the SPA and 8-Ks document those agreements. The MD&A wording (rent, utilities, travel) does not match this, and the shares are valued at $0.05 against the $0.20 on the Form 4. The expense may therefore be understated by about $450K."
+   },
+   {
+    "item": "Operating cash outflow of $932K against a net loss of $660K, with no explanation",
+    "explained": "no",
+    "why": "The cash flow does reconcile to cash. But the $272K excess of cash spent over the loss is not explained, and the $318K 'long-term contract' and the deposits may sit in operating flows."
+   },
+   {
+    "item": "Conflicting accounting basis for the reverse acquisition: patents, a deferred tax liability and a $0.05 share price in Note 9, against historical cost and recapitalisation in Note 12",
+    "explained": "no",
+    "why": "The notes contradict each other. The company reports a material weakness in this very area and has no in-house expertise, so the presentation across the entity change is unreliable. The Note 9 purchase accounting is the one the auditor would need to test."
+   },
+   {
+    "item": "Silent 2008 reclassification of the $248K gain into operating expenses",
+    "explained": "no",
+    "why": "No reason was given. The reclassification followed the SEC's 2008 comments on the sale-leaseback and the restated 10-Qs, and net loss did not change. It is old and tied to a transaction the SEC reviewed, but it shows a pattern of changing presentation without explanation."
+   },
+   {
+    "item": "No Form 10-type shell-period information after the SEC's Oct 2012 letter, and no response to the Jan 2013 comments",
+    "explained": "no",
+    "why": "The files hold no reply to either staff letter. Whether the shell's own pre-merger results were fully presented in the 8-K/As cannot be confirmed from these files."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Notes 1, 9 and 10 and MD&A: 'accounted for as a reverse acquisition and recapitalization'; G&A of $699,594; Meriwether $150,000 plus 3,000,000 shares; $855,772 contribution; shares valued at $0.05; the pro forma six months to June 2012 shows G&A of $9,227."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Anderson Bradshaw audit report dated 19 Apr 2013 covers the six months to Dec 2012 and the years to June 2012 and 2011, with a going-concern paragraph. The balance sheet and cash flow reconcile: financing $1,855,772, operating -$932,185 and investing -$758,785 net to about $165K of cash."
+   },
+   {
+    "file": "external/letters/2012-10-26_UPLOAD_0000000000-12-059289.txt",
+    "kind": "independent",
+    "detail": "SEC staff says the company was a shell and must file Form 10-type information (Item 2.01(f))."
+   },
+   {
+    "file": "external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt",
+    "kind": "independent",
+    "detail": "Eight staff comments on 8-K/A No. 3, including how the equipment purchases were funded. No response appears in the files."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Meriwether's 3,000,000 shares are shown at $0.20 on Form 4, against the $0.05 used in the financial statements."
+   },
+   {
+    "file": "external/8k/2013-02-26_0001010412-13-000043.txt",
+    "kind": "independent",
+    "detail": "Auditor change: Mantyla McReynolds dismissed and Anderson Bradshaw engaged weeks before the 10-K. No disagreement is reported."
+   },
+   {
+    "file": "external/nt/ (NT 10-K dated 2013-03-29)",
+    "kind": "independent",
+    "detail": "The late-filing notice shows the 10-K was filed late (24 Apr 2013), which fits a rushed recast and the reported weakness in period-end closing."
+   },
+   {
+    "file": "FY2009.txt vs FY2008.txt",
+    "kind": "management",
+    "detail": "The 2008 operating loss moved from -$691.7K to -$444.0K when the $247.7K gain was reclassified. No reason was given and net loss stayed at -$427.8K."
+   }
+  ],
+  "innocent_explanation": "A shell that did a reverse merger and changed its year-end normally shows odd transition-period comparatives. The Q4 spike comes from putting the shell's calendar quarters beside the accounting acquirer's recast six months. The $700K of G&A is mostly the one-off Meriwether termination and consulting payments, funded by Newmark. The $0.05 share price reflects an inexperienced small-company preparer using a 'tier 3' valuation, and the Note 9 and Note 12 conflict reflects the disclosed lack of accounting expertise. The auditor opined on all periods and the balances reconcile. The 2008 reclassification was probably a presentation clean-up under the same weak small-company reporting."
+ }
+}

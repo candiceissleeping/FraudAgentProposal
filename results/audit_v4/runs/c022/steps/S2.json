@@ -1,0 +1,68 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.064954,
+   "duration_ms": 21001,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 20779,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue",
+    "expected": "Trade receivables should be very small in absolute terms and fall with revenue ($1.95M FY98 to $0.84M FY99 to $0.32M FY00 to $0.06M FY01). Gross AR at 6/30/01 should be near zero or only a few tens of thousands of dollars. DSO should be roughly 60-90 days, or longer given the 30-60 day trials and reseller terms. Any AR growth, or an AR/revenue ratio that rises while revenue collapses, would be unexpected. Any AR balance should be concentrated in the 2-3 largest customers.",
+    "reason": "Revenue is almost gone, customers are concentrated (3 customers made up 85% of FY2001 revenue), and the company has already reversed receivables (LYNUX) and refused to recognise beta and reseller shipments. Sabratek (bankrupt) and the HT Communications note are credit exposures, so write-offs and a high allowance relative to gross AR are plausible."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "CFO should be negative every year and of similar size to the net loss, roughly $6-15M a year, with FY2001 about -$12 to -$15M. The gap to net income should be explained mainly by non-cash items (depreciation, the $1.18M impairment, the $687K warrant repricing charge, stock and warrant compensation to consultants, inventory write-downs), partly offset by a rise in payables (AP up from $0.5M to $2.3M) and by working-capital build in inventory. CFO should not be better than net income by a large margin.",
+    "reason": "The company has near-zero revenue against R&D, S&M and G&A costs of about $15M and has funded itself entirely through equity and debt financing. Cash fell from $11.1M to $9K, which is consistent with the burn and does not suggest sizeable accrual-based income. CFO is expected to track the loss, and financing inflows (not operations) should cover the burn."
+   },
+   {
+    "relationship": "Inventory vs. revenue and reserves",
+    "expected": "Inventory should have been small in FY1997-FY2000 and then jumped in FY2001 to about $2.9M net (about $0.25M before), while revenue fell to $63K. Inventory turns should be close to zero, and days inventory should run into years. The reserve (about $1.0M) should be a large share of gross inventory (about 25%) and should probably grow further. Cost of sales may exceed revenue, which would give negative gross margin once write-downs are included.",
+    "reason": "The company bought unique boards and chassis ahead of orders for a product with a long sales cycle, in an industry with falling IT spend, and the product has a very small customer base. This builds up excess and obsolete stock, which creates valuation risk. The MD&A's $4-7M 'retail' value claim against slow sales is not supportable on turnover, so net realisable value is a key estimate."
+   },
+   {
+    "relationship": "Deferred revenue and returns liabilities vs. revenue",
+    "expected": "Deferred revenue should be small (tens to a few hundred thousand dollars), arising from service, licence and evaluation arrangements, and should not exceed annual revenue by a lot. It should show spikes where conditional shipments have occurred and then reversals when goods are returned (LYNUX, the Q2 reseller). The reserve for stock-balancing returns and price protection should be small relative to gross sales. No warranty accrual is expected to be recorded, which is inconsistent with the 1-2 year warranties offered.",
+    "reason": "Sales are made via conditional POs, 30-60 day trials, and resellers with 20% stock-balancing and 180-day price protection. SAB 101 requires deferral until acceptance or sell-through, so deferred revenue should absorb a share of billings. The revenue base is so low that any liability is mechanically small. A missing warranty accrual would understate liabilities, so a small one should be expected."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin should be low or negative and volatile, especially in FY2000 and FY2001 (on revenue of $316K and $63K). Fixed manufacturing and support costs, inventory write-downs and warranty or return costs should be larger than sales. In earlier years (FY1998-FY1999) gross margin should be positive but modest, as in custom modem and early Be There! sales. Reported margins well above 40-50% on tiny revenue would be unexpected.",
+    "reason": "Product revenue is minimal while the company keeps a cost base for production, and it competes against better-resourced rivals with lower cost structures. Obsolescence charges on inventory bought ahead of orders fall into cost of sales. Early volumes were also low-margin OEM modem business."
+   },
+   {
+    "relationship": "Operating margin and expense structure",
+    "expected": "Operating loss should be many multiples of revenue: about -$6M to -$9M a year in FY1997-FY2000 and about -$15M in FY2001, with operating margin worse than -10,000% in FY2001. Operating expenses should be stable to rising in FY2001 (R&D $5.0M, S&M $4.8M, G&A $5.2M including $1.2M impairment) even as revenue falls, with cuts only appearing after the July 2001 layoffs (77 to 6 staff). Net loss should be near operating loss plus interest and non-cash financing charges.",
+    "reason": "The company is an early-stage commercial product seller with a fixed engineering and sales organisation, and it spent money in anticipation of a launch that did not occur. Expense reductions lagged the revenue decline. No pre-July 2001 restructuring is evident, so FY2001 should show peak costs."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts",
+    "expected": "The allowance should be small in absolute terms but a high percentage of gross receivables (possibly 30-100%) as the customer base is thin and there have been defaults (Sabratek, LYNUX, HT). Charges to bad debt expense should be visible in FY2000-FY2001 and tied to specific names. A very low allowance percentage at 6/30/01 would be unexpected.",
+    "reason": "Customers are going out of business or failing to pay in a weak telecom market. Concentration means a single default can wipe out most of the balance. The company has already written off the HT note and deferred gain."
+   },
+   {
+    "relationship": "Liquidity, financing and equity",
+    "expected": "Cash should rise after each financing (e.g. $11.1M at 6/30/00 after the $6M and $4M placements) and then fall steadily to a few thousand dollars at 6/30/01. Working capital and equity should be negative at 6/30/01 (about -$1.3M and -$0.6M). Share count and warrants should keep growing (about 5.5M shares in 1997 to 34.4M in 2001). Accumulated deficit should rise each year by the net loss (reaching about $71.7M). Debt-like liabilities (convertible notes, debentures) should be accompanied by discounts and beneficial-conversion or liquidated-damages charges.",
+    "reason": "The company has never generated cash from operations and depends on dilutive private placements, convertible notes and an equity line. Going-concern doubt, delisting and toxic conversion terms indicate that financing costs and non-cash charges are large relative to operations. Equity should closely mirror cumulative losses less capital raised."
+   },
+   {
+    "relationship": "Accounts payable and accruals vs. activity",
+    "expected": "AP should rise as cash runs out (about $0.5M to $2.3M in FY2001) while spending falls in the second half. Accrued liabilities (severance, legal, liquidated damages, registration penalties, unpaid Nasdaq fees) should increase. DPO should lengthen markedly.",
+    "reason": "The company stretched vendors to conserve cash, bought inventory ahead of orders and incurred late-registration penalties at 2% a month, which accrue as liabilities."
+   }
+  ]
+ }
+}

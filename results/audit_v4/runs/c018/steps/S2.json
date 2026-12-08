@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.065498,
+   "duration_ms": 19931,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 22007,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue",
+    "expected": "Receivables should be nil or negligible in every year from FY2008 to FY2012. Revenue is $0 in the six months to Dec 2012 and in the years to June 2012 and June 2011. The only revenue was small consulting income ($18,872 in 2008, $1,375 in 2009, nil afterwards), so any receivable should be tiny and gone by 2010. A receivable balance, or one that grows while revenue is zero, would be unexpected.",
+    "reason": "The company has no customers, and its planned royalty and REDD fee streams have not started. With no sales there is nothing to collect. The REDD credits have not been awarded, so no fee can have accrued."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts",
+    "expected": "No allowance, or an immaterial one, and no bad-debt expense in any year.",
+    "reason": "Without trade receivables there is no credit exposure to reserve against. Any allowance would suggest receivables that the business profile does not support."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash flow should be negative and close to net income. Losses were $427,779 (2008), $319,658 (2009), $397,596 (2010), $86,106 (2011), $10,989 (FY June 2012) and $660,020 (six months to Dec 2012). Differences should be small and come from non-cash items such as stock issued for services or debt settlement, patent amortisation and payable changes. For the transition period the Meriwether consulting and termination costs ($150,000 plus 3,000,000 shares) and the 1-year patent amortisation may make the loss larger than the cash burn. Operating cash flow should not be positive or far better than net income.",
+    "reason": "This is a development-stage company with no revenue and no working capital cycle. Expenses are mostly paid in cash or settled in shares, and accruals are small. A large gap would point to capitalised costs, unpaid liabilities or non-cash items that need explaining."
+   },
+   {
+    "relationship": "Cash balance vs. funding and burn",
+    "expected": "Cash should fall from $698,509 (2008) to about nil by 2011 as the burn is financed from stock sales. It should then rise only after Newmark funding from Nov 2012. Cash of $165,800 at Dec 2012 should be well below the $1.0M of loans received, because most of the money went into equipment ($750,000 to Planar), consulting and engineering costs and operating expenses. Investing outflows should be large only in the transition period.",
+    "reason": "The company has no operating inflows, so cash depends on external financing. Disclosed uses of the Newmark advances (Planar purchases, vendor payments) should account for most of the cash raised."
+   },
+   {
+    "relationship": "Inventory",
+    "expected": "No inventory in any year.",
+    "reason": "The company sells nothing and only plans to license technology and develop carbon-credit projects. It has no product to hold. The Planar equipment is described as 'not yet placed in service', so it belongs in PP&E, not inventory."
+   },
+   {
+    "relationship": "Deferred revenue",
+    "expected": "None, because no customer has prepaid and no contract has produced billings.",
+    "reason": "There are no customers, licence fees or REDD fees yet. The forest-owner service agreements give the company 20% of future credit sales, not upfront payments. Any deferred revenue would need an unreported source."
+   },
+   {
+    "relationship": "Gross margin and operating margin",
+    "expected": "Gross margin is not meaningful because revenue and cost of sales are both nil. Operating margin cannot be computed. Operating expenses should be near zero in FY June 2012 (about $11,000, shell-level costs) and jump to about $700,000 in the six months to Dec 2012. That jump should be explained by the new consulting, legal, engineering and listing-related costs after the reverse acquisition, plus the Meriwether payments. Earlier years should show losses of $300,000-$430,000 a year, falling as the company became a shell.",
+    "reason": "A development-stage company with no revenue has only expense lines. Costs should follow activity: a dormant shell in 2011-12 and an active, more costly business after Oct 2012. G&A should not exceed what can be traced to named agreements and staffing (one full-time employee and five consultants)."
+   },
+   {
+    "relationship": "Related-party debt and interest",
+    "expected": "Debt should rise from nil to roughly $1.0M at Dec 2012 and then to about $1.75M by the filing date. Accrued interest should be small and equal to 6% on the average balance since about 2 Nov 2012. On $1.0M for about two months this is roughly $10,000, so the reported $3,123 looks low and needs checking against the draw dates. Funding recorded as 'contributed capital' ($855,772) should be explained separately from the loan. The balance-sheet figure should agree with the text in the filing ($1.7M advanced).",
+    "reason": "Newmark is the only funder, and its terms are a verbal 6% loan with a discounted conversion option. Interest should follow the amounts and dates of the advances. Debt that disagrees with the filing's text, or with cash received, suggests a recording or disclosure problem."
+   },
+   {
+    "relationship": "Assets from the reverse acquisition (patents, long-term contract, PP&E)",
+    "expected": "Total assets should rise from about $1,600 (June 2011) to roughly $1.6M at Dec 2012. They should consist mainly of the Planar equipment ($758,785), the $500,636 of patents and the $318,246 'long-term contract', and cash of $165,800. For a reverse acquisition where the accounting acquirer is Carbon Strategic, no goodwill or intangibles should arise on the shell and assets should be at historical cost. Carbon Strategic had no operating history and the REDD rights are off the balance sheet, so I expect little intangible value.",
+    "reason": "Accounting for a reverse acquisition with a shell normally carries over the acquirer's book values and records a recapitalisation. Recording $500,636 of patents at a $0.05 share price, when the stock traded at about $0.18-0.20, is not what I would expect. The long-term contract is unexplained, and any impairment on idle equipment should be considered because no revenue is in sight."
+   },
+   {
+    "relationship": "Equity, share count and share valuation",
+    "expected": "Equity should be a deficit or small positive up to 2012 and then change because of about 94 million new shares, contributed capital and the loss. Share-based costs should be valued at market prices of about $0.07-0.20 (e.g. Meriwether's 3,000,000 shares at $0.20 = $600,000, against the $0.05 'tier 3' value used for the shell).",
+    "reason": "Share issuances for services and settlements are measured at fair value, which for a thinly traded OTCBB stock should be near the quoted price. A valuation well below the market price would understate expense or overstate the equity that is recorded."
+   },
+   {
+    "relationship": "Income taxes and deferred tax",
+    "expected": "No current tax, and a full valuation allowance against deferred tax assets because of continuing losses and going-concern doubt. Any deferred tax liability on acquired patents should be modest and should produce only a small benefit (about $42,687 is reported).",
+    "reason": "A development-stage company with cumulative losses and no revenue cannot support recognising net deferred tax assets. A tax benefit should arise only from reversing a deferred tax liability recorded in the acquisition."
+   }
+  ]
+ }
+}

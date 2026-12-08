@@ -1,0 +1,123 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1480974,
+   "duration_ms": 22360,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_atqe52_g; ls external/10q | tail -8; grep -n -i -E \"beta|LYNUX|reseller|returned|35 servers|840\" FY2001.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_atqe52_g; sed -n 1215,1245p FY2001.txt; grep -n -i -E \"deferred revenue|three customers|85%\" FY2001.txt | head -20; grep -n -i -E \"revenue|receivable\" external/10q/2001-05-15_2001-03-31.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_atqe52_g; grep -n -i -E \"disagree|revenue\" external/8k/2000-11-28*.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_atqe52_g; grep -n -i -E \"accounts receivable|total revenue|deferred\" external/10q/2000-11-20*.txt external/10q/2001-02-14*.txt | head -20; sed -n 2345,2356p FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55725,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2001 10-K Item 1/MD&A passage on the beta shipments (35 servers, 840 licences, about $701K), the LYNUX deal ($365K) and the Q2 reseller shipment ($625K) (FY2001.txt, lines ~1224-1238).",
+   "Read the 10-Q for the quarter ended 9/30/00, which shows AR of $682,374 and deferred revenue of $364,392 alongside revenue of only $6,042 (external/10q/2000-11-20_2000-09-30.txt, lines 69-108, 162).",
+   "Read the 10-Q for 12/31/00, which shows AR down to $102,804 and revenue of nil in the quarter (external/10q/2001-02-14_2000-12-31.txt, lines 69, 106).",
+   "Read the 3/31/01 10-Q, which says $625,000 of shipments was not recorded as revenue (external/10q/2001-05-15_2001-03-31.txt, line ~415).",
+   "Read the KPMG-resignation 8-K and press release on the revenue-recognition disagreement (external/8k/2000-11-28_0000930661-00-003071.txt, lines 26-38, 79-99).",
+   "Checked the customer-concentration note and the revenue-recognition policy, covering reseller returns, price protection and reserved title (FY2001.txt, lines ~2163-2180 and 2345-2356).",
+   "Compared quarterly revenue (6, 0, 46, 11 in $K) with year-end AR of $2K. Q4 is not out of line with the first three quarters, and there is no Q4 revenue spike.",
+   "Checked the file set for SEC comment letters, Form 4 trades and a 10-K/A. The program tables (letters.csv, form4.csv) and external/amend/ show no SEC letters and no open-market insider trades, and no FY2001 amendment is in the file set."
+  ],
+  "anomalies": [
+   {
+    "item": "AR of $682K and deferred revenue of $364K at 9/30/00 against $6K of revenue",
+    "explained": "partly",
+    "why": "The 10-Q balance sheet shows a gross-up of AR and deferred revenue, not revenue. That is consistent with conditional shipments being kept out of the income statement. The KPMG 8-K describes the same event, but the company states it and the AR is gone by year-end, so support from an independent source is thin."
+   },
+   {
+    "item": "KPMG resigned after a revenue-recognition disagreement over the Q1 FY2001 shipments, and the company 'initially disagreed'",
+    "explained": "partly",
+    "why": "The auditor's challenge led to non-recognition, so revenue was not inflated. The 8-K is a filing by the company and gives only its own account of the dispute. The resignation itself is independent evidence of a control and judgement problem, and management first took the aggressive position."
+   },
+   {
+    "item": "$365K LYNUX deal reversed and servers returned in January 2001, and a $625K reseller shipment returned in July 2001",
+    "explained": "partly",
+    "why": "Neither deal is in reported revenue (FY2001 revenue is $63K). The 10-Qs and 10-K show the reversal and the non-recognition, and the physical returns after the period fit that. These are management's statements and no outside confirmation is in the files."
+   },
+   {
+    "item": "Deloitte resigned without issuing a report, and the successor auditor signed the FY2001 opinion",
+    "explained": "no",
+    "why": "The 8-K gives no reason for the resignation, which is independent evidence of auditor friction. Nothing in the files links it to revenue. The cause is unexplained and keeps the concealment risk open."
+   },
+   {
+    "item": "Three customers made up 85% of FY2001 revenue of $63K, and Q3 alone is 73% of the year",
+    "explained": "partly",
+    "why": "The revenue is tiny, at about 0.4% of the $16M loss, so a misstatement here would barely change the net loss. The concentration note is management's own and gives no customer names, so the identity of the customers and the terms of their orders are unverified."
+   },
+   {
+    "item": "Very low DSO and an allowance of 99% of the $2K year-end AR",
+    "explained": "yes",
+    "why": "AR is $2K and fully reserved, which shows no uncollected revenue left in the balance sheet at year-end. The figures reconcile with the quarterly 10-Q balances."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/10q/2000-11-20_2000-09-30.txt",
+    "kind": "management",
+    "detail": "AR $682,374 and deferred revenue $364,392 at 9/30/00. Q1 revenue $6,042. Beta shipments not recognised."
+   },
+   {
+    "file": "external/10q/2001-02-14_2000-12-31.txt",
+    "kind": "management",
+    "detail": "AR $102,804 at 12/31/00. Quarterly revenue nil. Shows the reversal."
+   },
+   {
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "kind": "independent",
+    "detail": "The 8-K names the disagreement with KPMG on revenue recognition for 35 servers and 840 licences (about $701K), and the auditor resigned. It is the auditor-change disclosure the company must file, and the company wrote the account."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: LYNUX $365K reversed; $625K reseller shipment not recorded and returned in July 2001; three customers 85% of revenue. Revenue $63K; AR $2K."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Lazar Levine & Felix unqualified opinion with going-concern paragraph, dated 2 Nov 2001. The opinion covers reported revenue of $63K and does not mention revenue-recognition problems."
+   },
+   {
+    "file": "external/8k/2001-12-04_0000891554-01-506769.txt",
+    "kind": "independent",
+    "detail": "Deloitte resigned 4 Oct 2001 without issuing a report. The 8-K reports no disagreements and gives no reason."
+   },
+   {
+    "file": "external/letters.csv / external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters. No open-market insider trades."
+   }
+  ],
+  "innocent_explanation": "A new product, VocalWare IP, was shipped on trial, beta and extended-terms arrangements. Management initially wanted to book these shipments, then accepted KPMG's view and did not recognise them. The AR and deferred revenue were grossed up, then reversed when the goods came back. The company is a going-concern risk, so customers and resellers were slow to pay, and demand fell with the telecom slowdown. Revenue of $63K, with no Q4 spike and year-end AR of $2K, shows nothing was booked. The auditor resignations fit a distressed company and the dispute over how to report these shipments."
+ }
+}

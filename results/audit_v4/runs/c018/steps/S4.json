@@ -1,0 +1,150 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.11875,
+   "duration_ms": 39145,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 36442,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs. revenue: receivables nil or negligible in every year",
+    "observed": "Accounts receivable is n/a (not reported) in FY2008-FY2012, and DSO and receivable growth are n/a. Revenue was $18.9K in FY2008, $1.4K in FY2009 and $0 in FY2010-FY2012. No receivable appears alongside zero revenue.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts: none or immaterial, no bad-debt expense",
+    "observed": "No allowance or allowance ratio is reported in any year, which fits having no receivables.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: negative and close to net income; any gap from non-cash items that make the loss larger than the cash burn",
+    "observed": "Operating cash flow is negative every year, as expected. FY2009 (-281 vs -320), FY2010 (-374 vs -398) and FY2011 (-21 vs -86) are close or less negative than the loss. FY2008 (-635 vs -428) is explained by the $248K gain on sale of assets, which is non-cash from an operating view. FY2012 is out of line: operating cash flow of -932 is $272K worse than the net loss of -660, so cash burn exceeds the loss. I expected the opposite direction because of share-based Meriwether costs.",
+    "consistent": false
+   },
+   {
+    "expectation": "Cash balance vs. funding and burn: cash well below funds raised, with large investing outflows only in the transition period",
+    "observed": "Total debt is $1,000K at FY2012 and operating cash outflow is $932K. Using the notes' $856K contributed capital and $750K equipment purchases, funding of about $1.86M less $932K less $750K leaves about $174K. That is close to the reported cash of $165.8K, so the flows roughly reconcile. The cash balance itself is not in the figures given and was taken from the profile.",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory: none in any year",
+    "observed": "Inventory is n/a in all years, and inventory days and growth are n/a.",
+    "consistent": true
+   },
+   {
+    "expectation": "Deferred revenue: none",
+    "observed": "Deferred revenue is n/a in all years.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross and operating margin: not meaningful; expenses near zero in the shell period and about $700K in the transition period; losses of $300-430K a year earlier",
+    "observed": "There is no cost of sales or gross margin. Operating loss was -692 (FY2008, as first published), -326, -398, -86 and -700 (FY2012). Net loss was -428, -320, -398, -86 and -660. The FY2012 operating loss of about $700K matches the expectation. The profile's FY June 2012 loss was $11K, but the table's FY2011 -86 is on the earlier registrant basis. The FY2008 operating margin of -37x and the FY2009 margin of -237x only reflect tiny revenue. The operating loss is larger than the net loss by about $40K, which fits the $42.7K deferred tax benefit less interest.",
+    "consistent": true
+   },
+   {
+    "expectation": "Related-party debt and interest: debt from nil to about $1.0M at Dec 2012; accrued interest of about $10K; balance agrees with the filing text",
+    "observed": "Total debt was $0 in FY2008-FY2010, $8K in FY2011 and $1,000K in FY2012, with debt to assets of 0.61. The $1.0M balance matches the expected amount at Dec 2012. Interest expense is not in the figures given, so the $3,123 versus roughly $10K check cannot be made. The filing text ($1.7M advanced, $1.75M by the filing date) differs from the $1.0M on the balance sheet, but that gap is a subsequent-events matter, not testable here.",
+    "consistent": true
+   },
+   {
+    "expectation": "Assets from the reverse acquisition: total assets of about $1.6M at Dec 2012, up from about $1,600 in June 2011",
+    "observed": "Total assets were $725K (FY2008), $435K, $43K, $20K and $1,636K (FY2012), a 79x increase in FY2012. The total matches the expected level. The composition (patents $500,636, long-term contract $318,246, equipment $758,785) is not in the figures given, so the reverse-acquisition accounting cannot be tested here.",
+    "consistent": true
+   },
+   {
+    "expectation": "Equity and share valuation: small deficit or positive equity, then a change from 94M new shares and contributed capital",
+    "observed": "Equity was $659K (FY2008), $339K, -$58K, -$144K and +$471K (FY2012). That is a move from deficit to positive equity after the new shares and contributed capital. The share valuation ($0.05 vs a market price of about $0.20) cannot be tested from the figures given.",
+    "consistent": true
+   },
+   {
+    "expectation": "Income taxes: no current tax, full valuation allowance, small deferred tax benefit only",
+    "observed": "The gap between operating loss (-700) and net loss (-660) of about $40K is consistent with the reported $42.7K tax benefit and small interest. No current tax is visible. Detail on the valuation allowance is not in the figures.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Operating cash outflow larger than net loss (positive accruals) in the transition year",
+    "years": "FY2012 (and the computed Q4)",
+    "observed": "Operating cash flow was -932 against net income of -660, a $272K gap. Accruals to assets were +0.166. Q4 operating cash flow was -917 against a net loss of -600.",
+    "why_unexpected": "I expected non-cash items (stock for services, patent amortisation, payables) to make the loss larger than the cash burn. Here cash spent exceeds the loss. This could mean prepayments or deposits (for example the 'long-term contract') were classified as operating, or that costs were capitalised or paid ahead. It needs an explanation.",
+    "size": "moderate"
+   },
+   {
+    "item": "Fourth-quarter concentration of the loss",
+    "years": "FY2012 (and FY2011)",
+    "observed": "Computed Q4 net loss was -600, 91% of the annual loss. Computed Q4 operating cash flow was -917, against about -17 for Q1-Q3 combined. FY2011 Q4 was -39, 46% of the year.",
+    "why_unexpected": "The jump coincides with the October 2012 reverse acquisition and the new business. Part of it is an artefact: Q1-Q3 come from the shell's calendar 10-Qs, while the annual figure is the recast six-month transition period of the accounting acquirer. Subtracting one basis from the other overstates Q4. The real expense and cash burn in the post-acquisition period are therefore not separable here. There is no revenue, so there is no revenue-timing signal.",
+    "size": "moderate"
+   },
+   {
+    "item": "Discontinuity of the series because of the reverse acquisition and change of year-end",
+    "years": "FY2011-FY2012",
+    "observed": "Total assets rose from $20K to $1,636K (79x). Operating loss went from -86 to -700, and debt from $8K to $1,000K. Net income growth was -6.7x and operating cash flow growth was -44x.",
+    "why_unexpected": "These growth ratios mix the shell's history with the recast Carbon Strategic transition period, so they are not like-for-like. The business profile explains the direction (new owner, new business, Newmark funding), but the size makes any trend comparison unreliable. The profile's FY June 2012 loss ($11K) and the table's FY2011 (-86) are on different bases.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reclassification of the 2008 gain on sale into operating income",
+    "years": "FY2008",
+    "observed": "Operating loss was first published as -691.7 and later shown as -444.0 in the FY2009 report. Total operating expenses went from 710.6 to 462.9, and other income from 263.9 to 16.2. The $247.7K gain on the Planar sale-leaseback moved from other income into operating expenses. Net loss stayed at -427.8, and no reason was given.",
+    "why_unexpected": "A silent reclassification of a $248K gain improves reported operating results by about 36%. It relates to the same transaction that SEC staff questioned and that led to the restated 10-Qs. The stated FY2008 operating margin (-37x) uses the first-published figure.",
+    "size": "moderate"
+   },
+   {
+    "item": "Internal inconsistency in cumulative loss figures",
+    "years": "FY2010-FY2011",
+    "observed": "The cumulative net loss since 1996 is -15,351.2 on the FY2010 income statement but -15,355.7 on the FY2010 cash flow statement, a $4.5K difference. The FY2011 cumulative figure is -15,437.3. No reason was given.",
+    "why_unexpected": "The same-year statements should agree. The amount is small but points to weak financial reporting controls, consistent with the chronic late filings. The D&A difference in FY2009 (8.955 vs 8.956) is only rounding.",
+    "size": "small"
+   },
+   {
+    "item": "Other restated or changed prior-year figures (reverse split)",
+    "years": "FY2009",
+    "observed": "Par value fell from 74.1 to 3.4 (shares from 74.1M to 3.4M), APIC rose from 17,538 to 17,609, and loss per share went from -0.01 to -0.10. Total equity was unchanged at 339.2.",
+    "why_unexpected": "This is a mechanical effect of the reverse split and is explained. FY2008 loss per share was not restated for the split, so the series is not comparable across years.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test nonconformity",
+    "years": "FY2012",
+    "observed": "MAD of 0.0295 on 460 numbers, about twice Nigrini's 0.015 threshold for nonconformity.",
+    "why_unexpected": "A deviation of this size would normally prompt a look at the numbers. Here it may simply reflect round contract amounts ($350,000, $400,000, $750,000, $150,000), many small shell-company items and recast figures. It is a weak signal on its own.",
+    "size": "small"
+   },
+   {
+    "item": "Fraud-model scores not computable",
+    "years": "FY2008-FY2012",
+    "observed": "F-score and M-score are n/a because receivables, inventory, cost of sales and similar fields are missing. With no revenue, the revenue-based screens do not apply.",
+    "why_unexpected": "The standard quantitative screens give no signal either way. The risk assessment must rest on qualitative factors (control weaknesses, single-person management, related-party funding, acquisition accounting, auditor change), not on these ratios.",
+    "size": "moderate"
+   },
+   {
+    "item": "Debt on the balance sheet vs. amounts described elsewhere",
+    "years": "FY2012",
+    "observed": "Total debt is $1,000K, while the profile reports $1.7M advanced, $1.75M by the filing date, and a $250K 'remaining' figure.",
+    "why_unexpected": "Part of the difference may be post-year-end draws, but the profile calls the figures inconsistent. The loan is verbal, and part of the Newmark funding is classified as contributed capital ($856K). Whether the funding is debt or equity affects equity, leverage and interest, and the interest accrued ($3,123) looks low against the draw dates.",
+    "size": "moderate"
+   },
+   {
+    "item": "Missing accounting-sensitive balances in the figures supplied",
+    "years": "FY2012",
+    "observed": "Patents ($500,636), the 'long-term contract' ($318,246) and equipment ($758,785) are about 97% of the $1,636K of total assets (with cash of $165.8K) but do not appear in the extracted fields. Note 9 and Note 12 conflict on the reverse acquisition.",
+    "why_unexpected": "Almost all assets and the equity increase depend on judgemental valuations (shares at $0.05 vs about $0.20 market, one-year patent life, an unexplained contract) that the ratios cannot test. The profile shows these are the main areas of fraud and error risk.",
+    "size": "large"
+   }
+  ]
+ }
+}

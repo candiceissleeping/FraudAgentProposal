@@ -1,0 +1,174 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15322790000000003,
+   "duration_ms": 34349,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "initially disagreed|retail|going concern|Transaction Bonus|liquidated damages",
+     "/tmp/audit_v4_jail_6i92t_vy/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "initially disagreed|resign",
+     "/tmp/audit_v4_jail_6i92t_vy/external/8k/2000-11-28_0000930661-00-003071.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_6i92t_vy/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56535,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Going-concern doubt, cash of $9K, negative equity and working capital. Management needs the statements to support further financing.",
+    "file": "FY2001.txt",
+    "quote": "At June 30, 2001, the Company had approximately $9,000 in cash and cash equivalents, compared to approximately $11,059,000 at June 30, 2000."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Dependence on dilutive and toxic financing (convertible debentures, equity line). Liquidated damages of 2% a month are accruing. This gives an incentive to show inventory, assets and a product story that keep investors funding.",
+    "file": "FY2001.txt",
+    "quote": "currently accruing liquidated damages at the rate of 2% of the"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Nasdaq delisting and the failure to meet revenue goals. The sales cycle is longer than planned, and customers doubt the company's viability.",
+    "file": "FY2001.txt",
+    "quote": "Potential customers have concerns about the Company's ability as a going concern."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Change-of-control Transaction Bonus Plan (4–8% of the gross price) and stock options give executives a payoff tied to the share price.",
+    "file": "FY2001.txt",
+    "quote": "10.23 *Description of Transaction Bonus Plan"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Inventory is a large and subjective estimate. It grew from $0.25M to $2.9M against $63K of revenue, and it is valued by a 'retail' value claim that sales do not support.",
+    "file": "FY2001.txt",
+    "quote": "The Company's inventory at retail is valued at $4,000,000 to $7,000,000 depending on the size and type of server configuration."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Revenue arrangements are judgemental: beta, evaluation and reseller sales with returns and price protection, conditional POs and trials. The company 'initially disagreed' with its auditor.",
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "quote": "Company initially disagreed with the auditor's position, it determined that"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party financing and fees. The chairman's fund (First Capital Group of Texas II) lends and buys securities, and the chairman sits on the Compensation Committee. No audit committee is evidenced.",
+    "file": "external/proxy (2000-10-03 proxy); FY2001.txt",
+    "quote": "Chairman Blanchard controls First Capital Group of Texas II, L.P. (preferred, $150K loan, $350K of the May 2001 notes; consulting fees $74K in FY2001)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "High turnover and thin finance staff. Three auditors in 12 months, the CEO resigned, staff were cut from 77 to 6, and the CFO is also Acting President.",
+    "file": "external/8k/2001-07-24_0000930661-01-501290.txt",
+    "quote": "CEO McDonnell resigned 11 Jul 2001; Scogin became President (8-K item 5)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex equity instruments: warrant repricing ($687K), beneficial conversion features, consultant warrants, and debentures convertible at a discount to market. Year-end and post-year-end items include the impairment, the debenture amendments and the equity line.",
+    "file": "FY2001.txt",
+    "quote": "repricing of 1,265,317 prior warrants from $3.56 to $0.98 (charge $687K)"
+   },
+   {
+    "group": "attitude",
+    "factor": "The auditor resigned over a revenue-recognition dispute, and the next auditor resigned without issuing a report and without giving a reason.",
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "quote": "On November 20, 2000, KPMG LLP resigned."
+   },
+   {
+    "group": "attitude",
+    "factor": "Late filings and NT forms. NT 10-Q in Nov 2000 for 'evaluating disclosure matters'. The FY2001 10-K was filed on 12 Dec 2001, after the 28 Sep due date, with no NT 10-K. Earlier NT forms were filed in 1996, 1997, 1998, 1999 and 2000.",
+    "file": "external/nt/2000-11-15_NT_10-Q.txt",
+    "quote": "evaluating disclosure matters"
+   },
+   {
+    "group": "attitude",
+    "factor": "Litigation alleging misleading statements to investors. A 1995 Rule 10b-5 class action was settled in 1998, and the Plotkin suit was filed in 2001.",
+    "file": "FY2001.txt",
+    "quote": "Plotkin ... alleging they were induced to buy stock by misrepresentations and omissions (Item 3)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management has a history of sanguine statements. It forecast business opportunities and a 30-day sales cycle, but the cycle was about a year. It also paid investor-relations firms in stock (Liviakis).",
+    "file": "FY2001.txt",
+    "quote": "increased its inventory in response to business opportunities forecasted"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Inventory valuation and reserve (about $2.9M net, 79% of assets)",
+    "how": "Management carries unique boards and chassis bought ahead of orders at cost less only about $1.0M of reserve. It supports this with an unsupported 'retail' value of $4–7M. Sales of $63K, a going-concern doubt and a workforce of 6 imply that net realisable value is far lower. Under-reserving avoids a loss and keeps the negative equity from being larger, and it supports the financing story.",
+    "concealment": "The MD&A cites retail value instead of net realisable value. No turnover or aging data are given. The post-year-end layoffs are not tied to the reserve. Q4 inventory fell $465K, which may hide the write-downs inside cost of sales.",
+    "if_true": "Later 10-Qs or a restated 10-K show large write-downs. Inventory is sold at a few cents on the dollar, or never sold. The auditor or SEC questions the reserve. The reserve percentage is low against a one-year sales cycle and the going-concern disclosure. Sell-through data or purchase commitments in the note are inconsistent.",
+    "if_false": "A subsequent sale or liquidation realises amounts near the carrying value. The reserve is explained by a component-level analysis. Inventory purchases are matched to firm orders or design wins. Independent sources: FY2002 10-Qs, 8-Ks on inventory sales, component supplier records, auditor workpapers."
+   },
+   {
+    "id": "H2",
+    "area": "revenue",
+    "account": "Revenue from beta, evaluation and reseller shipments (VocalWare IP)",
+    "how": "Cut-off or side-agreement manipulation. Conditional shipments to resellers or trial customers (the Q2 $625K reseller, LYNUX $365K, the $701K beta units) could be booked as sales to hit goals, in Q4 or in a quarter where the auditor was not looking, with returns, price protection or cancellation rights hidden in side letters. The three customers made up 85% of FY2001 revenue of $63K.",
+    "concealment": "Shipments are labelled as sales to resellers with title passing. Returns come after the period. Side terms are not disclosed. The change of auditor delays scrutiny.",
+    "if_true": "Quarterly receivables spike without cash (AR $682K in Q1 on revenue of $6K). Returns follow the year-end, and deferred revenue or return reserves are absent. Customers dispute the terms. The SEC or the auditor challenges the transactions. Q4 revenue is booked at a cut-off.",
+    "if_false": "All the disputed transactions were reversed or not recorded, as the filings say. Year-end AR is only $2K. Reported revenue is $63K and is immaterial against a $16M loss. Independent sources: customer confirmations, return records after 30 June 2001, reseller agreements, the KPMG and Deloitte resignation letters."
+   },
+   {
+    "id": "H3",
+    "area": "disclosure",
+    "account": "Auditor changes, going-concern, and subsequent events",
+    "how": "The 10-K gives an incomplete explanation of the KPMG and Deloitte resignations. Item 9 calls the KPMG matter an 'initial dispute', and the Deloitte resignation gives no reason. Management could also understate the severity of the going-concern position, post-year-end financing terms (50%-of-lowest-bids conversion, registration penalties) and contingent liabilities (Plotkin, HT, liquidated damages).",
+    "concealment": "Brief language, a delay in filing the 8-K on Deloitte until Dec 2001, and the lack of a reportable-events discussion.",
+    "if_true": "The Deloitte resignation letter, the SEC or the audit committee identify unreported disagreements or control issues. Liquidated damages are not accrued or not disclosed in full. Later filings show liabilities that existed at 30 June 2001 and were not recorded.",
+    "if_false": "The Deloitte letter states no disagreements and gives a benign reason (fees, client risk). The accruals are recorded and match the contract terms. Independent sources: Deloitte's letter to the SEC (Exhibit 16), the 8-K/A of 7 Dec 2001, FY2002 filings."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "Equity instruments and related-party financing (warrants, beneficial conversion, repriced warrants, consultant stock, chairman's fund notes)",
+    "how": "Management could misstate the fair value of warrants and conversion features, misclassify the repricing charge, or fail to record the interest and discount on the convertible notes and debentures. The related-party terms may not be on market terms. Net loss was smaller than operating loss in FY2001 even with a $687K repricing charge and new debt, which suggests that financing costs may be missing or offset.",
+    "concealment": "Complex terms, a small finance staff, and the grouping of charges in G&A or equity. The chairman's fund is described as a significant shareholder.",
+    "if_true": "Debt (carrying value $1.24M) is below face value without a disclosed discount. Beneficial conversion charges are missing. Later restatements add non-cash interest. The proxy shows fees or terms for insiders that are not in the financial statement notes.",
+    "if_false": "The notes show a discount, accretion and BCF calculation that reconcile to the face value, and non-operating items explain the smaller net loss (interest income on early-year cash). Independent sources: the 8-Ks and 10-Qs for the notes, the Form 4/13D filings, the securities purchase agreements."
+   },
+   {
+    "id": "H5",
+    "area": "estimates",
+    "account": "Impairment, accruals and liabilities (warranty, severance, liquidated damages, returns, receivables)",
+    "how": "Management could time or size the $1.18M impairment and the other estimates to manage loss presentation, leave out a warranty accrual despite 1–2-year warranties, and understate returns, price-protection and severance liabilities and accounts payable that have been stretched.",
+    "concealment": "Losses grouped into G&A. Liabilities placed in accrued expenses without detail. Heavy reliance on judgement during a period of auditor turnover.",
+    "if_true": "Post-year-end events (the layoffs, returns of units) show liabilities that had existed before 30 June. Later quarters reverse or add large charges. A warranty claim appears. The notes give no warranty reserve despite stated terms.",
+    "if_false": "The accruals are in line with the contracts and later actual costs. Returned units carry no claims. Independent sources: FY2002 10-Qs, subsequent disbursements, and vendor and landlord confirmations."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Accounts receivable, notes and the discontinued-operations sale (HT Communications, Sabratek, LYNUX)",
+    "how": "Receivables and notes from distressed counterparties could be kept at too high a value, or discontinued-operation gains and losses could be moved between periods. The allowance is 99% of the small AR, which suggests the AR is already written down, so the greater risk is in the classification between continuing and discontinued results and in the reversal of the HT deferred gain and note.",
+    "concealment": "The restatement of prior years to show discontinued operations, and unit differences in the tables.",
+    "if_true": "The HT gain or note was recognised too early and later reversed, or amounts are classified differently between years. Prior-year figures change without explanation.",
+    "if_false": "The reversals are recorded in the right period, and the totals reconcile as the restatement tables show. Independent sources: the HT sale agreement (8-K March 2000) and court filings."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

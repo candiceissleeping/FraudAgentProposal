@@ -1,0 +1,170 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.142129,
+   "duration_ms": 31793,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_w_0j8_rf; grep -n -i -E \"not effective|accounting expertise|verbal|tier 3|long-term contract|present competitive position|substantially more assets\" FY2012.txt | head -30",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 53716,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Going-concern doubt and a continuing need for outside financing; a sole related-party funder",
+    "file": "FY2012.txt",
+    "quote": "The Company has secured a $2 million verbal loan commitment to finance business operations for a 12 month period from Newmark Investment Limited, our principal stockholder"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Pressure to show progress and asset value to support fund-raising and a planned listing (AIM or GEM). The business is weak: no revenue and no competitive position.",
+    "file": "FY2012.txt",
+    "quote": "Our present competitive position is this industry is nil"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "The Lund suit claims $750K, tied to the acquisition. No accrual was recorded, so this creates pressure to minimise the liability.",
+    "file": "FY2012.txt (external/8k/ 2012-12-31 8-K)",
+    "quote": "Roger P. Lund v. the Company ... claims $750,000 plus punitive damages (as summarised in my notes of the FY2012 legal proceedings; not re-quoted)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex, non-routine reverse acquisition. Shares were valued at an unsupported Level 3 price of $0.05 while the stock traded near $0.18-0.20. Note 9 and Note 12 conflict.",
+    "file": "FY2012.txt",
+    "quote": "Common stock was valued at $.05 per share which approximates its fair value based on a tier 3 valuation. A tier 1 valuation was not possible due to the lack of a liquid market"
+   },
+   {
+    "group": "opportunity",
+    "factor": "An unexplained asset ($318,246 'long-term contract') that makes up a large share of total assets",
+    "file": "FY2012.txt",
+    "quote": "Long-term contract | 318,246 | - | -"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party funding on verbal terms, with a conversion feature at a 50% discount. The balance-sheet debt ($1.0M) differs from the amounts cited in the text ($1.7M-$1.75M).",
+    "file": "FY2012.txt",
+    "quote": "the total loan or part of the loan can be converted ... at a 50% discount of the volume weighted average price ... As of December 31, 2012, the Company has accrued interest of $3,123 on advances of $1,000,000."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak internal control: material weaknesses, no accounting expertise for the reverse merger, weak closing process, no segregation of duties",
+    "file": "FY2012.txt",
+    "quote": "We did not have in-house accounting expertise to properly account for the “reverse” merger acquisition of Carbon Strategic, which was organized in Singapore."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak governance: two directors, no audit committee or independent directors, and one person serving as CEO, President, Secretary and Treasurer who signs as CFO. A controlling holder with about 92% of the shares.",
+    "file": "FY2012.txt",
+    "quote": "our management, with the participation of the President and Secretary/Treasurer, concluded that, as of December 31, 2012, our internal controls over financial reporting were not effective"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Turnover and change of control. The CEO changed in Oct 2012, the auditor was dismissed in Feb 2013, and a new auditor handled a complex combination.",
+    "file": "external/8k/2013-02-26_0001010412-13-000043.txt",
+    "quote": "Item 4.01: dismissal of Mantyla McReynolds, engagement of Anderson Bradshaw (8-K, 26 Feb 2013)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant related-party payments to the former CEO, who remains a director and was later named VP: $150,000 cash plus 3,000,000 shares, and consulting fees",
+    "file": "external/form4.csv; FY2012.txt",
+    "quote": "Form 4 2012-10-10: Meriwether received 3,000,000 shares at $0.20; paid $150,000 to end his employment agreement (per FY2012 notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Repeated late filings and a history of SEC comments and a restatement. NT 10-K was filed for FY2007-FY2012, and Q1/Q2 2008 10-Qs were restated.",
+    "file": "external/events.md; external/nt/",
+    "quote": "NT 10-K 2013-03-29 (FY2012); Item 4.02 non-reliance 2008-11-14, $54,948"
+   },
+   {
+    "group": "attitude",
+    "factor": "SEC staff comments on revenue recognition and sale-leaseback gain (2008), the shell-company status (Oct 2012) and the REDD and fraud-risk disclosures (Jan 2013). There is no response on file for the Jan 2013 letter.",
+    "file": "external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt",
+    "quote": "Staff comments on 8-K/A No. 3 (REDD mechanism, fraud types, funding of equipment purchases, 'readied for manufacturing' claims)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider selling and late Section 16 filings. Meriwether sold 140,000 shares at $0.20 in Jan 2013, and his Forms 4 and Newmark's Form 3 were late.",
+    "file": "external/form4.csv",
+    "quote": "2013-01-09 Form 4 (filed 2013-01-10): Meriwether sold 140,000 shares at $0.20"
+   },
+   {
+    "group": "attitude",
+    "factor": "Promotional claims and inconsistent, sloppy disclosure (a certification by the wrong officer, wrong dates)",
+    "file": "FY2012.txt",
+    "quote": "We have engaged an in-house certified public accountant to address these weaknesses."
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Reverse acquisition accounting: patents ($500,636), shell consideration ($143,478), deferred tax liability and tax benefit",
+    "how": "Management applied the acquisition method to a reverse acquisition. It valued the shell's shares at $0.05 against a market price of about $0.20 and booked patents at about $500K with a one-year life and a $170,749 deferred tax liability. This could inflate assets and equity, or hide an expense, and a tax benefit of $42.7K reduces the loss. Under reverse-acquisition accounting no intangibles should arise.",
+    "concealment": "Cites a 'tier 3' valuation and an immateriality argument, and presents the Note 9 and Note 12 accounting as alternatives. A new auditor and no accounting expertise make it hard to challenge.",
+    "if_true": "A restatement or auditor comment follows. The patents and the deferred tax liability are reversed, and the 8-K/A financial statements (pro forma) differ from the 10-K. Deferred tax liability is $170,749 in the note and $128,062 on the balance sheet. The SEC staff queries the valuation.",
+    "if_false": "Support such as an independent appraisal is given, the notes agree, and the Note 12 wording turns out to be an editing error with no effect on the balance sheet. An independent source: SEC correspondence after Apr 2013 and the later 10-K/A."
+   },
+   {
+    "id": "H2",
+    "area": "unusual_transactions",
+    "account": "Payments to the former CEO and the $318,246 'long-term contract' asset; shares issued for services",
+    "how": "The $150,000 termination payment, 3,000,000 shares and consulting fees to Meriwether were capitalised as a long-term contract rather than expensed. The shares were valued at $0.05 against a price of $0.20, or $600,000. The cost of the deal is understated and assets are overstated.",
+    "concealment": "Describes the item as a prepaid contract, offset against 'contributed capital'. The cash flow statement carries the item as an operating change.",
+    "if_true": "The Form 4 value ($0.20 x 3M = $600K) differs from the amount expensed. Operating cash flow ($-932K) is worse than the net loss, which is consistent with a prepaid or capitalised outflow. The contract has no clear term.",
+    "if_false": "A written contract exists, with a service period that covers the asset, and the expense follows the market price of the shares. Independent sources: the 8-K of Oct 2012, Form 4s and the consulting agreement exhibit."
+   },
+   {
+    "id": "H3",
+    "area": "unusual_transactions",
+    "account": "Newmark related-party funding: debt vs. contributed capital, accrued interest, conversion feature",
+    "how": "Newmark funding was split between debt ($1.0M) and 'contributed capital' ($855,772) without a written agreement. The discounted conversion feature was not analysed (beneficial conversion or derivative). Interest ($3,123) looks low. The text figure ($1.7M-$1.75M) differs from the balance sheet.",
+    "concealment": "Verbal terms, so there is no document to test. The advances are described with different totals in different parts of the filing.",
+    "if_true": "Interest does not agree with the draw dates (roughly $10K expected on $1.0M for two months). The debt is later reclassified or restated. Text and balance sheet differ without a reconciling note.",
+    "if_false": "The draw dates explain the interest and the $1.7M reflects post-year-end draws. Equity contributions are separately documented. An independent source: bank records and Newmark's confirmation."
+   },
+   {
+    "id": "H4",
+    "area": "estimates",
+    "account": "Equipment $758,785 repurchased from Planar and not in service; impairment",
+    "how": "Equipment sold to Planar in 2008 (with a gain of about $248K) was bought back for $750,000 and carried at cost with no impairment test, although there is no revenue. The repurchase could also channel Newmark money to a counterparty on terms that do not reflect fair value.",
+    "concealment": "Describes the equipment as 'not yet placed in service', which postpones depreciation and impairment. The funding source is explained only after SEC comments.",
+    "if_true": "Planar has a link to the company or insiders. The price exceeds the 2008 sale proceeds without a valuation. The equipment is not in use in 2013. An impairment follows.",
+    "if_false": "An independent valuation supports the price, and the equipment is placed in service in the 2013 programme. Independent sources: the 8-Ks of Nov and Dec 2012, the Planar documents and later impairment tests."
+   },
+   {
+    "id": "H5",
+    "area": "disclosure",
+    "account": "Disclosures on contingencies, the REDD portfolio, internal control and going concern",
+    "how": "The Lund claim ($750K plus 3,000,000 shares) is not accrued. The 22 PNG and 8 Indonesian REDD projects are described with large hectare figures, while credit ownership and awards are not established. Statements such as 'no changes in internal control' conflict with the remediation described. Stage 5 of 9 may be overstated.",
+    "concealment": "Uses promotional wording and says the outcome cannot be predicted. Amends the 8-K several times (three 8-K/As).",
+    "if_true": "The suit is settled or lost. SEC staff comments are not resolved, or a later amendment cuts the claims. Appraisals are not supplied.",
+    "if_false": "Counsel supports 'remote' or 'not estimable', the appraisal is given and the later 10-K/A makes no change. Independent sources: court docket (Salt Lake County 120908658) and SEC correspondence."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Presentation across the change in reporting entity and period (transition report); comparative figures and the previous gain reclassification",
+    "how": "The recast Carbon Strategic history is shown as the registrant's, with incomparable periods (six months vs. years to June). Quarterly and annual figures mix bases, so costs such as the $600K Q4 loss could be moved between periods or entities. Earlier, the $248K 2008 gain was silently moved into operating expenses.",
+    "concealment": "Gives the transition period without a clear reconciliation of the shell's own results, which the SEC staff had said required Form 10-type information.",
+    "if_true": "Opening balances and the shell's cash or liabilities do not reconcile. Operating expenses ($699,594) cannot be traced to named agreements and staff (one employee and five consultants).",
+    "if_false": "A reconciliation shows each item traceable to agreements, with unusual items small. Independent sources: the Carbon Strategic audited statements in the 8-K/A and the June 2012 10-K."
+   }
+  ],
+  "revenue_rebuttal": "There is no revenue in FY2012 (six months to Dec 2012 and the years to June 2012 and June 2011 were all $0). The company has no customers, no receivables and no deferred revenue. The planned licence royalties and 20% REDD credit fees have not started because no credits have been awarded. Management has no incentive or bonus tied to results, and it reports a net loss. A revenue misstatement is therefore implausible. The risk lies in asset valuation, expense capture, related-party items and disclosure. The Beneish and F-score tests are not computable."
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1642485,
+   "duration_ms": 27161,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "retail|net realizable|obsolescence|excess and obsolete",
+     "/tmp/audit_v4_jail_d94o35xb/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_d94o35xb/external; ls 10q | tail -5; grep -il \"inventor\" 8k/* | head; cat events.md | tail -15",
+     ""
+    ],
+    [
+     "Grep",
+     "inventor",
+     "/tmp/audit_v4_jail_d94o35xb/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "inventor|reserve",
+     "/tmp/audit_v4_jail_d94o35xb/external/10q/2001-05-15_2001-03-31.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_d94o35xb/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_d94o35xb/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "inventor|reserve",
+     "/tmp/audit_v4_jail_d94o35xb/external/10q/2001-05-15_2001-03-31.txt"
+    ],
+    [
+     "Grep",
+     "cost of (sales|revenue|goods)",
+     "/tmp/audit_v4_jail_d94o35xb/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56052,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2001 MD&A liquidity section (FY2001.txt lines 1368-1391) on the inventory build, the '$4-7M at retail' claim and the reserve of about $1.0M.",
+   "Read the FY2001 inventory note 5 (FY2001.txt ~line 2358): finished goods $1.05M, WIP $0.32M, raw materials $1.50M, total net $2.88M, against $0.25M a year earlier.",
+   "Checked the FY2001 inventory policy (FY2001.txt ~line 2094): lower of cost or market, 'net realizable value'. The note gives no aging, turnover, purchase-commitment or reserve roll-forward data.",
+   "Read the FY2001 risk factor on inventory levels (FY2001.txt ~lines 927-935). It warns of write-offs of slow-moving or obsolete product, but gives no quantification.",
+   "Read the Q1 FY2001 10-Q inventory note (external/10q/2001-05-15_2001-03-31.txt, which covers the March 2001 quarter). It shows inventory of $3.34M, including about $388K shipped and billed but not recorded as revenue and about $186K of evaluation units.",
+   "Compared the inventory path (computed quarterly figures in the notes) and cost of revenue. Cost of revenue was $1,345K against revenue of $63K, so some write-down is probably in cost of sales. Q4 inventory fell $465K, from $3,342K to $2,877K.",
+   "Searched the external files for an SEC comment letter, an inventory-related 8-K and Form 4 trades. None exist: letters.csv is empty, the 8-Ks do not mention the inventory reserve, and there are no insider trades. The file set has no FY2002 filings, so no later realisation or write-down can be observed."
+  ],
+  "anomalies": [
+   {
+    "item": "Inventory rose from $0.25M to $2.88M net while revenue was $63K, with a reserve of only about $1.0M (about 26% of gross of about $3.9M). The reserve supports a carrying value equal to about 46 years of FY01 sales.",
+    "explained": "no",
+    "why": "The only support is management's own statement that components were bought for 'forecasted business opportunities'. There is no independent evidence such as orders, auditor comment or later sales, and the going-concern doubt and the cut from 77 to 6 staff point to a weak outlook for realisation. This is a retrospective-review gap: net realisable value cannot be tested."
+   },
+   {
+    "item": "MD&A values inventory 'at retail' at $4-7M instead of at net realizable value.",
+    "explained": "no",
+    "why": "This is a management assertion with no turnover or aging data. A retail value is not the accounting measure under lower of cost or market. It is also inconsistent with a one-year sales cycle and a 'little to no' history of sales."
+   },
+   {
+    "item": "Q4 inventory fell $465K and Q4 cost of sales may contain write-downs, so the reserve movement is not visible.",
+    "explained": "partly",
+    "why": "The decline from $3.34M to $2.88M is consistent with a Q4 write-down or with shipments to customers. The notes give neither a reserve roll-forward nor a breakdown of cost of sales, so the Q4 reserve charge cannot be isolated. Revenue was only $11K in Q4, so shipments cannot explain much."
+   },
+   {
+    "item": "Inventory included about $388K billed but unrecognised shipments and $186K of evaluation units at March 2001, and the Q2 reseller and LYNUX returns came back later.",
+    "explained": "partly",
+    "why": "The auditor KPMG's resignation after the revenue-recognition dispute shows that the unrecognised shipments were held out of revenue and kept in inventory. That is conservative for revenue. It also shows that units placed with customers came back, which supports a lower realisable value for the stock."
+   },
+   {
+    "item": "Third auditor in 12 months. Deloitte resigned without a report and gave no reason. Lazar Levine & Felix signed the FY2001 opinion with a going-concern paragraph.",
+    "explained": "no",
+    "why": "The reason for the Deloitte resignation is not disclosed, and its work on the inventory reserve is unknown. The new auditor accepted the carrying value, but with a going-concern paragraph. That is not specific evidence on the inventory estimate."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: 'inventory at retail is valued at $4,000,000 to $7,000,000'; about 400 board units and 210 chassis bought; 'net of inventory reserves of approximately $1.0M'; economy and sales cycle make requirements hard to estimate."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 5: finished goods 1,054,557; WIP 322,797; raw materials 1,499,152; total net 2,876,506 (FY00: 249,876). Risk factor on possible write-offs of slow-moving or obsolete product."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Income statement: cost of revenue 1,344,506 on revenue about 62.7K; gross loss (1,281,808). It ties to the balance sheet and cash-flow inventory change (2,626,630), so the figures reconcile across statements."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Lazar Levine & Felix unqualified opinion dated 2 Nov 2001 with a going-concern paragraph. The predecessor KPMG report covers FY2000. No inventory-specific comment."
+   },
+   {
+    "file": "external/10q/2001-05-15_2001-03-31.txt",
+    "kind": "management",
+    "detail": "Inventory $3,341,679 at 3/31/01; about $388K shipped and billed but not recorded as revenue; about $186K evaluation units."
+   },
+   {
+    "file": "external/8k/2000-11-28_0000930661-00-003071.txt",
+    "kind": "independent",
+    "detail": "KPMG resigned after the revenue-recognition disagreement on 35 servers and 840 licences. This relates to unrecognised shipments, not to the reserve."
+   },
+   {
+    "file": "external/letters.csv",
+    "kind": "independent",
+    "detail": "No SEC staff comment letters, so no regulator questioned the estimate."
+   }
+  ],
+  "innocent_explanation": "A small company with a new product, a long lead time for unique components and a real expectation of orders, which bought stock ahead of demand. The weak economy and the telecom downturn then slowed sales. Management reserved about $1.0M plus a Q4 write-down and disclosed the going-concern doubt, a write-off risk factor and the slow sales cycle. This is optimism and weak estimation, not intent to deceive. The 'retail' wording is poor but is unlikely to have been meant to mislead, since the statements show a $1.28M gross loss."
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17783,
+   "duration_ms": 80015,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 38646,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs. revenue: AR tiny and falling with revenue, concentrated, DSO of 60-90+ days, no AR growth against collapsing revenue",
+    "observed": "AR fell from 1,880 (FY97) to 321, 284, then 6.4 (FY00) and 2.0 (FY01), so it is near zero and falls with revenue (FY01 AR growth -68%). DSO is only 7 days (FY00) and 12 days (FY01), well below the 60-90+ days expected given the 30-60 day trials and reseller terms. DSRI is 1.60, but on a tiny base. Quarterly AR spiked to 682 in 2001Q1 on revenue of 6, then fell to 103 in Q2 and 16 in Q3.",
+    "consistent": false
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: CFO negative every year and close to the loss; FY2001 about -12 to -15M; gap explained by non-cash items and payables",
+    "observed": "CFO is negative every year: -4.3M, -7.5M, -6.4M, -7.9M, -14.6M. FY01 CFO of -14.6M against a net loss of -15.9M is inside the expected range. CFO is better than net income by only 1.4M, which fits the 1.18M impairment, the 0.69M warrant repricing, stock compensation and the payables increase, partly offset by the inventory build. Accruals/assets is -0.375 and TATA is -0.375, so there is no sign of earnings running ahead of cash. Quarterly sums tie to the annual figures.",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory: small FY97-FY00, jumping to about 2.9M net in FY01; turns near zero; reserve about 25% of gross; negative margin once write-downs are included",
+    "observed": "Inventory was 1,057, 543, 218 and 250, then 2,877 in FY01 (+1,051%). Days inventory is 781 (FY00: 120). Quarterly inventory rose 84 (00Q3), 250 (00Q4), 894, 2,313 and 3,342 (01Q3), then fell to 2,877 in Q4. FY01 cost of sales of 1,345 is 21 times revenue. This matches the expectation, and the size of the build and the implied turnover (roughly 46 years of FY01 sales) show a very large valuation exposure.",
+    "consistent": true
+   },
+   {
+    "expectation": "Deferred revenue and returns liabilities: small, with spikes on conditional shipments and reversals on returns; no warranty accrual",
+    "observed": "Deferred revenue is 'n/a' in every year, so the extraction does not provide it. The profile says LYNUX and the reseller deals were reversed into deferred revenue or unrecorded, and the 2001Q1 AR of 682 and the 2001Q2 drop to 103 fit that. The figures cannot confirm the size of deferred revenue, the returns reserve or the absence of a warranty accrual.",
+    "consistent": false
+   },
+   {
+    "expectation": "Gross margin: low or negative and volatile in FY00-FY01; modest positive in FY98-FY99; no margins above 40-50%",
+    "observed": "As first published, gross margin was 26%, 18% and 9% (FY97-FY99). It is -141% in FY00 (cost 762 on revenue 316) and -2,000% in FY01 (cost 1,345 on revenue 63). No margin is unusually high. The FY00 and FY01 figures are on a continuing-operations basis, while FY97-FY99 are pre-restatement.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin and expenses: operating loss many times revenue, about -15M in FY01, expenses flat or rising, net loss near operating loss plus financing charges",
+    "observed": "Operating loss was -6.5M, -9.2M, -8.7M, -9.5M and -16.2M, and operating margin in FY01 is -25,900%. Expenses of R&D 5.0M, S&M 4.8M and G&A 5.2M plus cost of sales 1.3M reconcile to the operating loss. The quarterly net loss rises each quarter of FY01 (3.2M, 3.9M, 4.4M, 4.4M), consistent with peak costs before the July 2001 cuts. However, FY01 net loss (-15.9M) is smaller than operating loss (-16.2M) despite a 0.69M warrant repricing charge and new debt.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts: small absolute amount, high percentage of gross AR (30-100%) at 6/30/01",
+    "observed": "FY01 allowance is 2.0 against AR of 2.026, a ratio of 0.987, which is consistent. Earlier ratios were 8%, 48%, 4% and 8%. The FY99 allowance fell from 154 to 11 while AR fell only from 321 to 284.",
+    "consistent": true
+   },
+   {
+    "expectation": "Liquidity, financing and equity: cash up after placements then down to near zero; negative working capital and equity at 6/30/01; growing debt-like liabilities",
+    "observed": "Total assets rose to 13.2M in FY00 after the placements, then fell 72% to 3.6M. Equity went from 11.7M to -0.56M, matching the expected figure, and debt went from 0 to 1.24M. The equity roll-forward (11.7M - 15.9M + about 3.6M of issuance, BCF and compensation items) is plausible given the 2.0M placement and the warrant and note features. Carrying debt of 1.24M is below the face amounts of the notes and debentures described (about 1.85M), which suggests discounts or debentures issued after year-end.",
+    "consistent": true
+   },
+   {
+    "expectation": "Accounts payable and accruals: AP rising as cash runs out; accruals for penalties and severance increasing",
+    "observed": "The extracted figures do not list AP or accruals directly. They are indirectly consistent: Q4 FY01 CFO improved to -1.9M from -3.6M while the quarterly net loss rose to -4.4M, which implies payables stretching and non-cash charges as cash fell to 9K. Total liabilities explain the swing in equity.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Revenue collapse and quarterly lumpiness",
+    "years": "FY98-FY01; quarters 2000Q1-2001Q4",
+    "observed": "Revenue fell 77%, 37%, 89% and 80% in successive years (as published, 19.8M to 0.06M). FY01 quarters were 6, 0, 46 and 11, and Q3 alone is 73% of the year. The FY00 'Q4' computed figure is -345 because Q1-Q3 were pre-reclassification 10-Q numbers (661) and the annual figure is continuing operations only (316). The Q4 shares of net income are identical (0.276) in both years by coincidence.",
+    "why_unexpected": "A collapse was expected, but the scale, the gap against a roughly 15M cost base, and the concentration (three customers at 85%) make revenue a small, fragile figure. The negative FY00 Q4 revenue is a comparability artifact, not a real quarter.",
+    "size": "large"
+   },
+   {
+    "item": "Inventory build against collapsing sales",
+    "years": "FY00 Q4, FY01",
+    "observed": "Inventory rose from 84 (00Q3) to 250 (00Q4) to 894, 2,313 and 3,342 in the first three quarters of FY01. It ended at 2,877 net (781 days), after a fall of 465 in Q4. Revenue for the year was 63. Accounts payable rose at the same time. MD&A claims a 'retail' value of 4-7M.",
+    "why_unexpected": "Purchases ran far ahead of demonstrated sales while the KPMG revenue dispute, beta-to-reseller returns and a going-concern warning were all in view. Net realisable value of about 79% of total assets rests on the reserve (about 1.0M) and on management's judgement, with a disclosed value claim that turnover does not support.",
+    "size": "large"
+   },
+   {
+    "item": "Receivable gross-up in 2001Q1 and reversal in Q2",
+    "years": "FY01 Q1-Q2",
+    "observed": "AR was 682 at 2001Q1 against revenue of 6, then fell to 103 in Q2 (revenue 0), then 16 in Q3 and 2 at year-end.",
+    "why_unexpected": "Shipments under beta or conditional terms (about 701K, plus the 365K LYNUX deal and the 625K reseller shipment) were invoiced or recorded before acceptance and later reversed. This is the pattern behind the auditor disagreement. The extract shows no deferred revenue, so the offsetting entries cannot be verified.",
+    "size": "moderate"
+   },
+   {
+    "item": "Deferred revenue and returns/warranty liabilities not available",
+    "years": "All",
+    "observed": "Deferred revenue is 'n/a' for all five years.",
+    "why_unexpected": "The profile says licence, service and evaluation revenue is deferred, and the LYNUX deal was reversed into deferred revenue. A missing line means one of the main revenue-recognition safeguards cannot be tested. The absence of a warranty accrual despite 1-2 year warranties also cannot be seen.",
+    "size": "moderate"
+   },
+   {
+    "item": "Restatement of prior-year margins and operating results",
+    "years": "FY98-FY99 (restated in FY00 10-K)",
+    "observed": "FY99 revenue was restated from 2,835 to 836, and gross profit from +257 to -697. FY98 gross profit went from +830 to -458. FY99 operating loss moved from -8.68M to -9.30M, and net loss was unchanged. The FY98 and FY99 CFO restatements (-7.54M to -9.61M and -6.35M to -6.99M) reconcile to separately shown discontinued-operations cash flows (2.07M and 0.64M).",
+    "why_unexpected": "The reclassification is explained and the arithmetic ties. It shows that the continuing business (modems, Be There!) had negative gross margin before FY00, and that the profitable multiplexer line subsidised it. Continuing operating cash burn was higher than first reported, and the program's FY97-FY99 trend table mixes published and restated bases.",
+    "size": "moderate"
+   },
+   {
+    "item": "Net loss smaller than operating loss in FY01",
+    "years": "FY01",
+    "observed": "Operating loss is -16,246 and net loss is -15,933, so there is about 0.3M of net non-operating income.",
+    "why_unexpected": "A 0.69M warrant repricing charge, 10% notes, 6% debentures and liquidated damages were all in FY01. The expectation was net loss at or above operating loss. Interest income on the early-year cash, or an accounting treatment of the repricing outside the loss, could explain it, but the income statement line items are not shown.",
+    "size": "small"
+   },
+   {
+    "item": "Very low DSO",
+    "years": "FY00, FY01",
+    "observed": "DSO is 7 days and 12 days.",
+    "why_unexpected": "Trials of 30-60 days, reseller terms and a stated one-year sales cycle point to long collection periods. Low DSO on small amounts probably reflects prepayment, write-offs, or the non-recognition of conditional shipments rather than fast collection.",
+    "size": "small"
+   },
+   {
+    "item": "Allowance movements",
+    "years": "FY98-FY99, FY00",
+    "observed": "The allowance was 156 and 154 in FY97-FY98 (48% of FY98 AR), then 11 in FY99 and 0.5 in FY00. FY99 AR was 284, so the allowance ratio dropped to 4% while the customer base was already concentrated (Sabratek 15%-50% of revenue). The FY99 allowance of 11,000 was restated as 11,500 without explanation.",
+    "why_unexpected": "A release or write-off of about 143K, with Sabratek still outstanding before its bankruptcy, was not expected. It could be a normal write-off of old balances.",
+    "size": "small"
+   },
+   {
+    "item": "Q4 FY01 loss versus cash flow",
+    "years": "FY01 Q4",
+    "observed": "Q4 net loss was -4,395 (the largest quarter) while CFO was -1,928, a gap of about 2.5M. Inventory fell 465 in the quarter and the year-end cash balance was 9.",
+    "why_unexpected": "Part of the gap is probably the 1.18M impairment, inventory write-downs and stretched payables. The quarter is where year-end estimates (impairment, inventory reserve, liquidated damages, going concern) are concentrated, so it deserves attention, though no clear Q4 revenue spike exists (Q4 revenue 11, 17% of the year).",
+    "size": "moderate"
+   },
+   {
+    "item": "Fraud-model scores",
+    "years": "FY01",
+    "observed": "F-score is 4.35 (above the 1.85 threshold), driven by soft assets (0.812, mainly inventory), ch_inv (0.312) and the equity/debt issuance flag. M-score is -9.15, far below the -1.78 threshold, driven by LVGI 10.4 and SGAI 8.76 (both from revenue collapse). DSRI is 1.60 and AQI is 1.52. The Benford MAD of 0.0096 is acceptable.",
+    "why_unexpected": "The two models point in opposite directions. Both are distorted by a collapsing revenue base and the financing structure, so neither is reliable here. TATA of -0.375 shows no accrual-driven earnings inflation, so the F-score is mostly financing and inventory exposure rather than evidence of earnings management.",
+    "size": "small"
+   },
+   {
+    "item": "Debt carrying value and data comparability",
+    "years": "FY01 (and FY99-FY01 tables)",
+    "observed": "Total debt of 1,244 compares with about 1.85M of face value for the 700K notes and the debenture tranches described. Some FY00-FY01 figures appear in different units (AR 6.401, allowance 0.500), and FY2000 accrued expenses were re-presented as 960,346 against 960,386 first published (apparent typo).",
+    "why_unexpected": "The gap suggests discounts, beneficial conversion or post-year-end issuance, none of which can be checked in the figures. The unit and base differences make year-on-year growth rates (for example AR growth -97.7% in FY00) unreliable.",
+    "size": "small"
+   }
+  ]
+ }
+}

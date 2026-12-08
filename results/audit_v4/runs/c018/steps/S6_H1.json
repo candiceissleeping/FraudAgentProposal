@@ -1,0 +1,112 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1671505,
+   "duration_ms": 27327,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "tier 3|deferred tax liabilit|500,636|143,478|170,749|128,062|historical carrying|reverse acqui",
+     "/tmp/audit_v4_jail_cwyle7ib/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "patent|purchase price|acquisition method|fair value|tier",
+     "/tmp/audit_v4_jail_cwyle7ib/external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_cwyle7ib/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_cwyle7ib; ls external/letters external/amend 2>/dev/null; grep -n -i \"tier\\|restat\\|non-reliance\" external/events.md | tail -15",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_cwyle7ib; sed -n 830,860p FY2012.txt; sed -n 1000,1010p FY2012.txt | cut -c1-900; grep -n -i \"amortiz\" FY2012.txt | head -20; python3 -c \"print(500636/121964*6, 170749-42687, 500636*.35)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 52710,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2012 Note 9 (business combination) and Note 12 (reverse acquisition, historical carrying amounts) and found they conflict. Note 9 uses the acquisition method with $143,478 consideration, $500,636 of patents and no goodwill. Note 12 says assets are at historical amounts with 'no goodwill or other intangible assets recorded' (FY2012.txt).",
+   "Tied the balance sheet and tax notes to Note 9. Intangibles net $378,672 equal $500,636 less $121,964 of amortization. The deferred tax liability of $128,062 equals $170,749 less the $42,687 tax benefit. The $42,687 benefit equals 35% of the $121,964 amortization. So the $170,749 versus $128,062 gap is explained arithmetically (FY2012.txt).",
+   "Compared the $0.05 'tier 3' share value in Note 9 and Note 4 with the market price. Note 6 says the stock trades at about $0.20, and Meriwether's Form 4 shows 3,000,000 shares at $0.20 (external/form4.csv). Meriwether's shares were expensed at $0.05, giving $150,000 against a $600,000 market value.",
+   "Checked the amortization and one-year life. The $500,636 of patents is amortized over about 12 months. The charge of $121,964 for the period is about 3 months, with no stated impairment or appraisal support (FY2012.txt, Note 1 policy).",
+   "Read the SEC staff letters of 26 Oct 2012 and 25 Jan 2013 for any query on the acquisition valuation, patents or the deferred tax liability. They cover shell status, the REDD mechanism, equipment funding, product claims, competitors and emerging-growth status, and none queries the accounting (external/letters/).",
+   "Checked external/amend/ and the 8-K list for a 10-K/A, restatement or auditor comment on the accounting. None exists up to 24 Apr 2013. The 8-K/As of Nov 2012, Dec 2012 and Apr 2013 show repeated amendment but no stated reason. The auditor change (Mantyla to Anderson Bradshaw, 26 Feb 2013) reports no disagreement (external/events.md, external/8k/2013-02-26).",
+   "Reviewed the control findings. FY2012 Item 9A reports a material weakness: no in-house expertise to account for the reverse merger (FY2012.txt). This is management's own admission."
+  ],
+  "anomalies": [
+   {
+    "item": "Notes 9 and 12 contradict each other. One applies the acquisition method and records $500,636 of patents. The other says historical carrying amounts with no intangibles. Under reverse-acquisition accounting the shell would normally be recorded at its net assets, with no patents arising.",
+    "explained": "no",
+    "why": "Only management's notes address this and nothing independent resolves it. The filing admits an accounting-expertise material weakness. The patents are about 23% of total assets, and the balance sheet follows Note 9."
+   },
+   {
+    "item": "Shell shares valued at $0.05 ('tier 3') while the stock trades at about $0.20 (Note 6, Form 4 at $0.20). Valued at market, consideration would be roughly $574K, not $143K.",
+    "explained": "no",
+    "why": "The $0.05 rests on management's assertion and no appraisal is cited. The market price is independent and contradicts the claim that a tier 1 valuation was impossible, since there is an OTCBB quote. The claim that $500,000 'approximates fair value' looks like a plug: consideration of $143K plus liabilities of $357K gives $500,636."
+   },
+   {
+    "item": "Meriwether's 3,000,000 shares expensed at $0.05 ($150,000), though his Form 4 shows $0.20 (about $600,000). This understates expense by about $450K.",
+    "explained": "no",
+    "why": "Independent Form 4 data conflict with the valuation in the notes. The direction (lower expense and smaller loss) helps reported earnings."
+   },
+   {
+    "item": "Patents with a 1-year life produce a $42,687 tax benefit and $121,964 of amortization. The deferred tax liability of $170,749 versus $128,062 on the balance sheet.",
+    "explained": "partly",
+    "why": "The numbers reconcile internally ($170,749 less $42,687 equals $128,062), so the gap is not a discrepancy. But the deferred tax liability exists only because of the contested patent step-up. In a true reverse acquisition it and the benefit would not arise, and the tax benefit is 6% of the loss."
+   },
+   {
+    "item": "No independent appraisal, SEC comment or auditor emphasis on the valuation, and no later 10-K/A within the file window.",
+    "explained": "no",
+    "why": "The absence of a query is not evidence of correctness. The staff comments in Oct 2012 and Jan 2013 did not reach the accounting. The auditor's report is unqualified except for going concern, and it was issued by a new firm after only a few weeks."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note 9: 'Common stock was valued at $.05 per share which approximates its fair value based on a tier 3 valuation... excess of $636 was not assigned to goodwill'. Patents $500,636, deferred tax liability $170,749, consideration $143,478. Note 12: 'recorded at their historical carrying amounts, with no goodwill or other intangible assets'. Balance sheet: intangibles net $378,672, deferred tax liability $128,062. Tax benefit $42,687. Note 4: 3,000,000 shares at $0.05 = $150,000. Note 6: stock trades at about $0.20."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Oct 2012 Form 4: Meriwether received 3,000,000 shares at $0.20, and sold 140,000 at $0.20 in Jan 2013. The market price is about 4 times the $0.05 used in the acquisition accounting."
+   },
+   {
+    "file": "external/letters/2013-01-25_UPLOAD_0000000000-13-004578.txt",
+    "kind": "independent",
+    "detail": "Eight staff comments on 8-K/A No. 3 (REDD, equipment funding, product claims, competitors, emerging-growth status). None addresses patent valuation, the acquisition accounting or the deferred tax liability."
+   },
+   {
+    "file": "external/8k/2013-02-26_0001010412-13-000043.txt",
+    "kind": "independent",
+    "detail": "Item 4.01: Mantyla McReynolds dismissed 20 Feb 2013 and Anderson Bradshaw engaged. No disagreements or reportable events are disclosed. A new auditor handled the complex business combination."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "8-K/As filed 2012-11-26, 2012-12-31 and 2013-04-18 (repeated amendment of the acquisition financials). No 10-K/A, restatement or enforcement action is listed through 24 Apr 2013."
+   }
+  ],
+  "innocent_explanation": "A small, inexperienced finance team (the filing admits no in-house accounting expertise) probably carried the acquisition-method entries and the pro forma wording into a reverse acquisition by mistake. The patents are the real ORNL-derived technology and the $0.05 value was a rough estimate. The $500,636 figure reflects an effort to balance the shell's roughly $187K of debt assumed and settled against the shares issued. The Note 12 wording is boilerplate from the pro forma. This is an error of competence, not intent, and its size is moderate: the patents are about $500K, the unrecorded share-compensation difference is about $450K, and the tax benefit is $43K. The one-year amortization writes the asset off quickly, which is conservative, not aggressive."
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1613563,
+   "duration_ms": 26005,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "long-term contract|Long-term contract|long term contract",
+     "/tmp/audit_v4_jail_hfeb57t3/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "Meriwether",
+     "/tmp/audit_v4_jail_hfeb57t3/FY2012.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hfeb57t3; grep -n -i -E \"long.term contract|termination|consulting agreement|333,062|contributed capital|3,000,000\" FY2012.txt | cut -c1-700 | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hfeb57t3; sed -n 925,935p FY2012.txt|cut -c1-300; sed -n 1398,1426p FY2012.txt|cut -c1-900; sed -n 1615p FY2012.txt|cut -c600-1500; grep -n -i \"long.term contract\\|prepaid\" FY2012.txt | head; grep -c . external/form4.csv; grep -i \"2012-10\\|2013-01\" external/form4.csv|head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 52288,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2012 balance sheet (FY2012.txt lines 836-841). It shows 'Long-term contract' of $318,246 as a non-current asset, with no note describing it.",
+   "Read the FY2012 cash flow statement (FY2012.txt lines 958-964). 'Changes in long term contract' of (318,246) is an operating item, so it accounts for most of the $272K by which operating cash outflow (-932,185) exceeds the net loss (-660,020).",
+   "Read the FY2012 statement of equity (FY2012.txt lines 925-931). 'Issued stock for separation' is 3,000,000 shares at $150,000 in total ($0.05 per share), with 'Contributed capital' of $855,772 recorded separately.",
+   "Compared that to the Form 4 in external/form4.csv. It shows 3,000,000 shares received on 2012-10-08 at $0.20 ($600,000), and a 140,000-share sale at $0.20 on 2013-01-09.",
+   "Read the pro forma note (FY2012.txt lines 1398-1424) and the Meriwether agreement text (lines 1609-1615). The $150,000 cash plus 3,000,000 shares for termination is 'accounted for as compensation expense'. The 2-year consulting agreement ($500,000 less liabilities, total compensation $333,062) is 'accreted to consulting expense over a two year period'.",
+   "Checked line 1191 of FY2012.txt. It says the 3,000,000 shares to a consultant and shareholder were valued at fair value of $0.05 per share. The market and Form 4 price was $0.20, so the stated fair value is not supported by an independent price.",
+   "Grepped FY2012.txt for any definition of the 'long-term contract', such as a term, counterparty or amortisation policy. The balance sheet and cash flow statement are the only places it appears, apart from the Meriwether consulting description."
+  ],
+  "anomalies": [
+   {
+    "item": "$318,246 'long-term contract' asset with no description, term or amortisation policy. It sits as a non-current asset and its build-up is an operating cash outflow.",
+    "explained": "partly",
+    "why": "The amount is close to 95-96% of Meriwether's $333,062 two-year consulting payment, so it is probably the unexpensed part of that prepaid consulting. That match comes from management's own notes. No independent evidence confirms it, and the asset is not described anywhere in the notes."
+   },
+   {
+    "item": "3,000,000 shares to Meriwether valued at $0.05 ($150,000) when the Form 4 and market price was $0.20 ($600,000). That is a possible $450,000 understatement of expense or equity.",
+    "explained": "no",
+    "why": "The Form 4 (independent) shows $0.20, and the shares were freely valued at the $0.05 'tier 3' figure the company also used for the shell. The only support for $0.05 is management's own assertion."
+   },
+   {
+    "item": "Operating cash outflow (-932K) is worse than net loss (-660K). Most of the gap is the capitalised $318K contract.",
+    "explained": "partly",
+    "why": "The cash flow statement reconciles to the balance sheet: the long-term contract appears as an operating change. This is consistent with an asset capitalised and not expensed, as H2 predicts. The statements are internally consistent, but there is no independent evidence on whether the capitalisation was appropriate."
+   },
+   {
+    "item": "Conflicting accounting for the Meriwether payments across the filing. The pro forma note says the termination is expensed and the consulting accreted over two years. The recast statements show the stock at $150,000 in equity, and the reverse acquisition note is also contradictory.",
+    "explained": "no",
+    "why": "The notes do not show what was expensed in the six-month period. The consulting amortisation looks low for about 2.8 months out of 24 months. About 4.5% of $333K has been amortised, which is about one month. The auditor opinion is the only independent comfort, and it comes from a new auditor appointed in Feb 2013."
+   },
+   {
+    "item": "Source of the $150,000 cash and the $550,000 trust payment. Both were funded by Newmark and booked as 'contributed capital' ($855,772), not as loan.",
+    "explained": "partly",
+    "why": "Pro forma note says the funding was a capital contribution by the controlling shareholder. This is plausible, but it rests only on management's statements. The unwritten loan terms leave the debt/equity split unverified."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Balance sheet: Long-term contract 318,246. Cash flow: Changes in long term contract (318,246); net cash used in operations (932,185). Equity: stock for separation 3,000,000 sh = $150,000; contributed capital 855,772."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note on shares: 3,000,000 shares to a consultant 'at its fair value at $0.05 per share'. Pro forma note: termination 'accounted for as compensation expense'; consulting 'accreted to consulting expense over a two year period'; total consulting compensation $333,062."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "2012-10-10 Form 4: Meriwether acquired 3,000,000 shares at $0.20 on 2012-10-08, so $600,000 at market. Disposals of 600,000 and 400,000 shares. 2013-01-09: sold 140,000 shares at $0.20."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Anderson Bradshaw PLLC unqualified opinion with going-concern paragraph (19 Apr 2013). The auditor was newly engaged in Feb 2013, and the company reported material weaknesses over the reverse merger accounting."
+   }
+  ],
+  "innocent_explanation": "The $318K is most likely the unamortised part of Meriwether's two-year consulting fee, which is a normal prepayment for services still to be received, shown as a non-current asset. The $0.05 per share value probably reflects the company's use of a low 'tier 3' fair value for a thinly traded shell. The company has no accounting expertise and disclosed a material weakness on this reverse acquisition. This points to error and sloppy accounting, not intentional concealment."
+ }
+}
