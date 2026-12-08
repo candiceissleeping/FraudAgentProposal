@@ -3,9 +3,12 @@
 LLM    one model call with the whole 10-K and the earnings press release in the prompt
 AGENT  one model with read and search tools over the same documents split into files, plus a library of
        comment letters the staff sent to other companies before this 10-K was filed
-Neither has internet access. A model judge then matches predictions to the comments actually issued.
+NAME   baseline: one model call that is given only the company's name, industry and 10-K filing date, no documents
+None has internet access. A model judge then matches predictions to the comments actually issued.
 
-Usage: python run_cases.py <data_dir> <run_dir> [workers]
+Usage: python run_cases.py <data_dir> <run_dir> [workers] [methods]
+methods: comma-separated, default LLM,AGENT,NAME. Methods not listed keep the predictions already in
+<run_dir>/<SYMBOL>/result.json; NAME needs only case.json and comments.txt in the case directory.
 """
 import concurrent.futures as cf
 import json
@@ -13,24 +16,36 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analyst_questions"))
+from comments import count_comments  # noqa: E402
 import run_agent as ra  # noqa: E402
 import run_pilot as rp  # noqa: E402
 
 PART_WORDS = 4000
 
-TASK = """You are an experienced reviewer in the SEC Division of Corporation Finance. The staff is reviewing this
+ROLE = """You are an experienced reviewer in the SEC Division of Corporation Finance. The staff is reviewing this
 company's annual report on Form 10-K under its regular review program. Predict the comments the staff will include in
 its first comment letter to the company. Staff letters on annual reports are short: usually one to five comments, each
-about a specific disclosure, asking the company to explain, justify or revise it. Base your predictions on the
+about a specific disclosure, asking the company to explain, justify or revise it."""
+
+TASK = ROLE + """ Base your predictions on the
 materials provided."""
 
-OUTPUT = """Return ONLY a JSON array of at most 10 objects, most likely first, with keys:
+OUTPUT_KEYS = """Return ONLY a JSON array of at most 10 objects, most likely first, with keys:
 "rank", "location" (the section or note of the 10-K the comment addresses), "issue" (a few words),
 "comment" (the comment as the staff would write it, at most 80 words), "basis" (the rule, standard or guidance),
-"evidence" (what in the filing prompts the comment)."""
+"evidence" """
+
+OUTPUT = OUTPUT_KEYS + "(what in the filing prompts the comment)."
 
 SYS_LLM = TASK + "\n\n" + OUTPUT
+
+SYS_NAME = ROLE + """ You have not been given the
+filing or any other document: you know only the company's name, its industry and the date the 10-K was filed. Predict
+from what you know about the company, its industry and the matters the staff has been raising in its reviews.
+
+""" + OUTPUT_KEYS + "(why you expect this comment)."
 
 SYS_AGENT = TASK + """
 
@@ -92,7 +107,7 @@ def build_library(case, case_dir, letters_path, lib):
         x = json.loads(line)
         if x["date"] >= case["tenk_filed"] or re.search(r"completed our review", x["text"], re.I):
             continue
-        ncom = len(re.findall(r"(?m)^\s*(\d{1,2})\.\s+\S", x["text"]))
+        ncom = count_comments(x["text"])
         if ncom == 0:
             continue
         open(os.path.join(lib, "precedents", f"{x['date']}_{x['symbol']}.txt"), "w").write(re.sub(r"\n\s*\n+", "\n", x["text"]))
@@ -106,37 +121,46 @@ def as_list(preds):
             for i, p in enumerate(preds[:10])]
 
 
-def run_case(sym, data_dir, run_dir):
+def run_case(sym, data_dir, run_dir, methods):
     case_dir = os.path.join(data_dir, "cases", sym)
     case = json.load(open(os.path.join(case_dir, "case.json")))
     d = os.path.join(run_dir, sym)
     os.makedirs(d, exist_ok=True)
-    lib = os.path.abspath(os.path.join(run_dir, "_library", sym))
-    n_parts, n_prec = build_library(case, case_dir, os.path.join(data_dir, "letters.jsonl"), lib)
-    head = f"Company: {case['company']} ({sym}), industry: {case['industry']}\nForm 10-K filed {case['tenk_filed']}\n"
-    llm_user = (head + "=== FORM 10-K ===\n" + open(os.path.join(case_dir, "tenk.txt")).read()
-                + "\n=== EARNINGS PRESS RELEASE ===\n" + open(os.path.join(case_dir, "press_release.txt")).read())
-    preds = {"LLM": as_list(rp.call_model(SYS_LLM, llm_user, os.path.join(d, "gen_LLM.json")))}
-    rec = ra.run_agent(SYS_AGENT, head, lib, os.path.join(d, "gen_AGENT.json"))
-    preds["AGENT"] = as_list(rec["parsed"])
+    res_path = os.path.join(d, "result.json")
+    res = json.load(open(res_path)) if os.path.exists(res_path) else {"predictions": {}, "judged": {}}
+    preds, judged = res["predictions"], res["judged"]
     actual = open(os.path.join(case_dir, "comments.txt")).read()
-    judged = {}
+    res.update(case=case, actual=actual)
+    head = f"Company: {case['company']} ({sym}), industry: {case['industry']}\nForm 10-K filed {case['tenk_filed']}\n"
+    if "LLM" in methods:
+        llm_user = (head + "=== FORM 10-K ===\n" + open(os.path.join(case_dir, "tenk.txt")).read()
+                    + "\n=== EARNINGS PRESS RELEASE ===\n" + open(os.path.join(case_dir, "press_release.txt")).read())
+        preds["LLM"] = as_list(rp.call_model(SYS_LLM, llm_user, os.path.join(d, "gen_LLM.json")))
+    if "AGENT" in methods:
+        lib = os.path.abspath(os.path.join(run_dir, "_library", sym))
+        n_parts, n_prec = build_library(case, case_dir, os.path.join(data_dir, "letters.jsonl"), lib)
+        rec = ra.run_agent(SYS_AGENT, head, lib, os.path.join(d, "gen_AGENT.json"))
+        preds["AGENT"] = as_list(rec["parsed"])
+        res.update(library={"tenk_parts": n_parts, "precedent_letters": n_prec}, agent_tool_calls=len(rec["tool_calls"]))
+    if "NAME" in methods:
+        preds["NAME"] = as_list(rp.call_model(SYS_NAME, head, os.path.join(d, "gen_NAME.json")))
     for m, p in preds.items():
-        user = (f"Company: {case['company']}\nThe staff letter contains {case['n_comments']} numbered comments.\n\n"
-                f"ACTUAL COMMENTS\n{actual}\n\nPREDICTED COMMENTS\n"
-                + "".join(f"({q['rank']}) [{q['location']}] {q['comment']}\n" for q in p))
-        judged[m] = rp.call_model(SYS_JUDGE, user, os.path.join(d, f"judge_{m}.json"))
-    json.dump({"case": case, "predictions": preds, "judged": judged, "library": {"tenk_parts": n_parts, "precedent_letters": n_prec},
-               "agent_tool_calls": len(rec["tool_calls"])}, open(os.path.join(d, "result.json"), "w"), indent=1)
+        # Judge a method that was just run, and judge again when the number of actual comments has changed.
+        if m in methods or len(judged.get(m, {}).get("matches", [])) != case["n_comments"]:
+            user = (f"Company: {case['company']}\nThe staff letter contains {case['n_comments']} numbered comments.\n\n"
+                    f"ACTUAL COMMENTS\n{actual}\n\nPREDICTED COMMENTS\n"
+                    + "".join(f"({q['rank']}) [{q['location']}] {q['comment']}\n" for q in p))
+            judged[m] = rp.call_model(SYS_JUDGE, user, os.path.join(d, f"judge_{m}.json"))
+    json.dump(res, open(res_path, "w"), indent=1)
     return sym
 
 
-def main(data_dir, run_dir, workers="3"):
+def main(data_dir, run_dir, workers="3", methods="LLM,AGENT,NAME"):
     rp.EMPTY_CWD = os.path.join(run_dir, "_cwd")
     os.makedirs(rp.EMPTY_CWD, exist_ok=True)
     syms = sorted(os.listdir(os.path.join(data_dir, "cases")))
     with cf.ThreadPoolExecutor(int(workers)) as ex:
-        futs = {ex.submit(run_case, s, data_dir, run_dir): s for s in syms}
+        futs = {ex.submit(run_case, s, data_dir, run_dir, methods.split(",")): s for s in syms}
         for f in cf.as_completed(futs):
             try:
                 print("done", f.result(), flush=True)
