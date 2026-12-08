@@ -279,7 +279,7 @@ LLM 方法的輸入另外經過：名稱、人名、地名、網址遮蔽；年�
 | 偵測率與標籤雜訊 | Dyck, Morse & Zingales (2010, 2024) |
 | LLM 讀財報 | Kim, Muhn & Nikolaev (2024)；Islam et al. (2023) FinanceBench |
 | 前視偏誤 | Glasserman & Lin (2023)；Sarkar & Vafa (2024) |
-| 多 agent 財報分析 | FraudDebate-Agent、AuditAgent（需補完整出處）；Du et al. (2023) |
+| 多 agent 財報分析 | AuditAgent（Bai et al., ICAIF 2025, arXiv 2510.00156）；AuditFraudBench（arXiv 2606.08345）；Du et al. (2023)。原列的 FraudDebate-Agent 查無此文 |
 
 ### 3.7 優點與缺點（含難處）
 **優點**：社會價值高、題目好理解；資料免費可重現；評估協定成熟；記憶污染本身就是能發表的發現
