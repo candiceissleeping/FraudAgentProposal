@@ -1,0 +1,150 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.16531200000000001,
+   "duration_ms": 71768,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 37284,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Trade receivables small relative to revenue (a few days of sales) and not growing faster than revenue; movement tied to Q4 closings",
+    "observed": "AR is small: DSO is 17-26 days, 20 in FY2000. AR growth was +27.2% (1997), -3.3% (1998), -5.6% (1999) and +24.9% (2000), against revenue growth of 6.4%, 20.5%, 15.3% and 9.7%. In 2000, AR rose $10.0M (to $49,959K) while revenue rose 9.7%. DSO went from 17 to 20. 1997 shows the same pattern: AR +27% on revenue +6%.",
+    "consistent": false
+   },
+   {
+    "expectation": "Allowance for doubtful accounts absent or immaterial and stable, with no releases that bolster income",
+    "observed": "No allowance figure was extracted for any year (n/a), so allowance_ratio could not be computed. Nothing in the figures contradicts a nil or immaterial allowance, but the expectation cannot be tested.",
+    "consistent": true
+   },
+   {
+    "expectation": "CFO below net income in growth years because of inventory build; CFO at or above net income only when inventory growth slows; cumulative CFO well below cumulative net income",
+    "observed": "As first published, CFO was 13.5M, 3.4M, 9.4M, -27.6M and 52.5M for 1996-2000. Cumulative CFO is about $51M against cumulative net income of about $144M. The 1999 CFO of -$27.6M follows inventory growth of 33.8% (accruals/assets 0.130). The 2000 CFO of $52.5M exceeds net income of $44.4M when inventory growth slowed to 3.9%. This matches the pattern the business predicts, but see the unexpected items on the Q4 2000 concentration and on restated CFO.",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory rises faster than revenue in 2000 (about +12.6%), turnover stable or slowly falling, spec homes down, reserve small",
+    "observed": "Inventory was +13.5%, +19.3%, +33.8% and +3.9% for 1997-2000, which is below revenue growth of 9.7% in 2000. Inventory days were 186, 200, 201, 236 and 223. The year-end 2000 balance of $449.4M is only 3.9% above 1999, not the 12.6% in the profile. 1996-1999 fits the expectation (inventory faster than revenue). 2000 does not. Spec homes and reserves are not in the figures.",
+    "consistent": false
+   },
+   {
+    "expectation": "No meaningful deferred revenue; customer deposits small and tracking backlog",
+    "observed": "deferred_revenue is n/a for all years. A later filing shows customer deposits of $13.7M (1999) moved into 'Other liabilities' from 'Accrued interest, warranty and other'. The deposit change was reclassified from financing to operating cash flow. Deposits are small relative to revenue, which fits, but the balance-sheet and cash-flow presentation changed.",
+    "consistent": true
+   },
+   {
+    "expectation": "Homebuilding gross margin stable at 18-20%, consolidated about 21%, slight compression in 2000",
+    "observed": "Consolidated gross margin was 18.9%, 19.4%, 20.4%, 21.7% and 21.3%. FY2000 is down 0.4 points, which fits slight compression and a stable 21%. The 1996-1999 rise of 2.8 points is larger than the 'stable' expectation, though the industry was strong.",
+    "consistent": true
+   },
+   {
+    "expectation": "Pre-tax margin about 7.5-8%, net margin up from about 2.4% to about 4.7%, SG&A in line with revenue, no sharp Q4 swings",
+    "observed": "Net margin was 2.2% (1996, after the extraordinary loss), 2.8%, 3.7%, 4.9% and 4.75%. Pre-tax income of $72.6M on $935M is 7.8%. Q4 net margin was 4.4% in both 2000 and 1999, below Q3 (5.0-5.2%) in both years, so the seasonal pattern is similar. Q4 share of revenue was 30.0% against 29.9%, and Q4 share of net income was 28.0% against 27.0%. Operating income and SG&A are n/a, so those could not be tested.",
+    "consistent": true
+   },
+   {
+    "expectation": "Debt tracks inventory: up in 1999, flat to slightly lower in 2000, debt/equity about 0.9",
+    "observed": "Total debt (including the $50M subordinated notes) was $164M, $155M, $212M and $209M for 1997-2000, so 2000 is slightly lower. Excluding the $50M notes this matches the profile's $105M, $162M and $159M. Debt/equity is 0.91 and debt/assets is 0.369 against 0.399. This is consistent. Interest cost and covenant headroom are not in the figures.",
+    "consistent": true
+   },
+   {
+    "expectation": "JV investments of about $19-21M, small JV earnings, no JV debt",
+    "observed": "No JV or related-party figures were extracted in this step, so the expectation can be neither confirmed nor contradicted. The total-assets and inventory movements show nothing contradictory.",
+    "consistent": true
+   },
+   {
+    "expectation": "Financial services revenue moves with closings (about +3% in 2000); a sharp rise above unit growth needs explanation",
+    "observed": "Financial services segment revenue was $9.0M, $10.6M, $14.6M, $17.3M and $19.7M. 2000 growth is +13.7% against deliveries of +3.3%. 1999 growth is +18.4% against deliveries of +8.6%. Revenue grows 4-5 times faster than unit volume in 2000. Pre-tax income and the gain-on-sale split are not in the figures.",
+    "consistent": false
+   },
+   {
+    "expectation": "Effective tax rate about 38-41% with a stable deferred tax asset; a falling rate while income rises would be unexpected",
+    "observed": "The profile gives a rate of 40.6% (1998), 39.5% (1999) and 38.8% (2000). The rate is in range, but it fell in each year while income rose. The tax figures are not in the program table, and the 38.8% rate does reconcile to $72.6M of pre-tax income and $44.4M of net income.",
+    "consistent": false
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Year-end receivables growing much faster than revenue",
+    "years": "FY2000 (also FY1997)",
+    "observed": "AR rose 24.9% ($40.0M to $50.0M) against revenue +9.7%, and DSO went from 17 to 20. AR was up year on year by only 7%, 5% and 10% at Q1-Q3 2000 against 25% at Q4. Q4 AR to Q4 revenue (about 16 days) is above Q3 2000 (about 15.6) and Q4 1999 (about 14.3). 1997 showed a similar divergence: AR +27% on revenue +6%.",
+    "why_unexpected": "Homebuilder revenue is recognized at title transfer and cash is collected at closing, so receivables should be a few days of sales and track revenue. The rise could be funds in transit, JV or other receivables, or a mix change, but the cause is not explained. It could also point to closings recorded near year end that were not yet funded.",
+    "size": "moderate"
+   },
+   {
+    "item": "Q4 2000 concentration of operating cash flow and inventory reduction",
+    "years": "FY2000 Q4",
+    "observed": "Q4 CFO was $51.4M, which is 98% of full-year CFO of $52.5M. Q1-Q3 CFO was only $1.1M. Inventory fell $37.8M (7.8%) from $487.2M to $449.4M in Q4 while Q4 revenue was up 14% on Q3. Q4 1999 had a CFO of $14.9M and an inventory decline of only $2.2M. Debt was cut only slightly and the covenant headroom on retained earnings is tight.",
+    "why_unexpected": "A seasonal Q4 delivery bulge explains part of this, and spec homes did fall from 135 to 107. But the Q4 size is much larger than in 1999. The year-end working-capital release lifts 2000 CFO above net income, and the timing of Q4 deliveries is a manipulation point. This needs corroboration from the filings.",
+    "size": "moderate"
+   },
+   {
+    "item": "Inventory growth conflicts with the profile; inventory days fell in 2000",
+    "years": "FY2000",
+    "observed": "The program shows inventory +3.9% ($432.7M to $449.4M) and inventory days down from 236 to 223. The profile says inventory rose 12.6% in 2000 with owned lots at 11,400 and optioned lots at 5,400. Inventory grew 33.8% in 1999 against revenue of 15.3%.",
+    "why_unexpected": "The two figures conflict, which may be definition or extraction (for example, land under development versus total). If the program figure is right, the expected land build-up in 2000 is not in the balance sheet. The 1999 build ahead of sales (inventory days 236) is the larger outlier and is what pulled 1999 accruals to 0.130.",
+    "size": "moderate"
+   },
+   {
+    "item": "Net income jumped far faster than revenue in 1999, then growth slowed sharply",
+    "years": "FY1999, FY2000",
+    "observed": "Net income grew +36.0%, +58.6%, +50.5% and +6.8% for 1997-2000, against revenue growth of 6.4%, 20.5%, 15.3% and 9.7%. Gross margin rose from 20.4% to 21.7% in 1999 and fell to 21.3% in 2000. Net margin went from 3.7% to 4.9% to 4.75%. The CEO bonus hit the 5x cap in 1999 and nearly the cap in 2000.",
+    "why_unexpected": "The profile expected margin gains from operating leverage, and 1999 was a strong industry year. A 1.3-point gross margin gain in a period of rising materials and labor costs is above what the expectation allowed. It was helped by a high-margin lot sale, and it set a high base against which 2000 growth slowed. That gives an incentive to reach earnings targets.",
+    "size": "moderate"
+   },
+   {
+    "item": "Financial services revenue growing much faster than closings",
+    "years": "FY1998-FY2000",
+    "observed": "Segment revenue grew +37% (1998), +18.4% (1999) and +13.7% (2000). Deliveries rose 8.6% (1999) and 3.3% (2000). The intersegment elimination moved from $4.5M to $4.7M.",
+    "why_unexpected": "The profile expected financial services revenue to follow volume, and rising rates cut refinancing in 2000. Gain on loan sales is judgmental, and $3.9M of hedge gains was deferred at year end. This is a judgemental source of income, but the pre-tax detail is not in the figures.",
+    "size": "small"
+   },
+   {
+    "item": "Effective tax rate falling while pre-tax income rises",
+    "years": "FY1998-FY2000",
+    "observed": "The rate fell from 40.6% to 39.5% to 38.8%. A 0.7-point decline on about $72.6M of pre-tax income is about $0.5M of net income, against net income growth of $2.8M in 2000.",
+    "why_unexpected": "The profile expected a stable rate with few permanent differences, and said a falling rate with rising income would be unexpected. The amount is small, but it contributes to net income in a year of slow growth.",
+    "size": "small"
+   },
+   {
+    "item": "Prior-year cash flow figures restated or reclassified in later filings",
+    "years": "FY1996-FY1999",
+    "observed": "CFO changed from $3,393K to $9,343K (1997, land acquired with mortgage notes, 5,950, excluded from the inventory change). It changed from $9,361K to $13,716K (1998, customer deposits of $4,355K moved from financing to operating) and from -$27,642K to -$25,845K (1999, deposits of $1,797K). FY1996 CFO went from $13,488K to $13,502K with an escrow reclassification and cash restated from $6,761K to $6,368K. Net income was unchanged.",
+    "why_unexpected": "Every year's CFO later improved, by +175% in 1997 and +46% in 1998. The reasons given are plausible presentation changes. The 1998 and 1999 deposit moves into operating cash flow lift reported CFO, and the 1999 balance sheet moved $13.7M of customer deposits into 'Other liabilities'. The CFO-to-earnings comparison uses first-published CFO and so understates restated CFO. Net income and total liabilities were unchanged.",
+    "size": "moderate"
+   },
+   {
+    "item": "Segment revenue and intersegment elimination re-presented without a reason",
+    "years": "FY1997, FY1998",
+    "observed": "The 1997 elimination went from -$2,818K to -$4,435K, and homebuilding revenue from $606,195K to $607,812K. The 1998 elimination went from -$3,499K to -$4,099K, and homebuilding revenue from $728,503K to $729,103K. Total revenue was unchanged. The restated eliminations are non-monotonic: $4.4M (1997), $4.1M (1998) and $4.5M (1999), although financial services revenue grew every year.",
+    "why_unexpected": "No explicit reason was found. The effect is on segment revenue only, not consolidated totals, and the non-monotonic pattern is hard to explain. Presenting a larger intersegment elimination with higher homebuilding revenue is a small point of inconsistency.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test shows nonconformity",
+    "years": "FY2000 annual report",
+    "observed": "MAD is 0.0166 on 839 numbers, above Nigrini's 0.015 nonconformity threshold.",
+    "why_unexpected": "The tables mix many derived and rounded numbers (price ranges, percentages, repeated figures), so the test is weak evidence. It is a mild flag only.",
+    "size": "small"
+   },
+   {
+    "item": "Fraud-score indicators and key fields unavailable",
+    "years": "All years",
+    "observed": "F-score and M-score are n/a because fields are missing. Operating income, allowance for doubtful accounts, deferred revenue and the allowance ratio are n/a. The program's FY1996 net income of $12,823K differs from the profile's $14.1M because of the $1.3M extraordinary loss. The profile's debt figures exclude the $50M subordinated notes. The Q4 1999 net income typo ($1,228K) was corrected by the program to $11,228K.",
+    "why_unexpected": "No composite indicator can be read, so the assessment rests on the individual ratios and quarterly patterns. Reserve and allowance tests cannot be made. The data differences are explained and are not themselves red flags.",
+    "size": "small"
+   }
+  ]
+ }
+}

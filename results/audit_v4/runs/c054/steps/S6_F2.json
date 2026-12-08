@@ -1,0 +1,117 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1443863,
+   "duration_ms": 25703,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_mmv5t4ds; grep -n -i -E \"available for (the )?(payment of )?dividends|covenant|waiver|in compliance\" FY2000.txt | head -40; ls external/10q | tail -3; cat external/events.md | tail -15",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_mmv5t4ds/FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_mmv5t4ds; grep -n -i -E \"available for|repurchase\" FY2000.txt | head -20; grep -n -i -E \"covenant|waiver|net worth\" external/10q/2000-11-14_2000-09-30.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_mmv5t4ds; grep -n -i -E \"retained earnings was|available for cash dividends\" -B1 FY1998.txt FY1999.txt | head -20; grep -n -i -E \"treasury|repurchase\" FY2000.txt | sed -n 1,15p",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55249,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read FY2000.txt Note 5 (Notes payable banks): the Aug 23, 2000 agreement is $280M, runs to 9/30/2004, and has 'minor modifications to the covenants'. $115.8M was drawn, $167.5M was unused, and $2,153,000 of retained earnings was available for dividends and repurchases.",
+   "Compared the 'available for dividends and repurchases' figure across years in FY1998.txt ($6,451K), FY1999.txt ($7,808K) and FY2000.txt ($2,153K). It fell by $5.7M in 2000.",
+   "Read the FY2000.txt equity statement and cash flow statement. Treasury purchases were 869,100 shares for $15.6M in 2000 and 509,000 shares for $7.4M in 1999, so the 1.4M shares are cumulative over two years, not 2000 alone. The 75,000 shares bought from the President (about $1.7M) fall within the 2000 purchases.",
+   "Checked the FY2000.txt notes for any waiver, breach, default, or debt reclassification related to covenants and found none. The 10-Q for Q3 2000 (external/10q/2000-11-14) only repeats the 'minor modifications to the covenants' language.",
+   "Reviewed external/events.md and the 8-K, NT and comment-letter tables. There are no 8-Ks, late-filing notices, SEC comment letters or 10-K/As, and the window ends before any Q1 2001 10-Q or warehouse renewal, so the renewal outcome cannot be tested.",
+   "Checked Form 4 data (external/form4.csv). There are no open-market trades by officers or directors. The 75,000-share sale to the company is a private transaction disclosed only in the 2001 proxy.",
+   "Read the FY2000.txt Note 5 text on the $30M M/I Financial warehouse line. It says the line terminates 6/22/2001 and the company 'expects to enter into a new loan agreement'. $26.7M was drawn, which is 89% of the line."
+  ],
+  "anomalies": [
+   {
+    "item": "Covenant capacity for dividends and buybacks fell to $2.15M at 12/31/00 (from $7.8M in 1999 and $6.5M in 1998). Buybacks of $15.6M in 2000 and $7.4M in 1999 consumed most of it.",
+    "explained": "partly",
+    "why": "The decline is arithmetically consistent with $15.6M of buybacks plus about $1.6M of dividends out of a formula basket. However, the covenant formula is not disclosed, and no lender statement, waiver or compliance certificate is public. Only management's note supports it."
+   },
+   {
+    "item": "The Aug 2000 refinancing is described only as 'minor modifications to the covenants', with no detail. The covenant description is generic, with no actual net worth or working capital minimums.",
+    "explained": "partly",
+    "why": "Independent facts fit: the bank group expanded to ten lenders, the facility rose to $280M, the maturity was extended a year, and $167.5M was left unused. Lenders do not normally do this for a borrower in distress. The covenant terms themselves are management narrative only."
+   },
+   {
+    "item": "The $30M warehouse line was 89% drawn ($26.7M) and expires 6/22/2001, with renewal only 'expected'.",
+    "explained": "partly",
+    "why": "Warehouse lines are normally short-term and renewed annually, and the draw tracks loans held for sale after the Q4 bulge. No filing in the window shows the renewal outcome, a refusal, or any 8-K."
+   },
+   {
+    "item": "The $75,000-share purchase from the President at the closing price less $0.125 while covenant capacity was only about $2M.",
+    "explained": "partly",
+    "why": "The purchase was approved unanimously by the Board and is disclosed in the proxy. Its size of about $1.7M is within the remaining capacity. There is no independent evidence on fairness beyond the market price."
+   },
+   {
+    "item": "No disclosed waiver, breach or amendment, and no debt reclassification, even though headroom is thin.",
+    "explained": "partly",
+    "why": "Net worth of $228.9M, unused availability of $167.5M and the bank group's willingness to expand the facility are independent signs of no breach. Concealment is not ruled out, because there is no lender confirmation and the covenant levels are unstated."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 5: 'approximately $2,153,000 of retained earnings was available for cash dividends and repurchases'; 'minor modifications to the covenants'; $167.5M unused; warehouse line ends June 22, 2001, with a new agreement 'expected'."
+   },
+   {
+    "file": "FY1998.txt / FY1999.txt",
+    "kind": "management",
+    "detail": "Capacity for dividends and repurchases was $6,451K at 12/31/98 and $7,808K at 12/31/99."
+   },
+   {
+    "file": "FY2000.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche gave an unqualified opinion dated Feb 16, 2001 with no going-concern or explanatory paragraph. The balance sheet shows no covenant-driven reclassification of debt."
+   },
+   {
+    "file": "FY2000.txt (equity statement and cash flows)",
+    "kind": "independent",
+    "detail": "Figures that must reconcile: treasury purchases of $15,568K (869,100 shares) in 2000 and $7,429K (509,000 shares) in 1999. Equity is $228.9M, and debt/equity fell to about 0.9."
+   },
+   {
+    "file": "external/events.md, external/8k_events.csv, external/nt.csv, external/letters.csv",
+    "kind": "independent",
+    "detail": "No 8-K, late-filing notice, comment letter, 10-K/A or 10-Q amendment through 2001-03-28. No waiver or default was reported."
+   },
+   {
+    "file": "external/10q/2000-11-14_2000-09-30.txt",
+    "kind": "management",
+    "detail": "Repeats that the Aug 2000 agreement made 'certain minor modifications to the covenants'. It shows no breach."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No open-market insider trades. The 75,000-share sale to the company is a private transaction."
+   }
+  ],
+  "innocent_explanation": "The buyback programme ($15.6M in 2000) was sized to the covenant basket, which fell from $7.8M to $2.15M, and the company stayed within it. The Aug 2000 refinancing, with a larger facility, one more lender and a longer maturity, was a routine renewal from a position of strength. Net worth, availability and a clean unqualified audit opinion show ample headroom. The warehouse line is an ordinary annual renewal. The lines in the notes are standard homebuilder boilerplate. Nothing in the filings points to a covenant-driven misstatement, though the covenant calculations cannot be verified from public filings alone."
+ }
+}

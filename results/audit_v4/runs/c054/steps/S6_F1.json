@@ -1,0 +1,77 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1338194,
+   "duration_ms": 19849,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)effective (tax )?rate|statutory|income taxes? (provision|expense)|state income tax",
+     "/tmp/audit_v4_jail_ea3fn5ki/FY2000.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ea3fn5ki/external/10q; ls; grep -i -h -E \"income before income taxes|provision for income taxes|income taxes\" *2000* | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_ea3fn5ki; python3 -I -c \"\nq=[(13516,5237),(18502,7170),(20214,None)]\nprint(5237/13516,7170/18502,12407/32018)\nprint(72.6)\n\"; grep -h -A2 \"Income Taxes. The effective\" external/10q/2000-*.txt; sed -n 3114,3125p FY2000.txt; grep -n -i -E \"hedg\" FY2000.txt | head -20",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55199,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the income tax discussion and the statutory-rate reconciliation in the FY2000 annual report. Federal tax at the statutory rate was $25,397K, state and local tax $2,820K and other $(97)K, for total tax of $28,120K. The 1999 figures were $24,073K, $2,680K and $416K, for $27,169K (FY2000.txt).",
+   "Recomputed the Q1, Q2 and Q3 2000 effective rates from the 10-Q income statements. They were 38.7%, 38.8% and 38.8%, and the 10-Q text states 38.8% for each period (external/10q/2000-05-15, 2000-08-11 and 2000-11-14).",
+   "Compared the annual rate of 38.8% (28,120 on pre-tax income of about $72.5M) with the year-to-date rate of 38.8%. The implied Q4 rate is also about 38.8%, so there is no Q4 rate drop (FY2000.txt and the 2000 10-Qs).",
+   "Checked the stated cause of the rate decline, lower state taxes. The state and local line was $2,820K in 2000 against $2,680K in 1999, which is 3.9% of pre-tax income in 2000 against 3.9% in 1999 (FY2000.txt reconciliation). It rose in dollars, so the stated cause is not clearly supported by the figures. The rate change comes mostly from the 'Other' line, which moved from +$416K to -$97K, about 0.7 points (FY2000.txt).",
+   "Searched for hedge accounting and the deferral of hedge gains. Year-end deferred hedging gains were $3,884K, on loans and commitments that qualified for hedge accounting (FY2000.txt Note 13). I did not find a Q4 release or a prior-year comparison.",
+   "Looked for SEC comment letters, 8-Ks, NT filings and insider trades touching these estimates. The external tables for 8-Ks, comment letters and late filings are empty, and Form 4 shows no open-market trades (external/events.md, 8k_events.csv, letters.csv, nt.csv, form4.csv).",
+   "Did not separately test the bonus accrual or warranty reserve roll-forward against the proxy bonus payments, so those parts of the hypothesis are untested (FY2000.txt, proxy 2001-03-13)."
+  ],
+  "anomalies": [
+   {
+    "item": "Effective tax rate fell from 40.6% to 39.5% to 38.8% while pre-tax income rose",
+    "explained": "partly",
+    "why": "The 2000 rate was 38.8% in every 2000 quarter, so there is no Q4 drop. The decline comes mostly from the 'Other' reconciling line, which swung from +$416K to -$97K, about $0.5M. The 'lower state taxes' explanation is management's own and is not backed by the reconciliation, because state tax rose in dollars and stayed about 3.9% of pre-tax income. No independent evidence, such as an SEC letter, confirms it."
+   },
+   {
+    "item": "$3.9M of deferred hedge gains and the reclassified 'Other liabilities' line (now including $13.7M of deposits) could hide accrual releases",
+    "explained": "partly",
+    "why": "The deferral is disclosed and tied to qualifying hedges, and the reclassification left total liabilities unchanged, so I found no release. The absence of a Q4 release is not independent confirmation, and I did not roll the bonus and warranty accruals forward."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "The MD&A says the rate fell from 39.5% to 38.8% 'primarily attributed to lower state taxes'. The reconciliation shows state tax of $2,820K (1999 $2,680K), other of $(97)K (1999 $416K) and total tax of $28,120K (1999 $27,169K). Hedging gains of $3,884,000 were deferred at year end."
+   },
+   {
+    "file": "external/10q/2000-05-15, 2000-08-11 and 2000-11-14",
+    "kind": "management",
+    "detail": "The effective rate is 38.8% for the three-, six- and nine-month periods of 2000. Q1 tax of $5,237K on pre-tax income of $13,516K is 38.7%, and the six-month figure is $12,407K on $32,018K, or 38.8%. The rate is flat across the year, which is consistent with no Q4 tax cushion."
+   },
+   {
+    "file": "external/8k_events.csv, letters.csv, nt.csv, form4.csv",
+    "kind": "independent",
+    "detail": "There are no 8-Ks, SEC comment letters, late-filing notices or open-market insider trades. Deloitte gave an unqualified opinion dated Feb 16, 2001. None of these shows a challenge to the tax or accrual estimates, but none confirms them either."
+   }
+  ],
+  "innocent_explanation": "A multi-state homebuilder's state tax rate can fall as its mix of states changes and as its state tax planning and credits change. Within the reconciliation, a small swing in 'Other' items (about $0.5M) is normal noise. The rate was applied evenly each quarter and the reconciliation is simple, so the decline looks like ordinary rate drift and not an accrual cushion."
+ }
+}

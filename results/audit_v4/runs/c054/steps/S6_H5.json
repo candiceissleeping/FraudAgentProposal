@@ -1,0 +1,116 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1839106,
+   "duration_ms": 29630,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "hedg|gain on sale|servicing rights|loans held for sale",
+     "/tmp/audit_v4_jail_wpdibsfl/FY2000.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_wpdibsfl/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_wpdibsfl/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "hedging gains|Hedging gains",
+     "/tmp/audit_v4_jail_wpdibsfl"
+    ],
+    [
+     "Grep",
+     "financial services|M/I Financial.*(income|revenue)|capture|loans originated|sale of loans",
+     "/tmp/audit_v4_jail_wpdibsfl/FY2000.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_wpdibsfl/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "mortgage loans originated and sold",
+     "/tmp/audit_v4_jail_wpdibsfl"
+    ],
+    [
+     "Bash",
+     "python3 -c \"\nv={1996:(304.7,None),1997:(340.6,None),1998:(447.0,6256),1999:(492.3,7331),2000:(536.7,8789)}\nfor y in (1998,1999,2000): print(y, round(v[y][1]/v[y][0]/10,3),'% of vol')\nprint('vol growth',536.7/492.3-1,492.3/447-1)\nprint('deferred',[868,1389,2735,6180,3884])\n\"; grep -il \"hedg\" /tmp/aud",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 54390,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2000 financial services segment MD&A. Revenue was $19.7M, up 13.7%. Sale-of-loans revenue was $8.8M, up 19.9%, on 3,218 loans, up 3.7%. MD&A cites favorable market conditions from Q2 2000 (FY2000.txt).",
+   "Compared the deferred hedging gains in each annual report. They were $868K (1996), $1,389K (1997), $2,735K (1998), $6,180K (1999) and $3,884K (2000). The 2000 balance fell 37% rather than growing (FY1996-FY2000.txt).",
+   "Computed gain on sale per dollar of loans originated and sold, using the dollar volumes in the Business sections. Sale-of-loans revenue was 1.40% of volume in 1998, 1.49% in 1999 and 1.64% in 2000. Volume grew 9.0% in 2000 and revenue grew 19.9% (FY1998-FY2000.txt).",
+   "Read the hedging note and Item 7A. Forward sales of MBS are settled into the gain or loss on sale when loans are sold. Policy requires no rate risk on closed loans and at least 70% hedging of the pipeline. Hedging gains are deferred only while the loans and commitments qualify for hedge accounting (FY2000.txt).",
+   "Read the SFAS 107 fair value table. Mortgage loans to be funded carried at $47.4M against fair value of $49.1M (1999: $36.8M against $36.8M). Forward MBS sales had a fair value loss of $908K at 12/31/00 against a gain of $1,228K at 12/31/99 (FY2000.txt).",
+   "Checked external/events.md and the related tables for 8-Ks, SEC comment letters, restatements and late-filing notices. None exist, so there is no regulator or auditor challenge to mortgage banking accounting. Deloitte's opinion was unqualified (external/)."
+  ],
+  "anomalies": [
+   {
+    "item": "Financial services revenue grew 13.7% in 2000 against 3.3% growth in homes delivered (and 18.4% against 8.6% in 1999)",
+    "explained": "partly",
+    "why": "Loans originated rose 3.7% and dollar volume rose about 9%, because the average loan was larger and the financed share was 92%. Title income also rose, so volume and mix explain part of it. The rest of the sale-of-loans growth is a higher gain per dollar, which rests on management's statement about favorable market conditions."
+   },
+   {
+    "item": "Gain on sale of loans rose to 1.64% of loan volume from 1.49% in 1999 and 1.40% in 1998, and revenue grew 19.9% against about 9% volume growth",
+    "explained": "partly",
+    "why": "MD&A attributes it to better marketing gains from Q2 2000 on loans closed in Q3 and Q4. That rests only on management's narrative. Nothing independent confirms it, and the Q4 weighting is in line with the Q4 delivery bulge."
+   },
+   {
+    "item": "$3.9M of hedge gains deferred at year end 2000, while the forward-sale contracts had a fair value loss of $0.9M",
+    "explained": "partly",
+    "why": "The deferred balance fell from $6.2M in 1999, so it is not rising faster than the pipeline. Committed loans of $133M against about $150M of forwards is consistent with the 70% hedge policy. The deferred gain and the $0.9M loss on the forward contracts are not reconciled in the filings, and no independent check was available. Hedge gains are deferred only while hedge accounting is qualified."
+   },
+   {
+    "item": "Effective SFAS 133 cumulative adjustment of $2.7M after tax on adoption in 2001",
+    "explained": "partly",
+    "why": "A later-period adjustment on adoption is a standard accounting transition effect, not a restatement of 2000. Its link to mortgage banking or to other swaps could not be confirmed from filings dated on or before 2001-03-28."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "MD&A: sale of loans $8,789K vs $7,331K (+19.9%); loans originated 3,218 vs 3,102 (+3.7%); 'favorable market conditions beginning in the second quarter of 2000'. Hedging gains of $3,884,000 deferred; forward sales fair value loss about $0.9M."
+   },
+   {
+    "file": "FY1996.txt, FY1997.txt, FY1998.txt, FY1999.txt",
+    "kind": "management",
+    "detail": "Deferred hedging gains of $868K, $1,389K, $2,735K and $6,180K. Loan volumes of $304.7M, $340.6M, $447.0M and $492.3M."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion dated Feb 16, 2001. Financial statements reconcile: segment pre-tax income of $12.2M ties to the segment note."
+   },
+   {
+    "file": "external/events.md, external/8k_events.csv, external/letters.csv, external/nt.csv",
+    "kind": "independent",
+    "detail": "No 8-Ks, SEC comment letters, late-filing notices or amended 10-Ks through 2001-03-28."
+   }
+  ],
+  "innocent_explanation": "Volume growth (larger average loans, 92% capture, more title income) and better secondary-market pricing in H2 2000 raised gain on sale. Deferred hedge gains followed the pipeline and fell in 2000. A $0.9M fair-value loss on the forwards and a $2.7M SFAS 133 transition adjustment are normal for a builder-owned mortgage company. The filings show no sign that mortgage banking income was inflated."
+ }
+}

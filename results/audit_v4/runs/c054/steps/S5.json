@@ -1,0 +1,200 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1496999,
+   "duration_ms": 37735,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "earned nearly the maximum|available for dividends|father of Robert|routine litigation|full Board selects|75,000 shares",
+     "/tmp/audit_v4_jail_ch873j_z"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55129,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Executive bonuses tied to net income and ROE, paid at or near the cap",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "Executive Officer earned nearly the maximum performance bonus available in 2000."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings growth slowed sharply in 2000 (net income +6.8% after +50.5% in 1999). The 1999 base was high and the 1999 CEO bonus was exactly at the cap, so there is pressure to keep reporting records.",
+    "file": "FY2000.txt",
+    "quote": "Net income was $44.4M (1999 $41.6M); the program table shows net income growth of 0.068 in FY2000 against 0.505 in FY1999"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Tight debt covenants: net worth, working capital and ratios, with little retained-earnings capacity for dividends and buybacks, while a buyback program is running",
+    "file": "FY2000.txt",
+    "quote": "Covenants restrict additional debt, land acquisition, dividends and certain inventory; about $2.15M of retained earnings was available for dividends and buybacks at 12/31/00 (paraphrased from the financing note)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Financing need: the $30M M/I Financial warehouse line expires 6/22/2001 and needs renewal. The $280M bank facility is limited to a borrowing base tied to inventory and homes.",
+    "file": "FY2000.txt",
+    "quote": "Facility $280M limited to a borrowing base, maturing 9/30/2004; separate $30M warehouse line expires 6/22/2001 (paraphrased)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings growth that is not matched by cash flow in earlier years: cumulative 1996-2000 operating cash flow was about $51M against net income of about $144M, and 1999 operating cash flow was -$27.6M. The 2000 operating cash flow of $52.5M is almost all from Q4 (about $51.4M).",
+    "file": "FY2000.txt",
+    "quote": "Program figures: CFO -27,642 (FY1999) and 52,504 (FY2000); Q4 2000 CFO 51,390"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Industry slowdown risk: prime rose four times, and new contracts were flat to slightly lower for the third year (4,027 in 2000, 4,072 in 1999, 4,108 in 1998)",
+    "file": "FY2000.txt",
+    "quote": "Prime rate rose four times from Q4 1999 through 2000 ... lowered new contracts slightly (paraphrased)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Revenue is heavily weighted to Q4 closings (about 30% of annual revenue). Recognition depends on the timing of title transfer, which is a cut-off risk.",
+    "file": "FY2000.txt",
+    "quote": "Revenue and cost of revenue from the sale of real estate are recognized at the time title is transferred to the buyer"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Trade receivables rose 24.9% in 2000 against revenue growth of 9.7%, and DSO went from 17 to 20 days. This is unusual for a business that collects cash at closing.",
+    "file": "FY2000.txt",
+    "quote": "Program figures: accounts_receivable 39,988 (FY1999) to 49,959 (FY2000); DSO 17 to 20"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant estimates are management's judgment: inventory impairment, allocation of land and development costs to lots by relative market value, capitalized interest ($10.3M), warranty reserves, and mortgage hedge deferrals ($3.9M)",
+    "file": "FY2000.txt",
+    "quote": "Reserves are 'deemed adequate'; $3.9M of hedging gains deferred at year end 2000 (paraphrased from the notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Lumpy, high-margin lot and land sales to outside builders. Margin was 29% in 1999 against 17% in 2000, and the 1999 Maryland sale had an unusually high margin.",
+    "file": "FY2000.txt",
+    "quote": "Lot and land sales $18.3M (1999 $15.0M; 1998 $21.9M); one Maryland sale in 1999 had an 'unusually high margin' (paraphrased)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Off-balance-sheet land joint ventures and lot option contracts. There are 27 equity-method JVs and the company took $20.2M of lots from them. There are about 5,400 optioned lots (about $132M).",
+    "file": "FY2000.txt",
+    "quote": "Company equity in JVs $21.3M; $20.2M of developed lots taken as distributions in 2000 (paraphrased)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party transaction: the company bought shares from the President, a director, during the year",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "75,000 shares purchased from Robert Schottenstein at $22.875, the closing price less $0.125 (paraphrased)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Family domination and weak governance. The CEO and his two sons hold the top roles. There is no nominating committee, and the family-led Executive Committee can act for the Board.",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "Irving E. Schottenstein is the father of Robert H. Schottenstein and Steven Schottenstein ... The full Board selects the nominees for directors."
+   },
+   {
+    "group": "opportunity",
+    "factor": "CFO turnover in the audit year. The CFO of 14 years left on 8/31/2000. The former CFO then joined the audit committee on 2/13/2001, which is not independent under NYSE rules. No 8-K was filed.",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "Phillip G. Creek appointed CFO Sept 1, 2000; Kerrii Anderson resigned to become Wendy's CFO and remained a director (paraphrased)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Changes to prior-year cash flow and segment presentation without a stated reason. Operating cash flow was raised in later filings: customer deposits moved into operating cash flow, land bought with mortgage notes was excluded from operating cash flow, and the segment eliminations were re-presented. There was also a typographical error in the Q4 1999 quarterly data.",
+    "file": "FY2000.txt",
+    "quote": "Customer deposits (4,355 in 1998; 1,797 in 1999) moved from financing to operating activities; caption changed to 'Other liabilities' (13,706 of deposits)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Small audit fee for a company of this size: $191K for the audit against $935M of revenue. Non-audit fees were $50K, about 26% of the total.",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "Audit fees $191,000; other fees $50,000 (paraphrased)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management has large control and perks and a personal stake in reported results. The CEO bonus was $2.81M on a $575K salary, and the three family executives together received about $5M. There is also personal use of company property.",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "Executive Officer earned nearly the maximum performance bonus available in 2000."
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating: no sign of disputes with the auditor or regulators. Deloitte & Touche was the sole auditor for five years. There were no SEC comment letters, no NT filings, no 8-Ks, no restatements, no insider open-market sales, and only routine litigation.",
+    "file": "FY2000.txt",
+    "quote": "We are involved in routine litigation incidental to our business."
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating: Item 9 reports no accountant changes or disagreements, and the company has an internal audit function reporting to an audit committee of outside directors. The audit committee discussed internal controls with management and the auditors.",
+    "file": "external/proxy/2001-03-13.txt",
+    "quote": "The Committee discussed the quality and adequacy of the Company's internal controls (paraphrased)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "revenue",
+    "account": "Housing sales and Q4 closings (cut-off), with trade receivables",
+    "how": "Closings and title transfers are pulled forward into the last days of December, or closings are recorded before funding. This would show in trade receivables, which rose 25% on 10% revenue growth. It could also involve spec homes, or sales to buyers who are contingent on selling a home or arranging financing, so that Q4 net income reaches a record.",
+    "concealment": "Backlog and cancellation disclosures stay broad (cancellations 11-13%). Receivables are labelled as funds in transit or mortgage items. A Q4 bulge looks normal because revenue is seasonal.",
+    "if_true": "Q1 2001 shows unusually high cancellations or lower closings. Receivables stay elevated and are not collected within days. There is a spike in late-December deliveries against Q4 1999. Q4 deliveries and margin run above the backlog conversion rate. Q4 receivables rise further or are written off. Q1 2001 10-Q receivables and contracts differ from the trend. Possible SEC comment letters or an 8-K.",
+    "if_false": "Receivables fall back in Q1 2001 and are explained by JV or loans-in-transit items in the notes. Backlog converts to closings at the usual rate. Q1 2001 cancellations stay at 11-13%. Title-company and escrow records show December closings funded in early January."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Inventory valuation and cost allocation: land and lot costs, capitalized interest, costs to complete, warranty reserves",
+    "how": "Gross margin is held up through under-reserved impairment, lower estimated costs to complete, over-allocation of land and development cost to lots not yet closed, or capitalized interest that is too high ($10.3M against $8.9M). Warranty reserves are held down relative to the 30-year structural warranty. Reserves are released to reach a net income target after a slower year.",
+    "concealment": "The policy language is boilerplate: 'deemed adequate'. Reserves are in aggregate lines such as other liabilities. The unexplained reclassification of customer deposits into other liabilities blurs the reserve roll-forward.",
+    "if_true": "Falling reserves against rising warranty claims. Margin gains in 2000 that conflict with cost inflation and incentives. A later write-down or impairment. Capitalized interest rising faster than inventory. The inventory change of 3.9% differs from the profile's 12.6%.",
+    "if_false": "Reserves and warranty expense (about $7M) move with closings. The impairment test finds no problem in later years. Margin trends match peers (record industry earnings). The capitalized interest ratio stays near 50% of interest incurred."
+   },
+   {
+    "id": "H3",
+    "area": "unusual_transactions",
+    "account": "Lot and land sales, and land joint ventures / LLCs (off-balance-sheet)",
+    "how": "Gains are recognized on lot sales to outside builders or to JV partners at inflated prices. The company shifts costs or profit between the JVs and itself through lot distributions ($20.2M at cost). It could also take undisclosed guarantees or put land into JVs that are not consolidated.",
+    "concealment": "Equity-method presentation with a small reported loss ($259K), no JV debt, and aggregate disclosure.",
+    "if_true": "JV financials show debt or guarantees later. Margin on lot sales or lot costs differ from market. Related-party or partner disclosures are missing. Letters of credit for the JVs grow. SEC questions on consolidation.",
+    "if_false": "JV equity and distributions stay stable ($19-21M and $17-20M). JV statements in the notes agree with the lot distributions. Lot sale margin is volatile (17% against 29%), but in line with the mix."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "Related-party transactions with the Schottenstein family and executive compensation",
+    "how": "The share purchase from the President ($22.875), the company's lot dealings with family entities, and the bonus accruals are not fully disclosed, or are priced favorably to insiders. Family control at the Executive Committee and Compensation Committee level can approve such deals.",
+    "concealment": "The deals are described in the proxy as approved by the Board. The discount is small, and there is no nominating committee.",
+    "if_true": "The 2001 and 2002 proxy statements show other family dealings. Form 4 and 10-K disclosures differ. Insiders sell stock after year end. The bonus formula is changed to reach the cap.",
+    "if_false": "Related-party items are limited to those disclosed. There are no other family transactions in the proxies, no open-market insider sales in form4.csv, and no later restatement."
+   },
+   {
+    "id": "H5",
+    "area": "other",
+    "account": "Mortgage banking (M/I Financial): gain on sale of loans and deferred hedge gains",
+    "how": "Revenue from the financial services segment grew 13.7% against 3.3% growth in deliveries. Gains are inflated by deferring hedge gains ($3.9M) or by overstating servicing-right values, loan commitments or the fair value of loans held for sale. This is the lowest-risk way to add pre-tax income when homebuilding margin is flat.",
+    "concealment": "The derivative and hedge accounting rules are complex. The effect is spread over the 'sale of loans' line, and SFAS 133 adoption in 2001 was disclosed as a $2.7M cumulative effect.",
+    "if_true": "Later losses on loans repurchased from investors, or on hedges, or on the SFAS 133 adjustment. Fee and gain growth above volume appears again in 2001. Deferred hedge gains grow faster than the pipeline.",
+    "if_false": "The gain per loan is stable. The deferral ties to the pipeline of loans in process. Financial services pre-tax income moves with the 92% capture rate. No restatement."
+   },
+   {
+    "id": "H6",
+    "area": "disclosure",
+    "account": "Cash flow classification and prior-period presentation, segment data, internal controls and audit committee independence",
+    "how": "Operating cash flow is made to look stronger. In 2000, nearly all of it was in Q4 (inventory falling $37.8M in Q4). Customer deposits and escrow were reclassified into operating activities in later filings. The segment eliminations were re-presented without explanation. The CFO change and the former CFO joining the audit committee reduce challenge and review, and there is only a minimal disclosure of internal control.",
+    "concealment": "The changes are described as presentation only. Net income and total liabilities were unchanged, and detailed statements make the changes look routine.",
+    "if_true": "Later filings change the cash flow items again. Q4 2000 inventory reductions reverse in Q1 2001. A later 10-K/A or SEC letter. A material weakness is reported after the audit.",
+    "if_false": "Q4 inventory release is explained by seasonal deliveries and fewer spec homes (107 against 135). Q1 2001 inventory rebuilds normally. The changes are consistent with GAAP and the typographical errors are isolated."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

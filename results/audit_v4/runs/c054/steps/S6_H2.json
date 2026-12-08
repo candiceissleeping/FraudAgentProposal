@@ -1,0 +1,124 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1706034,
+   "duration_ms": 30636,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)warranty|capitalized interest|impairment|net realizable",
+     "/tmp/audit_v4_jail_3dhk3yz8/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "(?i)warranty|capitalized interest|interest incurred|interest capitalized",
+     "/tmp/audit_v4_jail_3dhk3yz8/FY1999.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_3dhk3yz8/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_3dhk3yz8/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)gross margin|Warranty, insurance and other|reserve",
+     "/tmp/audit_v4_jail_3dhk3yz8/FY2000.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_3dhk3yz8; sed -n 245,256p FY2000.txt; grep -n -i \"warranty\" external/10q/* | head -20; python3 -c \"\nprint(7061/736067,6461/667875,5257/588499,4791/494663)\nprint(7061/900500,6461/839689*1,5257/729000)\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_3dhk3yz8; grep -n -i -E \"^ *(Total )?inventor|Land and land development|Housing units|Inventory\" FY2000.txt | head -20; sed -n 1862,1872p FY2000.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55107,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the Note 1 inventory policy in FY2000.txt (about line 2628). It says inventories are 'not in excess of net realizable value' and reserves are 'established... Management believes such reserves are adequate'. This is boilerplate with no roll-forward.",
+   "Read the capitalized interest table in FY2000.txt and FY1999.txt. Capitalized interest was $7,620K, $7,957K, $8,886K and about $10.3M at the 1997 to 2000 year-ends. Interest incurred was $13.5M, $15.3M and $19.8M, and expensed was $13.1M, $14.4M and $18.4M for 1998 to 2000.",
+   "Computed capitalized interest as a share of inventory: about 2.5% (1998), 2.05% (1999) and 2.3% (2000). It did not rise faster than inventory across the period. It rose faster than total inventory in 2000 ($1.45M, about 16%, against inventory +3.9%), but it moved with land and development, which grew 12.6%.",
+   "Checked the inventory discrepancy in FY2000.txt (balance sheet line 2418, MD&A line 2115). Land and land development rose from $254.4M to $286.5M, which is the 12.6% in the profile. Total inventory rose only 3.9% because houses under construction and speculative homes fell. The two figures cover different things.",
+   "Read the warranty note and Item 1 in FY2000.txt and FY1999.txt. Warranty expense was $7,061K, $6,461K, $5,257K and $4,791K for 2000 to 1997. I computed it at 0.96%, 0.97%, 0.89% and 0.97% of cost of sales, which matches the 'approximately 1.0%' the company states. It tracks closings and is not falling.",
+   "Read the deferred tax table in FY2000.txt (line 3134). The warranty, insurance and other reserves asset rose from $4,095K to $5,667K, and the inventory reserve asset was stable at $2,937K against $2,888K. There was no sign of reserve releases.",
+   "Read the homebuilding gross margin MD&A in FY2000.txt (about lines 1864 and 1924). Margin was 19.2% in 2000, down 0.3 points. Housing margin fell 0.2 points and lot and land margin fell sharply because fewer Washington D.C. lots were sold. The 1999 gain was attributed to internally developed land and one high-margin lot sale. This is not an improvement in a year of cost inflation.",
+   "Compared 'Accrued interest, warranty and other' across the 10-Qs in external/10q/ (1999 to 2000). It rose steadily from about $22.5M to $25.5M in 2000, with no unusual Q4 reversal visible. The year-end $23.8M (1999) was reclassified to $37.5M, which includes $13.7M of deposits.",
+   "Looked at the external events. There are no 8-Ks, SEC comment letters, NT filings or amended 10-Ks, and no write-down or impairment appears in FY1996 to FY2000. The auditor's report is unqualified in every year."
+  ],
+  "anomalies": [
+   {
+    "item": "Inventory growth of 3.9% in the program figures against 12.6% in the profile",
+    "explained": "yes",
+    "why": "The 12.6% is land and land development only ($254.4M to $286.5M), shown on the balance sheet and in MD&A. Total inventory grew less because houses under construction fell as speculative homes dropped from 135 to 107. The two figures reconcile, so this is not a sign of misstatement, though the support is management's own filing."
+   },
+   {
+    "item": "Capitalized interest rose to $10.3M from $8.9M, and the capitalized share of interest incurred is far below the 50% assumed in the hypothesis",
+    "explained": "partly",
+    "why": "The balance rose in line with land under development and stays at about 2 to 2.5% of inventory. Only about 7% of 2000 interest incurred was added to the balance, and the roll-forward reconciles. The explanation is management's MD&A, plus the table's arithmetic."
+   },
+   {
+    "item": "Reserve policy is boilerplate ('deemed adequate'), and the customer-deposit reclassification into Other liabilities blurs the reserve roll-forward",
+    "explained": "partly",
+    "why": "Warranty expense is a stable 0.9 to 1.0% of cost of sales, and the deferred tax asset on warranty and other reserves rose to $5.7M. The inventory reserve asset was stable. No warranty reserve roll-forward or claims data is given, so adequacy cannot be tested independently."
+   },
+   {
+    "item": "Margin held up in 1999 (+1.3 points consolidated) and bonuses reached the cap",
+    "explained": "partly",
+    "why": "The 1999 gain was linked to internally developed land and a high-margin Maryland lot sale, and margin eased in 2000 when lot sales fell. The industry was strong. No lender, regulator or auditor finding contradicts this, but the attribution rests on management's MD&A."
+   },
+   {
+    "item": "Q4 2000 inventory fall of $37.8M and Q4 concentration of operating cash flow",
+    "explained": "partly",
+    "why": "The seasonal delivery bulge and fewer speculative homes fit the decline. No Q4 reserve release, write-down or unusual cost adjustment shows in the 10-Q reserve trend. The Q4 net margin of 4.4% is the same as in 1999. The size of the Q4 swing is not independently verified."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 1: 'Reserves are established for inventories where the net realizable value is deemed to be less than cost. Management believes such reserves are adequate.' Warranty expense $7,061K. Capitalized interest table: incurred $19,805K, expensed $18,354K. MD&A: homebuilding margin 19.2%, housing margin down 0.2 points. Land and land development up 12.6%."
+   },
+   {
+    "file": "FY1999.txt",
+    "kind": "management",
+    "detail": "Capitalized interest at year end $8,886K. Interest incurred $15,329K. Warranty expense $6,461K and $5,257K. Margin gain attributed to internally developed land."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion dated Feb 16, 2001, with no explanatory paragraph. Figures reconcile across statements: balance sheet land $286,461K against $254,385K, and the inventory reserve deferred tax asset $2,937K against $2,888K."
+   },
+   {
+    "file": "external/10q/ (1999 to 2000 10-Qs)",
+    "kind": "management",
+    "detail": "'Accrued interest, warranty and other' $22,487K, $22,652K and $25,538K in the 2000 quarters, with no unusual reversal. The quarterly pattern is consistent with the annual figures."
+   },
+   {
+    "file": "external/events.md, 8k_events.csv, letters.csv, nt.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, 8-Ks, late-filing notices or amended 10-Ks, and no inventory write-down or restatement through 2001-03-28. This is absence of challenge, not proof."
+   }
+  ],
+  "innocent_explanation": "Land and lot spending grew (land and development +12.6%, owned lots 11,400). Fewer speculative homes lowered total inventory growth to 3.9%. Capitalized interest rose with land under development. Warranty expense stayed at about 1% of costs. Housing margin slipped 0.2 points, and the fall in lot and land margin came from fewer Washington D.C. lot sales. This is consistent with a strong industry year and ordinary estimate practice."
+ }
+}

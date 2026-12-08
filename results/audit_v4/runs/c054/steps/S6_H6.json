@@ -1,0 +1,123 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1520627,
+   "duration_ms": 25533,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kwmq7r9h; head -60 external/events.md | cut -c1-200; grep -n -i \"customer deposits\\|escrow\" FY2000.txt | head -30; grep -n -i \"Anderson\" external/proxy/*2001* | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kwmq7r9h; sed -n 305,325p external/proxy/*2001*; sed -n 2515,2560p FY2000.txt; grep -n -i \"reclassif\" FY2000.txt | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_kwmq7r9h/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "reclassif",
+     "/tmp/audit_v4_jail_kwmq7r9h/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "does not qualify|exceptional and limited|required by the best interests",
+     "/tmp/audit_v4_jail_kwmq7r9h/external/proxy"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 54857,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the FY2000 cash flow statement (FY2000.txt) and found that 2000 operating cash flow of $52,504K is built from visible working-capital lines: inventories +$10,219K, receivables -$9,971K, other liabilities +$10,123K, and escrow cash -$882K.",
+   "Compared that statement with FY1999 and FY1998 in the same file. Customer deposits (1998 $4,355K, 1999 $1,797K) were moved from financing to operating activities, and the restated figures are shown on a consistent basis for all three years.",
+   "Read external/events.md and the table files. They show no 8-K, no NT 10-K or 10-Q, no SEC comment letter and no 10-K/A through 2001-03-28, and 15 10-Qs and 6 proxies were filed on a regular schedule.",
+   "Checked the 2001 proxy (external/proxy/2001-03-13.txt) for the audit committee. Ms. Anderson, the CFO until Aug 31, 2000, joined it on 2/13/2001 and is stated not to be independent under NYSE rules. The Board relied on the 'exceptional and limited circumstances' exception.",
+   "Checked Form 4 data (external/form4.csv). There are no open-market insider trades, so no insider selling around the Q4 cash release.",
+   "Compared the quarterly program figures. Q4 2000 operating cash flow was $51.4M, with inventory falling from $487.2M to $449.4M. Q4 1999 operating cash flow was $14.9M. The Q4 share of revenue (30.0% against 29.9%) and of net income (28% against 27%) is in line with the prior year.",
+   "Searched FY2000.txt for reclassification language and for internal control reports. No material weakness or reportable condition is mentioned. Only the audit committee's statement that it discussed internal controls appears, and no management or auditor internal control report was required in 2000.",
+   "Tested whether a post-year-end reversal is visible. No Q1 2001 10-Q or later filing exists in the window, so the 'if true' signals (Q1 2001 rebuild, 10-K/A, weakness report) cannot be checked."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 2000 held 98% of full-year operating cash flow ($51.4M of $52.5M), with inventory down $37.8M in Q4",
+    "explained": "partly",
+    "why": "Q4 is the seasonal delivery peak, spec homes fell (135 to 107), and the annual cash flow statement reconciles. Yet the evidence is mostly management's own narrative. Nothing independent, such as a Q1 2001 rebuild, is available. The 2000 Q4 release is much larger than in 1999."
+   },
+   {
+    "item": "Customer deposits and escrow cash reclassified into operating cash flow in later filings (1996 escrow, 1998 and 1999 deposits), lifting prior-year CFO",
+    "explained": "partly",
+    "why": "The changes are disclosed and applied consistently to all comparative years, and net income and total liabilities are unchanged. This is supportive but still rests on management's own presentation. No auditor or SEC comment confirms the changes were required."
+   },
+   {
+    "item": "Segment intersegment eliminations for 1997 and 1998 re-presented without a stated reason",
+    "explained": "no",
+    "why": "No explanation was found, and the restated eliminations move up and down against rising financial services revenue. It affects segment revenue only, with total revenue unchanged, so it is small."
+   },
+   {
+    "item": "Former CFO (resigned 8/31/2000) joined the audit committee on 2/13/2001, which is not independent under NYSE rules, and the CFO changed in the audit year",
+    "explained": "partly",
+    "why": "This is fully disclosed in the proxy and justified under the NYSE exception, and the Board is mostly independent. But the justification is management's own business judgment, and the former CFO is reviewing statements she prepared for most of the period."
+   },
+   {
+    "item": "Minimal internal control disclosure, with no 8-K for the CFO change",
+    "explained": "partly",
+    "why": "Disclosure of no weakness is consistent with 2000 rules, and the unqualified Deloitte opinion for all five years is independent support. Nothing independent shows the controls work. The auditor's fee is also small ($191K)."
+   },
+   {
+    "item": "Cash flow lines and balance sheet inventory differ: the year-end inventory balance rose $16.7M, but the cash flow shows a $10.2M decrease in inventories",
+    "explained": "partly",
+    "why": "The gap fits the $20.2M of developed lots taken from the JVs as non-cash distributions in 2000. The JV figures come from management, but the arithmetic is consistent with the notes."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Cash flow statement: operating cash flow $52,504K (2000), -$25,845K (1999), $13,716K (1998); inventories +10,219; receivables -9,971; other liabilities +10,123; the deposit reclassification is stated in the notes."
+   },
+   {
+    "file": "external/proxy/2001-03-13.txt",
+    "kind": "management",
+    "detail": "Anderson 'does not qualify as independent under NYSE rules'; the Board determined her membership is required in its 'business judgement'; the audit committee says it discussed internal controls."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion dated Feb 16, 2001, with no explanatory paragraph and no change of auditor or disagreement in five years."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No 8-K, SEC comment letter, NT filing or 10-K/A through 2001-03-28; regular 10-Q and proxy filing dates."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No open-market purchases or sales by officers or directors; only a private 75,000-share sale to the company and an option exercise."
+   },
+   {
+    "file": "FY1997.txt / FY1999.txt / FY2000.txt",
+    "kind": "independent",
+    "detail": "Figures that must reconcile across filings: net income and total liabilities unchanged, with only classification changes in prior-year cash flows and segment eliminations."
+   }
+  ],
+  "innocent_explanation": "The Q4 cash release is the normal homebuilder year-end pattern. The delivery peak converts inventory to cash, spec homes fell, and non-cash JV lot distributions explain the balance sheet gap. The reclassifications of customer deposits and escrow cash are presentation clean-ups applied consistently to all comparative years. The segment elimination changes are a minor re-presentation. The former CFO's committee seat is a disclosed exception made for continuity. The evidence points to a low risk, but a Q1 2001 rebuild could not be tested."
+ }
+}

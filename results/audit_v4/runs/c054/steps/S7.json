@@ -1,0 +1,92 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.21352,
+   "duration_ms": 38322,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 100758,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Three earlier views were corrected, and none of the corrections makes a misstatement more likely. (1) The 'unexpected' 3.9% inventory growth against the profile's 12.6% was a definitional difference. Land and development rose 12.6% ($254.4M to $286.5M), while houses under construction and spec homes fell. (2) The expectation that capitalized interest would be about 50% of interest incurred was wrong. Only about $1.45M of $19.8M incurred (about 7%) was added to the balance in 2000, and the balance stays at about 2-2.5% of inventory. (3) The receivable rise of 25% that raised the revenue cut-off concern is almost entirely mortgage loans to be funded ($47.4M against $36.8M). Trade receivables fell ($3.2M to $2.6M). The sizing is therefore wrong, but the underlying question of whether late-December closings were genuine remains open. A further point is that the H5 expectation of gain on sale tracking volume is contradicted. Gain per dollar of loans rose from 1.40% to 1.49% to 1.64%, and revenue grew 19.9% on about 9% volume growth. The H5 test also found that deferred hedge gains fell from $6.2M to $3.9M in 2000, so about $2.3M of previously deferred gains may have been released into 2000 income. That release was not analysed. The non-cash JV lot distributions ($20.2M) explain the gap between the $16.7M inventory rise on the balance sheet and the $10.2M inventory line in the cash flow, but this reconciliation uses management's own note.",
+  "unresolved": [
+   "Whether the late-December 2000 closings and the $47.4M of loans to be funded were genuinely funded in January. The Q1 2001 10-Q is not available, so no independent subsequent-funding or cancellation evidence exists.",
+   "Whether the Q4 2000 operating cash flow ($51.4M, 98% of the year) and the $37.8M Q4 inventory fall reverse in Q1 2001. This is untestable and rests on the seasonal-bulge explanation.",
+   "Adequacy of the inventory, warranty and other reserves. The policy is boilerplate ('deemed adequate'), there is no roll-forward, and the $13.7M customer-deposit reclassification into other liabilities blurs the roll-forward.",
+   "Why gain on sale per dollar of loans rose in 2000 (1.64%). It rests only on management's statement about favourable market conditions. The $3.9M deferred hedge gain also sits against a $0.9M fair-value loss on the forwards, and the two are not reconciled.",
+   "Undisclosed bonus targets, with executive bonuses at or near the cap two years running. Whether net income was managed to reach the cap cannot be tested from the filings.",
+   "The unexplained re-presentation of 1997-98 intersegment eliminations, which move non-monotonically while financial services revenue rises each year.",
+   "The former CFO, who prepared most of the 2000 statements, joined the audit committee on 2/13/2001 although she is not independent under NYSE rules. The other control and governance concerns are management override under family control, no nominating committee, a small audit fee ($191K) and no internal control report.",
+   "The Nov 2000 purchase of 75,000 shares from the President is omitted from the related-party footnote. Form 4 data is empty, so the pricing cannot be verified independently.",
+   "The effective tax rate fell from 40.6% to 39.5% to 38.8% while income rose. No hypothesis tested it.",
+   "Covenant compliance. Only about $2.15M of retained earnings was available for dividends and buybacks at year end, yet 1.4M shares (about $24M) were repurchased in 2000. No hypothesis tested it.",
+   "The Benford nonconformity (MAD 0.0166) and the missing F-score and M-score. These are weak signals and were not tested."
+  ],
+  "strengthened": [
+   "The incentive and pressure picture. Net income growth fell to 6.8% after +50.5%, the CEO bonus was exactly at the 5x cap in 1999 and nearly at the cap in 2000, and the gain-on-sale rate rose in the slow-growth year. The earnings-pressure concern was not eased by any test.",
+   "The concern about management-judgement income in financial services. Gain on sale per dollar of loans rose each year, and the release of about $2.3M of deferred hedge gains in 2000 is an additional unexamined source of income.",
+   "The concern over completeness of related-party disclosure. The 2001 proxy discloses the President's share sale, but Note 2 of the 10-K omits it.",
+   "The governance concern around the audit committee. The non-independent seat for the former CFO is confirmed, and it was justified only by the Board's own business judgement.",
+   "The reliance on management evidence. Almost every explanation (loans to be funded, D.C. lot mix, favourable market conditions, seasonality) comes from management's own filing, and no subsequent-period data is available to corroborate it."
+  ],
+  "weakened": [
+   {
+    "concern": "Inventory growth conflict (3.9% against 12.6%) and the suggestion of an inventory build-up problem",
+    "evidence": "The audited balance sheet reconciles: land and development rose to $286,461K from $254,385K, and total inventory is up 3.9% because houses under construction fell as spec homes dropped from 135 to 107. The deferred tax asset on the inventory reserve was stable ($2,937K against $2,888K). The evidence is internal reconciliation across the financial statements plus the unqualified Deloitte opinion, not an external confirmation."
+   },
+   {
+    "concern": "Trade receivables (trade AR) rising faster than revenue as a sign of fictitious or unfunded revenue",
+    "evidence": "Trade accounts receivable fell, and the increase is mortgage loans to be funded. The FY1999 Note 3 shows $40.3M for 1998, so the 1999 balance was unusually low. The Q4 revenue share (30.0% against 29.9%), Q4 net margin (4.4% in both years), backlog conversion, cancellation rates (11-13%) and the spec-home count all match prior years. There are also no 8-Ks, SEC comment letters or 10-K/As. This is partial relief only, since subsequent funding is not independently verified."
+   },
+   {
+    "concern": "Margin and reserve manipulation in 2000",
+    "evidence": "Homebuilding margin fell 0.3 points and housing margin fell 0.2 points in a year of cost inflation. Warranty expense is stable at 0.9-1.0% of cost of sales, and the warranty and other reserve deferred tax asset rose ($4,095K to $5,667K). The quarterly accrued liabilities series in the 10-Qs shows no Q4 reversal. No impairment, write-down or restatement appears in five years."
+   },
+   {
+    "concern": "Off-balance-sheet JV and lot-sale abuse",
+    "evidence": "The JV summarized balance sheet agrees with the company's equity of $21.3M. Distributions at cost ($17.4M, $19.0M, $20.2M) tie to the supplemental cash flow disclosures and are stable. JV debt is nil and completion-bond letters of credit are small ($5.2M). Lot and land sales are only about 2% of revenue, and the 2000 lot margin (17.3%) is within the 1998-99 range (14.4%-28.8%). Again this is reconciliation within audited filings, not a third-party confirmation."
+   },
+   {
+    "concern": "Financial services deferral of hedge gains as a way to inflate income",
+    "evidence": "Deferred hedge gains fell from $6.2M to $3.9M, not up. Committed loans of about $133M against about $150M of forwards is consistent with the stated 70% hedge policy. Segment pre-tax income of $12.2M ties to the segment note. The decline in the deferred balance lessens the deferral concern, though it creates the release question noted above."
+   },
+   {
+    "concern": "Insider-trading or disclosure-evasion signals around year end",
+    "evidence": "Form 4 data and the events files show no open-market insider trades, no NT filings and no late proxy or 10-Q filings. The empty Form 4 file is uninformative in itself, but it shows no post-year-end selling."
+   },
+   {
+    "concern": "Prior-year cash flow reclassifications as concealment",
+    "evidence": "The reclassifications (deposits and escrow) are applied consistently to all comparative years, and net income and total liabilities are unchanged. The restated 1997-99 cash flows were published in later 10-Ks audited by Deloitte, and there is no auditor disagreement in five years. This weakens the concern but is not independent proof that the changes were required."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "Income tax expense, accrued bonuses and other accrued liabilities (earnings-management cushions)",
+    "how": "With net income growth slowing to 6.8% and bonuses near the cap, management uses discretionary accruals and tax provisions to reach the target. Examples are a falling effective tax rate (40.6% to 39.5% to 38.8%), release of deferred hedge gains (about $2.3M), release of bonus or warranty accruals in Q4, or a deferred tax valuation adjustment. The reclassified 'Other liabilities' line, now holding $13.7M of deposits, hides any release.",
+    "concealment": "The tax rate is within the normal 38-41% range. Accruals sit in aggregate liability lines, and the reclassification of customer deposits breaks the line's history. Q4 net margin (4.4%) was matched to the prior year.",
+    "if_true": "The tax rate reconciliation shows unexplained items or a state-tax benefit that grows. The Q4 2000 effective rate is below the Q1-Q3 rates. Bonus accrual does not move with the net income that triggered the near-cap payments. Deferred hedge gains are released in Q4 without a matching pipeline change. Later years show reversals or a rate jump.",
+    "if_false": "The rate reconciliation is stable and explained by identified state and credit items. The quarterly rates in the 10-Qs are flat. Bonus accruals follow the proxy payments. The hedge gain release ties to loans sold in Q4."
+   },
+   {
+    "id": "F2",
+    "area": "disclosure",
+    "account": "Debt covenant compliance, share repurchases and the going-concern/financing note (bank facility, $30M warehouse line)",
+    "how": "The company repurchased 1.4M shares (about $24M) and bought 75,000 shares from the President while only about $2.15M of retained earnings was available for dividends and buybacks under the covenants. Reported income, inventory valuation or classification could be shaped to keep net worth, working-capital and inventory ratio covenants met, and to protect the borrowing base and the June 2001 warehouse renewal. Any waiver or breach could be omitted or understated.",
+    "concealment": "The covenant description is generic. The facility was refinanced in August 2000 with 'minor' covenant modifications, and the 'available for dividends' figure is stated without a computation. The facility is unsecured and floats on a borrowing base, so a breach would not obviously show.",
+    "if_true": "A covenant calculation in the notes shows that the buyback exceeded the permitted amount or required a waiver. The 10-Q for Q1 2001 or later filings report an amendment, waiver or higher pricing. Net worth sits close to the minimum. The warehouse line is renewed on worse terms, or an 8-K or debt reclassification appears.",
+    "if_false": "Net worth ($228.9M) and working capital are well above the minimums. The August 2000 amendment, with $167.5M of unused availability, fits the stated capacity for buybacks. Retained earnings available is simply a covenant formula figure. The warehouse line is renewed without change."
+   }
+  ]
+ }
+}

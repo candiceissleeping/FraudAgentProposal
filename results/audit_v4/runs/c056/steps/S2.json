@@ -1,0 +1,88 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.06735,
+   "duration_ms": 23101,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 19801,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Allowance for loan losses / total loans",
+    "expected": "Roughly 1.6%-1.9% in 1999-2001, rising in 2002 and again in 2003 to about 2.1%-2.2% (2.19% at 12/31/03 vs 1.83% in 2002), and moving with nonperforming loans.",
+    "reason": "Asset quality deteriorated in 2002 and nonperforming assets stay elevated into 2004. The loan mix shifted toward commercial real estate, construction and commercial loans, which carry more risk than residential and consumer loans. A reserve ratio that rises with problem loans is normal; a flat or falling ratio while nonperforming loans rise would be a warning sign."
+   },
+   {
+    "relationship": "Allowance / nonaccrual (nonperforming) loans",
+    "expected": "Coverage should fall when problem loans jump (2002) and then stay moderate, perhaps 100%-170% in 2003 given $75.4m nonperforming loans against $116.5m allowance (about 155%). It should not move opposite to the trend in nonperforming loans.",
+    "reason": "Nonperforming loans rise ahead of the reserve in a downturn, and charge-offs then draw the reserve down. Coverage well above 100% is expected for a bank that calls itself well capitalized. A sudden rise in coverage with no loss events, or a sharp fall with stable reserves, would need explanation."
+   },
+   {
+    "relationship": "Provision for loan losses / average loans",
+    "expected": "Low in 2000-2001 (about 0.5%-0.6%), a peak in 2002 (about 1.1%, $55.5m provision), and a slight decline in 2003 (about 0.9%, $49.0m).",
+    "reason": "Provision follows charge-offs and reserve building. The 2002 peak reflects the large single-credit charge-offs ($38.6m on ten credits) and weaker credit quality. A 2003 decline is plausible only if net charge-offs also fell (0.61%) and nonperforming loans stabilised."
+   },
+   {
+    "relationship": "Net charge-offs / average loans",
+    "expected": "Modest in 1999-2001 (below roughly 0.5%-0.7%), peaking in 2002 at about 1.0% (the profile gives 1.01%), then easing to about 0.6% in 2003.",
+    "reason": "Charge-offs lag the weak 2001-2002 economy and are lumpy because a few large credits drove 2002. Charge-offs fell in 2003 as rates dropped and the largest problem credits were already written off, though a single $6.1m charge-off shows lumpiness remains."
+   },
+   {
+    "relationship": "Provision vs net charge-offs",
+    "expected": "Provision above net charge-offs in most years, with the gap largest in 2001 (reserve building), and in 2003 provision still above net charge-offs (about $49m vs about $31m) so the reserve grows. In 2002 provision and charge-offs should be close.",
+    "reason": "Reserve growth with loan growth and acquisitions requires provision above charge-offs. The allowance rose from 1.83% to 2.19% of loans, which requires a provision well above net charge-offs. If provision were far below charge-offs while the reserve ratio rose, that would be inconsistent."
+   },
+   {
+    "relationship": "Other real estate owned (OREO) and nonperforming assets",
+    "expected": "OREO small in 1999-2001, then jumping in 2002-2003 to around $11m (the $9.2m foreclosed development loan is 82.5% of OREO). Nonperforming assets/(loans+OREO) near 1.6% in 2003, higher than in 1999-2001.",
+    "reason": "A single foreclosed real estate development loan dominates OREO, so it should behave in a lumpy way rather than build steadily. The February 2004 sale at a $2.7m gain suggests the carrying value was conservative; large OREO gains on disposal would indicate prior under-writedowns."
+   },
+   {
+    "relationship": "Impaired loans and specific allowance on them",
+    "expected": "Impaired loans rise in 2002 and remain high in 2003, roughly tracking nonaccrual loans (near or somewhat above $75m). The specific allowance should be a minority part of the total allowance and should be higher where charge-offs were concentrated.",
+    "reason": "SFAS 114 impaired loans largely overlap with nonaccrual commercial and real estate loans. A few large credits drive both the 2002 charge-offs and specific reserves. Impaired loans without a specific allowance should be well collateralised; a specific allowance that is small relative to impaired balances needs support from collateral values."
+   },
+   {
+    "relationship": "Troubled debt restructurings and loans past due 90 days",
+    "expected": "Restructured loans small and stable (low single-digit millions), with some increase after 2001 given the recast development loan. Past-due-90-days-still-accruing balances should be small relative to nonaccrual loans.",
+    "reason": "The profile shows a loan taken off nonaccrual on a recast with a new borrower in 2001, then returned to nonaccrual in 2002. That pattern suggests the restructuring classification and nonaccrual policy deserve attention. A company managing reported nonperforming loans would show restructured or past-due balances growing while nonaccrual is held down."
+   },
+   {
+    "relationship": "Net interest income vs loans and deposits",
+    "expected": "Net interest income grows with earning assets, from roughly $200m-$220m in 1999 to $287.1m in 2003, with a step-up in 2001-2002 from acquisitions. The margin should dip in 2001-2002 and recover to about 4.45% in 2003. Interest expense should fall in 2002-2003 faster than interest income as deposit rates fell.",
+    "reason": "Assets grew from $4.87bn to $7.11bn and loans from $4.0bn to $5.33bn, mostly through acquisitions. Declining rates cut deposit costs, helping the margin even with weak loan demand, and trust preferred refinancing at lower coupons also cut interest expense. Interest income/average loans should be consistent with loan yields and nonaccrual levels."
+   },
+   {
+    "relationship": "Securities and other gains as share of pre-tax income",
+    "expected": "Small in most years (a few percent), but notable in 2003: securities gains $8.8m plus the $4.0m branch gain and $15.6m mortgage gains are roughly 15%-20% of pre-tax income (pre-tax roughly $95m). Gains should be high in the years when earnings were weak (2002) rather than random.",
+    "reason": "The 2003 gains arose from the Allegiant exchange and donation and branch sales, which are one-offs timed by management. Because net income recovered from $45.2m to $62.8m, one should check how much of the rebound is from non-recurring gains and lower provision rather than core earnings. The Allegiant donation expense ($5.1m) partly offsets the gain."
+   },
+   {
+    "relationship": "Regulatory capital ratios",
+    "expected": "Total risk-based ratio just above the 10% well-capitalized line every year (about 10.0%-10.5%, 10.27% in 2003), and leverage ratio rising from 6.45% in 2002 to 7.62% in 2003. Tier 1 should depend heavily on trust preferred.",
+    "reason": "The company is acquisitive with cash, which creates goodwill and intangibles that reduce regulatory capital. It pays almost no dividends, so retained earnings build capital. It issues trust preferred to stay 'well capitalized'. The margin over 10% is thin, which creates pressure to avoid losses, understate the allowance or book gains. The 2003 leverage rise should be explained by earnings retention, trust preferred timing and the sale of branches."
+   },
+   {
+    "relationship": "Net income, ROA and ROE trend",
+    "expected": "Net income rises 1999-2001 ($44.2m to $64.5m), dips in 2002 ($45.2m) on the provision spike, and rebounds in 2003 ($62.8m). ROA stays around 0.9%-1.1% in good years and about 0.7% in 2002; ROE about 11%-14%.",
+    "reason": "Earnings are dominated by net interest income less provision. Because the provision is a discretionary estimate, earnings swing mostly with credit costs. With only a thin buffer over the capital minimum and covenants on minimum ROA, the 2003 rebound should be traceable to lower provision, wider margin and one-time gains rather than unexplained items."
+   },
+   {
+    "relationship": "Related-party and noninterest expense",
+    "expected": "IT outsourcing fees to First Services about flat at $26.8m in 2002-2003 ($23.1m in 2001) and a stable share of noninterest expense. Noninterest expense should grow with acquisitions and fall as a share of revenue (efficiency ratio 62.8% to 60.58%).",
+    "reason": "The fees are a contractual service priced without market tests and controlled by the Chairman's family. A stable level is consistent with a fixed contract. Charges that rise faster than activity, or an efficiency gain that comes from lower expense accruals, would be a concern."
+   }
+  ]
+ }
+}

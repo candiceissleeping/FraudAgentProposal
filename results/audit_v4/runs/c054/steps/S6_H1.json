@@ -1,0 +1,96 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.151509,
+   "duration_ms": 25061,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fovbi915; ls external external/10q | head -40; grep -n -i \"receivable\\|in transit\\|escrow\" FY2000.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fovbi915; sed -n 2780,2796p FY2000.txt; grep -n -i \"receivable\\|mortgage loans held\" FY1999.txt | head; grep -n -i \"cancel\\|backlog\" FY2000.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fovbi915; sed -n 1485,1525p FY2000.txt; sed -n 1700,1725p FY2000.txt; grep -n -i \"loans to be funded\" external/10q/2000-11-14*.txt external/10q/2000-08*.txt FY1999.txt | head; ls external/10q | tail -2",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fovbi915; sed -n 1810,1830p FY2000.txt; python3 -I -c \"\nprint(2406+914,1209/(2406+914),1154/(2420+888),47362/1209,36764/1154,40263)\"; grep -n -i \"cancellation\" FY1999.txt | head -5",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 54932,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read Note 3 (Receivables) in FY2000.txt to split the 25% rise in receivables ($39,988K to $49,959K) into its parts.",
+   "Compared the Note 3 split with FY1999.txt, which shows mortgage loans to be funded of $36,764K (1999) and $40,263K (1998).",
+   "Used the quarterly operating data in FY2000.txt to compare Q4 homes delivered (1,209 vs 1,154), Q4 backlog conversion and year-end backlog with 1999.",
+   "Read the cancellation and backlog definitions in FY2000.txt and FY1999.txt. Cancellation rates were 12.2%, 11.1% and 12.8%, and unsold spec homes fell from 159 to 135 to 107.",
+   "Checked external/events.md and the 8-K, comment-letter and late-filing tables (8k_events.csv, letters.csv, nt.csv, all empty). No 8-K, SEC comment letter, NT filing or 10-K/A exists. external/10q ends with the Q3 2000 10-Q, so the Q1 2001 test of this hypothesis is not possible.",
+   "Checked external/form4.csv for open-market insider trades around year end. It shows none. The only related-party event is the Nov 2000 sale of 75,000 shares by the President to the company."
+  ],
+  "anomalies": [
+   {
+    "item": "Receivables rose 24.9% ($10.0M) against revenue growth of 9.7%, and DSO went from 17 to 20 days",
+    "explained": "partly",
+    "why": "Note 3 shows $47.4M of the $50.0M is 'mortgage loans to be funded' for houses closed before Dec 31 and later funded by unrelated lenders. Trade accounts receivable actually fell, from $3.2M to $2.6M. The note is management's own, and the funding is not confirmed by any independent source in the files, such as Q1 2001 data. The Q4 comparison is also not clean, since loans to be funded were $40.3M at year-end 1998."
+   },
+   {
+    "item": "Mortgage loans to be funded rose 29% ($36.8M to $47.4M) while Q4 homes delivered rose only 4.8% (1,209 vs 1,154)",
+    "explained": "partly",
+    "why": "This is about $39K per Q4 closing against $32K a year earlier. The 1999 balance was unusually low compared with 1998 ($40.3M), so part of the rise is normalisation. Funding timing around the year end could also explain it. No independent evidence confirms the timing, and the Q1 2001 10-Q is not in the files."
+   },
+   {
+    "item": "Q4 2000 deliveries and revenue could include pulled-forward or unfunded closings (Q4 revenue +10.1% vs Q4 1999, and 30.0% of the year vs 29.9%)",
+    "explained": "partly",
+    "why": "The Q4 revenue share and net margin (4.4%) match Q4 1999, and backlog conversion is similar (36.4% vs 34.9% of opening backlog plus new contracts). Year-end backlog was 2,111 homes against 2,154, which fits a normal delivery pattern with no sign of an abnormal pull-forward. All of this comes from management-prepared tables, and none of it is independently verified."
+   },
+   {
+    "item": "Q4 2000 operating cash flow of $51.4M (98% of the year) and a $37.8M fall in inventory",
+    "explained": "partly",
+    "why": "This is consistent with the Q4 delivery bulge and with spec homes falling from 135 to 107. It does not point to unfunded closings, because cash flow rose with the inventory release. The size is larger than in Q4 1999, and no independent source corroborates it."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 3: mortgage loans to be funded $47,362K (1999: $36,764K) and accounts receivable $2,597K ($3,224K), total $49,959K. 'houses sold and closed prior to December 31, which were subsequently funded by unrelated lending institutions'. Q4 homes delivered 1,209 vs 1,154. Backlog 2,111 vs 2,154. Cancellation rates 12.2%, 11.1% and 12.8%. Spec homes 107, 135 and 159."
+   },
+   {
+    "file": "FY1999.txt",
+    "kind": "management",
+    "detail": "Note 3: mortgage loans to be funded $36,764K (1999) and $40,263K (1998). Accounts receivable $3,224K and $2,098K. Receivables fell in 1999."
+   },
+   {
+    "file": "external/events.md, 8k_events.csv, letters.csv, nt.csv, form4.csv",
+    "kind": "independent",
+    "detail": "No 8-Ks, SEC comment letters, late-filing notices, amended 10-Ks, or open-market insider trades by officers or directors through 2001-03-28. The 10-Q series ends with Q3 2000."
+   },
+   {
+    "file": "FY2000.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion dated Feb 16, 2001, with no explanatory paragraph. This is weak evidence of cut-off, because it is a general opinion and says nothing specific about the year-end receivables."
+   }
+  ],
+  "innocent_explanation": "The receivable increase is almost entirely mortgage loans to be funded, which are loans on homes closed in the last days of December that unrelated lenders funded in early January. That balance depends on the day of the week the year ends and on when funding falls. Q4 deliveries grew 4.8%. The 1999 balance was unusually low compared with 1998 ($40.3M). Trade receivables actually fell. Quarterly margins, revenue share, backlog conversion, cancellation rates and spec-home counts are all in line with the previous year."
+ }
+}

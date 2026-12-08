@@ -1,0 +1,195 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.28072600000000003,
+   "duration_ms": 149048,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 39196,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Allowance / total loans: about 1.6%-1.9% in 1999-2001, rising in 2002 and again in 2003 to about 2.1%-2.2%",
+    "observed": "The ratio was 1.71%, 1.71%, 1.80%, 1.83% and 2.19% for 1999-2003. 2003 matches. The 2002 rise was only 0.03 points even though charge-offs reached 1.0% of loans and nonaccrual loans were up 12%. The step-up came in 2003, when loans fell 1.9% and nonaccrual loans grew only 2.9%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance / nonaccrual loans: coverage falls when problem loans jump in 2002, then is moderate (about 155%) in 2003",
+    "observed": "Coverage was 187%, 163%, 149%, 136% and 154.5% for 1999-2003. It fell steadily to a low in 2002 and recovered in 2003 to the expected 155%. It was above 100% every year.",
+    "consistent": true
+   },
+   {
+    "expectation": "Provision / average loans: low in 2000-2001 (about 0.5%-0.6%), peak in 2002 (about 1.1%), slight decline in 2003 (about 0.9%)",
+    "observed": "Provision / loans was 0.3%, 0.3%, 0.4%, 1.0% and 0.9% for 1999-2003. The 2002 peak and the 2003 decline fit. The 2000-2001 levels were below the expected 0.5%-0.6%, even though nonaccrual loans grew 37% and 30% in those years.",
+    "consistent": true
+   },
+   {
+    "expectation": "Net charge-offs / average loans: modest in 1999-2001, about 1.0% in 2002, about 0.6% in 2003",
+    "observed": "Net charge-offs / loans were 0.2%, 0.2%, 0.4%, 1.0% and 0.6% for 1999-2003 ($8.4m, $7.2m, $22.0m, $54.6m, $32.7m). This matches. Quarterly, $27.2m (50%) of the 2002 charge-offs fell in Q4. 2003 Q1 was very low ($2.5m) and Q2-Q3 were about $11-12m.",
+    "consistent": true
+   },
+   {
+    "expectation": "Provision above net charge-offs in most years, with the largest gap in 2001; close to equal in 2002; about $49m vs $31m in 2003",
+    "observed": "Provision / charge-offs was 1.55x, 1.96x, 1.07x, 1.02x and 1.50x for 1999-2003. 2002 (1.02x) and 2003 ($49.0m vs $32.7m, 1.50x) fit. The gap was largest in 2000, not 2001. In 2001 provision barely exceeded charge-offs ($23.5m vs $22.0m) while nonaccrual loans rose 30%. The 2001 allowance rose $15.6m, but provision less charge-offs explains only $1.5m. The rest (about $14m) must have come from acquired allowances. The quarterly allowance roll-forwards tie exactly for 2002 Q2-Q4 and 2003 Q2-Q4. Q1 of each year carries an acquisition add of $1.4m and $0.8m.",
+    "consistent": false
+   },
+   {
+    "expectation": "OREO small in 1999-2001, then rising to about $11m in 2002-2003",
+    "observed": "OREO was $2.1m, $2.5m, $4.3m, $7.6m and $11.1m for 1999-2003. This matches. Quarterly, it was $15.9m in 2003 Q1 (after the January foreclosure of the $9.2m development loan), then $15.1m, $10.5m and $11.1m. That implies about $5m of OREO disposals or write-downs during 2003.",
+    "consistent": true
+   },
+   {
+    "expectation": "Impaired loans track nonaccrual loans (near or above $75m); specific allowance is a minority of the total allowance",
+    "observed": "Impaired loans were $75.4m in 2003 against nonaccrual loans of $75.35m. In every year impaired loans equal nonaccrual loans plus restructured loans exactly, so the series gives no independent view. The specific allowance was $8.2m, $10.3m, $16.5m, $14.8m and $17.7m, or 19%-25% of impaired loans and about 15% of the 2003 allowance. It fell in 2002 (to $14.8m) even though impaired loans rose 12%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Restructured loans small and stable, with some increase after the 2001 recast; past-due-90-days small relative to nonaccrual",
+    "observed": "Restructured loans were $3.0m, $3.0m, $2.0m, $1.9m and $13k for 1999-2003. They fell from 2001 instead of rising, and then dropped 99% in 2003 while nonaccrual loans rose. Past-due-90-day balances were not supplied, so that half cannot be tested.",
+    "consistent": false
+   },
+   {
+    "expectation": "Net interest income grows with earning assets (to $287.1m in 2003); the margin dips in 2001-2002 and recovers in 2003; interest expense falls faster than interest income",
+    "observed": "NII was $194.4m, $235.1m, $253.7m, $268.2m and $287.1m for 1999-2003 (+7.1% in 2003, against average assets up about 2%). Interest income fell 8% in 2003 ($424.9m to $391.2m) and interest expense fell about 34% ($156.7m to $104.0m). This fits the expectation for 2003. The 2000-2001 values are on the old presentation, so the five-year series is not on one basis. On a restated basis, 2002 NII growth (about 14%) was above average-asset growth (about 12%), so no margin dip is visible in 2002.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gains are a few percent of pre-tax income in most years but notable in 2003, and should be high in the weak year 2002 rather than random",
+    "observed": "Securities gains were $0.8m, $0.2m, $18.7m, $0.09m and $8.8m for 1999-2003. In 2003 the securities, branch and mortgage gains ($8.8m, $4.0m, $15.6m) are about 13% of pre-tax income without the mortgage gains and about 30% with them, which fits the expectation. The timing does not fit. 2002 (the weak year) had almost no gains, while 2001 (an already strong year) had $18.7m, about 29% of net income.",
+    "consistent": false
+   },
+   {
+    "expectation": "Capital: total risk-based ratio just above 10%; leverage rising from 6.45% to 7.62%; reliance on trust preferred",
+    "observed": "Equity / assets rose steadily from 6.1% to 7.7% (6.0% in 2000), consistent with the rising leverage ratio. The risk-based and Tier 1 ratios were not supplied, so the thin margin over 10% cannot be tested. Part of the 2003 improvement came from shrinkage: assets fell 3.2%, deposits 3.4% and loans 1.9%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Net income: rises 1999-2001, dips in 2002, rebounds in 2003; the rebound should be traceable to lower provision, wider margin and one-time gains",
+    "observed": "Net income was $44.2m, $56.1m, $64.5m, $45.2m and $62.8m, so the shape is as expected. The 2003 rebound of $17.6m is not mainly lower provision (down only $6.5m, to $49.0m). It comes from NII (+$19m) and noninterest income (+$20m on the restated base). Noninterest income includes about $12.8m of one-time securities and branch gains and a $9m rise in mortgage gains. Q1 2003 was the best quarter ($19.0m) and included the $6.3m Allegiant gain. ROA of about 0.87% on average assets is consistent.",
+    "consistent": true
+   },
+   {
+    "expectation": "Related-party IT fees flat at $26.8m; noninterest expense and efficiency ratio consistent with the trend",
+    "observed": "The figures supplied contain no related-party fee or 2003 noninterest-expense line, so the expectation cannot be tested numerically. The only expense data are restatements of prior years: 2002 noninterest expense $232.8m restated to $210.8m, and 2001 $230.3m to $211.7m and then to $202.2m. Each offsets a matching reduction in noninterest income or increase in interest expense, so pre-tax income is unchanged. The profile's 62.80% efficiency ratio for 2002 matches the restated basis.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Revenue comparability: noninterest income and expense restated for net presentation of mortgage banking",
+    "years": "2001, 2002, 2003",
+    "observed": "2002 noninterest income was first published at $89.5m and is now $67.5m (-$21.9m). Noninterest expense moved from $232.8m to $210.8m (-$21.9m). 2001 noninterest income went from $98.6m to $89.1m, and expense from $230.3m to $211.7m and then $202.2m. The 2003 growth of 29.9% ($87.7m vs $67.5m) is measured on the restated base. On the original basis 2003 would be about flat or down against $89.5m. Each restatement is exactly offset in expense, interest expense or noninterest income, so net income is unchanged.",
+    "why_unexpected": "The profile expected steady revenue growth. The headline noninterest-income rise is largely a presentation effect, and the program's five-year segment series (98.6, 89.5, 87.7) mixes bases. The pre-tax-neutral offsets mean no income effect, but trend, efficiency-ratio and margin comparisons across years are unreliable.",
+    "size": "moderate"
+   },
+   {
+    "item": "Q4 2003 computed revenue far below earlier quarters",
+    "years": "2003",
+    "observed": "Q4 revenue was $101.7m against $131.3m, $123.7m and $122.2m in Q1-Q3 (about -17% from Q3). Q4 should have included the $4.0m branch gain and the $2.3m Allegiant gain. Q4 share of annual revenue is 21.2% against 25.2% in 2002. Q4 net income was $15.4m, up from $13.7m in Q3.",
+    "why_unexpected": "Revenue fell by about $20m while profit rose. 2002 Q1-Q3 and Q4 ties to the old gross presentation. The roughly $20m gap is close to the $21.9m mortgage-banking netting restatement, so Q4 (annual minus 10-Q year-to-date) probably mixes net annual figures with gross 10-Q figures. Q4 revenue and margin therefore cannot be relied on. Quarterly net income is unaffected.",
+    "size": "moderate"
+   },
+   {
+    "item": "Quality of the 2003 earnings rebound",
+    "years": "2003",
+    "observed": "Net income was up 39% to $62.8m. Provision fell only $6.5m. Noninterest income was up $20m, including securities gains of $8.8m (Allegiant exchange $6.3m and contribution $2.3m), a branch-sale gain of about $4.0m and mortgage gains up from $6.5m to $15.6m. A $5.1m contribution expense to the Chairman's family foundation partly offsets them. Q1 2003 net income of $19.0m was the highest quarter.",
+    "why_unexpected": "A material part of the rebound rests on discretionary, one-time gains whose timing management controls. The family foundation donation links the gain to a related party. The covenants (minimum ROA) and the thin capital margin give a motive to realise gains.",
+    "size": "moderate"
+   },
+   {
+    "item": "Securities gains in 2001, none in 2002",
+    "years": "2001, 2002",
+    "observed": "Securities gains were $18.7m in 2001 (about 29% of net income of $64.5m), against $0.2m in 2000 and $0.09m in 2002. They were large in a strong year and nil in the weak year.",
+    "why_unexpected": "The profile attributes only $2.1m of 2001 gains (credit card and student loan sales). The expected pattern was gains concentrated in weak years. This is a one-off that supported 2001 earnings, alongside the $8.1m FBA tax valuation allowance release.",
+    "size": "moderate"
+   },
+   {
+    "item": "Cash flow from operations versus earnings",
+    "years": "1999-2003",
+    "observed": "Operating cash flow was +$133.4m, -$15.5m, -$95.4m, -$237.6m and -$25.6m against net income of $44-65m. Cumulative 2000-2003 operating cash flow is about -$374m against net income of about $229m. Accruals / assets were -1.8%, 1.2%, 2.4%, 3.9% and 1.2%. Quarterly operating cash flow swung between +$58.2m and -$117.6m.",
+    "why_unexpected": "Earnings are not backed by operating cash for four straight years, and 2002 operating cash flow was 5.3 times net income in the negative direction. The likely cause is mortgage loans held for sale (originations in operating activities, $1.6bn of sale proceeds in 2002), but the profile gives only the $145.7m year-end 2003 balance. Prior-year investing and financing flows were also revised by $0.8m with operating cash flow unchanged.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reserve building lagged problem loans in 2001-2002",
+    "years": "2001, 2002",
+    "observed": "Nonaccrual loans grew 37% and 30% in 2000 and 2001. 2001 provision was $23.5m, only 1.07x net charge-offs (which tripled). About $14m of the $15.6m increase in the 2001 allowance came from acquisitions. In 2002 the allowance ratio stayed at 1.83% (1.80% in 2001) despite charge-offs of 1.0% of loans, and coverage of nonaccrual loans fell to 136%, the lowest in five years (113% at Q3 2002). Provision then jumped to $55.5m.",
+    "why_unexpected": "The allowance was expected to rise with problem loans. Provisioning was slow in 2001, when net income and capital ratios were strong, and was caught up in 2002. This is consistent with discretion in the provision.",
+    "size": "moderate"
+   },
+   {
+    "item": "2003 reserve build in a year of falling loans and flat problem loans",
+    "years": "2003",
+    "observed": "Provision of $49.0m exceeded net charge-offs of $32.7m by $16.3m. Loans fell 1.9%, nonaccrual loans rose only 2.9% (to $75.4m), impaired loans were flat and charge-offs fell 40%. The allowance rose 17% to $116.5m, or 2.19% of loans. Specific allowances rose $2.9m, to 23.5% of impaired loans.",
+    "why_unexpected": "A conservative direction does not raise earnings. But the build of about $16m is similar in size to the one-time gains of about $12.8m and was done while net income rebounded. This is a pattern consistent with earnings smoothing or capital management, and it needs support from the allowance model.",
+    "size": "moderate"
+   },
+   {
+    "item": "Round-number provisions in 2002-2003",
+    "years": "2002, 2003",
+    "observed": "Quarterly provisions were $13.0m, $12.0m, $13.7m and $16.8m in 2002 and $11.0m, $10.0m, $15.0m and $13.0m in 2003, giving annual totals of exactly $55,500k and $49,000k. 1999-2001 provisions were not round ($13,073k, $14,127k, $23,510k). Quarterly net income in several 10-Q quarters is also round ($8,000k, $14,700k, $13,700k).",
+    "why_unexpected": "Provisions that land on round figures each quarter look set to a target rather than built from a loan-by-loan model. The pattern appears when the provision became the main swing factor in earnings.",
+    "size": "moderate"
+   },
+   {
+    "item": "Q4 2002 pattern: charge-offs, allowance drawdown and record quarterly profit",
+    "years": "2002",
+    "observed": "Q4 net charge-offs were $27.2m (50% of the year), against a provision of $16.8m, so the allowance fell $10.4m (from $109.9m to $99.4m). Nonaccrual loans spiked to $97.3m at Q3 and fell to $73.2m at Q4. Net income rose every quarter, from $8.0m to $9.4m, $13.0m and $14.8m, the highest of the year, despite the highest provision. Q4 was 32.8% of annual net income and 25.2% of revenue.",
+    "why_unexpected": "Profit rose through a year of deteriorating credit, with the largest write-offs and reserve drawdown at year-end. The Q4 profit rise is not explained by revenue (+$4.4m on Q1) and implies lower expenses or tax. The roll-forward ties, so it is consistent with write-offs of previously reserved loans, but it is worth following up.",
+    "size": "moderate"
+   },
+   {
+    "item": "Net interest income and expense reclassifications that change the series",
+    "years": "2000, 2001, 2002",
+    "observed": "Guaranteed preferred debenture cost was moved from noninterest expense to interest expense: NII 2000 $235.1m restated to $222.0m, and 2001 $253.7m restated to $235.1m. Liabilities in 2001 rose $235.9m when the beneficial interests moved into liabilities. In 2003 FIN 46 added $8.4m to 2002 total assets and liabilities (with interest income and expense each up $0.8m) and was described as a 'reclassification'.",
+    "why_unexpected": "The program's NII series is on mixed bases, so growth rates and margin trends are distorted (originally published NII shows 2001 NII as $253.7m against $235.1m restated, which is almost equal to the original 2000 figure of $235.1m). The $8.4m change in total assets cannot be a pure regrouping. Net income and equity are unchanged.",
+    "size": "small"
+   },
+   {
+    "item": "Restructured loans disappearing",
+    "years": "2003",
+    "observed": "Restructured loans fell from $1.9m to $13k, a 99% drop, while nonaccrual loans rose to $75.4m. There was an earlier $3.0m balance in 1999-2000.",
+    "why_unexpected": "A small increase was expected after the 2001 recast of a development loan. Possible reasons are payoffs, charge-offs or transfer to nonaccrual or OREO. The amount is small, but it touches the classification question the profile raised.",
+    "size": "small"
+   },
+   {
+    "item": "Equity growth below earnings and balance-sheet shrinkage in 2003",
+    "years": "2001-2003",
+    "observed": "2003 equity rose $30.8m against net income of $62.8m and preferred dividends of only $0.8m. The remaining $31m is probably accumulated other comprehensive income. 2001 and 2002 equity rose more than net income (+$95.8m vs $64.5m, and +$70.4m vs $45.2m). In 2003 assets fell 3.2%, deposits 3.4% and loans 1.9%.",
+    "why_unexpected": "The profile does not explain these other-comprehensive-income swings, which may involve the cash flow hedges ($26.1m gain, DIG G25 de-designation risk). Regulatory capital ratios, which sit close to the well-capitalized line, are also helped by the shrinkage.",
+    "size": "small"
+   },
+   {
+    "item": "OREO movements",
+    "years": "2002, 2003",
+    "observed": "OREO rose from $3.1m (Q3 2002) to $7.6m (Q4 2002), then to $15.9m at Q1 2003 and back down to $10.5m and $11.1m. The 2004 sale of the largest property at a $2.7m gain suggests it was carried below market value.",
+    "why_unexpected": "The decline of about $5m during 2003 and the gain on sale point to disposals or write-downs that the profile does not detail. This suggests conservative carrying values, which is not an inflation indicator.",
+    "size": "small"
+   },
+   {
+    "item": "Typographical inconsistency in the nonperforming-assets table",
+    "years": "2001",
+    "observed": "Allowance to nonperforming loans is shown as 144.36% in selected data and 44.36% in the FY2003 nonperforming-assets table. The 144.36% equals allowance divided by nonaccrual plus restructured loans ($97,164k / $67,308k).",
+    "why_unexpected": "No reason was given for the change. It is almost certainly a typographical error, but it is a small sign of weak proofreading of the disclosures.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test",
+    "years": "2003",
+    "observed": "MAD is 0.0155 over 2,699 numbers, above Nigrini's 0.015 nonconformity threshold.",
+    "why_unexpected": "Nonconformity is mildly unexpected. Bank tables contain many ratios, rates and rounded figures, so the test is weak evidence on its own.",
+    "size": "small"
+   }
+  ]
+ }
+}

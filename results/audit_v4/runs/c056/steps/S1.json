@@ -1,0 +1,276 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5450628999999999,
+   "duration_ms": 103545,
+   "num_turns": 42,
+   "n_tool_calls": 41,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2; ls -R | head -100; wc -l *.txt; cat external/proxy_index.csv | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2; cat external/letters.csv external/nt.csv | head; ls external/proxy external/letters external/amend 2>&1|head; grep -n \"FY2003\" index.md | head -80; for f in external/8k/2001* external/8k/2002* external/8k/2003-01*; do echo == $f; head -c 2500 $f | tail -c 1800; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2; ls external/proxy external/letters external/amend 2>&1|head; head -120 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2/external/8k; for f in 2001* 2002* 2003-01*; do echo == $f; sed -n 1,60p $f | cut -c1-600 | tail -35; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2; awk '/^## FY2003/{p=1} /^## FY2003/,/^## external/{print}' index.md | grep -v -i nonperforming | head -90; sed -n 1,200p external/8k_events.csv | cut -c1-400",
+     ""
+    ],
+    [
+     "Grep",
+     "^(## FY2003|## FY2002)",
+     "/tmp/audit_v4_jail_sfimkdl2/index.md"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/index.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/external/8k_events.csv",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "KPMG|Arthur Andersen|Ernst|Deloitte|PricewaterhouseCoopers|Price Waterhouse",
+     "/tmp/audit_v4_jail_sfimkdl2"
+    ],
+    [
+     "Grep",
+     "Item 3\\.\\s+Legal Proceedings",
+     "/tmp/audit_v4_jail_sfimkdl2"
+    ],
+    [
+     "Grep",
+     "KPMG|Arthur Andersen|Ernst &|Deloitte|Pricewaterhouse",
+     "/tmp/audit_v4_jail_sfimkdl2"
+    ],
+    [
+     "Grep",
+     "Item 9\\.\\s+Changes",
+     "/tmp/audit_v4_jail_sfimkdl2"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_sfimkdl2/external/8k && head -c 3500 2001-07-27_0001085204-01-500023.txt; echo =====; head -c 3500 2002-01-30_0001085204-02-000005.txt; echo ====; head -c 4500 2003-01-03_0001085204-03-000001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "contingent|specific reserve|Star Lane|Allegiant",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "specific reserve|contingent liabilit|lawsuit|litigation",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "Allegiant|Star Lane|Item 1.  Business|SEC|comment letter",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2002.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "well capitalized|covenant|Written Agreement|memorandum of understanding|cease and desist|Star Lane Trust|Chief Financial Officer",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "(Chief Financial Officer|Chief Executive Officer|resign|Acting)",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "RELATED PARTY|Related Party",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Transactions with Related Parties|\\(19\\)|\\(25\\)",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Perrine|Kathryn",
+     "/tmp/audit_v4_jail_sfimkdl2"
+    ],
+    [
+     "Grep",
+     "Competition",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "Williams|Chief Credit Officer",
+     "/tmp/audit_v4_jail_sfimkdl2/FY2002.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "First Banks, Inc. is a St. Louis-area bank holding company with $7.11bn of assets at 12/31/2003. It owns The San Francisco Company, which owns First Bank. First Bank has 147 branches in California, Illinois, Missouri and Texas. Competitors are other banks, thrifts, finance and leasing companies, credit unions, mortgage companies, securities firms and financial holding companies. Many non-bank rivals face less regulation. The 10-K says its cash-only acquisition model puts it 'at a competitive disadvantage' against stock acquirers. The 2003 10-K says acquisition prospects are 'somewhat limited' because sellers want higher premiums, so de novo branches were added (Houston and West St. Louis County in Feb 2004; McKinney, San Diego and Farmington planned for 2004). 2002 was weak: slow economy, a decline in asset quality, falling rates, and net income down to $45.2m. In 2003 deposit rates fell and the margin recovered to 4.45%, but loan demand stayed weak. Management expects nonperforming assets to stay elevated through most of 2004.",
+  "revenue_sources": "Revenue is mainly net interest income, with noninterest income second. 2003: interest income $391.2m, interest expense $104.0m, net interest income $287.1m. Noninterest income was $87.7m, up 29.9% (2002: $67.5m; 2001: $89.1m). Its main parts: gains on mortgage loans sold and held for sale $15.6m (2002: $6.5m); net securities gains $8.8m, including a $6.3m Allegiant exchange gain and a $2.3m gain on the Allegiant contribution; a $4.0m gain on selling four branches; bank-owned life insurance $5.5m; derivative gains $0.5m; plus service charges, loan servicing and ATM/debit fees. Loans at 12/31/03 were $5.33bn: commercial, financial and agricultural $1.41bn; commercial real estate $1.66bn; construction and land development $1.06bn; one-to-four family residential $811.7m (15.7%); consumer $61.3m; loans held for sale $145.7m; plus leases. Deposits were $5.96bn. Net income by year: 1999 $44.2m, 2000 $56.1m, 2001 $64.5m, 2002 $45.2m, 2003 $62.8m. There is one reportable segment, First Bank.",
+  "revenue_recognition": "Interest income is accrued on loans, with nonaccrual status for problem loans. Nonperforming loans were $75.4m at 12/31/03 and nonperforming assets $86.5m (1.62% of loans and OREO). Loans held for sale are carried at the lower of cost or market, and valuation changes go through 'gain on mortgage loans sold and held for sale'. Gains on loan sales use specific identification. Loan servicing income is recognised as earned on principal balances, net of amortisation of mortgage servicing rights and the impairment allowance. Lease residual values are monitored, and operating-lease write-downs were $6.8m in 2003 (2002: $2.6m). Fees are recognised as earned. Derivative gains and losses depend on hedge designation and effectiveness. If a cash flow hedge is de-designated, gains in other comprehensive income move into noninterest income. No unusual bill-and-hold or multi-element arrangements.",
+  "customers_and_suppliers": "Customers are diversified retail and commercial borrowers and depositors in Missouri, Illinois, California and Texas, with no single customer concentration. The largest industry exposures are agriculture (~$34.0m, ~2% of commercial loans) and fast-food restaurants ($48.3m, 3.4% of commercial loans). The loan book is concentrated in real estate: commercial real estate $1.66bn and construction $1.06bn. Deposits are the primary funding source. The key supplier is a related party: First Services, L.P., owned indirectly by the Chairman's family, provides information technology and related services. It was paid $26.8m in 2003 and 2002 and $23.1m in 2001, and paid First Bank $4.2m in equipment rental in 2003. Other lenders and funding sources are the Federal Home Loan Bank, repurchase agreements and a bank credit agreement.",
+  "financing_and_covenants": "Funding is mainly deposits ($5.96bn). Holding-company debt at 12/31/03: note payable $17.0m and subordinated debentures to trusts $209.3m (2002: $7.0m and $278.4m). The credit agreement is a $60m revolver plus a $20m letter of credit facility, LIBOR + 1.00% (2.19% at year end), due 8/12/2004 and secured by the subsidiary bank stock. Covenants are minimum capital ratios for First Banks and First Bank, maximum nonperforming-asset ratios for both, and a minimum return on assets for First Banks. Common dividends are prohibited. The company was in compliance at 12/31/03 and 12/31/02. Trust preferred issues: 9.25% $86.25m (1997, redeemed 5/5/03), 8.50% $46m (1998, redeemed 6/30/03), 10.24% $57.5m (2000), 9.00% $55.2m (Nov 2001), variable $25m (Apr 2002, private), 8.10% $25m (3/20/03, private), and 8.15% $46m (4/1/03, NYSE). FIN 46 deconsolidated the five trusts on 12/31/03 with no material effect. The Fed's July 2003 letter allows trust preferred in Tier 1 for now. Capital ratios at 12/31/03: total risk-based 10.27% (10.05% in 1999, so only just above the 10% well-capitalized line every year), leverage 7.62% (6.45% in 2002). Management says the company and First Bank are 'well capitalized'. Intangibles cut regulatory capital, which is why the company limits acquisition premiums. Dividends are only $786k a year on the preferred stock.",
+  "investments_acquisitions_unconsolidated": "Over five years: 12 bank acquisitions and 3 branch purchases ($2.15bn of assets, 45 locations), mostly in California. 2001: Charter Pacific, BYL Bancorp and Union. 2002: Plains (Des Plaines IL; $256.3m assets, $12.6m goodwill) and the UP branches in Denton and Garland TX ($63.7m). 12/31/2002: bought out the 6.22% public minority in First Banks America (FBA) for $32.4m ($40.54/share), goodwill $14.6m. 3/31/2003: acquired Bank of Ste. Genevieve ($115.1m of assets) from Allegiant Bancorp in exchange for 974,150 Allegiant shares, with a $6.3m gain, $3.4m goodwill and $3.5m core deposit intangible. 10/27/2003: gave the remaining 231,779 Allegiant shares (fair value $5.1m) to The Dierberg Foundation, a charitable trust created by and for the Chairman's family, booking $5.1m of contribution expense, a $2.3m gain and a $2.5m tax benefit. The 2002 10-K says the Allegiant equity investment was held at the 7.47% to 7.93% level before this. 3/31/2003: merged First Bank and First Bank & Trust. Q4 2003: sold four branches ($88.3m deposits, ~$4.0m gain). Unconsolidated: seven financing trusts (five deconsolidated 12/31/03 under FIN 46) and Star Lane Trust, a unit investment trust created 1/21/2000 whose units are granted to executives and which KPMG audits separately. Bank-owned life insurance is held. Interest rate swaps, caps and floors are used; one $26.1m OCI gain relates to prime-based cash flow hedges that DIG G25 may force the company to de-designate.",
+  "judgemental_policies_and_estimates": [
+   "Allowance for loan losses: $116.5m at 12/31/03 (2.19% of loans, up from 1.83%). Provision was $49.0m in 2003 vs $55.5m in 2002 and $23.5m in 2001, so provisioning is a swing factor in earnings. Large single-credit charge-offs ($38.6m on ten credits in 2002; $6.1m on one credit in 2003); airline-related lease exposure; two acquired loan portfolios with later problems.",
+   "Nonaccrual and restructured-loan classification, and OREO valuation. A real estate development loan was taken off nonaccrual in Q3 2001 on a recast with a new borrower, then went back to nonaccrual in Q2 2002 and was foreclosed in Jan 2003 ($9.2m, 82.5% of OREO). It was sold in Feb 2004 for a $2.7m gain.",
+   "Derivatives and hedge accounting under SFAS 133: fair value and effectiveness. DIG G25 may force de-designation of cash flow hedges with a $26.1m OCI gain.",
+   "Deferred tax asset valuation allowance: an $8.1m reduction at FBA in Q4 2001 lifted 2001 earnings.",
+   "Business combinations: fair values, goodwill and core deposit intangibles. SFAS 142 was adopted 1/1/02, and impairment affects regulatory capital.",
+   "Lease residual values and operating-lease write-downs ($6.8m).",
+   "Mortgage servicing rights valuation and loans held for sale at lower of cost or market.",
+   "Specific reserves on unfunded letters of credit ($1.8m in 2001; $1.0m on a $5.3m letter funded Jan 2004) and litigation reserves (an $11.5m settlement charge in 2001).",
+   "Gains on securities and exchanges: Allegiant shares were exchanged and then donated, so valuation timing affected the gain and the charitable expense.",
+   "Related-party transactions, such as the IT outsourcing fees of $26.8m, are priced without market tests."
+  ],
+  "performance_measures_and_targets": "Management reports return on assets (0.87% in 2003, 1.08% in 2001), return on equity (11.68%), net interest margin (4.45%), efficiency ratio (60.58% vs 62.80%), nonperforming ratios, net charge-offs to loans (0.61%), and the risk-based and leverage capital ratios. Lenders and regulators use minimum capital ratios, maximum nonperforming-asset ratios and minimum ROA (the credit agreement covenants) and the 'well capitalized' FDICIA categories. Compensation: there is no compensation committee; the Board of Directors, which includes the Chairman and executives, performs the function. No stock options or equity plans, and no formal bonus targets in the 10-K. The bonus for Mr. Williams was 'up to twenty' percent of salary at the Chairman's determination ('if Mr. Williams meets the criteria set...'). 2003 summary compensation: James Dierberg salary $610,000, no bonus (2002: $35,000); Blake $397,300, no bonus (2002: $45,000); McCarthy $323,500, no bonus (2002: $50,000); Turkcan $203,000 plus $47,700 bonus; Jasper $152,000 plus $15,000; Williams' $630,000 payment under his employment contract. Bonuses are small and discretionary, which limits the incentive to inflate earnings. There is no proxy statement in the file set; Part III is in the 10-K.",
+  "changes_over_five_years": [
+   "Assets grew from $4.87bn (1999) to $7.11bn (2003), driven by acquisitions; net income $44.2m to $62.8m; loans $4.00bn to $5.33bn.",
+   "1999: internal restructuring began. Allen Blake stepped down as CFO and became President in October 1999.",
+   "2000: Star Lane Trust created (Jan); $57.5m 10.24% trust preferred (Oct); noninterest expense up from $133.8m to $152.6m.",
+   "2001: SFAS 133 adopted (cumulative effect -$1.4m); Charter Pacific, BYL and Union acquisitions; $11.5m litigation settlement charge and a $1.8m letter of credit reserve; $8.1m FBA tax valuation allowance release; $55.2m trust preferred; Blake resumed the CFO role (May 2001); sale of credit card and student loan portfolios ($1.9m and $0.2m gains). Noninterest income rose to $89.1m.",
+   "2002: asset quality deteriorated (provision $55.5m, net charge-offs 1.01% of loans, net income $45.2m); Plains and UP branches acquired; SFAS 142 adopted; Michael Dierberg named General Counsel (June); McCarthy became COO (Aug); FBA minority bought out (12/31).",
+   "2003: James Dierberg gave up the CEO role to Blake (April), who also remains CFO; Williams (chief credit officer) left in April; Bank of Ste. Genevieve acquired with a $6.3m gain; Allegiant shares donated to the family foundation; $136.3m of trust preferred redeemed and refinanced; First Bank and First Bank & Trust merged; four branches sold; FIN 46 deconsolidation; Audit Committee member Gundaker lost independence.",
+   "Shift from consumer and residential lending toward commercial, real estate and construction loans (consumer loans fell from $274m in 1998 to $61m); growing mortgage banking; the strategy moved from acquisitions to de novo branches."
+  ],
+  "auditor_by_year": {
+   "1999": "KPMG LLP, unqualified opinion",
+   "2000": "KPMG LLP, unqualified opinion",
+   "2001": "KPMG LLP, unqualified opinion",
+   "2002": "KPMG LLP, unqualified opinion",
+   "2003": "KPMG LLP (St. Louis, report dated March 18, 2004), unqualified opinion; the report mentions the 2002 adoption of SFAS 142. Fees: audit $475,000 (2002: $523,000), tax $76,784, other $8,173, total $559,957 (2002: $827,083, including a $284,093 branch consulting project in 'other'). Non-audit fees are small, and the Audit Committee pre-approves services."
+  },
+  "auditor_changes_or_disagreements": "None disclosed. Item 9 says 'None' in every year 1999-2003 and KPMG audited all five years. The external list has no auditor-change 8-K and no NT 10-K.",
+  "internal_control_findings": "None disclosed. No auditor report on internal control was required in these years. FY2003 Item 9A: the principal executive officer and principal financial officer (both Allen Blake) concluded that disclosure controls were effective at 12/31/03, with no changes in internal control in Q4 2003. No material weaknesses or reportable conditions are mentioned in any year. Points to note: the audit fee covers FDICIA reporting; the Code of Ethics covers the CEO/CFO/COO/credit and finance staff; the Audit Committee meets internal and external auditors with and without management and has a Director of Audit.",
+  "management_turnover": "CEO: James F. Dierberg CEO 1988 to April 2003, then Allen H. Blake CEO since April 2003 (he is also President since 10/1999). CFO: Blake CFO to 9/1999; Kathryn Perrine CFO 9/1999 to May 2001; Blake CFO again since May 2001 (an 8-K in 2001 to January 2003 called him 'Acting Chief Financial Officer'; he signs as CEO and CFO in 2003). COO: Blake COO 1998 to July 2002, then Terrance McCarthy COO since Aug 2002. Chief credit officer: Donald Williams left April 2003 with a $630,000 contract payment; Daniel Jasper acting from May 2003 and permanent from Oct 2003. New executives in 2003: Mary Sherrill (Director of Operations, from Southwest Bank, April 2003) and Christopher McLaughlin (Sept 2003). General counsel: Michael J. Dierberg (the Chairman's son, 32, ex-OCC attorney) since June 2002, a director since 2001. Board of eight: three insiders plus Michael Dierberg, and four outside directors: Gundaker, Steward, Upbin, Yaeger. McCarthy joined the board in April 2003. In 2001 the Board had other directors, such as Albert Lavezzo and Edward Story, who are no longer on it.",
+  "management_domination": "Yes. Trusts for James F. Dierberg and his family own all voting stock (Class A preferred, 77.7% of votes, and Class B, 19.4%, held by his living trust; common shares held by family trusts). The 10-K says 'Mr. Dierberg and his family, therefore, control our management and policies.' Dierberg is Chairman and was CEO for 15 years. His son is General Counsel and a director. Blake is President, CEO, CFO, Secretary and a director, so one person is both CEO and CFO. Three of eight directors are insiders (Dierberg, Blake, McCarthy) plus Michael Dierberg; there is no compensation committee (the Board does it) and no nominating committee, and the Audit Committee is the only committee. Four outsiders sit on the Audit Committee and three are classed independent; Gundaker lost independence in 2003 because a business he is connected to paid ~$298,000 of interest and fees on loans, above the 5% test ($204,000), and the Board used the NASD exception to keep him. Related parties: First Services, L.P. (IT, $26.8m a year), First Brokerage America ($3.2m of commissions), First Title Guaranty ($492,000), First Capital America ($1.0m in 2002), and the donation to the family foundation. Loans to directors, affiliates and officers were $20.0m (2002: $12.8m). Bonuses are decided by the Chairman. Mitigating: there is no public equity market, no stock-based pay, bonuses were zero or small, and the auditor is stable.",
+  "legal_and_regulatory_proceedings": "Item 3 in FY2000-FY2003 says only ordinary-course proceedings that management, with counsel, believes will have no material adverse effect. 2001: an $11.5m charge for a lawsuit settlement brought by an unaffiliated bank against a subsidiary and certain individuals, over the hiring of that bank's former employees and their conduct (disclosed in the Q2 2001 8-K and FY2001 MD&A). No SEC investigation, enforcement action, formal regulatory agreement, consent order or MOU is disclosed. Regulatory examinations may require changes to the allowance, as the policy note says. The company and First Bank report as 'well capitalized' at 12/31/03 and 12/31/02.",
+  "external_events": [
+   "No 10-K/A, NT 10-K, SEC staff comment letters, proxy statements (DEF 14A) or Form 4 trades exist in the file set. The events.md time line has no officer or director open-market trades. There was no dividend change: preferred dividends stay at $786,000 a year and common dividends are nil.",
+   "Quarterly 10-Qs were filed every quarter from 1999-05-14 to 2003-11-13 (e.g., 2003-05-14, 2003-08-14, 2003-11-13), all on time per events.md, with no amendments; files in external/10q/.",
+   "2001-07-27, 8-K item 5 (external/8k/2001-07-27_0001085204-01-500023.txt): Q2 2001 earnings of $7.9m vs $14.7m, a nonrecurring charge for a reserve on a contingent liability / litigation settlement, signed by Dierberg as CEO and Blake as 'Acting Chief Financial Officer'.",
+   "2002-01-30, 8-K item 5 (external/8k/2002-01-30_0001085204-02-000005.txt): Q4 and full-year 2001 results; net income $64.5m; $8.1m FBA valuation allowance release lifted tax.",
+   "2003-01-03, 8-K item 5 (external/8k/2003-01-03_0001085204-03-000001.txt): FBA buyout completed 12/31/2002 for $32.4m ($40.54/share; 6.22% public).",
+   "2003-07-31 (external/8k/2003-07-31_0001085204-03-000038.txt), 2003-10-28 (external/8k/2003-10-28_0001085204-03-000043.txt) and 2004-01-26 (external/8k/2004-01-26_0001085204-04-000002.txt): 8-K item 12 earnings releases; Q4 2003 net income $15.4m vs $14.8m. These are earnings releases only, with no auditor change, restatement or officer departure.",
+   "Internal events from the annual reports that show up in the time line: CEO handover to Blake in April 2003; credit chief Williams left April 2003; Allegiant exchange and donation (3/31/03 and 10/27/03); FY2003 10-K filed 2004-03-25 with the KPMG report dated 2004-03-18."
+  ]
+ }
+}

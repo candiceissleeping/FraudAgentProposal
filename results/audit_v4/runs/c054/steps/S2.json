@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.06755799999999999,
+   "duration_ms": 23919,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 20088,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable (trade) vs. revenue",
+    "expected": "Trade receivables should be very small relative to revenue (a few days of sales) and should not grow faster than revenue. Revenue grew about 62% from 1996 to 2000, and about 10% in 2000 and 15% in 1999. Receivables should be mostly mortgage loans held for sale, contracts in transit from title/escrow, and amounts from JVs, and should move with Q4 closings. Any large rise in receivables above revenue growth would be unexpected.",
+    "reason": "Revenue is recognized only when title passes to individual buyers at closing, and cash is generally received at closing from buyers or lenders. Customers are retail buyers with no concentration, so there is little credit risk and no need for a meaningful allowance for doubtful accounts. The Q4 delivery bulge (about 30% of revenue in Q4) may leave a year-end receivable for funds in transit, and mortgage loans held for sale will vary with Q4 originations and with the interest rate environment."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. receivables",
+    "expected": "Allowance should be absent or immaterial and stable. There should be no large swings or releases that bolster income.",
+    "reason": "Homebuilders sell for cash at closing, so bad-debt exposure is minimal and limited to a few miscellaneous receivables. Mortgage loans are sold to outside investors with servicing rights, so the credit exposure is small and reserves are in other accounts (warranty and recourse)."
+   },
+   {
+    "relationship": "Cash flow from operations (CFO) vs. net income",
+    "expected": "CFO should be weak or negative in growth years, and below net income, because inventory (land, lots, homes under construction) is built ahead of sales. It should be about equal to or above net income only when inventory growth slows or loans held for sale fall. Net income rose from $14.1M to $44.4M, so cumulative CFO over 1996-2000 should be well below cumulative net income, with volatility from year to year. In 2000, inventory rose 12.6%, so I expect CFO below $44.4M, possibly close to net income plus depreciation less the inventory build. In 1999, with debt up to $162M, CFO should be low, and in 2000, with debt down slightly to $159M, I expect better CFO.",
+    "reason": "A growing homebuilder invests working capital in land development, capitalized interest and houses under construction before revenue is recorded. Mortgage loans held for sale also swing with Q4 originations. Over several years, CFO persistently well above net income, or CFO falling sharply behind earnings without an inventory build, would be unusual for this business."
+   },
+   {
+    "relationship": "Inventory vs. revenue and backlog",
+    "expected": "Inventory (land, lots, homes under construction, speculative homes) should rise somewhat faster than revenue in expansion years, consistent with the 12.6% rise in 2000 and the growth in owned lots (11,400) and options (5,400). Speculative homes should fall from 159 to 135 to 107, so completed unsold housing should decline. Inventory turnover should be stable or slowly falling. The inventory reserve should be small and stable, and the impairment charge should be nil or small in a strong market.",
+    "reason": "Land holdings were expanded to support growth in 11 markets, and 70% of lots are developed internally. Revenue growth is 10% with flat contracts (4,027 vs 4,072), so land purchases should lead sales. Fewer spec homes means house inventory should be tied to backlog (2,111 homes). Capitalized interest ($10.3M vs $8.9M) should rise with the inventory build, and the ratio of capitalized to incurred interest should be stable (about 50%)."
+   },
+   {
+    "relationship": "Deferred revenue / customer deposits",
+    "expected": "No meaningful deferred revenue because revenue is recognized at closing. Customer deposits on contracts should be small and should track backlog. Backlog was 2,111 homes / $492M, and January 2001 contracts were 34% above January 2000, so deposits should be at least stable.",
+    "reason": "Deposits are small, are typically held in escrow, and are not recognized as revenue until title transfers. A large deferred revenue balance, or a sharp drop in deposits against backlog, would signal a change in recognition policy or in the quality of the backlog."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Homebuilding gross margin should be stable to slightly up, within 18-20% (18.3% in 1998, 19.5% in 1999, 19.2% in 2000), and consolidated margin of about 21% includes financial services. Margin should be gently compressed in 2000 by higher material, labor and interest costs and by incentives, offset by price increases. Lot and land sale margin should be volatile (29% in 1999, 17% in 2000) because sales are lumpy.",
+    "reason": "Costs are fixed-price subcontract agreements for 6-12 months and houses are priced at contract, so cost increases pass through with a lag. Competitive pricing and rising rates (prime up four times) limit pricing power. The industry had a strong year, so a margin sharply above peers, or rising in the face of cost inflation, would be unexpected."
+   },
+   {
+    "relationship": "Operating margin / SG&A vs. revenue",
+    "expected": "Pre-tax margin should be about 7.5-8% (72.6M on $935M is about 7.8%) and should be gradually higher than in 1996 (when net income was 2.4% of revenue, against 4.7% in 2000). SG&A (selling plus general and administrative) should grow roughly in line with revenue, with selling costs variable with closings and G&A growing slower. Net margin should rise from 2.4% in 1996 to 4.7% in 2000.",
+    "reason": "The operating leverage from a larger base, lower cost of debt after the 1997 refinancing, and the better margin on the same overhead explain the rise in net income at 215% vs revenue at 62%. Sharp swings in the ratio of SG&A to revenue, particularly in Q4, would be unexpected. Bonus accruals are linked to net income, so incentive expense should rise with earnings (the CEO bonus is nearly 5x salary)."
+   },
+   {
+    "relationship": "Debt, interest and leverage vs. inventory",
+    "expected": "Debt should track the inventory build: up from $105M in 1998 to $162M in 1999, then flat to slightly lower in 2000 ($159M) as buybacks (1.4M shares) were funded by cash flow. Debt to equity should fall to about 0.9. Interest incurred should be about $19-20M (9.51% on $50M = $4.8M plus bank debt), and effective rates about 7-8%.",
+    "reason": "Homebuilders fund land and construction with revolving credit and so debt moves with inventory. Retained earnings and the resale of treasury shares in 1998 raised equity, so leverage should fall even when debt rises. Covenant headroom is tight (only about $2M of retained earnings available for dividends and buybacks), so large unexpected borrowing or covenant waivers would be a flag."
+   },
+   {
+    "relationship": "Joint ventures and related party balances vs. lot supply",
+    "expected": "Investments in unconsolidated JVs should be about $19-21M, rising slowly, with lot distributions of about $17-20M a year transferred into inventory at cost. JV earnings should be small (a $259K loss in 2000), and JV debt should be nil.",
+    "reason": "The JVs exist to develop lots and pass them to the partners at cost, so profit emerges when the company builds and sells houses on them, not in the JV. Rising JV investment alongside JV profit, or JV debt guaranteed by the company, would indicate off-balance-sheet risk."
+   },
+   {
+    "relationship": "Financial services revenue and gain on sale vs. loan volume",
+    "expected": "Financial services revenue ($19.7M) and pre-tax income ($12.2M, about 17% of the total) should move with closings, capture rate (about 92%) and loan sale gains, up in 2000 on modest unit growth of 3%. Loans held for sale at year end should be about the volume of Q4 closings, and deferred hedge gains ($3.9M) should be tied to the pipeline.",
+    "reason": "Loans are originated at closing and sold within weeks to outside investors, so gain on sale is driven by volume and margin. Higher interest rates in 2000 should reduce refinancing but not purchase mortgages, so a sharp rise in gains above unit growth would require explanation."
+   },
+   {
+    "relationship": "Tax rate and deferred tax asset",
+    "expected": "The effective tax rate should be about 38-41% (38.8% in 2000, 39.5% in 1999, 40.6% in 1998) and the deferred tax asset should be stable (about $9M), consisting of inventory, warranty and compensation reserves.",
+    "reason": "A mostly domestic, multi-state operator has a statutory rate plus state taxes and few permanent differences, so a rate in this range is expected. A falling rate while income is rising, or rapid changes in reserves, would be unexpected."
+   }
+  ]
+ }
+}
