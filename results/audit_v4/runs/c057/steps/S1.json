@@ -1,0 +1,238 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5897212,
+   "duration_ms": 101742,
+   "num_turns": 33,
+   "n_tool_calls": 32,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; ls -la . external external/*/ | head -100; wc -l *.txt; cat external/proxy_index.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; grep -n \"FY2001\" index.md | head -5; awk '/FY2001/{f=1} /FY2000/{f=0} f' index.md | head -80; cat external/8k_events.csv external/nt.csv; cat external/amend/*",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/index.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/amend/1998-06-19_10-K-A_1997-12-31.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z/external; cat 8k_events.csv nt.csv form4.csv; cat 8k/2000-11-14* 8k/2000-11-29* 8k/2001-02-21* 8k/2001-08-01* 8k/2000-07-05* | grep -v '^\\s*$'",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; grep -n -i \"credit facility\\|covenant\\|Norwest\\|Generali\\|Scandinavian\\|concentrat\\|Item 9\\|disagreements\" FY2001.txt | head -80",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; sed -n 4020,4059p FY2001.txt | cut -c1-600; grep -n -i \"favorable\\|adverse development\\|strengthen\\|reserve development\\|redundan\\|deficien\" FY2001.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/proxy/2001-04-03.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/proxy/2001-04-03.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; for f in FY1997 FY1998 FY1999 FY2000; do echo == $f; grep -n -i \"going concern\\|explanatory\\|substantial doubt\\|restat\\|material weakness\\|reportable condition\" $f.txt | cut -c1-250 | head -12; done; grep -n -i \"going concern\\|restat\\|material weakness\\|reportable con",
+     ""
+    ],
+    [
+     "Grep",
+     "going concern|substantial doubt|restate|material weakness|reportable condition",
+     "/tmp/audit_v4_jail_t5n_mf2z"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/8k/2000-11-14_0000912057-00-049385.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/external/8k/2001-08-01_0000912057-01-526009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY1999.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_t5n_mf2z; grep -n -i \"csiszar\\|Weitzel\\|Savage\\|Powers Purchase\\|Chief Financial Officer\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | cut -c1-260 | head -40",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY1999.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t5n_mf2z/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "The Seibels Bruce Group (Columbia, SC; roots to 1869) is a small US property and casualty insurer. It is shifting to fee-for-service claims, servicing and flood processing. The main lines are nonstandard automobile in the Carolinas, commercial 'main street' lines, NFIP flood processing, and claims adjusting through INS. The business is heavily regulated and depends on state residual-market plans (NC Facility, SC Facility, SCAAIP), the federal NFIP and the weather. Insurance regulation covers NAIC risk-based capital (RBC) and state limits on dividends. The SC Facility moved to a three-year runoff from 1 March 1999 and entered final runoff on 1 March 2002; the replacement plan, SCAAIP, has seen little activity. Competition in voluntary nonstandard auto was hard on the company. The Nashville auto MGA (Graward, bought 1998) and the SC voluntary auto program (launched 1997, about $28.3m direct written premium by 1999) both ran 'substantially higher than acceptable loss ratios'. Nashville was closed in June 2000 and SC voluntary in July 2000. Quiet 2000 and 2001 hurricane seasons cut flood claims-handling revenue. Falling interest rates and a weak mortgage market affect the flood-zone determination unit (AFS). Common stock traded on the OTC Bulletin Board at about $2.80 (March 2002); it was delisted from Nasdaq in Nov 2000.",
+  "revenue_sources": "FY2001 revenues were $57.3m (2000: $70.1m; 1999: $108.3m; 1998: $81.4m; 1997: $55.4m). Commission and service income was $36.3m, about 63%. Net premiums earned were $14.4m, about 25%. Investment income was $3.9m, policy fees and other income $2.9m, and net realised losses $0.2m. Net income was $4.4m in 2001, against losses of $15.4m (2000), $7.5m (1999) and $2.9m (1998), and income of $4.0m in 1997. Net income by segment for 2001: Automobile $2.3m (UIC about $2.0m; Nashville $1.6m; SC $0.6m; PBP loss $1.9m), Flood $0.9m, Commercial $0.8m, Adjusting services $1.1m, All other $(0.8)m. Direct written premium was $112.3m (auto $55.0m, flood/NFIP $44.7m, commercial $12.6m), but net written premium was only $15.5m because 86% was ceded ($96.3m ceded). Fee rates: NC Facility 28% underwriting and 14% claims commission; SC Facility about 11%; NFIP 31% of direct premium plus 3.3% of incurred losses. QualSure claims-administration fees were $3.9m (2000: $3.5m); the NFIP marketing bonus was $553 in March 2001.",
+  "revenue_recognition": "Commission income on producing and underwriting business is recognised when the business is written. Service and claims-processing fees are recognised on an accrual basis as earned. Premiums are earned pro rata monthly and reported net of reinsurance, including cessions to the NC Facility, SC Facility and NFIP. Policy acquisition costs are deferred and amortised as premiums are earned, with recoverability and premium-deficiency tests that consider investment income. Interest on premium notes and reinsurance balances is accrued. Policy fees included $631 of amortised deferred gain in 2001 on the sale-leaseback of headquarters to the chairman. The NFIP bonus is described as 'unpredictable and not guaranteed'. Revenue is recognised at inception for commissions, so it depends on cession and fee terms set by the pools and the NFIP, not on customer negotiation.",
+  "customers_and_suppliers": "The main fee payers are government or quasi-governmental pools: the NFIP, the NC Facility and the SC Facility. QualSure (30.6% owned) is a related customer; its claims-administration agreement is one of the two largest components of the adjusting-services segment. INS has more than 50 unaffiliated customers. Together QualSure and the SC Facility were about 54% of that segment's commission and service income in 2001 (62% in 2000). The company sells through independent agents, mainly in the Southeast (NFIP business in 46 states). Reinsurance recoverables at 31 Dec 2001 were $51.1m. By counterparty: NC Facility $28.1m, SC Facility $9.8m, Swiss Re $6.1m, Scandinavian Re $1.6m (the quota-share reinsurer on UIC), Erie $1.6m and NFIP $1.5m. Prepaid reinsurance was $36.5m, of which NFIP $23.8m. Management treats pool balances as fully collectable because the pools can assess members. Related-party suppliers are SADISCO (owned by the chairman, salvage services; $242 in 2001, $225 in 2000, $350 in 1999), the headquarters landlord (the chairman), and FHI Inc. (owned by director Pavia; $61 plus $373 of 'personal services' in 2001). PBP is now managed under contract by an unaffiliated firm ($669 fee).",
+  "financing_and_covenants": "A $15m secured Credit Facility was put in place on 31 March 1998 to fund acquisitions. It is secured by substantially all assets and has quarterly principal payments from March 1999 and a final maturity in June 2004. The balance was $7.7m at 31 Dec 2001 ($10.2m in 2000; $12.3m in 1999). Interest is a spread over LIBOR or prime; the effective rate was 5.44% at the end of 2001 (9.44% a year earlier). Significant covenants are minimum statutory capital and surplus, debt to total capitalisation, and cash-flow coverage, tested quarterly. At 31 Dec 2000 the company was in compliance only 'after obtaining waivers' on statutory capital and on debt to capitalisation. In 2001 it complied with the 'amended' covenants each quarter. The $2.7m subordinated convertible notes from the Graward deal were cancelled in Nov 2000 (a $2.7m gain, plus warrants). The company has two issues of special preferred stock ($2.6m, redeemable 15 Aug 2002; dividends $161 a year). On 28 March 2002 (the day before filing) it issued 800,000 shares of $10-par Adjustable Rate Cumulative Nonvoting Preferred Special Stock to the chairman for $8.0m, to repay the whole Credit Facility. Debt cleared by a related-party equity injection at the filing date is a pressure point. Insurance subsidiaries are limited in paying dividends to the parent: SCIC has an accumulated deficit, and UIC could pay about $522 in 2002. The parent depends on these dividends and fees for debt service and the special-stock redemption. All insurance subsidiaries exceeded RBC action levels at end-2001. No dividends have been declared on common stock in 5 years.",
+  "investments_acquisitions_unconsolidated": "Dec 1997: acquired Innovative (with Universal Insurance Co. and PBP) for 220,000 preferred shares, with $2.6m goodwill. 31 Mar 1998: acquired America's Flood Services (AFS) for $2.1m cash plus 50,000 preferred shares. 1 May 1998: acquired Graward (Nashville nonstandard auto MGA) for $7.5m cash plus $2.7m notes, with $16.2m of goodwill. Purchase-price disputes of about $6m followed. These ended in Nov 2000 with the sellers cancelling the notes, and in Feb 2001 with a Generali settlement (a $5.5m gain). The Graward goodwill ($14.9m) was impaired in Q2 2000 as part of a $16.4m special charge. Oct 1999: sold Kentucky Insurance Co. for a $243 gain. 21 Jan 2000: invested $4.9m for 30.625% of QualSure Holding (Florida homeowners take-out insurer and MGA). INS earns fees from QualSure, which makes it a related-party fee stream. The stake is unconsolidated (equity method or cost). Since Nov 2001 the company has been in litigation with QualSure and its co-owners over a planned sale of the stake. Dec 2000: sold the headquarters to chairman Powers for $4.5m (gain $1,892 deferred) and leased it back for three years. Remaining goodwill is $4.5m (no longer amortised from 2002). The balance sheet has no off-balance-sheet financing or guarantees.",
+  "judgemental_policies_and_estimates": [
+   "Loss and LAE reserves (net $26.0m at end-2001; gross $66.9m). Case plus IBNR, with LAE set by percentage factors. Environmental, construction-defect and runoff reserves are 66% of net reserves (50% in 2000). Reserves were strengthened for environmental claims in 2001, and adverse runoff development of $4.9m was recorded in 2000. Ten-year table shows cumulative deficiencies of $(33)m, $(31)m and $(21)m on the 1991–93 years.",
+   "Reinsurance recoverables and prepaid reinsurance ($51.1m and $36.5m). Collectability is assumed for the NC Facility, SC Facility and NFIP because of their assessment rights.",
+   "Reinsurance accounting for quota shares (90% then 70% commercial quota share, cancelled 1 April 2001; 75% auto quota share in H1 2000).",
+   "Deferred policy acquisition costs and premium deficiency tests.",
+   "Allowance for uncollectable premium notes, agents' balances and pool receivables. Bad debt expense was $1,716 in 2001; PBP is in runoff.",
+   "Goodwill impairment (Graward $14.9m written off in 2000; $4.5m remains).",
+   "Deferred tax asset: NOL and capital-loss carryforwards of $103.9m, three ownership changes since June 1998, full valuation allowance.",
+   "Legal contingencies and settlement accruals (Norwest accrual cut by $370 in Q2 2001; Generali; QualSure suit; TCPA class action).",
+   "Special items: gains from purchase-price and preacquisition-liability settlements ($8,283 in Q4 2000) and the $16.4m Nashville charge.",
+   "Valuation of the QualSure investment and its income recognition.",
+   "Related-party pricing: headquarters sale at appraised value with deferred gain, SADISCO, FHI.",
+   "Accrual of the new management incentive plan ($852 in 2001)."
+  ],
+  "performance_measures_and_targets": "Management and the lender focus on: segment net income and the swing to profit in 2001 ($4.4m, 'fourth consecutive profitable quarter' by Q2 2001); the UIC loss ratio (about 75% in 2000 to about 55% in 2001); written and earned premium and NFIP market share (NFIP premium up 16.7%); fee-income growth; expense reduction (salary and benefit savings $4,309); and the credit-facility covenants (minimum statutory surplus, debt/total capitalisation, cash-flow coverage), which were waived in 2000. Regulators watch statutory surplus, RBC ratios and dividend capacity. Bonus and compensation (proxy dated 3 April 2001, covering 2000): salary is set subjectively and the bonus is 'based upon the operations of the Company and recommendations'. There are no stated numeric targets and no formal employment contracts. No named executive received a bonus for 2000, none got options in 2000, and CEO Natili's salary was $183,285. Options were out of the money (price of about $0.59). Pay is low, so direct bonus pressure is limited. The 2001 MD&A, however, discloses a 'newly approved incentive compensation plan for certain members of its management team' with $852 accrued in 2001, and its metrics are not in the filings available. Other executives' pay is set by the CEO, not the committee. Stock performance: 13.5 on a base of 100 at 12/2000 (versus 145 for the insurance index).",
+  "changes_over_five_years": [
+   "1997: acquired Innovative/Universal/PBP (Dec); started the SC voluntary nonstandard auto program ahead of the SC Facility runoff; 1996 Powers stock-purchase agreement gave the Powers group board rights.",
+   "1998: Graward and AFS acquired; $15m credit facility drawn (debt rose from $3.0m to $16.3m); re-entered commercial lines in Feb 1998; adopted an accounting change (−$601); CEO Csiszar resigned 15 Apr 1998 with $320,000 severance; Charles Powers became chairman 31 Jul 1998.",
+   "1999: revenue peaked at $108.3m and the net loss was $7.5m, driven by Nashville and SC auto; Kentucky Insurance sold; SC Facility entered runoff on 1 Mar 1999; bylaws amended 12 Feb 1999.",
+   "2000: QualSure investment (Jan); Nashville discontinued (Q2, $16.4m charge); SC voluntary auto withdrawn (Jul); CEO and CFO Savage resigned (May); Natili became CEO; Nasdaq delisting (13 Nov); Graward settlement (29 Nov); headquarters sold to Powers (21 Dec); net loss $15.4m; covenant waivers.",
+   "2001: return to profit ($4.4m); revenue fell to $57.3m and premiums earned fell to $14.4m as the business shifted to fees; commercial quota share cancelled 1 Apr 2001; Generali settlement (Feb), Norwest/Wells Fargo settlement (Jul); PBP runoff; QualSure litigation (Nov); new incentive plan; new NC management team (Feb).",
+   "Mar 2002: $8m related-party preferred issue repaid the credit facility; SC Facility final runoff began 1 Mar 2002.",
+   "Equity fell from $37.5m (1997) to $12.0m (2000) and recovered to $17.0m (2001); total assets fell from $295.6m (1998) to $150.6m (2001)."
+  ],
+  "auditor_by_year": {
+   "1997": "Arthur Andersen LLP, unqualified opinion",
+   "1998": "Arthur Andersen LLP, unqualified opinion",
+   "1999": "Arthur Andersen LLP, unqualified opinion",
+   "2000": "Arthur Andersen LLP, unqualified opinion",
+   "2001": "Arthur Andersen LLP (Columbia, SC), unqualified opinion dated 7 Mar 2002 except Note 17 (28 Mar 2002); no going-concern or explanatory paragraph. Audit fees for 2000 were $330,200 and 'all other fees' $312,234, which is nearly equal to audit fees (a possible independence concern)."
+  },
+  "auditor_changes_or_disagreements": "None. Andersen has been auditor since 28 Dec 1992 and was re-ratified for 2001 (Board resolution 13 Feb 2001). Item 9 is 'Inapplicable' in FY2001, and I found no auditor change or disagreement in any year. Controller Bryan Rivers (since June 1999) was previously an Andersen audit senior/manager on this company's audit for four years. This is an independence and familiarity point. Andersen's later collapse (2002) is outside the filings.",
+  "internal_control_findings": "None disclosed. No management report on internal control, no material weakness or reportable condition appears in any of the five annual reports. The Audit Committee report in the 2001 proxy refers only to a discussion of 'the adequacy of the Company's internal controls'. Control-relevant items are the 1990s discovery of loans 'incorrectly recorded as realizable assets' (the Norwest matter, from a subsidiary sold in 1993) and unknown pre-acquisition liabilities at Graward, which were hidden from due diligence. No restatements were found in any annual report or amendment.",
+  "management_turnover": "CEO: Ernst Csiszar resigned 15 Apr 1998 (severance $320,000, options forfeited); John Weitzel (CFO and director) then signed as CEO in Jun 1998; R. Thomas Savage Jr. joined in Jul 1998 as CFO, later became President/CEO, and resigned both roles in May 2000 (CEO 10 May, CFO 19 May); John E. Natili (joined Feb 1999) became COO/EVP in May 2000 and CEO and President in Jan 2001. CFO: Weitzel (to 1998), Savage (1998 to May 2000), then Kenneth Marter (Controller since 1997, Treasurer since July 1998, CFO from Nov 2000). That is four CFOs in about four years. Controller Bryan Rivers joined June 1999. Chairman: Charles H. Powers, appointed 31 Jul 1998 (John C. West was chairman in 1997). General counsel: Matthew McClure since July 1998, aged 32. A new NC management team came in Feb 2001, the PBP operation was outsourced, and Lynn Abrams became head of INS in Sept 2001. The board has seven directors; there were no changes to directors beyond the 1998 chairman change in the proxies I read. In Nov 2001 the company disqualified its former law firm (plaintiffs' counsel in the QualSure suit) because it also represented the company.",
+  "management_domination": "Dominance by one controlling owner. Charles H. Powers and family hold 44.63% of common stock (Feb 2001) and have contractual rights to designate two directors (Powers Purchase Agreement, Jan 1996). Powers is chairman, sits on the Compensation Committee and chairs the Nominating Committee. He owns SADISCO, a paid vendor ($225,498 in 2000). He bought the HQ for $4.5m in Dec 2000 and now leases it to the company at prime plus 1% on $4.5m. In Mar 2002 he provided $8m of preferred equity to repay the bank. Compensation Committee members Pavia (owner of FHI, a vendor paid $109,715 in 2000) and Powers have interlocks. The Executive Committee had six directors and did not meet in 2000. Executive pay is modest and the bonus is discretionary. The CEO alone sets the pay of other officers. Officers are young: Marter 40 and McClure 32. Natili as CEO and Marter as CFO run day-to-day management. The Audit Committee has three non-employee directors who are 'independent under NASD rules' (Seibels as chair, Clarkson, McCain) and it met 4 times; the board met only 4 times in 2000.",
+  "legal_and_regulatory_proceedings": "No SEC investigation, regulatory agreement or enforcement action is disclosed. (1) QualSure Holding, QualSure, its MGA and two co-owners sued the company's subsidiaries SCIC, Catawba and CAIC in M.D. Fla. on 2 Nov 2001, alleging breach of confidentiality and fiduciary duty in sale negotiations (damages over $75 plus punitive damages). A motion to dismiss was pending, and the company's lead plaintiff counsel was disqualified on 13 Dec 2001. (2) Masterson v. America's Flood Services (Shelby County, Texas, Feb 2002), a putative class action under the TCPA over junk faxes ($500 to $1,500 per fax). (3) Norwest/Wells Fargo indemnity suit (filed 19 Nov 1997 over loans incorrectly recorded as realisable assets), settled 31 Jul 2001 for $100,000. (4) Generali arbitration (demanded 1 Mar 2000, $7.64m claim), settled 19 Feb 2001 for $1.0m cash plus warrants, producing a $5.5m gain. (5) Graward sellers' purchase-price arbitration: the panel ruled on 7 Feb 2000 against the company on a $1.08m claim; settled 29 Nov 2000. (6) Municipal Association of SC tax claim (filed Nov 1997, about $1.75m), settled Apr 2000 for $1,525 and a $902 benefit. (7) Nasdaq delisting, Nov 2000. Other suits are described as routine.",
+  "external_events": [
+   "1998-04-16 DEF 14A and 1998-06-19 10-K/A (external/amend/1998-06-19_10-K-A_1997-12-31.txt): Part III amendment disclosing CEO Csiszar's resignation on 15 Apr 1998 ($320,000 severance, options forfeited), $39,891 paid to chairman West's law firm, and $482,672 to SADISCO (owned by director Charles Powers).",
+   "2000-07-05 8-K (external/8k/2000-07-05_0000912057-00-030858.txt): discontinuation of the Nashville (Graward) operations announced 27 Jun 2000.",
+   "2000-11-14 8-K (external/8k/2000-11-14_0000912057-00-049385.txt): Nasdaq National Market delisting effective 13 Nov 2000 (minimum bid price, public float, net tangible assets); the stock moved to the OTC Bulletin Board.",
+   "2000-11-29 8-K (external/8k/2000-11-29_0000912057-00-051635.txt): settlement with the Graward sellers over the acquisition dispute ($2.7m notes cancelled, warrants issued).",
+   "2001-02-21 8-K (external/8k/2001-02-21_0000912057-01-006343.txt): settlement with Generali (US Branch) of the April 1995 Agency Agreement claims.",
+   "2001-08-01 8-K (external/8k/2001-08-01_0000912057-01-526009.txt): Norwest/Wells Fargo settlement ($100,000; $370 income recognised in Q2 2001). Press release says Q2 2001 net profit was $1.1m, or $0.13 a share, a fourth consecutive profitable quarter.",
+   "Proxy statements filed 1997-03-14, 1998-04-16, 1999-04-12, 2000-04-05 and 2001-04-03 (external/proxy/). The 2001 proxy discloses Powers' 44.63% holding, the HQ sale and lease, SADISCO and FHI payments, audit fees ($330,200 audit; $312,234 other) and Andersen's ratification.",
+   "10-Qs for all quarters from 1997 to Q3 2001 were filed on the usual dates (external/10q/), with no late-filing notices: nt.csv is empty of notices, and no NT 10-K or NT 10-Q appears in events.md. The Q3 2001 10-Q was filed 2001-11-13.",
+   "No SEC comment letters or company responses (letters.csv is empty).",
+   "No open-market purchases or sales by officers or directors in the window (form4.csv shows none), so there are no insider-trading signals.",
+   "Dividends: none on common stock for 5 years; special-stock dividends of $161 in 2001 ($168 in 2000 and 1999).",
+   "No change of auditor and no 8-K reporting a change of accountants. No 8-K for the Mar 2002 preferred issue appears before the cut-off date."
+  ]
+ }
+}

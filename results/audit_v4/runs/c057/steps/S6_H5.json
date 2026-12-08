@@ -1,0 +1,97 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1586252,
+   "duration_ms": 22032,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_glfx5mop; grep -n -i -E \"commercial.*(revenue|commission|quota)|quota share|commission and service\" FY2001.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_glfx5mop; sed -n 1058,1070p FY2001.txt; sed -n 1115,1135p FY2001.txt; sed -n 1640,1670p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_glfx5mop; grep -n -i -E \"QualSure\" external/10q/*2001* | grep -i -E \"fee|income|receivable\" | head -10; grep -n -i -E \"receivable\" FY2001.txt | sed -n 1,30p",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 55917,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2001 MD&A commission and service income discussion (FY2001.txt, lines ~1058-1105). Total fees rose only $382 (+1.1%) to $36,272, so there is no fee acceleration at the total level.",
+   "Compared the commercial segment jump (+117%, $3,869 to $8,378) with the MD&A commercial discussion (FY2001.txt, ~1115-1130). The increase is premiums earned ($3,040 to $7,379, +$4,339) because ceded premium fell $8,458 when the quota share ended on 1 Apr 2001. Commercial commission and service income was only $689 against $654 (+$35).",
+   "Tested the flood fee against NFIP written premium (FY2001.txt, ~1060-1068). Flood fees were $16,984 against $14,791 (+14.8%). NFIP premium was $44,724 against $38,348 (+16.6%). The 31.0% rate on $44.7m gives about $13.9m, and the 3.3% of incurred losses plus the $553 bonus plausibly cover the rest. This is a rough reconciliation: I did not have the loss figures.",
+   "Checked the QualSure related-party fee (FY2001.txt, ~1095-1100 and ~1736). Fees were $3,915 against $3,458 (+13%), and the filing says they are based on subject earned premium. The Facility fees fell ($3,146 against $4,019), so the pools are not showing inflated accruals. I could not tie the QualSure fee to QualSure's premium base from these filings.",
+   "Analysed the receivable balances (FY2001.txt, lines 1948-1949, 3928-3939). The $2,604 receivable (the program's AR line) is premiums and agents' balances only, net of allowances. Fee receivables from pools and QualSure are not in it, so the DSO doubling does not test fee accruals.",
+   "Reconciled the cash flow gap (FY2001.txt, ~1640-1670). Operating cash flow of -$90 reflects paydown of loss reserves ($18,958) and unearned premium ($3,389), offset by collection of reinsurance recoverables ($12,965) and lower prepaid reinsurance ($4,449). It does not point to fee accruals. These are management's explanations, and I did not recompute the cash flow statement.",
+   "Searched the 2001 10-Qs (external/10q/2001-05-10, 2001-11-13) for QualSure fee or receivable items. I found only equity-method income and the claims-adjudication agreement, and no unusual fee items. Per the earlier notes, no NT filings, SEC comment letters, restatements or insider trades exist in external/."
+  ],
+  "anomalies": [
+   {
+    "item": "Commercial segment revenue +117% in 2001 against $12.6m of direct written premium",
+    "explained": "partly",
+    "why": "The MD&A ties it to premiums earned after the 70% quota share was cancelled (ceded premium down $8.5m, premiums earned up $4.3m). That is arithmetically consistent with the ceded-premium figures, but the explanation is management's own and no outside party confirms the cancellation. Commission income in the segment is flat at $689, which argues against fee acceleration."
+   },
+   {
+    "item": "Net income $4,366 against operating cash flow of -$90",
+    "explained": "partly",
+    "why": "The MD&A attributes the gap to runoff paydown of reserves and unearned premium, offset by reinsurance collections. This is management narrative and only partly checkable. The non-cash settlement gains and the $4.5m accrual are not shown to be fee-driven, and total fee income grew only 1.1%."
+   },
+   {
+    "item": "Q4 2001 receivable jump (AR $1,452 to $2,604, DSO 8.5 to 17)",
+    "explained": "partly",
+    "why": "The AR line is premiums and agents' balances (the allowance fell from $4,780 to $3,013), not pool or QualSure fee receivables. So it does not directly show fee accruals. It is not explained either: no independent evidence accounts for the Q4 increase."
+   },
+   {
+    "item": "Flood fee growth (14.8%) against NFIP premium growth (16.6%), plus the $553 NFIP bonus",
+    "explained": "partly",
+    "why": "Fee growth is consistent with the stated 31% rate and the growth in NFIP written premium. The NFIP and the Facilities are independent counterparties, but I have no confirmation or statement from them. The $553 bonus is a one-time, unpredictable item."
+   },
+   {
+    "item": "Re-segmentation (Adjusting Services split out) and changed prior-year segment figures",
+    "explained": "yes",
+    "why": "The restated 1998-1999 flood figures reconcile to the new Adjusting Services segment (1,615 and 5,114). Totals are unchanged, and the restatements are disclosed in the segment note. This is presentation only."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: fees +1.1% to $36,272; flood $16,984 vs $14,791; NFIP premium $44,724 vs $38,348 at 31.0% plus 3.3% of losses; commercial premiums earned $7,379 vs $3,040; commercial ceded $2,067 vs $10,525; commercial commission income $689 vs $654; QualSure fees $3,915 vs $3,458; Facility fees $3,146 vs $4,019."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Andersen unqualified opinion for 2001. Receivable and allowance roll-forwards (lines 3928-3939) reconcile: premiums and agents' balances allowance $4,780 to $3,013. The cash flow statement shows -$90. These are audited figures but cannot confirm cession terms or fee accruals."
+   },
+   {
+    "file": "external/10q/2001-11-13_2001-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 2001 10-Q shows only QualSure equity-method income, with no unusual fee accruals. It was filed on time."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No NT filings, no SEC comment letters, no amended annual report restating revenue, and no insider trades through the filing date."
+   }
+  ],
+  "innocent_explanation": "The commercial segment jump is mechanical. The quota share cancellation on 1 Apr 2001 let the company keep premiums it previously ceded, so net premiums earned rose while commission income stayed flat. Flood fees follow the NFIP rate and premium growth. Total fees were flat, and the cash shortfall reflects runoff paydown of reserves and unearned premium net of reinsurance collections. The receivable spike sits in premium balances, not fee receivables."
+ }
+}

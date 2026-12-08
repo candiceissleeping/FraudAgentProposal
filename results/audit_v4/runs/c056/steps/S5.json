@@ -1,0 +1,177 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1544102,
+   "duration_ms": 32131,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "control our management and policies|First Services, L.P.|well capitalized|compensation committee",
+     "/tmp/audit_v4_jail__q3j_fzw/FY2003.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 62419,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Thin regulatory capital margin and lender covenants (minimum ROA, maximum nonperforming-asset ratios, capital ratios) give a motive to avoid losses and book gains",
+    "file": "FY2003.txt",
+    "quote": "Total risk-based ratio 10.27% against the 10% well-capitalized line; credit agreement covenants require minimum capital ratios, maximum nonperforming-asset ratios and a minimum return on assets (paraphrased from the notes; the company and First Bank 'were well capitalized' at 12/31/03)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings rebound after the weak 2002 (net income $45.2m to $62.8m), helped by one-time gains such as the Allegiant exchange gain, the branch sale gain and mortgage gains",
+    "file": "FY2003.txt",
+    "quote": "Net securities gains $8.8m, including a $6.3m Allegiant exchange gain and a $2.3m gain on the Allegiant contribution; $4.0m gain on the sale of four branches (from the earlier notes)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings not backed by operating cash flow for four years, probably because of mortgage loans held for sale",
+    "file": "FY2003.txt",
+    "quote": "Operating cash flow of -$15.5m, -$95.4m, -$237.6m and -$25.6m in 2000-2003 against net income of $56m, $65m, $45m and $63m (program figures)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Dependence on trust preferred financing to hold Tier 1 capital, with regulatory uncertainty about its treatment",
+    "file": "FY2003.txt",
+    "quote": "Seven trust preferred issues; $136.3m redeemed and refinanced in 2003; the Fed's July 2003 letter allows trust preferred in Tier 1 'for now' (notes summary)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Family control and management domination",
+    "file": "FY2003.txt",
+    "quote": "Mr. Dierberg and his family, therefore, control our management and policies."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak board oversight: no compensation committee, no nominating committee, and an Audit Committee member lost independence",
+    "file": "FY2003.txt",
+    "quote": "First Banks does not have a compensation committee, but its Board of Directors..."
+   },
+   {
+    "group": "opportunity",
+    "factor": "One person is CEO, CFO and Secretary, which weakens segregation of duties; the CFO role changed hands three times from 1999 to 2001",
+    "file": "FY2003.txt",
+    "quote": "Allen Blake signs as principal executive officer and principal financial officer; Item 9A conclusion on disclosure controls signed by both in one person (notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party transactions priced without market tests: IT outsourcing at $26.8m a year, commissions, and the gift of Allegiant shares to the family foundation",
+    "file": "FY2003.txt",
+    "quote": "Service Agreement by and between First Services, L.P. and First Banks (Exhibit 10.5); $5.1m contribution to The Dierberg Foundation"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant judgemental estimates: the allowance ($116.5m), nonaccrual and restructured classification, OREO, lease residuals, mortgage servicing rights, derivatives and hedge accounting (DIG G25 with a $26.1m OCI gain)",
+    "file": "FY2003.txt",
+    "quote": "Allowance of 2.19% of loans; provisions of $13.0m, $12.0m, $13.7m, $16.8m in 2002 and $11.0m, $10.0m, $15.0m, $13.0m in 2003 (round figures, from the 10-Qs)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex or unusual transactions: the Allegiant share exchange and then donation in the same year, FIN 46 deconsolidation, the First Bank merger and the branch sale in Q4",
+    "file": "FY2003.txt",
+    "quote": "3/31/2003 Bank of Ste. Genevieve acquired in exchange for 974,150 Allegiant shares with a $6.3m gain; 10/27/2003 remaining 231,779 shares given to The Dierberg Foundation (notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Frequent reclassification of prior-year figures reduces comparability: 2002 noninterest income restated from $89.5m to $67.5m and total assets by $8.4m",
+    "file": "FY2003.txt",
+    "quote": "Certain reclassifications of 2002 and 2001 amounts to conform to 2003 presentation"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Reserve building lagged problem loans in 2001-2002, then caught up, which points to discretion in the provision (the opposite direction in 2003)",
+    "file": "FY2002.txt",
+    "quote": "Allowance to loans of 1.80% in 2001 and 1.83% in 2002 while charge-offs were 1.0% of loans and nonaccrual loans rose 30% and 12% (program figures)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Chairman decides bonuses, and a large payment went to the departing credit chief",
+    "file": "FY2003.txt",
+    "quote": "Bonus 'up to twenty' percent of salary at the Chairman's determination; $630,000 payment to Williams under his employment contract (notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Typographical and presentation errors in the disclosures (allowance to nonperforming loans 44.36 against 144.36)",
+    "file": "FY2003.txt",
+    "quote": "Allowance to nonperforming loans 44.36% in the FY2003 table against 144.36% in selected data"
+   },
+   {
+    "group": "attitude",
+    "factor": "No attitude red flags in the external filings: no auditor change, no NT 10-K, no SEC letters, no 10-K/A, no insider trades, all 10-Qs on time",
+    "file": "external/events.md",
+    "quote": "No 10-K/A, NT 10-K, SEC staff comment letters, DEF 14A or Form 4 filings exist; the 2001 $11.5m litigation settlement is the only dispute (notes)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Allowance and provision for loan losses",
+    "how": "Management set the provision at round quarterly figures to hit an earnings target. It built the reserve up in 2003 ($49.0m against $32.7m of charge-offs) as a cushion while gains lifted earnings, and it could release the cushion later. It could also under-reserve problem credits in 2001-2002 to keep capital ratios above 10%.",
+    "concealment": "Boilerplate policy disclosure. Specific allowances of 19%-25% of impaired loans are not tied to collateral values. Charge-offs cluster at year-end (Q4 2002 held 50%).",
+    "if_true": "Q4 charge-offs of loans that were reserved late. Examination findings that require higher reserves. Later large provisions or a rise in the ratio. Quality ratings that do not match nonaccrual levels. Examiner reports (OCC, Fed, FDIC), later 10-Qs and peer reserve ratios would show it.",
+    "if_false": "The allowance follows nonperforming and classified loans. Charge-offs match reserves held. Later losses stay within the reserve. Regulators raise no findings."
+   },
+   {
+    "id": "H2",
+    "area": "unusual_transactions",
+    "account": "Allegiant share exchange and donation to the Dierberg Foundation; branch sale gains",
+    "how": "Gains of $6.3m, $2.3m and $4.0m were booked at favourable valuations or timing (fair value of the shares, gain on the exchange, allocation of premium on the branch sale), which let the company show a rebound in 2003 and add to capital. The donation to the chairman's family foundation could be a way to move value to the family.",
+    "concealment": "Presented as ordinary transactions. The related-party nature of the foundation is described only briefly. The board approves everything because there is no independent committee.",
+    "if_true": "Share prices on the transaction dates differ from the carrying values used. The ownership level (7%-8%) would call for the equity method or an impairment assessment. Gains are booked in the quarters the company needed them. Allegiant filings and market prices, and Allegiant's 8-Ks, could show it.",
+    "if_false": "Allegiant market prices on 3/31/03 and 10/27/03 match the gains. The foundation is correctly disclosed with a tax benefit of $2.5m. Branch premiums match market multiples."
+   },
+   {
+    "id": "H3",
+    "area": "unusual_transactions",
+    "account": "Related-party IT services, commissions and loans (First Services, First Brokerage America, First Title, director and affiliate loans of $20.0m)",
+    "how": "Fees to family-owned companies are above market and shift cash to the family, and expenses may be capitalised or deferred at the bank. Loans to affiliates may be on favourable terms or not classified as problem loans.",
+    "concealment": "Fixed contract without market tests, with disclosure limited to totals. There are no independent directors who approve it, and no compensation or nominating committee.",
+    "if_true": "Fee growth is faster than activity. Large amounts are due from affiliates. Bank examiners find Regulation O breaches. Comparison to market IT outsourcing rates, or to proxies and earlier 10-Ks, would show it.",
+    "if_false": "Fees stay flat at $26.8m, the contract terms are documented, and affiliate loans perform."
+   },
+   {
+    "id": "H4",
+    "area": "estimates",
+    "account": "Nonaccrual, restructured loans, OREO and impaired loan classification",
+    "how": "Problem loans were kept out of nonaccrual through recasts (as in 2001) or moved into OREO and restructured categories at inflated values, which understates nonperforming assets. Restructured loans fell 99% to $13k while nonaccrual loans rose.",
+    "concealment": "Impaired loans equal nonaccrual plus restructured loans exactly each year, so there is no independent measure. The OREO disposal and its gain sit in noninterest income.",
+    "if_true": "OREO sales below carrying value. Loans reappear as nonaccrual after a recast. Past-due 90-day loans rise. Examiner reports, subsequent 10-Qs and the 2004 sale prices would show it.",
+    "if_false": "OREO sells at or above book value (the Feb 2004 sale at a $2.7m gain suggests this). Restructured loans were paid off or charged off."
+   },
+   {
+    "id": "H5",
+    "area": "other",
+    "account": "Derivatives, hedge accounting and OCI (cash flow hedges, $26.1m OCI gain), plus mortgage banking gains",
+    "how": "Hedge designation or effectiveness is stretched so that gains stay in OCI, or are recycled into noninterest income when convenient. Hedge accounting may be kept on prime-based hedges that DIG G25 does not allow. Mortgage banking gains of $15.6m (up from $6.5m) and mortgage servicing rights are measured on optimistic assumptions.",
+    "concealment": "Complexity, net presentation of mortgage banking costs, and reclassification of prior years that reduces comparability.",
+    "if_true": "A later restatement or de-designation hits earnings. Servicing rights are impaired later. Swap statements and valuations from counterparties would show the fair values.",
+    "if_false": "Hedge documentation supports effectiveness. DIG G25 is applied as disclosed with no earnings effect. Servicing rights are valued by independent models."
+   },
+   {
+    "id": "H6",
+    "area": "disclosure",
+    "account": "Presentation, segment, capital and control disclosures",
+    "how": "Restating prior years to net presentation ($21.9m) and reclassifying trust preferred and FIN 46 items improve ratios (efficiency, noninterest income growth of 29.9%) while capital ratios and regulatory matters get little detail. Examiners' findings or capital problems may be left out. Item 9A reports effective controls although one person is both CEO and CFO.",
+    "concealment": "The restatements are called 'reclassifications' and are offset elsewhere, so net income is unchanged. The trust preferred treatment depends on a Fed letter.",
+    "if_true": "Regulator letters or an MOU. SEC comment letters on presentation. A later 10-K/A or a change of capital category. EDGAR filings after March 2004 and bank regulator releases would show it.",
+    "if_if_false": "Reclassifications reconcile fully, capital ratios are as stated, and no regulatory action follows.",
+    "if_false": "Reclassifications reconcile fully, capital ratios are as stated, and no regulatory action or restatement follows."
+   }
+  ],
+  "revenue_rebuttal": "Revenue is mainly interest income and net interest income on a diversified loan book. It is accrued mechanically on balances, with nonaccrual rules as the control. There are no bill-and-hold, multi-element or channel-stuffing arrangements and no single-customer concentration. Fee income is small. The real revenue risk is in gains on sale and in classification (mortgage gains, securities gains), which fall under H2 and H5 and not under a separate revenue fraud hypothesis."
+ }
+}

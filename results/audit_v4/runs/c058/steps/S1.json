@@ -1,0 +1,211 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.6468415,
+   "duration_ms": 99183,
+   "num_turns": 28,
+   "n_tool_calls": 27,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia; ls -R . | head -100; wc -l *.txt; cat external/proxy_index.csv | head -20; head -60 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia; awk '/^## FY2001/,/^## FY2002|^## external/' index.md | head -120; grep '^2001' external/proxy_index.csv | awk -F, '{print $2\",\"$3}' | awk -F, '{a[$2]=a[$2]\" \"$1} END{for(k in a)print k\":\"substr(a[k],1,200)}'; cat external/letters.csv external/nt.csv | head",
+     ""
+    ],
+    [
+     "Grep",
+     "^\\s+\\d+: (ITEM|NOTE|REPORT|CONSOLIDATED|PART)",
+     "/tmp/audit_v4_jail_qzwhnuia/index.md"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external; grep -n '^2001' proxy_index.csv | cut -c1-120 | awk -F, '{print $3}' | sort | uniq -c; grep '^2001' proxy_index.csv | grep -v bonus | cut -c1-110 | head -80; cat letters.csv nt.csv | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external; grep '^2001' proxy_index.csv | cut -d, -f2,3 | tr '\\n' ' ' | cut -c1-3000; echo; wc -l proxy/2001-03-26.txt; cat letters.csv nt.csv | head -5; head -c 600 form4.csv",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/external/proxy/2001-03-26.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_qzwhnuia/external/proxy/2001-03-26.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external/proxy; sed -n 960,1015p 2001-03-26.txt; grep -n -i 'economic value added\\|EVA\\|related\\|certain relationships\\|loan' 2001-03-26.txt | head -30; sed -n 1180,1200p 2001-03-26.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external/proxy; sed -n 1015,1050p 2001-03-26.txt; sed -n 220,300p 2001-03-26.txt | head -5; grep -n -i 'beneficial\\|Araskog\\|Hartford' 2001-03-26.txt | head -20; grep -n -i 'consult\\|legal services\\|transactions' 2001-03-26.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external/proxy; sed -n 660,700p 2001-03-26.txt; sed -n 1416,1440p 2001-03-26.txt; sed -n 1450,1470p 2001-03-26.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia/external/8k; head -60 2002-03-26*.txt | cut -c1-300; head -c 2500 2000-11-20*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia; for f in 1997 1998 1999 2000; do echo \"== $f\"; grep -n -i -E 'ARTHUR ANDERSEN LLP$|^ *(STAMFORD|NEW YORK).*|explanatory|going concern|Chief Financial Officer$|Chief Executive Officer$' FY$f.txt | head -14; done; grep -n -i 'sec\\b.*investigat\\|subpoena\\|consent decree\\",
+     ""
+    ],
+    [
+     "Grep",
+     "ARTHUR ANDERSEN LLP$|Chief Financial Officer$|going concern|subpoena|investigation by|Securities and Exchange Commission.*(inquiry|investigat)",
+     "/tmp/audit_v4_jail_qzwhnuia"
+    ],
+    [
+     "Grep",
+     "^(Item|ITEM) 3|Executive Officers of the Registrant|EXECUTIVE OFFICERS OF THE REGISTRANT",
+     "/tmp/audit_v4_jail_qzwhnuia"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia; sed -n 1715,1725p FY1997.txt; sed -n 1950,1956p FY1998.txt; sed -n 1855,1860p FY1999.txt; sed -n 1978,1983p FY2000.txt; sed -n 1760,1776p FY1997.txt; sed -n 1995,2008p FY1998.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qzwhnuia; sed -n 842,892p FY1997.txt | cut -c1-200; grep -n -i 'Controller\\|Vice President and Chief\\|Chairman' FY1999.txt | sed -n 1,25p",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "ITT Industries, Inc. (Indiana, HQ White Plains NY) is a multi-industry maker of engineered products with 2001 sales of $4.68bn and about 38,000 employees in 48 countries. It has four segments, renamed effective 1/1/2002. Fluid Technology (formerly Pumps & Complementary Products) makes pumps, mixers, valves and heat exchangers and faces 'industry overcapacity that leads to intense pricing pressures' and public bidding. Defense Electronics & Services (formerly Defense Products & Services) sells radios (SINCGARS), night vision, radar, avionics and services. U.S. defense budgets 'have begun to increase after years of significant declines', and industry consolidation is changing competition. Motion & Flow Control (formerly Specialty Products) makes automotive tubing and brakes, marine pumps and aerospace controls. It faces price pressure and is cyclical with auto build rates. Electronic Components (Cannon connectors, switches and keypads) was hit by the 2001 telecom/communications downturn: sales fell 16.5% to $647.0m, and the segment took $69.6m of the $97.7m restructuring charge. Competition across all segments is on price, quality, technology and service. The 2002 outlook says 'challenging year', flat to -3% revenue, and Electronic Components revenue down 10-15%. Several markets are cyclical (construction, mining, auto, aerospace, electronics). Raw-material (metal and plastics) price exposure and FX exposure (Euro, Swedish krona, pound) are disclosed.",
+  "revenue_sources": "2001 sales and revenues were $4,675.7m (2000: $4,829.4m; 1999: $4,632.2m; 1998: $4,492.7m; 1997: $4,207.6m). By segment in 2001: Fluid Technology $1,829.7m (39%; Flygt 31% of the segment, Fluid Handling 17%, Water Technology 23%, Industrial Pumps 19%, Engineered Valves 7%, Sanitaire 3%); Defense Electronics & Services $1,304.8m (28%); Motion & Flow Control $898.7m (19%); Electronic Components $647.0m (14%, down from $774.6m in 2000). Operating income before restructuring was $494.5m: Fluid Technology $218.4m, Defense $123.6m, Motion & Flow Control $117.7m, Electronic Components $85.9m, corporate -$51.1m. Backlog at end-2001: Defense funded backlog $2.58bn (2000 $2.41bn; 1999 $1.84bn), Fluid Technology $297.6m, Electronic Components $154.6m. Fluid Technology is 57% North America and 30% Europe. R&D was $424.7m (76.4% customer-funded).",
+  "revenue_recognition": "Policy: services are recognised as rendered and product sales as products are shipped. Defense Electronics & Services recognises sales and anticipated profit on long-term fixed-price contracts on units of delivery or completion of scheduled performance milestones, with profit booked in proportion to recorded sales. Cost-reimbursement contracts are booked as costs are incurred, with fee earned in proportion to cost incurred over total estimated cost. Time-and-material contracts are booked at billable rates times hours. Estimated final prices and costs are reviewed periodically and revisions go through earnings in the period made (cumulative catch-up). Anticipated losses are booked when first identified. Claims revenue is not recognised until it can be reliably estimated and realisation is probable. In 1999 a $25.6m defense claim settlement was received. Defense contracts are subject to termination by the U.S. Government and to some profit limitations. SAB 101 was adopted 10/1/2000 with no material effect. EITF 00-10 (shipping and handling billed to customers) was adopted 1/1/2000, adding about $16m to sales and cost of sales with no effect on income, and 1999 was not restated. Fluid Technology sells directly and through independent distributors, with a municipal/public bidding element. The company has not disclosed Year-end channel stuffing or bill-and-hold terms.",
+  "customers_and_suppliers": "Concentration is low overall. No Fluid Technology customer exceeds 2% of segment sales. Defense: about 96% of segment revenue is to governmental and international entities, about 85% to the U.S. Government (about 24% of ITT revenue). Contracts are terminable by the government, though terminations are 'rarely' made. International customers are 11% and commercial 4%. Major programs include SINCGARS, NTDR, UK Bowman, F-22 avionics, SIRFC, IDECM, a $580m FAA digital radio award, a $143m Egypt radar contract and GPS payloads. Motion & Flow Control's Fluid Handling Systems depends on auto OEMs: Ford 29%, GM 16% and Chrysler 11% of that unit's 2001 sales. Fluid Handling Systems is about 49% of the segment, so those three are about 28% of segment sales, or about 5% of ITT. Electronic Components is exposed to the communications and wireless-handset customer base (36% of the segment in 2001, 43% in 2000). No single-source supplier dependence is disclosed. The company says it has had no significant raw-material supply difficulty.",
+  "financing_and_covenants": "Total debt was $973.4m at 12/31/2001 (2000 $1,038.3m; 1999 $1,088.1m; 1998 $767.1m; 1997 $2,172.6m). Long-term debt was $456.4m, mostly fixed-rate notes swapped to floating (notional $349.4m; swaps carried at $42.5m after SFAS 133 adoption). Commercial paper was $441.3m and short-term loans $73.0m. Backup is a $1.0bn five-year revolver from 20 banks (Chase agent) entered 11/10/2000 and expiring 11/2005. It replaced a $1.5bn facility, per the 11/20/2000 8-K. The only covenant is an interest coverage ratio of at least 3.75x, 'well in excess' at year-end. Interest is LIBOR plus a spread tied to the debt rating, with a commitment fee of 0.125%. About $37m of assets are pledged. The principal 2025 note is $250m at 7.4%. Scheduled maturities are small ($2.7m in 2002, $17.3m in 2003). Net debt fell $97.5m in 2001. 2001 free cash flow was a record $302.6m (operating cash flow $476.6m less capex $174.0m), and 2002 guidance is at least $265m. Working capital as a percentage of sales fell from 19.5% to 18.5%. 3.5m shares were repurchased in 2001, against option dilution. 8.1m extra shares were repurchased in 1999 with debt. The dividend is $0.60 a year, unchanged in every year. No regulatory capital requirement applies.",
+  "investments_acquisitions_unconsolidated": "Acquisitions (purchase method): 2001 about $91m in several small deals (Cotter, Marley Water Systems, castings and repair businesses, BIW Connector; goodwill $72.1m, purchase allocations preliminary). 2000 $192m (C&K Components $106.9m, MMI from TRW $61.9m, Aerotherm, HydroAir). 1999 about $545m (Stanford Telecom space/defense $192.7m, STX $119.4m, Flojet $141m, Sanitaire/WPCC, K&M, Energy Machine Service). The 1999 deals produced goodwill of $416.1m. 1997: Goulds Pumps tender offer (about 20.3m shares, 8-K 6/5/1997). Divestitures: GaAsTEK (2000, $28.3m); Palm Coast Utility, Carbon Industries and Community Development Corp (1999, $96.5m). In September 1998 ITT sold its automotive Electrical Systems (Valeo, about $1.7bn) and Brake & Chassis (Continental, about $1.93bn) businesses, reported as discontinued operations with a 1998 net gain of $1,546.9m. 1999 equity investment in DigitalGlobe/EarthWatch. Other: Spaceport Systems International partnership; a 50% joint venture with Sanoh (Japan); various foreign JVs; a cost-method investment impaired in 2001. Equity-method results are said to be immaterial. In Q2 2001 two corporate planes were sold for $30.7m and leased back under operating leases. No special-purpose or off-balance-sheet entities are disclosed. SFAS 142 was adopted 1/1/2002 (goodwill amortisation of about $41m ceases; transitional test found no impairment).",
+  "judgemental_policies_and_estimates": [
+   "Percentage-of-completion / units-of-delivery profit recognition and estimated final contract prices and costs on long-term defense fixed-price contracts, including loss provisions and claims",
+   "Restructuring accruals: $97.7m charged 12/14/2001 (about $52m severance, 3,400 people, five facility closures; 'cash' $61.0m, 'non-cash' $22.3m, impairments $14.4m). The 1998 accruals were reversed by $44.8m in Q4 1999, and the 1999 reversal just offset a new $40.2m charge, giving net income of +$4.6m",
+   "Reversal of discontinued-operations accruals: $60.0m after tax (a $50.7m tax benefit is included) taken into 2001 income in Q4 as the automotive arbitrations settled and legal, environmental, warranty and tax accruals were reassessed. This lifted net income to $276.7m from $216.7m of continuing income, and 'remaining accruals are adequate'",
+   "Impairment of long-lived assets and goodwill (cash-flow projections); 1999 goodwill write-offs $20.0m; SFAS 142 transitional testing",
+   "Environmental remediation accruals (about 102 sites, 15 PRP notices; insurance recoveries recorded when probable; Glendale/San Fernando Valley and the suit against insurers, Pacific Indemnity)",
+   "Deferred tax assets of $297.6m (2000: $367.6m) and realisation of foreign tax credits; effective tax rate cut from 37% to 35% in 2001 'by several initiatives' and guided to 32% in 2002",
+   "Pension and employee benefit assumptions (2000 operating income cites lower pension expense)",
+   "Inventory valuation (obsolescence provisions, LIFO 12.4%, standard costs)",
+   "Purchase accounting allocation and goodwill lives (up to 40 years)",
+   "Backlog recorded when funded",
+   "Derivative and hedge accounting under SFAS 133",
+   "Product warranty and litigation accruals, and legal-contingency judgements"
+  ],
+  "performance_measures_and_targets": "Measures management stresses: operating income and margin before restructuring (10.6% in 2001, up 40 bp; 10.2% in 2000), income from continuing operations 'as adjusted' (2001 $280.2m, or $3.09 diluted EPS, against $2.94), free cash flow ($302.6m), operating working capital as a percentage of sales (18.5%), the share of revenue from new products (36% at Electronic Components), Value-Based Six Sigma, backlog, and the interest coverage covenant (3.75x). 2002 guidance is revenue flat to -3%, modest EPS growth, and free cash flow of at least $265m. Pro-forma adjusted figures exclude charges (note a/b of selected data), which gives scope for 'big bath' presentation and a reserve-reversal cushion. Compensation (2001 proxy, filed 2001-03-26): the 1997 Annual Incentive Plan pays bonuses on economic value added (EVA) against goals the Compensation Committee sets at the start of the year. The 2000 bonuses were: Giuliano $632,391, Engen $1,484,010, Anderson $364,257, Ayers $289,847, Maffeo $264,896. The Long-Term Incentive Plan target cash awards are half of long-term pay, with three-year performance measured by total shareholder return against S&P Industrials. 2001 targets were Giuliano $1,454,400, Engen $1,515,000, Anderson $424,200, Ayers $303,000, Maffeo $290,000. The 1997-2000 awards paid out at 134.5% of target (60.4th percentile). Options are non-qualified, with about 1,995,000 shares granted on 1/2/2001 at $36.88, becoming exercisable on a 25% price rise. Giuliano's salary is $900,000. Share ownership guidelines were adopted 3/2001 (CEO 4x salary, CFO 3x). The Committee can adjust LTIP awards for acquisitions and divestitures and has discretion beyond the formula. Bonus targets themselves are not quantified in the proxy.",
+  "changes_over_five_years": [
+   "1997: Goulds Pumps acquired (tender May 1997); $137.8m pretax special charges (about $84.0m after tax); cumulative accounting-change charge of $5.6m; debt of $2.17bn including the automotive businesses",
+   "1998: 9/1998 sale of automotive Electrical Systems and Brake & Chassis for about $3.6bn, gain $1.55bn, with 8-K 10/13/1998; $399.4m of restructuring and special charges (about $243.6m after tax); debt cut to $767m; net income $1,532.5m",
+   "1999: share repurchase (8.1m shares) funded by debt; about $545m of acquisitions; Q4 reversal of $44.8m of 1998 restructuring accruals against new charges; acquired the 'ITT' name and mark; CFO changed (David Anderson from RJR/Newport News joined 12/13/1999)",
+   "2000: C&K and MMI acquisitions grew Electronic Components 50%; adoption of EITF 00-10 and SAB 101; $1bn five-year revolver (11/2000); record operating income of $493.1m (margin 10.2%)",
+   "2001: telecom downturn cuts Electronic Components sales 16.5%; $97.7m restructuring (12/14/2001); $60.0m reversal of discontinued-operations accruals into income; effective tax rate cut to 35%; CEO change (3/1/2001); SFAS 133 adopted; two corporate planes sold and leased back; segments renamed and Engineered Valves moved to Fluid Technology; Arthur Andersen dismissed 3/22/2002",
+   "Sales fell from $4.83bn in 2000 to $4.68bn in 2001. Free cash flow was a record. Goodwill grew with acquisitions (amortisation $25.2m in 1999, $36.2m in 2000, $40.7m in 2001)"
+  ],
+  "auditor_by_year": {
+   "FY1997": "Arthur Andersen LLP (Stamford CT, report dated 1/26/1998), unqualified; refers to an accounting change (EITF 97-13, software costs)",
+   "FY1998": "Arthur Andersen LLP (Stamford, 1/27/1999), unqualified",
+   "FY1999": "Arthur Andersen LLP (Stamford), unqualified",
+   "FY2000": "Arthur Andersen LLP (Stamford), unqualified",
+   "FY2001": "Arthur Andersen LLP (Stamford, 1/23/2002), unqualified, covering 2001, 2000 and 1999"
+  },
+  "auditor_changes_or_disagreements": "No change of auditor during FY1997-FY2001; Arthur Andersen audited all five years ('for many years'). On 3/22/2002, after the 2001 audit and the Audit Committee's recommendation, the board dismissed Arthur Andersen and picked Deloitte & Touche for 2002 (8-K Item 4 filed 3/26/2002). The 8-K reports no disagreements and no reportable events in the two most recent years, and no unqualified-opinion modification. Andersen is kept for some services during 2002. The timing is consistent with the wider Andersen collapse and is not tied to any dispute. The audit report was dated 1/23/2002.",
+  "internal_control_findings": "None disclosed. There are no material weaknesses and no auditor internal-control attestation (not required in 2001). The Report of Management (signed by CEO Giuliano and CFO Anderson) says controls are designed to provide reasonable assurance that 'fraudulent financial reporting is prevented or detected'. It cites an internal audit program, 'special reviews ... by contracted auditors', and Audit Committee private meetings with the independent and contracted auditors. No NT 10-K / NT 10-Q filings, restatements, or SEC comment letters appear in the external files (the nt.csv and letters.csv tables are empty).",
+  "management_turnover": "CEO: Travis Engen (chairman and CEO since 1995) resigned 2/28/2001 to become CEO of another company and retired 3/1/2001. Louis Giuliano (President and COO since 1998, with ITT since 1988) was elected chairman, president and CEO 3/1/2001. Giuliano also received an extra 55,000-share option and a $666,600 extra LTIP award. CFO: Heidi Kunz (CFO in the FY1997 and FY1998 reports) was replaced by David J. Anderson (ex-Newport News Shipbuilding and RJR), elected 12/13/1999. Controller: Edward W. Williams (Controller since 10/1998, aged 63, made Senior VP 12/4/2001). Other: new HR head (Fowler, 11/2000), new segment presidents elected 12/4/2001 and 1/1/2002 (Reichelderfer, Motion & Flow Control), Treasurer Foley also got the Director of Taxes role in 2001. General Counsel Vincent Maffeo has served since 1995 (no change). Directors: the board is stable (Araskog since 1977); the Audit Committee in 2000 comprised Gold (chair), Crawford, Hamre, LeBoeuf and Sanford. No director resignations are flagged in the filings read.",
+  "management_domination": "No evidence that one person dominates. In 2001 Giuliano became chairman, president and CEO, combining the chairman and CEO roles (as Engen did before him). The board by-laws require a majority of independent directors and independent members on the Audit, Compensation and Nominating committees. The Audit Committee has five independent members, meets with auditors and internal auditors privately at least twice a year, and in 2000 held 5 meetings. The Compensation Committee has three members and met 7 times. The Capital Committee approves acquisitions and is chaired by the CEO. Araskog, the former ITT Corp chief executive, remains a director. No controlling shareholder exists: the largest holder is Barrow Hanley/Vanguard at 12.5%, and directors and officers hold about 1% beneficially (excluding options). The officer team is a stable group of senior vice presidents. The CEO and CFO are both new-ish (2001 and 1999). Compensation is heavily tied to EVA and relative total shareholder return, which gives incentives for reported performance.",
+  "legal_and_regulatory_proceedings": "No SEC, DOJ or other accounting or financial-reporting investigation is disclosed in any of the five annual reports. Environmental: about 102 sites in 2001 (about 110 in the FY1997 report), PRP notices at about 15 sites (about 47 in FY1997), and the Glendale / San Fernando Valley aquifer. The EPA sued ITT and Lockheed Martin (1/1999, CV99-00552), a settlement was reached 5/1999, and a consent decree was entered 8/2000. ITT v. Pacific Indemnity (LA Superior Court) seeks insurance recoveries. The court partly dismissed it in 4/1999, the appeal was dismissed 3/2001, and in 1/2002 the court dismissed a number of sites and ITT is considering an appeal. This is a risk to recorded insurance receivables. The automotive sale purchase-price arbitrations with Valeo and Continental (submitted 1999) were favourably resolved in late 2001 and early 2002. Defence contracts are subject to termination and government clearance rules. Routine suits cover asbestos, product liability, IP, employment and commercial disputes, with no material effect expected. The Distribution Agreement of 12/1995 shares liabilities among ITT Industries, ITT Destinations (now Starwood-owned ITT Corp) and The Hartford.",
+  "external_events": [
+   "1997-03-21 DEF 14A (external/proxy/1997-03-21.txt): approved the 1997 Annual Incentive Plan and LTIP and the ratification of Arthur Andersen",
+   "1997-04-22 8-K item 2 (external/8k/1997-04-22_0000893750-97-000157.txt): Goulds Pumps acquisition matter",
+   "1997-06-05 8-K item 2 (external/8k/1997-06-05_0000950123-97-004829.txt): George Acquisition Inc. bought about 20.27m Goulds Pumps shares on 5/23/1997",
+   "1998-10-13 8-K item 2 (external/8k/1998-10-13_0000950123-98-008938.txt): completion of the 9/25/1998 sale of the Brake & Chassis business to Continental AG",
+   "1998-03-27, 1999-03-29, 2000-03-28 and 2001-03-26 DEF 14A (external/proxy/): annual proxies; the latest shows Arthur Andersen fees of $2.78m audit, $0.26m IT systems design and $7.57m other, so non-audit fees are about 2.7x the audit fee, with internal audit, tax, consulting and acquisition-related services",
+   "2000-11-20 8-K item 5 (external/8k/2000-11-20_0000950123-00-010865.txt): $1bn five-year revolving credit facility with 20 banks, replacing a $1.5bn facility",
+   "2001-02/03 CEO transition: Engen resigned 2/28/2001, Giuliano took over 3/1/2001 (from the 2001 proxy, external/proxy/2001-03-26.txt)",
+   "2002-03-26 8-K item 4 (external/8k/2002-03-26_0000950123-02-002926.txt): Arthur Andersen dismissed 3/22/2002 and Deloitte & Touche engaged for 2002; no disagreements; Andersen's letter attached as Exhibit 16",
+   "10-Qs were filed on time for every quarter from 3/1997 to 9/2001 (external/10q/); no NT 10-K or NT 10-Q late-filing notices, no amended annual reports (10-K/A) and no SEC staff comment letters exist in the files (external/letters.csv and nt.csv contain only headers)",
+   "Form 4 (external/form4.csv, events.md): no open-market purchase or sale by any officer or director in the window",
+   "Dividends: $0.15 a quarter in 2000, 2001 and Q1 2002 (no change or omission)"
+  ]
+ }
+}

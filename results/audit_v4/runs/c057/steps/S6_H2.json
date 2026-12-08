@@ -1,0 +1,116 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17338730000000002,
+   "duration_ms": 29077,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "allowance|uncollect|recoveries|bad debt",
+     "/tmp/audit_v4_jail_488q4v38/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_488q4v38/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_488q4v38/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_488q4v38/external; ls 10q | tail -4; grep -il \"allowance\" 10q/*2001* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_488q4v38/external; grep -n -i \"allowance for doubtful\\|premium notes receivable\\|agents' balances\" 10q/2001-11-13_2001-09-30.txt 10q/2001-05-10_2001-03-31.txt | head -20; grep -n -i \"fourth quarter\\|collect\" ../FY2001.txt | sed -n 1,25p",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_488q4v38/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 56137,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read FY2001.txt MD&A (lines 1268-1284) on bad debt expense by source: PBP $2,666 expense, rest of automobile (mainly Nashville) a $678 recovery, all other a $153 recovery.",
+   "Read FY2001.txt Schedule V (lines 3926-3939), which shows the movement of each allowance in 2001, 2000 and 1999: premiums and agents' balances $4,780 to $3,013 (additions $181, deductions $1,948); premium notes $400 to $750 (additions $1,770, deductions $1,420).",
+   "Compared FY2001.txt balance sheet allowances ($3,013 and $750 in 2001; $4,780 and $400 in 2000) with the 2001 10-Qs (Q1 $4,297 + $538; Q3 $3,055 + $99 in 2001-11-13_2001-09-30.txt) to see when the allowance fell.",
+   "Checked the cash-flow discussion in FY2001.txt MD&A (lines 1640-1652). Cash was supported by reinsurance recoverable collections of $12,965 and a $4,449 drop in prepaid reinsurance, so these items sit outside the receivable allowance.",
+   "Searched external/events.md, the letters, nt and form4 tables and the 8-K list. They show no SEC comment letters, no late filings, no insider trades and no auditor change, so no independent party questioned the allowance.",
+   "Recomputed the change in the allowance: total fell $1,417 (5,180 to 3,763), with provisions of about $1,951 per Schedule V and write-offs of about $3,368 (1,948 + 1,420)."
+  ],
+  "anomalies": [
+   {
+    "item": "Total allowance fell 27% ($5,180 to $3,763) in the year profit returned",
+    "explained": "partly",
+    "why": "Schedule V shows the fall came from $3.4m of write-offs against $1.95m of provisions, not from a release credited to income, and the MD&A links it to fully reserved Nashville and PBP balances. Schedule V and the 10-Qs are consistent with each other but are company-prepared, so it is not independently verified; the Andersen opinion is clean."
+   },
+   {
+    "item": "Bad debt 'recoveries' of $678 and $153 went through earnings",
+    "explained": "partly",
+    "why": "Management says the recoveries came from policy cancellations on receivables fully reserved at 31 Dec 2000 (Nashville), which fits a normal reversal of a reserve for balances that were later cancelled. Nothing independent confirms it. The recoveries total $831, against PBP expense of $2,666, and net bad debt is about $1.8m, so they do not drive the profit."
+   },
+   {
+    "item": "Q4 receivables rose 79% ($1,452 to $2,604) on falling revenue",
+    "explained": "no",
+    "why": "Gross premiums and agents' balances rose from about $4.5m at Q3 to about $5.6m at year-end, and the filings give no reason for it. The allowance did not fall in Q4: it was $3,055 + $99 at Q3 and $3,013 + $750 at year-end. That counts against a Q4 release but does not explain the build-up, and I did not test Q1 2002 collection."
+   },
+   {
+    "item": "Prior-year allowance figures were revised without explanation",
+    "explained": "partly",
+    "why": "The FY2000 Schedule V shows 1999 as $4,247 + $393 = $4,640, which matches the earlier program output. The apparent revision is mostly the premium-notes allowance being added to the premiums and agents' balances allowance, a change of definition. This is plausible but has no independent confirmation."
+   },
+   {
+    "item": "MD&A bad debt wording is inconsistent ($1,716 vs $1,835 for 2001)",
+    "explained": "partly",
+    "why": "The components (2,666 - 678 - 153) sum to $1,835. The $1,716 is the 2000 total (1,148 + 266 + 302), so this looks like a typo carried into 2001. Schedule V additions of $1,951 differ slightly from $1,835. It is a disclosure-quality weakness, not evidence of manipulation."
+   },
+   {
+    "item": "Premium notes allowance rose ($400 to $750) while the notes fell ($5,260 to $3,668)",
+    "explained": "partly",
+    "why": "This is the opposite of an earnings-supporting release. It fits PBP deterioration, and the Q3 balance of $99 implies a Q4 provision of about $650 or more. It shows conservatism on this component but also a late-year true-up."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: PBP bad debt expense $2,666, recovery $678 (rest of automobile, 'fully reserved receivables at December 31, 2000'), recovery $153; PBP moved to an unaffiliated manager from 1 June 2001 ($669 fee); 'bad debt expenses ... not expected to be material in future'."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Schedule V reconciles the allowances (premiums and agents' balances 4,780 + 181 - 1,948 = 3,013; premium notes 400 + 1,770 - 1,420 = 750) and ties to the balance sheet. It is an audited schedule (Andersen unqualified opinion), but the numbers are the company's own."
+   },
+   {
+    "file": "external/10q/2001-11-13_2001-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 2001 allowance $3,055 (premiums and agents' balances) and $99 (premium notes), against year-end $3,013 and $750, so there was no Q4 reduction. Q1 2001 was $4,297 + $538."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no NT 10-K or NT 10-Q, no auditor change and no Form 4 trades, so no independent challenge to the allowance and no independent corroboration either."
+   }
+  ],
+  "innocent_explanation": "PBP and Nashville receivables that were already fully reserved were written off or cancelled in 2001, so the allowance fell through write-offs ($3.4m) rather than through income. Only $1.95m of provisions was charged, and the premium notes allowance was topped up in Q4. The Q4 rise in gross premiums and agents' balances most likely reflects the timing of NFIP, Facility or commercial billings after the commercial quota share was cancelled. Nothing in these filings shows the allowance was released to support profit."
+ }
+}

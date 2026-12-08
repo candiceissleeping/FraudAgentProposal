@@ -1,0 +1,97 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1603966,
+   "duration_ms": 19100,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_xypsk8hr; head -c 3000 external/events.md; ls external/letters external/amend 2>&1 | head; grep -n -i \"reclassif\\|well capitalized\\|memorandum\\|written agreement\" FY2003.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_xypsk8hr; sed -n 3825,3850p FY2003.txt; grep -n -i \"net presentation\\|mortgage banking\" FY2003.txt | head -15; sed -n 5062,5072p FY2003.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_xypsk8hr; grep -n -i \"risk-based\\|leverage\" FY2003.txt | head -30; sed -n 2170,2180p FY2003.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_xypsk8hr; sed -n 7312,7350p FY2003.txt; sed -n 3860,3885p FY2003.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61706,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read external/events.md: it lists 10-Qs filed on time every quarter, four earnings-release 8-Ks and no NT 10-K, 10-K/A, SEC comment letter, proxy or Form 4 trade. The external/letters and external/amend directories do not exist.",
+   "Read the FY2003.txt Note 1 principles-of-consolidation text. It says 'Certain reclassifications of 2002 and 2001 amounts have been made to conform to the 2003 presentation', which is a generic label and gives no amounts or reasons.",
+   "Read the FY2003.txt Note 21 regulatory capital table. It shows total capital 10.27% (2002: 10.68%) against a 10% well-capitalized line, Tier 1 risk-based 8.46% and leverage 7.62%. The same table gives First Bank 10.41% and says the most recent notification from the regulator categorised First Banks and First Bank as well capitalized.",
+   "Read the FY2003.txt Capital and Dividends section. It discloses that $35.2m of trust preferred securities were excluded from Tier 1 but counted in total risk-based capital, and it discusses FIN 46 deconsolidation of the trusts.",
+   "Checked the FY2003.txt selected data (line 1479). The total risk-based ratios of 10.27, 10.68, 10.53, 10.21 and 10.05 for 2003 back to 1999 tie to the Note 21 table.",
+   "Compared the prior-year restatement figures supplied by the program. The $21.9m netting of mortgage-banking items cuts 2002 noninterest income and noninterest expense by the same amount, so pre-tax income and net income are unchanged.",
+   "Searched FY2003.txt for a memorandum of understanding, a written agreement or an examiner finding. None is disclosed; Item 3 describes only ordinary-course proceedings."
+  ],
+  "anomalies": [
+   {
+    "item": "2002 and 2001 noninterest income and expense restated by about $21.9m and $9.5m to net presentation, which makes the 2003 noninterest income growth of 29.9% look strong",
+    "explained": "partly",
+    "why": "The restatement is offset exactly in expense and leaves net income unchanged, and the mortgage gain line is visibly restated (28.4m to 6.5m). It is still management's own label of 'reclassification', with no independent confirmation such as an SEC comment letter or auditor statement. On the original basis noninterest income would be flat, so the growth headline is a presentation effect."
+   },
+   {
+    "item": "FIN 46 deconsolidation and trust preferred reclassifications (2002 assets up $8.4m, interest income and expense each up $0.8m) while the margin over the 10% total capital line is thin (10.27%)",
+    "explained": "partly",
+    "why": "FIN 46 is a required accounting standard, and the filing discloses the $35.2m of trust preferred excluded from Tier 1. The regulator's notification of well-capitalized status is quoted, but only by management. There is no independent confirmation, and the Fed-letter dependence is untested."
+   },
+   {
+    "item": "Item 9A reports effective disclosure controls although Allen Blake is both CEO and CFO, and there is no compensation or nominating committee",
+    "explained": "no",
+    "why": "Nothing independent, such as an auditor control report or a comment letter, addresses control quality. Dual roles are a governance weakness, but there is no evidence of an actual control failure."
+   },
+   {
+    "item": "Capital ratios and regulatory matters get little detail, and the filings disclose no examiner findings or MOU",
+    "explained": "partly",
+    "why": "The ratios are disclosed in full for the holding company and for the bank, and they tie across the selected data and the notes. The absence of any regulatory action in the file set and in events.md is consistent with no problem, but it is weak evidence because the set contains no regulator-side documents."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Note 1: 'Certain reclassifications of 2002 and 2001 amounts have been made to conform to the 2003 presentation'; Note 21 capital table: total 10.27%, Tier 1 8.46%, leverage 7.62%; $35.2m of trust preferred not includable in Tier 1."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "'Management believes as of December 31, 2003 and 2002, First Bank and we were well capitalized'; Item 9A reports effective disclosure controls (signed by Blake as CEO and CFO)."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "All 10-Qs filed on time; no NT, 10-K/A, SEC comment letters or Form 4 trades up to 2004-03-25; the 8-Ks are earnings releases only."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated March 18, 2004. Total risk-based ratios tie between the selected data and Note 21."
+   }
+  ],
+  "innocent_explanation": "The company moved to net presentation of mortgage-banking gains and costs, and it adopted FIN 46. These changes were applied to prior years and left net income and equity unchanged. Thin capital margins are normal for a bank that manages to a 10% well-capitalized target, and the company disclosed its trust preferred limits and ratios. The CEO and CFO roles are combined because it is a closely held, family-controlled company."
+ }
+}

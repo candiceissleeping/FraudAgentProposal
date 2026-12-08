@@ -1,0 +1,166 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17351,
+   "duration_ms": 76396,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 38449,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Reserves / net premiums earned rise sharply over 1997-2001, to about 1.8x net by 2001",
+    "observed": "The program's reserves_to_premiums is 17.0, 5.27, 2.13, 3.42 and 4.63 for 1997-2001. The 2001 value matches gross reserves of $66.9m over earned premium of $14.4m (about 4.6x), and net would be about 1.8x. The ratio rises from 1999 to 2001, but it fell steeply from 1997 to 1999. The series is not a steady rise.",
+    "consistent": false
+   },
+   {
+    "expectation": "Adverse prior-year reserve development in most years, largest in 1999-2000 and smaller in 2001 (environmental strengthening); never zero",
+    "observed": "reserve_development is -3,362 (1997), +819 (1998), -1,240 (1999), +2,355 (2000) and +23 (2001). The sign convention is not stated. Only 2000 and 1998 look adverse, while 1997 and 1999 have the opposite sign (1999 is expected to be adverse). The 2001 figure is essentially zero despite the disclosed environmental strengthening. The 2000 figure of 2.4m is also below the roughly $4.9m runoff charge in the notes.",
+    "consistent": false
+   },
+   {
+    "expectation": "Loss ratio high and volatile in 1998-2000 (75-100%+), improving to about 55-65% in 2001",
+    "observed": "Loss ratio is 1.31, 1.11, 0.86, 0.97 and 0.54 for 1997-2001. The pattern matches the closure of the Nashville and SC auto programs. The 2001 ratio is at or slightly below the low end of the expected range, a 43-point improvement in one year with near-zero reserve development.",
+    "consistent": true
+   },
+   {
+    "expectation": "Combined ratio above 100% in 1998-2000, near 100% in 2001, with profit coming mainly from fee segments",
+    "observed": "Operating income is -2.4m, -7.5m and -15.4m for 1998-2000, then +4.4m in 2001 (operating margin 7.7%). Segment profits are consistent with fee-driven earnings. No combined-ratio or expense-ratio figures were supplied, so that part cannot be tested.",
+    "consistent": true
+   },
+   {
+    "expectation": "Investment income declines with the shrinking portfolio and falling rates; realised gains small; special gains reported separately",
+    "observed": "Net investment and other interest income was $3,887 in 1997 and about $3.9m in 2001. It is flat even though total assets fell from $234.6m/$295.6m to $150.6m and rates dropped. Realised results were small in 2001 (loss of 0.2m). Investment income is roughly 90% of 2001 operating income. There are no annual figures for 1998-2000, so the trend cannot be fully tested.",
+    "consistent": false
+   },
+   {
+    "expectation": "Total revenue peaks in 1999 and falls to about $57m; commission and service income stable or rising as a share; flood fees track NFIP premium growth",
+    "observed": "Revenue is 55.4m, 81.4m, 108.3m, 70.1m and 57.3m, so it peaks in 1999 as expected. Flood segment revenue rose 14.8% in 2001 (14,888 to 17,090) against NFIP premium growth of 16.7%, which fits. Adjusting Services fell 10% as the SC Facility ran off. Automobile fell 47%. Commission and service income was 80% of revenue in 1997 and 63% in 2001, so the fee share is lower than 1997 even though the strategy is a shift to fees. Commercial revenue more than doubled (see unexpected).",
+    "consistent": true
+   },
+   {
+    "expectation": "Reinsurance recoverables about 75% of gross reserves, concentrated in the pools, falling with runoff",
+    "observed": "The new figures do not contradict this. Total assets fell from $295.6m to $150.6m, which is consistent with runoff. Recoverables of $51.1m against gross reserves of $66.9m (76%) are in line. The balances cannot be tested further from the data given.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating cash flow volatile and low in 1998-2000; in 2001 positive and not far below net income of $4.4m",
+    "observed": "CFO is -2,370, +9,392, -1,015, -13,797 and -90 for 1997-2001. 2001 CFO is slightly negative against net income of $4,366, a gap of about $4.5m. Accruals/assets of 3.0% is the highest in the series. 1998 CFO was strongly positive (+9.4m) despite a net loss. The 2001 gap is only partly explained by non-cash settlement items.",
+    "consistent": false
+   },
+   {
+    "expectation": "Equity falls to $12.0m in 2000, then recovers to about $17.0m; debt declines; narrow covenant headroom",
+    "observed": "Equity is 37.5m, 35.6m, 26.6m, 12.0m and 17.0m. Debt is 3.0m, 16.3m, 15.0m, 10.2m and 7.7m. Both match the profile. The 2001 equity rise (+$4,982) slightly exceeds net income less preferred dividends (about $4.2m), a small unexplained difference. Debt to assets is steady at about 5-6%.",
+    "consistent": true
+   },
+   {
+    "expectation": "Goodwill flat at $4.5m after the 2000 impairment; QualSure at about cost; related-party amounts small; HQ deferred gain amortising steadily",
+    "observed": "No contradicting figures were supplied. The pattern of total assets and equity fits the Graward write-off in 2000. The goodwill, QualSure and related-party balances themselves were not provided, so they are not tested.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "2001 net income not supported by operating cash flow",
+    "years": "FY2001 (also FY2000)",
+    "observed": "Net income $4,366 against CFO of -$90. Accruals/assets is +3.0%. Q4 2001 CFO is -$1,021 against net income of $1,111, and Q1-Q3 CFO totals only $931 against net income of $3,255.",
+    "why_unexpected": "A profile of fee income and reserve-driven profit should convert to cash within a few million dollars, and the gap is not fully explained by the non-cash settlement gains. It is the classic accrual-over-cash warning sign in the year profit returned and covenants were amended.",
+    "size": "large"
+   },
+   {
+    "item": "Q4 2000 profit from settlement gains",
+    "years": "FY2000 Q4",
+    "observed": "Q4 net income was +$8,909 on revenue of $16,839, after Q1-Q3 losses of about $24.3m. The notes put special gains at $8,283 in Q4. Q4 CFO was only $435. The Generali settlement was signed in Feb 2001 but the $5.5m gain appears to have been recorded in 2000.",
+    "why_unexpected": "A Q4 earnings swing driven by non-cash, judgemental, non-recurring gains (the Generali recognition came after year-end) lifted 2000 results and equity from a covenant-breach position. Without the gains, Q4 would have been about break-even. Earnings timing before the covenant waivers deserves scrutiny.",
+    "size": "moderate"
+   },
+   {
+    "item": "Unusually smooth 2001 quarterly earnings",
+    "years": "FY2001 Q1-Q4",
+    "observed": "Net income was 1,019, 1,050, 1,186 and 1,111 while quarterly revenue declined steadily (14,747, 15,009, 14,288, 13,264). Q4 revenue was the lowest of the four quarters, yet Q4 net income was 25.4% of the year against 23.1% of revenue. Q3 2000 profit of $228 was barely positive, which started the 'consecutive profitable quarters' run.",
+    "why_unexpected": "A small insurer with weather-dependent flood fees, reserve noise and legacy runoff would normally show more quarterly volatility. Flat profit on falling revenue suggests smoothing by reserve or accrual adjustments.",
+    "size": "moderate"
+   },
+   {
+    "item": "Receivables spike in Q4 2001 and DSO doubling",
+    "years": "FY2001",
+    "observed": "AR rose from $1,452 (Q3) to $2,604 (Q4), a 79% increase. Year-on-year it rose 59% (1,637 to 2,604) while revenue fell 18% and Q4 revenue was the lowest of the year. DSO went from 8.5 to 17 days. Q4 CFO was negative.",
+    "why_unexpected": "Receivables should move with the shrinking auto book and run-off pool balances. Growth against falling revenue with negative Q4 cash flow could indicate Q4 fee accruals, for example from related parties such as QualSure.",
+    "size": "moderate"
+   },
+   {
+    "item": "Allowance exceeds receivables; allowance drawdown in 2001",
+    "years": "FY1999-FY2001",
+    "observed": "The allowance is $5,180 against AR of $1,637 in 2000 (3.2x) and $3,763 against $2,604 in 2001 (1.4x). In 2001 it fell $1,417 (27%) while bad debt expense was $1,716, implying about $3.1m of write-offs.",
+    "why_unexpected": "The AR definition apparently excludes premium notes and pool balances, so the ratios do not compare like with like. Even so, a large allowance reduction in the year of the profit swing, with PBP in runoff, could mean releases or inconsistent classification.",
+    "size": "moderate"
+   },
+   {
+    "item": "Prior-year allowance figures revised without explanation",
+    "years": "FY1997, FY1999",
+    "observed": "The 1997 allowance went from $1,095 to $1,321 (+21%). The 1999 allowance went from $3,697 to $4,640 (+26%), with the FY2000 balance sheet showing 4,247 and 393. No reason is stated.",
+    "why_unexpected": "Upward revisions to reserves suggest the originally published balances were too low or the definition changed without disclosure. This weakens confidence in the allowance level and in the 2001 release.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reserve development near zero in 2001 despite strengthening; loss ratio drop",
+    "years": "FY2001",
+    "observed": "Development is +23, against +2,355 in 2000 and 1997/1999 values with the opposite sign. The loss ratio fell from 97% to 54%. Reserves/premiums rose from 3.4x to 4.6x while environmental, construction-defect and runoff reserves rose to 66% of net reserves.",
+    "why_unexpected": "Disclosed environmental strengthening and ten-year deficiencies of $21-33m on old years point to adverse development. Near-zero development with a 43-point loss ratio improvement could mean offsetting releases from other years to reach the return to profit.",
+    "size": "large"
+   },
+   {
+    "item": "Changes to previously published cash flow figures",
+    "years": "FY1997, FY1998",
+    "observed": "1997 CFO has three values: -2,370, -2,564 and -2,359. 1998 CFO went from $9,392 to $8,019 (-15%) when premium notes moved from investing to operating. No stated reason beyond reclassification. Interest expense and other operating costs for 1997 also changed ($119 to $89).",
+    "why_unexpected": "Repeated reclassification of CFO, with positive 1998 CFO despite a net loss, shows unstable classification of premium notes and DAC. It reduces the reliability of CFO as a check on earnings. No net income restatement was found.",
+    "size": "small"
+   },
+   {
+    "item": "Segment reclassification and commercial revenue jump",
+    "years": "FY1998-FY2001",
+    "observed": "Flood revenue for 1999 was restated from 20,211 to 15,096 when Adjusting Services (5,114) was split out. 1998 flood went from 16,438 to 14,823. In 2001 Commercial revenue rose 117% (3,869 to 8,378) while total net premiums earned fell to $14.4m. Commercial DWP was only $12.6m. The 1 April 2001 quota share cancellation probably explains part of it.",
+    "why_unexpected": "Re-segmenting makes the flood and fee trends harder to follow. The commercial increase looks too large for the premium base and needs to be tied to the cancelled cession and to the commercial quota share unwinding.",
+    "size": "moderate"
+   },
+   {
+    "item": "Investment income flat while the asset base halved",
+    "years": "FY1997-FY2001",
+    "observed": "Net investment and other interest income was $3,887 in 1997 and about $3.9m in 2001, while total assets fell from $234.6m (1997) and $295.6m (1998) to $150.6m and interest rates fell.",
+    "why_unexpected": "A smaller portfolio in a falling-rate environment should have cut investment income. It may include interest on premium notes and reinsurance balances, but it supplies about 90% of 2001 operating income.",
+    "size": "small"
+   },
+   {
+    "item": "Deferred revenue rose while revenue fell",
+    "years": "FY2001",
+    "observed": "Deferred revenue rose 21% (5,056 to 6,116) while revenue fell 18%. In 1998 it jumped from 3,780 to 12,941, and then fell back.",
+    "why_unexpected": "The gain deferred on the HQ sale-leaseback should be amortising (about $631 a year), so the balance should fall. The rise may reflect the cancellation of the commercial quota share and changes in unearned premium, but it is not explained.",
+    "size": "small"
+   },
+   {
+    "item": "1998 receivables and allowance surge with the acquisitions",
+    "years": "FY1998-FY1999",
+    "observed": "AR rose 160% (5,674 to 14,728; DSO 66) against revenue growth of 47%. The allowance rose to $2,935 and then to $3,697. AR then fell 45% in 1999 and 80% in 2000.",
+    "why_unexpected": "Receivables growth well ahead of revenue followed the Graward acquisition and preceded the large write-offs. It shows weaker credit and billing quality in the acquired programs.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test marginal",
+    "years": "FY2001",
+    "observed": "MAD of 0.0125 on 1,974 numbers, in the 'marginal acceptable' band (0.012-0.015).",
+    "why_unexpected": "Slightly above the 'acceptable' threshold. Insurance tables contain many rounded and ledger-type numbers, so it is weak evidence, but it adds a mild flag.",
+    "size": "small"
+   }
+  ]
+ }
+}

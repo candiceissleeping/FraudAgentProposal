@@ -1,0 +1,117 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.18384060000000002,
+   "duration_ms": 31198,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "restructuring",
+     "/tmp/audit_v4_jail_5ar8ob5x/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "restructuring|reversal|reversed",
+     "/tmp/audit_v4_jail_5ar8ob5x/FY1999.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_5ar8ob5x/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_5ar8ob5x/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5ar8ob5x/external; ls 10q | tail -5; ls 8k | tail -5; grep -i \"2002\" events.md | head -20",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59189,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read Note 4 in FY2001.txt: the $97.7m charge by segment and type (cash $61.0m, non-cash $22.3m, impairments $14.4m), headcount by segment (Electronic Components 2,753 of 3,400), severance (about $52m) and other cash costs (about $9m).",
+   "Read the restructuring accrual rollforward in Note 4 of FY2001.txt, covering 1998 to 2001 by segment: payments, the 1999 reversals of $44.8m, and the ending balance of $51.9m, of which $2.5m relates to old programs.",
+   "Read the MD&A 'Status of Restructuring Activities' in FY2001.txt: after-tax charge $63.5m, 1,200 of 3,400 people (35%) already gone at year-end, savings of $65.4m in 2002 and $82.2m in 2003, completion due by 12/31/2002.",
+   "Compared the 1999 reversal in FY1999.txt and FY2001.txt: $44.8m of the $138.4m balance at the end of 1998. The 1999 charge was $14.8m restructuring plus $20.0m goodwill (a total of $40.2m, net +$4.6m to operating income). The 1998 charge was $399.4m. I also checked how the 2000 and 2001 payments drew the old accruals down to $2.5m.",
+   "Checked the segment split of the charge in FY2001.txt: Electronic Components $69.6m against the segment's 16.5% sales decline and its operating income of $85.9m before charges.",
+   "Searched external/events.md, external/10q/ and external/8k/ for 2002 filings: the files end at 2002-03-26 (last 10-Q for 9/30/2001, last 8-K the auditor change), so the 2002 cash payments and any reversals cannot be tested.",
+   "Checked external files for independent challenge: nt.csv and letters.csv contain only headers, there are no 10-K/A filings, and form4.csv shows no officer or director trades. The 8-K of 2002-03-26 reports no disagreements with Arthur Andersen."
+  ],
+  "anomalies": [
+   {
+    "item": "A $44.8m reversal of 1998 restructuring accruals in Q4 1999 offset the new 1999 charges ($40.2m) and left operating income +$4.6m; the reversal was 32% of the year-end 1998 balance",
+    "explained": "partly",
+    "why": "The accrual rollforward ties out (138.4 - 63.7 - 44.8 + 14.8 = 44.7) and the old accruals were fully used or released by 2001 ($2.5m left). That shows the reversal was not a reserve left open for later use. The reason given (favourable severance and asset-disposal experience) is management's own, and the timing, Q4, netted against new charges, is the sort of earnings smoothing this hypothesis describes."
+   },
+   {
+    "item": "The $97.7m charge was taken 12/14/2001, with Electronic Components taking $69.6m (71%) and $36.7m non-cash, mostly impairments",
+    "explained": "partly",
+    "why": "The segment's sales fell 16.5% and the plan covers 2,753 of 3,400 headcount, so the split is consistent with the facts. The note says management expects 'a further sales decline in 2002'. That supports the size, but the support is the company's own text. The two non-cash items ($22.3m 'non-cash restructuring' and $14.4m impairments) are both asset write-downs on machinery, and the split between them is not explained."
+   },
+   {
+    "item": "A large share of the plan is shown as already done by year-end: 1,200 of 3,400 people (35%) gone and $11.6m of the $61.0m paid, within 17 days of the announcement",
+    "explained": "partly",
+    "why": "The year-end balance of $51.9m less $2.5m for old programs leaves $49.4m for the 2001 plan, which is internally consistent with 61.0 - 11.6. The speed of the headcount reduction suggests some actions were already under way and the charge covers them, but the filings do not say so, and the cash drawdown cannot be checked without the 2002 10-Qs."
+   },
+   {
+    "item": "The cash portion is described differently: $52m severance plus $9m facility carrying costs in Note 4, but 'severance and lease termination costs' in the MD&A",
+    "explained": "partly",
+    "why": "This is a small wording difference and the totals agree. Facility carrying costs after closure (the $9m) are the kind of item that could belong to ongoing operations, which is the second limb of the hypothesis, but nothing in the filings shows that cost was put in the charge improperly."
+   },
+   {
+    "item": "Projected savings ($65.4m in 2002, $82.2m in 2003; cash savings of about $360m over 2002-2006) set against 2002 guidance of modest EPS growth and a 32% tax rate",
+    "explained": "no",
+    "why": "The savings are management projections. Whether the 2002 operating margin rises more than the savings explain, or whether reversals occur in 2002 or 2003, needs 2002 filings, which are outside the file window. The hypothesis is therefore neither confirmed nor rejected."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 4: charge $97.7m = cash $61.0m + non-cash $22.3m + impairments $14.4m. Electronic Components $69.6m, Fluid Technology $16.0m, Motion & Flow Control $8.1m, Corporate $4.0m. About $52m severance, $9m other. 'All of the actions contemplated by the 2001 plans will be completed in 2002.' Savings $65.4m in 2002, $82.2m in 2003. 1,200 people (35%) gone at 12/31/2001."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Rollforward: 12/31/1998 balance $138.4m; 1999 payments $63.7m, reversals $44.8m, new charge $14.8m; 12/31/1999 $44.7m; 2000 payments $26.2m (balance $18.5m); 2001 payments on prior charges $16.0m, 2001 charge $61.0m, payments on it $11.6m; 12/31/2001 balance $51.9m, with $2.5m from 1998 and 1999 actions. The cash flow statement shows payments of $27.1m, $25.9m and $60.0m."
+   },
+   {
+    "file": "FY1999.txt",
+    "kind": "management",
+    "detail": "Q4 1999: 1998 accruals completed for $44.8m less than estimated, 'favorable experience in employee separations and asset disposal costs'; net effect of the reversal and 1999 charges +$4.6m operating income, +$0.03 EPS."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "The time line ends 2002-03-26 with the 8-K Item 4. There are no 2002 10-Qs, no SEC comment letters, no NT filings and no 10-K/A. The program tables letters.csv and nt.csv are empty, so no regulator or auditor challenge to the restructuring estimates is visible."
+   },
+   {
+    "file": "external/8k/2002-03-26_0000950123-02-002926.txt",
+    "kind": "independent",
+    "detail": "Arthur Andersen dismissed 3/22/2002 after the audit; no disagreements or reportable events; unqualified opinion on 2001 covering the charge. This is weak evidence because of the Andersen collapse context."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "No open-market insider purchases or sales in the window, so no insider-trading signal around the 12/14/2001 charge."
+   }
+  ],
+  "innocent_explanation": "A conglomerate hit by the 2001 telecom collapse closed Electronic Components plants (2,753 of the 3,400 jobs, 71% of the charge) and announced the plan on 12/14/2001, after the board approved it in the same quarter. The 1999 reversal was a real favourable outcome (the 1998 programs were completed by 2001 with only $2.5m left) and was disclosed and netted in the same year. The 35% headcount completion, the $11.6m already paid and the full drawdown of earlier programs are consistent with real activity. Taking the charge in Q4 is normal timing for a plan of this kind."
+ }
+}

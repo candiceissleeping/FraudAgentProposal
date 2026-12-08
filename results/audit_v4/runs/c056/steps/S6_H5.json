@@ -1,0 +1,132 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.20673,
+   "duration_ms": 29753,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "G25|de-designat|ineffective|hedge ineffectiveness",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt"
+    ],
+    [
+     "Grep",
+     "mortgage servicing rights|impairment of mortgage|valuation allowance.*servicing",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "cash flow hedge|accumulated other comprehensive|reclassified|hedge",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "gain on mortgage loans sold",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_vdj7f7kc/FY2003.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61246,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the DIG G25 disclosure in FY2003.txt (about lines 4108-4133). It discloses that pre-existing prime-based cash flow hedges conflict with the guidance, that $26.1m of OCI gain is attached to them, and that the gain would be accreted into noninterest income over the hedges' remaining lives if they are de-designated.",
+   "Read the cash flow hedge section of FY2003.txt (about lines 2943-3000). The swaps are prime-based, and the company entered a new $200m prime-based swap in July 2003, shortly before the G25 guidance appeared. Swap fair values and the cash collateral held by counterparties are disclosed.",
+   "Read the derivative gain disclosures in FY2003.txt (about lines 2205-2214 and 2930-2941). The net derivative gain was $18.6m in 2001, $2.2m in 2002 and $0.5m in 2003. Hedge accounting was discontinued on $50m of fair value swaps in September 2003 with a $291k loss recognised, which is an adverse recognition.",
+   "Checked the mortgage servicing rights note in FY2003.txt (about lines 6138-6200). The carrying amount was $15.4m against a fair value of $18.3m. Fair value is set monthly by an independent third party. An $800k impairment was booked and then reversed in 2003, and no excess of fair value over carrying value is recognised.",
+   "Checked the noninterest income table in FY2003.txt (about lines 2116 and 2500, 4812). Mortgage gains were $15.6m in 2003, $6.5m in 2002 and $5.5m in 2001, on the net presentation basis. The 2003 rise coincides with refinancing volume, but the filing gives no loan-sale volume or margin detail in these lines.",
+   "Checked FY2003.txt for the AOCI balance. AOCI fell from $60.5m to $29.2m in 2003, so the hedge gain is running off through OCI rather than building.",
+   "Reviewed external/events.md as summarised in the notes. There are no 10-K/A filings, SEC comment letters, NT filings, Form 4 trades or auditor changes, and the 8-Ks are earnings releases only. No independent source tests the hedge or servicing-rights valuation."
+  ],
+  "anomalies": [
+   {
+    "item": "$26.1m OCI gain on prime-based cash flow hedges that DIG G25 may force the company to de-designate, with possible accretion into noninterest income",
+    "explained": "partly",
+    "why": "The company disclosed the exposure itself, and the guidance was only preliminary in January 2004, so applying hedge accounting at 12/31/03 was permitted. AOCI fell from $60.5m to $29.2m in 2003. The only support is management's own disclosure, and the July 2003 $200m prime-based swap was added while the issue was open. The auditor's unqualified opinion (KPMG, report dated March 18, 2004) is independent but weak evidence."
+   },
+   {
+    "item": "Mortgage banking gains up 142% to $15.6m, and the net presentation of mortgage banking that reclassified prior years (2002 noninterest income $89.5m to $67.5m, offset in expense)",
+    "explained": "partly",
+    "why": "The rise fits the 2003 refinancing boom (the filing mentions high refinancing volumes). The restatements are pre-tax neutral and reconcile exactly between income and expense. No independent source, such as an SEC letter or restatement, confirms the gain-on-sale assumptions."
+   },
+   {
+    "item": "Mortgage servicing rights: $800k impairment booked and then reversed in 2003, with fair value ($18.3m) above carrying value ($15.4m)",
+    "explained": "partly",
+    "why": "The note says fair value comes from a monthly independent third-party valuation. Fair value above carrying value is conservative, because gains are not recognised. The reversal is small and the company does not name the valuer."
+   },
+   {
+    "item": "Derivative gains of $18.6m in 2001, down to $0.5m in 2003, with hedge accounting discontinued on $50m of swaps in September 2003",
+    "explained": "partly",
+    "why": "The gains came mainly from swap terminations and fair value changes, and the 2003 discontinuance produced a recognised loss of $291k. That is not the direction expected if gains were being pulled forward, but the 2001 gains were large and the support is management narrative only."
+   },
+   {
+    "item": "Operating cash flow was far below net income in 2000-2003, likely because of mortgage loans held for sale",
+    "explained": "no",
+    "why": "The pattern is consistent with mortgage originations sitting in operating activities. The filings supplied do not quantify loans held for sale by year, so independent evidence is lacking."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "DIG G25 note: 'we have pre-existing cash flow hedging relationships that are inconsistent with the guidance... $26.1 million gain... may be required to de-designate'; AOCI $29,213k vs $60,464k; MSR fair value $18.3m vs carrying $15.4m; net derivative gain $496k."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Mortgage gains $15,645k vs $6,471k vs $5,469k; hedge accounting discontinued on $50m of swaps in September 2003 with a $291k loss; MSR fair value from an independent third party monthly."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated March 18, 2004, with no mention of hedge accounting issues; counterparty cash collateral held $51.3m (2002: $99.1m) is consistent with the swap fair values reported."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No 10-K/A, restatement, SEC comment letter, NT 10-K, auditor change or insider Form 4 trades. 10-Qs were filed on time."
+   }
+  ],
+  "innocent_explanation": "The G25 exposure is a real accounting-standard change that arrived in January 2004, after the swaps were put in place under earlier accepted practice, and the company disclosed it with the dollar amount. The 2003 mortgage gain growth reflects the refinancing boom, and the MSRs are valued by a third party at above book. The presentation reclassifications are pre-tax neutral. This is a weak fraud hypothesis, although independent confirmation is absent."
+ }
+}

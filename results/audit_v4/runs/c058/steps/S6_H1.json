@@ -1,0 +1,126 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.16171140000000003,
+   "duration_ms": 23123,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "discontinued operations|arbitrat",
+     "/tmp/audit_v4_jail_yl38l4z4/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yl38l4z4/external; ls 10q 8k | tail -30; head -50 events.md",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yl38l4z4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yl38l4z4/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "automotive|arbitrat|Valeo|Continental",
+     "/tmp/audit_v4_jail_yl38l4z4/external/10q/2001-11-14_2001-09-30.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yl38l4z4/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "arbitrat|purchase price",
+     "/tmp/audit_v4_jail_yl38l4z4/FY2000.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59558,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2001 MD&A and Note 5 on the Q4 2001 reassessment of discontinued-operations accruals (FY2001.txt). They describe a $60.0m reversal, with no reserve balance, roll-forward, split by claim type or settlement amounts.",
+   "Read the FY2001 'Sales of Automotive Businesses' risk text and compared it with FY2000.txt. FY2000 called the buyers' claims of little merit and said any adjustment would not be material; FY2001 says both were 'favorably resolved' in late 2001 and early 2002, with no amounts.",
+   "Searched the Q3 2001 10-Q (external/10q/2001-11-14_2001-09-30.txt) for arbitration, Valeo or Continental. It has no mention, so the reserve and the pending claims were not discussed before the Q4 release.",
+   "Checked external/events.md and the 8-K list. There is no 8-K or press release on the arbitration settlements. The only 2002 8-K is the Andersen dismissal, and it reports no disagreements.",
+   "Checked external/events.md and the tables for SEC comment letters, NT filings and Form 4 trades. There are no letters, late filings or open-market insider trades, and 10-Qs for 2002 and the FY2002 10-K are outside the window.",
+   "Checked the quarterly data in the notes. Q4 2001 net income was $74.0m, 26.7% of the year, and continuing income fell about 18% while net income rose 4.6% because of the release."
+  ],
+  "anomalies": [
+   {
+    "item": "$60.0m after-tax reversal of discontinued-operations accruals, including a $50.7m tax benefit, in Q4 2001. It is 21.7% of net income and turns a decline in earnings into growth.",
+    "explained": "partly",
+    "why": "The timing matches the arbitration settlements, which the filing says were resolved in late 2001 and early 2002, and the release sits below continuing income. The only support is management's narrative. There are no settlement amounts, no reserve balance, and no independent confirmation."
+   },
+   {
+    "item": "No roll-forward, opening reserve balance or split of the $60m among arbitrations, legal, environmental, warranty and tax. Part of the settlement fell in 2002, after year-end.",
+    "explained": "no",
+    "why": "Note 5 gives only the total and says 'remaining accruals are adequate'. The release cannot be sized against the reserve, and no independent source such as an 8-K, a letter or a later 10-Q is in the window."
+   },
+   {
+    "item": "Shift in tone from FY2000 ('claims have little merit', no material adjustment expected) to 'favorably resolved' with no amounts. Q3 2001 10-Q is silent on the arbitrations.",
+    "explained": "no",
+    "why": "A favorable outcome is consistent with the earlier stance, but nothing independent shows the amounts settled. The release can't be tied to the settlements."
+   },
+   {
+    "item": "The large $50.7m tax component of the release, with an effective rate cut from 37% to 35% in 2001.",
+    "explained": "no",
+    "why": "The filings give only management's description of 'income tax related claims' and 'other income tax issues'. They show no tax audit settlement, and there is no independent evidence either way."
+   },
+   {
+    "item": "Similar pattern in Q4 1999: reversal of $44.8m of 1998 restructuring accruals that offset new charges.",
+    "explained": "partly",
+    "why": "The reversal was disclosed, and the charge and reversal netted. It still shows a habit of using reserve releases to smooth earnings."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A and Note 5: accruals 'would be completed for $60.0 million less than originally estimated'; 'favorable experience' in two arbitrations, legal, environmental, warranty and tax; 'remaining accruals ... adequate'; both claims 'favorably resolved' in late 2001 and early 2002."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Claims by Valeo and Continental 'have little merit'; no material adjustment to the purchase prices expected."
+   },
+   {
+    "file": "external/10q/2001-11-14_2001-09-30.txt",
+    "kind": "management",
+    "detail": "No discussion of the arbitrations or the discontinued-operations reserve through Q3 2001."
+   },
+   {
+    "file": "FY2001.txt (Arthur Andersen report dated 1/23/2002)",
+    "kind": "independent",
+    "detail": "Unqualified opinion covering 2001. It is only weak support for the reserve judgment and says nothing about its size."
+   },
+   {
+    "file": "external/8k/2002-03-26_0000950123-02-002926.txt",
+    "kind": "independent",
+    "detail": "Andersen dismissed 3/22/2002 with no disagreements or reportable events. The timing fits the firm's wider collapse. It does not address the reserve."
+   },
+   {
+    "file": "external/events.md, letters.csv, nt.csv, form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, late filings, 10-K/A or insider open-market trades. No independent source has questioned the reserve, but none confirms the settlement amounts either."
+   }
+  ],
+  "innocent_explanation": "The 1998 sale left accruals for the buyers' purchase-price claims, tax indemnities, and legal, environmental and warranty exposures. The two arbitrations were settled favorably in late 2001 and early 2002, as ITT said for two years. Management then reassessed the leftover reserves and released the excess, as SFAS 5 and 'adequacy' reviews require. The release falls in discontinued operations, separate from the 'as adjusted' continuing income that the company emphasises. The 1998 sale gain ($1.55bn) and the large accruals made the reserves big enough for a $60m release to be plausible. The release was disclosed and quantified, and it did not hide anything. Even so, nothing independent in the filings confirms the amounts."
+ }
+}

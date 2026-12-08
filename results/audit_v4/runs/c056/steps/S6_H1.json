@@ -1,0 +1,118 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15304279999999998,
+   "duration_ms": 28596,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)provision for loan losses.{0,200}(increase|decrease|reflect)",
+     "/tmp/audit_v4_jail_my373ugf/FY2003.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_my373ugf/external; ls letters amend nt proxy 2>&1 | head; grep -il \"memorandum\\|consent order\\|examination\" 8k/* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_my373ugf; grep -n -i \"memorandum\\|consent order\\|examination\" external/8k/2002-01-30*.txt | head -5; grep -n -i \"allowance for loan losses.\\{0,40\\}\\(increase\\|adequa\\)\" FY2003.txt | head -8; grep -n -i \"specific allowance\\|collateral\" FY2003.txt | head -10",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)(specific allowance|fair value of the collateral|provision for loan losses (was|of|increased|decreased))",
+     "/tmp/audit_v4_jail_my373ugf/FY2003.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61801,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Computed provision, net charge-offs, allowance and nonaccrual ratios for 1999-2003 from the program's annual table. The allowance ratio went 1.71%, 1.71%, 1.80%, 1.83%, 2.19%. Coverage of nonaccrual loans went 187%, 163%, 149%, 136%, 154.5%.",
+   "Reviewed the quarterly series from the 10-Qs for 2002-2003. The provisions were $13.0m, $12.0m, $13.7m and $16.8m in 2002 and $11.0m, $10.0m, $15.0m and $13.0m in 2003, giving exactly $55,500k and $49,000k. The 2002 quarterly allowance roll-forwards tie exactly.",
+   "Did a Q4 versus Q1-Q3 comparison for 2002. Q4 net charge-offs were $27.2m, which is 50% of the year, against a $16.8m provision, so the allowance fell $10.4m. Nonaccrual loans fell from $97.3m at Q3 to $73.2m at Q4.",
+   "Ran a retrospective review of 2001-2002. Provision was only 1.07x charge-offs in 2001 while nonaccrual loans rose 30%, and about $14m of the $15.6m allowance increase came from acquisitions. Provision then jumped to $55.5m in 2002.",
+   "Reviewed the 2003 build. Provision exceeded charge-offs by $16.3m while loans fell 1.9% and nonaccrual loans rose only 2.9%. The allowance reached 2.19% of loans, which is conservative and lowers earnings.",
+   "Checked later outcomes: the Jan 2003 foreclosure of the $9.2m development loan, then its Feb 2004 sale at a $2.7m gain. This is a post-period event in the FY2003 10-K and suggests the OREO carrying value was not overstated.",
+   "Looked in external/ for independent evidence: SEC comment letters, 10-K/A restatements, NT 10-K notices, regulatory orders or memoranda, and Form 4 trades. The file set has none of them. The 8-Ks are earnings releases only, and Item 3 shows no regulatory action. A grep of the 8-Ks and FY2003 found no regulatory agreement, but this was a keyword search only. The letters, amend, nt and proxy directories do not exist.",
+   "Read the FY2003 auditor and control disclosures. KPMG gave an unqualified opinion in all five years with no change of auditor, and Item 9A reports effective disclosure controls. The FDICIA audit scope is mentioned in the notes. I did not find in FY2003.txt a disclosure of how specific allowances relate to collateral value; my keyword searches there returned nothing."
+  ],
+  "anomalies": [
+   {
+    "item": "Round quarterly provisions in 2002-2003, with annual totals of exactly $55,500k and $49,000k",
+    "explained": "no",
+    "why": "Management's narrative is the only explanation, and no independent evidence addresses it. The 1999-2001 provisions were not round. Banks often set provisions in round $0.5m or $1m steps, so this is a weak signal, but it is not cleared."
+   },
+   {
+    "item": "Reserve building lagged problem loans in 2001-2002",
+    "explained": "partly",
+    "why": "In 2001, provision was 1.07x charge-offs and the allowance ratio rose only 0.03 points in 2002, while nonaccrual loans grew 30% and 12%. Later write-offs of $54.6m were absorbed without a loss, and the roll-forwards reconcile. The reserve was not exhausted, and coverage was above 100% every year. No regulator or SEC finding that the reserve was too low exists, but the absence of such a finding is not proof."
+   },
+   {
+    "item": "Q4 2002 concentration of charge-offs (50% of the year) and allowance drawdown, with record quarterly profit",
+    "explained": "partly",
+    "why": "The roll-forward ties arithmetically, and nonaccrual loans fell $24m in Q4. This is consistent with write-offs of loans that were already reserved. The cause, the loan-level reserves held beforehand and the reason for the Q4 profit rise are known only from management's statements. Large charge-offs on ten credits ($38.6m in 2002) are management's own disclosure."
+   },
+   {
+    "item": "2003 reserve build of $16.3m above charge-offs while loans fell and problem loans were flat, alongside about $12.8m of one-time gains",
+    "explained": "partly",
+    "why": "The build lowers earnings, so it is a conservative direction, and it fits management's expectation that nonperforming assets stay elevated. The $16.3m build is similar in size to the gains, so smoothing remains possible. It would create a cushion for later release. That release can only be tested with later filings, which are outside the window. The Q4 2003 provision of $13.0m also fell below Q3's $15.0m."
+   },
+   {
+    "item": "Specific allowance of 19%-25% of impaired loans, with no visible tie to collateral values",
+    "explained": "no",
+    "why": "The specific allowance fell to $14.8m in 2002 while impaired loans rose 12%. Impaired loans equal nonaccrual plus restructured loans every year, so they give no independent view. No external valuation or regulatory review is available to confirm the collateral support."
+   },
+   {
+    "item": "Restructured loans fell 99% in 2003, and the 2001 recast of the development loan was followed by a return to nonaccrual",
+    "explained": "no",
+    "why": "The amounts are small. The change is explained only by management's narrative. The loan was foreclosed and then sold at a gain in 2004, which suggests no overstatement of its value. It does not show that the 2001 classification was right."
+   },
+   {
+    "item": "Capital ratios only just above the 10% well-capitalized line, which creates an incentive to understate the allowance",
+    "explained": "partly",
+    "why": "Equity-to-assets rose steadily from 6.1% to 7.7%, and the company says it was well capitalized in every year. The risk-based ratios come from management's own filings. No regulatory finding is available. Dividends are tiny and no stock-based bonuses exist, so incentives other than capital ratios and the covenants are weak."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY1999.txt through FY2003.txt (allowance roll-forward, nonperforming asset tables, selected data, MD&A)",
+    "kind": "management",
+    "detail": "Allowance $68.6m, $81.6m, $97.2m, $99.4m, $116.5m. Provision $13.1m, $14.1m, $23.5m, $55.5m, $49.0m. Net charge-offs $8.4m, $7.2m, $22.0m, $54.6m, $32.7m. Specific allowances of $8.2m to $17.7m."
+   },
+   {
+    "file": "external/10q/ (2002-2003 quarterly reports)",
+    "kind": "management",
+    "detail": "Quarterly provisions of round amounts. Q4 2002 net charge-offs of $27.2m against a provision of $16.8m. The quarterly allowance roll-forwards reconcile. Management-prepared, but reconcilable to the annual figures."
+   },
+   {
+    "file": "FY2003.txt (KPMG report dated March 18, 2004)",
+    "kind": "independent",
+    "detail": "Unqualified opinion for 1999-2003, no auditor change and no disagreements. Covers the allowance only as part of the audit, with no specific comment on the allowance."
+   },
+   {
+    "file": "external/events.md and the 8-K index (external/8k/)",
+    "kind": "independent",
+    "detail": "No 10-K/A, no restatement of net income, no NT 10-K, no SEC comment letters and no Form 4 trades. All 10-Qs were filed on time. The 8-Ks are earnings releases only. None of these filings signals a reserve problem, but absence is not proof."
+   },
+   {
+    "file": "FY2003.txt (subsequent-event and OREO disclosure)",
+    "kind": "management",
+    "detail": "The $9.2m foreclosed property was sold in Feb 2004 for a $2.7m gain. This is a retrospective data point showing the OREO carrying value was not overstated, but the source is management's own statement."
+   }
+  ],
+  "innocent_explanation": "A credit-cycle explanation. Commercial real estate and construction exposure weakened in 2002, and a few large credits ($38.6m of charge-offs on ten loans) were written off when they were recognised as uncollectible, which is why Q4 held half the year's charge-offs. Management then rebuilt the reserve to 2.19% in 2003 and said it expected nonperforming assets to stay elevated. Round quarterly provisions are a common management habit for a bank of this size. The slow 2001 build was offset by acquired allowances. The company never had an auditor change, a restatement or a regulatory action, and losses stayed within the reserve."
+ }
+}

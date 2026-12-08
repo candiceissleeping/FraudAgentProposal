@@ -1,0 +1,83 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.071142,
+   "duration_ms": 24753,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 21309,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue (DSO)",
+    "expected": "Receivables should track sales, with DSO roughly stable (about 60-75 days) across 1997-2001. They should rise modestly in 1998-2000 with acquisitions (Stanford Telecom, C&K, MMI), then fall or stay flat in 2001 as sales dropped 3% (Electronic Components -16.5%). Growth in receivables well above sales growth would be unexpected.",
+    "reason": "Diversified industrial sales are mostly to many small customers on normal 30-60 day terms, with no customer concentration in Fluid Technology. Defense sales are billed on milestones or delivery to the U.S. Government, which pays reliably. The disclosed policy is shipment-based, and no channel stuffing or bill-and-hold is disclosed. Falling 2001 sales and a focus on working capital (18.5% of sales, down from 19.5%) should reduce receivables."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash flow should generally exceed income from continuing operations, since depreciation and goodwill amortisation (about $41m) are large non-cash charges, with a ratio of about 1.2-1.6x. 2001 CFO of about $477m should be well above continuing income of about $217m. Net income in 1998 ($1.5bn) and 2001 (about $277m, including the $60m reversal of discontinued-operations accruals) should be well above CFO, because the gains are non-cash or non-operating. Over the five years, cumulative CFO should be at or above cumulative income from continuing operations.",
+    "reason": "A capital-intensive manufacturer with heavy depreciation and amortisation, plus non-cash restructuring and impairments. The 1998 gain on the automotive sale and the 2001 reserve reversal are not operating cash flows. Large and growing divergence of income above CFO, outside these items, would signal aggressive accruals."
+   },
+   {
+    "relationship": "Inventory vs. cost of sales (days inventory)",
+    "expected": "Inventory should move in line with sales and cost of sales, with turns of about 5-7x and stable days. It should rise with acquisitions in 1999-2000 and decline or be flat in 2001 as Electronic Components, auto and industrial volumes fell. A rise in days inventory in 2001 is possible from the telecom downturn but should be small, with write-downs visible in the restructuring.",
+    "reason": "A mix of make-to-stock pumps, valves and connectors with LIFO on 12.4% of inventory and standard costs. Defense inventory is partly contract-related and offset by progress billings. Management stresses working capital reduction and Six Sigma, which should lower inventory, while demand weakness in telecom components creates obsolescence risk."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin should be fairly stable, roughly 28-32% (company-wide), with small shifts from mix: slight improvement from 1999 to 2000 and 2001 broadly flat or slightly down. A sharp upward move at a time when sales fell would be unexpected.",
+    "reason": "Competition on price with industry overcapacity in pumps and automotive limits pricing power. Raw-material (metal, plastics) costs are variable, and lower-margin defense services and higher-margin connectors change the mix. Electronic Components volume declines cause under-absorption in 2001. Moderate cost savings from Six Sigma and acquisitions may offset this."
+   },
+   {
+    "relationship": "Operating margin before restructuring vs. restructuring charges",
+    "expected": "Operating margin before special items should be about 10-10.6% in 1999-2001, steady or slightly rising (10.2% in 2000, 10.6% in 2001) even though revenue was flat. Restructuring and special charges should be large in 1997 ($137.8m), 1998 ($399.4m), 1999 and 2001 ($97.7m). Reserve reversals (1999 $44.8m) should follow earlier charges. Margin gains should be modest, not step changes.",
+    "reason": "Restructuring savings and cost-cutting support margin when sales are weak, but the telecom downturn hurts Electronic Components. Frequent charges are typical of a portfolio-reshaping conglomerate, and the reversal of old accruals can flatter later results. Margin rising when revenue falls needs corroboration from cost savings."
+   },
+   {
+    "relationship": "Restructuring and discontinued-operations reserves vs. cash spent",
+    "expected": "Restructuring reserves should be drawn down by cash severance and facility costs over 12-24 months, with limited reversals. The 2001 $97.7m accrual should leave a large year-end liability that falls in 2002. The discontinued-operations accruals should shrink as arbitrations and claims settle, but the $60m 2001 release should be a relatively small share of the reserve.",
+    "reason": "Severance for 3,400 people and five closures are paid within a year or two. Releases of old accruals can be legitimate after settlements (Valeo/Continental arbitrations), but they lift income in a weak year, so the size relative to the balance and the timing are the risk."
+   },
+   {
+    "relationship": "Deferred revenue, customer advances and unbilled/contract receivables (Defense)",
+    "expected": "Deferred revenue should be small relative to sales, because most sales are product shipments. Defense-related unbilled receivables and customer advances should grow with the defense backlog (funded $1.84bn in 1999, $2.41bn in 2000, $2.58bn in 2001) and with the Stanford Telecom and STX acquisitions. Unbilled balances should rise roughly in line with defense revenue (about $1.3bn), not faster.",
+    "reason": "Long-term fixed-price contracts are recognised on units of delivery or milestones, so costs incurred can be ahead of billings. Backlog growth means more work in process and advances. Disproportionate growth of unbilled balances would indicate aggressive estimates of profit or completion."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. gross receivables",
+    "expected": "The allowance should be a small, steady share of gross receivables (about 1.5-3%), with write-offs modest. It should rise slightly in 2001 as telecom customers weakened and economic activity slowed. A falling allowance ratio in 2001 would be unexpected.",
+    "reason": "Customer bases are diversified with low concentration, and the U.S. Government, a large part of the receivables, carries little credit risk. The 2001 downturn in communications raises the risk in Electronic Components and the auto OEM exposure (Ford, GM, Chrysler about 5% of ITT), so bad-debt expense should be stable to higher."
+   },
+   {
+    "relationship": "Goodwill, acquisitions and amortisation",
+    "expected": "Goodwill should step up in 1997 (Goulds) and 1999 (about $416m from $545m of acquisitions) and 2000, then grow only modestly in 2001 (about $72m). Amortisation should rise from $25.2m in 1999 to $36.2m and $40.7m in 2000 and 2001, with the 2002 effect of SFAS 142 stopping it. Impairment charges should be small relative to goodwill.",
+    "reason": "Growth through purchase-method acquisitions at premiums to book value. Amortisation follows the acquisitions with a lag. The Electronic Components downturn creates impairment risk, but the transitional test found none, so large write-offs are unlikely."
+   },
+   {
+    "relationship": "Effective tax rate and deferred tax assets",
+    "expected": "The effective tax rate should be about 35-37% in 1997-2000, falling to about 35% in 2001, while deferred tax assets decline modestly as restructuring and environmental reserves are used. Income tax expense should follow pre-tax income, and tax cuts should be small and explained.",
+    "reason": "A U.S.-based manufacturer with large foreign operations (Europe, 30% of Fluid Technology) and some non-deductible goodwill. The company says initiatives cut the rate by 2 points in 2001, which adds about $10m to income, so the rate cut should be modest and supported by identifiable tax planning."
+   },
+   {
+    "relationship": "Capex, depreciation and free cash flow",
+    "expected": "Capex should be roughly 3.5-4.5% of sales ($150-200m), a little above or near depreciation, with 2001 capex of about $174m. Free cash flow should rise in 2001 to about $303m despite lower sales, from working capital release and lower capex. Debt should fall as cash is used for buybacks and acquisitions.",
+    "reason": "A mature industrial portfolio needs maintenance capex, and a downturn lowers growth capex. Weak sales release receivables and inventory. Strong cash flow in a down year is plausible but is partly timing, so it should be checked against working capital changes."
+   },
+   {
+    "relationship": "Revenue growth and acquisitions",
+    "expected": "Reported revenue should grow in 1998-1999 and 2000, with 1999 and 2000 supported by acquisitions, then fall about 3% in 2001. Organic growth should be near zero to low single digits, and the 2001 decline should be driven by Electronic Components (-$128m), partly offset by Defense growth.",
+    "reason": "The profile shows acquisitions of about $545m in 1999 and $192m in 2000, a strong defense backlog, and the telecom collapse in 2001. Pumps and automotive markets are cyclical and in 2001 were soft."
+   }
+  ]
+ }
+}

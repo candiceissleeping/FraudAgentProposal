@@ -1,0 +1,208 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1607923,
+   "duration_ms": 36299,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "remaining accruals|fraudulent financial reporting|interest coverage|other services|Pacific Indemnity",
+     "/tmp/audit_v4_jail_ub0imwp6/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "Arthur Andersen|other services|All Other",
+     "/tmp/audit_v4_jail_ub0imwp6/external/proxy/2001-03-26.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ub0imwp6/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59196,
+   "rejected": "hypotheses must cover the areas ['unusual_transactions'] (or give revenue_rebuttal for revenue)"
+  },
+  {
+   "attempt": 2,
+   "cost_usd": 0.1818264,
+   "duration_ms": 49104,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "remaining accruals|leased back|fraudulent financial reporting|several initiatives",
+     "/tmp/audit_v4_jail_unwv7618/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "economic value added|EVA|twenty-fifth|25%",
+     "/tmp/audit_v4_jail_unwv7618/external/proxy/2001-03-26.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_unwv7618/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "sold .*aircraft|airplanes|planes",
+     "/tmp/audit_v4_jail_unwv7618/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59343,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings pressure: continuing income fell about 18% in 2001, and the Q4 reversal of discontinued-operations accruals turned that into net income growth. A new CEO took over in 2001.",
+    "file": "FY2001.txt (F-15, discontinued operations note)",
+    "quote": "During the fourth quarter of 2001, the Company reassessed accruals for discontinued operations, determined that activities related to those accruals would be completed for $60.0 less than originally estimated and reversed the related accruals into income."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Compensation tied to targets: EVA-based annual bonuses, LTIP on relative total shareholder return, and options that vest only on a 25% price rise.",
+    "file": "external/proxy/2001-03-26.txt",
+    "quote": "economic value added performance of ITT Industries during 2000 as compared with ... (bonus basis); options exercisable on 'an appreciation in ITT Industries' common stock price of 25%'"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Management stresses adjusted earnings and free cash flow, and gives 2002 guidance of EPS growth and free cash flow of at least $265m. A record 2001 free cash flow of $302.6m came in a year when continuing income fell, and operating cash flow was 2.2x continuing income.",
+    "file": "FY2001.txt (MD&A)",
+    "quote": "income from continuing operations 'as adjusted' (2001 $280.2m, $3.09 diluted EPS); free cash flow $302.6m; 2002 free cash flow of at least $265m"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "A single interest coverage covenant (3.75x) on the $1bn revolver, which is the commercial paper backup. It is met 'well in excess', so covenant pressure is low.",
+    "file": "external/8k/2000-11-20_0000950123-00-010865.txt",
+    "quote": "$1bn five-year revolving credit facility with 20 banks, replacing a $1.5bn facility"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant judgmental estimates with large year-end effect: a $60.0m after-tax release including a $50.7m tax benefit, taken in Q4 together with a $97.7m restructuring charge on 12/14/2001. The 1999 Q4 reversal of $44.8m of 1998 accruals offset new charges.",
+    "file": "FY2001.txt (F-15)",
+    "quote": "The Company believes its remaining accruals for discontinued operations are adequate."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Gross margin rose from 29.5% to 34.9% (1999-2001) while sales fell and the profile describes price pressure. Implied operating expenses rose by about $280m, and SG&A and goodwill lines were reclassified in three successive years. This suggests classification latitude between cost of sales and operating expense.",
+    "file": "FY2001.txt (income statement) vs FY1999.txt",
+    "quote": "Goodwill amortization presented as a separate line; operating income unchanged (SG&A restated 691.4 to 666.2 for 1999)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unusual transaction: two corporate planes were sold and leased back under operating leases in Q2 2001 for $30.7m, with a gain or loss that may have been deferred or recognised.",
+    "file": "FY2001.txt (line ~1698)",
+    "quote": "In the second quarter of 2001, the Company sold two corporate planes for ... The planes are being leased by the Company in the form of operating leases"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Long-term fixed-price defense contracts rely on estimates of final price, cost and claims. Defense is 28% of sales, and its revenue fell while funded backlog rose.",
+    "file": "FY2001.txt (accounting policies)",
+    "quote": "Estimated final prices and costs are reviewed periodically and revisions go through earnings in the period made"
+   },
+   {
+    "group": "opportunity",
+    "factor": "The effective tax rate was cut by 'initiatives' and a $50.7m tax benefit was released. Treasurer Foley also took over the Director of Taxes role, which concentrates tax judgment.",
+    "file": "FY2001.txt (MD&A, line ~1406)",
+    "quote": "The decrease in the effective tax rate is due to several initiatives"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Management turnover: a new CEO (3/1/2001), a CFO who joined in 12/1999, and new segment presidents in 12/2001. The auditor was dismissed on 3/22/2002 after the audit, and Andersen's non-audit fees were 2.7x the audit fee ($2.78m audit vs $7.57m other plus $0.26m IT), which weakens independence.",
+    "file": "external/proxy/2001-03-26.txt; external/8k/2002-03-26_0000950123-02-002926.txt",
+    "quote": "Arthur Andersen fees: audit $2.78m, IT systems design $0.26m, other $7.57m; Andersen dismissed 3/22/2002, Deloitte & Touche engaged"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Environmental and insurance recovery estimates carry litigation risk. The insurance suit against Pacific Indemnity was partly dismissed in 1/2002, and recoveries are recorded when probable.",
+    "file": "FY2001.txt (legal proceedings)",
+    "quote": "ITT v. Pacific Indemnity: in 1/2002 the court dismissed a number of sites and ITT is considering an appeal"
+   },
+   {
+    "group": "attitude",
+    "factor": "Pattern of 'big bath' charges followed by reversals (1997 $137.8m, 1998 $399.4m, 1999 reversal of $44.8m, 2001 $97.7m) and presentation of results 'as adjusted'. Management signals that earnings can be shaped.",
+    "file": "FY1999.txt; FY2001.txt (selected data notes)",
+    "quote": "Income from continuing operations 'as adjusted' excludes restructuring and special charges (selected financial data notes)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating: no disputes with auditors or regulators, no late filings, no SEC comment letters, no restatements, and no insider trades. The 8-K reports no disagreements. This lowers the attitude risk but does not remove it.",
+    "file": "external/8k/2002-03-26_0000950123-02-002926.txt; external/events.md",
+    "quote": "no disagreements and no reportable events in the two most recent years; nt.csv and letters.csv contain only headers"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Discontinued-operations accruals ($60.0m after-tax reversal, including a $50.7m tax benefit) and the tax accounts",
+    "how": "Management over-accrued liabilities for the automotive sale (arbitrations, legal, environmental, warranty and tax) and then released them in Q4 2001. The release offset the decline in continuing income, so net income rose 4.6% and the new CEO's earnings trend was protected. The release could be larger than the settlements justify, and could include amounts that should stay reserved. The tax benefit may also be a cookie-jar release of tax reserves.",
+    "concealment": "The release is placed in discontinued operations, below continuing income, and is explained by 'favorable experience'. Management says the remaining accruals are adequate. The reserve balance, its roll-forward and the split by claim type are not given, so the release cannot be sized. The 8-K and press release stress 'as adjusted' continuing income.",
+    "if_true": "The FY2001 note and MD&A give no roll-forward and no opening reserve balance. The release is large relative to the reserve and to earnings. Further releases follow in 2002 10-Qs. Cash paid on the arbitrations is much lower than the amounts accrued, and the settlement terms in the late-2001 and early-2002 8-Ks and 10-Q for Q1 2002 do not support $60m. A later restatement or an SEC comment on the discontinued-operations reserves would confirm it.",
+    "if_false": "The Valeo and Continental settlement amounts and the tax settlements match the reserves released, and the Q1 2002 10-Q shows no re-accrual. The remaining reserve is a sensible size relative to open claims. The 10-K for FY2002 shows cash payments in line with the accruals. Independent sources: the 10-Qs for 2002, the FY2002 10-K note roll-forward, and any SEC comment letters."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Restructuring reserve ($97.7m, 12/14/2001) and the history of reversals",
+    "how": "The 2001 charge was set above the real cost of severance for 3,400 people and five closures, including non-cash and impairment items ($22.3m, $14.4m). The excess becomes a reserve for later reversal to meet 2002 targets (modest EPS growth, a 32% tax rate), as was done in Q4 1999 with the $44.8m reversal. Alternatively, costs that belong in ongoing operations were put in the charge to lift the 'before restructuring' margin of 10.6%.",
+    "concealment": "The charge is booked 12 days before year-end, is described as one-off, and is excluded from 'as adjusted' results. The pre-charge margin is steady, which looks as if there is no problem.",
+    "if_true": "Cash spent on severance and facility costs in 2002 10-Qs falls well short of the $61m cash portion. Headcount actions are not completed. Reversals appear in 2002 or 2003. The charge includes asset write-downs on assets that are still used or that are linked to goodwill (see Electronic Components), and the segment split of the charge is odd. The 2002 operating margin rises more than the cost savings explain.",
+    "if_false": "The 2002 10-Qs show cash paid close to plan and no reversals. Savings are consistent with the headcount cut. The Electronic Components decline of 16.5% justifies the $69.6m allocation. Independent sources: the 2002 10-Qs and 10-K, and the FY2001 note on restructuring."
+   },
+   {
+    "id": "H3",
+    "area": "other",
+    "account": "Cost of sales and operating expense classification (gross margin 29.5% to 34.9%)",
+    "how": "Costs were moved from cost of sales to SG&A or other operating lines, or were capitalised or deferred in inventory and contract costs. The gross margin rose by 5.4 points while sales fell and the profile expects price pressure and under-absorption. Operating margin before charges stayed near 10%, so net income is not necessarily overstated, but segment margins and quality-of-earnings measures could be misreported. Deferral of costs into inventory or contract work in process could also overstate income.",
+    "concealment": "SG&A was reclassified in three successive years (other operating expense, goodwill amortisation), interest was shown net, and segments were reorganised. Together these make year-on-year comparison hard. No cost-of-sales definition is disclosed.",
+    "if_true": "Operating expenses (SG&A, R&D, other) rise as a share of sales, as already observed (about $951m to $1,234m). Peer pump and connector makers show no comparable gross margin gain. Inventory days rise (61 to 63) and pre-contract or deferred costs increase in the balance sheet. An SEC comment letter would ask about the classification.",
+    "if_false": "The FY2001 income statement shows a defined reclassification, such as R&D or engineering costs moved below gross profit, that explains most of the movement. Operating income was unchanged by the reclassifications. Inventory and contract assets show no unusual build-up. Independent sources: FY2000 vs FY2001 income statement notes and the 10-Q line items."
+   },
+   {
+    "id": "H4",
+    "area": "unusual_transactions",
+    "account": "Sale and leaseback of two corporate planes in Q2 2001 ($30.7m) and other unusual 2001 transactions (small acquisitions with preliminary purchase allocations, $91m; goodwill $72.1m)",
+    "how": "The plane sale and leaseback was booked with a gain recognised up front, and the lease was classified as an operating lease to keep the assets and liabilities off the balance sheet. A sale price above fair value, with an offsetting higher lease rent, could shift income into 2001 and cost into later years. In the 2001 acquisitions, the purchase price allocation may be steered towards goodwill (which is not tested for impairment after 1/1/2002) and away from inventory and in-process items, or may include accrual of acquired liabilities that are later released. Q4 acquisitions and the $30.7m sale are also the type of unusual transaction used to meet quarterly earnings.",
+    "concealment": "The plane transaction is described in a single sentence in the notes with little detail on the gain, fair value or lease terms. The acquisitions are small individually, so they are not described in detail, and 'preliminary' allocations allow later adjustment through goodwill. Neither item is large enough to draw attention. There are no related-party or special-purpose entities disclosed.",
+    "if_true": "The note shows a gain or deferred gain that is not explained, the lease terms or rent are not given, and the leaseback is for a large part of the asset's life (a capital lease in substance). The 10-Qs for 2001 show an unusual Q2 other-income line, and the later 10-K shows the allocation of acquired goodwill changing. The Form 4 and proxy show planes used by executives, which suggests a related-party flavour. Independent sources: the Q2 2001 10-Q (external/10q), the FY2001 lease note and the proxy statement for 2002.",
+    "if_false": "The planes were sold at book value (a small gain or loss of about $11.8m loss or gain as disclosed) with ordinary rental terms. The lease commitments table includes the rent, and the acquisition allocations are not changed materially in 2002. No related-party or special-purpose entity appears in the proxy, the 10-Qs or the 8-Ks. The effect on 2001 income is under 1%."
+   },
+   {
+    "id": "H5",
+    "area": "estimates",
+    "account": "Long-term fixed-price defense contracts: estimates at completion, unbilled receivables and claims (Defense Electronics & Services, $1.3bn)",
+    "how": "Estimated costs to complete were understated, or profit rates raised through cumulative catch-up adjustments, to support margin when Defense revenue fell 2.2% despite backlog growth of $170m. Claims or unapproved changes may be booked as revenue before realisation is probable, as in the 1999 $25.6m claim settlement. Loss provisions may be delayed.",
+    "concealment": "Profit is booked in proportion to recorded sales, and cumulative catch-up changes are folded into segment operating income without disclosure of their size. The U.S. Government customer is reliable, so receivable balances look low risk. Unbilled amounts are not shown separately in the data extracted.",
+    "if_true": "Segment margin of Defense (about 9.5%, $123.6m on $1,304.8m) rises without a change in mix. Unbilled receivables and costs in excess of billings grow faster than segment revenue. Disclosed catch-up adjustments or 'changes in estimates' rise. DCAA audit findings, contract write-offs or loss provisions follow in 2002-2003. Independent sources: the contract receivable note in FY2001, the FY2002 10-K, and DCAA or DoD reports.",
+    "if_false": "Unbilled receivables are stable relative to revenue, there are no large catch-up adjustments, and the margin matches earlier years. Defense backlog converts to revenue in 2002 in line with the earlier pattern, and no program losses appear (SINCGARS, F-22 avionics, Bowman)."
+   },
+   {
+    "id": "H6",
+    "area": "disclosure",
+    "account": "Disclosure of reserves, estimates and pensions (omitted or incomplete notes)",
+    "how": "The notes omit the roll-forward of discontinued-operations reserves and the sizes of changes in estimates. Pension assumptions (expected return 9.61%) may be kept high while the funded status swung from +$209.8m to -$383.5m, which keeps pension income or expense lower. Environmental accruals (about 102 sites) and insurance recoveries may be under-disclosed, in particular after the 1/2002 dismissal in Pacific Indemnity. The MD&A may not state the effect of the $60m release on the comparison of net income.",
+    "concealment": "Information is given in aggregate form and the auditors (Andersen) have given a clean opinion. Management's report states that controls detect fraudulent reporting. No SEC comment letter has ever tested these notes.",
+    "if_true": "A later filing (the FY2002 10-K, a 10-K/A or an SEC comment letter) shows added disclosure or a revised pension return assumption. The insurance receivable is written down in 2002. The 2001 notes lack the reserve activity table that the SEC usually requests. Independent sources: external/letters, the FY2002 10-K and the pension note.",
+    "if_false": "The notes already give a clear explanation of the release and its causes, the pension assumption is within the range of peers, and later filings show no change in the pension return or the insurance receivable. The SEC's comment letter files remain empty."
+   }
+  ],
+  "revenue_rebuttal": "Revenue fraud looks implausible as the main risk, though I give no separate revenue hypothesis. Receivables fell 9.0% against a 3.2% fall in sales, and DSO fell steadily from 66 to 58. Inventory is flat, and cash flow from operations is well above income. The M-score is -2.74 and the F-score is 1.33, both below their alert levels. Customers are diversified, with no Fluid Technology customer above 2%. About 85% of Defense revenue is from the U.S. Government, a reliable payer. Policy is shipment-based, and no bill-and-hold, channel stuffing or related-party sales are disclosed. Remaining revenue risk is the percentage-of-completion estimates on defense contracts, which I cover in H5 as an estimate issue."
+ }
+}

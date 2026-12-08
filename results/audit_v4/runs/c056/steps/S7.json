@@ -1,0 +1,97 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.223746,
+   "duration_ms": 38137,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 107339,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "No test overturns the earlier view, but four findings sit awkwardly with it. (1) The profile and the comparison treated First Services fees as a flat $26.8m. The H3 test found MD&A total IT fees of $32.1m, up from $18.6m in 1999. That leaves a $5.3m gap that no filing explains, and it means the 2001-2002 family-vendor spend grew faster than the profile implied. (2) The comparison expected restructured loans to rise after the 2001 recast, and said past-due-90-day balances could not be tested. H4 found a $15.2m spike in 90-day past-dues in 2001, which was only partly explained by the Union acquisition. (3) The comparison said the risk-based ratio could not be tested. H6 showed that the total ratio fell from 10.68% in 2002 to 10.27% in 2003, while the leverage ratio rose and the balance sheet shrank. That is a thinner margin over the 10% line than the 'rising capital' reading suggested. $35.2m of trust preferred is also excluded from Tier 1. (4) The H2 test found the Allegiant donation was net-neutral or slightly negative to earnings, which weakens the idea that the gains were used to inflate them. The $6.3m exchange gain and the $4.0m branch gain remain.",
+  "unresolved": [
+   "Round quarterly provisions in 2002-2003 (annual totals of exactly $55,500k and $49,000k). No independent evidence addresses them.",
+   "The 2003 allowance build of $16.3m above net charge-offs, in a year of falling loans, flat problem loans and about $12.8m of one-time gains. Smoothing or a cushion for later release cannot be tested with filings up to March 2004.",
+   "The specific allowance of 19%-25% of impaired loans has no visible link to collateral values. Impaired loans equal nonaccrual plus restructured loans every year, so they give no independent view.",
+   "Potentially problem loans of $109.4m (about 1.4 times nonperforming loans) sit outside the nonperforming tables. They are management-identified and unverified.",
+   "The $4.0m branch-sale gain has no independent market multiple to compare with. The Allegiant share prices on 3/31/03 and 10/27/03 also cannot be checked inside the filings.",
+   "The $5.3m gap between First Services fees ($26.8m) and total IT fees ($32.1m) is unreconciled. The market-test pricing of the family vendor is unknown.",
+   "Loans to directors and affiliates rose 56% to $20.0m, supported only by a management assertion of arm's-length terms. No Regulation O review is visible.",
+   "Operating cash flow was below net income for four years (-$374m cumulative against about $229m of net income in 2000-2003). No loans-held-for-sale roll-forward is available to confirm the mortgage origination explanation.",
+   "Governance and control weaknesses remain: one person is CEO and CFO, there is no compensation or nominating committee, the Audit Committee member lost independence, and no independent approver of related-party deals is shown. No control report existed in these years.",
+   "Q4 2002 profit rose to a record $14.8m despite the largest charge-offs and a revenue rise of only $4.4m. The expense or tax cause is not identified.",
+   "The Q4 2003 computed revenue drop of about $20m is very likely a gross versus net presentation artefact, but this is unconfirmed.",
+   "The $26.1m of hedge gains in OCI depends on DIG G25 guidance that was still preliminary at the report date. The July 2003 $200m prime-based swap was added while the issue was open."
+  ],
+  "strengthened": [
+   "Weak comparability: the 2002 noninterest income and expense restatements ($21.9m) show the headline 29.9% noninterest income growth is largely a presentation effect. Also, the 2001 allowance-to-nonperforming-loans typo (44.36 against 144.36) shows weak proofreading.",
+   "Dependence on discretionary items: 2003 earnings rely on about $12.8m of gains whose timing management controls, plus a reserve build of similar size ($16.3m). Together these raise the smoothing concern, even though the direction of the reserve build is conservative.",
+   "Classification discretion: the 2001 recast development loan returned to nonaccrual within about three quarters, and the large pool of potentially problem loans outside nonperforming assets shows how much depends on judgment.",
+   "Related-party exposure: the unreconciled IT fee gap, growth in loans to insiders, and the foundation gift made with no independent approval all point to the same governance weakness.",
+   "Thin capital margin: the total risk-based ratio fell from 10.68% to 10.27%, so the incentive to avoid reserve increases or losses remains."
+  ],
+  "weakened": [
+   {
+    "concern": "OREO or problem-asset overvaluation (H4)",
+    "evidence": "The $9.2m foreclosed property (82.5% of OREO) sold on 2/9/2004 at an arm's-length price for a $2.7m gain above carrying value (Note 25 subsequent event)."
+   },
+   {
+    "concern": "Loans kept out of nonaccrual through past-due accruals (H4)",
+    "evidence": "90-days-past-due-and-accruing balances fell from $15.2m (2001) to $2.8m (2003) in the nonperforming-assets table, with no upward drift."
+   },
+   {
+    "concern": "Unexplained equity growth below earnings in 2003",
+    "evidence": "AOCI fell from $60.5m to $29.2m, a drop of about $31m, which accounts for equity rising only $30.8m against net income of $62.8m."
+   },
+   {
+    "concern": "Allegiant donation as a way to inflate earnings (H2)",
+    "evidence": "The $5.1m expense, $2.3m gain and $2.5m tax benefit are disclosed in the quarter of the transaction (10-Q and 8-K) with no later restatement. Holdings of under 8% support available-for-sale fair-value treatment."
+   },
+   {
+    "concern": "Mortgage servicing rights and hedge accounting aggressiveness (H5)",
+    "evidence": "Servicing rights fair value of $18.3m (set monthly by an independent third party) exceeds the carrying value of $15.4m. Hedge accounting was discontinued on $50m of swaps in September 2003 with a $291k loss recognised."
+   },
+   {
+    "concern": "Allowance roll-forward integrity",
+    "evidence": "The quarterly 10-Q allowance roll-forwards tie to the annual figures. Coverage of nonaccrual loans stayed above 100% every year, and later losses were absorbed without exhausting the reserve."
+   },
+   {
+    "concern": "Capital ratios misstated",
+    "evidence": "Total risk-based ratios of 10.27, 10.68, 10.53, 10.21 and 10.05 for 2003 back to 1999 tie between the selected data and the Note 21 capital table."
+   },
+   {
+    "concern": "Auditor, regulatory or reporting red flags",
+    "evidence": "KPMG was the auditor for all five years with an unqualified opinion. There was no auditor change, NT 10-K, 10-K/A, SEC comment letter or insider Form 4 trade, and all 10-Qs were filed on time. This is absence of evidence only."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "revenue",
+    "account": "Net interest income quality: recycling of swap and hedge gains from OCI, and swap settlements",
+    "how": "Net interest income rose 7.1% (+$19m) in 2003 while average assets rose only about 2%, loans fell and rates dropped. Part of the rise could come from amortising terminated or de-designated cash flow hedge gains out of AOCI (AOCI fell about $31m after tax) and from swap receipts on prime-based swaps. Those items would be presented as core interest income and would hide a weaker underlying margin. Hedge designation or timing of terminations could be used to manage reported margin and the 4.45% ratio.",
+    "concealment": "The swap and OCI recycling are described in the derivative notes, but not split out of the margin. Reclassifications of prior-year interest income and expense (FIN 46, trust preferred) make year-to-year margin comparison hard.",
+    "if_true": "A large share of the 2003 NII increase is hedge income or OCI reclassification. Core margin ex-hedges is flat or down. Swap terminations are timed to quarters that need earnings. Later G25 de-designation or lower swap income reduces NII sharply. The OCI reclassification schedule and swap-settlement detail would show it.",
+    "if_false": "Hedge and OCI amounts reclassified into interest income are small and stable. The NII rise is explained by deposit repricing and trust preferred refinancing (interest expense down about 34%), and underlying loan yields reconcile."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Noninterest expense accruals, capitalised costs and income tax provision",
+    "how": "Earnings could be supported through expense or tax estimates rather than the loan book. Examples are lower accruals for incentives, litigation or the $1.0m letter of credit reserve, capitalised or deferred costs (mortgage servicing, leases, IT), and a lower effective tax rate through tax reserves or the deferred tax valuation allowance. Q4 2002 profit reached a record $14.8m on a revenue rise of only $4.4m, and the efficiency ratio improved from 62.80% to 60.58%. Related-party IT cost deferral is also possible.",
+    "concealment": "Net presentation of mortgage banking costs against gains and the reclassification of prior-year expenses obscure expense trends. Tax and accrual estimates get little disclosure, and no independent committee reviews them.",
+    "if_true": "The effective tax rate drops without a stated cause. Accrued liabilities or reserves fall while activity rises. Capitalised costs grow faster than activity. Q4 expense or tax is out of line with Q1-Q3, and later periods show catch-up charges. The tax rate reconciliation, accrued expense roll-forwards and Q4 versus Q1-Q3 expense lines would show it.",
+    "if_false": "The effective tax rate reconciles to disclosed items (tax-exempt income, BOLI, the donation benefit), and expense changes match staffing, acquisitions and the branch sale. The accrual balances are stable, and the Q4 2002 profit rise is explained by lower tax or non-recurring items."
+   }
+  ]
+ }
+}

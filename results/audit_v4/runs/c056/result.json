@@ -1,0 +1,99 @@
+{
+ "id": "c056",
+ "version": 4,
+ "industry": "bank",
+ "U": 11.5,
+ "n_anomalies": 10,
+ "n_triangle": 2,
+ "n_flags": 0,
+ "E": 0.7333,
+ "first_impression": 0.03,
+ "score": 0.3817,
+ "prob_model": 0.06,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H2": true,
+  "S6_H3": true,
+  "S6_H1": true,
+  "S6_H4": true,
+  "S6_H6": true,
+  "S6_H5": true,
+  "S7": true,
+  "S6_F2": true,
+  "S6_F1": true,
+  "S8": true
+ },
+ "n_calls": 16,
+ "cost_usd": 3.44,
+ "minutes_sum": 11.4,
+ "n_tool_calls": 120,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "FY": 29,
+   "index.md": 5,
+   "8k/": 1,
+   "letters.csv": 1,
+   "8k_events": 2
+  },
+  "S2": {},
+  "S3": {
+   "FY": 16,
+   "index.md": 1,
+   "events.md": 1
+  },
+  "S3Q": {
+   "events.md": 1
+  },
+  "S4": {},
+  "S5": {
+   "FY": 1
+  },
+  "S6_H2": {
+   "FY": 2,
+   "10q/": 2,
+   "8k/": 2
+  },
+  "S6_H3": {
+   "FY": 4
+  },
+  "S6_H1": {
+   "FY": 3,
+   "8k/": 2
+  },
+  "S6_H4": {
+   "FY": 3
+  },
+  "S6_H6": {
+   "FY": 4,
+   "events.md": 1
+  },
+  "S6_H5": {
+   "FY": 10
+  },
+  "S7": {},
+  "S6_F2": {
+   "FY": 10,
+   "8k/": 1
+  },
+  "S6_F1": {
+   "FY": 8,
+   "10q/": 1,
+   "8k/": 1
+  },
+  "S8": {
+   "FY": 1,
+   "events.md": 1
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                                    FY1999    FY2000    FY2001    FY2002    FY2003\ntotal_loans                          4,004,355 4,759,530 5,411,354 5,440,254 5,338,459\nallowance_for_loan_losses               68,611    81,592    97,164    99,439   116,451\nprovision_for_loan_losses               13,073    14,127    23,510    55,500    49,000\nnet_charge_offs                          8,440     7,208    21,984    54,591    32,745\nnonaccrual_loans                        36,729    50,184    65,288    73,243    75,351\nimpaired_loans                          39,737    53,166    67,308    75,165    75,364\nspecific_allowance_on_impaired_loans     8,200    10,300    16,500    14,800    17,700\nother_real_estate_owned                  2,129     2,487     4,316     7,609    11,130\ntroubled_debt_restructurings             3,008     2,982     2,020     1,922        13\nnet_interest_income                    194,381   235,147   253,729   268,170   287,127\nsecurities_gains                           791       168    18,722        90     8,761\nnet_income                              44,178    56,107    64,514    45,167    62,811\ncash_flow_from_operations              133,402   -15,518   -95,351  -237,550   -25,638\ntotal_assets                         4,867,747 5,876,691 6,778,451 7,342,800 7,106,940\ntotal_deposits                       4,251,814 5,012,415 5,683,904 6,172,820 5,961,615\nshareholders_equity                    294,905   352,846   448,657   519,041   549,815\nallowance_to_loans                       0.017     0.017     0.018     0.018     0.022\nallowance_to_nonaccrual                  1.868     1.626     1.488     1.358     1.545\nprovision_to_loans                       0.003     0.003     0.004     0.010     0.009\ncharge_offs_to_loans                     0.002     0.002     0.004     0.010     0.006\nprovision_to_charge_offs                 1.549     1.960     1.069     1.017     1.496\nspecific_allowance_to_impaired           0.206     0.194     0.245     0.197     0.235\noreo_to_assets                           0.000     0.000     0.001     0.001     0.002\nloans_to_deposits                        0.942     0.950     0.952     0.881     0.895\nequity_to_assets                         0.061     0.060     0.066     0.071     0.077\naccruals_to_assets                      -0.018     0.012     0.024     0.039     0.012\ntotal_loans_growth                         n/a     0.189     0.137     0.005    -0.019\nnonaccrual_loans_growth                    n/a     0.366     0.301     0.122     0.029\nnet_income_growth                          n/a     0.270     0.150    -0.300     0.391\ncash_flow_from_operations_growth           n/a    -1.116    -5.145    -1.491     0.892\ntotal_assets_growth                        n/a     0.207     0.153     0.083    -0.032\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                   revenue  net_income  provision_for_loan_losses  net_charge_offs  allowance_for_loan_losses  nonaccrual_loans  other_real_estate_owned  total_loans  cash_flow_from_operations\n2002Q1             125,447       8,000                     13,000           11,847                     99,683            61,238                    4,534    5,455,358                    -28,250\n2002Q2             127,832       9,368                     12,000            7,889                    103,794            71,204                    3,949    5,368,576                     25,536\n2002Q3             131,287      12,994                     13,700            7,619                    109,875            97,277                    3,125    5,471,416                   -117,636\n2002Q4 (computed)  129,799      14,805                     16,800           27,236                     99,439            73,243                    7,609    5,440,254                   -117,200\n2003Q1             131,252      19,031                     11,000            2,500                    108,696            71,039                   15,857    5,378,714                     58,181\n2003Q2             123,701      14,700                     10,000           10,848                    107,848            68,020                   15,147    5,394,325                    -69,387\n2003Q3             122,208      13,700                     15,000           12,114                    110,734            70,824                   10,507    5,446,630                    -41,122\n2003Q4 (computed)  101,700      15,380                     13,000            7,283                    116,451            75,351                   11,130    5,338,459                     26,690\nFY2002 Q4 share of revenue: 0.252\nFY2002 Q4 share of net_income: 0.328\nFY2003 Q4 share of revenue: 0.212\nFY2003 Q4 share of net_income: 0.245\n\nF-score and M-score: not computed (both models were estimated without financial firms).\n\nBenford first-digit test on 2699 numbers in the tables of the FY2003 annual report: MAD 0.0155 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}

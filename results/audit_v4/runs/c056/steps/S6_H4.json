@@ -1,0 +1,102 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15441149999999998,
+   "duration_ms": 21020,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Grep",
+     "past due|restructured|other real estate",
+     "/tmp/audit_v4_jail_hgnpmiyp/FY2003.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hgnpmiyp/FY2003.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hgnpmiyp/FY2003.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61619,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2003 nonperforming-assets table (lines 3510-3562). It shows nonaccrual, restructured, OREO and 90-days-past-due balances for 1999-2003, and I checked them against the profile figures.",
+   "Checked where the restructured balance went in 2003. The $1,907k restructured commercial real estate loan of 2002 is zero in 2003, and nonaccrual commercial real estate rose from $8.9m to $14.0m. The filing does not say what became of the loan.",
+   "Read the MD&A narrative on the recast development loan (FY2003.txt lines 3574-3586). It was removed from nonaccrual in Q3 2001 on a recast with a new borrower, returned to nonaccrual in Q2 2002, was foreclosed in Jan 2003 and was sold in Feb 2004.",
+   "Read Note 25, the subsequent event (FY2003.txt line 7530 onward). The $9.2m carrying value, 82.5% of OREO, sold on 2/9/2004 for a pre-tax gain of about $2.7m. This is the only post-year-end price evidence for OREO.",
+   "Checked the 90-days-past-due-and-accruing series: $5.8m, $3.0m, $15.2m, $4.6m and $2.8m for 1999-2003. This is the test the hypothesis names for loans being kept out of nonaccrual. There is no upward drift in 2002-2003.",
+   "Checked the potentially problem loans outside the table: $123.2m, $98.2m and $109.4m for 2001-2003. These are management's own figures and are not independently verified.",
+   "Checked the external file list. There are no SEC comment letters, 10-K/As, NT filings, Form 4 trades or disclosed regulatory orders to test classification or valuation of problem loans."
+  ],
+  "anomalies": [
+   {
+    "item": "Restructured loans fell 99% to $13k in 2003 while nonaccrual loans rose.",
+    "explained": "partly",
+    "why": "The 2002 balance was one $1.9m commercial real estate loan, and nonaccrual commercial real estate rose by about $5m in 2003. That fits a move to nonaccrual, but the filing never says so. The amount is immaterial against $75m of nonperforming loans. Only management's table supports the explanation."
+   },
+   {
+    "item": "A development loan was removed from nonaccrual on a 2001 recast with a new borrower, then went back to nonaccrual in 2002 and to OREO in 2003.",
+    "explained": "partly",
+    "why": "Management discloses the history openly. The loan was removed from nonaccrual and returned to nonaccrual within about three quarters, which is the pattern the hypothesis describes. The 2002 charge-offs were large ($54.6m) and the Feb 2004 sale at a $2.7m gain shows OREO was not carried above market. Management's own narrative does not show how much was lost on the recast, so this is one loan and not evidence of a pattern."
+   },
+   {
+    "item": "OREO disposal gain sits in noninterest income, and OREO fell by about $5m during 2003.",
+    "explained": "partly",
+    "why": "The sale of the largest property at a gain of $2.7m, after year-end, is a real transaction price and so it is outside management's control. It shows that this property was not overvalued. The other 17.5% of OREO, about $1.9m, has no independent price check."
+   },
+   {
+    "item": "Impaired loans equal nonaccrual plus restructured loans exactly every year.",
+    "explained": "no",
+    "why": "This reflects the company's own definition of impaired loans, and it gives no independent view. The specific allowance of $17.7m is also management's estimate. KPMG's unqualified opinion is the only independent support, and it covers the estimate only in general terms."
+   },
+   {
+    "item": "The 90-days-past-due-and-accruing series spiked to $15.2m in 2001 and fell to $2.8m in 2003.",
+    "explained": "partly",
+    "why": "The 2001 spike is attributed to the Union acquisition ($3.6m), but that explains only part of it. The 2003 balance is low and does not rise. This is the opposite of the hypothesis, which predicted that past-due balances would rise if problem loans were being kept out of nonaccrual. The explanation is in management's narrative and the figures are consistent with it."
+   },
+   {
+    "item": "Potentially problem loans of $109.4m sit outside nonperforming assets, up from $98.2m in 2002.",
+    "explained": "no",
+    "why": "These are management-identified and unverified. They are 1.4 times nonperforming loans, so problem loans outside the table are large. They are disclosed, which argues against concealment, but their size shows how much depends on classification judgments."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "Nonperforming-assets table: nonperforming loans $75,364k, OREO $11,130k, restructured $13k (2002: $1,907k), 90-days-past-due $2,776k (2001: $15,156k). Problem loans were $109.4m."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "management",
+    "detail": "MD&A: the development loan was 'removed from nonaccrual status during the third quarter of 2001 due to financing being recast with a new borrower', placed back on nonaccrual in Q2 2002 and foreclosed in Jan 2003."
+   },
+   {
+    "file": "FY2003.txt",
+    "kind": "independent",
+    "detail": "Note 25: the property carried at $9.2m (82.5% of OREO) was sold on 2/9/2004 for a gain of about $2.7m. An arm's-length sale price is outside management's control. KPMG's unqualified report is dated 3/18/2004."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, 10-K/A, NT 10-K, auditor change, regulatory order or insider trades. This is absence of evidence only."
+   }
+  ],
+  "innocent_explanation": "The restructured loan, about $1.9m, was probably moved to nonaccrual or charged off in 2003. Commercial real estate nonaccrual loans rose from $8.9m to $14.0m. The recast development loan reflects an ordinary 2001 workout that failed in 2002, and the company disclosed it openly. The OREO property sold above its carrying value and past-due balances fell, which does not point to understated problem assets. The weak points are the exact identity of impaired loans with nonaccrual plus restructured loans, and the large pool of unclassified problem loans. These reflect definitions and judgments and are not evidence of misstatement."
+ }
+}

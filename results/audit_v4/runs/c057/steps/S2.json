@@ -1,0 +1,73 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.069656,
+   "duration_ms": 23153,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 21298,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Net loss and LAE reserves / net premiums earned",
+    "expected": "Ratio should rise sharply over 1997-2001 (from roughly 1x or less toward about 1.5-2x by 2001). Net reserves of about $26.0m against net earned premium of $14.4m gives about 1.8x. Net premiums earned fall from a higher base in 1998-1999 as the business shifts to fees, and quota-share cessions reduce them further.",
+    "reason": "Premiums earned shrink because of heavy cessions (86% of DWP ceded), closure of Nashville and SC voluntary auto, and the move to fee-for-service. Reserves run off slowly and are dominated by long-tail environmental, construction-defect and runoff claims (66% of net). The denominator falls faster than the reserves, so the ratio rises mechanically. A ratio that rose faster than this, or fell, would be unexpected."
+   },
+   {
+    "relationship": "Prior-year (calendar) reserve development",
+    "expected": "Adverse development in most years, with the largest in 1999-2000 (the 2000 runoff charge of about $4.9m) and smaller adverse development in 2001 from environmental strengthening. The ten-year table should show cumulative deficiencies on old accident years (1991-93 around $21-33m) and little or no redundancy. Development should be modest relative to equity of $12-17m, but not zero.",
+    "reason": "This is a small insurer with legacy long-tail liabilities and a history of under-reserving. Reserves were strengthened in 2001 for environmental claims. Favourable development in a year when the company was under covenant pressure and returned to profit would be inconsistent with history and could signal reserve release to meet earnings or covenant targets."
+   },
+   {
+    "relationship": "Loss ratio (losses and LAE / net premiums earned)",
+    "expected": "High and volatile in 1998-2000 (about 75-100% or more, driven by Nashville and SC voluntary auto, which ran at 'substantially higher than acceptable' loss ratios), improving in 2001 to about 55-65%. UIC should improve from about 75% to about 55%.",
+    "reason": "The unprofitable auto programs were closed in mid-2000, the mix moved to lower-loss and ceded business, and the 2001 hurricane season was quiet. The improvement is plausible, but it needs to be checked against reserve adequacy, since the 2001 improvement coincided with the return to profit and with covenant needs."
+   },
+   {
+    "relationship": "Combined ratio (loss ratio plus expense ratio) and underwriting result",
+    "expected": "Above 100% in 1998-2000, with large underwriting losses. Near or slightly under 100% in 2001, and the ratio is distorted because the expense ratio is measured against a shrinking net premium base while fee income sits outside underwriting. Pre-tax profit in 2001 should come mainly from fee and service segments (flood, adjusting, commission), not from insurance underwriting.",
+    "reason": "Small net premium base, fixed overhead, loss-making auto programs, and a business model that now earns most revenue (63%) from commissions and service fees. Segment profits in 2001 (Flood $0.9m, Adjusting $1.1m, Commercial $0.8m, Auto $2.3m) are consistent with this."
+   },
+   {
+    "relationship": "Net investment income and realised gains as a share of pre-tax income",
+    "expected": "Investment income of about $3.9m in 2001 is large relative to pre-tax income of about $4.4m (roughly 80-90%). It should have declined from 1997-1999 as the investment portfolio shrank with total assets ($295.6m in 1998 to $150.6m) and as interest rates fell. Realised gains/losses should be small (a $0.2m net loss in 2001) and not a material driver of income. Special gains (Generali $5.5m; Graward note cancellation $2.7m; Q4 2000 $8.3m) should be reported separately, not as realised investment gains.",
+    "reason": "A shrinking balance sheet and falling rates reduce investment yield. Operating profit is thin, so investment income covers a large share of it. Large realised gains in a year of covenant pressure would suggest income smoothing by selling appreciated securities."
+   },
+   {
+    "relationship": "Revenue mix and trend: commission and service income vs net premiums earned and total revenue",
+    "expected": "Total revenue peaks in 1999 ($108.3m) and falls to about $57m in 2001. Commission and service income stays relatively stable or rises as a share of revenue, while net premiums earned falls steeply. Flood fees should track NFIP direct premium (about 31% of DWP of $44.7m, growing about 17%), with claims-handling fees falling in quiet hurricane years.",
+    "reason": "Commission income is set by pool and NFIP rate schedules, so it should move in line with the premium written. Nashville and SC voluntary were closed, the commercial quota share was cancelled in April 2001, and the strategy is explicitly to shift to fees. Fee growth that outran the underlying NFIP, NC Facility and QualSure premium or claims volumes would be an anomaly."
+   },
+   {
+    "relationship": "Reinsurance recoverables and prepaid reinsurance relative to gross reserves, premiums ceded and equity",
+    "expected": "Recoverables ($51.1m) should be about 75% of gross reserves ($66.9m), and prepaid reinsurance ($36.5m) should correspond to unearned premium on the heavily ceded NFIP and Facility business. The balances should be concentrated in the pools (NC Facility $28.1m, SC Facility $9.8m, NFIP) and should fall as the SC Facility runs off. Total recoverables are large relative to equity ($17.0m), about 3x.",
+    "reason": "86% of premium is ceded and the Facilities and NFIP are mandatory-cession arrangements. Collectability depends on pool assessment rights rather than counterparty credit. A rising recoverable balance with no allowance, or growth that does not match ceded premiums and reserves, would indicate misstatement risk."
+   },
+   {
+    "relationship": "Cash flow from operations vs net income, and receivables from pools and agents",
+    "expected": "Operating cash flow should be volatile and may be negative or well below net income in 1998-2000 given runoff payments and claims on legacy and auto business, and settlements. In 2001 cash flow should be positive but not far from net income of $4.4m, with allowed adjustment for the non-cash Generali gain ($5.5m was received partly as $1.0m cash plus warrants, though this relates to the 2000-2001 settlement). Premium notes, agents' balances and bad debts ($1.7m) should move with the shrinking auto book.",
+    "reason": "Insurers recognise fees at inception while cash arrives later from pools, and runoff reserves are paid out over time. Net income that is much higher than operating cash flow, driven by gains or accrual-based fee growth, would be a warning sign. Settlement gains are non-recurring and should not inflate the core trend."
+   },
+   {
+    "relationship": "Equity, statutory surplus, debt/capitalisation and covenant compliance",
+    "expected": "Equity falls from $37.5m (1997) to $12.0m (2000), then recovers to $17.0m (2001) through net income and settlement gains. Debt falls from about $16.3m (1998) to $7.7m. Debt to capitalisation and statutory surplus should sit close to covenant minimums in 2000-2001, which required waivers and amendments. Compliance in 2001 should be narrow, and the March 2002 $8m related-party preferred issue should repay the remaining debt.",
+    "reason": "Large losses on Graward goodwill ($14.9m) and auto programs consumed capital, and the lender tests surplus, leverage and cash-flow coverage quarterly. These tight covenants and the swing to profit in 2001 give management an incentive to meet targets, especially through reserves, goodwill and gain recognition."
+   },
+   {
+    "relationship": "Goodwill, intangibles and related-party/unconsolidated items (QualSure, headquarters sale, SADISCO, FHI)",
+    "expected": "Goodwill drops from about $19-20m (post-1998) to $4.5m after the 2000 impairment and stays flat in 2001 with no amortisation change before 2002. The QualSure investment ($4.9m) should be carried at or near cost or equity-method value, with equity-method income small and not meaningful. Related-party payments (SADISCO about $0.2-0.35m a year, FHI about $0.1-0.4m) should be small relative to revenue. The deferred gain on the headquarters sale ($1.9m) should amortise at a steady $0.6m a year.",
+    "reason": "The 1998 acquisitions (Graward $16.2m goodwill) failed and were written off in 2000. QualSure is now in litigation, so any carrying value above realisable value would be an overstatement. Related-party transactions with the controlling shareholder were priced by appraisal and need to be checked for arm's-length terms."
+   }
+  ]
+ }
+}

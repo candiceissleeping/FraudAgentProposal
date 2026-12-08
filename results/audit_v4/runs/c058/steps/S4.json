@@ -1,0 +1,141 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.17165200000000003,
+   "duration_ms": 71720,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 40576,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs. revenue (DSO): DSO roughly stable at about 60-75 days; receivables flat or falling in 2001 as sales fell about 3%",
+    "observed": "DSO was 68, 66, 62 and 58 for 1998-2001, a steady decline. Receivables were 842.6, 834.7, 814.9 and 741.7. In 2001 they fell 9.0% against revenue down 3.2%, and 2001 DSO of 58 is just below the expected 60-75 range. The 1997 DSO of 52 and the 1998 growth figures are not comparable because 1997 was first published including automotive. There is no sign of receivables outrunning sales.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: CFO about 1.2-1.6x income from continuing operations; CFO below net income in 1998 and in 2001 (reserve reversal)",
+    "observed": "CFO/net income was 1.47x in 1999 and 1.57x in 2000. In 1998 CFO was $188.5m against net income of $1,532.5m, as expected given the gain on sale. In 2001 CFO of $476.6m was 2.2x continuing income of $216.7m and 1.7x net income of $276.7m. So 2001 CFO is above the expected range and CFO is not below net income as predicted. Accruals_to_assets is negative every year (-0.044 in 2001), so there is no sign of income built on accruals. The 2001 gap is partly explained by the largely unpaid $97.7m restructuring accrual and by the receivables release.",
+    "consistent": false
+   },
+   {
+    "expectation": "Inventory vs. cost of sales: inventory in line with sales, turns of 5-7x, flat or down in 2001",
+    "observed": "Inventory was 578.9, 545.8, 531.3 and 528.9 for 1998-2001, falling 0.5% in 2001. Cost of sales fell 4.7%, so days inventory rose from 61 to 63. Quarterly inventory was stable at 521-529 through 2001. Turns are about 5.8x. All of this is in line with expectations, with a small rise in days from the telecom slowdown.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross margin fairly stable at about 28-32%, with 2001 flat or slightly down",
+    "observed": "Gross margin was 29.5% in 1998 and 1999, then 33.8% in 2000 and 34.9% in 2001. 2000 is above the expected range and 2001 is further above it. Cost of sales fell 2.2% in 2000 and 4.7% in 2001, while revenue rose 4.3% in 2000 and fell 3.2% in 2001. The trend runs against the profile's claims of price pressure, overcapacity and Electronic Components under-absorption.",
+    "consistent": false
+   },
+   {
+    "expectation": "Operating margin before restructuring steady at about 10-10.6%; large restructuring charges in 1997, 1998, 1999 and 2001; modest margin gains only",
+    "observed": "Reported operating margin was 9.0% in 1999, 10.2% in 2000 and 8.5% in 2001. Adding back the $97.7m 2001 charge gives $494.5m, or 10.6%, as expected. The 1998 operating loss of -$74.6m reflects the $399.4m of charges. The pre-charge margin is consistent. However, it sits alongside a gross margin that rose 5.4 points over 1999-2001, so opex must have risen sharply (see the unexpected items).",
+    "consistent": true
+   },
+   {
+    "expectation": "Restructuring and discontinued-operations reserves: drawn down by cash, limited reversals, and the 2001 release a relatively small share of the reserve",
+    "observed": "The 2001 restructuring charge of $97.7m (about $61m cash) was taken as expected. But a $60.0m after-tax release of discontinued-operations accruals was taken into Q4 2001, equal to 21.7% of net income. Without it net income would have been about $216.7m, down about 18% from $264.5m in 2000, instead of up 4.6%. The 1999 Q4 reversal of $44.8m also just offset new charges. The reserve balance is not in the figures, so the release cannot be sized against it. Releases are plausible after the Valeo/Continental settlements, but their size and timing are not clearly 'small'.",
+    "consistent": false
+   },
+   {
+    "expectation": "Deferred revenue, customer advances and unbilled receivables (Defense) growing in line with backlog and defense revenue",
+    "observed": "Deferred revenue is n/a in the extracted data and no unbilled or contract-receivable balances were supplied, so this cannot be tested. Defense segment revenue fell: 1,413.9 in 1999, 1,334.6 in 2000 and 1,304.8 in 2001 (-5.6% and -2.2%) while funded backlog rose from $1.84bn to $2.58bn. Revenue did not grow with backlog as the expectation implied. There is no sign of unbilled balances running ahead of revenue, but the data to show it is missing.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts a steady 1.5-3% of gross receivables, rising slightly in 2001",
+    "observed": "The allowance ratio was 2.7%, 2.6%, 2.6% and 2.9% for 1998-2001 (3.2% in 1997). The allowance went from $21.0m to $21.7m in 2001 while receivables fell 9%. It rose slightly as expected, and the amount is only flat in dollars despite the telecom stress, so it is not a source of concern.",
+    "consistent": true
+   },
+   {
+    "expectation": "Goodwill, acquisitions and amortisation: goodwill steps up with the 1997/1999/2000 deals, with modest growth in 2001",
+    "observed": "Goodwill balances were not in the extracted figures. Total assets were flat at $4.53bn, $4.61bn and $4.51bn for 1999-2001, and 2001 total assets fell 2.2%, in line with $91m of small acquisitions being absorbed by working capital release. Nothing contradicts the expectation, but it is only weakly tested.",
+    "consistent": true
+   },
+   {
+    "expectation": "Effective tax rate about 35-37% and deferred tax assets declining modestly; rate cuts small and explained",
+    "observed": "Tax and deferred-tax figures are not in the extracted data. The profile notes a cut from 37% to 35% in 2001 (about $10m) and a 32% target for 2002. This cannot be tested numerically here and is a minor lever on 2001 income.",
+    "consistent": true
+   },
+   {
+    "expectation": "Capex, depreciation and free cash flow: capex about 3.5-4.5% of sales, record free cash flow of about $303m in 2001, debt falling",
+    "observed": "CFO of $476.6m less capex of $174.0m gives $302.6m, matching the profile, with capex at 3.7% of sales. Total debt fell from $1,038.3m to $973.4m and debt/assets from 22.5% to 21.6%. Depreciation was not supplied. Free cash flow reached a record in a year when continuing income fell about 18%, but the working capital release (receivables -$73m) explains part of that.",
+    "consistent": true
+   },
+   {
+    "expectation": "Revenue growth: growth in 1998-2000 with acquisitions, about -3% in 2001, driven by Electronic Components with Defense partly offsetting",
+    "observed": "Revenue was 4,492.7, 4,632.2, 4,829.4 and 4,675.7 for 1998-2001, giving growth of +3.1%, +4.3% and -3.2%. The 1998 growth of -48.8% is an artifact of the unrestated FY1997 figure of 8,777.1 (restated 4,207.6, so 1998 growth is +6.8%). Electronic Components fell $127.6m. However, Defense did not offset it: it fell $29.8m in 2001, and Fluid Technology fell $4.5m on a restated basis. Only Motion & Flow Control grew (+$9.8m). Segments sum to the total in 2001, but the restated 2000 segments sum to $4,827.9m against $4,829.4m reported, a $1.5m gap.",
+    "consistent": false
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Gross margin expansion with falling cost of sales",
+    "years": "FY2000, FY2001",
+    "observed": "Gross margin rose from 29.5% (1999) to 33.8% (2000) and 34.9% (2001). Cost of sales fell $70.5m in 2000 on revenue up $197m, and fell a further $150.8m in 2001 on revenue down $153.7m. At the same time, implied operating expenses (gross profit less operating income, including restructuring) rose from about $951m in 1999 to about $1,141m in 2000 and about $1,234m in 2001. Operating margin before charges stayed near 10%.",
+    "why_unexpected": "The profile describes price pressure, overcapacity and under-absorption in Electronic Components, so gross margin should have been flat to down. A gross margin gain offset by a jump in opex of about $190m points to reclassification of costs between cost of sales and operating expenses, or to cost deferral. Neither is explained in the profile, and the EITF 00-10 effect (about $16m) is far too small. The M-score GMI of 0.97 reflects the improvement.",
+    "size": "large"
+   },
+   {
+    "item": "Q4 2001 reversal of discontinued-operations accruals lifting net income",
+    "years": "FY2001 (also FY1999)",
+    "observed": "A $60.0m after-tax release (including a $50.7m tax benefit) was taken in Q4 2001. Net income of $276.7m rose 4.6% over 2000's $264.5m, whereas income from continuing operations of $216.7m was down about 18%. Q4 net income was $74.0m, 26.7% of the year, after a $97.7m charge on 12/14/2001. The 1999 Q4 reversal of $44.8m of 1998 restructuring accruals similarly offset new charges, leaving net income of $4.6m for that charge-and-reversal pair.",
+    "why_unexpected": "Reserve releases were expected to be small relative to the reserve, and here the release is large relative to earnings and turns a decline into growth. The new CEO and a pattern of 'as adjusted' presentation add pressure on reported earnings. The release is tied to settled arbitrations, which gives a legitimate explanation, but it cannot be verified from the figures.",
+    "size": "large"
+   },
+   {
+    "item": "Operating cash flow high relative to earnings in 2001, concentrated in Q4",
+    "years": "FY2001",
+    "observed": "CFO rose 15.0% to $476.6m while continuing income fell about 18% and revenue fell 3.2%. CFO was 2.2x continuing income against an expected 1.2-1.6x. Q4 CFO was $194.6m, 41% of the year (Q4 2000: $175.5m, 42%). Q4 receivables dropped $57.4m (7.2%) while Q4 revenue was 5.2% above Q3.",
+    "why_unexpected": "The ratio is above the expected range. The 2001 restructuring accrual (largely unpaid) and the receivables release explain a good part of it. Working capital gains are timing and are hard to sustain (2002 free cash flow guided to at least $265m). The same Q4 receivables pattern in 2000 (-$51.6m) suggests a seasonal collection pattern and not a one-off.",
+    "size": "moderate"
+   },
+   {
+    "item": "Receivables fell faster than sales; DSO declining every year",
+    "years": "FY1999-FY2001",
+    "observed": "DSO fell 66, 62, 58, and receivables fell 9.0% in 2001 against sales -3.2%. Quarterly receivables fell in every quarter of 2001 (815.2, 810.7, 799.1, 741.7).",
+    "why_unexpected": "The 2001 DSO of 58 is below the 60-75 range expected. It matches the stated working capital focus, so it is probably favourable. The profile does not disclose any receivable sales or factoring, so the cause is unconfirmed. It is the opposite direction from the usual revenue-inflation signal.",
+    "size": "small"
+   },
+   {
+    "item": "Defense segment revenue decline despite rising funded backlog and acquisitions",
+    "years": "FY2000, FY2001",
+    "observed": "Defense revenue fell from $1,413.9m (1999) to $1,334.6m (2000) and $1,304.8m (2001), while funded backlog rose from $1.84bn to $2.41bn to $2.58bn. Acquisitions (Stanford Telecom in 1999, MMI in 2000) were added in the period. Electronic Components fell $127.6m.",
+    "why_unexpected": "The profile expected Defense growth to partly offset the telecom decline. Falling revenue alongside rising backlog and acquired revenue is not explained (it may reflect programme timing or disposals), and it bears on percentage-of-completion estimates.",
+    "size": "moderate"
+   },
+   {
+    "item": "Prior-year figures restated or reclassified",
+    "years": "FY1997-FY2000",
+    "observed": "FY1997 was restated for the discontinued automotive business: revenue from 8,777.1 to 4,207.6, CFO from 783.1 to 397.7, total assets from 6,220.5 to 5,058.4. SG&A was reclassified three times (1997/1998 other operating expense folded in; 1999/2000 goodwill amortisation of $25.2m and $36.2m split out). Interest was presented net in FY2000 with no reason given. Segments were reorganised: Fluid Technology 2000 from $1,752.2m to $1,834.2m and 1999 from $1,735.0m to $1,814.3m, with Motion & Flow Control down by about $83m. The restated 2000 segments leave a $1.5m unexplained gap against total revenue.",
+    "why_unexpected": "The restatement for discontinued operations is legitimate and explained. The other reclassifications change how costs and segment performance are presented, move amounts between SG&A and other lines, and weaken year-on-year comparison. They bear on the gross margin and opex question above, and they make trend analysis less reliable. They do not by themselves change operating income.",
+    "size": "small"
+   },
+   {
+    "item": "Distorted 1997/1998 ratios and growth rates",
+    "years": "FY1997, FY1998",
+    "observed": "Revenue growth of -48.8% in 1998, net income growth of 1300% (net income of $1,532.5m including the $1,546.9m gain on the automotive sale), accruals_to_assets of 0.266, and a 1997 DSO of 52 and gross margin of 21.2% all rest on unrestated FY1997 data that include automotive.",
+    "why_unexpected": "These swings come from the discontinued-operations restatement and the one-off gain, not from operating results. The 1998 values should be discounted when reading the model scores and trends.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test nonconformity",
+    "years": "FY2001",
+    "observed": "MAD of 0.0352 on 647 numbers in the FY2001 tables, well above the 0.015 level where Nigrini marks nonconformity.",
+    "why_unexpected": "It is more than twice the nonconformity threshold. However, tables of financial statements contain many constrained, rounded and derived numbers (percentages, years, per-share data), so the test is weak evidence by itself. The F-score (1.33) and M-score (-2.74) are both below their alert thresholds.",
+    "size": "small"
+   }
+  ]
+ }
+}
