@@ -121,3 +121,4 @@ LLM 呼叫透過 `claude -p`（這個環境沒有 API 金鑰）。離線條件�
 - `reports/auditor-fraud-procedures.md`：審計準則（PCAOB AS 2401、AS 2110、AS 2810）裡審計人員怎麼查舞弊，哪些步驟只看年報做得到；設計 agent 用（2026-12-08，沒有跑模型）
 - `reports/agent-audit-design-draft.md`：照審計準則順序設計的 agent 流程與提示草稿（2026-12-08，草案，還沒寫進程式、沒有跑模型）
 - 分步版 agent（做法 B）：`python -m experiment.fraudus.audit_agent subset | run | report`（10 組配對試跑）
+- `reports/prompts-all-arms.md`：每個實驗組（single_1y、single_5y、agent_5y、agent_ext、agent_v2、name_only、分步審計 agent 各步驟）的完整提示，由 `python -m experiment.fraudus.prompts_doc` 從程式常數產生
