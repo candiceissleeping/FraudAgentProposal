@@ -1,0 +1,83 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.08004,
+   "duration_ms": 26140,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 24540,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Allowance for loan losses / total loans",
+    "expected": "Low, about 1.0-1.3% in 2006-2007, rising each year from 2008 to roughly 2.0-2.5% by 2009-2010 (the profile's 2.41% at 2010 fits). Allowance dollars should rise from about $12m to about $29m, a pattern broadly consistent with the allowance of $12.2m at the start of the period.",
+    "reason": "Problem loans began in late 2007 as real estate slowed and collateral values fell. The reserve should follow with a lag as the migration analysis and qualitative factors raise loss rates. A real-estate-heavy book (83% of loans), regulator pressure (OCC agreement) and rising NPLs all push the ratio up. A flat or falling ratio while NPLs rise would be a red flag."
+   },
+   {
+    "relationship": "Allowance / nonaccrual (non-performing) loans",
+    "expected": "High coverage (well above 100%, perhaps 150-400%) in 2006-2007 when nonaccruals were small (NPLs 0.77% of loans in 2006). It should fall sharply in 2008-2010 to about 50-60%, since the profile gives 57% for 2010, and stay below 100% with NPLs at 4-5% of loans.",
+    "reason": "Nonaccruals grow faster than the allowance in a downturn. Falling coverage is normal when impaired loans are mostly collateral-dependent and partly charged off, because the remaining allowance need is small. Coverage that stayed high while NPLs surged would suggest over-reserving or mis-classification."
+   },
+   {
+    "relationship": "Provision for loan losses / average loans",
+    "expected": "About 0.3-0.4% in 2006-2007, rising to about 0.7% in 2008, peaking at about 2.2% in 2009 ($26m) and staying high at about 1.7% in 2010 ($20m). The pattern should be a hump that peaks in 2009-2010 and is above pre-crisis levels.",
+    "reason": "The provision is the main earnings lever. It should track deteriorating credit with a lag, so the peak falls two years after the start of the deterioration (2009-2010). Net income fell from $13.3m to $1.7m mostly because of the provision. A provision that fell in 2010 while NPLs, OREO and impaired loans stayed high would need explanation (the Q3 2010 'large recovery' is one)."
+   },
+   {
+    "relationship": "Net charge-offs / average loans",
+    "expected": "Very low (about 0.1-0.2%) in 2006-2007, rising to about 0.5-0.8% in 2008 and to about 1.5-2.0% in 2009-2010. Charge-offs should lag NPLs and collateral write-downs, with partial charge-offs ($7.6m on impaired loans in 2010) concentrated in construction and CRE.",
+    "reason": "Charge-offs come after loans turn non-performing and after appraisals reduce collateral values. Real-estate losses are realised more slowly than the provision, so net charge-offs should run below the provision during the build-up (2008-2009) and approach it by 2010."
+   },
+   {
+    "relationship": "Provision vs net charge-offs",
+    "expected": "Provision roughly equal to or slightly above net charge-offs in 2006-2007, well above net charge-offs in 2008-2009 (reserve build; the allowance rose by about $16m over the period), and converging in 2010 as charge-offs catch up. A ratio of provision to net charge-offs of about 1.0x early, 1.5-2.5x in 2008-2009, and about 1.0-1.3x in 2010.",
+    "reason": "Allowance roll-forward arithmetic: ending allowance = beginning + provision - net charge-offs. The allowance grew from $12.2m to $28.7m, which requires cumulative provision to exceed cumulative net charge-offs by about $16m. Convergence in 2010 occurs when the book is reserved against known problems and losses are recognised."
+   },
+   {
+    "relationship": "Other real estate owned (OREO)",
+    "expected": "Small (a few $m or less) before 2008, $2.4m at 2008, then a jump to $16.8m in 2009 and about $22m in 2010 (50 properties). OREO should reach about 1.4% of assets, with write-downs and losses on sale (about $3.9m in 2010) and rising carrying costs.",
+    "reason": "Foreclosures of real estate loans follow nonaccrual status and workout efforts with a lag of 1-2 years. OREO growth follows NPL growth. Level 3 fair values less selling costs should produce write-downs while prices are weak. A flat OREO balance with rising NPLs, or sales at gains in a falling market, would be unusual."
+   },
+   {
+    "relationship": "Impaired loans and the specific allowance on them",
+    "expected": "Impaired loans should grow from a small base ($10m or less) before 2008 to about $60m by 2010. The specific allowance should be a small and falling share of impaired balances (below 5%, the profile has $478k on $62m) because most are collateral-dependent and the shortfall has already been charged off. Total allowance should therefore be mostly general/pooled reserves.",
+    "reason": "Under ASC 310 a collateral-dependent loan is written down to appraised value less costs, so charge-offs absorb the loss and little specific reserve remains. A very low specific allowance is plausible only if charge-offs are timely and appraisals are current. Appraisals over a year old, discounted 10-30%, make this judgemental and a key audit risk."
+   },
+   {
+    "relationship": "Troubled debt restructurings (TDRs)",
+    "expected": "Low in 2006-2007 (the 2005 $5.8m restructuring is the main prior example), rising in 2008-2010 to a moderate level ($6.5m at 2010, perhaps 10% of impaired loans) as the bank works out borrowers rather than foreclosing. Some TDRs should be on accrual after a period of performance, and some should re-default.",
+    "reason": "Banks in a real estate downturn restructure terms for borrowers with cash flow problems. TDRs normally rise with impaired loans but stay smaller than total non-accruals. A very low TDR count with high NPLs could mean workouts are classified differently, which would also affect non-accrual and allowance measurement."
+   },
+   {
+    "relationship": "Net interest income vs loans and deposits",
+    "expected": "Interest income should fall from $97.0m (2007) to $72.5m (2010) as asset yields fall (rate cuts, non-accruals, low-yield cash and securities) and loans shrink after 2009. Net interest income of about $54.7m should fall less than interest income because deposit costs fall faster. Net interest margin should be about 3.7%, assets should shrink 6.6% in 2010, and deposits should fall from $1.47bn to $1.36bn. The loan/deposit ratio should be around 85-90%.",
+    "reason": "Variable-rate loans reprice down with market rates, non-performing loans earn nothing (foregone interest $4.4m), and the bank is under regulatory constraints on brokered deposits and growth. Deposit repricing partly offsets, but high-rate trust preferred (10.875%) and FHLB debt are less flexible. Interest income that held up while loans shrank and NPLs grew would be a red flag."
+   },
+   {
+    "relationship": "Securities gains as a share of pre-tax income",
+    "expected": "Small (below 5%) in 2006-2008, then a sharp rise in 2009 ($2.5m, a large share of a small pre-tax income, perhaps 30-50%) as gains were realised to support earnings. In 2010 gains should be small ($0.1m, about 5% of $1.9m pre-tax). Gains on sale of loans should also be elevated in 2009 ($7.8m) and 2010 ($5.5m) because of refinance volume.",
+    "reason": "When provisions compress earnings, banks often sell appreciated securities to boost income. Falling rates in 2009 created gains in the AAA agency and MBS portfolio. Gains should shrink as the portfolio gains disappear. Reliance on gains while credit costs rise is a pressure indicator, and an unusual pattern would need an explanation."
+   },
+   {
+    "relationship": "Regulatory capital ratios",
+    "expected": "Tier 1 and total risk-based and leverage ratios should be comfortably above 'well capitalized' before 2008 (e.g. Tier 1 about 10-11%, leverage about 8-9%). They should jump in 2009 because of $35.5m of CPP preferred, then drift down in 2010 as losses and RWA changes hit. Year-end 2010 should be about 13.2% Tier 1, 14.5% total and 9.8% leverage. These should be above the 12% total and 9% leverage required by the OCC agreement, but with a small margin on leverage. Trust preferred of about $36m counts in Tier 1.",
+    "reason": "Capital reflects retained earnings, losses and the TARP injection. Cutting dividends and deferring trust preferred interest and CPP dividends conserve capital. Leverage headroom of less than 1 point over the 9% target makes the ratio sensitive to the allowance and OREO write-downs. This gives management an incentive to understate losses, so any reserves that look light against NPLs should be treated as a risk."
+   },
+   {
+    "relationship": "Net income, ROA and efficiency ratio",
+    "expected": "Net income should fall from $13.3m (2007) to about $8.0m (2008), $3.2m (2009) and $1.7m (2010), with ROA falling from about 0.96% to 0.11% and the efficiency ratio rising to the high 60s. Non-interest expense should be pushed up by OREO costs, collection costs and FDIC premiums (which roughly doubled or tripled), while compensation should stay flat as bonuses are discretionary and none were paid for 2009.",
+    "reason": "Lower interest income, a higher provision, OREO losses and higher deposit insurance cost reduce earnings in a credit-stressed community bank. Pre-tax income that is just above breakeven also makes the effective tax rate (13.4% in 2010) volatile because of tax credits and tax-exempt income."
+   }
+  ]
+ }
+}
