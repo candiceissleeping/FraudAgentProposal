@@ -49,6 +49,20 @@ FIRST TRIAL: 10 PAIRS (written before any run of this arm)
   Nothing else changed; in particular the generic ratio table, which does not fit banks and insurers, is kept.
   The next case run with version 2: the first fraud case of the 10 pairs, in id order, outside banking and
   insurance (SIC 60-67), chosen so that the unsuitable ratio table does not hide the effect of the change.
+  CHANGE AFTER FOUR CASES (2026-12-08, version 3; results go to agent_audit_v3, versions 1-2 stay in agent_audit).
+  In c004, c011, c035 and c003 every one of 32 hypothesis tests came back not_supported or cannot_tell and all four
+  probabilities were 0.07-0.12, so the fraud and control companies were not separated. Inferred cause: S6 asked
+  for evidence "in the reports", which concealed fraud rarely leaves, and the model accepted plausible management
+  explanations without corroboration. At the user's request the judgement is changed, and only it:
+    S6  no longer gives supported / not_supported / cannot_tell. It rates how much more or less likely the
+        findings are if the hypothesis is true than if the statements are honest (five levels, from
+        strongly_towards_fraud to strongly_towards_honest), without requiring proof; a management explanation
+        removes a finding only if other figures or disclosures corroborate it (AS 2810.08, AS 2401.13); it lists
+        the corroboration for each explanation relied on.
+    S8  the same corroboration rule; no direct proof required; asked to use the whole range of probabilities.
+  Rerun on the same four cases. These four cases (two of them fraud) have now shaped the design twice, so any
+  result on them is a development result. Reading for this rerun (descriptive): do the probabilities spread out,
+  and does each fraud company get a higher probability than its matched control?
   Whether to run the other 20 pairs is the user's decision after this trial. If it is run, the reading rule of
   pilot.py applies to the 30 pairs (agent_audit vs single_5y main, agent_audit vs agent_5y second).
 """
@@ -66,12 +80,13 @@ from . import build, pilot
 
 pilot.use_full_reports()
 ARM = "agent_audit"
-OUT = f"{pilot.OUT}/{ARM}"
+VERSION = 3          # 1: c004 only. 2: S8 must read the reports. 3: graded judgement (see change notes above)
+OUT = f"{pilot.OUT}/{ARM}" if VERSION < 3 else f"{pilot.OUT}/{ARM}_v{VERSION}"
 SEED = 20261208
 N_PAIRS = 10
 MAX_TESTS = 6
 MAX_FURTHER = 2
-VERSION = 2          # 1: c004 only. 2: S8 must read the reports (see the change note in the docstring)
+ASSESSMENTS = ("strongly_towards_fraud", "towards_fraud", "neutral", "towards_honest", "strongly_towards_honest")
 MUST_READ = {"S8"}   # steps whose answer is rejected if the model made no Grep or Read call
 
 FIELDS = ["revenue", "cost_of_sales", "gross_profit", "sga_expense", "operating_income", "net_income",
@@ -181,10 +196,12 @@ S5_KEYS = {
 S6 = ("Step: test one hypothesis against the reports (AS 2401.52-.67).\n"
       "Hypothesis to test:\n{hypothesis}\n\n{procedure}\n"
       "Look for what the hypothesis says should be seen if it were true and if it were false. Use python3 for any "
-      "arithmetic. Then give your verdict: supported (the reports contain evidence for it), not_supported (the "
-      "evidence points against it, or what should be seen if it were true is absent), or cannot_tell (the reports "
-      "do not allow a test). Ordinary business weakness, losses or risk-factor boilerplate are not evidence of "
-      "fraud by themselves.\n\n")
+      "arithmetic. Fraud is concealed, so public reports rarely contain direct proof of it; do not require proof. "
+      "Judge instead how much more or less likely your findings are if the hypothesis is true than if the "
+      "statements are honest. A management explanation removes a finding only if other figures or disclosures in "
+      "the reports corroborate it (AS 2810.08); an explanation that is merely plausible does not, and you should "
+      "not be satisfied with less than persuasive evidence (AS 2401.13). Risk-factor boilerplate by itself is not "
+      "a finding.\n\n")
 PROCEDURES = {
     "revenue": "Procedure for revenue (AS 2401.54): analyse revenue by segment, product line or quarter where "
                "reported and compare with prior years; compare revenue with receivables, deferred revenue, cash "
@@ -212,7 +229,9 @@ PROCEDURES = {
 S6_KEYS = {
     "id": "the hypothesis id",
     "tests_done": "list of what you checked, each one sentence",
-    "verdict": "supported, not_supported or cannot_tell",
+    "assessment": "one of strongly_towards_fraud, towards_fraud, neutral, towards_honest, strongly_towards_honest",
+    "corroboration": "for each management explanation you relied on: what in the reports corroborates it, or "
+                     "'not corroborated'",
     "evidence": "list of objects with keys file, item, detail (figures or short quotes)",
     "innocent_explanation": "the most plausible explanation that does not involve fraud, or null",
 }
@@ -230,10 +249,13 @@ S7_KEYS = {
 
 S8 = ("Step: overall evaluation (AS 2810.05-.09, .24-.28).\n"
       "Read management's explanations in the reports for the unexpected results listed earlier, and judge whether "
-      "each is specific and consistent with the figures. Consider the innocent explanations too (AS 2401.11): "
-      "business deterioration, losses, an economic shock or risk-factor boilerplate are not evidence of fraud by "
-      "themselves; numbers that move in ways the business explanation does not account for are. Then weigh what "
-      "points towards and what points against fraudulent misstatement of the fiscal-{t} statements. You must "
+      "each is corroborated by other figures or disclosures (AS 2810.08); an explanation that is plausible but not "
+      "corroborated does not remove the finding (AS 2401.13). Consider the innocent explanations too (AS 2401.11), "
+      "and remember that risk-factor boilerplate by itself is not a finding. Fraud is concealed, so do not require "
+      "direct proof: weigh the assessments of the hypotheses and the risk factors, and judge how strongly the "
+      "findings taken together point towards or against fraudulent misstatement of the fiscal-{t} statements. Use "
+      "the whole range of probabilities: findings that point clearly towards fraud deserve a much higher "
+      "probability than findings that are explained and corroborated. You must "
       "search and read the reports with Grep or Read before answering; an answer given without reading them is "
       "rejected.\n\n")
 
@@ -324,8 +346,8 @@ def check(step, js, extra=None):
         if not isinstance(js.get("risk_factors"), list):
             return "risk_factors must be a list"
     elif step == "S6":
-        if js.get("verdict") not in ("supported", "not_supported", "cannot_tell"):
-            return "verdict must be supported, not_supported or cannot_tell"
+        if js.get("assessment") not in ASSESSMENTS:
+            return "assessment must be one of " + ", ".join(ASSESSMENTS)
         if not js.get("tests_done"):
             return "tests_done must not be empty"
     elif step == "S7":

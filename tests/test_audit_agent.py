@@ -30,7 +30,8 @@ class TestAuditAgent(unittest.TestCase):
         self.assertIsNotNone(aa.check("S3", {"years": {"FY2001": {"revenue": 1, "net_income": 1}}}))
         self.assertIsNone(aa.check("S8", {"prob": 0.3}))
         self.assertIsNotNone(aa.check("S8", {"prob": 1.3}))
-        self.assertIsNotNone(aa.check("S6", {"verdict": "maybe", "tests_done": ["a"]}))
+        self.assertIsNotNone(aa.check("S6", {"assessment": "maybe", "tests_done": ["a"]}))
+        self.assertIsNone(aa.check("S6", {"assessment": "neutral", "tests_done": ["a"]}))
         self.assertIsNone(aa.check("S7", {"further_hypotheses": []}))
 
     def test_subset_is_ten_pairs(self):
