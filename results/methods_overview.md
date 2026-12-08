@@ -51,7 +51,7 @@
 | 壓力與誘因 | 債務契約豁免或修改；獎酬綁營收／EPS；當年或隔年籌資 |
 | 估計判斷 | 市值低於帳面但未減損商譽；準備金下降而毛利上升；非 GAAP 調整幅度 |
 
-### 6. 多 agent 證據辯論融合（參考 AuditAgent，arXiv 2510.00156；原列的 FraudDebate-Agent 查無此文）
+### 6. 多 agent 證據辯論融合（參考 FraudDebate-Agent，Yue et al. 2026, *Mathematics* 14, 2695；AuditAgent，arXiv 2510.00156）
 - 數字 agent（1–4 的分數）、文字 agent（5 的事實）、同業 agent，加上辯論仲裁者；每個主張必須引用證據
 - 輸出依 AS 2401 分類的報告（壓力／機會／合理化）
 - 只對排名前段公司執行，控制 LLM 成本

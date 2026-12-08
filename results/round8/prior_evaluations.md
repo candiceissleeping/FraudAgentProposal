@@ -40,11 +40,12 @@ Sugiura, Ishida, Makino, Tazuke, Nakagawa, Nakago & Ha（Sakana AI），arXiv 25
 | **Waffo Dzuyo, Guibon, Cerisara & Belmar-Letelier**, arXiv 2607.19259（FinLLM@IJCAI 2026；2025 年 HAL 版題為 "Read Between the Lines"）**已讀** | 美國，122 個財務指標 + 10-Q MD&A（Qwen3-32B 摘要） | AAER，人工核對 | 511 / 9,648 **公司季度**（321 家舞弊公司，降採樣到約 5%）；2009–2024 | 隨機 5-fold vs **以公司隔離的 5-fold** | 隨機切分：Llama AUC 0.96、F1 0.76（XGBoost 也 0.96）；**公司隔離：Fino1 0.74±0.03、F1 0.18**；RF 0.70；Dechow LR 0.67；零樣本 LLM 0.47–0.52 | 證明隨機切分會洩漏（每家舞弊公司平均出現在 3.35 個 fold）；前視偏誤留待未來研究 |
 | **AuditFraudBench**（Liu 等），arXiv 2606.08345 **已讀** | 美國，原始與重編的 10-K、10-Q、20-F、MD&A、XBRL | AAER | 84 個 AAER 案、295 份申報；任務 1、2 沒有負例 | 無（基準資料集） | 準確率／macro-F1：任務 2 最佳 0.245／0.393；任務 3 最佳 GPT-5.5 0.522／0.484 | 未處理 |
 | **AuditAgent**（Bai 等），ICAIF 2025，arXiv 2510.00156 **已讀** | 中國 A 股年報與半年報 | 證監會處分 | 1,570 個舞弊案，沒有負例（任務是找證據位置） | 未說明 | 問題／證據召回率：AuditAgent + R1 28.91 / 23.29 vs 單一 R1 26.20 / 20.72 | 未處理 |
+| **Yue, Yang & Liu**, FraudDebate-Agent, *Mathematics* 14, 2695（MDPI，2026；doi:10.3390/math14152695）**已讀**（使用者提供 PDF） | 美國，Compustat 28 個科目 + 14 個比率（Bao et al. 資料）+ 10-K MD&A | AAER | 108,930 公司年度、894 舞弊（有 MD&A 的子集）；1991–2008 | 依時間：訓練 1991–1999、驗證 2000–2002、測試 2003–2008 | AUC 0.806±0.007 vs RUSBoost 0.725、XGBoost 0.738、零樣本 GPT-4 0.681；NDCG@1% 0.047 | 未處理：提示詞含 `[CIK-FY]`，MD&A 未遮蔽，LLM 為 Llama-3-70B 與 gpt-4-turbo-2024-04-09（測試期在訓練資料內） |
 | **Chen & Zhang**, "Lie to me", arXiv 2609.13893 **已讀** | 美國，法說會 Q&A 音訊 + 文字 | 24 個月內延遲申報（NT 10-K／10-Q）；4.02 重編（66 件）為次要標籤 | 1,039 場（212 正例），548 家 | 依公司分組的 5-fold | AUROC：融合約 0.89；LLM 文字評分只有 0.55；法說會長度 0.71 | 未討論記憶 |
 | Nie 等 (2025), *J. Data & Information Science* 10(4) **摘要** | 中國年報 | 未查證 | 5,304 家，2015–2020 | 未查證 | LLM 摘要與 embedding + GBDT，AUC > 0.85 | 未查證 |
 | Kirkos, Boskou 等 (2024), SSRN 4842962 **摘要** | 年報（致股東信、風險段落） | 未查證 | 未查證 | 未查證 | ChatGPT-4 純提示，約 67%（二手引用） | 未查證 |
 
-找不到：**FraudDebate-Agent**（沒有這篇；最接近的是 FinDebate，arXiv 2509.17395，做財務分析，不是舞弊）。`methods_overview.md` 中的引用需要修正。
+更正：先前記為「查無此文」的 **FraudDebate-Agent** 確有其文，是 MDPI 期刊論文，不在 arXiv，所以網頁查證沒找到。疑點：內文說有 MD&A 的驗證集為 21,450 筆、168 件舞弊，大於表 1 的完整驗證集 18,900 筆、121 件；資料可用性聲明沒有附程式碼連結。
 
 ## 3. 經典非 LLM 研究（多數為**摘要**或二手來源）
 
@@ -79,4 +80,4 @@ Sugiura, Ishida, Makino, Tazuke, Nakagawa, Nakago & Ha（Sakana AI），arXiv 25
 
 1. **LLM 目前沒有明顯勝過數字模型**：EDINET-Bench 中最佳 LLM 0.73 < 隨機森林 0.75；Waffo Dzuyo et al. 在公司隔離下零樣本 LLM 只有 0.47–0.52；Efe et al. 的 LLM 0.665 與只給名稱 0.651 幾乎一樣。
 2. **評估設計決定結果**：同一個模型，隨機切分 0.96、公司隔離 0.74（Waffo Dzuyo et al.）；Bao et al. 修正連續舞弊後，AUC 從約 0.80 降到約 0.72。
-3. **agent 研究都沒有做二元偵測**：AuditAgent、AuditFraudBench 做的是找證據、分類手法，沒有負例，也沒處理記憶污染。「同一個模型下，agent 架構勝過單一 LLM，並證明不是靠記憶」目前是空缺，正是第八輪要填的地方。
+3. **agent 研究多半沒有處理記憶污染**：AuditAgent、AuditFraudBench 做的是找證據、分類手法，沒有負例。FraudDebate-Agent 有做二元偵測（AUC 0.806），但提示詞直接給 CIK 與年度、MD&A 未遮蔽，也沒有辨識探針或只給名稱的對照。「同一個模型下，agent 架構勝過單一 LLM，並證明不是靠記憶」目前仍是空缺，正是第八輪要填的地方。
