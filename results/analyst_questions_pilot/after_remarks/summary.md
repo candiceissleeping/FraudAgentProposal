@@ -13,6 +13,9 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L4 same inputs, four steps | 54.1% | 55/101 = 54.5% | 44.7% | 34.6% | 38.5% |
 | AG simple agent searching a local library | 56.0% | 57/101 = 56.4% | 48.8% | 37.4% | 40.7% |
 | AG2 agent required to research other companies | 54.6% | 54/101 = 53.5% | 47.5% | 37.0% | 38.5% |
+| L1S prepared remarks + consensus surprise note | 54.0% | 55/101 = 54.5% | 46.5% | 32.7% | 40.0% |
+| L1R prepared remarks only, second run | 52.5% | 54/101 = 53.5% | 48.6% | 33.1% | 38.5% |
+| L1J first-run L1 predictions, judged a second time | 63.6% | 63/101 = 62.4% | 53.6% | 35.9% | 41.5% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -25,6 +28,9 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | AG minus L4 | +2.0% | -3.8% to +7.4% | 3 / 5 / 1 |
 | AG2 minus L1 | -9.0% | -15.5% to -3.1% | 0 / 4 / 5 |
 | AG2 minus AG | -1.5% | -11.9% to +9.9% | 3 / 1 / 5 |
+| L1S minus L1 | -9.5% | -19.0% to -0.1% | 2 / 1 / 6 |
+| L1R minus L1 | -11.1% | -20.0% to -2.1% | 1 / 1 / 7 |
+| L1S minus L1R | +1.5% | -5.0% to +7.6% | 3 / 4 / 2 |
 
 ## Topic match or better
 
@@ -36,6 +42,9 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L4 same inputs, four steps | 92.5% | 94/101 = 93.1% | 80.7% | 62.6% | 65.2% |
 | AG simple agent searching a local library | 89.8% | 91/101 = 90.1% | 81.5% | 63.2% | 65.2% |
 | AG2 agent required to research other companies | 90.9% | 92/101 = 91.1% | 79.0% | 58.0% | 64.4% |
+| L1S prepared remarks + consensus surprise note | 96.4% | 98/101 = 97.0% | 86.3% | 67.1% | 67.4% |
+| L1R prepared remarks only, second run | 93.3% | 95/101 = 94.1% | 84.9% | 60.1% | 69.6% |
+| L1J first-run L1 predictions, judged a second time | 93.5% | 95/101 = 94.1% | 86.2% | 65.4% | 69.6% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -48,10 +57,13 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | AG minus L4 | -2.7% | -5.3% to +0.0% | 0 / 6 / 3 |
 | AG2 minus L1 | -3.5% | -7.1% to -0.9% | 0 / 6 / 3 |
 | AG2 minus AG | +1.1% | -5.0% to +7.4% | 2 / 5 / 2 |
+| L1S minus L1 | +2.0% | +0.0% to +4.8% | 2 / 7 / 0 |
+| L1R minus L1 | -1.1% | -5.1% to +2.8% | 2 / 4 / 3 |
+| L1S minus L1R | +3.1% | -0.8% to +6.8% | 4 / 4 / 1 |
 
 ## Run
 
-Model calls: 135. Reported cost: $51. Input tokens: 2,233,164. Models: ['claude-fable-5-2'].
+Model calls: 180. Reported cost: $55. Input tokens: 2,486,590. Models: ['claude-fable-5-2'].
 
 Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 
@@ -67,3 +79,6 @@ Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 | L4 same inputs, four steps | 7 | 5 | 4 | 7 | 2 | 6 | 8 | 9 | 7 | 55 |
 | AG simple agent searching a local library | 7 | 6 | 4 | 9 | 2 | 7 | 8 | 9 | 5 | 57 |
 | AG2 agent required to research other companies | 6 | 6 | 6 | 6 | 4 | 5 | 7 | 8 | 6 | 54 |
+| L1S prepared remarks + consensus surprise note | 5 | 7 | 5 | 5 | 2 | 7 | 9 | 10 | 5 | 55 |
+| L1R prepared remarks only, second run | 4 | 5 | 5 | 6 | 2 | 6 | 9 | 10 | 7 | 54 |
+| L1J first-run L1 predictions, judged a second time | 7 | 6 | 6 | 8 | 4 | 7 | 10 | 8 | 7 | 63 |

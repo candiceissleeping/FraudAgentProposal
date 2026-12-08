@@ -16,9 +16,13 @@ LABELS = {"A": "A repeat previous quarters", "B": "B model, press release only",
           "L1": "L1 prepared remarks only", "L2": "L2 + press release",
           "L3": "L3 + previous Q&A, one prompt", "L4": "L4 same inputs, four steps",
           "AG": "AG simple agent searching a local library",
-          "AG2": "AG2 agent required to research other companies"}
+          "AG2": "AG2 agent required to research other companies",
+          "L1S": "L1S prepared remarks + consensus surprise note",
+          "L1R": "L1R prepared remarks only, second run",
+          "L1J": "L1J first-run L1 predictions, judged a second time"}
 PAIRS = {"A": (("D", "C"), ("C", "B"), ("D", "B"), ("B", "A"), ("D", "A")),
-         "L1": (("L4", "L3"), ("L3", "L2"), ("L2", "L1"), ("L4", "L1"), ("AG", "L1"), ("AG", "L3"), ("AG", "L4"), ("AG2", "L1"), ("AG2", "AG"))}
+         "L1": (("L4", "L3"), ("L3", "L2"), ("L2", "L1"), ("L4", "L1"), ("AG", "L1"), ("AG", "L3"), ("AG", "L4"), ("AG2", "L1"), ("AG2", "AG"),
+                ("L1S", "L1"), ("L1R", "L1"), ("L1S", "L1R"))}
 
 
 def per_call(r, m, k=15, level=2):
