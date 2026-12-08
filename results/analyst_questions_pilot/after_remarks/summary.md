@@ -16,6 +16,9 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L1S prepared remarks + consensus surprise note | 54.0% | 55/101 = 54.5% | 46.5% | 32.7% | 40.0% |
 | L1R prepared remarks only, second run | 52.5% | 54/101 = 53.5% | 48.6% | 33.1% | 38.5% |
 | L1J first-run L1 predictions, judged a second time | 63.6% | 63/101 = 62.4% | 53.6% | 35.9% | 41.5% |
+| L1R3 prepared remarks only, repeat run | 53.1% | 55/101 = 54.5% | 44.7% | 32.9% | 38.5% |
+| L1R4 prepared remarks only, repeat run | 61.5% | 61/101 = 60.4% | 54.0% | 37.5% | 44.4% |
+| L1R5 prepared remarks only, repeat run | 59.8% | 60/101 = 59.4% | 54.3% | 33.7% | 39.3% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -45,6 +48,9 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 | L1S prepared remarks + consensus surprise note | 96.4% | 98/101 = 97.0% | 86.3% | 67.1% | 67.4% |
 | L1R prepared remarks only, second run | 93.3% | 95/101 = 94.1% | 84.9% | 60.1% | 69.6% |
 | L1J first-run L1 predictions, judged a second time | 93.5% | 95/101 = 94.1% | 86.2% | 65.4% | 69.6% |
+| L1R3 prepared remarks only, repeat run | 91.6% | 93/101 = 92.1% | 85.4% | 67.2% | 65.9% |
+| L1R4 prepared remarks only, repeat run | 96.6% | 98/101 = 97.0% | 85.2% | 65.6% | 68.1% |
+| L1R5 prepared remarks only, repeat run | 96.2% | 98/101 = 97.0% | 88.0% | 64.2% | 63.7% |
 
 | Comparison (recall@15) | Mean difference | 95% bootstrap interval | Calls won / tied / lost |
 |---|---|---|---|
@@ -63,7 +69,7 @@ Calls: 9. Actual first questions: 101. Each method predicts up to 15 questions.
 
 ## Run
 
-Model calls: 180. Reported cost: $55. Input tokens: 2,486,590. Models: ['claude-fable-5-2'].
+Model calls: 234. Reported cost: $61. Input tokens: 2,805,454. Models: ['claude-fable-5-2'].
 
 Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 
@@ -82,3 +88,6 @@ Mean prompt length in words: L1 3,008; L2 9,400; L3 31,662.
 | L1S prepared remarks + consensus surprise note | 5 | 7 | 5 | 5 | 2 | 7 | 9 | 10 | 5 | 55 |
 | L1R prepared remarks only, second run | 4 | 5 | 5 | 6 | 2 | 6 | 9 | 10 | 7 | 54 |
 | L1J first-run L1 predictions, judged a second time | 7 | 6 | 6 | 8 | 4 | 7 | 10 | 8 | 7 | 63 |
+| L1R3 prepared remarks only, repeat run | 6 | 8 | 5 | 8 | 1 | 6 | 8 | 8 | 5 | 55 |
+| L1R4 prepared remarks only, repeat run | 7 | 6 | 5 | 9 | 4 | 6 | 9 | 8 | 7 | 61 |
+| L1R5 prepared remarks only, repeat run | 8 | 8 | 5 | 6 | 3 | 5 | 8 | 9 | 8 | 60 |

@@ -2,8 +2,9 @@
 
 L1S   prepared remarks + a three-line note on how the results compare with the analyst consensus (IBES)
 L1R   prepared remarks only, generated a second time, to show how much a method varies between two runs
+      (L1R3, L1R4, ... are further repeats of the same prompt)
 
-Usage: python run_surprise.py <data_dir> <run_dir> <SYMBOL,SYMBOL,...> [workers]
+Usage: python run_surprise.py <data_dir> <run_dir> <SYMBOL,SYMBOL,...> [workers] [conditions=L1S,L1R]
 Needs <data_dir>/ibes/<SYMBOL>.txt from ibes_surprise.py. Results are added to <run_dir>/<SYMBOL>/result.json.
 """
 import concurrent.futures as cf
@@ -16,13 +17,13 @@ import run_layers as rl  # noqa: E402
 import run_pilot as rp  # noqa: E402
 
 
-def run_target(t, call, note, run_dir):
+def run_target(t, call, note, run_dir, conditions):
     d = os.path.join(run_dir, t["symbol"])
     res = json.load(open(os.path.join(d, "result.json")))
     head = f"Company: {t['company']} ({t['symbol']})\nCall: {rp.label(call)}\n"
     remarks = f"=== TODAY'S PREPARED REMARKS ===\n{call['prepared']}\n"
     consensus = f"=== RESULTS VERSUS ANALYST CONSENSUS (known before the call) ===\n{note}\n"
-    prompts = {"L1S": head + remarks + consensus, "L1R": head + remarks}
+    prompts = {m: head + remarks + (consensus if m == "L1S" else "") for m in conditions}
     actual_txt = "".join(f"[{i + 1}] {a['first_question']}\n\n" for i, a in enumerate(res["actual"]))
     for m, user in prompts.items():
         p = rp.as_list(rp.call_model(rl.SYS_GEN, user, os.path.join(d, f"gen_{m}.json")))
@@ -34,7 +35,7 @@ def run_target(t, call, note, run_dir):
     return t["symbol"]
 
 
-def main(data_dir, run_dir, symbols, workers="3"):
+def main(data_dir, run_dir, symbols, workers="3", conditions="L1S,L1R"):
     rp.EMPTY_CWD = os.path.join(run_dir, "_cwd")
     os.makedirs(rp.EMPTY_CWD, exist_ok=True)
     targets = [t for t in json.load(open(os.path.join(data_dir, "targets.json")))["targets"]
@@ -47,7 +48,8 @@ def main(data_dir, run_dir, symbols, workers="3"):
             calls[c["symbol"]] = c
     with cf.ThreadPoolExecutor(int(workers)) as ex:
         futs = {ex.submit(run_target, t, calls[t["symbol"]],
-                          open(os.path.join(data_dir, "ibes", t["symbol"] + ".txt")).read(), run_dir): t["symbol"]
+                          open(os.path.join(data_dir, "ibes", t["symbol"] + ".txt")).read(), run_dir,
+                          conditions.split(",")): t["symbol"]
                 for t in targets}
         for f in cf.as_completed(futs):
             try:

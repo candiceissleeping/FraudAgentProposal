@@ -46,7 +46,7 @@ def main(run_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(run_dir, "*", "result.json")))]
     n_q = sum(len(r["actual"]) for r in runs)
-    METHODS = {m: LABELS[m] for m in runs[0]["predictions"] if all(m in r["predictions"] for r in runs)}
+    METHODS = {m: LABELS.get(m, f"{m} prepared remarks only, repeat run") for m in runs[0]["predictions"] if all(m in r["predictions"] for r in runs)}
     first = next(iter(METHODS))
     L = [f"# Pilot results\n\nCalls: {len(runs)}. Actual first questions: {n_q}. Each method predicts up to 15 questions.\n"]
     rows = []
