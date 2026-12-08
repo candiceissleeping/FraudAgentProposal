@@ -1,0 +1,90 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.224154,
+   "duration_ms": 28756,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 113824,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Several earlier findings were corrected by the tests. (1) The 'Schedule II does not tie / no 2001 row' finding was wrong: the roll-forward ties to the balance sheet ($270k, $407k, $825k) and only the year labels are shifted by one year. This removes a supposed control failure and undermines the earlier claim that the allowance 'did not tie'. (2) The earlier view that reserves were held down is contradicted: the provision tripled to $1.16m, write-offs were $740k, and the allowance is 12.6% of gross AR, above the 5-10% expected. (3) The channel-stuffing story for USMD in Q4 is contradicted: USMD sales fell to $685k (13% of Q4) from $1,465k in Q3, and total Q4 revenue growth came from other customers. (4) The hypothesis that the cash flow statement hides reclassifications is not supported: the statement foots and AR, AP and accruals tie to the balance sheet. (5) The gross margin jump looks mostly mechanical (end of mobile procedures, fewer placements, lower depreciation, no cost build-up in inventory or placed systems), and the margin built steadily from 57% to 69% across Q1-Q3 rather than jumping in Q4. (6) The 'no Q4 spike' reading of revenue is consistent with the tests, but it also means the earlier expectation of Q4 period-end pressure is not borne out by the USMD data.",
+  "unresolved": [
+   "Whether USMD and other distributor sales ($4.1m, 26%) were true sell-through. No contract terms (return rights, payment terms, minimum purchases, pricing) are in the filings, and there is no subsequent-collection data.",
+   "Whether the $2.84m of stock given for about 5% of U.S. Therapies was consideration to a customer that should have reduced revenue (EITF 01-9), or was above fair value. There is no independent valuation, and Note 14 does not treat it as a related party.",
+   "Why DSO rose to 133 days and AR exceeded a full quarter's revenue in every quarter since Q4 2000. The slow collection is broad across customers (about 1.07x for non-USMD), and only management's 'increased sales' explanation exists.",
+   "The Q4 2001 fall in SG&A (-10% sequentially) while revenue rose 24% and the sales force grew, and the Q4 net loss of only $259k. No independent explanation exists.",
+   "The Q4 fall in accrued compensation (-$756k), other accrued liabilities (-$220k) and AP (-$478k). Under-accrual of bonuses and commissions cannot be distinguished from payment timing.",
+   "The 2001 CFO shortfall of $5.4m against the net loss, and management's target of positive operating cash flow in 2002 from a -$11m base.",
+   "Unquantified warranty, return and inventory reserves (the allowance combines doubtful accounts and sales returns), with admitted 'limited experience in assessing obsolescence' and inventory days of 163.",
+   "An unreconciled inventory residual of about $0.44m between the balance sheet and the cash flow, which appears to offset the movement in investments and other assets.",
+   "The 2001 revenue category re-labelling (disposables, procedures and other equipment from $0.84m to $6.8m), which cannot be reconciled to earlier categories, and the absence of any revenue deferral for the exclusive distribution rights.",
+   "Unimpaired MRM/Emergent (below cost) and the carrying value of Sanarus and the U.S. Therapies stake, all resting on management's 'monitor' language.",
+   "Governance: a thin audit committee (2 meetings, members with consulting and ownership ties), audit fees of $39.8k, a first-year CFO after a settlement departure, and officer loans (the Mikus note amounts are not in Note 14).",
+   "Everything after 29 Mar 2002 (collections, returns, impairments, restatement, SEC action) is outside the filings, so the 'if false' tests for H1-H3 could not be run."
+  ],
+  "strengthened": [
+   "The USMD equity-for-distribution structure and its omission from related-party treatment and EITF 01-9 discussion. The investment equals about 69% of the year's USMD sales, which makes any unrecorded price concession potentially material.",
+   "Receivable quality: USMD's $905k balance exceeds its Q4 purchases, so Q3 or earlier invoices were still open, and slow collection is across other customers too.",
+   "The Q4 cost and accrual pattern (SG&A down 10%, accruals and AP down about $1.45m together) is a new, unexplained signal pointing to possible expense or accrual understatement, which would explain the Q4 loss of only $0.26m.",
+   "Weak oversight and control culture: Schedule II mislabelling, 22%/23% R&D inconsistency, undisclosed amounts for CEO notes, officer loans and forgiveness, and the thin audit committee.",
+   "USMD's lumpy purchases (35% of Q3, 13% of Q4) are consistent with initial stocking after the 30 June exclusivity grant. That sits with the channel-loading theory at the distributor level, even though Q4 stuffing is not shown.",
+   "The inventory-to-other-assets residual of about $0.44m is a small new unreconciled item in the cash flow."
+  ],
+  "weakened": [
+   {
+    "concern": "Schedule II does not tie and the allowance was under-reserved",
+    "evidence": "Schedule II roll-forward ($406,639 + $1,157,898 - $739,537 = $825,000) ties to the balance sheet; only the year labels are shifted. Provision $1.16m (3x 2000), write-offs $740k, allowance 12.6% of gross AR."
+   },
+   {
+    "concern": "Q4 channel stuffing to USMD to support the Nov 2001 offering",
+    "evidence": "The 10-Q and 10-K figures reconcile (645+1,310+1,465+685 = 4,105), and USMD Q4 sales fell to $685k, 13% of Q4 revenue, from $1,465k in Q3."
+   },
+   {
+    "concern": "Cash flow statement reclassification hiding the CFO gap (H6)",
+    "evidence": "The cash flow statement foots (-5,923 + 765 - 6,160 = -11,319) and AR (-$3,620k), AP and accruals tie to the balance sheet. Investing shows only $50k of investments, and the Sanarus loan was lent and repaid in the year. Non-cash items are small and disclosed and tie to the equity roll-forward."
+   },
+   {
+    "concern": "Gross margin jump from cost capitalisation (H4)",
+    "evidence": "Placed-systems gross cost fell ($1,272k to $1,232k); inventory days fell from 187 to 163; finished goods fell; depreciation fell ($575k to $428k); mobile procedures (42% margin) disappeared. Quarterly gross margin rose gradually from 57% to 69% in Q3, with Q4 at 67.6%."
+   },
+   {
+    "concern": "Hidden or omitted related-party terms and a changed Q4 after the audit (H5, partly)",
+    "evidence": "The USMD / U.S. Therapies link, loans and Sanarus warrant are disclosed in the 10-K, the 2001 proxy and exhibits 10.1-10.4. The dual-dated audit report is explained by the Timm Medical subsequent event (note 15). No restatement, SEC letter, auditor change or insider open-market trade appears through 29 Mar 2002, which is weak evidence only."
+   },
+   {
+    "concern": "Capitalisation of operating cost into PP&E in Q4",
+    "evidence": "The Q4 capex step-up ($0.79m) went to equipment and furniture per the PP&E note, which fits the headcount and HQ lease, and net PP&E is only $1.8m."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "expenses",
+    "account": "Q4 2001 accrued compensation, commissions, bonuses and other accrued liabilities (SG&A cut-off)",
+    "how": "Period-end accruals for sales commissions, bonuses, clinical, legal and other costs were under-booked or released in Q4 2001 to reach a near-breakeven Q4 loss ($259k) and show a smooth loss-narrowing trend before the Nov-Dec offering and the Timm deal. The evidence is Q4 SG&A down 10% on 24% higher revenue and a rising 80-person sales force, annual accrued compensation falling $312k despite more staff, and Q4 declines of $756k in accrued compensation, $220k in other accruals and $478k in AP. The bad-debt provision of $1.16m sits inside SG&A, which makes the Q4 fall harder to explain.",
+    "concealment": "Operating expenses are shown as aggregated SG&A with no breakdown of commissions, bonuses or accruals. No quarterly detail is disclosed, the 10-Q for Q4 does not exist, and MD&A gives no reason for the Q4 decline. A first-year CFO and a thin finance team can plausibly be blamed for errors.",
+    "if_true": "Q1 2002 SG&A and accrued compensation jump back sharply, with catch-up bonus or commission expense. Unrecorded liabilities or late invoices for Q4 services appear in 2002. Commission plans, payroll registers and bonus approvals show amounts earned for 2001 but not accrued. Cut-off testing of January 2002 payments finds 2001 expenses. A restated or corrected Q4.",
+    "if_false": "Payroll and commission records show Q4 bonus payouts (cash paid for amounts accrued earlier) and lower legal spend after the CMS and Galil matters. January 2002 disbursements show no unrecorded 2001 liabilities. Q1 2002 SG&A and accruals normalise without a catch-up. Independent sources: payroll registers, commission plans, 2002 10-Qs, legal bills."
+   },
+   {
+    "id": "F2",
+    "area": "revenue",
+    "account": "Non-USMD system and disposable sales in Q4 2001 (about $4.5m) and the 2001 revenue category re-labelling",
+    "how": "Because USMD fell in Q4, the Q4 growth of 24% came from other customers (physician groups, hospitals and international distributors), while their AR/Q4-sales ratio was about 1.07 and AR rose by $1,251k, the largest increase of any quarter. Sales may have been shipped to physician groups and international distributors on informal extended terms, right-to-return or evaluation arrangements, or recorded before acceptance, and probes or 'other equipment' (which jumped from $0.84m to $6.8m) may include bill-and-hold, consignment-style or placement-type shipments reported as sales. The re-labelling hides the shift from per-use placements to outright sales and from mobile procedures to equipment.",
+    "concealment": "The policy says only 'acceptance is assured and collectibility is probable'. Return reserves are combined with the credit allowance. Customer concentration is disclosed only for USMD, so the rest of the Q4 shipments cannot be traced. The category changes in 2001 break comparability.",
+    "if_true": "Returns, credits, or conversions back to placements in 2002. DSO stays above 120 days or rises. Large write-offs of Q4 receivables. Customer confirmations or acceptance documents that do not match shipments. Unusual shipping patterns in the last two weeks of December. A later restatement or SEC action tied to revenue recognition at shipment.",
+    "if_false": "Q4 shipments are supported by signed acceptance and normal terms, and the December receivables are collected within 60-90 days in Q1 2002. Probe volumes follow the installed base and procedure counts. Returns remain minimal. The category change reconciles to a bridge from the prior-year captions. Independent sources: 2002 10-Qs, customer confirmations, shipping records, procedure volume data."
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.069276,
+   "duration_ms": 19349,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 24976,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue (continuing operations, restated for Medical as discontinued)",
+    "expected": "Receivables should grow roughly in line with sales: FY1999 to FY2000 growth of about 20% in a boom, then FY2001 sales up 24% with receivables up about the same or somewhat more. DSO should stay stable at about 60 to 75 days, a little higher in FY2001 because of slower customer payments in the downturn and the 55% international mix. Receivables should not grow clearly faster than sales in a year when Q4 orders were being cancelled and delayed.",
+    "reason": "Sales are made to commercial and scientific customers on ordinary credit terms. International sales carry longer collection periods. The company says it ships heavily in the last month of each quarter, which pushes receivables up at year end. A rise in DSO of more than a few days, particularly in the Lambda Physik segment, would not fit a slowing market and would point to aggressive timing or collection problems."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "In FY1997 to FY2000 operating cash flow should be near or somewhat below income from continuing operations, because working capital (receivables and inventory) expands in the growth years. It should be positive and offset by depreciation and amortization of roughly 5 to 6% of sales. In FY2000 net income includes a non-cash $55.1M Lambda IPO gain, and in FY2001 it includes a $116.6M pre-tax gain on the Medical sale. Operating cash flow should therefore be far below reported net income in both years (FY2001 net income was $100.75M). Operating cash flow before those gains should be roughly $30M to $70M.",
+    "reason": "The gains are non-cash or belong to investing activity and are removed in the reconciliation. Inventory rose 27% and receivables 24% in FY2001, which absorb cash. Depreciation, amortization and the non-cash charges (inventory write-down, IPR&D, stock compensation) offset part of that. A large gap between operating cash flow and income from continuing operations that cannot be explained by these items would be a warning sign."
+   },
+   {
+    "relationship": "Inventory vs. cost of sales and backlog",
+    "expected": "Inventory should rise with sales through FY2000. In FY2001 it should rise faster than cost of sales (turnover slowing, days on hand up), as the 27% rise to $108.0M against a falling backlog ($134.8M against $162.9M) suggests. The inventory reserve should rise in step, with a visible provision of $13.9M at Lambda Physik.",
+    "reason": "The company makes many components in-house and keeps stock because of sole-source supply and long lead times. The lithography and semiconductor slowdown caused cancellations and postponed deliveries, which leaves excess finished goods and open purchase commitments. If inventory grew without a matching reserve, it would suggest that cost of sales or gross margin was overstated."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin on continuing operations should be about 44 to 46% in the boom years (FY2000 about 45.9%) and fall in FY2001 to about 42% (41.8% reported, about 44.7% before unusual charges). Margin should be lower for Lambda Physik than for Electro-Optics. Margin should not rise in FY2001.",
+    "reason": "The company expects average selling prices to fall and it faces competitive pressure. Underused factories in the slowdown, higher warranty cost on complex systems and the inventory charge push margin down. Rising margin in a falling market would call for explanation."
+   },
+   {
+    "relationship": "Operating margin and operating expenses",
+    "expected": "Operating expenses should be about 34 to 35% of sales, with R&D at 10 to 11%. Operating margin should be positive but modest, about 7 to 10% before unusual items. It should improve in FY1999 to FY2000, and in FY2001 it should be squeezed by the inventory charge, IPR&D, goodwill amortization from acquisitions and the stock-compensation charge. Income from continuing operations of $27.5M in FY2001 should be well below the $61.2M in FY2000, which included the Lambda gain.",
+    "reason": "Research spending is a fixed commitment in a technology business, so costs do not fall as fast as sales in a slowdown. Operating results should show weakness, not a smooth rise. Reported profit growth that outpaces cash flow, or pro forma EPS rising while GAAP earnings fall, would deserve attention."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts and returns vs. receivables",
+    "expected": "The allowance (about $4.8M at FY2001, so about 5 to 6% of gross receivables) should be steady or higher as a share of receivables in FY2001. Write-offs should rise a little with the downturn and the slower payments.",
+    "reason": "Customers include small semiconductor-equipment, telecom component and printing firms hit by the downturn, and international sales bring higher returns and allowances. A falling allowance ratio while receivables age and the economy weakens would indicate that earnings were being supported by reserve releases."
+   },
+   {
+    "relationship": "Deferred revenue and installation/service obligations (SAB 101)",
+    "expected": "Deferred revenue should be small (a few million dollars, under 2% of sales) and should rise in FY2001 after adoption of SAB 101, because installation revenue is now deferred until installation is complete. The cumulative-effect charge should be small ($112K), consistent with immaterial effect.",
+    "reason": "Most sales are of shipped lasers and optics, not of long-term contracts. Service contracts are recognized ratably and installation is a small part of the price. Deferred revenue that was large or rising sharply would suggest a different business model, and none at all after SAB 101 would suggest that the policy was not applied."
+   },
+   {
+    "relationship": "Warranty reserve vs. sales",
+    "expected": "The warranty reserve ($11.5M at FY2001) should be about 2 to 3% of sales and should move with sales and system complexity. Provisions of $14.9M in FY2001 are about 3% of sales and should be roughly matched by claims paid.",
+    "reason": "Warranty cost is provided at the time of sale for complex laser systems. A reserve that falls relative to sales while the number of shipped systems grows would raise the possibility of understated expense."
+   },
+   {
+    "relationship": "Goodwill, acquisitions, and gains on subsidiary stock and segment sale",
+    "expected": "Goodwill and intangibles should rise by about the amount paid above net assets in FY1999 (Star Medical) and FY2001 (DEOS, MicroLas, Crystal Associates), with the total of $54.0M of purchases largely visible as an increase in goodwill of about 140%. Amortization should rise accordingly, by about $4M a year. Total assets should rise sharply in FY2000 (about $352M to $591M) and FY2001 (to $874.5M) as the equity offering, the Lambda IPO and the Medical sale bring in cash and Lumenis stock. The Lumenis shares should be carried at about $109.1M, below the $124.4M at closing.",
+    "reason": "Acquisitions and the capital raised in FY2000 and FY2001 explain the balance sheet growth. Lumenis stock is exposed to market price changes and is unhedged and restricted, so a decline in value from closing to year end is expected. The recognized gains are non-operating and should not be confused with underlying performance. A balance sheet that grew faster than these events explain would need a further explanation."
+   }
+  ]
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1627466,
+   "duration_ms": 39826,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "U\\.S\\. Medical Devices|upon shipment|positive cash flow|acceptance is assured",
+     "/tmp/audit_v4_jail_9vsj_9gl/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "forgiv|Settlement Agreement",
+     "/tmp/audit_v4_jail_9vsj_9gl/external/events.md"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60453,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Heavy dependence on one distributor (USMD) that also has an equity link to Endocare. The company's growth story rests on it.",
+    "file": "FY2001.txt",
+    "quote": "Net sales to U.S. Medical Devices, Ltd. constituted 26% of our ... loss of U.S. Medical Devices as a distributor would have a material adverse effect"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Need for financing. The company was loss-making and cash-burning and raised $78m at $17 in Nov-Dec 2001. It also needed stock for the Timm acquisition (Feb 2002). Revenue momentum supported the share price.",
+    "file": "FY2001.txt",
+    "quote": "public offering of 4.6m shares at $17.00 ($78.2m gross); Timm Medical acquisition signed 21 Feb 2002 for about $11m cash plus 1,620,530 shares (notes' summary of the 10-K)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings improvement without cash flow. The net loss narrowed from $12.4m to $5.9m while operating cash flow stayed at -$11.3m (-$10.7m in 2000). Accruals/assets turned positive (+0.055). Q4 net loss was only $0.26m against Q4 CFO of -$2.4m.",
+    "file": "FY2001.txt",
+    "quote": "Cash used in operations $(11,319)k vs net loss $(5,923)k (cash flow statement)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Aggressive forward-looking target: positive operating cash flow in 2002, from a -$11m base with rising DSO.",
+    "file": "FY2001.txt",
+    "quote": "expects 'positive cash flows from operations in the year 2002'"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Compensation tied to net sales and milestones, with large option holdings. The CEO had about 646k exercisable options, and options accelerate on a change of control.",
+    "file": "external/proxy/2001-04-20.txt",
+    "quote": "bonus tied to 'net sales and progress in the achievement of development milestones'"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Revenue is recognised at shipment to distributors, with judgement ('acceptance is assured and collectibility is probable'). No disclosed distributor return, payment-term or sell-through terms. AR is up 171% against revenue up 136%, and DSO is 133 days.",
+    "file": "FY2001.txt",
+    "quote": "to distributors, upon shipment for sales of system units and disposable cryoprobes, provided acceptance is assured and collectibility is probable"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Related-party-like transaction. Endocare paid for about 5% of U.S. Therapies (the parent of USMD) with $2.84m of its own stock on 30 June 2001. At the same time USMD received exclusive rights in 16 states. The deal is circular: the company funds the customer's parent with stock, and the customer buys product.",
+    "file": "FY2001.txt",
+    "quote": "U.S. Medical Devices Ltd., a subsidiary of U.S. Therapies, under which U.S. Medical Devices received exclusive sales rights to ..."
+   },
+   {
+    "group": "opportunity",
+    "factor": "Estimates with little history. The allowance for doubtful accounts ($825k) lags AR growth. Schedule II does not tie to the balance sheet (it shows $825k at end-2000 against $407k on the balance sheet). Inventory reserve and warranty rest on 'limited experience'. The MRM/Emergent investment is below cost with no impairment.",
+    "file": "FY2001.txt",
+    "quote": "Schedule II valuation and qualifying accounts (balance of $825,000 shown for 2000; no 2001 row)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak oversight and finance capacity. The audit committee met twice in 2000 and the compensation committee once. Members have consulting, former-owner or investee ties. The CEO sits on investee boards. FY2000 audit fees were only $39,800.",
+    "file": "external/proxy/2001-04-20.txt",
+    "quote": "Audit fees $39,800; other fees $11,950; Compensation Committee Bernardoni/Byrnes/Gerson"
+   },
+   {
+    "group": "opportunity",
+    "factor": "CFO turnover. CFO Hughes left under a settlement agreement in June 2001, and a new COO/CFO started 11 June 2001. This was mid-year, as revenue accelerated and the USMD deal was signed.",
+    "file": "external/events.md",
+    "quote": "'Change in Employment Status and Settlement Agreement and Release' effective 25 June 2001 (Hughes); Cracchiolo hired 11 June 2001"
+   },
+   {
+    "group": "opportunity",
+    "factor": "The 2001 revenue categories were re-labelled, which weakens comparability. Disposables, procedures and other equipment went from $841k to $6,773k. The audit report was dual-dated 25 Mar 2002, four days before filing.",
+    "file": "FY2001.txt",
+    "quote": "Disposable cryoprobes, procedures and other equipment $6,773k; Cryocare Surgical System sales $8,948k"
+   },
+   {
+    "group": "attitude",
+    "factor": "Lax control culture around insiders. Officer notes were forgiven as bonuses in 2000, and new officer loans were made in 2001, including loans to the CEO at 12%.",
+    "file": "external/proxy/2001-04-20.txt",
+    "quote": "portion of bonus paid by forgiveness of stock-purchase note (CEO: $31,066 of $85,066 bonus)"
+   },
+   {
+    "group": "attitude",
+    "factor": "History of late or amended filings. These were three 10-K/As for FY1996, a 10-Q/A for Q3 1996, a 10-Q/A for Q3 1999 and NT 10-Qs in 1997 and Aug 2001. The 2001 one was blamed on EDGAR software. There were also late Section 16 filings.",
+    "file": "external/nt/2001-08-15_NT_10-Q.txt",
+    "quote": "late because of 'technical difficulties' using updated EDGAR software"
+   },
+   {
+    "group": "attitude",
+    "factor": "Promotional posture. The growth narrative leans on alliances (CryoCath, Qualigen, Sanarus) and equity-for-asset deals. Insider trades show no open-market selling, which is a mitigating point. There are no SEC comment letters and no auditor disputes.",
+    "file": "external/events.md",
+    "quote": "no open-market purchase or sale by an officer or director in 1997-2002; external/letters.csv empty"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "revenue",
+    "account": "Product sales to distributors, especially USMD ($4.1m, 26% of revenue) and Cryocare system sales ($8.9m)",
+    "how": "Revenue was recognised at shipment to USMD and other distributors although acceptance was not truly assured. The sales may have carried side agreements, rights of return or extended payment terms. They may also have been consignment-like or sell-through-contingent, or channel-stuffed after the June 2001 exclusivity. They may have been timed into H2 and Q4 to support the Nov 2001 offering at $17. The same pattern may apply to systems shipped to physician groups on informal terms.",
+    "concealment": "Shipment-based policy language with no distributor-term disclosure. The allowance is kept modest. The USMD concentration is disclosed as a risk factor but sell-through is not. Revenue categories were re-labelled in 2001, which weakens comparison.",
+    "if_true": "AR growth above revenue growth and DSO above 130 days. USMD receivable ($905k) that is slow to collect, with later write-downs or returns. Large Q4 shipments to USMD. A later restatement, SEC comment letters or 8-K Item 4 or Item 4.02 disclosure. Customer confirmations and sell-through data would not match recorded revenue. Post-2001 10-Q and 10-K figures would show returns, credits or reserve increases.",
+    "if_false": "USMD pays on normal 30-60 day terms and its receivable clears early in 2002. Revenue holds up in 2002 without returns. End-user procedure and probe volumes support the sales. Distributor agreements show no return, extended-term or contingent-payment clauses. Independent sources: later 10-Qs, USMD/U.S. Therapies records and customer confirmations."
+   },
+   {
+    "id": "H2",
+    "area": "unusual_transactions",
+    "account": "Round-trip: $2.84m of stock issued for 5% of U.S. Therapies, with USMD buying from Endocare",
+    "how": "The stock investment and the exclusive distribution agreement were negotiated together. The investment may have been valued above fair value (an overpaid investment, or a hidden price concession, rebate or marketing subsidy). Or it may have been the effective consideration that funded USMD's purchases. Revenue was recognised in full with no reduction for the consideration given to the customer (EITF 01-9 style). The asset was carried at cost with no impairment.",
+    "concealment": "The deal is presented as a strategic cost-method investment. The distributor's name appears under the concentration note and the investment appears in the equity-investment note, but the link is not called out as a related party. The stock was valued at the quoted price.",
+    "if_true": "Disclosures that tie the equity stake and the distribution rights together. USMD purchases in the quarters after June 2001 that exceed their stand-alone end-demand. Later impairment of the U.S. Therapies investment or reduction of revenue. Board minutes and the agreements (8-K, exhibits) would show linked terms. Valuation reports would show a premium over fair value.",
+    "if_false": "The investment was priced independently with arm's-length terms. USMD buys at list price with no rebates or side payments. The investment value is supported by U.S. Therapies financials. Independent sources: exhibits to the 10-K, 8-K of 30 June 2001, U.S. Therapies records."
+   },
+   {
+    "id": "H3",
+    "area": "estimates",
+    "account": "Allowance for doubtful accounts, sales returns and warranty reserves, inventory reserve",
+    "how": "Reserves were held down as AR grew 171%, with the allowance ratio to net AR falling from 51% to 14%. Reserves for returns and slow inventory were small or absent, which flatters 2001 net income. Reserve releases or under-accrual in Q3-Q4 could explain the net loss narrowing to $0.26m in Q4, with operating cost implied to fall while revenue rose.",
+    "concealment": "The allowance is described as 'specific identification'. Schedule II is inconsistent with the balance sheet and has no 2001 row, so the roll-forward cannot be traced. Quarterly costs are not broken out.",
+    "if_true": "Write-offs or large provisions in 2002. Increases in the allowance and warranty or inventory write-downs in the first 2002 10-Qs. A Schedule II roll-forward that cannot be reconciled to the notes. Aged AR showing balances over 90 days. A KPMG workpaper review would find unsupported reserves.",
+    "if_false": "The allowance roll-forward reconciles. Collections in early 2002 clear the Dec 2001 AR. Write-offs stay small and no reserve true-ups follow. The Schedule II mismatch proves to be a typographical error."
+   },
+   {
+    "id": "H4",
+    "area": "other",
+    "account": "Cost of sales, gross margin and operating expenses (capitalisation, cut-off, accruals)",
+    "how": "Gross margin rose 10.7 points to 65.5% and quarterly operating costs fell while revenue and headcount grew. Costs may have been moved to inventory, placed systems (3-year depreciation), or PP&E and other assets. Period-end accruals for sales commissions, R&D, clinical, legal and bonuses may have been under-booked. Shifting placements to sales also lowers depreciation in cost of sales. This is consistent with the Beneish DEPI of 1.45 and the CFO shortfall.",
+    "concealment": "The 2001 mix shift is presented as a business story. Expense line items are aggregated. Quarterly costs are not disclosed in detail, and the sales force count is cited only in the context of the Timm deal.",
+    "if_true": "Capital expenditures, placed-systems and other assets rising faster than business needs. Unusual unbilled or accrued liabilities in early 2002. Q1 2002 costs jump sharply. Higher inventory and capitalised overhead per unit. Cost-per-unit analysis would show 2001 costs out of line with 2000.",
+    "if_false": "The margin gain traces to price, mix and volume absorption that are verifiable by unit costs. The fall in operating cost reflects a one-off (for example, lower litigation or R&D spend). Q1 2002 costs are normal. Independent sources: purchase and payroll records, 2002 10-Qs."
+   },
+   {
+    "id": "H5",
+    "area": "disclosure",
+    "account": "Related-party, distributor and concentration disclosures; internal control and insider loans",
+    "how": "Material terms were omitted or under-described. These include the USMD terms (return rights, payment terms, exclusivity pricing, minimum purchases), the investment and distribution link, loans to officers (made after the Sarbanes-Oxley-era scrutiny, though pre-SOX in 2001) and the director independence ties. The CEO's board seats at investees (Sanarus, MRM) and the Sanarus warrant for about 79% are lightly described. The Q4 and annual figures were changed after the audit (dual-dated 25 Mar 2002).",
+    "concealment": "Standard-form notes, 'None' in Item 9, and no discussion of control weaknesses. Management's discussion is promotional and carries inconsistent figures (R&D 23% against 22%).",
+    "if_true": "Later filings or SEC documents describing undisclosed side terms or loans. Proxy statements for 2002 revealing related-party dealings not in the 10-K. Reclassification of revenue or concentration data. The 10-K text would show internally inconsistent numbers.",
+    "if_false": "The 2002 proxy and exhibits show the terms as described. The inconsistencies are only drafting errors with no financial effect. Independent sources: exhibits (10.x), the 2002 proxy, 8-Ks."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Operating cash flow versus earnings; investments (MRM/Emergent, Sanarus) and stock-based charges",
+    "how": "The gap of $5.4m between net loss and CFO may hide reclassifications in the cash flow statement. These include moving receivable or inventory build into investing or other lines, or non-cash stock issued for services or investments recorded at inflated values. The below-cost MRM/Emergent investment and the Sanarus warrant may be valued optimistically.",
+    "concealment": "Non-cash items are lumped together in the cash flow statement. No impairment is recorded, and the 'monitor' language is used.",
+    "if_true": "Large non-cash items and unusual 'other' lines in the cash flow statement. Later impairment charges. A restated cash flow statement. Differences between the cash flow lines and the balance sheet movements.",
+    "if_false": "Reconciling the cash flow statement to balance sheet movements leaves no unexplained difference. The gap is fully explained by working-capital growth (AR +$3.6m, inventory +$0.9m) and the investments are fairly valued."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

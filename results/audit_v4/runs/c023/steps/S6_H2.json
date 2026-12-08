@@ -1,0 +1,137 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1825535,
+   "duration_ms": 32124,
+   "num_turns": 10,
+   "n_tool_calls": 9,
+   "tool_calls": [
+    [
+     "Grep",
+     "U\\.? ?S\\.? Therapies|USMD|U\\.S\\. Medical Devices",
+     "/tmp/audit_v4_jail_taxa4dmp"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_taxa4dmp/external/10q/2001-08-15_2001-06-30.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_taxa4dmp/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_taxa4dmp/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "EITF|01-9|consideration given|rebate|related part",
+     "/tmp/audit_v4_jail_taxa4dmp/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_taxa4dmp/external/10q/2001-11-09_2001-09-30.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Therapies|USMD|Medical Devices",
+     "/tmp/audit_v4_jail_taxa4dmp/external"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_taxa4dmp/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "U\\.S\\. Therapies|Medical Devices|USMD",
+     "/tmp/audit_v4_jail_taxa4dmp/external"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60204,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Searched all files for U.S. Therapies, USMD and U.S. Medical Devices. Only FY2001.txt and the Q2 and Q3 2001 10-Qs mention them; no 8-K, proxy, comment letter, NT or other external file does.",
+   "Read the FY2001 note on the U.S. Therapies investment (FY2001.txt ~5070-5107). It gives 213,010 shares at a fair value of $2,837,293 (about $13.32 per share) for about 9% of the Class A units (5% fully diluted). It is carried at cost, with USMD sales of $4,105k and USMD net AR of $905k.",
+   "Read the Q2 and Q3 2001 10-Qs and derived USMD sales by quarter: Q1 $645k, Q2 $1,310k, Q3 $1,465k, Q4 $685k (full year $4,105k less 9 months $3,420k). Against total quarterly revenue that is about 23%, 37%, 35% and 13%.",
+   "Read the FY2001 Related Party note 14 (FY2001.txt ~5245) and searched FY2001.txt for EITF, 01-9, rebate and consideration given. Note 14 covers only AMP and officer loans, not U.S. Therapies or USMD. No disclosure addresses accounting for consideration given to a customer.",
+   "Read the risk factor and the concentration note (FY2001.txt ~2348, 1480). USMD is 26% of revenue, and losing it would be material.",
+   "Checked whether USMD AR ($905k) is out of line with its purchases. It is 22% of annual USMD sales and larger than Q4 sales of $685k, so some Q3 or earlier billings were still unpaid at year end.",
+   "Checked external/events.md, 8-Ks, proxy statements and form4.csv for related-party disclosure, an impairment or a restatement of the investment. Found none. The stake is not in the proxy's related-party section, and there were no insider trades."
+  ],
+  "anomalies": [
+   {
+    "item": "The equity purchase of the distributor's parent and the exclusive distribution agreement were done together on 30 June 2001, and the company paid with its own stock.",
+    "explained": "no",
+    "why": "The filings call the agreement 'related' and 'simultaneous' but give no stand-alone valuation, no terms of the Distributor Agreement and no assessment of whether the stock was consideration to a customer. Only management's narrative supports the fair value, which is the quoted price; no independent valuation exists in the files."
+   },
+   {
+    "item": "Revenue from USMD of $4,105k (26% of 2001 revenue) was recognised in full, with no reduction for the stock given.",
+    "explained": "no",
+    "why": "The notes do not discuss EITF 01-9 or any price concession or rebate. The $2.84m investment is about 69% of the year's USMD sales, so the effect could be material. The 10-K never says it was considered."
+   },
+   {
+    "item": "USMD sales were heavy in the two quarters after the deal. Q2 and Q3 were about 37% and 35% of revenue, and USMD took $2.8m in the 6 months after 30 June. Q4 fell to $685k (13%).",
+    "explained": "partly",
+    "why": "Q2 already contained $1,310k of USMD sales before the deal closed, and Q1 had $645k, so USMD was a customer beforehand. The Q4 fall argues against year-end stuffing, but it also suggests an initial stocking order. The 10-Qs and 10-K are management's own figures, and I did not find independent end-demand data."
+   },
+   {
+    "item": "USMD net AR was $905k, larger than its Q4 purchases of $685k, within total DSO of about 133 days.",
+    "explained": "no",
+    "why": "Part of the USMD balance is aged more than one quarter. That fits extended terms or slow payment by a customer paid for with stock. Subsequent cash receipts are not in the filings."
+   },
+   {
+    "item": "The related party disclosure omits the link.",
+    "explained": "partly",
+    "why": "The link between the investment and USMD is disclosed in the collaborative-agreement note and the concentration note. Note 14 does not list U.S. Therapies or USMD, and the proxy does not mention them. The 9% of Class A units may be too small to need related-party treatment."
+   },
+   {
+    "item": "The investment was carried at cost with no impairment, and the stock was valued at the quoted price.",
+    "explained": "partly",
+    "why": "The cost-method policy and the use of the market price on 30 June 2001 are normal. The 9-month and year-end notes show no later write-down. No independent valuation of U.S. Therapies or any audit-committee review is in the filings. KPMG's unqualified report is the only independent comfort, and it is only general."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note at F-15: 213,010 shares valued at $2,837,293; about 9% of Class A units (5% fully diluted); cost method; 'recognized sales of $4,105,000 to USMD'; USMD net AR about $905,000. Risk factor: 26% of revenue from USMD."
+   },
+   {
+    "file": "external/10q/2001-08-15_2001-06-30.txt",
+    "kind": "management",
+    "detail": "Q2 sales to USMD $1,310,000; six months $1,955,000, so Q1 was $645k. The investment and 'related' Distributor Agreement are described together."
+   },
+   {
+    "file": "external/10q/2001-11-09_2001-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 sales to USMD $1,465,000; nine months $3,420,000; the implied Q4 is $685,000."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "KPMG unqualified opinion dated 19 Feb 2002 (notes 1 and 15 as of 25 Mar 2002); no emphasis paragraph on the USMD arrangement. Figures reconcile: 9-month plus implied Q4 equals the annual USMD sales of $4,105k."
+   },
+   {
+    "file": "external/ (events.md, form4.csv, letters.csv, 8k, proxy)",
+    "kind": "independent",
+    "detail": "No SEC comment letter, no 8-K on the U.S. Therapies deal, no proxy related-party disclosure, no insider trades, and no later impairment through 29 Mar 2002. This is absence of evidence only, not clearance."
+   }
+  ],
+  "innocent_explanation": "A small device company buying a minority stake in a national urology group to secure a large, exclusive sales channel is a common strategic pattern. USMD was already buying in Q1 and Q2 before the deal, and its purchases then fell in Q4. This is consistent with an initial stocking order followed by normal sell-through, with the stake priced at the market price and accounted for at cost. The 2001 growth also came from a real Medicare-driven market and a larger sales force."
+ }
+}

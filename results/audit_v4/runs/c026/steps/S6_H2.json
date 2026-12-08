@@ -1,0 +1,150 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.14860990000000002,
+   "duration_ms": 19001,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "13\\.9 million|excess inventory|purchase commitment",
+     "/tmp/audit_v4_jail_9csrvtv7"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9csrvtv7/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_9csrvtv7/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "inventor",
+     "/tmp/audit_v4_jail_9csrvtv7/external/10q/2001-08-13_2001-06-30.txt"
+    ],
+    [
+     "Grep",
+     "unusual|gross profit rate",
+     "/tmp/audit_v4_jail_9csrvtv7/external/10q/2001-08-13_2001-06-30.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60900,
+   "rejected": "no JSON object found"
+  },
+  {
+   "attempt": 2,
+   "cost_usd": 0.15188420000000002,
+   "duration_ms": 21642,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "13\\.9 million|excess inventory|purchase commitments",
+     "/tmp/audit_v4_jail_73szyins"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_73szyins/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_73szyins/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_73szyins/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "inventory provision|lithography",
+     "/tmp/audit_v4_jail_73szyins/external/10q/2001-08-13_2001-06-30.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60972,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Searched FY2001.txt for the $13.9M charge. The MD&A, risk factors, inventory note and pro forma discussion all describe it consistently, and tie it to postponed deliveries, cancelled orders and expected further cancellations in lithography.",
+   "Read the FY2001.txt gross margin discussion. Consolidated margin was 41.8% (44.7% before the charge). Lambda Physik was 30.1% (41.5% before the charge, against 41.9% in FY2000). Electro-Optics fell from 47.1% to 45.6%. Margin fell, as expected if the charge were real.",
+   "Read the FY2001.txt inventory note. Inventory was $107,980K against $84,965K (purchased parts $39.2M, work in process $44.5M, finished goods $24.3M). The note gives no roll-forward of the reserve, so use of the reserve cannot be checked.",
+   "Searched the 2001 10-Qs (external/10q/2001-08-13_2001-06-30.txt and the others) for an earlier excess-inventory charge or reserve. None was found before Q4. The charge was booked in Q4, and the Q3 10-Q describes lithography only as a growth area.",
+   "Compared quarterly inventory from the notes. It fell from $132.3M in Q1 to $100.7M in Q2, rose to $111.0M in Q3, and was $108.0M at year end. The Q1 and Q2 figures include Medical, so the drop is partly a basis effect and cannot be tied to a write-off.",
+   "Searched the 8-Ks and external/events.md for any Lambda Physik Neuer Markt disclosure of a different charge, SEC comment letters, restatements or late filings. None exist in the files, and the filings end on 2001-12-18, so FY2002 reserve releases and inventory days cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "The $13.9M charge is recorded in Q4 and excluded from pro forma results, which raises the risk of an over- or under-stated estimate.",
+    "explained": "partly",
+    "why": "The size is supported only by management's narrative (cancelled orders, postponed deliveries). Independent evidence is limited to the unqualified audit opinions of Arthur Andersen and Deloitte and a margin decline that is consistent with the charge. No data on the reserve's later use is available."
+   },
+   {
+    "item": "Inventory fell from $132M in Q1 to $108M at year end without a visible matching write-off.",
+    "explained": "partly",
+    "why": "Q1 includes Medical, which was sold on April 30, 2001, so the series is not comparable. Q2 to year end was $100.7M, $111.0M and $108.0M, with no sharp unexplained drop."
+   },
+   {
+    "item": "Inventory days look stable (about 142) because the base changed with the Medical sale.",
+    "explained": "partly",
+    "why": "On continuing figures, inventory rose 27% and cost of sales rose about 34%. Days on hand were flat to lower, despite the downturn and the write-down. This is consistent with the charge having reduced the carrying value, but the continuing-basis prior-year figures come from management's restated statements."
+   },
+   {
+    "item": "Cost of sales was reclassified in prior years without stating the items, which could be used to move costs between periods.",
+    "explained": "no",
+    "why": "The FY1998 and FY1999 reclassifications of about $1.4M and $2.0M were explained only generically, as 'conform to current presentation'. They do not directly touch FY2001 and are small."
+   },
+   {
+    "item": "Lambda Physik's auditor changed to Arthur Andersen in March 2001, and a different auditor covers the segment that took the charge.",
+    "explained": "partly",
+    "why": "The 8-K Item 4 (with the Deloitte letter) reports no disagreements. That is independent but does not give the reason, and Andersen issued an unqualified report."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Charge of $13.9M for excess inventory and open purchase order commitments. Consolidated gross margin 41.8%, or 44.7% pro forma. Lambda Physik margin 30.1%, or 41.5% pro forma. Inventory $107,980K against $84,965K."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion, with Arthur Andersen's unqualified report covering Lambda Physik (19% of assets, 26% of revenues)."
+   },
+   {
+    "file": "external/8k/2001-03-13_0000912057-01-503493.txt",
+    "kind": "independent",
+    "detail": "Item 4 auditor change at Lambda Physik with a Deloitte letter and no disagreements."
+   },
+   {
+    "file": "external/10q/2001-08-13_2001-06-30.txt",
+    "kind": "management",
+    "detail": "No excess-inventory charge before Q4. Q3 inventory $111.0M."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, restatements or late-filing notices through 2001-12-18."
+   }
+  ],
+  "innocent_explanation": "The lithography slowdown in 2001 caused real order cancellations and postponed deliveries at Lambda Physik. The company booked a Q4 charge for the resulting excess stock and purchase commitments, and disclosed it separately with the margin effect (2.9 points consolidated, 11.4 points at Lambda). The Q1 to Q2 inventory drop mostly reflects the Medical sale. The evidence cannot rule out over-reserving, because the reserve roll-forward and FY2002 results are not available."
+ }
+}

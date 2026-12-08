@@ -1,0 +1,119 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.20177620000000002,
+   "duration_ms": 37270,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bo43jx_1; head -c 3000 external/events.md; ls external/*; grep -n -i \"U.S. Medical Devices\\|USMD\" FY2001.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bo43jx_1; sed -n 1195,1215p FY2001.txt; sed -n 5085,5125p FY2001.txt; sed -n 2345,2360p FY2001.txt; grep -n -i \"U.S. Medical\\|USMD\\|U.S. Therapies\" external/10q/2001-*.txt | head -30; grep -n -i \"sell-through\\|right of return\\|consign\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bo43jx_1; sed -n 292,300p external/10q/2001-08-15_2001-06-30.txt; sed -n 698,704p external/10q/2001-11-09_2001-09-30.txt; sed -n 933,940p external/10q/2001-11-09_2001-09-30.txt; python3 -c \"\nq=[1955,1465,685]\nprint(sum([1955,1465,685]))\nprint(4105-3420, 3420-1955)\"; cat externa",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bo43jx_1; grep -n -i \"USMD\\|Medical Devices\\|distributor\" external/10q/2001-05-15_2001-03-31.txt | head; sed -n 1033,1042p external/10q/2001-11-09_2001-09-30.txt; grep -n -i \"receivable\" FY2001.txt | sed -n 1,30p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bo43jx_1; sed -n 5218,5242p FY2001.txt; sed -n 3500,3520p FY2001.txt; sed -n 3585,3600p FY2001.txt; grep -n -i \"8-K\\|Item 4\" external/8k_events.csv | tail -5",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60239,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2001.txt notes on U.S. Therapies and USMD: $4,105k of 2001 sales to USMD, $905k of net AR at year-end, 16% of net AR, and the 30 June 2001 exclusive distributor agreement.",
+   "Built a quarterly USMD sales series from the 10-Qs and the 10-K (2001-08-15 and 2001-11-09 10-Qs, FY2001.txt): Q1 about $645k, Q2 $1,310k, Q3 $1,465k, Q4 $685k. Q4 was the lowest quarter since Q1, and its 13% share of Q4 revenue is far below the 35-37% share in Q2 and Q3.",
+   "Compared USMD's $905k receivable with its Q4 sales of $685k and with Q3 sales of $1,465k (FY2001.txt). The receivable is larger than a full quarter of Q4 billings, so some earlier-quarter invoices were still open at year-end.",
+   "Compared USMD's AR/Q4-sales ratio (about 1.32) with that of the other customers (about 1.07, from $4,829k of AR against $4,528k of Q4 sales), using FY2001.txt. Slow collection is broad across customers and is not unique to USMD.",
+   "Read the revenue-recognition and allowance notes (FY2001.txt, about lines 3118, 4373 and 4397). Revenue is recognised at shipment 'provided acceptance is assured and collectibility is probable'. The balance sheet allowance covers both doubtful accounts and sales returns ($825k). No distributor return, extended-payment or sell-through terms are disclosed.",
+   "Read the Q1 2001 10-Q for any USMD disclosure (external/10q/2001-05-15_2001-03-31.txt). It names none, although about $645k was sold to USMD in Q1, before the exclusive agreement.",
+   "Read external/events.md and the file listing for 8-K, NT and SEC-letter evidence. There are no SEC comment letters, no Item 4 or 4.02 8-K, no restatement and no restated quarter. The only NT 10-Q (Aug 2001) cites EDGAR software difficulties, and the 10-Q was filed the same day.",
+   "Checked the Form 4 file and events.md for insider sales around the Nov 2001 offering. No open-market trades by officers or directors appear.",
+   "Confirmed that the filings up to 2002-03-29 contain no post-year-end USMD collection data, returns or credits. The 'if false' test (2002 collection, no returns) cannot be run on these filings."
+  ],
+  "anomalies": [
+   {
+    "item": "USMD was 26% of 2001 revenue ($4.1m). Its distributor agreement came with Endocare's $2.84m stock purchase of about 5% of USMD's parent, U.S. Therapies, so the customer was paid for with the company's own stock.",
+    "explained": "no",
+    "why": "The link between investment and sales is disclosed, but only by management, and no independent source shows the sales were true sell-through. No agreement terms are in the filings, and the equity-for-distribution structure leaves the round-trip question open."
+   },
+   {
+    "item": "Q4 channel-stuffing pattern. The hypothesis expects large Q4 shipments to USMD to support the offering.",
+    "explained": "partly",
+    "why": "The figures contradict it: USMD Q4 sales fell to $685k (13% of Q4) from $1,465k in Q3. The 10-Q and 10-K figures reconcile, since 645+1,310+1,465+685 = 4,105. However, USMD sales in Q2 ($1,310k) were booked in the quarter that the 30 June agreement closed. Those sales were also before the Q3 offering preparation, so the timing hypothesis is weakened but not removed."
+   },
+   {
+    "item": "AR up 171% against revenue up 136%, DSO 133 days, and AR above a full quarter of revenue in every quarter since Q4 2000. USMD's $905k receivable exceeds its Q4 sales.",
+    "explained": "no",
+    "why": "The 10-K MD&A attributes the AR rise only to 'increased sales', which is management's own statement. The slow collection runs across customers (ratio about 1.07 outside USMD, 1.32 for USMD), so it is not a USMD-only effect. No independent evidence such as later collections or confirmations is available."
+   },
+   {
+    "item": "Allowance of $825k labelled 'doubtful accounts and sales returns', rising 103% against AR up 171%. Schedule II does not tie to the balance sheet. No disclosure of return rights or reserves for distributors.",
+    "explained": "no",
+    "why": "The return reserve is combined with the credit reserve and the amounts cannot be separated. The Schedule II mismatch is a reconciliation failure inside management's own filing, with no independent resolution."
+   },
+   {
+    "item": "Revenue categories re-labelled in 2001 ('Disposable cryoprobes, procedures and other equipment' $6.8m against $0.84m); no deferral of revenue for exclusive distribution rights.",
+    "explained": "no",
+    "why": "The re-labelling is not reconcilable to earlier categories. Nothing independent supports the recognition at shipment for the exclusive rights granted to USMD."
+   },
+   {
+    "item": "Absence of external red flags: no SEC letters, no restatement, no 8-K Item 4, no insider sales, no auditor change, and an unqualified KPMG opinion.",
+    "explained": "partly",
+    "why": "These independent sources are consistent with no fraud, but they are weak evidence. The window ends on the 10-K filing date, so later events (restatement, SEC action) cannot be seen. The KPMG report is on the same figures, and the audit fee ($39.8k for 2000) is low."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Notes and MD&A: sales to USMD $4,105,000 (26%); Q4 $685,000 (13%); USMD net AR about $905,000; one customer 16% of net AR; revenue recognised at shipment if 'acceptance is assured and collectibility is probable'; risk factor on USMD dependence."
+   },
+   {
+    "file": "external/10q/2001-08-15_2001-06-30.txt",
+    "kind": "management",
+    "detail": "Sales to USMD $1,310,000 for the three months and $1,955,000 for the six months ended 30 June 2001 (so about $645k in Q1)."
+   },
+   {
+    "file": "external/10q/2001-11-09_2001-09-30.txt",
+    "kind": "management",
+    "detail": "Sales to USMD $1,465,000 (Q3) and $3,420,000 (nine months); 35% and 33% of revenue; net AR $4,483,000 at 30 Sept 2001 against $2,114,000."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Figures that must reconcile: quarterly USMD sales sum to $4,105k; balance sheet allowance $406,639/$825,000 against Schedule II ($825k shown at 2000), which does not tie. KPMG unqualified opinion dual-dated 25 Mar 2002."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no Item 4/4.02 8-K, no restatement; NT 10-Q of Aug 2001 filed and the 10-Q filed the same day; no Form 4 open-market trades by officers or directors 1997-2002."
+   }
+  ],
+  "innocent_explanation": "Rapid early-stage adoption. A new national urology group distributor (USMD) placed its initial stocking and demonstration orders in Q2-Q3 2001, and its purchases then settled to end-user demand in Q4 (USMD fell to 13% of Q4 revenue). Receivables ran about 100 days because physician groups and hospitals paid slowly, and a young finance function reserved cautiously (the allowance was 12.6% of gross AR). The equity stake in U.S. Therapies was a normal strategic investment in a channel partner, and the AR and cash-flow gaps reflect growth, not channel stuffing."
+ }
+}

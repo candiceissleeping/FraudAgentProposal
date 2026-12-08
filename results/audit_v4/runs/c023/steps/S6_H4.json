@@ -1,0 +1,169 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.31027,
+   "duration_ms": 61985,
+   "num_turns": 16,
+   "n_tool_calls": 15,
+   "tool_calls": [
+    [
+     "Grep",
+     "gross profit|cost of (sales|revenues)|selling, general|sales and marketing|research and development expense",
+     "/tmp/audit_v4_jail_fcqnpw79/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fcqnpw79/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_fcqnpw79/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79; sed -n 4075,4110p FY2001.txt; grep -n -i \"operating activities\" FY2001.txt | head; ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79; sed -n 4110,4150p FY2001.txt; sed -n 4190,4250p FY2001.txt; sed -n 4325,4400p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; ls | tail -12; for f in 2001-*; do echo == $f; grep -n -i -E \"^(Cost of|Research and dev|Selling, general|Revenues|Accrued|Accounts payable|Property and equip|Inventories|Purchases of property)\" $f | head -14; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; ls | tail -12; grep -n -i -E \"^(Cost of|Research and dev|Selling, general|Revenues|Accrued|Accounts payable|Property and equip|Inventories|Purchases of property)\" 2001-*.txt | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; sed -n 55,100p 2001-11-09_2001-09-30.txt; grep -n -i -E \"Purchases of property|Accrued|Accounts payable|Depreciation\" 2001-11-09_2001-09-30.txt | head -20; sed -n 62,80p 2001-08-15_2001-06-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; sed -n 195,300p 2001-11-09_2001-09-30.txt | cut -c1-200; sed -n 350,420p 2001-11-09_2001-09-30.txt | cut -c1-200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; sed -n 100,195p 2001-11-09_2001-09-30.txt | tr '\\n' ' ' | cut -c1-1800; echo; python3 -c \"\nfy={'cos':5423.240,'rd':3538.499,'sga':13171.112,'rev':15721.089}\nprint(fy)\"",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -c \"\nq3={'rev':4214.766,'cos':1289.414,'rd':766.417,'sga':3527.527}\nnine={'rev':10508.202,'cos':3735.707,'rd':2592.681,'sga':9992.021}\nfy={'rev':15721.089,'cos':5423.240,'rd':3538.499,'sga':13171.112}\nq4={k:fy[k]-nine[k] for k in fy}\nprint(q4)\nprint('GM q1-3', [round(1-x/y,3) for x,y in [(94",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79/external/10q; grep -n -i -E \"gross margin|selling, general and administrative expense|bad debt|provision for\" 2001-11-09_2001-09-30.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79; sed -n 880,890p external/10q/2001-11-09_2001-09-30.txt; sed -n 950,985p external/10q/2001-11-09_2001-09-30.txt; grep -n -i -E \"bad debt|doubtful|commission|bonus\" FY2001.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79; grep -n -i -E \"leasehold|Property and equipment consist|construction|tenant improvement\" FY2001.txt | head; grep -n -i \"Q1 2002\\|first quarter of 2002\\|March 31, 2002\" external/events.md | head -3; tail -5 external/events.md | cut -c1-200",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_fcqnpw79; sed -n 4660,4690p FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59732,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2001 MD&A and statement of operations (FY2001.txt). Cost of revenues rose 80% against revenue up 136%. R&D rose 10% and SG&A rose 8%. Management attributes the margin gain to selling units instead of placing them, and to manufacturing efficiencies.",
+   "Derived Q4 2001 cost lines as the full year minus the nine-month 10-Q figures (FY2001.txt, 2001-11-09 10-Q). Q4 gross margin was 67.6%, against 69.4% in Q3 and 57% to 64% in Q1 and Q2, so the margin gain built through the year and was not a Q4 jump.",
+   "Compared Q4 operating costs with Q3 (2001-11-09 10-Q against FY2001.txt). Q4 SG&A was $3,179k against $3,528k in Q3 (-10%), while revenue rose 24%. Q4 R&D was $946k against $766k (+23%). SG&A fell from 84% to 61% of revenue.",
+   "Checked year-end liabilities for under-accrual (balance sheet at 9/30/01 in the Q3 10-Q against 12/31/01 in FY2001.txt). Accrued compensation fell from $2,091k to $1,334k, other accrued liabilities from $1,046k to $826k, and accounts payable from $1,738k to $1,260k, all in Q4 while sales grew. This is consistent with under-accrual, and it is not explained. It could also be bonus or commission payouts or timing.",
+   "Tested capitalisation into placed systems and PP&E (PP&E note and cash flow statement, FY2001.txt). Gross cost of placed systems fell from $1,272k to $1,232k. Inventory transfers to placed systems fell from $781k to $10k. Net PP&E was $1.81m, up $0.32m. Capex was $1.06m against $0.23m, with $0.79m of it in Q4 (Q3 10-Q nine-month capex was $271k). The Q4 spend went mainly to equipment and furniture (+$0.54m and +$0.30m at cost). No sign of operating cost capitalised into placed systems. The Q4 capex step-up is only partly characterised.",
+   "Tested capitalisation into inventory (inventory note, FY2001.txt). Inventory grew 57% against cost of sales +80%. Finished goods fell to $458k, raw materials doubled to $1,456k, and inventory dropped $91k in Q4. Inventory days fell from 187 to 163. No sign of overhead build-up in inventory.",
+   "Tested the depreciation and mix explanation (FY2001.txt revenue recognition note and cash flow statement). Depreciation and amortization fell from $575k to $428k as placements gave way to sales, which supports management's mix narrative in part. Mobile procedures (2000 cost of $405k on $703k revenue, a 42% margin) became immaterial. Both effects raise margin without any cost shifting.",
+   "Reviewed Schedule II (FY2001.txt, about line 5344). It does have a 2001 row: $406,639 + $1,157,898 - $739,537 = $825,000. The earlier note that the Schedule II tie-out failed is wrong. Provisions of $1.16m are charged inside SG&A, which makes the Q4 SG&A fall harder to explain.",
+   "Searched for independent evidence on cost anomalies (external/events.md, letters.csv, nt.csv, form4.csv). There are no SEC comment letters, no restatement or amendment after 1999, no auditor change, and no insider open-market trades. The only late-filing notice (Q2 2001) is a technical filing problem with no cost link. No 2002 quarterly report exists in the window, so the Q1 2002 test in the hypothesis cannot be run."
+  ],
+  "anomalies": [
+   {
+    "item": "Gross margin up 10.7 points to 65.5%, with cost of sales +80% against revenue +136%",
+    "explained": "partly",
+    "why": "The mix evidence is internally consistent. Mobile procedures disappeared, placement depreciation fell, and the placed-systems cost base did not grow. Inventory days improved, with no sign of cost build-up in inventory or placed systems. But the 'manufacturing efficiencies' claim and the pricing of distributor sales rest only on management narrative. There are no unit costs or independent data."
+   },
+   {
+    "item": "Q4 SG&A fell 10% sequentially ($3,528k to $3,179k) while revenue rose 24% and the sales force was growing. Q4 net loss was only $259k.",
+    "explained": "no",
+    "why": "MD&A attributes SG&A growth to sales commissions and headcount, which would raise Q4 costs, and gives no reason for the Q4 fall. Only management statements bear on it. Nothing independent confirms a one-off or accrual release. It is the main unresolved cost anomaly."
+   },
+   {
+    "item": "Q4 accrued compensation fell $756k, other accrued liabilities fell $220k and AP fell $478k, even though revenue and commissions were rising",
+    "explained": "no",
+    "why": "The pattern fits either under-accrual of period-end bonuses and commissions or normal payment timing. The filings give no independent evidence on which it is. Annual accrued compensation fell $312k despite more staff, which is also unexplained."
+   },
+   {
+    "item": "Q4 capex of about $0.79m (full-year $1.06m against $0.23m)",
+    "explained": "partly",
+    "why": "The PP&E note shows the additions went to equipment and furniture. That matches the headcount growth and the new HQ lease, and the amounts are small ($1.8m net PP&E). The purpose of the Q4 spend is not independently verified. It is too small to explain the margin or cost anomalies."
+   },
+   {
+    "item": "CFO shortfall against the loss, and Beneish DEPI of 1.45",
+    "explained": "partly",
+    "why": "The DEPI is explained by lower placement depreciation, because fewer units were placed. That is mechanical, and the placed-systems gross cost is down. The CFO gap is mostly AR (+$3.6m), which belongs to the receivables hypothesis and not to cost capitalisation."
+   },
+   {
+    "item": "Schedule II allowance tie-out (earlier flagged as failing)",
+    "explained": "yes",
+    "why": "The 2001 row exists and ties to the balance sheet, so this is not a control signal. Bad-debt provisions rose to $1.16m, which makes the Q4 SG&A fall slightly harder to explain."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: gross margin 55% to 66% 'due primarily to our shift to sales ... from our prior placement program and reduction in product costs'. SG&A +8% to $13,171k and R&D +10% to $3,538k."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Figures that reconcile across statements. Placed systems at cost $1,272k to $1,232k. Inventory $1,544k to $2,416k, with finished goods down and raw materials up. Depreciation $575k to $428k. Accrued compensation $1,646k to $1,334k. Schedule II ties to $825,000. KPMG unqualified, dual-dated 25 Mar 2002."
+   },
+   {
+    "file": "external/10q/2001-11-09_2001-09-30.txt",
+    "kind": "independent",
+    "detail": "Nine-month cost of revenues $3,736k, R&D $2,593k, SG&A $9,992k. At 9/30/01 accrued compensation was $2,091k and other accrued liabilities $1,046k. Capex for nine months was $271k. Implied Q4 SG&A is $3,179k, Q4 gross margin 67.6%, and Q3 gross margin 69%."
+   },
+   {
+    "file": "external/10q/2001-05-15_2001-03-31.txt and 2001-08-15_2001-06-30.txt",
+    "kind": "management",
+    "detail": "Q1 gross margin about 57%. Q2 cost of sales $1,272k on $3,538k revenue (64%). SG&A was $3,024k in Q1 and $3,440k in Q2, rising each quarter until Q4."
+   },
+   {
+    "file": "external/events.md, letters.csv, form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no restatement, no auditor change and no insider open-market trades through 29 Mar 2002. This is absence of evidence only."
+   }
+  ],
+  "innocent_explanation": "The margin gain comes from the move from per-use placements to outright system sales, the end of low-margin mobile procedures, and volume absorption of fixed manufacturing cost. Q1 to Q3 margins rose steadily from 57% to 69%. Operating costs were largely fixed or semi-fixed, and R&D and SG&A grew only 8-10% for the year. The Q4 SG&A dip and the Q4 accrual reductions could reflect payment of annual bonuses and commissions, lower legal and litigation spend after the CMS and Galil matters were settled or stayed, or the timing of marketing programs. Q4 capex went to the headcount and HQ build-out. This is plausible, but the Q4 SG&A and accrual movements rest only on management's account."
+ }
+}

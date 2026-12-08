@@ -1,0 +1,157 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19958399999999998,
+   "duration_ms": 95271,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 40402,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "AR grows roughly in line with revenue; DSO stable at about 60-90 days; 2001 AR about $3.5-4.5m",
+    "observed": "AR rose 171% ($2,114k to $5,734k) against revenue growth of 136%. DSO went 46 (FY1998), 101, 116, 133, well above the 60-90 band and rising. 2001 AR is about $1.2-2.2m above the expected range. Quarterly AR/quarterly revenue was 0.69 in 2000Q1, 1.04 in 2000Q4, 1.05 in 2001Q1 and 1.10 in 2001Q4. That is about 100 days of the quarter's sales outstanding, and the ratio has risen steadily since early 2000.",
+    "consistent": false
+   },
+   {
+    "expectation": "Operating cash flow is negative and similar in size to the net loss; in 2001 the loss narrows to about $5-6m with CFO of similar order and no large gap",
+    "observed": "The 2001 net loss was -$5,923k, within the expected range, but CFO was -$11,319k, about $5.4m worse than the loss. The net loss was cut by 52% while CFO was little changed from 2000 (-$10,744k). Accruals/assets turned positive (+0.055) for the first time, after -0.057 to -0.096 in earlier years. Q4 2001 had a net loss of -$259k against CFO of -$2,362k. Working capital explains part of the gap (AR up about $3.6m, inventory up about $0.9m), but non-cash add-backs should have narrowed it.",
+    "consistent": false
+   },
+   {
+    "expectation": "Revenue climbs steadily to about $12-16m in 2001; quarterly revenue rises smoothly with Q4 no more than 30% of the year; mix shifts toward disposables",
+    "observed": "Revenue was $15.7m, at the top of the expected range. 2001 quarters were $2.76m, $3.54m, $4.21m and $5.21m, a smooth rise of 28%, 19% and 24% with no Q4 spike. Q4 was 33.2% of the year (30.5% in 2000), above the 30% threshold, but this is what steady sequential growth of about 20-25% produces. Mix moved toward disposables, procedures and other equipment (43% of 2001 revenue against about 13% in 2000). That jump is far larger than gradual adoption would give (see unexpected items).",
+    "consistent": false
+   },
+   {
+    "expectation": "Gross margin rises gradually from about 50% in 1999 to 55-65% and then levels off; moves of more than a few points need a mix explanation",
+    "observed": "Gross margin was 51.3% (1999), 54.8% (2000) and 65.5% (2001). The 2001 step-up of 10.7 points is the largest since 1998 and sits at the top of the range. Cost of sales rose 80% against revenue up 136% (ch_cs 1.19 in the F-score).",
+    "consistent": false
+   },
+   {
+    "expectation": "Operating losses persist but shrink to about -30% to -50% of revenue by 2001; no swing to profit",
+    "observed": "Operating margin was -254% (1999), -177% (2000) and -40.8% (2001). Operating loss was -$6.4m and net loss -$5.9m. This is within the expected band, and there was no profit. The quarterly shape is unusual (see unexpected items).",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance is 5-10% of gross AR, moves with AR, and Schedule II ties to the balance sheet",
+    "observed": "The allowance was $825k on about $6.56m gross AR, or about 12.6% (14.4% of net AR), which is above the expected range and so conservative in level. It rose 103% while AR rose 171%, and the ratio to net AR has fallen every year from 51% (1997) to 28%, 19% and 14%. From the profile, the Schedule II ending balance of $825k is shown at end-2000, when the balance sheet shows $407k, and there is no 2001 row. The tie-out fails.",
+    "consistent": false
+   },
+   {
+    "expectation": "Inventory grows with sales and cost of goods sold; turnover about 3-5x; about $2-3m by 2001",
+    "observed": "Inventory was $2,416k, inside the $2-3m range, and grew 57% against cost of sales up 80%. That is the benign direction and it fell slightly in Q4. Turnover was about 2.2x (inventory days 163; 187 in 2000; 277 in 1999), below the expected 3-5x but improving.",
+    "consistent": false
+   },
+   {
+    "expectation": "Deferred revenue is small or nil because revenue is recognised at shipment",
+    "observed": "Deferred revenue was $167k in 1997 and nil in 1998-2001. This matches the shipment-based policy. It is worth noting that nothing was deferred for the exclusive distribution rights granted to USMD in mid-2001.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash tracks financing inflows; equity moves from a deficit to about $90m+; debt falls to nil",
+    "observed": "Equity went from -$480k (1999) to $14.9m (2000) and $94.6m (2001). Debt went from $8.5m (2000) to nil (2001) through conversions. Total assets rose 240% to $98.0m, mainly because of the $78m Nov-Dec 2001 offering. Cash was $83.2m (from the profile). All of this is explained by financing.",
+    "consistent": true
+   },
+   {
+    "expectation": "Investments and related-party items are small (a few million) and rise modestly; officer loans small",
+    "observed": "Investments and other assets rose from $1.50m to $4.04m (from the profile), still a few million. One component is the $2.84m of stock issued for about 5% of U.S. Therapies, the parent of the customer USMD, which was 26% of 2001 revenue ($4.1m). Officer loans were extended again in 2001 and forgiven as bonuses in 2000. The size is modest, but the customer-investee link and the insider loans are not 'small and arm's length'.",
+    "consistent": false
+   },
+   {
+    "expectation": "Audit fees rise with scale to at least about $100k by 2001; finance staff grows",
+    "observed": "From the profile, FY2000 audit fees were $39,800 (plus $11,950 other fees) and the finance function was small, with a new CFO in June 2001. The FY2001 fee is not in the figures given. Revenue grew 2.4x in 2001 and about 7.6x from 1998, so the FY2000 fee is well under the expectation.",
+    "consistent": false
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Revenue composition and growth in 2001",
+    "years": "FY2000-FY2001",
+    "observed": "Revenue grew 136% to $15.7m. Cryocare system sales rose from $5,830k to $8,948k (+53%). 'Disposable probes, procedures and other equipment' rose from about $138k (net product sales $5,968k less systems $5,830k; mobile procedures $703k are reported separately) or $841k (as grouped in 2001) to $6,773k, which is 8x to about 49x depending on grouping. Mobile procedures became immaterial. The 2001 breakdown re-labels the categories, so the disposables line is not comparable with earlier years. Of the $15.7m, $4.1m (26%) went to USMD, which received exclusive rights on 30 June 2001. If booked mainly in H2, that is over 40% of H2 revenue.",
+    "why_unexpected": "A smooth adoption curve should give disposables growth in line with the installed base. An order-of-magnitude jump in one year, concentrated in a distributor that Endocare bought into with $2.84m of its own stock, is not explained by the business profile. It raises the question of distributor stocking or round-tripping.",
+    "size": "large"
+   },
+   {
+    "item": "Receivables and DSO",
+    "years": "FY1999-FY2001, quarterly 2000-2001",
+    "observed": "DSO was 101, 116 and 133 days. AR exceeded the quarter's revenue in every quarter from 2000Q4 onward. AR rose each quarter of 2001 by $771k, $786k, $812k and $1,251k. The Q4 increase was the largest and the AR/quarterly-revenue ratio was highest in Q4 (1.10). AR was 36.5% of annual revenue against a 60-90 day expectation (16-25%).",
+    "why_unexpected": "Customers are urologists, hospitals and distributors with Medicare-reimbursed demand and no disclosed extended terms. A lengthening to about 100+ days points to extended distributor terms, premature recognition or collection problems. The allowance did not rise in step.",
+    "size": "large"
+   },
+   {
+    "item": "Cash flow versus earnings in 2001",
+    "years": "FY2001 (and Q1-Q4 2001)",
+    "observed": "The net loss narrowed from -$12.4m to -$5.9m, but CFO went from -$10.7m to -$11.3m. The quarterly net loss shrank from -$2.34m to -$0.26m while quarterly CFO stayed at -$2.4m to -$3.9m (-$2.36m in Q4). The cumulative 2001 gap of about $5.4m exceeds what AR and inventory build ($4.5m) explains once non-cash charges are added back. Accruals/assets was +0.055. The Beneish TATA was 0.055.",
+    "why_unexpected": "The reported earnings improvement is not matched by cash. Incremental loss reduction is therefore accrual-driven, which is the typical profile for revenue or expense timing manipulation.",
+    "size": "large"
+   },
+   {
+    "item": "Quarterly earnings flow-through",
+    "years": "2001Q1-Q4",
+    "observed": "From Q1 to Q4, revenue rose $2,457k and the net loss narrowed by $2,083k, a flow-through of about 85%, above the 66% gross margin. Q3 to Q4 flow-through was about 100% (revenue +$998k, net income +$999k), and Q2 to Q3 about 119% (revenue +$677k, net income +$806k). Q4 was 33% of revenue but only 4.4% of the year's loss. Implied quarterly operating costs fell from about $4.1m to $3.7m or less. Beneish SGAI was 0.46, meaning SG&A relative to sales roughly halved. In 2000, by contrast, Q4 net loss was worse than Q3 (-$3,182k against -$2,853k).",
+    "why_unexpected": "R&D, litigation, clinical and sales-force costs were growing, and the sales force was being expanded (26 to about 80, partly with the Timm deal). Operating costs should not fall while revenue rises 24% per quarter. Interest on the offering covers only the last weeks. Possible explanations are under-accrual, capitalised costs or year-end reserve releases.",
+    "size": "large"
+   },
+   {
+    "item": "Gross margin jump",
+    "years": "FY2001",
+    "observed": "Gross margin rose from 54.8% to 65.5%, and cost of sales grew 80% against revenue +136%. Over the same year, the placement programme gave way to outright sales and distributor sales, and probes were a much larger share of sales.",
+    "why_unexpected": "A rise of more than 10 points in one year is more than a gradual absorption of fixed overhead explains. Placement depreciation is in cost of sales, and the move away from placements, new pricing to distributors or capitalisation of cost into inventory or placed units could account for it. This needs to be checked against pricing, and the DEPI of 1.45 (a slowing depreciation rate) points the same way.",
+    "size": "moderate"
+   },
+   {
+    "item": "Allowance for doubtful accounts",
+    "years": "FY1997-FY2001",
+    "observed": "The allowance was $192k, $86k, $270k, $407k and $825k, and the ratio to net AR fell from 51% to 14%. In 2001 it rose $418k on a $3.6m AR increase. From the profile, Schedule II shows $825k at end-2000 and has no 2001 row, which does not agree with the balance sheet ($407k at 2000, $825k at 2001).",
+    "why_unexpected": "A reserve that lags AR growth is inconsistent with a book where the DSO has gone up, a customer is 16% of AR and the allowance is set by 'specific identification'. The Schedule II mismatch indicates weak control over the estimate.",
+    "size": "moderate"
+   },
+   {
+    "item": "Management's cash-flow outlook",
+    "years": "FY2001 10-K (about 2002)",
+    "observed": "Management expects positive operating cash flow in 2002. Q4 2001 CFO was -$2.4m, CFO has not improved in 2001, DSO is lengthening, and the Timm acquisition and a larger sales force add cost.",
+    "why_unexpected": "A swing to positive CFO from a -$11m base requires the receivables and expense trends to reverse. This sets a target for management that is hard to meet without further aggressive recognition.",
+    "size": "moderate"
+   },
+   {
+    "item": "Fraud-risk model scores",
+    "years": "FY2001",
+    "observed": "Beneish M-score was -0.59, above the -1.78 threshold. Drivers: SGI 2.36, DEPI 1.45, DSRI 1.15 and TATA 0.055. GMI 0.84, AQI 0.79, SGAI 0.46 and LVGI 0.07 pull the other way. Dechow F-score was 0.42 (below 1.00), with rsst 0.29 and an equity issuance flag. Benford MAD was 0.0139 (marginal).",
+    "why_unexpected": "The M-score flags manipulation despite a very low F-score. Both are strongly influenced by hyper-growth, which can raise the M-score without fraud (SGI alone adds a lot). The Benford result is borderline, not a conformity failure. The pattern is mixed, but it is the DSRI, TATA and DEPI components that agree with the AR and cash-flow findings.",
+    "size": "moderate"
+   },
+   {
+    "item": "Inventory turnover",
+    "years": "FY1997-FY2001",
+    "observed": "Inventory days were 266, 189, 277, 187 and 163 (turnover about 2.2x in 2001), which is slow for a device assembler. Inventory growth (+57%) trailed cost of sales (+80%) in 2001, and inventory fell $91k in Q4 on rising shipments.",
+    "why_unexpected": "Turnover is below the 3-5x expected. The improving direction is benign, but the profile's stated 'limited experience in assessing obsolescence' with $2.4m of stock means the reserve estimate matters.",
+    "size": "small"
+   },
+   {
+    "item": "Prior-period figures changed by pooling restatement",
+    "years": "FY1997-FY1998 (restated in the FY1999 10-K)",
+    "observed": "All changes are attributed to the June 1999 AMP pooling. Revenue: 1997 $2,001k to $2,348k (+17%), 1998 $2,118k to $2,495k (+18%). Net loss: 1997 -$3,900k to -$4,022k, 1998 -$4,837k to -$4,925k. 1998 cost of sales +13%, AR $269k to $408k (+51%), PP&E $322k to $498k (+55%), capex +57%, total liabilities +13%, equity $6,049k to $6,011k, CFO -$4,087k to -$4,297k. 1997 SG&A moved twice, from $3,029k to $3,233k (FY1998 10-K, no reason) to $3,552k. 1997 total assets were repeated as $5,691k in the FY2001 10-K. No FY2000 figure was changed later.",
+    "why_unexpected": "A pooling restatement of a business with about $0.3-0.4m of revenue is expected to change the figures, but the SG&A change before the pooling is unexplained. The program ratios mix as-first-published and restated bases (for example, 1998 AR of $269k against restated $408k, so the reported 1999 AR growth of 256% is about 135% on a consistent base and 1998 DSO is about 60, not 46). The FY1998 and FY1999 trends are therefore partly an artefact. No later correction of an error is shown.",
+    "size": "small"
+   },
+   {
+    "item": "Governance and control signals around the 2001 growth",
+    "years": "FY2000-FY2001",
+    "observed": "From the profile: CFO Hughes left under a settlement in June 2001 and the new CFO was in post about nine months at year-end. NT 10-Q for Q2 2001. Audit fees of only $39,800 (FY2000). Schedule II inconsistent with the balance sheet. Dual-dated audit report. Insider loans forgiven as bonuses and new loans in 2001. A customer (USMD, through its parent U.S. Therapies) was paid for in stock. An audit committee of three called independent but with consulting and former-owner ties met twice in 2000. The $78m offering at $17 closed in Nov-Dec 2001.",
+    "why_unexpected": "These raise the incentive and opportunity for aggressive recognition at the moment revenue accelerated and the company raised capital. Separately, none of them is a restatement or an SEC action, and no SEC comment letters or insider trades appear.",
+    "size": "moderate"
+   }
+  ]
+ }
+}

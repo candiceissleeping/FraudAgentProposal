@@ -1,0 +1,122 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2180514,
+   "duration_ms": 40221,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7mbmfc5a; ls external external/10q | head -50; grep -n -i \"2002\\|restat\" external/events.md | head -40",
+     ""
+    ],
+    [
+     "Grep",
+     "U\\.S\\. Medical Devices|USMD|returns|acceptance|extended|consign|bill-and-hold",
+     "/tmp/audit_v4_jail_7mbmfc5a/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7mbmfc5a; sed -n 1195,1215p FY2001.txt; sed -n 2780,2850p FY2001.txt; sed -n 5335,5350p FY2001.txt; grep -n -i \"U.S. Medical\\|USMD\\|receivable\\|concentrat\" external/10q/2001-11-09_2001-09-30.txt | head -30; grep -n -i \"disposable\\|probes\" external/10q/2001-11-09_2001-09-30.txt ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7mbmfc5a; sed -n 696,706p external/10q/2001-11-09_2001-09-30.txt; sed -n 930,942p external/10q/2001-11-09_2001-09-30.txt; grep -n -i \"USMD\\|U.S. Medical\" external/10q/2001-08-15_2001-06-30.txt | head; grep -n -i \"increase in revenue\\|revenues increased\\|net sales increased\\|Rev",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7mbmfc5a; sed -n 288,300p external/10q/2001-08-15_2001-06-30.txt; sed -n 3268,3290p FY2001.txt; sed -n 3110,3180p FY2001.txt; sed -n 1030,1070p external/10q/2001-11-09_2001-09-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_7mbmfc5a; grep -n -i \"quarter\" FY2001.txt | sed -n 1,30p; sed -n 5205,5225p FY2001.txt; sed -n 3180,3192p FY2001.txt; grep -n -i \"net sales\\|product sales\" FY2000.txt | head -12; cat external/letters.csv external/nt.csv | head; tail -5 external/form4.csv",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60473,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Rebuilt USMD sales by quarter from the 2001 10-Qs and the FY2001 10-K (Q1 $645k, Q2 $1,310k, Q3 $1,465k, Q4 $685k, total $4,105k) and derived non-USMD revenue per quarter (FY2001.txt, 10q/2001-08-15, 10q/2001-11-09).",
+   "Compared non-USMD Q4 revenue with the earlier quarters. Q1 was about $2.11m, Q2 $2.23m, Q3 $2.75m and Q4 $4.53m, so Q4 was up about 65% on Q3 (FY2001.txt, 10-Qs).",
+   "Read the revenue-recognition policy, the returns and warranty policy and the allowance policy for any terms on extended payment, consignment, bill-and-hold or right of return (FY2001.txt, MD&A critical accounting policies and Note 1).",
+   "Compared the 2001 revenue captions with the 2000 captions (FY2001.txt MD&A against FY2000.txt). Cryocare system sales were $5,830k in 2000. The 2000 net product sales of $5,968k leave only about $138k for disposables. The 2001 caption 'disposable cryoprobes, procedures and other equipment' was $841k in 2000 and $6,773k in 2001, and it includes mobile procedures.",
+   "Tied Schedule II to the balance-sheet allowance (FY2001.txt). The ending balances of $270k, $407k and $825k match the balance sheet at 1999, 2000 and 2001, but the year labels on the rows (1998, 1999, 2000) are shifted by one year. The earlier note that the 2001 row is missing is therefore a labelling error, not a missing row.",
+   "Checked external/letters.csv, nt.csv and form4.csv, and the 8-K and 10-Q lists, for independent signals. There are no SEC comment letters, no insider trades, and no restatement or amendment of 2001. The only late-filing notice (Q2 2001) was filed the same day as the 10-Q.",
+   "Looked for any post-year-end evidence on collection of December receivables, returns or credits. Nothing after 29 Mar 2002 is in the record, so Q1 2002 collections cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "Non-USMD revenue jumped about 65% in Q4 2001 (from about $2.75m to $4.53m, 87% of Q4 revenue) while USMD fell to $685k. Q4 AR rose $1,251k, the largest quarterly increase.",
+    "explained": "no",
+    "why": "The 10-K and 10-Qs give no customer-level breakdown beyond USMD and no explanation of the Q4 step-up. Nothing independent, such as a collection or shipment record, supports it. The AR build is documented but not explained."
+   },
+   {
+    "item": "Disposables, procedures and other equipment rose from about $0.14m (or $0.84m under the 2001 caption) to $6.8m, and the captions changed in 2001.",
+    "explained": "no",
+    "why": "The 10-K gives no bridge between the old and new captions. Whether the shift from placements and mobile procedures to outright sales or probes was real can't be tested from independent evidence, and the policy text is only management's statement."
+   },
+   {
+    "item": "Policy says revenue is recognised at shipment 'provided acceptance is assured', with no distributor return, extended-terms or sell-through disclosure. Returns are said to be limited to defective products.",
+    "explained": "no",
+    "why": "This is management's statement only. The ex-USMD AR/revenue ratio rose with no disclosed reason, so the absence of disclosed side terms does not show they don't exist."
+   },
+   {
+    "item": "USMD sales were front-loaded: $645k in Q1 and $1,310k in Q2 before the 30 Jun 2001 distribution agreement, then $1,465k in Q3 and only $685k in Q4. This is a concentration in a customer in which Endocare took a $2.84m equity stake.",
+    "explained": "partly",
+    "why": "The USMD decline in Q4 lowers the risk of Q4 channel-stuffing through USMD. The sales ran ahead of the agreement and the customer is linked to an investee, and the filings give no independent support for the volumes."
+   },
+   {
+    "item": "Schedule II year labels are shifted by one year (rows labelled 1998-2000 show the balances for 1999-2001). The allowance combines credit losses and sales returns.",
+    "explained": "partly",
+    "why": "The balances reconcile to the balance sheet, so this is a presentation error and not an unreconciled difference. It still shows weak review of the filing. The allowance is 12.6% of gross AR, which is not thin."
+   },
+   {
+    "item": "AR/Q4 revenue ratio of about 1.10 and DSO of 133 days, rising since 2000.",
+    "explained": "no",
+    "why": "No independent evidence on collection exists in the record. AR growth outpaced revenue growth, and the 10-K says only that credit may be extended on the customer's financial condition."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Revenue +136% to $15,721k. System sales $8,948k and disposables, procedures and other equipment $6,773k against $5,830k and $841k in 2000. USMD $685k in Q4 (13%) and $4,105k for the year (26%). Policy: 'upon shipment ... provided acceptance is assured and collectibility is probable'. Returns only for defective products."
+   },
+   {
+    "file": "external/10q/2001-08-15_2001-06-30.txt",
+    "kind": "management",
+    "detail": "USMD sales of $1,310k for the three months and $1,955k for the six months to 30 Jun 2001. The 5% UST stake was bought for $2,837,293 of stock."
+   },
+   {
+    "file": "external/10q/2001-11-09_2001-09-30.txt",
+    "kind": "management",
+    "detail": "USMD sales of $1,465k in Q3 and $3,420k for nine months (35% of Q3 revenue). AR $4,483k. The explanation for AR growth is only 'continued commercialization'."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Schedule II ending allowance balances of $270k, $407k and $825k tie to the balance sheet, but the rows carry the wrong year labels. KPMG gave an unqualified opinion dated 19 Feb 2002, dual-dated to 25 Mar 2002. This is a clean audit opinion and not proof of valid Q4 shipments."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no insider trades, and no restatement. The only NT 10-Q (Q2 2001) was filed the same day as the 10-Q. These sources show no sign of trouble but also cannot clear the Q4 shipments."
+   }
+  ],
+  "innocent_explanation": "Q4 is the first full quarter of a larger direct and distributor sales force, and Medicare-driven demand for the Cryocare system was rising. The sequential non-USMD step-up could reflect new system placements to urology groups and HealthTronics-type partners, which were being rolled out. Receivables are naturally larger when sales are back-end loaded in the quarter and customers are hospitals and groups that pay slowly. The caption change largely reflects the end of the placement and mobile-procedure model, which the company discloses, and the allowance is not thin."
+ }
+}

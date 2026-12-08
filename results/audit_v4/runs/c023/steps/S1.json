@@ -1,0 +1,221 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.5633357,
+   "duration_ms": 110668,
+   "num_turns": 29,
+   "n_tool_calls": 28,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_f736x9m8/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; ls -R . | head -80; wc -l *.txt; cat external/proxy_index.csv | head -30; head -60 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; grep -n \"FY2001\" -A70 index.md | head -150; sed -n 30,200p external/proxy_index.csv | grep 2001-04",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 2990,3260p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 3260,3560p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 3560,3870p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 2875,2925p FY2001.txt; sed -n 4020,4075p FY2001.txt; sed -n 4360,4560p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; grep -n -i \"customer\\|compet\\|distributor\\|sole source\\|sole-source\\|supplier\" FY2001.txt | sed -n 1,70p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 1470,1490p FY2001.txt; sed -n 1971,2000p FY2001.txt; sed -n 2505,2530p FY2001.txt; sed -n 5060,5405p FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 4100,4150p FY2001.txt; sed -n 4300,4360p FY2001.txt; grep -n -i \"mikus\\|cracchiolo\\|Chief Financial\\|Chief Executive\" FY2001.txt | head -40; grep -n -i \"March 25, 2002\\|reclass\\|restat\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; P=external/proxy/2001-04-20.txt; sed -n 290,345p $P; sed -n 547,800p $P",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 290,345p external/proxy/2001-04-20.txt; sed -n 547,800p external/proxy/2001-04-20.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; sed -n 195,290p external/proxy/2001-04-20.txt; sed -n 800,1020p external/proxy/2001-04-20.txt | grep -v \"^$\" | head -200",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_f736x9m8/external/proxy/2001-04-20.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_f736x9m8/external/proxy/2001-04-20.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; cat external/letters.csv | head; cat external/nt.csv | head; cd external/8k; head -c 2500 2000-05-15_0001003464-00-000010.txt; echo ----; head -c 3500 2001-10-16_0001095811-01-505623.txt; echo ----; head -c 3000 2001-10-17_0001095811-01-505646.txt; echo; head -c 5000 ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8; for f in FY1997 FY1998 FY1999 FY2000; do echo \"=== $f\"; grep -n -i \"KPMG\\|Ernst\\|going concern\\|substantial doubt\" $f.txt | head -14; done; grep -n -i \"Item 3\\.\\|LEGAL PROCEEDINGS\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_f736x9m8 && grep -n -i \"KPMG\\|Ernst\\|going concern\\|substantial doubt\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -50",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"LEGAL PROCEEDINGS\" -A12 FY1997.txt FY1998.txt FY1999.txt FY2000.txt | grep -v \"^--$\" | head -120",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"ITEM 3\\.\\|ITEM 9\\.\" -A10 FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -150",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 2190,2245p FY1997.txt; sed -n 1840,1870p FY1998.txt; sed -n 1655,1675p FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1145,1180p FY1997.txt; sed -n 1159,1200p FY1998.txt; grep -n \"LEGAL\" FY1999.txt FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1046,1075p FY1999.txt; sed -n 1049,1070p FY2000.txt; grep -n -i \"revenue recognition\" -A22 FY1997.txt | sed -n 1,45p; grep -n -i \"revenue\" FY1999.txt | sed -n 1,30p",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1070,1085p FY2000.txt; head -c 1500 external/10q/1999-11-22_1999-09-30_amended.txt; echo; for f in external/amend/*; do echo == $f; sed -n 1,60p $f | head -c 1200; done; grep -n -i \"Hughes\\|Cracchiolo\\|Battles\\|Quilty\" external/10q/2001-0[58]*.txt external/10q/2001-11*.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1070,1085p FY2000.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"Hughes\\|Cracchiolo\\|Battles\\|Quilty\" external/10q/2001-05-15_2001-03-31.txt external/10q/2001-08-15_2001-06-30.txt external/10q/2001-11-09_2001-09-30.txt | head -20; head -c 1500 external/10q/1999-11-22_1999-09-30_amended.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "head -c 1500 external/amend/1997-07-08_10-K-A_1996-12-31.txt; grep -n -i \"Mikus\" FY2001.txt | head -3; sed -n 2360,2372p FY2001.txt; grep -n -i \"rights plan\\|poison\\|preferred share\" FY1999.txt | head -4",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"Mikus\" external/10q/2001-11-09_2001-09-30.txt | head; grep -n -i \"promissory\\|loan to\\|recourse\" external/10q/2001-11-09_2001-09-30.txt | head -12; python3 -c \"\nprint(5733.563/15721*365, 5733.563/5212.887*92, 2113.766/6671*365, 4105/15721)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Endocare, Inc. (Irvine, CA; Nasdaq: ENDO) is a development-stage-to-early-commercial medical device company in urology. It was spun off from Medstone International on 1 Jan 1996. The FY2001 10-K describes its focus as prostate cancer and BPH. Its main product is the FDA-cleared Cryocare Surgical System, a cryosurgery system for prostate cancer. US commercial sales began in July 1999, when Medicare began national reimbursement coverage. Before that the company relied on a mobile cryosurgery service business. It is also developing the Horizon Prostatic Stent for BPH. The 10-K calls the industry 'subject to intense competition'. Named competitors: Cryomedical Sciences, Galil Medical, Theragenics and North American Scientific in prostate cancer. Urologix, VidaMed, Bard, ACMI/Circon, J&J, Boston Scientific and AMS in BPH, bladder disease and incontinence. AMS, Mentor and Pfizer in erectile dysfunction. Many competitors have 'significantly greater financial and human resources'. The competitive picture changed over the five years. In 1996-98 the company was a small R&D firm in IP litigation with Cryomedical (CMS). From 1999, Medicare coverage opened a market. In March 2000 it sued Galil and CMS for patent infringement. CMS settled in Dec 2000 and stipulated that Endocare's cryo-cooling/ultrasound/temperature patent is valid. Galil counterclaimed in Aug 2000, and the Galil case was stayed Dec 2000 pending settlement talks. In Feb 2002 the Timm Medical acquisition moved Endocare into erectile dysfunction, incontinence and bladder cancer products. Its sales force grew from 26 to about 80 people.",
+  "revenue_sources": "Revenues were $2.35m (1997), $2.50m (1998), $3.46m (1999), $6.67m (2000) and $15.72m (2001), up 136% in 2001. 2001 detail: Cryocare Surgical System unit sales $8,948k (57%). Disposable cryoprobes, procedures and other equipment $6,773k (43%), up from $841k in 2000. 2000 detail: Cryocare system sales $5,830k. Mobile cryosurgical procedures were $1,133k in 1999 and $703k in 2000, and 'immaterial' in 2001. Other items: $125k license revenue from CryoCath (Sept 2001), collaborative and research revenue in 1996-98, and a per-use placement program for systems. Gross margin was 51% (1999), 55% (2000) and 66% (2001). Quarterly 2001 revenue was $2.76m, $3.54m, $4.21m and $5.21m. Q4 was 33% of the year. Net losses were $4.0m (1997), $4.9m, $9.3m, $12.4m and $5.9m (2001). Accumulated deficit was $38.1m. Operating cash flow was -$11.3m in 2001. After Feb 2002, Timm Medical products add erectile dysfunction, incontinence and BPH lines. Geography: 93% US and 7% foreign in 2001.",
+  "revenue_recognition": "Revenue is recognised 'upon shipment' of system units and disposable cryoprobes, including sales to distributors, 'provided acceptance is assured and collectibility is probable'. For the earlier placement programme, per-use fees are recognised on completion of each procedure. The placed unit is capitalised and depreciated over 3 years into cost of revenues ($1.27m gross at Dec 2001). Mobile procedures are recognised per procedure. Collaborative or licence revenue is recognised as activities or milestones occur (1997-98). Collectibility is judged from the buyer's financial condition and history. The company says SAB 101 adoption caused no material change. Returns are generally not permitted except for defective products within one year. There is a 12-month warranty accrued at sale. No contract-level terms are disclosed on distributor return rights, extended payment terms, or sell-through. Revenue is recognised at shipment to distributors, and the largest distributor is a company in which Endocare holds an equity interest (see customers). Risk flags: AR rose 171% (from $2.11m to $5.73m) against 136% revenue growth. DSO is about 133 days on annual revenue, about 101 days on Q4 revenue, and about 116 days at end-2000. The allowance is $825k, against $406.6k in the prior year. The balance sheet shows $406,639 for 2000 and $825,000 for 2001, but Schedule II shows $825,000 as the end-2000 balance and has no 2001 row, so the two are inconsistent. Revenue is concentrated in Q4. Distributor shipments were rising rapidly.",
+  "customers_and_suppliers": "Sales are to urologists, urology groups, hospitals and distributors, with international distributors in Germany, China, Brazil and elsewhere. Major concentration in 2001: U.S. Medical Devices, Ltd. (USMD) accounted for 26% of revenues ($4,105k, 13% of Q4). USMD held $905k of net AR, and one customer was 16% of AR. The 10-K says 'loss of U.S. Medical Devices as a distributor would have a material adverse effect'. In 2000 and 1999 no customer exceeded 10% of revenue, but two customers were 29% of AR at end-2000. USMD is a subsidiary of U.S. Therapies LLC, a national urology group of more than 150 urologists. On 30 June 2001 Endocare issued 213,010 shares valued at $2,837,293 for about 5% of U.S. Therapies (about 9% of outstanding Class A units). Simultaneously USMD received exclusive rights to the Cryocare system in 16 states and to HealthTronics Surgical Services and affiliates. This is a related-party-like customer arrangement: the company paid for its distributor's equity with its own stock. Suppliers: 'a limited number of unaffiliated third-party suppliers' for components, with no named suppliers or volumes. Qualigen supplies a PSA test under a 5-year distribution agreement (June 2001, expanded Sept/Oct 2001). Sanarus Medical (breast cryoablation) is licensed and supplied by Endocare, which manufactures the device. CryoCath Technologies buys co-developed cardiac probe systems under a global supply and market access agreement (Sept 2001).",
+  "financing_and_covenants": "The company has been funded by equity and convertible debt, with no profits. 1997: $7.8m private placement (Jan 1997) and a 1998 placement of 2m shares. June and July 1999: $8m of 7% convertible debentures to Brown Simpson funds, converted into 1,475,610 shares in Q2 2000. May 2000: another $8m of 7% debentures due 2003, convertible at $6.75, all converted by July 2001 (small interest paid in shares). Nov 2000: stock sold to SAFECO funds. Nov-Dec 2001: public offering of 4.6m shares at $17.00, raising $78.2m gross ($5.6m expenses). Result: cash was $83.2m at 31 Dec 2001, against $22.0m in 2000 and $7.4m in 1999. Debt was nil at end-2001, and stockholders' equity was $94.6m (a deficit of $0.48m in 1999). The bank credit line ($1m) matured July 2001 with no balance, and the company expects to replace it. No covenants disclosed in the FY2001 10-K. Cash used in operations was $11.3m in 2001. The company expects 'positive cash flows from operations in the year 2002' and says cash is sufficient for at least 12 months. The Timm Medical purchase (about $11m cash plus 1.62m shares) was closed in Feb-Mar 2002 from the offering proceeds. A shareholder rights plan (Series A Junior Participating Preferred) was adopted March 1999. There is no regulatory capital requirement. Insider loans: see related parties.",
+  "investments_acquisitions_unconsolidated": "Subsidiary: Advanced Medical Procedures, Inc. (AMP), acquired June 1999 for 260,000 shares (pooling-style restatement; Byrnes got 102,413 shares). Cost-method investments (no significant influence claimed): (1) Sanarus Medical - $300k for 5% in Oct 1999, plus a warrant for about 79% of Sanarus' stock at that time, granted in return for a manufacturing, supply and licence agreement; ownership fell to 2% (max about 22% fully diluted) after dilution; a $250k bridge loan in June 2001 was repaid July 2001. CEO Mikus and director Bernardoni sit on Sanarus's board, and director Kaganov and others are in the funding syndicate. (2) U.S. Therapies LLC - $2.84m of stock for about 5% (9% of Class A units) on 30 June 2001, which is also the parent of the 26% customer USMD. (3) Medical Resources Management (MRM): $250k in Sept 2000, converted July 2001 to about 308,000 shares of Emergent Group. Fair value is below cost at end-2001, no impairment recorded, and the company says it will monitor. Other: CryoCath alliance (Sept 2001), Qualigen distribution agreement (Jun/Sept 2001). Investments, intangibles and other assets rose from $1.50m to $4.04m. Subsequent event: Timm Medical Technologies acquisition for about $11m cash plus 1,620,530 shares, signed 21 Feb 2002, to be accounted for as a purchase. Goodwill and intangibles will arise, and SFAS 142 applies from 2002. No unconsolidated special-purpose entities are disclosed.",
+  "judgemental_policies_and_estimates": [
+   "Revenue recognition at shipment to distributors and customers, with 'acceptance assured and collectibility probable' (a judgement). Distributor and concentrated sales, including sales to an investee's subsidiary",
+   "Allowance for doubtful accounts, assessed by 'specific identification' on customers' financial condition (allowance $825k on $6.56m gross AR; AR up 171%; inconsistent presentation between balance sheet and Schedule II)",
+   "Sales returns and warranty accruals (12 months; based on historical repair costs; limited history)",
+   "Inventory reserves for slow-moving and obsolete stock ('limited experience in assessing obsolescence'; inventory $2.4m, up from $1.5m)",
+   "Valuation of equity investments and impairment (cost-method; MRM below cost; U.S. Therapies $2.84m acquired with stock; Sanarus warrant for about 79% of Sanarus)",
+   "Fair value of stock issued for investments and services, and Black-Scholes expense on options to consultants and for performance goals; employee options accounted for under APB 25 with pro forma disclosure",
+   "Depreciation of placed Cryocare systems over 3 years and impairment of long-lived assets",
+   "Loans to officers and forgiveness recorded as compensation; recourse notes issued for stock ($1.03m receivable from stockholders)",
+   "Purchase accounting and goodwill for Timm Medical (2002); deferred tax valuation allowance (full allowance, net operating losses)",
+   "Capitalisation versus expensing of R&D and product-development costs"
+  ],
+  "performance_measures_and_targets": "Headline measures are revenue growth (up 136% in 2001), gross margin (66%), the pace of net loss reduction, cash balance and cash burn, system placements and probe sales, installed base, FDA/CE regulatory milestones (Horizon stent) and the share price (the stock rose from about $9 in Jan 2000 to $12.72 at end-2000, and the public offering was priced at $17). Management says it expects 'positive cash flows from operations in the year 2002'. Lender covenants: none disclosed. Compensation (2001 proxy, for fiscal 2000): there are no employment or severance agreements for named executives. Pay is base salary plus a discretionary bonus tied to 'net sales and progress in the achievement of development milestones', plus stock options under the 1995 Stock Plan. No numeric bonus targets are disclosed. CEO Mikus: salary $200,000 (from $150,000), bonus $85,066, of which $31,066 was paid by forgiveness of a stock-purchase note. In 1999 he was paid $150,000 plus $67,406. He held 646,250 exercisable options worth $7.7m in-the-money at 12/31/00, and 93,750 unexercisable. Options vest over 4 years and accelerate on a change of control. The Compensation Committee met once in 2000. Management therefore has large equity-linked incentives tied to revenue and share price. Bonuses are partly 'paid' by forgiveness of company loans (about $81.7k aggregate in 2000). Timm and CryoCath deals support a growth narrative.",
+  "changes_over_five_years": [
+   "1997: stock began trading on Nasdaq SmallCap on 28 Feb 1997 (previously the OTC bulletin board); $7.8m private placement in Jan 1997; auditor was KPMG after earlier change from Ernst & Young; the CMS lawsuit was pending; 10-K/As for FY1996 were filed three times in 1997; late 10-Q for Q1 1997.",
+   "1998: product revenue fell 29%; 2m shares placed (April 1998 commitments); revenue $2.5m, net loss $4.9m.",
+   "1999: shareholder rights plan (Mar 1999); the CMS suit was dismissed on 26 Mar 1999; AMP acquired June 1999; Medicare national coverage from July 1999 and start of commercial Cryocare sales; $8m of convertible debentures; officer stock loan ($1.03m); revenue $3.5m, net loss $9.3m; equity deficit $(0.48)m; 10-Q/A for Q3 1999 (Nov 1999).",
+   "2000: patent suits against Galil and CMS (Mar 2000); CMS settled Dec 2000; $8m more convertible debentures (May 2000); the 1999 debentures converted; SAFECO placement (Nov 2000); revenue $6.7m (+93%); net loss $12.4m; officer loans forgiven as bonuses.",
+   "2001: revenue +136% to $15.7m with a shift from the placement programme to outright system sales; U.S. Therapies investment and USMD exclusive distribution (30 June 2001); new CFO/COO Cracchiolo (June 2001) replaced CFO Hughes (settlement June 2001); the debentures were fully converted; follow-on offering raised $78m (Nov-Dec 2001); cash $83.2m; the bank line expired; CryoCath, Qualigen and Sanarus alliances; breast-cryoablation FDA clearance for Sanarus (Oct 2001); new Irvine HQ lease (Nov 2001); NT 10-Q for Q2 2001; the stock rose sharply.",
+   "Feb-Mar 2002: Timm Medical acquisition (about $11m cash plus 1.62m shares), broadening from one product to a multi-product urology company; 10-K was filed 29 Mar 2002 with the audit report dual-dated to 25 Mar 2002.",
+   "Over the five years the company moved from a research company with a tiny revenue base to a commercial company with distributor reliance, from equity deficit to $94.6m equity, and from a mobile-service model to equipment sales."
+  ],
+  "auditor_by_year": {
+   "FY1997": "KPMG Peat Marwick LLP (Orange County) - unqualified; report dated 6 Feb 1998 except note 14 as of 24 Mar 1998. Ernst & Young LLP audited the 1995 division financial statements (unqualified).",
+   "FY1998": "KPMG LLP - unqualified; dated 15 Feb 1999 with several note dates to 26 Mar 1999",
+   "FY1999": "KPMG LLP - unqualified",
+   "FY2000": "KPMG LLP (Orange County) - unqualified, 8 Feb 2001",
+   "FY2001": "KPMG LLP (Costa Mesa) - unqualified, 19 Feb 2002 except notes 1 and 15 as of 25 Mar 2002 (no going-concern paragraph in any year)"
+  },
+  "auditor_changes_or_disagreements": "Item 9 reads 'None' or 'Not applicable' in every year (FY1997-FY2001). One change of auditor from Ernst & Young to KPMG occurred before the period (disclosed in the 1997 and 1998 proxies; E&Y was the principal accountant for the 1995 division financials). No disagreements are disclosed. KPMG was proposed again for FY2001 in the 2001 proxy. Auditor fees are very small for a company growing this quickly: audit fees were $39,800 for 2000 and other fees (tax) $11,950. There were no financial-systems design fees.",
+  "internal_control_findings": "None disclosed. No management report on internal control, no material weakness or reportable-condition disclosure in any of the annual reports. The audit committee charter (adopted June 2000) includes review of 'internal accounting controls'. Control-related signals in the public record: 10-K/A filings for FY1996 (Mar, May, July 1997), a 10-Q/A for Q3 1996 (May 1997) and a 10-Q/A for Q3 1999 (Nov 1999); late 10-Q notices in May 1997 and August 2001 (the latter attributed to EDGAR software); an allowance inconsistency between Schedule II and the balance sheet in the FY2001 10-K; a typo/duplicate phrases in MD&A; R&D as a percentage of sales quoted as 23% in the text against 22% in the table. The dual-dated audit report (notes 1 and 15 as of 25 Mar 2002) fits the Timm Medical subsequent event.",
+  "management_turnover": "CEO: Paul W. Mikus is co-founder, Chairman, President and CEO throughout 1996-2002 (no change). CFO: William R. Hughes (Senior VP and CFO, also Secretary, 1998-2001) left under a 'Change in Employment Status and Settlement Agreement and Release' effective 25 June 2001. John V. Cracchiolo was hired 11 June 2001 as COO and CFO (and Secretary) and signed the FY2001 10-K as principal financial and accounting officer, so the CFO was in post for about 9 months at the FY2001 year-end. Other officers: David Battles (offer Sept 2000), Holly Williams (Aug 2000), Kevin Quilty (Feb 2001); Jerry Anderson (SVP Sales and Marketing from July 1999, later President of AMP). Vincent Cutarelli (Sr VP RA/QA) and Jay Eum (CTO) are long-serving. Directors: Bernardoni (since 1995), Byrnes and Gerson (Aug 1997), Kaganov (Jan 1999), Strauss (Feb 1999), Mikus; the board was stable. Counsel: no change disclosed. Auditor: no change in the five years (KPMG). Strauss and Byrnes both have consulting agreements with the company (Strauss 2001, Byrnes 1997), and Kaganov's consulting agreement dates from Jan 1999.",
+  "management_domination": "Yes, to a moderate degree. Mikus is founder, Chairman, President and CEO and holds the largest option position (about 740,000 options, 646,250 exercisable at 12/31/00). He sits on the board of Sanarus and MRM, two investees of the company. He signed the 8-Ks and the 10-K. He has no employment agreement. The 10-K calls him a key person. The board is small (6 directors, 5 outside). The audit committee (Bernardoni, Byrnes, Gerson) met only 2 times in 2000, and the compensation committee 1 time. The committee members are called 'independent' although Byrnes was a former owner of AMP (received 102,413 shares), was guarantor of the AMP loan, and has a consulting agreement with the company. Bernardoni is a venture investor in Sanarus and Gerson is president of Foundation Research, Inc. (which has a scientific advisory board agreement with the company, Dec 1997). Directors are paid only in options. Insider loans and forgiveness (Anderson $1.03m full-recourse note for stock; Mikus, Cutarelli, Eum and Hughes notes forgiven as bonuses in 2000; new notes by Mikus in July/Aug 2001 and other officers $149,800 at 12%) point to a lax control culture. The finance function is small, with a new CFO in 2001.",
+  "legal_and_regulatory_proceedings": "Nov 1996 - Mar 1999: Cryomedical Sciences v. Endocare and Dr Chang (Montgomery County, Maryland), alleging breach of contract, trade-secret misappropriation and unfair competition, seeking at least $10m compensatory and $20m punitive damages. The injunction was modified Sept 1997, settlement talks began in Nov 1997, and the suit was dismissed by stipulation on 26 Mar 1999. March 2000: Endocare filed patent infringement suits against Galil Medical (C.D. Cal.) and against Cryomedical Sciences. Galil counterclaimed Aug 2000. Galil proceedings stayed 13 Dec 2000 pending settlement discussions. CMS settled in Dec 2000 (consent judgment 20 Dec 2000, validating the patent, with cross-licences). FY2001 10-K Item 3: not a party to litigation expected to be material. The company has received occasional third-party infringement correspondence. Regulatory: FDA 510(k) clearance for Cryocare, CE Mark; Medicare national coverage July 1999; FDA clearance for Sanarus Visica breast system (17 Oct 2001). No SEC investigation, no SEC comment letters (external/letters.csv is empty), no regulatory agreements and no restatement disclosed through 29 Mar 2002.",
+  "external_events": [
+   "1997-01-31, 8-K (external/8k/1997-01-31): private placement of 2,218,714 shares for $7.77m gross.",
+   "1997-03-04, 1997-05-30 and 1997-07-08: three 10-K/A amendments for FY1996 (external/amend/); 1997-05-30 10-Q/A for Q3 1996 (external/10q/1997-05-30_1996-09-30_amended.txt): repeated amendment of early filings.",
+   "1997-05-16, NT 10-Q for Q1 1997 (external/nt/1997-05-16_NT_10-Q.txt): late filing, no reason given.",
+   "1997-03-06 DEF 14A (external/proxy/1997-03-06.txt): Ernst & Young replaced by KPMG Peat Marwick.",
+   "1998-04-23, 8-K: placement commitments for 2m shares (external/8k/1998-04-23).",
+   "1999-06-03, 8-K: rights plan (Series A junior participating preferred dividend declared 5 Mar 1999).",
+   "1999-06-14 and 1999-08-06, 8-Ks: $5m and $3m of 7% convertible debentures to Brown Simpson (external/8k/).",
+   "1999-11-22, 10-Q/A for Q3 1999 (external/10q/1999-11-22_1999-09-30_amended.txt): amendment filed a week after the original of 1999-11-15.",
+   "2000-05-15, 8-K (filed with Q1 10-Q; event 24 Apr/5 May 2000): $8m more 7% convertible debentures due 2003 (external/8k/2000-05-15).",
+   "2000-12-15, 8-K: common stock purchase agreement of 22 Nov 2000 with SAFECO 401(k) plan and funds (external/8k/2000-12-15).",
+   "2001-04-20, DEF 14A (external/proxy/2001-04-20.txt): KPMG reappointed; audit fees $39,800 and other fees $11,950; loans to officers; Section 16 filings late for Bernardoni and Battles; Compensation Committee Bernardoni/Byrnes/Gerson.",
+   "2001-08-15, NT 10-Q for Q2 2001 (external/nt/2001-08-15_NT_10-Q.txt): late because of 'technical difficulties' using updated EDGAR software; the 10-Q was filed the same day.",
+   "2001-09-26, 8-K: joint press release with CryoCath Technologies (external/8k/2001-09-26).",
+   "2001-10-16, 8-K: Qualigen expanded distribution agreement; 2001-10-17, 8-K: FDA 510(k) clearance for Sanarus breast treatment (external/8k/).",
+   "2002-03-05, 8-K: Timm Medical merger agreement dated 21 Feb 2002 (about $11m cash and 1.62m shares), expected to close 25 Mar 2002 (external/8k/2002-03-05).",
+   "Insider trades: external/form4.csv and events.md show no open-market purchase or sale by an officer or director in 1997-2002 (including around the Nov 2001 offering).",
+   "SEC comment letters: none (external/letters.csv has no entries). Dividends: none paid; the rights plan is the only capital-structure event."
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.068028,
+   "duration_ms": 21226,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 23146,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue growth",
+    "expected": "AR should grow roughly in line with revenue (or slightly slower as the mix moves to probes and system sales to urologists on normal 30-60 day terms). DSO should stay in a stable band of roughly 60-90 days from 1999 to 2001, with no sharp rise in 2001. With revenue up 136% in 2001, AR should be roughly $3.5-4.5m, not far above that.",
+    "reason": "Revenue is recognised at shipment to physicians, hospitals and distributors. Reimbursement-driven demand and reasonable customer credit should not require longer terms. Faster AR growth than revenue, or DSO above 100 days, would point to channel stuffing, extended terms to distributors, or premature recognition, particularly with the 26% distributor USMD, in which Endocare holds equity and which Endocare paid for with its own stock."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash flow should be negative and of similar size to the net loss in every year 1997-2001. It should be somewhat worse than the loss while the company builds receivables and inventory, partly offset by non-cash charges (depreciation, option and stock compensation). In 2001 the loss should narrow to roughly $5-6m and operating cash burn should be of similar order, with no large positive gap between CFO and net income.",
+    "reason": "This is an early-commercial medical device company still carrying R&D, SG&A and a growing sales force. Working-capital investment from 136% growth consumes cash. If CFO were much weaker than the net loss, earnings would be of low quality and driven by receivables. A narrowing of the loss with no matching improvement in cash flow would be a warning sign."
+   },
+   {
+    "relationship": "Revenue pattern across quarters and years",
+    "expected": "Revenue should climb steadily from $2.4m (1997) to $2.5m, $3.5m, $6.7m and about $12-16m in 2001. Quarterly revenue in 2001 should rise smoothly, with Q4 at no more than 30% of the year. Mix should shift toward recurring disposable probes as the installed base grows, so probe and procedure revenue should grow faster than system sales over time.",
+    "reason": "Medicare national coverage (July 1999) opened the market. Adoption by urologists is gradual. A disposables base should produce recurring revenue tied to installed units. Revenue concentrated in Q4 or in system sales to a single distributor would suggest period-end pressure to meet targets."
+   },
+   {
+    "relationship": "Gross margin",
+    "expected": "Gross margin should rise gradually from about 50% in 1999 toward the 55-65% range as volume increases and disposables mix improves, then level off. Moves of more than a few points a year should be explainable by mix.",
+    "reason": "Fixed manufacturing overhead is absorbed over higher volume, and disposable probes carry higher margins than capital equipment. Placement-program depreciation is a cost of revenue. A sudden jump in 2001 with a shift away from placements to outright sales and distributor sales needs a check against cost trends and pricing."
+   },
+   {
+    "relationship": "Operating margin and net loss",
+    "expected": "Operating losses should persist but shrink as a percentage of revenue, from deeply negative (below -150% in 1999) toward -30% to -50% by 2001, as revenue scales faster than SG&A and R&D. The absolute loss may rise in 2000 with the sales force build and then narrow in 2001. Interest income should rise after the November 2001 offering but only affect the last weeks of the year.",
+    "reason": "Fixed R&D, clinical, regulatory and litigation costs are spread over a larger revenue base, while the sales force expansion (26 to about 80 people) and patent litigation add expense. A swing to profit in 2001 would be too fast for the cost structure and would suggest aggressive recognition."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. AR",
+    "expected": "The allowance should be about 5-10% of gross AR and should move in line with AR, with write-offs small. Schedule II should reconcile with the balance-sheet allowance in each year, showing additions, write-offs and ending balances matching the balance sheet.",
+    "reason": "Customers are mostly physician groups and hospitals with reimbursement from Medicare, so credit losses should be modest, but a thin-history company with distributor concentration should keep a reserve proportional to AR growth. A reserve that does not rise with AR, or which does not tie to Schedule II, indicates weak controls over estimates or under-reserving."
+   },
+   {
+    "relationship": "Inventory",
+    "expected": "Inventory should grow with sales and cost of goods sold, with turnover stable at about 3-5 times a year. A rise to roughly $2-3m by 2001 is reasonable, with inventory reserves a small share of the total.",
+    "reason": "The company assembles systems and probes from third-party components and needs safety stock for rapid growth. Inventory building faster than cost of sales would signal obsolescence risk or overstated assets. Inventory falling while sales soar would conflict with the volume reported."
+   },
+   {
+    "relationship": "Deferred revenue and warranty accruals",
+    "expected": "Deferred revenue should be small or nil because revenue is recognised at shipment. Warranty accruals should be modest and grow with system sales. Any significant deferred revenue would come from SAB 101 effects, distributor arrangements or service contracts.",
+    "reason": "The policy is shipment-based with a 12-month warranty accrued at sale and no multi-element arrangements disclosed. A lack of deferral despite exclusive distribution rights and equity-linked distributor deals would raise the question of whether recognition at shipment is appropriate."
+   },
+   {
+    "relationship": "Cash, equity and financing",
+    "expected": "Cash should track financing inflows: small balances ($7m or less) through 2000, then a jump to about $80m at end-2001 from the Nov-Dec 2001 offering. Equity should move from a deficit around 1999 to about $90m+ in 2001, driven by stock issuance and debenture conversions, not by retained earnings. Debt should fall to nil as convertible debentures convert.",
+    "reason": "A loss-making company funds itself through equity and convertible debt. Interest income should be minimal until the offering. Any significant growth in equity from non-cash items such as stock issued for investments (U.S. Therapies) should be small and visible in the financing and non-cash disclosures."
+   },
+   {
+    "relationship": "Investments, related-party items and equity-for-assets deals",
+    "expected": "Investments and other assets should be small (a few million dollars) and rise modestly with cost-method stakes. Officer loans should be small (about $1m) and not rise materially. No impairment is expected unless fair values fall, though one holding (MRM/Emergent) is below cost.",
+    "reason": "Strategic stakes in distributors and development partners are typical of small device firms, but paying for a customer's equity with stock while that customer buys 26% of revenue circularly links the sale and the investment. Any growth in related-party items beyond what is disclosed would indicate weak governance."
+   },
+   {
+    "relationship": "Audit fees and scale of the finance function",
+    "expected": "Audit fees should rise with company size and complexity, from tens of thousands of dollars to at least about $100k by 2001, and the finance staff should grow with the sales force and acquisitions.",
+    "reason": "Revenue grew sixfold in two years, with multiple investments, convertible debt and a new CFO. A very low fee, such as $39,800, and a small finance team would suggest limited audit effort and thin control capacity relative to the growth."
+   }
+  ]
+ }
+}

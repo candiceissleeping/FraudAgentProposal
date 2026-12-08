@@ -1,0 +1,147 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.167396,
+   "duration_ms": 68530,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 42111,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs. revenue: receivables grow roughly in line with sales; DSO stable at about 60-75 days and slightly higher in FY2001; no clear outgrowth of sales.",
+    "observed": "DSO fell steadily from 89 to 77, 74, 72 and 69, and receivables growth tracked sales (FY1999 +9% vs sales +14%; FY2000 +18% vs +21%). The FY2001 -19% receivables and -16% revenue are a basis mismatch: FY1997-FY2000 include Medical and FY2001 does not. On the restated continuing basis in the profile (sales +24%, receivables +24% to $90.7M), growth is in line, and DSO is about 69-70 on both bases. Quarterly receivables ($86.6M, $94.0M, $90.7M) are consistent with the year-end figure. DSO did not rise despite the slower customer payments management cites, and it is lower than the expectation implied.",
+    "consistent": true
+   },
+   {
+    "expectation": "Cash flow from operations vs. net income: operating cash flow well below net income in FY2000 and FY2001 because of the non-cash gains, but still positive at roughly $30-70M before the gains.",
+    "observed": "Operating cash flow was negative in both years: -$44.0M in FY2000 against net income of $69.9M, and -$54.7M in FY2001 against $100.8M. It was positive in FY1997-FY1999 ($29.3M, $18.4M, $38.6M). Even after removing the $33.5M after-tax Lambda gain and the $71.8M after-tax Medical gain, income of about $36M and $29M sits against negative operating cash flow. Accruals to assets are 0.153 and 0.178, and RSST is 0.269. The direction is right, but the sign and size are not.",
+    "consistent": false
+   },
+   {
+    "expectation": "Inventory vs. cost of sales and backlog: inventory grows faster than cost of sales in FY2001 as backlog falls, with a visible reserve ($13.9M at Lambda).",
+    "observed": "On the table's mixed basis, inventory days fell from 159 to 142. Using the profile's restated continuing figures, inventory rose 27% ($85.0M to $108.0M) while cost of sales rose about 34% ($207.7M to $278.2M), so days on hand were flat to slightly lower (about 149 to 142). The $13.9M charge is recorded. Quarterly inventory fell from $132.3M in Q1 to $108.0M by year end. Inventory grew more slowly than cost of sales, but the write-down and the cancellations explain this partly. The expected build-up is not visible.",
+    "consistent": false
+   },
+   {
+    "expectation": "Gross margin: about 44-46% in the boom years and down to about 42% in FY2001 (41.8%, or 44.7% before unusual charges), and not rising.",
+    "observed": "Continuing gross margin fell from 45.9% (restated FY2000: $176.3M on $384.0M) to 41.8%. The table's mixed-basis series (52.6%, 48.2%, 47.1%, 49.0%, 41.8%) also shows a decline in FY2001.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin and expenses: operating margin of about 7-10% before unusual items, squeezed in FY2001. Income from continuing operations of $27.5M is well below the $61.2M of FY2000. Pro forma EPS should not rise while GAAP earnings fall.",
+    "observed": "Operating margin was 7.2% in FY2001 ($34.3M), within the expected range. Income from continuing operations fell from $61.2M to $27.5M, as expected. Pro forma EPS from continuing operations nevertheless rose, from $1.01 to $1.21, while GAAP income from continuing operations fell by more than half. The gap comes from excluding the Lambda gain, IPR&D and unusual charges. This is the pattern the expectation warned about.",
+    "consistent": false
+   },
+   {
+    "expectation": "Allowance for doubtful accounts and returns: steady or higher as a share of receivables in FY2001 as the downturn bites.",
+    "observed": "The allowance ratio was 5.3% in FY2001 against 6.0% in FY2000, 4.8% in FY1999 and 5.5% in FY1998. The allowance fell from $6.8M to $4.8M while customers paid more slowly. Part of the drop reflects Medical leaving the base, because FY2000 is on the old basis. The ratio is slightly lower than expected, not higher.",
+    "consistent": false
+   },
+   {
+    "expectation": "Deferred revenue under SAB 101: small (under 2% of sales) and rising in FY2001 after adoption.",
+    "observed": "Deferred revenue was $9.7M in FY1999, $11.8M in FY2000 and $3.1M in FY2001 (0.7% of FY2001 sales). It is small as a share of sales, but it fell by 74% in the year SAB 101 was adopted instead of rising. Medical's service contracts probably account for most of the drop, but no continuing-basis prior figure is available to confirm that. The cumulative-effect charge was only $112K.",
+    "consistent": false
+   },
+   {
+    "expectation": "Warranty reserve about 2-3% of sales, with provisions roughly matched by claims.",
+    "observed": "The reserve is $11.5M, or 2.4% of FY2001 sales ($477.9M), and the FY2001 provision of $14.9M is about 3.1% of sales. Both are within the expected range. The warranty roll-forward for earlier years is not in the figures supplied.",
+    "consistent": true
+   },
+   {
+    "expectation": "Goodwill, acquisitions and gains: balance sheet growth explained by the equity offering, the Lambda IPO, the Medical sale proceeds and the acquisitions; Lumenis stock carried below its closing value.",
+    "observed": "Total assets rose 50% in FY2000 ($495M to $745M) and 17% in FY2001 (to $874.5M). Equity rose from $277M to $462M and then to $598M. This fits the $91.9M offering, the $92.7M Lambda IPO and the gains. Debt was little changed ($80.5M to $89.7M). The Lumenis shares are at $109.1M against $124.4M at closing, as expected. Goodwill itself is not in the supplied figures, so the +143% cannot be checked here. Growth in total assets is explained by the known events.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Negative operating cash flow in both gain years, with a very large gap to earnings",
+    "years": "FY2000, FY2001",
+    "observed": "Operating cash flow was -$44.0M (FY2000; -$44.4M restated to continuing) and -$54.7M (FY2001), against net income of $69.9M and $100.8M. After removing the non-cash gains, an unexplained gap of roughly $60-85M remains in each year. The FY2000 Q4 operating cash flow was -$49.3M in the quarter with peak sales and a flat receivables balance ($109.4M to $112.4M). FY2001 Q3 was -$61.0M, the quarter of the Medical sale. Part of FY2001 may be tax paid on the $116.6M gain, which would be a classification question (investing vs operating). Accruals to assets of 0.15-0.18 are also far above the earlier -0.05 to 0.00.",
+    "why_unexpected": "The profile expected positive operating cash flow of about $30-70M before the gains. Receivables and inventory growth ($45M together in FY2000) does not explain a negative figure. This is the standard accrual-quality warning (RSST 0.269, TATA 0.178), although the M-score and F-score components partly reflect the gains.",
+    "size": "large"
+   },
+   {
+    "item": "Net income driven by non-operating gains; pro forma measures diverge from GAAP",
+    "years": "FY2000, FY2001",
+    "observed": "FY2000 Q4 net income of $45.0M is 64% of the year, from the $55.1M pre-tax ($33.5M after-tax) gain on Lambda Physik stock, booked to income rather than to equity. FY2001 net income of $100.75M includes $71.8M from the Medical sale, which is $73.2M of discontinued operations in total. Pro forma EPS rose ($1.01 to $1.21) while income from continuing operations fell from $61.2M to $27.5M.",
+    "why_unexpected": "Reported net income growth (+491% and +44%) bears no relation to operating results or cash flow. The pro forma exclusions (unusual charge, IPR&D, Lambda gain) leave management's targeted metric looking better than GAAP. Both gains need judgement (Lumenis share valuation, subsidiary-stock-gain recognition, cost allocation including the $12.6M option-acceleration charge).",
+    "size": "large"
+   },
+   {
+    "item": "Revenue growth in FY2001 against a collapsing market",
+    "years": "FY2001",
+    "observed": "The table shows revenue -15.9%, but that compares FY2001 continuing sales ($477.9M) with FY2000 including Medical ($568.3M). On the restated base, sales rose 24% from $384.0M, with Electro-Optics +23% and Lambda Physik +29% ($93.7M to $121.1M). Backlog fell 17% ($162.9M to $134.8M). The 2001 quarterlies show sales falling from $154.5M (Q1, which includes Medical) to $129.8M and then $121.4M. Acquisitions (Crystal, DEOS, MicroLas, consolidated from April 2001) contributed part of the growth.",
+    "why_unexpected": "Growth of this size in a year of lithography and semiconductor-equipment downturn, order cancellations and a $13.9M excess-inventory charge at Lambda Physik is stronger than the profile's expectation for the market. Organic growth versus acquired growth is not given. The table's -15.9% is a basis artifact and should not be read as a real decline.",
+    "size": "moderate"
+   },
+   {
+    "item": "Fourth-quarter figures for FY2001 are not on a comparable basis",
+    "years": "FY2001",
+    "observed": "The computed Q4 shows revenue of $72.3M (15% of the year) and a net loss of $0.4M. Q1 ($154.5M) came from a 10-Q that still included Medical, while the annual figure is continuing operations only, so the subtraction is distorted. Q3 net income of $74.2M includes the Medical gain. Receivables at Q4 ($90.7M) are in line with Q2 and Q3 ($86.6M, $94.0M).",
+    "why_unexpected": "A fourth quarter of 15% of annual revenue looks like a sharp collapse, or a shortfall, but is most likely a basis mismatch. It cannot be used for cut-off testing. The true Q4 on a continuing basis is unknown and probably about $100M or more. The FY2000 Q4 pattern (27.3% of revenue, 154.9M, +3.7% on Q3) is mildly end-loaded but consistent with the boom and the stated last-month-of-quarter shipping.",
+    "size": "moderate"
+   },
+   {
+    "item": "Prior-year figures reclassified without specific explanation",
+    "years": "FY1997, FY1998, FY1999",
+    "observed": "FY1999 cost of sales rose from $248.2M to $250.2M and SG&A fell by $2.0M (gross profit $220.7M to $218.7M), with the reason given only as 'reclassification of certain prior-year amounts'. FY1998 cost of sales rose by $1.4M, and FY1998 SG&A was published at $129.2M, then $124.6M, then $123.2M. Intangibles amortization was split out of SG&A.",
+    "why_unexpected": "Moving costs between cost of sales and operating expenses changes gross margin by about 40 bp with no stated items and no effect on net income. Three different SG&A figures for FY1998 across three filings is untidy. The amounts are small.",
+    "size": "small"
+   },
+   {
+    "item": "Equity restated in later filings without a stated reason",
+    "years": "FY1997, FY1998, FY1999, FY2000",
+    "observed": "Shareholders' equity was repeated at $230,991K against $231,233K (FY1997), $262,511K against $262,623K (FY1998), $277,098K against $277,305K (FY1999) and $461,769K against $462,215K (FY2000). The FY2000 difference sits in accumulated other comprehensive loss (-$5,311K against -$5,757K). No reason is given.",
+    "why_unexpected": "Every year's equity differs by $0.1-0.4M from the originally published figure with no explanation or stated restatement, though the amounts are immaterial.",
+    "size": "small"
+   },
+   {
+    "item": "Deferred revenue dropped after SAB 101 adoption",
+    "years": "FY2000, FY2001",
+    "observed": "Deferred revenue was $11.8M in FY2000 and $3.1M in FY2001, down 74%. The change comes in the year in which the company began deferring installation revenue.",
+    "why_unexpected": "A rise was expected. Medical's departure is the likely cause, but this cannot be confirmed without a restated continuing-basis FY2000 balance.",
+    "size": "small"
+   },
+   {
+    "item": "Allowance for doubtful accounts fell while payments slowed",
+    "years": "FY2001",
+    "observed": "The allowance fell from $6.8M to $4.8M and from 6.0% to 5.3% of receivables, though receivables aging slowed 'due to current economic conditions' according to management. FY2000 includes Medical's receivables, so part of the fall is a basis effect.",
+    "why_unexpected": "A reserve ratio that falls in a downturn can support earnings. The effect is small in dollars.",
+    "size": "small"
+   },
+   {
+    "item": "Fraud-model indicators: mixed, mostly driven by the gains",
+    "years": "FY2001",
+    "observed": "The M-score of -1.90 is just below the -1.78 threshold, with TATA at 0.178, DEPI at 1.54, GMI at 1.17 and a very low AQI of 0.13 (likely a basis artifact from the Medical reclassification and cash build). The F-score of 1.28 is below 1.85, driven by RSST 0.269 and the equity issue. The Benford MAD of 0.0106 is acceptable conformity. DSRI (0.96) and SGI (0.84) are benign.",
+    "why_unexpected": "The M-score is close to the threshold. The elevated components stem from large non-recurring gains and the mixed-basis inputs (FY2000 includes Medical, FY2001 does not), so the readings are not clean signals either way.",
+    "size": "small"
+   },
+   {
+    "item": "Borrowing and restricted stock alongside high cash",
+    "years": "FY2001",
+    "observed": "Total debt rose from $80.5M to $89.7M while cash and investments were $226.7M, plus $109.1M of restricted, unhedged Lumenis stock. Short-term borrowings included a $12.0M bank note at 3.4%. Capital spending was large ($86.8M) and the $9.9M Lincoln facility is not being depreciated.",
+    "why_unexpected": "Added debt next to a large cash balance is not what the profile expected. It may be financing arrangements (foreign lines, Lambda), tax or liquidity management, or the lease buyout, and does not itself indicate fraud.",
+    "size": "small"
+   },
+   {
+    "item": "Lambda Physik: auditor change and weak-market results",
+    "years": "FY2000, FY2001",
+    "observed": "Lambda Physik dismissed Deloitte and engaged Arthur Andersen in March 2001, six months after its IPO and mid-year in a downturn. It reports 26% of revenue and 19% of assets, took the $13.9M excess-inventory charge, and its sales rose 29% in FY2001. No reason was given and no disagreements were reported.",
+    "why_unexpected": "A change of auditor on a quarter of group revenue in the middle of the year is not explained by the profile. Strong Lambda growth set against the largest inventory charge in the group deserves scrutiny.",
+    "size": "moderate"
+   }
+  ]
+ }
+}

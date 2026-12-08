@@ -1,0 +1,121 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1794886,
+   "duration_ms": 26038,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "unusual charge|pro forma",
+     "/tmp/audit_v4_jail_ne3w3s02/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "bonus|Variable Compensation|Productivity Incentive",
+     "/tmp/audit_v4_jail_ne3w3s02/external/proxy"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ne3w3s02/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "accelerat|stock compensation|stock-based compensation",
+     "/tmp/audit_v4_jail_ne3w3s02/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "unusual|excess inventory|pro forma",
+     "/tmp/audit_v4_jail_ne3w3s02/external/10q"
+    ],
+    [
+     "Grep",
+     "unusual|excess inventory|purchase order commitments",
+     "/tmp/audit_v4_jail_ne3w3s02/external/10q"
+    ],
+    [
+     "Grep",
+     "formula|threshold|bonus",
+     "/tmp/audit_v4_jail_ne3w3s02/external/proxy/2001-02-16.txt"
+    ],
+    [
+     "Grep",
+     "13\\.9 million|fourth quarter",
+     "/tmp/audit_v4_jail_ne3w3s02/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60921,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the FY2001 MD&A pro forma reconciliation (FY2001.txt, lines 1588-1620). It starts from pro forma income of $34.9M ($1.21) and deducts the $5.8M after-tax Lambda unusual charge and the $1.6M IPR&D to reach GAAP income of $27.5M ($0.95). Each item is shown with its amount and EPS.",
+   "Checked whether the exclusions recur or are normal operating costs. The $13.9M charge relates to excess inventory and open purchase commitments after postponed deliveries and cancelled orders (FY2001.txt lines 274, 2659). IPR&D appears in FY1997, FY1999 and FY2001, each tied to a named acquisition. The Lambda gain and the unusual charge appear in a single year each.",
+   "Searched the 10-Qs for FY2000-FY2001 (external/10q) for 'unusual' or excess-inventory charges. None was booked in Q1-Q3 FY2001, so the whole $13.9M falls in Q4 and cannot be tested against earlier quarters. The only hits are risk-factor boilerplate.",
+   "Read the FY2001 note on the Medical sale (FY2001.txt lines 2498-2861). The $12.6M stock-compensation charge for option acceleration and the $24.3M of transaction costs are charged against the gain in discontinued operations. The note itself does not say whether any of the accelerated options belonged to continuing staff.",
+   "Read the bonus-plan descriptions in the 2001 proxy (external/proxy/2001-02-16.txt lines 1142-1203) and the earlier proxies. Quarterly bonuses are formula-based on pre-tax profit, cash flow and asset management over preset thresholds. No thresholds are disclosed and the FY2001 bonus is not yet reported, because that proxy had not been filed by 2001-12-18.",
+   "Checked external/ for SEC comment letters, late-filing notices and Form 4 trades. letters.csv, nt.csv and form4.csv are empty, so there is no regulator questioning of the non-GAAP measures."
+  ],
+  "anomalies": [
+   {
+    "item": "Pro forma EPS rose from $1.01 to $1.21 while GAAP income from continuing operations fell from $61.2M to $27.5M.",
+    "explained": "partly",
+    "why": "The gap is reconciled line by line, and the main driver is the $33.5M FY2000 Lambda gain. That gain is a non-cash, one-time gain that the FY2001 reconciliation correctly removes from FY2000. Nothing independent confirms the nature of the $5.8M unusual charge, and the reconciliation is management's own presentation."
+   },
+   {
+    "item": "The $13.9M ($5.8M after-tax) inventory and purchase-commitment charge is labelled 'unusual', and all of it appears in Q4.",
+    "explained": "partly",
+    "why": "The charge fits the cancellations and postponed deliveries in the lithography downturn and the falling backlog. Inventory fell in Q4 and no charge is repeated in other periods in the filings. The downturn evidence comes largely from management, and recurrence in FY2002 cannot be tested."
+   },
+   {
+    "item": "The $12.6M option-acceleration charge and $24.3M of costs are netted against the Medical gain. A formula-based bonus could be flattered if costs were moved out of continuing operations.",
+    "explained": "partly",
+    "why": "The charge arises from the sale and is tied to the sale agreement. The 8-K and the 10-K describe the transaction, and the stock charge is disclosed. The note does not show how the costs were split between the gain and continuing operations. The audit report is unqualified, but no independent evidence addresses the allocation."
+   },
+   {
+    "item": "Bonus formulas rest on undisclosed thresholds, and FY2001 bonus payouts are not available.",
+    "explained": "no",
+    "why": "The proxy for FY2001 is not yet filed, so payouts cannot be compared with GAAP results. The FY2000 bonuses rose in line with earnings. The disclosure cannot confirm or refute manipulation."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Pro forma reconciliation: $34,916 ($1.21) less IPR&D $(1,614) and unusual charges $(5,817) = $27,485 ($0.95). FY2000: $27,673 ($1.01) plus Lambda gain $33,551 = $61,224. Stock-compensation charge of $12,576 within $24,343 of transaction costs."
+   },
+   {
+    "file": "external/proxy/2001-02-16.txt",
+    "kind": "management",
+    "detail": "Quarterly bonuses by formula on 'improvements of pre-tax profits, cash flow and asset management over preset threshold levels'. No thresholds are given."
+   },
+   {
+    "file": "external/10q (FY2000-FY2001 filings)",
+    "kind": "management",
+    "detail": "No unusual or excess-inventory charge in Q1-Q3 FY2001. Only risk-factor boilerplate on excess inventory."
+   },
+   {
+    "file": "FY2001.txt (auditor's reports)",
+    "kind": "independent",
+    "detail": "Unqualified opinions from Deloitte & Touche (dated Oct 29, 2001) and Arthur Andersen on the consolidated statements, which include the charge and the discontinued-operations presentation."
+   },
+   {
+    "file": "external/letters.csv, nt.csv, form4.csv",
+    "kind": "independent",
+    "detail": "All empty: no SEC comment letters, no late-filing notices and no insider trades."
+   }
+  ],
+  "innocent_explanation": "The pro forma table is a conventional, fully reconciled disclosure of discrete items. The Lambda gain is a one-time gain, and the $13.9M inventory and purchase-commitment charge is a downturn write-down at the lithography-exposed subsidiary. The IPR&D relates to named acquisitions. The option acceleration was triggered by the Medical sale and belongs in the transaction costs. GAAP income fell because the FY2000 base held a large non-recurring gain, while underlying pre-tax profit grew 36% on higher volume."
+ }
+}

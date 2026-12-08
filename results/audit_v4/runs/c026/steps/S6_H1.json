@@ -1,0 +1,123 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.18307299999999999,
+   "duration_ms": 28684,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "Lumenis|ESC Medical",
+     "/tmp/audit_v4_jail_b_5sul5p/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_b_5sul5p/external; ls 8k 10q; grep -il \"discount\\|restrict\" 8k/2001-0[35]* 10q/2001* | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_b_5sul5p/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Lumenis|ESC|restrict|discount|\\$5\\.\\d+ per|per share",
+     "/tmp/audit_v4_jail_b_5sul5p/external/8k/2001-05-15_0000912057-01-515496.txt"
+    ],
+    [
+     "Grep",
+     "Lumenis|ESC Medical|market value|closing price",
+     "/tmp/audit_v4_jail_b_5sul5p/external/10q/2001-08-13_2001-06-30.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_b_5sul5p/external/8k/2001-05-15_0000912057-01-515496.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -c \"\nprint(5432099*26.94/1e6,124.390/(5432099*26.94/1e3),44.729/116.576,109.1/5.432099, 156.7/5.432099)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61302,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2001 discontinued-operations note (Note 2) and the gain table. Proceeds were $99,999K cash, Lumenis stock $124,390K and note $11,610K, for $235,999K in total. Costs were $24,343K, including $12,576K of stock compensation. Net assets sold were $95,080K, so the pre-tax gain was $116,576K. Tax was $44,729K. (FY2001.txt)",
+   "Compared the share valuation with the market price in the 8-K pro forma. ESCM closed at $26.94 on April 27, 2001, so 5,432,099 shares were worth $146.3M at market. The recorded value of $124.39M is 85.0% of that, a discount of about 15% ($22.90 a share against $26.94). The 'no discount for the Rule 144 restriction' premise is therefore not borne out. (external/8k/2001-05-15_0000912057-01-515496.txt)",
+   "Checked the tax rate on the gain. $44.7M on $116.6M is 38.4%, which is consistent with a US federal plus California statutory rate of about 38-41%. The 8-K pro forma estimate was $44.8M on a $113.7M preliminary gain, so the two figures reconcile. (FY2001.txt; 8-K 2001-05-15)",
+   "Traced the $12.6M option-acceleration charge. The 8-K pro forma note 5 and the FY2001 gain table both show it as a deduction from the gain on disposal, for options of certain CMG employees. Nothing in the filings shows it being moved between the gain and continuing SG&A. This keeps it out of continuing results, which is the allocation the hypothesis flags. (8-K 2001-05-15; FY2001.txt)",
+   "Checked that the 8-K, the Q3 10-Q and the 10-K agree on the valuation. All three use $124,390K for the stock and $11.6M for the note. The 8-K says the value is 'subject to adjustment for the completion of the valuation of the stock'. The 10-K disclosed the Rule 144 and contractual restrictions, the lack of hedging and the $124.4M to $109.1M decline. (8-K; external/10q/2001-08-13_2001-06-30.txt; FY2001.txt)",
+   "Looked at the later price path. The shares were carried at $156.7M at June 30, 2001 (about $28.85 a share) and $109.1M at September 30, 2001 (about $20.08 a share). The decline after the sale is a market movement and is not evidence that the original value was overstated. The 10-Q says no more than about 331,000 shares can be sold within a year. (10-Q 2001-08-13; FY2001.txt)",
+   "Looked for SEC comment letters, restatements of the gain, late-filing notices and insider trades. The events timeline and tables show none of these. The 10-Qs were filed on time and the Form 4 files are empty. (external/events.md, letters.csv, nt.csv, form4.csv)",
+   "Checked the earnout. It is not recognized, which is conservative, not aggressive. The note is discounted to $11.6M from a $12.9M face value. (FY2001.txt Note 2)"
+  ],
+  "anomalies": [
+   {
+    "item": "The Lumenis shares were valued at $124.4M on an unregistered, restricted basis, and the figure is management's estimate.",
+    "explained": "partly",
+    "why": "The 8-K's April 27 close of $26.94 implies $146.3M at market, so $124.4M carries about a 15% discount. That check rests on a price given in a management-prepared 8-K, not on an independent price source. The auditor's unqualified opinion is the only independent support for the figure, and the discount rate is unexplained."
+   },
+   {
+    "item": "The $24.3M of costs, including the $12.6M option-acceleration charge, is charged against the gain in discontinued operations and not in continuing SG&A.",
+    "explained": "partly",
+    "why": "The 8-K and 10-K treat it consistently, and the charge relates to CMG employees' options, so discontinued-operations treatment is plausible. No independent evidence confirms the allocation beyond the auditor's opinion, and the benefit to continuing results cannot be ruled out."
+   },
+   {
+    "item": "The tax on the gain is $44.7M, an effective rate of 38.4%, with $24.4M of it deferred.",
+    "explained": "yes",
+    "why": "The rate is in line with the statutory rate and with the 8-K estimate of $44.8M. No sign of understatement was found."
+   },
+   {
+    "item": "The Lumenis stock fell 22% from the June 30 carrying value, and 12% from the closing value, by September 30.",
+    "explained": "yes",
+    "why": "The fall matches the market decline of the traded stock. The shares are marked to market at each date, and the 10-K discloses the sensitivity. The decline is not a restatement of the gain."
+   },
+   {
+    "item": "Pro forma EPS rose while GAAP continuing income fell, and the large gain goes through discontinued operations.",
+    "explained": "partly",
+    "why": "APB 30 treatment of a segment sale is standard and disclosed, and the gain is outside continuing results. The pro forma exclusions are management's own presentation, with no independent check."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 2: total proceeds $235,999K, Lumenis stock $124,390K, note $11,610K (face $12.9M), costs $24,343K including $12,576K stock compensation, gain $116,576K, tax $44,729K, net gain $71,847K. The stock is described as unregistered and Rule 144 restricted, and was $109.1M at year end."
+   },
+   {
+    "file": "external/8k/2001-05-15_0000912057-01-515496.txt",
+    "kind": "management",
+    "detail": "ESCM closed at $26.94 on April 27, 2001. The stock is shown at $124,390K, which is 85% of the $146.3M market value. The pro forma tax is $44,781K on a $113,715K preliminary gain. The 12,576 stock-compensation charge is deducted from the gain."
+   },
+   {
+    "file": "external/10q/2001-08-13_2001-06-30.txt",
+    "kind": "management",
+    "detail": "The Lumenis stock was carried at $156.7M at June 30, 2001. Sales are limited to about 331,000 shares within one year. The consideration is the same $236.0M."
+   },
+   {
+    "file": "FY2001.txt (Deloitte report; Andersen report on Lambda)",
+    "kind": "independent",
+    "detail": "Unqualified opinion dated Oct 29, 2001, covering the Medical gain and discontinued-operations accounting. There was no emphasis paragraph on the valuation."
+   },
+   {
+    "file": "external/letters.csv, nt.csv, form4.csv, events.md",
+    "kind": "independent",
+    "detail": "There are no SEC comment letters, late-filing notices or insider trades, and no restatement of the gain."
+   }
+  ],
+  "innocent_explanation": "The sale was an arm's-length, publicly announced deal with a Nasdaq-listed buyer. Coherent valued the restricted stock at a roughly 15% discount to the quoted price ($124.4M against $146.3M). It then marked the shares down as the Lumenis price fell. The tax rate is the statutory one. The $12.6M option charge relates to the sold business's employees, so charging it against the gain is reasonable. The earnout is left out, which is conservative. The unusual size of the gain comes from a real sale of a segment, and the distortion of reported results is a presentation matter, not evidence of misstatement."
+ }
+}

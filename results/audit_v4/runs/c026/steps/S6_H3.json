@@ -1,0 +1,108 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1727288,
+   "duration_ms": 25166,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "allowance for doubtful|warranty|in-process|write-offs|accounts written off",
+     "/tmp/audit_v4_jail_7s1c7yh1/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "allowance|warranty|impair",
+     "/tmp/audit_v4_jail_7s1c7yh1/external/10q"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7s1c7yh1/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_7s1c7yh1/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "allowances? of|Accounts receivable - net",
+     "/tmp/audit_v4_jail_7s1c7yh1/external/10q"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60828,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the FY2001 Schedule II (valuation and qualifying accounts) in FY2001.txt. Receivable allowances were $3,553K at the start of FY2001, with additions of $2,894K and deductions of $1,653K, ending at $4,794K. The FY2000 additions were $5,063K and deductions $3,750K.",
+   "Compared the FY2000 allowance as first published ($6,763K, FY2000.txt) with the continuing-operations allowance ($3,553K) in the 2001-05-14 and 2001-08-13 10-Qs. This shows that the 'fall from $6.8M to $4.8M' mixes two bases.",
+   "Recomputed the allowance ratio on the continuing basis. FY2000 was 3,553/(73,525+3,553) = 4.6%. FY2001 was 4,794/(90,688+4,794) = 5.0%. The allowance rose in dollars and as a share of receivables, so it did not fall.",
+   "Read the warranty roll-forward in FY2001.txt (Schedule II). Provisions and claims were $8.9M and $8.2M in FY1999, $11.9M and $9.4M in FY2000, and $14.9M and $12.9M in FY2001. The reserve rose from $7.0M to $9.6M to $11.5M, and provisions exceeded claims every year.",
+   "Computed provisions as a share of sales: $11.9M/$384.0M = 3.1% in FY2000 and $14.9M/$477.9M = 3.1% in FY2001, so the ratio is flat. Reserve/sales is 2.4%.",
+   "Read the DEOS and MicroLas purchase-price allocations (Note 3, FY2001.txt). DEOS: IPR&D $2.4M of $22.5M, goodwill $3.05M over 15 years, existing technology $12.3M over 15 years. MicroLas: IPR&D $0.07M, goodwill $18.6M, patents $5.6M. Note 3 gives amortization lives of 3 to 15 years for these deals, not 40.",
+   "Checked the quarterly 10-Q balance sheets for FY1997 to FY2001 for the warranty and allowance lines and found no sign of fourth-quarter swings or aging deterioration. The FY2001 quarterly allowances were $6,576K, $2,848K and $3,529K, and the quarterly receivables were consistent with the year-end figure.",
+   "Looked in events.md and the external folders for SEC comment letters, late-filing notices and insider trades that could bear on these estimates. letters.csv, nt.csv and form4.csv are empty. The only IPR&D amounts disclosed are the $4.0M in FY1999 and the $2.4M and $0.07M in FY2001, and no SEC challenge to them appears."
+  ],
+  "anomalies": [
+   {
+    "item": "Allowance for doubtful accounts and returns appears to fall from $6.8M (6.0% of receivables) to $4.8M (5.3%) while customers paid more slowly",
+    "explained": "yes",
+    "why": "The $6.8M figure includes Medical. Restated for discontinued operations, the FY2000 allowance is $3,553K (4.6% of receivables), which reconciles across the 10-Qs and Schedule II. FY2001 is $4,794K (5.0%), so the allowance rose. The restatement is a figure that must reconcile across filings, so it is independent of management's narrative. Write-offs also fell, from $3.75M to $1.65M."
+   },
+   {
+    "item": "Warranty provisions may be understated",
+    "explained": "yes",
+    "why": "The provision is steady at 3.1% of sales and exceeds claims paid ($14.9M against $12.9M). The reserve grew every year, and there is no sign of reserve drawdown. Schedule II figures reconcile with the balance sheet reserve ($11,519K)."
+   },
+   {
+    "item": "Purchase-price allocation: goodwill with long lives (up to 40 years) and small IPR&D",
+    "explained": "partly",
+    "why": "The DEOS and MicroLas lives are 3 to 15 years, and IPR&D is modest ($2.4M of $22.5M for DEOS and $0.07M for MicroLas), so there is no large-IPR&D write-off. The 40-year lives and the allocation values come from management's own notes and valuation, with no independent check. Impairment after FY2001 cannot be tested because the filings stop at December 2001."
+   },
+   {
+    "item": "Stock-option and deal-cost accruals ($12.6M acceleration charge within $24.3M of Medical sale costs) could move expense between periods",
+    "explained": "partly",
+    "why": "The charge falls in the same year as the sale and is netted against the gain in discontinued operations, so it does not flatter continuing earnings. The allocation rests on management's own statements, and nothing independent confirms it."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt (Schedule II, valuation and qualifying accounts)",
+    "kind": "independent",
+    "detail": "Allowance: $3,553K opening, +$2,894K, -$1,653K, $4,794K closing (FY2000: +$5,063K, -$3,750K). Warranty: $9,590K opening, +$14,861K, -$12,932K, $11,519K closing. The roll-forward reconciles with the balance sheet and is audited."
+   },
+   {
+    "file": "external/10q/2001-05-14_2001-03-31.txt and 2001-08-13_2001-06-30.txt",
+    "kind": "independent",
+    "detail": "The allowance is $3,553K at 9/30/2000 on the continuing basis, with receivables of $73,525K. Q2 and Q3 FY2001 allowances were $2,848K and $3,529K. This reconciles the apparent fall in the allowance."
+   },
+   {
+    "file": "FY2001.txt (Note 3, Acquisitions)",
+    "kind": "management",
+    "detail": "DEOS: IPR&D $2,400K, goodwill $3,050K (15 years), existing technology $12,300K (15 years). MicroLas: IPR&D $71K, goodwill $18,639K, patents $5,573K. Amortization lives are 3 to 15 years."
+   },
+   {
+    "file": "FY2001.txt (auditors' reports)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche gave an unqualified opinion. Arthur Andersen audited Lambda Physik, also unqualified. Neither reported a problem with reserves."
+   },
+   {
+    "file": "external/letters.csv, nt.csv, form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices and no insider trades were found, so no regulator or insider signal on these estimates."
+   }
+  ],
+  "innocent_explanation": "The apparent fall in the allowance comes from comparing two bases. The $6.8M FY2000 allowance included the Medical segment, which was sold. On the continuing basis the allowance rose from $3.6M to $4.8M. Warranty reserves follow sales (provision about 3.1% of sales, reserve rising, claims below provisions). The purchase-price allocations show modest IPR&D and 15-year lives, which is ordinary acquisition accounting."
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.20049279999999997,
+   "duration_ms": 36377,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hy09nzj3; head -c 6000 external/events.md; ls external external/8k external/proxy; grep -n -i \"U.S. Therapies\\|USMD\\|U.S. Medical\" FY2001.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hy09nzj3; sed -n 1180,1215p FY2001.txt; sed -n 5070,5125p FY2001.txt; grep -n -i \"related part\\|loans to\\|notes receivable\\|stockholder.*note\\|forgiv\" FY2001.txt | head -40; grep -n -i \"U.S. Therap\\|Medical Devices\" external/10q/2001-1* external/10q/2001-08* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hy09nzj3; sed -n 5240,5320p FY2001.txt; sed -n 925,945p external/10q/2001-11-09_2001-09-30.txt; grep -n -i \"R&D\\|research and development.*%\\|23%\\|22%\" FY2001.txt | head -12; grep -n -i \"schedule II\\|valuation and qualifying\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_hy09nzj3; sed -n 5335,5370p FY2001.txt; grep -n -i \"related party\\|certain relationships\" FY2001.txt | head; grep -n -i \"customer\\|concentration\" FY2001.txt | sed -n 1,20p; grep -n -i \"Sanarus\" external/proxy/2001-04-20.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59971,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read external/events.md and the 8-K list in full. Nothing in 1997-March 2002 shows a restatement, an SEC comment letter, an NT 10-K, an auditor change or a Form 4 trade. The only late filings are the 1997 NT 10-Q and the Aug 2001 NT 10-Q, which was filed the same day.",
+   "Read the USMD / U.S. Therapies disclosure in FY2001.txt (business section about lines 1187-1210, risk factors about 2348, MD&A about 3581, Note about 5074-5106). It gives the $2,837,293 stock issue, the 9% of Class A units (5% fully diluted), the 16-state exclusivity, the HealthTronics rights, $4,105k of sales (26%) and $905k of AR. It does not give return rights, payment terms, pricing or minimum purchases.",
+   "Compared the USMD figures with the Q3 2001 10-Q (external/10q/2001-11-09_2001-09-30.txt). It reports USMD at 35% of Q3 revenue and 33% of nine-month revenue. Nine-month sales of about $3.47m plus the 10-K's Q4 figure of $685k come to about $4.15m, close to the 10-K's $4,105k, so the quarterly and annual figures roughly reconcile. The Q4 share fell to 13%, so USMD sales slowed in Q4 while total AR rose.",
+   "Read Note 14 Related Party in FY2001.txt (about line 5245). It describes the Anderson $1,028,125 recourse note, the 1999 officer loans forgiven in 2000 and booked as compensation, the March 2001 officer notes of $149,800 at 12%, the Sanarus $250k bridge loan repaid in July 2001, and Byrnes's AMP shares. The exhibit index lists the Mikus notes of July/Aug 2001 (10.1), the Hughes settlement (10.2), the Strauss consulting agreement (10.3) and the Sanarus note and warrant agreement (10.4), so these documents were filed with the 10-K.",
+   "The Mikus notes appear in the exhibits, but I found no amount for them in Note 14. The Note 14 text names only the Anderson note and the $149,800 of other-officer notes, so the size of the CEO's 2001 loans is under-described in the notes.",
+   "Checked Schedule II in FY2001.txt. Its ending balances ($270,000, $406,639, $825,000) match the balance-sheet allowances for 1999, 2000 and 2001. The row labels are 1998, 1999 and 2000, one year behind. The earlier 'tie-out fails' finding is therefore a year-label error; the numbers reconcile. The schedule covers 'doubtful accounts and sales returns', and 2001 charges to operations were $1,158k, up from $380k.",
+   "Checked the R&D percentage inconsistency (23% in the MD&A text near line 3317, against 22% in the earlier note). It is a drafting slip with no financial effect.",
+   "Read the 2001 proxy (external/proxy/2001-04-20.txt) for director ties. Mikus sits on the Sanarus board and Bernardoni is an investor in Sanarus, and both are disclosed. The proxy also covers officer loans, the committee members' consulting ties and audit fees. The 2002 proxy is after the cutoff and is not in the files, so Item 13 cannot be compared with it.",
+   "Checked external/letters.csv, external/form4.csv and the 8-K list. There are no SEC comment letters, no insider trades around the Nov 2001 offering, and no 8-K or amendment that discloses side terms of the USMD deal or changes the 2001 figures.",
+   "Checked the audit report dating in FY2001.txt. It is dated 19 Feb 2002, with notes 1 and 15 dated 25 Mar 2002, and note 15 is the Timm Medical subsequent event. The dual date is explained by that event. The Q4 figures could not be compared with a pre-audit press release because the files contain no 8-K earnings release."
+  ],
+  "anomalies": [
+   {
+    "item": "USMD terms (return rights, payment terms, pricing, minimum purchases) are not disclosed, although USMD took 26% of revenue, held $905k of AR and was bought into with $2.84m of Endocare stock",
+    "explained": "no",
+    "why": "Only management's own narrative describes the arrangement, and no exhibit or independent source in the files gives the agreement's economic terms. The sale and the equity investment were simultaneous, so the circularity is not ruled out. The related-party-like link is disclosed, but the terms that matter for revenue recognition are not."
+   },
+   {
+    "item": "USMD share of revenue was 35% in Q3 and 13% in Q4, while consolidated AR kept growing and AR/quarterly revenue reached 1.10",
+    "explained": "partly",
+    "why": "The 10-Q and 10-K figures reconcile with each other. But the Q4 drop shows USMD's volumes are lumpy, which is consistent with stocking in Q3. Nothing independent shows sell-through to physicians or collection of the $905k."
+   },
+   {
+    "item": "Officer loans: Anderson $1.03m, 1999 loans forgiven as bonuses in 2000, $149,800 of notes in March 2001, and Mikus notes of July/Aug 2001 filed as exhibits",
+    "explained": "partly",
+    "why": "Note 14 and the exhibits disclose the loans, and the forgiveness is recorded as compensation, so this is not concealed. The Mikus note amounts are not in Note 14, and the pattern of loans and forgiveness points to a lax control culture. No independent evidence shows misstatement."
+   },
+   {
+    "item": "Schedule II shows the wrong year labels (1998-2000 instead of 1999-2001) and has no 2001 row",
+    "explained": "yes",
+    "why": "The ending balances ($270k, $407k, $825k) tie to the balance-sheet allowances for 1999-2001, so this is a labelling error with no numerical effect. It is still a weak-control signal."
+   },
+   {
+    "item": "R&D percentage shown as 23% in the text and 22% in the table, and other drafting errors in MD&A",
+    "explained": "yes",
+    "why": "A rounding or typing difference with no financial effect. It shows weak review of the document but is not evidence of concealed terms."
+   },
+   {
+    "item": "CEO board seats at investees (Sanarus, MRM) and the Sanarus warrant for about 79% of the company are lightly described",
+    "explained": "partly",
+    "why": "The 2001 proxy, the 10-K, the exhibit index (Sanarus note and warrant agreement) and the 8-Ks disclose the seats and the warrant, and the stake is on the cost method. The 10-K gives little on valuation, and no independent valuation or auditor comment is in the files."
+   },
+   {
+    "item": "Audit committee 'independent' members have ties to the company (consulting agreements, a former AMP owner, a Sanarus investor); the committee met twice in 2000",
+    "explained": "no",
+    "why": "The ties are disclosed in the proxy, but there is no independent view on independence or on the quality of the audit committee's oversight. Nothing contradicts the weak-governance reading."
+   },
+   {
+    "item": "Item 9 'None', no control-weakness disclosure, no SEC comment letters, and no change to Q4 or annual figures after the audit",
+    "explained": "partly",
+    "why": "The absence of a restatement, SEC letter or insider selling is a weak independent point against the hypothesis, and the audit report is clean. It is not proof, because these filings predate any later enforcement. The dual-dated report is explained by the Timm event, and the files contain no pre-audit earnings release against which Q4 could be compared."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "USMD note: $4,105,000 sales (26% of revenue), $905,000 net AR, $2,837,293 of stock for about 9% of Class A units, exclusive rights in 16 states and for HealthTronics. Note 14: Anderson note $1,028,125, March 2001 officer notes $149,800 at 12%, loans forgiven in 2000. Exhibits 10.1-10.4 filed."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Schedule II balances $270,000, $406,639 and $825,000 reconcile to the balance sheet for 1999-2001 despite the 1998-2000 labels. The audit report is unqualified, dated 19 Feb 2002 with notes 1 and 15 dated 25 Mar 2002."
+   },
+   {
+    "file": "external/10q/2001-11-09_2001-09-30.txt",
+    "kind": "management",
+    "detail": "Sales to USMD were about 35% of Q3 revenue and 33% of nine-month revenue. The 10-Q describes the U.S. Therapies investment and distribution agreement. Together with the 10-K's $685k for Q4 the figures reconcile, and they show USMD concentrated in Q3."
+   },
+   {
+    "file": "external/proxy/2001-04-20.txt",
+    "kind": "management",
+    "detail": "Discloses Mikus and Bernardoni ties to Sanarus, audit fees of $39,800, the officer loans, and the committee composition. The 2002 proxy is not available."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no restatement or 10-K/A after 1997, no auditor change, no open-market insider trades. The NT 10-Q of Aug 2001 was filed the same day (EDGAR software cited)."
+   }
+  ],
+  "innocent_explanation": "A small growth company that sold its device to a large physician-group distributor and took a minority stake in that group's parent to cement the exclusive deal. The notes follow the standard form of a company of this size and omit contract-level terms. The Schedule II year labels and the 22%/23% R&D figure are drafting slips from a thinly staffed finance team and a first-year CFO. The officer loans were disclosed and booked as compensation. The lumpy USMD share (35% in Q3, 13% in Q4) fits initial pipeline stocking after the 30 June exclusive grant, followed by normal re-ordering. This reading is plausible but rests mainly on management's own statements."
+ }
+}

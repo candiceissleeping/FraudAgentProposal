@@ -1,0 +1,111 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1639307,
+   "duration_ms": 26864,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "allowance for doubtful|Balance at|write-off|warranty|obsolet|returns",
+     "/tmp/audit_v4_jail_bpszg8js/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bpszg8js; ls external/10q | tail -5; grep -n -i \"allowance\\|doubtful\" external/10q/2001-*.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bpszg8js/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bpszg8js/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bpszg8js; grep -n -i \"allowance\\|doubtful\\|reserve\" external/10q/2001-11-09_2001-09-30.txt external/10q/2001-05-15_2001-03-31.txt | head -20; grep -n -i \"bad debt\\|doubtful\\|provision\" FY2001.txt | head -20; ls external/8k | tail -5; grep -i -n \"2002\" external/events.md | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_bpszg8js; grep -n -i \"accounts receivable\" external/10q/2001-*.txt | head; grep -n -i \"warranty\\|accrued\" FY2001.txt | sed -n 1,15p; python3 -I -c \"print(1157.9/15721,380/6671,825/6560,739.5/2114)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59998,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read Schedule II in FY2001.txt (F-19). It does have a 2001 row. The rows are labelled 1998, 1999 and 2000, but the opening and closing balances ($86k→$270k→$407k→$825k) match the 1999, 2000 and 2001 balance sheets. So the earlier note that Schedule II shows $825k at end-2000 and has no 2001 row is a year-label error, not a missing row or a failed tie-out.",
+   "Computed the provision and write-off trend from Schedule II (FY2001.txt). The charge to operations was $254k, $380k and $1,158k. In 2001 it was 7.4% of revenue, against 5.7% in 2000. Write-offs were $70k, $243k and $740k. The allowance was 12.6% of gross AR (about $6.56m), above the 5-10% range expected. This contradicts the claim that reserves were held down.",
+   "Read the critical-accounting-policy text on returns, warranty, doubtful accounts and inventory in FY2001.txt (lines 3167-3209). It describes specific identification, a 12-month warranty accrued at sale and inventory reserves based on history, and admits 'limited experience in assessing obsolescence'. It gives no figures for the warranty or inventory reserves.",
+   "Checked the Q1 and Q2 2001 10-Qs and the Q3 2001 10-Q in external/10q for any allowance, reserve or provision disclosure. They show only net AR ($2.88m, $3.67m, $4.48m). The quarterly allowance and any Q4 reserve release cannot be tested from the public record.",
+   "Checked external/events.md and external/8k, which run through 29 Mar 2002. They show no later reserve true-up, restatement, write-off disclosure, SEC comment letter or auditor change, and I saw no Form 4 sales. Post-2001 collections and write-offs are outside the filing window, so the 'if true' signals cannot be observed.",
+   "Computed AR quality indicators with python. AR is 36% of revenue. 2001 write-offs were 35% of opening net AR, so credit losses are real and are being recognised."
+  ],
+  "anomalies": [
+   {
+    "item": "Allowance to net AR fell from 51% to 14% while AR rose 171%",
+    "explained": "partly",
+    "why": "Schedule II shows the allowance doubling to $825k, with a provision of $1.16m (3x 2000) and write-offs of $740k. The level is 12.6% of gross AR, conservative against the usual range. This is management's own table with no independent corroboration. The ratio to net AR fell mainly because AR grew faster, and the fall is not by itself evidence of under-reserving."
+   },
+   {
+    "item": "Schedule II appeared inconsistent with the balance sheet and to lack a 2001 row",
+    "explained": "yes",
+    "why": "The roll-forward ties to the balance sheet ($406,639 and $825,000). Only the year labels are shifted by one year (1998-2000 instead of 1999-2001). This is a typographical or control slip, not a reconciling difference."
+   },
+   {
+    "item": "Net loss narrowed to $0.26m in Q4 with implied operating costs falling",
+    "explained": "no",
+    "why": "Quarterly reserve, warranty and inventory-reserve data are not disclosed, so a Q4 reserve release or under-accrual cannot be ruled out. Nothing independent explains the Q4 cost decline. Only management's text addresses it."
+   },
+   {
+    "item": "Warranty, returns and inventory reserves are not quantified",
+    "explained": "no",
+    "why": "The policies are described but no reserve balances or roll-forwards are given. Inventory days of 163 and the admitted 'limited experience in assessing obsolescence' leave the inventory reserve unverified. It cannot be tested from the public record."
+   },
+   {
+    "item": "DSO of 133 days and AR above a full quarter's revenue",
+    "explained": "no",
+    "why": "The rising write-offs and provision are consistent with slower collection, but no aging or subsequent-collection evidence exists. Whether the DSO comes from distributor terms or premature recognition is a revenue question for another hypothesis, not a reserve one."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Schedule II (F-19): provision $254,238 / $379,885 / $1,157,898, deductions $70,238 / $243,246 / $739,537, ending $270,000 / $406,639 / $825,000. The rows are labelled 1998-2000 instead of 1999-2001."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Balance sheet: AR net of allowances for doubtful accounts and sales returns of $406,639 (2000) and $825,000 (2001) is $2,113,766 and $5,733,563. The policy text says 'specific identification' and 'limited experience in assessing obsolescence'."
+   },
+   {
+    "file": "external/10q/2001-05-15_2001-03-31.txt, 2001-08-15_2001-06-30.txt",
+    "kind": "management",
+    "detail": "Net AR $2,884,743 at Q1 and $3,670,629 at Q2. No allowance or reserve detail. The 10-Qs give no quarterly reserve data."
+   },
+   {
+    "file": "external/events.md, external/8k",
+    "kind": "independent",
+    "detail": "No SEC comment letters, restatement, auditor change or insider sales through 29 Mar 2002. This is only an absence of adverse evidence. Filings after the cutoff are not available."
+   }
+  ],
+  "innocent_explanation": "The company's growth and distributor and physician concentration raised its credit risk. It responded by tripling the provision to $1.16m and writing off $740k. That left the allowance at about 12.6% of gross AR, so the lower allowance-to-net-AR ratio mainly reflects the denominator growing. The Schedule II mismatch is a mislabelled year header. The narrowing Q4 loss can come from operating leverage on rising revenue at a 66% gross margin, and cost discipline during the transition to outright system sales. The record does not allow the Q4 expense pattern to be fully verified."
+ }
+}

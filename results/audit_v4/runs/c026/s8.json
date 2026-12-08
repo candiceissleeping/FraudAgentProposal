@@ -1,0 +1,104 @@
+{
+ "anomalies": [
+  {
+   "item": "Lambda Physik dismissed Deloitte for Arthur Andersen in March 2001, six months after its IPO, with no reason given",
+   "account_area": "Consolidation / other auditor (26% of revenue, 19% of assets)",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The 8-K (read) and Item 9 of the 10-K report no disagreements and no reportable events. Deloitte still audits Coherent, and Andersen issued an unqualified report. No reason is stated. The Deloitte letter is dated 'March 13, 2000', which is probably a typo. This is independent but only partial comfort."
+  },
+  {
+   "item": "Operating cash flow of -$54.7M (FY2001) and -$44.0M (FY2000) against net income of $100.8M and $69.9M",
+   "account_area": "Cash flow / accruals",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The cash flow statement shows net purchases of trading investments of $49.7M ($354.1M bought less $304.5M sold) in operating activities, which is where SFAS 115 puts trading securities. The Medical gain is excluded from operating cash flow. A remainder is unverified: tax on the gain, inventory and receivables build."
+  },
+  {
+   "item": "Medical-sale gain ($116.6M pre-tax): valuation of the restricted Lumenis stock, the note, and allocation of $24.3M of costs including the $12.6M option-acceleration charge",
+   "account_area": "Unusual transactions / discontinued operations",
+   "size": "large",
+   "explained": "partly",
+   "reason": "The 8-K market price implies about a 15% discount. The tax rate is 38.4%, which is statutory. The earnout is not recognized. The 8-K, 10-Q and 10-K agree. Support for the valuation and the cost allocation is management's figures plus the unqualified audit opinion."
+  },
+  {
+   "item": "$55.1M Lambda IPO gain taken to income under SAB 51, and the changed share count in the notes",
+   "account_area": "Gain on subsidiary stock / minority interest",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The policy was disclosed. Deferred tax of $22.1M (about 40%) reconciles across the statements. The audit opinions are unqualified. No regulator has tested the treatment."
+  },
+  {
+   "item": "Pro forma EPS rose ($1.01 to $1.21) while GAAP income from continuing operations fell from $61.2M to $27.5M",
+   "account_area": "Non-GAAP presentation",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The reconciliation is itemized, and the main driver is the FY2000 Lambda gain. It is management's own presentation. No SEC comment letter exists."
+  },
+  {
+   "item": "$13.9M Lambda inventory and purchase-commitment charge, with inventory up 27%",
+   "account_area": "Inventory reserves",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Gross margin fell as expected and the charge is tied to cancellations. There is no reserve roll-forward, and FY2002 use or release cannot be tested."
+  },
+  {
+   "item": "Sales up 24% (Lambda +29%) in a downturn with backlog down 17%",
+   "account_area": "Revenue",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Receivables grew in line with sales, DSO fell to 69 days, and Lambda's implied Q4 was flat on Q3. The split between acquired and organic growth is not given. No year-end spike is visible."
+  },
+  {
+   "item": "Apparent fall in the allowance and in deferred revenue",
+   "account_area": "Reserves / SAB 101",
+   "size": "small",
+   "explained": "yes",
+   "reason": "These are basis effects from Medical leaving the base. On the continuing basis the allowance rose from $3.55M to $4.79M, and Schedule II and the 10-Qs reconcile. Deferred income went from $4.2M to $3.1M."
+  },
+  {
+   "item": "Unexplained generic reclassifications between cost of sales and SG&A in prior years, small equity differences, and a Q4 computed on mixed bases",
+   "account_area": "Presentation",
+   "size": "small",
+   "explained": "no",
+   "reason": "The reasons given are generic. The amounts are small and do not affect FY2001 net income."
+  },
+  {
+   "item": "Non-audit fees about 1.9x audit fees; insider option loans; unexplained covenant levels",
+   "account_area": "Governance / disclosure",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The audit committee considered independence. Compliance with covenants is asserted. Cash of $227M makes a breach unlikely."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "Quarterly profit-based bonuses. Last-month shipping. A downturn with falling backlog. Pro forma EPS emphasis. Bank and lease covenants. Net income far above operating cash flow."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Large judgmental items (Lumenis valuation, $24.3M cost allocation, $13.9M reserve, SAB 51 gain). A subsidiary audited by another firm with a recent auditor change. Non-audit fees above audit fees. Long-tenured CFO."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "No SEC comment letters, late filings, insider trades, disagreements or restatements. There is no evidence of aggressive intent beyond the favourable pro forma presentation."
+  }
+ },
+ "flags": [
+  {
+   "flag": "auditor_change_last_year: 2001-03-13 8-K item 4",
+   "holds": true,
+   "note": "The 8-K shows that Lambda Physik, a 60%-owned subsidiary, dismissed Deloitte on March 7, 2001 and engaged Arthur Andersen. Coherent's own auditor did not change. The 8-K reports no disagreements or reportable events and gives no reason. The change is real but confined to a subsidiary, so it is a weak signal."
+  }
+ ],
+ "red_flags": [
+  "Lambda Physik auditor change with no stated reason, covering 26% of revenue",
+  "Operating cash flow negative while net income was large, with an unverified remainder",
+  "Large judgmental gains and cost allocation on the Medical sale",
+  "Pro forma EPS rising while GAAP continuing income fell by more than half",
+  "Non-audit fees well above audit fees"
+ ],
+ "reasoning": "I read the 8-K, Item 9 and the cash flow statement. The anomalies are mostly explained by basis effects, trading-securities classification and disclosed accounting policies. Independent signals are clean: no comment letters, late filings, insider trades, restatements or disagreements, and the audit opinions are unqualified. Pressure and opportunity are present, but there is no sign of intent. The remaining risk comes from judgmental items and the Lambda auditor change.",
+ "prob": 0.05
+}

@@ -1,0 +1,238 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.6576986,
+   "duration_ms": 121336,
+   "num_turns": 33,
+   "n_tool_calls": 32,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_6m3bzvbn/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; ls -la . external external/*/ | head -80; wc -l *.txt; cat external/proxy_index.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n \"FY2001\" index.md | head -60; sed -n 1,200p FY2001.txt | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 150,175p index.md; sed -n 200,560p FY2001.txt | cut -c1-600",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 560,1350p FY2001.txt | grep -n -i -E \"customer|backlog|sales by|percent|%|competit\" | head -60; sed -n 1351,1360p FY2001.txt; sed -n 1425,1440p FY2001.txt; sed -n 2043,2070p FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n -i -E \"report of independent|independent auditors|REVENUE RECOGNITION|Summary of significant|Use of estimates|Lumenis|unconsolidated|equity method|related part\" FY2001.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 2240,2360p FY2001.txt | cut -c1-700; sed -n 2590,2760p FY2001.txt | cut -c1-900",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 2835,2870p FY2001.txt | cut -c1-900; sed -n 2940,2975p FY2001.txt | cut -c1-700; grep -n -i -E \"line of credit|covenant|long-term obligations|Star Medical|note payable|Tutcore|Lambda gain|gain on issuance|SAB 51|warrant\" FY2001.txt | sed -n 1,50p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 3125,3160p FY2001.txt | cut -c1-600; sed -n 3232,3275p FY2001.txt | cut -c1-600; sed -n 3465,3500p FY2001.txt | cut -c1-600; grep -n -i -E \"SAB|Staff Accounting Bulletin No. 51|increase in the value\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n -i -E \"contingenc|litigation|lawsuit|legal proceed\" FY2001.txt | sed -n 1,30p; sed -n 3700,3730p FY2001.txt|cut -c1-300",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; for f in amend/*; do echo \"=== $f\"; sed -n 1,60p $f | cut -c1-300 | grep -v '^\\s*$' | head -30; done; cat nt.csv form4.csv; cat 8k/2001-03-13*.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; for f in amend/*; do echo \"=== $f\"; grep -v '^\\s*$' $f | sed -n 1,40p | cut -c1-250 | grep -i -E \"amend|11-K|exhibit|restat|purpose|hereby\" | head -6; done; cat nt.csv form4.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; grep -i -m4 -E \"11-K|amend|restat|hereby\" amend/*.txt | cut -c1-300; echo ---; cat nt.csv form4.csv form4_quarterly.csv 8k_events.csv | cut -c1-300",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; grep -i -A6 \"restating the following\" amend/2001-01-29*.txt | cut -c1-300 | head -20; grep -i -A6 \"revising and restating\" amend/1999-01-08*.txt | head -10; grep -v '^\\s*$' 8k/1998-12-18*.txt | sed -n 15,50p | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; sed -n 855,900p proxy/2001-02-16.txt; sed -n 901,1000p proxy/2001-02-16.txt | cut -c1-250",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; sed -n 1000,1030p proxy/2001-02-16.txt | cut -c1-200; sed -n 1140,1260p proxy/2001-02-16.txt | cut -c1-250; sed -n 1256,1330p proxy/2001-02-16.txt | cut -c1-250",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; grep -n -i -E \"related|certain transactions|loan|indebted|interlock|beneficial|5%|compensation committee\" proxy/2001-02-16.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external; sed -n 194,232p proxy/2001-02-16.txt; sed -n 290,330p proxy/2001-02-16.txt; sed -n 494,505p proxy/2001-02-16.txt; sed -n 1333,1370p proxy/2001-02-16.txt; sed -n 180,192p proxy/2001-02-16.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n -i -A8 \"ITEM 3. LEGAL\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | cut -c1-400 | head -90",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n -i -E \"^\\s*(Deloitte|/s/\\s*Deloitte)|DELOITTE & TOUCHE LLP *$|qualified|explanatory|going concern|changes in and disagree\" FY1997.txt FY1998.txt FY1999.txt FY2000.txt | head -30; grep -n -i -E \"restructur|reorganiz|special charge|unusual charge|write-off|write",
+     ""
+    ],
+    [
+     "Grep",
+     "LEGAL PROCEEDINGS",
+     "/tmp/audit_v4_jail_6m3bzvbn"
+    ],
+    [
+     "Grep",
+     "DELOITTE|Deloitte",
+     "/tmp/audit_v4_jail_6m3bzvbn"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; sed -n 985,1000p FY1997.txt; grep -n -i -E \"Palo Alto|Remedial|accrued.*remediation|\\$[0-9.]+ million.*(clean|remed)\" FY1999.txt | head -8; grep -n -i -E \"Medical.*(net sales|%)|restructuring|workforce reduction|Asian|Lambda Physik.*(acquir|80%)\" FY1998.txt | head -25",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn; grep -n -i -E \"we did not audit|other auditors|Arthur Andersen|DELOITTE\" FY2000.txt | head; grep -n -i -E \"net sales (increased|decreased)|net sales.*(Medical|Laser).*%\" FY1998.txt | head -10; grep -n -i -E \"Item 9|disagreements\" FY1997.txt FY1998.txt FY1999.txt FY200",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY1998.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Stanford Industrial|Remedial Action",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY1999.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Revenue Recognition|revenue is recognized|Revenue is recognized|recognized upon shipment|recognized at the time of shipment",
+     "/tmp/audit_v4_jail_6m3bzvbn"
+    ],
+    [
+     "Grep",
+     "Star Medical|Lambda Physik.*(80%|initial public)|Palomar",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY1999.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_6m3bzvbn/external/8k; grep -v '^\\s*$' 1998-12-18*.txt | sed -n 50,90p | cut -c1-300",
+     ""
+    ],
+    [
+     "Grep",
+     "restate|Quillinan|Couillaud|Gauthier",
+     "/tmp/audit_v4_jail_6m3bzvbn/FY1997.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Coherent, Inc. (Santa Clara, CA; Nasdaq: COHR; fiscal year ends on the Saturday nearest September 30) makes lasers, laser-based systems, precision optics and accessories, which it calls 'photonics-based solutions'. Coherent was founded in 1966 and has grown through internal expansion and acquisitions. The end markets are cyclical and tied to customer capital spending: semiconductor and related manufacturing (about 31% of FY2001 sales, $149.3M), scientific research and instrumentation (43%, $206.2M), materials processing (16%, $77.1M), optical telecommunications (5%, $22.5M, up from 3%) and printing and reprographics (5%, $22.8M, down from about 9%). Competitors named in the FY2001 10-K are Spectra-Physics Lasers, JDS Uniphase, Cymer, Gigaphoton, Rofin-Sinar and Excel Technology. The 10-K says several of them are much better placed to make acquisitions. It also says Coherent has 'historically been the industry's high quality, high priced supplier', expects average selling prices to fall, and must cut costs to hold gross margin. Conditions changed over the five years. FY1998 was hurt by a strong US dollar, weak Medical sales and margin (gross margin 53% to 48%) and the Asian crisis, and the stock index fell to 51 against a base of 100 in 1995. FY1999 to FY2000 was a boom in lithography, PCB drilling, computer-to-plate and telecom lasers. By FY2001 the technology slowdown, the lithography downturn and the September 11, 2001 attacks brought order cancellations and delays. Backlog was $134.8M at 9/30/01, against $162.9M at 9/30/00 and $89.0M at 9/30/99, and most orders can be cancelled without substantial penalty.",
+  "revenue_sources": "FY2001 net sales from continuing operations were $477.9M, up 24% from $384.0M in FY2000 and $320.5M in FY1999. The FY2001 10-K restated all periods to show the Medical segment as discontinued, so earlier annual reports are not comparable. The FY1998 10-K showed total sales of $410.4M (Electro-Optical $254.8M, Medical $155.7M); FY1997 was $391.0M. Two reportable segments remain. (1) Electro-Optics was $356.8M, or 74.7%, of FY2001 sales ($290.2M in FY2000 and $247.4M in FY1999). It sells solid-state and semiconductor lasers, optics, crystals (Crystal Associates), CO2 lasers (DEOS) and telecom components (Tutcore in Finland). (2) Lambda Physik AG is a 60.4%-owned German excimer-laser subsidiary with sales of $121.1M, or 25.3%, of FY2001 ($93.7M in FY2000 and $73.1M in FY1999). It sells lasers for lithography, flat-panel displays, inkjet printers and fiber Bragg gratings. International sales were 55.4% of FY2001 sales, against 59.5% in FY2000 and 59.3% in FY1999. The Medical segment (skin resurfacing and the LightSheer hair-removal laser) was sold on April 30, 2001, so it is now discontinued. Pro forma income from continuing operations was $34.9M, or $1.21 per diluted share, against $27.7M, or $1.01, in FY2000. Reported income from continuing operations was $27.5M in FY2001 and $61.2M in FY2000. FY2000 includes a $33.5M after-tax ($55.1M pre-tax) gain on Lambda Physik's IPO. Net income was $100.75M in FY2001, which includes a $71.8M after-tax gain on the Medical sale and $73.2M from discontinued operations in total.",
+  "revenue_recognition": "FY2001 policy: revenue is recognized when persuasive evidence of an arrangement exists, delivery has occurred, the price is fixed or determinable and collectibility is reasonably assured. Service-contract revenue is recognized ratably over the contract period. Installation and training revenue is recognized when the service is performed. Warranty cost is provided at the time of sale. Coherent adopted SAB 101 on October 1, 2000. Before that it recognized installation revenue on shipment and accrued installation cost at the same time. It now defers installation revenue until installation is complete. The cumulative-effect charge was $112K net of tax, and the pro forma effect on FY2000 and FY1999 was said to be immaterial. FY2000 10-K said it was 'currently studying SAB 101' and believed its policies complied with GAAP. The 10-K describes sales as shipped products (lasers, systems, optics), sold through a direct sales force in the US and through subsidiaries, distributors and independent representatives abroad. Risk factors note that 'we often recognize a substantial portion of our sales in the last month of the quarter', that lithography and other laser systems have long sales cycles, that international sales bring longer collection periods and higher returns and allowances, and that backlog orders are generally cancelable. The Medical segment's LightSheer product was sold through Coherent as exclusive distributor, and Coherent recognized a commission on it. Related reserves are the allowance for receivables and returns ($4.8M at 9/30/01) and the warranty reserve ($11.5M at 9/30/01; $14.9M added during FY2001).",
+  "customers_and_suppliers": "Customers are diversified: 'no one customer accounted for more than 10% of total net sales during fiscal 2001 or fiscal 2000'. They include OEMs, semiconductor-equipment and lithography-tool makers (Lambda Physik lasers go into lithography tools; one 'Euro customer' commitment runs to June 2004), PCB and printing/computer-to-plate makers, telecom component makers and research labs. Receivables are mainly from commercial and scientific customers, mostly unsecured, with credit evaluations and reserves. Net receivables rose $17.3M, or 24%, in FY2001, partly from 'slower customer payments due to current economic conditions'. Suppliers: Coherent relies on sole-source or limited-source suppliers for some key components and exotic materials and crystals. Some are small private companies, and Coherent has 'no guaranteed supply arrangement' and buys through purchase orders. It makes many strategic components itself (crystals, semiconductor lasers, optics). The FY2001 10-K records a $13.9M charge for excess inventory and open purchase commitments at Lambda Physik after postponed delivery dates and cancelled orders. Inventory rose $23.0M, or 27%, to $108.0M.",
+  "financing_and_covenants": "Coherent has low leverage. Long-term obligations were $58.2M at 9/30/01 ($68.6M in FY2000; $74.7M in FY1999; $12.8M in FY1998). The jump in FY1999 came from borrowing for the April 1999 Star Medical acquisition. At 9/30/01 notes payable were $62.8M, of which $57.4M financed Star ($31.4M at 6.7% and $26.0M at 6.9%). Short-term borrowings were $21.5M ($12.0M bank note at 3.4% maturing 12/28/01, $9.5M under bank lines). Credit lines total $71.9M, of which $59.8M is unused. They include a $20M unsecured revolver with Bank of America expiring 4/23/02 and a $3M Dresdner line expiring 1/31/02, plus $48.9M of foreign lines, mostly in Germany and Japan. The Bank of America line has 'standard covenants related to financial ratios, profitability and dividend payments', and Coherent was in compliance at 9/30/01. The Santa Clara building lease (216,000 sq ft, subleased to the former Medical segment, now Lumenis) expires in December 2001. It has a purchase option of $24.0M, and a residual-value guarantee of $20.8M if the property is not bought or sold. The lease carries financial covenants, and Coherent was in compliance. Equity raised: on July 26, 2000 Coherent sold 1.5M shares at $65 for net proceeds of $91.9M. On September 21, 2000 Lambda Physik issued 3.25M shares in its Neuer Markt IPO for about $92.7M net. Cash and investments were $226.7M plus $109.1M of restricted Lumenis stock. Capital spending commitments are about $18M. No dividends have been paid; the proxy graph states none were declared in the five years. There are no regulatory capital requirements.",
+  "investments_acquisitions_unconsolidated": "FY1997: acquired 80% of Tutcore Oy (Finland) in December 1996 for about $10.0M, with a deferred payment of $2.1M still outstanding. FY1997 also included a $9.3M write-off of purchased in-process technology ($9.0M after tax) and the Ealing Electro-Optics acquisition in the UK. FY1999: acquired Star Medical Technologies from Palomar for about $67M in April 1999, announced December 8, 1998 for $65M cash. $4.0M ($2.7M after tax) was written off as IPR&D, and some value went to Palomar distribution rights. FY2000: bought LaserTec in May 2000. Lambda Physik's IPO cut Coherent's stake from 80.0% to 60.4%, and Coherent booked a $55.1M pre-tax ($33.5M after-tax) gain on subsidiary stock issuance in Q4 FY2000. The 10-K says this is 'an increase in the value of our ownership interest'. FY2001: bought Crystal Associates for $7.1M in November 2000. It bought DeMaria Electro-Optics Systems (DEOS) for $22.5M in April 2001, with $2.4M IPR&D expensed and $16.5M goodwill and intangibles. Lambda Physik bought 44% of MicroLas for $24.4M in April 2001, taking its stake from 46%, previously equity-accounted, to 90%, with $0.1M IPR&D expensed and $25.9M goodwill and intangibles. Goodwill rose 143%. Total spent on the three acquisitions was $54.0M. Sale of the Medical segment to ESC Medical Systems (renamed Lumenis) was agreed on 2/25/01 and closed 4/30/01. Consideration was $100.0M cash, a $12.9M 5% 18-month note (recorded at $11.6M fair value), and 5,432,099 unregistered Lumenis shares valued at $124.4M at closing and $109.1M at 9/30/01 (unhedged, Rule 144 restricted). The total was valued at $236.0M, plus up to $6.0M for net assets and a possible earnout of up to $25M through 2004. The pre-tax gain was $116.6M and the after-tax gain $71.8M. Transaction costs of $24.3M include a $12.6M stock-compensation charge for accelerated option vesting. The Medical segment is still a related counterparty: it is a sublessee, and it owes Coherent the note and the earnout. Minority interests were $49.4M. There are no off-balance-sheet entities apart from the operating lease with its residual guarantee. Equity-method investments are minor (MicroLas before April 2001).",
+  "judgemental_policies_and_estimates": [
+   "Gain on the sale of the Medical segment ($71.8M after tax): valuation of the unregistered, restricted Lumenis shares ($124.4M at closing versus $109.1M at year end), fair value of the discounted note, and the earnout, which is not recognized. Also the allocation of $24.3M of costs, including the $12.6M stock-compensation charge, and the classification as discontinued operations.",
+   "Gain on issuance of subsidiary stock (Lambda Physik IPO, $55.1M pre-tax in FY2000), taken to income instead of equity; this raises the question of recognition and tax.",
+   "Inventory reserves and the $13.9M excess inventory and purchase-commitment charge at Lambda Physik. Lithography is a cyclical market, and FY2001 inventory was $108.0M against $85.0M.",
+   "Impairment of long-lived assets and goodwill: $0.97M recognized on Lambda lithography equipment. $9.9M of Lincoln, CA facilities is not being depreciated, with construction suspended. Goodwill and intangibles from the DEOS, MicroLas, Crystal and Star acquisitions are amortized over 3 to 40 years. SFAS 142 is to be adopted October 1, 2001 (goodwill of $32.1M, amortization of $4.1M a year).",
+   "Purchased in-process R&D write-offs: $9.3M in FY1997, $4.0M in FY1999, $2.5M in FY2001, based on discounted cash-flow estimates of projects without technological feasibility.",
+   "Allowance for doubtful accounts and returns ($4.8M) and warranty reserve ($11.5M) for complex laser systems.",
+   "Revenue timing: delivery, installation and acceptance under SAB 101, end-of-quarter shipments, and service revenue recognized ratably.",
+   "Income taxes: deferred tax assets and valuation allowance, permanently reinvested foreign earnings ($52.4M), and the effective rate falling from 36.1% to 35.1%.",
+   "Foreign-currency hedging and SFAS 133 (forwards hedge forecasted revenue for up to 15 months).",
+   "Environmental accrual for the Palo Alto Stanford Industrial Park site ($1.0M net).",
+   "Consolidation of Lambda Physik, with its 'other auditor' and a different year-end treatment, and the stock-option accelerations."
+  ],
+  "performance_measures_and_targets": "Management and analysts focus on net sales and growth by segment and region, gross profit rate (45.9% in FY2000, 41.8% in FY2001, or 44.7% pro forma), backlog ($134.8M), and operating expenses as a percentage of sales (34.6%). They also watch R&D at about 10 to 11% of sales, pro forma income and EPS from continuing operations (excluding IPR&D, the Lambda gain and unusual charges: $1.21 in FY2001, $1.01 in FY2000, $0.77 in FY1999) and cash and investments. The pro forma exclusions in the MD&A can flatter results (a $5.8M after-tax unusual charge, $1.6M IPR&D). Lenders' covenants (Bank of America) cover financial ratios, profitability and dividends, and the building lease has financial covenants; no covenant levels are given. Compensation (2001 proxy, for FY2000): the Variable Compensation Plan pays quarterly cash bonuses by formula on 'improvements of pre-tax profits, cash flow and asset management over preset threshold levels for each operating group or business unit'. The Productivity Incentive Plan distributes cash or stock quarterly based on the company's quarterly profitability, with 108,425 shares remaining. No specific numeric targets are disclosed. CEO Couillaud earned salary of $422,503 and bonus of $519,459 for FY2000 (bonus $302,571 in FY1999 and $147,578 in FY1998), plus 110,000 options at $49.875. The CFO earned $243,279 salary and $202,731 bonus, with 36,000 options. Bonuses roughly tripled from FY1998 to FY2000 as earnings rose, so there is an incentive to hit quarterly profit and asset-management measures. Executive stock options and the Employee Stock Purchase Plan (85% of fair market value, lower of start and end of offering period) add equity incentives. Executive officers also hold full-recourse option-exercise loans: Fossati-Bellani $504K, Miller $400K, Ambroseo $159K, Couillaud $161K, Quillinan $100K.",
+  "changes_over_five_years": [
+   "FY1997: acquired 80% of Tutcore (Finland) and the Ealing Electro-Optics business in the UK, wrote off $9.3M of in-process technology, and Couillaud became CEO in 1996 (Gauthier became Chairman).",
+   "FY1998: sales growth slowed to 5%, Medical sales fell 8%, gross margin fell from 53% to 48%, and a strong dollar and Asian conditions hurt. The stock index fell to 51. A 10-K405/A (Jan 1999) restated the income tax note.",
+   "FY1999: Star Medical bought for $67M, financed by bank notes, which took long-term debt from $12.8M to $74.7M. IPR&D of $4.0M. FY1999 had 53 weeks.",
+   "FY2000: sales grew 20% in the boom, and income was boosted by the $55.1M Lambda IPO gain. Public stock offering for $91.9M in July 2000, and the Lambda IPO on the Neuer Markt in September 2000 cut the stake to 60.4%, creating a $48.9M minority interest. Total assets rose from $352M to $591M.",
+   "FY2001: Medical segment sold (April 2001) and shown as discontinued, restating all prior periods. Three acquisitions. Total assets rose to $874.5M and equity to $598.3M. The Lambda lithography slowdown produced a $13.9M inventory charge. SAB 101 and SFAS 133 adopted. Lambda's auditor changed to Arthur Andersen in March 2001. Large capital expenditures ($86.8M) and Lumenis stock of $109.1M.",
+   "Legal proceedings: in FY1997 to FY1999 Coherent disclosed environmental remedial action orders (Palo Alto). From FY2000 'not currently subject to any material legal proceedings'.",
+   "Business mix shifted from a roughly 60/40 Electro-Optical/Medical split to pure photonics (Electro-Optics 75%, Lambda Physik 25%) with growing telecom exposure, while international sales were 55% to 59% throughout. Lambda gain and Medical gain make FY2000 and FY2001 net income non-comparable."
+  ],
+  "auditor_by_year": {
+   "FY1997": "Deloitte & Touche LLP, unqualified",
+   "FY1998": "Deloitte & Touche LLP, unqualified",
+   "FY1999": "Deloitte & Touche LLP, unqualified",
+   "FY2000": "Deloitte & Touche LLP, unqualified (report dated Oct 30, 2000)",
+   "FY2001": "Deloitte & Touche LLP, unqualified (report dated Oct 29, 2001). It relies on Arthur Andersen Wirtschaftsprüfungsgesellschaft (Hanover) for Lambda Physik, which is 19% of total assets and 26% of revenues; Andersen's report is also unqualified."
+  },
+  "auditor_changes_or_disagreements": "Coherent's own auditor has not changed: Deloitte & Touche has audited since fiscal 1976 (2001 proxy). On March 7, 2001, Lambda Physik AG (60%-owned) dismissed Deloitte & Touche and engaged Arthur Andersen Wirtschaftsprüfungsgesellschaft as its auditor, reported in a Form 8-K Item 4 filed March 13, 2001 with a Deloitte letter agreeing (Exhibit 16.1). No adverse opinion, disclaimer or disagreements were reported for FY1999 and FY2000, and no reason for the dismissal is given in the excerpts reviewed. The change happened only about six months after Lambda's IPO and affects the audit of 26% of FY2001 revenue. No disagreements were disclosed in Item 9 of any year.",
+  "internal_control_findings": "None disclosed. The 'Management's Responsibility for Financial Reporting' statement describes a system of internal controls providing reasonable assurance, and says the Audit Committee, 'all of whose members are outside directors', meets management and auditors and the auditors have free access without management. No material weaknesses or reportable conditions are disclosed, and there is no auditor report on internal control (not required in 2001). The FY2001 risk factors do say rapid growth 'has placed… a significant strain on our management systems… particularly our information technology systems', and that financial and managerial controls need to be improved. The MD&A says Lambda Physik had higher costs 'to comply with legal and stock exchange requirements'. The 2001 proxy audit committee report says the committee met four times, discussed quarterly earnings releases with the CFO, controller and auditors, and reviewed internal control and the internal audit function. The audit committee includes Cantoni, Carrubba, Hart, Nelsen and Robertson (Hart joined the board in 2000).",
+  "management_turnover": "CEO: Bernard Couillaud has been President and CEO since 1996, and Henry Gauthier, the former CEO, is Chairman. CFO: Robert Quillinan has been CFO since July 1984, with no change in five years, and he is a CPA. General Counsel: Scott Miller since October 1988, with no change. Directors: John Hart (3Com) joined in 2000. Thomas Nelsen (director and audit committee member) declined to stand for re-election in 2001. Mr. Gauthier has a Management Transition Agreement giving him medical, dental and life insurance benefits. Other executives: James Taylor joined as head of Medical in February 1999 (and left with the segment sale); Kevin McCarthy became CIO and Ronald Victor became head of Human Resources in May 2000. Group presidents Ambroseo and Fossati-Bellani were reassigned in September 2000. Senior finance and legal leadership has been very stable. The audit committee members Cantoni and Gauthier have served since 1983, so some directors have long tenure.",
+  "management_domination": "No evidence of domination by one person. Couillaud (CEO and director) holds 192,618 shares (under 1%), and all directors and officers together hold 630,228 shares (2.27%). Gauthier chairs the board and is separate from the CEO. The largest holders are institutions: Oppenheimer 11.0%, Franklin 9.3%, PRIMECAP 8.8%. The board has six directors, four of whom are non-employees, and committees: audit (Cantoni, Carrubba, Hart, Nelsen, Robertson), compensation (Robertson, Gauthier, Hart) and nominating. Mr. Gauthier, a former executive, sits on the compensation committee and has a benefits agreement with the company. The board is small and has long-serving members, and the CEO and CFO (Quillinan, in the job since 1984) both sit on the board and sign the 10-K. Five executive officers have full-recourse loans from the company for option exercises ($100K to $504K). Insider loans, the CFO's board seat, and the 3.3x ratio of non-audit to audit fees are the items to weigh, although no related-party transactions beyond those loans are reported.",
+  "legal_and_regulatory_proceedings": "FY2001 and FY2000 10-K: 'We are not currently subject to any material legal proceedings'; the contingencies note says claims and lawsuits are adequately provided for. FY1997 to FY1999: respondent under Remedial Action Orders of the California Department of Toxic Substance Control for soil and groundwater contamination at the former Stanford Industrial Park facility in Palo Alto. Remedial systems have operated since April 1992, cost sharing was settled with the prior tenant and neighbors in fiscal 1997, and the net probable liability was $1.0M at October 2, 1999. Medical products were subject to FDA regulation (510(k) premarket notification). The 10-K warns of possible patent litigation but names no suit. No SEC investigation, comment letters, late-filing notices (nt.csv is empty) or regulatory agreements appear in the filings through December 18, 2001.",
+  "external_events": [
+   "1997-03-03 10-K/A (FY1996, external/amend/1997-03-03_10-K-A_1996-09-28.txt): amended 401(k) plan item. 1998-01-23 10-K405/A (FY1997): restates items (Part III and related); not a financial restatement.",
+   "1999-01-08 and 1999-01-22 10-K405/A (FY1998): Amendment 1 revises and restates the income tax note; Amendment 2 restates items in their entirety (amend/1999-01-08_10-K405-A_1998-09-26.txt and amend/1999-01-22_10-K405-A_1998-09-26.txt). The FY1998 amendments touch financial statements but give no sign of a restatement.",
+   "2000-01-28 10-K/A (FY1999) and 2001-01-29 10-K/A (FY2000): restate Part III items (directors etc.) (amend/2000-01-28_10-K-A_1999-10-02.txt and amend/2001-01-29_10-K-A_2000-09-30.txt).",
+   "1998-12-18 8-K item 5 (8k/1998-12-18_0001047469-98-044418.txt): press release of December 8, 1998 announcing the $65M cash purchase of Star Medical, expected to close February 1999.",
+   "1999-05-04 8-K item 2 (8k/1999-05-04_0001047469-99-017972.txt): Star Medical acquisition completed April 27, 1999.",
+   "2001-03-05 8-K item 5 (8k/2001-03-05_0000912057-01-007235.txt): definitive agreement of February 25, 2001 to sell the Medical segment to ESC Medical Systems.",
+   "2001-03-13 8-K item 4 (8k/2001-03-13_0000912057-01-503493.txt): Lambda Physik dismissed Deloitte & Touche on March 7, 2001 and engaged Arthur Andersen; Deloitte letter attached; no disagreements.",
+   "2001-05-15 8-K item 2 (8k/2001-05-15_0000912057-01-515496.txt): completion of the Medical segment sale on April 30, 2001 with pro forma financial information.",
+   "10-Q filings on time each quarter, 1997-02-11 to 2001-08-13 (external/10q/); no late filing notices (nt.csv empty).",
+   "Proxy 2001-02-16 (external/proxy/2001-02-16.txt): Deloitte audit fees $788,000 for FY2000, but all other fees $1,490,000, about 1.9x the audit fees. The audit committee considered that this was compatible with independence. Option-exercise loans to five executives. Nelsen not standing for re-election; Hart newly elected.",
+   "No SEC comment letters exist (letters.csv is empty).",
+   "No open-market purchases or sales by officers or directors in the window (form4.csv and form4_quarterly.csv are empty), and the proxy reports Section 16 compliance.",
+   "No dividends declared or paid in five years."
+  ]
+ }
+}

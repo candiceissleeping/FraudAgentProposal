@@ -1,0 +1,124 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1939066,
+   "duration_ms": 32509,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "operating activities|trading|Income taxes paid|discontinued",
+     "/tmp/audit_v4_jail_102be4dx/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_102be4dx/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_102be4dx/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_102be4dx/external; cat 8k/2001-03-13_0000912057-01-503493.txt | head -80; ls letters nt; grep -il \"pro forma\" 10q/* | head; grep -n -i \"earnout\\|earn-out\\|sublease\" ../FY2001.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_102be4dx/external && head -80 8k/2001-03-13_0000912057-01-503493.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "earnout|earn-out|sublease|SAB 101|covenant",
+     "/tmp/audit_v4_jail_102be4dx/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60935,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read the FY2001 cash flow statement line by line (FY2001.txt, lines 2510-2590). Operating cash flow of -$54.7M reconciles from income from continuing operations of $27.5M, with every item shown. The reconciliation has no large 'other' plug: other non-cash expense is $1.0M.",
+   "Checked where the securities flows sit (FY2001.txt, cash flow statement and note on investments). Net purchases of short-term trading investments of $49.7M ($354.1M bought less $304.5M sold) are in operating activities, which is where SFAS 115 puts trading securities. Available-for-sale purchases and sales are in investing. This explains most of the gap to earnings and is not a misclassification.",
+   "Checked the Medical-sale gain and its tax in the cash flow statement. The $116.6M pre-tax gain is not in operating cash flow, because the gain is in discontinued operations, and net sale proceeds of $89.7M are in investing. The Lumenis shares ($124.4M), the note ($11.2M), the $12.6M stock compensation charge and $24.4M of deferred tax are disclosed as non-cash items. Income taxes payable fell $22.0M and cash taxes paid were $44.5M, so some current tax on the gain probably sits in operating activities. The filing does not split it out.",
+   "Checked the discontinued-operations cash flow (FY2001.txt). Net cash used for discontinued operations is shown on one line, -$1.3M in FY2001 and -$0.5M in FY2000. Medical's operating, investing and financing flows are not shown separately. The $54.1M operating cash use in MD&A (line 1855) agrees with the statement.",
+   "Read the Lambda Physik auditor-change 8-K (external/8k/2001-03-13_0000912057-01-503493.txt). It gives the dates, says the Lambda audit committee and shareholders approved the change, and reports no disagreements, no reportable events and no consultation with Andersen. It lists the Deloitte letter as Exhibit 16.1, but the filed text does not state a reason for the change. The letter's date is typed as 'March 13, 2000', which looks like a typo.",
+   "Checked the Lumenis relationships in FY2001.txt (lines 96, 464, 1829, 2843, 3125). The note, the $25M earnout through 2004, the Rule 144 restriction, the lack of hedging and the $109.1M year-end value are all disclosed. The sublease and the residual guarantee of about $20.8M appear in the lease and commitments discussion.",
+   "Checked covenant disclosure (FY2001.txt, lines 1833, 1841, 3153, 3481). Each covenant is described as 'financial ratios, profitability and dividend payments' with a statement that the company was in compliance. No covenant levels are given.",
+   "Checked the SAB 101 note (FY2001.txt, lines 1991-1998 and 2704-2711). The adoption date, the $112K cumulative effect (shown net of $54K in the cash flow) and the 'would not have been material' statement for earlier years are present. I did not find a quarterly breakdown of the SAB 101 effect.",
+   "Checked independent sources (external/events.md, nt.csv, letters.csv, form4.csv). There are no SEC comment letters, no late-filing notices, no Form 4 trades and no restatement of the FY2000 or FY2001 financial statements. The 10-K/A filings only restate Part III items."
+  ],
+  "anomalies": [
+   {
+    "item": "Operating cash flow of -$54.7M (FY2001) and -$44.4M (FY2000) against net income of $100.8M and $69.9M",
+    "explained": "partly",
+    "why": "The cash flow reconciliation is itemized and agrees with MD&A. Net trading-securities purchases of $49.7M in FY2001 and $69.1M in FY2000 explain much of the negative figure under SFAS 115. The Medical gain is in discontinued operations and investing, and the Lambda gain is deducted as non-cash. The itemization is management's own, and no independent source tests it: the auditor's clean opinion is the only external evidence, and there is no regulator comment. The negative cash flow is therefore largely a classification effect, but a gap of tax on the gain, inventory and receivables build remains partly unproven."
+   },
+   {
+    "item": "Income taxes on the Medical gain probably sit in operating activities",
+    "explained": "partly",
+    "why": "Deferred tax of $24.4M on the gain is shown as non-cash. Cash taxes paid of $44.5M and the $22.0M fall in taxes payable suggest that current tax on the gain went through operating cash flow. The filing does not say so. This is a presentation point, not a sign of concealment, but it is not independently confirmed."
+   },
+   {
+    "item": "Pro forma EPS rose ($1.01 to $1.21) while GAAP income from continuing operations fell ($61.2M to $27.5M)",
+    "explained": "partly",
+    "why": "The MD&A pro forma figures exclude the Lambda gain, IPR&D and unusual charges, and GAAP figures are shown alongside. The exclusions are named, but the pro forma presentation is entirely management's own and no SEC comment letter exists to check it. The FY2000 gain is a real, disclosed item, so the divergence is arithmetic rather than hidden."
+   },
+   {
+    "item": "Lambda Physik's auditor change (Deloitte to Arthur Andersen, March 2001) with no stated reason",
+    "explained": "partly",
+    "why": "The 8-K says there were no disagreements or reportable events. It reports that Lambda's audit committee and shareholders approved the change, and it attaches the Deloitte letter. These are independent-type statements, and Deloitte is still Coherent's auditor. The reason for the change is still not given, and I did not read the Deloitte letter's content. A change of auditor six months after an IPO is common for German listed companies, but this is unverified."
+   },
+   {
+    "item": "Covenant levels not disclosed",
+    "explained": "partly",
+    "why": "Compliance is stated for the Bank of America line and the building lease. These statements are management's own and no lender action is reported. Cash and investments of $226.7M and unused credit lines of $59.8M make a breach very unlikely."
+   },
+   {
+    "item": "Lumenis exposure: restricted, unhedged shares ($109.1M), note, earnout and sublease",
+    "explained": "yes",
+    "why": "The terms, the Rule 144 restriction, the lack of hedging and the decline in value from $124.4M at closing to $109.1M are disclosed in the 10-K. The earnout is not recognized, which is conservative. The 8-K of 2001-05-15 gives the pro forma information, and no dispute with Lumenis appears in the filings."
+   },
+   {
+    "item": "Interim effects of SAB 101 not quantified, and deferred revenue falling from $11.8M to $3.1M",
+    "explained": "partly",
+    "why": "The cumulative-effect charge is small at $112K. The fall in deferred revenue is probably due to the removal of Medical service contracts, but I could not confirm this on a continuing basis, and the SAB 101 effect by quarter is not given."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Cash flow statement: operating cash flow -$54,732K; net trading-securities purchases $354,138K less $304,464K; deferred tax $24,445K on the Medical gain in the non-cash disclosure; taxes paid $44,542K; sale proceeds $89,716K in investing; discontinued operations -$1,278K. MD&A: 'Operations ... used $54.1 million, including $49.7 million, net, used to purchase short-term investments'. Compliance with covenants stated, no levels given."
+   },
+   {
+    "file": "external/8k/2001-03-13_0000912057-01-503493.txt",
+    "kind": "independent",
+    "detail": "Item 4: Lambda dismissed Deloitte on March 7, 2001 and engaged Arthur Andersen. No disagreements or reportable events. Audit committee and shareholder approval. Exhibit 16.1 (Deloitte letter) listed. No reason is stated. The 8-K text is written by the company, but the Deloitte letter is the auditor's own statement and I did not read it."
+   },
+   {
+    "file": "external/events.md; letters.csv; nt.csv; form4.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no insider trades. The only amendments are Part III 10-K/As."
+   },
+   {
+    "file": "FY2001.txt (auditors' reports)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinion dated Oct 29, 2001, relying on Arthur Andersen for Lambda Physik, which is 19% of assets and 26% of revenue."
+   }
+  ],
+  "innocent_explanation": "The negative operating cash flow is mostly a presentation effect. Coherent classifies its short-term investments as trading securities, so net purchases of about $50M in FY2001 and $69M in FY2000 run through operating activities. The large gains (Lambda IPO, Medical sale) are non-cash or investing items and are properly removed from the reconciliation. Inventory and receivables growth, and current tax paid on the gain, absorbed the rest. Pro forma EPS excludes named, disclosed one-time items. The Lambda auditor change fits a newly listed German subsidiary choosing a local-market auditor, and Lumenis terms are disclosed in the 10-K."
+ }
+}

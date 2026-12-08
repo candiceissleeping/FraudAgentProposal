@@ -1,0 +1,107 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1583454,
+   "duration_ms": 23813,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kvkp8nr6; ls external/10q | tail -5; grep -n -i -E \"last month|returns|bill and hold|installation|distributor\" FY2001.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kvkp8nr6; grep -n -i -E \"deferred revenue|deferred income|unearned\" FY2001.txt | head -20; grep -n -i -E \"Lambda.*(sales|revenue)\" FY2001.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kvkp8nr6; sed -n 1655,1695p FY2001.txt | cut -c1-900; grep -n -i -E \"acquisition.*(contribut|sales)|(DEOS|MicroLas|Crystal).*(sales|revenue)\" FY2001.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_kvkp8nr6; grep -n -i -E \"Lambda Physik net sales|MicroLas|returns\" external/10q/2001-08-13_2001-06-30.txt | cut -c1-500 | head -15; grep -n -i -E \"Euro customer|2004\" FY2001.txt | cut -c1-400 | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60898,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2001 MD&A segment discussion (FY2001.txt). Electro-Optics sales rose 23% on PCB drilling, computer-to-plate and telecom, and Lambda Physik sales rose 29% on flat-panel display and lithography lasers.",
+   "Compared Lambda Physik's nine-month sales growth in the Q3 10-Q (+$25.8M, +40%; external/10q/2001-08-13_2001-06-30.txt) with its full-year growth of +$27.4M (FY2001.txt). Implied Q4 growth is only about $1.6M, so there is no Lambda Q4 spike.",
+   "Checked the SAB 101 note and the revenue policy (FY2001.txt). Installation revenue is deferred until installation is complete, and the cumulative-effect charge was $112K.",
+   "Compared the deferred income balance on the restated continuing-operations basis. It was $3,118K at 9/30/01 against $4,226K at 9/30/00 (FY2001.txt balance sheet), a drop of about $1.1M. The program's $11.8M figure included Medical, so most of the apparent 74% fall is a basis effect.",
+   "Checked the 'Euro customer' item (FY2001.txt, lines 1973 and 2772). It is a variable-rate loan used as a fair-value hedge of a firm commitment through June 2004. It is not a sales-volume commitment.",
+   "Reviewed the quarterly receivables ($108.5M, $86.6M, $94.0M, $90.7M) and DSO of 69 days from the program's figures. Receivables grew 24%, in line with sales, and there is no year-end build-up.",
+   "Checked the external/ record: nt.csv and letters.csv are empty, form4.csv is empty, and there are no restatement 8-Ks. The only 8-K on Lambda is the auditor change, and the 8-K on that change reports no disagreements. The Q1 FY2002 10-Q is not available because the filings stop at 2001-12-18, so early-FY2002 returns cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "Sales grew 24% (Lambda +29%) in a lithography and semiconductor downturn, with backlog down 17%",
+    "explained": "partly",
+    "why": "The MD&A and the 10-Q attribute growth to boom-period shipments and to the Crystal, DEOS and MicroLas acquisitions, and Lambda's slowing Q4 (nine months +40%, year +29%) fits a first-half-weighted pattern. The acquired-versus-organic split is not disclosed, and the explanation rests on management's narrative. The independent facts are consistent with it: receivables grew in line with sales, and gross margin fell to 41.8%."
+   },
+   {
+    "item": "Computed FY2001 Q4 revenue is only 15% of the year",
+    "explained": "yes",
+    "why": "This comes from a basis mismatch. Q1 to Q3 10-Q figures include Medical, and the annual figure covers continuing operations only. It shows no Q4 spike, and Lambda's Q4 contribution computed from the 10-Q and annual figures is small."
+   },
+   {
+    "item": "Deferred revenue fell instead of rising after SAB 101 adoption",
+    "explained": "partly",
+    "why": "The continuing-basis comparison ($4.2M to $3.1M) is a small decline, and the effect of the Medical disposal can't be separated from other factors. The $112K cumulative-effect charge points to a small installation component. Reconciling balances support this only in part, and the explanation is not independent evidence of proper cut-off."
+   },
+   {
+    "item": "Euro customer commitment to 2004 as possible accelerated sales",
+    "explained": "yes",
+    "why": "The filing describes a hedge loan against a firm commitment, not a sales contract. No sales acceleration is indicated."
+   },
+   {
+    "item": "Negative operating cash flow (-$54.7M) against receivables and sales that look normal",
+    "explained": "no",
+    "why": "It is not revenue-specific. Receivables did not rise, so it is unlikely to come from revenue inflation. Tax on the Medical gain and inventory build-up may account for it, but the notes don't give the split and the breakdown is unverified. It is left to the cash-flow hypothesis."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: Electro-Optics +23% to $356.8M; Lambda Physik +29% to $121.1M, 'primarily due to increased shipments of commercial products, especially lasers used in ... flat-panel display systems and lithography'. Risk factor: 'we often recognize a substantial portion of our sales in the last month of the quarter'. The SAB 101 note defers installation revenue until installation is complete."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Deloitte unqualified opinion, with Arthur Andersen unqualified on Lambda. Balance sheet: deferred income $3,118K against $4,226K. Receivables $90.7M, up 24%."
+   },
+   {
+    "file": "external/10q/2001-08-13_2001-06-30.txt",
+    "kind": "management",
+    "detail": "Lambda Physik net sales up $4.1M (18%) in Q3 and $25.8M (40%) for nine months. Sales growth is attributed to acquisitions and shipments. Receivables are $94.0M."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no insider trades (Form 4 empty), no restatement of revenue. The Lambda auditor-change 8-K (Deloitte letter) reports no disagreements."
+   },
+   {
+    "file": "program indicators (notes)",
+    "kind": "independent",
+    "detail": "DSO fell from 89 to 69 days over the five years. DSRI 0.96. SGI 0.84. M-score -1.90 (below the -1.78 threshold). Benford MAD 0.0106 (acceptable)."
+   }
+  ],
+  "innocent_explanation": "Lambda Physik's first-half lithography and flat-panel shipments, the PCB, computer-to-plate and telecom growth in Electro-Optics, and about $54M of acquisitions (Crystal, DEOS, MicroLas, the last consolidated from April 2001) explain the 24% growth. The Q4 fall reflects the slowdown, the Medical reclassification explains the odd quarterly comparison, and the deferred-revenue drop reflects Medical's service contracts leaving the base."
+ }
+}

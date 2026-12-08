@@ -1,0 +1,104 @@
+{
+ "anomalies": [
+  {
+   "item": "Sales to distributor USMD ($4.1m, 26% of revenue) were made alongside Endocare's purchase of about 5% of USMD's parent, U.S. Therapies, for $2.84m of its own stock. The filings give no contract terms (returns, payment terms, pricing, minimums) and no discussion of consideration given to a customer (EITF 01-9). The link is not treated as a related party.",
+   "account_area": "revenue / unusual transactions",
+   "size": "large",
+   "explained": "no",
+   "reason": "Only management's narrative describes the deal. The stock was valued at the quoted price, with no independent valuation. The investment equals about 69% of USMD's annual sales, so any unrecorded price concession could be material. KPMG's clean opinion is the only independent comfort, and it is general."
+  },
+  {
+   "item": "Receivables rose 171% against revenue up 136%. DSO reached 133 days, and AR exceeded a full quarter's revenue in every quarter since Q4 2000. USMD's $905k balance is larger than its Q4 purchases, and slow collection is also seen outside USMD (about 1.07x).",
+   "account_area": "accounts receivable / revenue",
+   "size": "large",
+   "explained": "no",
+   "reason": "MD&A says only 'increased sales'. No independent evidence such as subsequent collections or confirmations is in the filings. The program's DSRI and TATA indicators agree with the pattern."
+  },
+  {
+   "item": "The 2001 net loss narrowed 52% to $5.9m, but operating cash flow was -$11.3m, about $5.4m worse than the loss. Accruals/assets turned positive (+0.055), and Q4 had a loss of $0.26m against CFO of -$2.4m. Management expects positive CFO in 2002.",
+   "account_area": "earnings quality / cash flow",
+   "size": "large",
+   "explained": "partly",
+   "reason": "The cash flow statement foots and AR, AP and accruals tie to the balance sheet, so no reclassification is shown. The gap is mostly the AR build, which is itself unexplained. About $0.44m of inventory movement is unreconciled between the balance sheet and the cash flow statement."
+  },
+  {
+   "item": "Q4 2001 SG&A fell about 10% sequentially while revenue rose 24% and the sales force grew. Q4 accrued compensation fell $756k, other accrued liabilities fell $220k and AP fell $478k. The result was a Q4 loss of only $259k, with 85-100% flow-through of revenue growth to the bottom line.",
+   "account_area": "expenses / accruals (cut-off)",
+   "size": "large",
+   "explained": "no",
+   "reason": "MD&A gives no reason for the Q4 fall. Bonus payouts, lower legal spend or payment timing is plausible, but nothing independent distinguishes that from under-accrual. The Q1 2002 catch-up test cannot be run on these filings."
+  },
+  {
+   "item": "Gross margin rose 10.7 points to 65.5%, and the revenue captions were re-labelled in 2001. 'Disposables, procedures and other equipment' went from $0.84m to $6.8m, with no bridge to earlier captions.",
+   "account_area": "cost of sales / revenue classification",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Figures that must reconcile support the mix story: placed-system cost fell, depreciation fell, inventory days fell, mobile procedures ended, and margin rose steadily from 57% to 69% in Q1-Q3. The re-labelling and the 'manufacturing efficiencies' claim rest on management alone."
+  },
+  {
+   "item": "Allowance, return, warranty and inventory reserves. The allowance combines doubtful accounts and returns. Its ratio to net AR fell from 51% to 14%. Warranty and inventory reserves are not quantified, and management admits 'limited experience' in assessing obsolescence. Schedule II year labels are shifted by one year.",
+   "account_area": "estimates / reserves",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Schedule II ties to the balance sheet ($270k, $407k, $825k), so the mislabelling is a drafting error. The provision tripled to $1.16m, and the allowance is 12.6% of gross AR, which is not thin. The other reserves cannot be tested."
+  },
+  {
+   "item": "Valuation of cost-method investments. MRM/Emergent is below cost with no impairment, and the Sanarus warrant for about 79% has no separate carrying amount. The U.S. Therapies stake is carried at the quoted-price value of the stock given.",
+   "account_area": "investments",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The amounts are small against $98m of assets and the facts are disclosed, but no independent valuation exists. 'Monitor' language is the only support for not impairing."
+  },
+  {
+   "item": "Governance and control signals. The audit committee met twice in 2000, and its members have consulting, former-owner or investee ties. FY2000 audit fees were $39.8k. The CFO left under a settlement in June 2001, and the new CFO was in post about nine months at year-end. Officer loans were made and forgiven as bonuses, and the Mikus note amounts are missing from Note 14. The R&D percentage is inconsistent (22% vs 23%).",
+   "account_area": "governance / controls",
+   "size": "moderate",
+   "explained": "no",
+   "reason": "These are disclosed in the proxy and notes, but nothing independent shows the oversight was effective. They are consistent with a weak control environment. They are not direct evidence of misstatement."
+  },
+  {
+   "item": "Pooling restatement of 1997-98 figures, and the unexplained earlier change in 1997 SG&A.",
+   "account_area": "prior-period figures",
+   "size": "small",
+   "explained": "yes",
+   "reason": "The changes are attributed to the June 1999 AMP pooling. No later correction of an error is shown, and no FY2000 figure was changed."
+  },
+  {
+   "item": "Absence of external red flags (no SEC letters, no restatement, no auditor change, no Form 4 sales, unqualified KPMG opinion). Also the NT 10-Q for Q2 2001.",
+   "account_area": "external evidence",
+   "size": "small",
+   "explained": "partly",
+   "reason": "These facts are consistent with no problem. The NT 10-Q was filed the same day as the 10-Q and cites EDGAR software. The window ends at the 10-K filing, so later events cannot be seen. The history of amended filings (1997, 1999) is a weak negative."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "The company was loss-making and cash-burning and raised $78m at $17 in Nov-Dec 2001, with the Timm acquisition needing stock. Growth in revenue and share price was the key story. Bonuses are tied to net sales and milestones, and the CEO holds large options. Management guided to positive CFO in 2002. The loss narrowed without cash support."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Revenue is recognised at shipment to distributors on a judgemental 'acceptance assured' test, with no disclosed distributor terms. Revenue is concentrated in a customer that was bought into with stock. Estimates have little history. The CEO dominates and is on investee boards. The audit committee is weak, the finance team is thin and the CFO is new. Audit fees are low."
+  },
+  "attitude": {
+   "present": true,
+   "evidence": "Officer loans were forgiven as bonuses and new loans were made in 2001. Past 10-K/A and 10-Q/A amendments and late filings. Drafting inconsistencies. Promotional alliance and equity-for-asset deals. Mitigating: no insider sales, no SEC letters, no auditor dispute."
+  }
+ },
+ "flags": [
+  {
+   "flag": "late_filing_last_year: 2001-08-15 NT 10-Q",
+   "holds": true,
+   "note": "A Form 12b-25 for the June 30, 2001 10-Q was filed on 14/15 Aug 2001, within the last year. It was signed by new CFO Cracchiolo and cites technical difficulties with EDGAR software. The 10-Q was filed the same day. The filing is a fact, but it is weak evidence of fraud given the benign stated reason and the same-day filing."
+  }
+ ],
+ "red_flags": [
+  "26% of revenue came from USMD, a distributor whose parent was bought into with $2.84m of Endocare stock on 30 June 2001. No contract terms or EITF 01-9 discussion are disclosed.",
+  "DSO of 133 days, with AR up 171% against revenue up 136%.",
+  "The loss narrowed to $5.9m but CFO was -$11.3m. Accruals/assets turned positive, and Q4 had a loss of only $0.26m.",
+  "Q4 SG&A fell 10% and accruals and AP fell about $1.45m while revenue rose 24%.",
+  "Revenue was re-labelled and the disposables line jumped about 8x. The CFO changed in mid-2001, and the audit committee, fees and officer-loan culture are weak. A $78m offering closed in Nov-Dec 2001."
+ ],
+ "reasoning": "I re-read the NT 10-Q in external/nt and the USMD text in FY2001.txt. Several of the earlier concerns were weakened: Schedule II ties, the allowance is not thin, USMD sales fell in Q4, and the cash flow statement foots. The core risks remain unexplained by any independent evidence. They are the USMD equity-for-distribution round trip, the rising receivables, the earnings-versus-cash gap and the Q4 expense and accrual dip. The incentive from the offering and growth targets is strong, and oversight is weak. Independent signals (no SEC letters, no restatement, no insider sales, a clean audit opinion) are weak, because the window ends at the filing date. I put the probability of a material fraudulent misstatement above even.",
+ "prob": 0.6
+}

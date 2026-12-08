@@ -1,0 +1,124 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19412029999999997,
+   "duration_ms": 37544,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)cash flows from operating|stock issued for|impairment|Emergent|warrant.*Sanarus",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)inventor(y|ies).*(reserve|obsolete|written)|Work in process|Finished goods",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)Sanarus",
+     "/tmp/audit_v4_jail_unm58w35/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59414,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the FY2001 consolidated cash flow statement (FY2001.txt, F-5) and rebuilt the 2001 bridge. The net loss of -$5,923k plus non-cash items of +$765k plus working-capital changes of -$6,160k equals CFO of -$11,319k, so the statement foots.",
+   "Compared the cash flow working-capital lines with the balance-sheet movements (FY2001.txt, F-3). AR ties: -$3,620k against 5,734-2,114. Accounts payable (-$985k, 2,231 to 1,260), accrued compensation (-$312k) and other accrued liabilities (-$139k) also match the balance sheet.",
+   "Read the investing section (FY2001.txt, F-5). Investments were only $50k, the $250k Sanarus bridge loan was lent and repaid in the same year, and capex was $1,058k. No receivable or inventory build is hidden in investing.",
+   "Read the non-cash schedule and tied it to equity (FY2001.txt). The $2,837,293 of stock exchanged for U.S. Therapies is disclosed as non-cash. Interest paid in stock ($200k) and debenture conversions ($7.3m) are also separate lines. Equity movements roughly reconcile: the $72.6m offering, $2.6m of option exercises, $7.3m of conversions and $2.8m for the investment account for the $85.6m rise in APIC.",
+   "Checked inventory against the cash flow. The balance rose $872k (1,544 to 2,416) but the cash flow line shows -$419k, plus a $10k transfer to placed systems (FY2001.txt, F-3, F-5, note 4). About $0.44m is not visible. In 2000 the same check tied exactly (265 = 1,046 - 781).",
+   "Tied the movement in investments and other assets (+$2.54m) to disclosed items (FY2001.txt). The $2.84m stock investment, $50k cash investment, $36k of stock received and $58k of other assets give about $2.98m. That is about $0.44m higher than the balance-sheet movement, which is close to the unexplained inventory difference.",
+   "Read the MRM/Emergent and Sanarus disclosures (FY2001.txt, MD&A and notes). The MRM investment cost $250k and is below fair value, with no impairment recorded. Sanarus was bought for $300k, and the warrant for about 79% of Sanarus is not shown as a separate carrying amount. The exposure is small against $98m of assets.",
+   "Checked the net loss against Q4 and the stock-based items (FY2001.txt, cash flow). Amortization of warrant value was $78k and common stock issued for interest was $200k. Neither is a large or unusual 'other' line. The only new 'other' line is stock received as investment (-$36k).",
+   "Checked the later record (external/events.md and the notes). Impairments, restatements and SEC letters after the filing date cannot be seen, because the filings stop on 29 Mar 2002. Through that date there is no 10-K/A for FY2001, no SEC letters and no insider trades."
+  ],
+  "anomalies": [
+   {
+    "item": "CFO of -$11.3m is $5.4m worse than the net loss of -$5.9m, with accruals/assets of +0.055",
+    "explained": "partly",
+    "why": "The cash flow statement foots and each line ties to balance-sheet movements. The gap is mostly AR (-$3.6m), a drop in AP and accruals (-$1.4m combined) and prepaids (-$0.6m). These tie to the independent figures, but the AR build itself (DSO 133) is not explained by anything independent of management. The reclassification hypothesis is not supported."
+   },
+   {
+    "item": "About $0.44m of inventory increase does not appear in the cash flow or in the transfer to placed systems",
+    "explained": "no",
+    "why": "The balance rose $872k but the CFO line and the transfer account for about $429k. The offsetting residual of roughly $0.44m in investments and other assets suggests a reclassification between inventory and other assets or a missing reconciling item. No filing explains it. It is small, at under 4% of CFO, but it is a real unreconciled difference."
+   },
+   {
+    "item": "MRM/Emergent investment below cost with no impairment, and an uncarried Sanarus warrant",
+    "explained": "partly",
+    "why": "The sums are small ($250k and $300k) and the below-cost status is disclosed. The reason for not impairing rests on management's statement that it will 'monitor' the investment, and no independent valuation or auditor comment is offered. The U.S. Therapies stake ($2.84m, valued at stock price) is not independently valued either, though it was a negotiated arm's-length exchange of stock."
+   },
+   {
+    "item": "Stock-based and non-cash charges (warrant amortization, interest paid in stock, stock for investment)",
+    "explained": "yes",
+    "why": "They are shown as separate lines, are small ($78k and $200k in 2001), and the large non-cash items are disclosed in the supplemental schedule. They are consistent with the equity roll-forward. There is no sign of buried non-cash items large enough to explain the gap."
+   },
+   {
+    "item": "Loss narrowing in 2001 while CFO did not improve",
+    "explained": "no",
+    "why": "The cash flow statement itself is consistent. The divergence comes from working-capital and expense-timing effects, which belong to the AR and expense hypotheses and are not independently explained. No evidence from auditors, regulators or insider trades exists either way."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Cash flow statement: net loss -5,923,346; CFO -11,318,679; AR -3,619,797; inventories -418,858; prepaids -626,803; AP -984,997; investments -50,000; non-cash 'Common stock exchanged for investment' 2,837,293"
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Balance sheet: inventory 1,543,733 to 2,415,744; AR 2,113,766 to 5,733,563; investments and other assets 1,495,718 to 4,037,981; AP 2,231,344 to 1,260,214"
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: 'fair value of the MRM investment is below cost ... will continue to monitor'; Sanarus warrant for about 79%; 'We expect to have positive cash flows from operations in the year 2002'"
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Figures that must reconcile: the cash flow lines tie to balance-sheet movements for AR, AP and accruals, but not inventory (a $0.44m residual). The KPMG opinion is unqualified (dual-dated 25 Mar 2002), which is only weak independent support."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no 10-K/A for FY2001 and no Form 4 open-market trades through 29 Mar 2002. Nothing independent confirms or refutes the investment valuations."
+   }
+  ],
+  "innocent_explanation": "A hyper-growth device company that moved to selling systems outright and through distributors had to build receivables. It also paid down payables and accrued bonuses with cash from the offering and prepaid a larger sales and marketing base. Together these explain the $5.4m gap between the loss and CFO. The small investments were recorded at cost and disclosed, and the small inventory residual is plausibly a reclassification to other assets or placed equipment."
+ }
+}

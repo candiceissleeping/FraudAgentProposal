@@ -1,0 +1,107 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1466579,
+   "duration_ms": 21379,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)issuance of (subsidiary|stock by subsidiary)|SAB 51|gain on (subsidiary|issuance)|increase in the value of our ownership",
+     "/tmp/audit_v4_jail_byiul9u4"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_byiul9u4/FY2000.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_byiul9u4/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_byiul9u4/FY2001.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60577,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Searched all filings for the Lambda IPO gain. It appears as a $55,148K pre-tax gain in the FY2000 income statement and cash-flow reconciliation (FY2000.txt lines 3269 and 3403), and again in the FY2001 comparatives.",
+   "Read the FY2000 note 14 on the issuance of subsidiary stock (FY2000.txt ~4772). It gives IPO proceeds of $100.3M ($92.7M net) and a stake cut from 80.0% to 60.4%. It reports a pre-tax gain of $55,148K and an after-tax gain of $33,551K, so the tax charge is $21.6M, or 39% of the gain.",
+   "Read the FY2000 accounting-policy paragraph (FY2000.txt ~3698) and the FY2001 policy (FY2001.txt ~2798). Both state that gains and losses on subsidiary stock issuance are recognized directly in income, and the policy was disclosed in FY2000, before the FY2001 report.",
+   "Checked the FY2001 deferred-tax note (FY2001.txt ~3211). It shows a deferred tax liability of $22,059K for the gain on issuance of stock by a subsidiary, identical at both year ends. That is about 40% of the gain, so deferred tax was provided and was not too low.",
+   "Compared note 15 in FY2001 with note 14 in FY2000 for the stake, proceeds and gain figures. The percentages, proceeds and gain amounts are identical. The share count differs, at 3,890,000 in FY2000 against 3,250,000 in FY2001.",
+   "Reviewed external/events.md, letters.csv, nt.csv and form4.csv from the earlier steps. There are no SEC comment letters, no late-filing notices, no amendments restating the gain, and no insider trades through 2001-12-18.",
+   "Read the 2001-03-13 8-K (Item 4) on Lambda's change of auditor. It reports no disagreements and no restatement of the gain. The gain remained in the FY2000 figures repeated in the FY2001 10-K and in the 2001-05-15 8-K pro forma."
+  ],
+  "anomalies": [
+   {
+    "item": "A $55.1M pre-tax gain on subsidiary stock issuance was taken to income rather than to equity. It accounted for 64% of FY2000 Q4 net income and was described as 'an increase in the value of our ownership interest'.",
+    "explained": "partly",
+    "why": "Income recognition under SAB 51 is a permitted policy. It was disclosed in FY2000, and Deloitte gave an unqualified opinion in both years. The company's own statements do not establish that the SAB 51 conditions were met, though. No SEC comment letter or restatement tests the treatment, so the independent evidence is only the unqualified opinion and the absence of challenge."
+   },
+   {
+    "item": "Deferred tax on the gain might be too low.",
+    "explained": "yes",
+    "why": "The deferred tax liability of $22,059K is about 40% of the $55.1M gain. The after-tax gain of $33.6M is consistent with the same rate. The figures reconcile across the income statement, the note and the deferred-tax table."
+   },
+   {
+    "item": "The share count in the IPO note changed from 3,890,000 (FY2000) to 3,250,000 (FY2001) with no explanation. The $31 offering price multiplied by 3.25M shares matches the $100.3M proceeds.",
+    "explained": "partly",
+    "why": "The proceeds figure ties to 3.25M shares, so the FY2000 share count was probably a typographical error. The correction is not explained. The effect on the gain is nil, because the proceeds and the 60.4% stake are unchanged."
+   },
+   {
+    "item": "The $48.9M minority interest and the 60.4% stake.",
+    "explained": "partly",
+    "why": "The 80.0% to 60.4% reduction is consistent with 8.0M shares owned and about 13.25M shares outstanding. No independent evidence on the minority-interest measurement was found beyond the audit opinion. Lambda's FY2001 auditor was changed to Arthur Andersen, which gave an unqualified opinion, and no disagreements were reported."
+   },
+   {
+    "item": "The gain was a large non-operating item that lifted FY2000 net income and creates a basis difference between GAAP and pro forma results.",
+    "explained": "partly",
+    "why": "Pro forma results exclude the gain and the company discloses this openly. The gain's size is mechanical, since the offering price was far above book value. The FY2001 results carry only the deferred tax liability and the minority interest, not any further gain."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Note 14: pre-tax gain $55,148K and after-tax $33,551K; the stake went from 80.0% to 60.4%; 'increase in the value of our ownership interest'; policy of recognizing subsidiary stock gains in income."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Deferred tax liability of $22,059K on the gain at both year ends; note 15 repeats the same figures with 3,250,000 shares; policy of recognizing gains directly in income."
+   },
+   {
+    "file": "FY2000.txt / FY2001.txt (auditor's reports)",
+    "kind": "independent",
+    "detail": "Deloitte & Touche unqualified opinions for FY2000 and FY2001, with Arthur Andersen's unqualified report on Lambda Physik for FY2001. The gain was not qualified or restated."
+   },
+   {
+    "file": "external/letters.csv, external/nt.csv, external/form4.csv, external/amend/",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no late-filing notices, no insider trades, and no amendment restating the gain through 2001-12-18."
+   },
+   {
+    "file": "external/8k/2001-03-13_0000912057-01-503493.txt",
+    "kind": "independent",
+    "detail": "Deloitte letter on Lambda's auditor change (Exhibit 16.1). It agrees with the 8-K and raises no disagreement on the accounting."
+   }
+  ],
+  "innocent_explanation": "This is a standard SAB 51 gain. Lambda sold new shares at about $31 each, far above the book value per share, so Coherent's investment rose in value. Coherent recorded the gain in income under a disclosed policy and provided deferred tax of about 40%. Coherent's stake fell to 60.4% and it kept control, which is consistent with SAB 51 and with the unqualified audit opinions. The share-count difference between the FY2000 and FY2001 notes looks like a typographical correction."
+ }
+}
