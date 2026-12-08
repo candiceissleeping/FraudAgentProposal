@@ -1,0 +1,101 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1516945,
+   "duration_ms": 22779,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_pii1z18t 2>/dev/null || cd .; grep -n -i -E \"fully addressed|substantially addressed|nonaccrual loans (decreased|declined)|restructured|transferred to (other real|OREO)\" FY2010.txt | head -40; tail -30 external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_pii1z18t 2>/dev/null || cd .; sed -n 1125,1140p FY2010.txt; sed -n 2308,2326p FY2010.txt; grep -n -i -E \"decrease in nonaccrual|nonaccrual loans.*(decreas|declin)|charge-offs.*nonaccrual\" FY2010.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60301,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2010 non-performing asset table (nonaccrual $49,968k vs $65,035k, OREO $21,860k, restructured accruing $5,588k) in FY2010.txt, and checked that the 2008-09 impaired-loan totals reconcile to their components.",
+   "Read the FY2010 impaired-loan table: 2009 $57,767k + $2,513k = $60,280k, and 2008 $39,373k + $940k = $40,313k. This shows that the earlier 'restated' totals are the originals plus accruing restructured loans, not a change in measurement. The file also says all $50.0m of non-performing loans are Substandard.",
+   "Read the FY2010 OCC Agreement text (FY2010.txt lines 342 and 873): 'substantially addressed' at 12/31/2010 and 'fully addressed' at 3/10/2011. This is management's own assertion, and no OCC termination letter or 8-K confirms it.",
+   "Reviewed external/events.md through 2011-03-10. It has no 8-K reporting OCC termination of the Agreement, and no SEC or OCC comment letter on classification after the 2009 signature-conformance letter. The only late-filing notices are the 10-Q NTs for Q2 2008, Q2 2009 and Q2 2010. The Q2 2009 and Q2 2010 notices cite the OCC exam.",
+   "Checked Form 4 data in external/form4.csv (via events.md). Officers and directors made only small open-market purchases in 2010Q3-2011Q1 and made no sales, so insiders showed no sign of expecting bad news.",
+   "Compared the quarterly nonaccrual, OREO and charge-off figures in the program data for 2010. Nonaccruals fell $64.5m to $52.0m in Q2 while OREO rose $9.5m and charge-offs were $6.3m. OREO then fell about $9.8m in Q3 and charge-offs were $1.3m. This is partly consistent with foreclosure transfers and partly not."
+  ],
+  "anomalies": [
+   {
+    "item": "Nonaccruals fell 23% in 2010 while impaired loans rose to $62.0m",
+    "explained": "partly",
+    "why": "The numbers reconcile: nonaccruals of $50.0m plus accruing restructured loans ($839k) plus other impaired loans make up the $62.0m. Charge-offs of $16.0m and the OREO build of $5.1m account for part of the fall. Independent proof is missing: there is no OCC or SEC confirmation, and the Q2-Q3 2010 OREO swings are unexplained. The classification rests on management's reading of Level 3 appraisals."
+   },
+   {
+    "item": "TDRs fell from $8.2m to $6.5m while impaired loans rose; $5.6m of TDRs still accrue",
+    "explained": "partly",
+    "why": "The policy allows a restructured loan with a market rate to leave the restructured category after a year, and the 10-K says so. That fits a fall. It is still a management-controlled exit from the disclosure, and nothing independent tests it. Accruing restructured loans rose from $2.5m to $5.6m, which is the direction the hypothesis would predict."
+   },
+   {
+    "item": "Impaired totals for 2007-08 were revised to include accruing restructured loans, with no stated reason",
+    "explained": "yes",
+    "why": "The revised totals equal the original totals plus the accruing restructured amounts shown in the same table ($521k, $940k). This is a presentation change that adds to impaired loans, so it does not flatter them. It also reconciles."
+   },
+   {
+    "item": "The OCC Agreement is described as 'fully addressed' by 3/10/2011, the filing date",
+    "explained": "no",
+    "why": "This is only management's statement. No OCC termination or release appears in the 8-Ks. The Agreement's restrictions (dividends, brokered deposits, director and officer approvals) still apply in the text. The capital ratios (leverage 9.64% at the Bank, against a 9% target) are disclosed, so the margin is not hidden."
+   },
+   {
+    "item": "Credit losses recognised in lumps around OCC exams (Q2 provisions and late 10-Qs) and a Q3 2010 provision of $0.5m",
+    "explained": "no",
+    "why": "The NTs and the exam timing are independent facts, but the exam findings themselves are not disclosed. The Q3 'large recovery' explanation comes only from management. This leaves open that classification and provisioning are set to regulator and capital targets."
+   },
+   {
+    "item": "2009 book value per share changed from $13.87 to $13.54 with no explanation",
+    "explained": "no",
+    "why": "No reason is given. The 10-K/A of August 2010, which is not in the data, may be the cause. The $0.33 change is small and does not point to asset-quality disclosure."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Non-performing table: nonaccrual $49,968k (2009 $65,035k), OREO $21,860k, restructured accruing $5,588k. Impaired $62,025k. TDRs $6.5m. 'all non-performing loans... were classified Substandard'. OCC Agreement 'fully addressed' at March 10, 2011."
+   },
+   {
+    "file": "FY2009.txt / FY2010.txt",
+    "kind": "management",
+    "detail": "2008 impaired of $40,313k = $39,373k + $940k, and 2009 of $60,280k = $57,767k + $2,513k. The reconciliation supports the presentation change as additive."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "NT 10-Q for Q2 2009 and Q2 2010 because of the OCC exam. No 8-K shows termination of the OCC Agreement and no SEC letter on classification after 2009-04-23. The OCC Agreement of 2010-01-26 is a regulator fact."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Insider buys of $6,540 (2010Q3) and $14,086 (2010Q4), no insider sales in 2009-2010. Cowan's sales were in 2009 and earlier."
+   },
+   {
+    "file": "quarterly program data",
+    "kind": "independent",
+    "detail": "Nonaccruals fell $64.5m to $52.0m in 2010Q2 while OREO rose to $29.5m. OREO fell to $19.7m in Q3 with a provision of $0.5m. Roll-forwards reconcile every quarter."
+   }
+  ],
+  "innocent_explanation": "Nonaccruals fell because of $16.0m of charge-offs, foreclosure transfers to OREO and some resolutions. Impaired loans stayed high because accruing TDRs and other impaired loans are counted. TDRs left the category under the stated one-year market-rate policy. The 2007-08 revisions only added accruing restructured loans to impaired totals. The OCC Agreement was largely complied with, and the company reported that in a plain text of its status. The Q3 2010 provision dip is consistent with the large recovery that management reported."
+ }
+}

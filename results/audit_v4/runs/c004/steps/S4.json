@@ -1,0 +1,183 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2137,
+   "duration_ms": 97592,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 40174,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Allowance/loans about 1.0-1.3% in 2006-07, rising each year from 2008 to about 2.0-2.5% by 2009-10; allowance dollars from about $12m to about $29m",
+    "observed": "Allowance/loans was 1.08%, 1.16%, 1.24%, 1.98% and 2.41%. Allowance dollars were $12.2m, $13.5m, $15.2m, $24.5m and $28.7m. The roll-forward (opening + provision - net charge-offs = closing) reconciles exactly for every year and every quarter of 2009-10. The ratio rose only slightly in 2008, even though nonaccruals nearly tripled.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance/nonaccrual loans well above 100% (150-400%) in 2006-07, falling sharply to about 50-60% and staying below 100% in 2008-10",
+    "observed": "Coverage was 139%, 115%, 46%, 38% and 58%. The early years were above 100% but below the expected 150-400%. The fall to 46% came in 2008 and the low was 38% in 2009. The 2010 rise to 58% came from nonaccruals falling 23%, not from a larger allowance.",
+    "consistent": true
+   },
+   {
+    "expectation": "Provision/average loans about 0.3-0.4% in 2006-07, about 0.7% in 2008, peaking at about 2.2% in 2009 and about 1.7% in 2010",
+    "observed": "Provision/loans was 0.46%, 0.36%, 0.67%, 2.10% and 1.70%, a hump peaking in 2009 as expected. The quarterly path in 2010 was uneven: $4.3m, $11.1m, $0.5m and $4.4m.",
+    "consistent": true
+   },
+   {
+    "expectation": "Net charge-offs/loans about 0.1-0.2% in 2006-07, about 0.5-0.8% in 2008, about 1.5-2.0% in 2009-10",
+    "observed": "Net charge-offs/loans was 0.16%, 0.24%, 0.53%, 1.35% and 1.35%. The 2009-10 levels are a little below the expected 1.5-2.0% range. The pattern is the same as expected: low, then rising with a lag.",
+    "consistent": true
+   },
+   {
+    "expectation": "Provision/net charge-offs about 1.0x early, 1.5-2.5x in 2008-09 (reserve build), 1.0-1.3x in 2010",
+    "observed": "The ratios were 2.80x, 1.48x, 1.26x, 1.55x and 1.26x. The 2009 and 2010 values fit. The 2008 value (1.26x) is below the expected 1.5-2.5x, so the 2008 reserve build was thin while nonaccruals rose from $11.8m to $33.4m.",
+    "consistent": true
+   },
+   {
+    "expectation": "OREO small before 2008, $2.4m in 2008, jumping to about $16.8m in 2009 and about $22m in 2010 (about 1.4% of assets)",
+    "observed": "OREO was $165k, $1.4m, $2.4m, $16.75m and $21.86m. OREO/assets reached 1.4% in 2010. The path matches, but the 2010 quarters were not smooth: $20.0m, $29.5m, $19.7m and $21.9m.",
+    "consistent": true
+   },
+   {
+    "expectation": "Impaired loans grow from under $10m to about $60m, with a small and falling specific allowance (below 5% of impaired balances)",
+    "observed": "Impaired loans were $8.5m, $9.9m, $39.4m, $60.3m and $62.0m. Specific allowance/impaired was 26% in 2006-07, then 0% in 2008 and 2009 and 0.8% in 2010 ($478k). The direction and the 2010 level fit. A zero specific allowance on $39m and $60m of impaired loans is an extreme case of the expectation.",
+    "consistent": true
+   },
+   {
+    "expectation": "TDRs low in 2006-07, rising in 2008-10 to a moderate level (about $6.5m, about 10% of impaired loans)",
+    "observed": "TDRs were $0.4m, $0.5m, $3.3m, $8.2m and $6.5m. TDR/impaired was 14% in 2009 and 10.5% in 2010. This fits, although TDRs fell in 2010 while impaired loans rose.",
+    "consistent": true
+   },
+   {
+    "expectation": "Interest income falls and net interest income falls less. NIM about 3.7%, deposits and assets shrink in 2010, loan/deposit ratio 85-90%",
+    "observed": "Loans/deposits was 97%, 100%, 98%, 84% and 88%. Assets fell 6.6% and deposits fell 7.5% in 2010. Net interest income rose from $47.3m to $53.8m (+13.8%) in 2009 and to $54.7m in 2010 (+1.7%), while loans were flat or shrinking and nonaccruals were at $50-65m. It did not fall. Falling deposit costs plausibly explain this, but net interest income ended above its 2007 level ($49.0m).",
+    "consistent": false
+   },
+   {
+    "expectation": "Securities gains small (<5% of pre-tax income) in 2006-08, a spike in 2009 (30-50% of pre-tax), small again in 2010",
+    "observed": "Securities gains were $0, $62k, $555k, $2,543k and $109k. The 2009 gain was about 80% of 2009 net income ($3.2m). Loan-sale gains were $7.8m in 2009 and $5.5m in 2010. The pattern is as expected, with earnings leaning on gains in 2009.",
+    "consistent": true
+   },
+   {
+    "expectation": "Capital improves in 2009 with the CPP preferred, then drifts down in 2010 as losses hit; leverage headroom over 9% is thin",
+    "observed": "Equity/assets was 4.7%, 5.2%, 5.5%, 6.6% and 7.5%. Equity rose from $78.2m to $110.4m in 2009 (CPP). It then rose again in 2010 to $117.3m (+$7.0m) despite net income of only $1.7m and a loss to common holders. The regulatory ratios are not in the program output. The 2010 rise is not the expected drift down.",
+    "consistent": false
+   },
+   {
+    "expectation": "Net income falls from $13.3m (2007) to $8.0m, $3.2m and $1.7m, with ROA near 0.1% and cash flow from operations above earnings because of non-cash provisions",
+    "observed": "Net income was $10.3m, $13.3m, $8.0m, $3.2m and $1.7m. Cash flow from operations was $15.0m, $20.8m, $21.0m, $18.5m and $14.3m, always above net income by $4.7m to $15.3m. Accruals/assets were negative (-0.3% to -0.9%). This fits a provision-driven bank and shows no sign of earnings running ahead of cash.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Q3 2010 provision collapse and Q4 2010 profit larger than the full-year profit",
+    "years": "FY2010",
+    "observed": "Quarterly provision was $4.3m, $11.1m, $0.5m and $4.4m. Net income was $0.44m, -$4.59m, $3.45m and $2.39m. Q4 net income is 142% of annual net income ($1.68m), and Q3 and Q4 together turn a Q1-Q2 loss into a profit. In Q3 nonaccruals were flat ($52.0m to $52.8m) and net charge-offs were $1.3m, yet the provision fell to $0.5m, the lowest in years. The allowance fell to $28.8m, covering 55% of nonaccruals. In Q4 the provision ($4.4m) was below net charge-offs ($4.5m). The 10-Q attributed the Q3 drop to 'a large recovery'.",
+    "why_unexpected": "The profile expected a provision that stays high while NPLs, OREO and impaired loans stay high. A near-zero provision in one quarter, sandwiched between $11m and $4m, swings full-year results and gives the Bank headroom over its 12% total-capital and 9% leverage targets. The pattern is consistent with provisioning managed to the earnings or capital target. It is also consistent with a genuine large recovery, which the figures alone cannot verify.",
+    "size": "large"
+   },
+   {
+    "item": "Fourth-quarter 2009 results cut sharply after preliminary release",
+    "years": "FY2009",
+    "observed": "Preliminary Q4 2009 net income was $2.07m (8-K, 2010-02-01). The final Q4 was $0.43m after a $2.231m extra provision (subsequent-event loan information) and a $1.071m FDIC prepaid-assessment error. The 10-K reported an ICFR material weakness and was later amended (10-K/A, Aug 2010, not in the data). The same quarter shows net charge-offs of $5.6m against a provision of $5.2m, and the allowance fell for the second quarter in a row ($24.9m to $24.5m) while nonaccruals were $65.0m.",
+    "why_unexpected": "A close that had to be reopened and cut by about 79% on information available before filing means the allowance and expense cut-off were not reliable at year-end. This is the key control and estimate risk, in exactly the area where earnings are most sensitive.",
+    "size": "large"
+   },
+   {
+    "item": "Zero specific allowance on impaired loans after 2007",
+    "years": "FY2008, FY2009, FY2010",
+    "observed": "Specific allowance/impaired was 25.7% (2006) and 26.7% (2007), then $0 on $39.4m (2008), $0 on $60.3m (2009) and $478k on $62.0m (2010). Impaired loans are almost all measured on collateral using Level 3 appraisals, with appraisals over a year old discounted by 10-30% (up to 50%).",
+    "why_unexpected": "A shift from about a quarter of impaired balances reserved to none reserved is a change in method that the profile does not explain. It is plausible only if shortfalls were charged off promptly. Net charge-offs of 0.5%-1.4% of loans against impaired loans of 3.2%-5.0% of loans leave room for under-recognised losses if the appraisals are stale. The 2009 weakness was about late recognition of impairment.",
+    "size": "large"
+   },
+   {
+    "item": "Thin allowance build in 2008 and 2007 while problem loans surged",
+    "years": "FY2007, FY2008",
+    "observed": "In 2007 the provision fell 19% to $4.2m (from $5.2m) while nonaccruals rose 34% and coverage fell from 139% to 115%, and net income hit a record $13.3m. In 2008 nonaccruals rose 183% to $33.4m, but allowance/loans was flat at 1.2%, coverage fell to 46% and provision/charge-offs was only 1.26x. In 2009 the provision then jumped to $26.0m (2.1% of loans).",
+    "why_unexpected": "The company says deterioration began 'late 2007', yet reserves lagged until 2009. The later catch-up suggests earlier years' earnings were flattered by under-provisioning. The effect is large in size and in timing.",
+    "size": "moderate"
+   },
+   {
+    "item": "2009 book value per share changed without explanation",
+    "years": "FY2009 (shown in FY2010 filing)",
+    "observed": "Book value per common share was first published as $13.87 and repeated as $13.54 in the FY2010 report, a cut of $0.33 (2.4%, roughly $2m of common equity). No reason is given. The FY2009 10-K was amended in Aug 2010, and that amendment is not in the data.",
+    "why_unexpected": "A change to a published equity measure with no explanation can mean a restatement or reclassification of 2009 equity, such as ESOP or preferred accounting, or an error correction. It is not covered by the business profile.",
+    "size": "moderate"
+   },
+   {
+    "item": "Repeated late Q2 filings and Q2 provision spikes tied to regulator exams",
+    "years": "FY2008, FY2009, FY2010",
+    "observed": "NT 10-Qs were filed for Q2 2008 (no reason given), Q2 2009 (OCC exam) and Q2 2010 (OCC exam). Q2 provision was $8.2m for 2008 in total, but $12.6m in Q2 2009 (net loss -$1.8m) and $11.1m in Q2 2010 (net loss -$4.6m). In Q2 2010 nonaccruals fell $12.5m while OREO rose $9.5m, then OREO fell $9.8m in Q3.",
+    "why_unexpected": "Credit losses were recognised in lumps around examiner visits, not steadily as the credit cycle moved. This points to estimates driven by external challenge, consistent with weak internal timeliness. The large Q3 2010 OREO sell-down ($29.5m to $19.7m) alongside a tiny provision also needs explanation.",
+    "size": "moderate"
+   },
+   {
+    "item": "Q3 2010 revenue rise with flat loans and nonaccruals",
+    "years": "FY2010",
+    "observed": "Quarterly revenue was $21.4m, $21.3m, $23.4m and $22.5m. Q3 was up $2.1m (+10%) on Q2 while loans were unchanged ($1,188.0m to $1,187.9m) and nonaccruals were flat ($52.0m to $52.8m). Q4 stayed at $22.5m.",
+    "why_unexpected": "Revenue was expected to decline with shrinking loans and non-earning assets. The rise could come from loan-sale gains, OREO gains or other fees, but this is not in the profile and it coincides with the provision drop.",
+    "size": "moderate"
+   },
+   {
+    "item": "2010 net interest income rising against shrinking and weakening loan book",
+    "years": "FY2009, FY2010",
+    "observed": "Net interest income rose 13.8% in 2009 ($47.3m to $53.8m) with loans up 0.8% and nonaccruals up 95% to $65.0m. It rose again 1.7% in 2010 to $54.7m while loans fell 4.0% and interest income fell. 2009 deposits grew 17% (+$217m) and assets grew 18%, then fell back in 2010.",
+    "why_unexpected": "Falling deposit costs and TARP funds plausibly explain the rise, but the net interest income level is above 2007, before the downturn. It is the main revenue line, so it should be checked against the interest-income and interest-expense detail.",
+    "size": "small"
+   },
+   {
+    "item": "Equity rose in 2010 despite minimal earnings",
+    "years": "FY2010",
+    "observed": "Equity rose $7.0m (to $117.3m) on net income of $1.7m, with a loss to common holders of $0.44m after preferred dividends. The 'stock owned by ESOP participants' line fell from $12.5m to $6.1m, which may explain about $6m of the rise through a reclassification. Equity/assets rose from 6.6% to 7.5%.",
+    "why_unexpected": "Capital was expected to drift down in 2010. The rise is probably a reclassification and the shrinking balance sheet rather than performance, but the driver should be confirmed, because capital headroom over the OCC targets is a key incentive.",
+    "size": "small"
+   },
+   {
+    "item": "Impaired/nonaccrual relationships and restated impaired totals",
+    "years": "FY2007, FY2008, FY2009, FY2010",
+    "observed": "Impaired loans of $60.3m in 2009 were below nonaccruals of $65.0m. In 2010 nonaccruals fell 23% while impaired loans rose to $62.0m and TDRs fell from $8.2m to $6.5m. The FY2009 10-K restated 2007 impaired loans from $9,887k to $10,408k and 2008 from $39,373k to $40,313k to include accruing restructured loans, with no stated reason. Other assets for 2007 were reclassified by $3k.",
+    "why_unexpected": "Impaired totals should not be below nonaccrual totals unless some nonaccruals are small homogeneous loans not evaluated individually. The presentation changes are minor, but they show impaired-loan categories moving between years.",
+    "size": "small"
+   },
+   {
+    "item": "ICFR reported effective in 2010 after a 2009 material weakness in the same area, with no remediation description",
+    "years": "FY2009, FY2010",
+    "observed": "The FY2009 adverse ICFR opinion concerned expense cut-off and subsequent events affecting loan impairment. FY2010 management and Moss Adams reported effective controls, with no remediation described and a third late Q2 10-Q in 2010. Management called the 2009 items 'isolated events'. The CFO received an 8.5% raise in February 2010 for 'financial reporting and controls'.",
+    "why_unexpected": "A one-year clean-up of a weakness in the most judgemental estimate, with no disclosed changes, leaves doubt on whether the allowance and impairment process is reliable. The Q3-Q4 2010 provision pattern is where a remaining weakness would show.",
+    "size": "moderate"
+   },
+   {
+    "item": "Cash flow from operations weak in H2 2010 relative to earnings and provision",
+    "years": "FY2010",
+    "observed": "Quarterly CFO was $7.5m, $5.8m, $0.6m and $0.4m. Q4 net income plus provision was about $6.8m but CFO was $0.4m. In 2009 CFO swung from -$11.6m (Q1) to +$22.7m (Q2) and -$3.4m (Q4). Annual CFO still exceeds net income.",
+    "why_unexpected": "Quarterly CFO is volatile, probably from loans held for sale timing, but the near-zero H2 2010 CFO sits beside the profit recovery in Q3-Q4. This is a modest warning only.",
+    "size": "small"
+   },
+   {
+    "item": "Identical 2009 net charge-offs and OREO balance",
+    "years": "FY2009",
+    "observed": "Both 2009 net charge-offs and year-end OREO are $16,750k. The allowance roll-forward reconciles with this charge-off figure, and the profile also gives OREO as $16.8m.",
+    "why_unexpected": "A coincidence between two unrelated numbers is improbable but both reconcile elsewhere. It is a data-extraction point to confirm against the filing.",
+    "size": "small"
+   },
+   {
+    "item": "Benford first-digit test only marginal",
+    "years": "FY2010",
+    "observed": "MAD was 0.0122 across 2,554 numbers, above the 'close' (<0.006) range and in the 'acceptable' range, just under the marginal threshold of 0.015.",
+    "why_unexpected": "The result is not a strong signal. Tables of rates, ratios and rounded amounts in a bank annual report often depart from Benford, so it adds little.",
+    "size": "small"
+   }
+  ]
+ }
+}

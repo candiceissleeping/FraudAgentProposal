@@ -1,0 +1,116 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1836641,
+   "duration_ms": 27440,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_skzt5nwo/external; grep -n \"2011\\|2010-1[0-2]\" events.md | head -40; ls 8k | grep 2011; ls nt; ls 10q | tail -3",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_skzt5nwo; sed -n 85,95p external/events.md; grep -n -i \"subsequent event\\|large recovery\\|recovery\" FY2010.txt | head -30; grep -n -i \"recovery\" external/10q/2010-11-09_2010-09-30.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_skzt5nwo; grep -n -i \"subsequent\" FY2010.txt | head -20; grep -n -i \"remediat\\|changes in internal control\" FY2010.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_skzt5nwo; sed -n 3180,3200p FY2010.txt | cut -c1-900; grep -n -i \"10-K/A\\|amended\\|restat\" FY2010.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59884,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read external/events.md for 2010-11 to 2011-03 and found no Item 2.02 earnings release for Q4 2010. There is nothing to compare with the 10-K, so the 'early release vs 10-K' test cannot be run. The 2010 and 2009 releases were 8-Ks on 2010-02-01 and 2010-03-09.",
+   "Checked external/nt/ and the events list. NT 10-Qs exist for Q2 of 2008, 2009 and 2010, but there is no NT 10-K for FY2010. The FY2010 10-K was filed 2011-03-10, before the 2010 filing date of 2010-03-16.",
+   "Searched FY2010.txt for subsequent-event wording. The notes give no adjusting or non-adjusting subsequent event on loans. The only item is the 2011-03-10 election to pay the trust preferred interest. Item 9A says there were no changes in internal control in Q4 and gives no remediation detail.",
+   "Read the Q3 2010 provision drop in external/10q/2010-11-09_2010-09-30.txt and the net charge-off discussion in FY2010.txt. Both attribute it to a single large recovery on a commercial loan from a favourable legal settlement. FY2010 puts the increase in commercial non-real-estate recoveries at $2.9m, and the 10-Q puts the Q3 net recovery in that category at $2.1m. This is consistent with the quarterly net charge-off figures.",
+   "Reviewed the quarterly figures from the program. The provision was $4.3m, $11.1m, $0.5m and $4.4m, and Q4 net income was 142% of the annual figure. The Q4 provision of $4.4m was slightly below Q4 net charge-offs of $4.5m. The allowance roll-forward reconciles every quarter, and the Q4 2010 allowance ($28.7m) is level with Q3 ($28.8m).",
+   "Looked for post-year-end restatement evidence. A 10-K/A for FY2009 was filed 2010-08-09, as cited in FY2010.txt line 2854, and it is not in the data. No 10-K/A, restatement or Q1 2011 10-Q for 2010 is available, because the data stop on 2011-03-10."
+  ],
+  "anomalies": [
+   {
+    "item": "FY2009 close reopened: Q4 2009 net income cut from $2.07m to $0.43m for $2.231m of loan information received after year-end and a $1.071m FDIC prepaid error. ICFR was adverse, and a 10-K/A followed.",
+    "explained": "partly",
+    "why": "The auditor's adverse ICFR opinion and the 8-K of 2010-03-09 independently confirm the cut-off failure. 'Isolated events' is management's wording only. The 10-K/A (Aug 2010) is not in the data, so its reasons cannot be checked."
+   },
+   {
+    "item": "FY2010 ICFR reported effective by management and Moss Adams, with no remediation described and no Q4 changes, one year after a material weakness in the same area",
+    "explained": "partly",
+    "why": "The unqualified auditor ICFR opinion is independent support, but no remediation evidence is disclosed. The auditor signed on the filing date, 2011-03-10, which shortens the window for catching post-year-end information."
+   },
+   {
+    "item": "Q3 2010 provision of $0.5m, with nonaccruals flat and a 'large recovery', and Q4 net income at 142% of the full year",
+    "explained": "partly",
+    "why": "The recovery is cited consistently in the 10-Q and 10-K as a legal settlement, and the allowance roll-forward and net charge-offs reconcile. The narrative still comes only from management. No independent evidence such as a court record or auditor comment confirms it. A Q4 provision below Q4 net charge-offs stayed a notable feature."
+   },
+   {
+    "item": "No Q4 2010 earnings release 8-K and no NT 10-K, so no release-to-10-K adjustments can be seen",
+    "explained": "yes",
+    "why": "The 10-K was on time, with no late-filing notice and no disclosed adjustment between release and filing. This weighs against the hypothesis. The absence is only mildly informative, since there is no release to compare with."
+   },
+   {
+    "item": "Third consecutive late Q2 10-Q (2008, 2009, 2010) with provision spikes in Q2 and OCC examination timing",
+    "explained": "partly",
+    "why": "The late filings are facts, and the OCC exam is a regulator event, which is independent. The 2008 notice gave no reason. The lumpiness points to estimates being revised under examiner challenge. That suggests conservative catch-up rather than withholding losses to support earnings."
+   },
+   {
+    "item": "Zero or tiny specific allowance on $62m of impaired loans, based on appraisals more than one year old that were discounted",
+    "explained": "no",
+    "why": "Nothing independent confirms that the appraisals were current or that the charge-offs were timely. FY2010 shows $13.8m of foreclosed-asset write-downs and $7.6m of partial charge-offs, but these are management's own figures. No later-period data are available to test for post-year-end loss recognition."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No Q4 2010 earnings 8-K or NT 10-K up to 2011-03-10. NT 10-Qs for Q2 of 2008, 2009 and 2010. 10-K filed 2011-03-10."
+   },
+   {
+    "file": "external/8k/2010-03-09_0000099771-10-000007.txt",
+    "kind": "management",
+    "detail": "Revised 2009 results: +$2.231m provision and +$1.071m FDIC expense after 'material subsequent events on a particular loan'."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Moss Adams unqualified opinion and effective ICFR opinion dated March 10, 2011. Item 9A reports no Q4 changes in internal control."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "MD&A: 'a single large recovery on a commercial loan due to a favorable legal settlement'. Recoveries up $2.9m. Provision down $5.8m (22.2%) 'based upon management's estimate'. Mentions the 10-K 'as amended, filed on August 9, 2010'."
+   },
+   {
+    "file": "external/10q/2010-11-09_2010-09-30.txt",
+    "kind": "management",
+    "detail": "Q3 provision down $4.9m 'due to a large recovery'. Net recovery of $2.1m in commercial non-real-estate loans."
+   },
+   {
+    "file": "program quarterly figures",
+    "kind": "independent",
+    "detail": "The allowance roll-forward reconciles each quarter. Q4 2010 provision $4.4m vs net charge-offs $4.5m. Allowance $28.8m (Q3) and $28.7m (Q4)."
+   }
+  ],
+  "innocent_explanation": "The FY2009 failure was a one-off late loan-information and FDIC accrual error. It was caught by the auditor before filing, disclosed as a material weakness, and followed by a 10-K/A. The 2010 quarterly swings fit lumpy credit events and a real $2–3m recovery from a legal settlement. The OCC exams drove the timing of Q2 reserve increases, and the Q3 and Q4 results then reverted. The FY2010 10-K was filed on time with no NT and no disclosed late adjustments, and the auditor reported ICFR effective."
+ }
+}

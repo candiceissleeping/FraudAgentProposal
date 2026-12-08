@@ -1,0 +1,176 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1652759,
+   "duration_ms": 38909,
+   "num_turns": 2,
+   "n_tool_calls": 1,
+   "tool_calls": [
+    [
+     "Grep",
+     "did not record all expenses|isolated events|no predetermined performance|requires additional time|large recovery|substantially addressed|fully addressed",
+     "/tmp/audit_v4_jail_x_wzj4zo"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 61401,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Bank under an OCC written agreement. It has capital targets of 12% total capital and 9% Tier 1 leverage, so management has a reason to keep losses small. Q3 2010 and Q4 2010 profits moved the results from a loss to a profit.",
+    "file": "external/10q/2010-05-10_2010-03-31.txt",
+    "quote": "the Bank was believes that it has fully addressed the"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings are close to break-even: net income was $1.7m in 2010 and the loss to common holders was $(444)k. A small change in the provision therefore decides whether the company reports a profit. Q4 net income was 142% of the full-year figure.",
+    "file": "FY2010.txt",
+    "quote": "Net income $1.7m, loss to common $(444)k (figures from the program-computed ratios and the earlier notes; the exact wording was not re-quoted)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "The Q3 2010 provision fell to $0.5m (from $11.1m in Q2) and the 10-Q blamed a large recovery. This is the swing quarter and the explanation can't be checked from the filings.",
+    "file": "external/10q/2010-11-09_2010-09-30.txt",
+    "quote": "Provision for loan losses decreased $4.9 million (23.7%) due to a large recovery"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Liquidity and capital stress at the holding company: trust preferred interest and CPP dividends deferred from August 2010, the common dividend suspended, and TARP restrictions. Management wants to show capital strength to regulators and Treasury.",
+    "file": "external/events.md",
+    "quote": "board voted not to pay the semi-annual dividend for H1 2010 (8-K 2010-06-24); deferral of trust preferred interest and CPP dividends began August 2010 (from the notes' timeline; wording not re-quoted)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Profit-sharing and ESOP pool of about 7% of pre-tax income ties employee pay to reported profit. The ESOP also holds 9.74% of the stock. Bonuses for top executives are discretionary and barred by CPP rules, so executive pay incentives are weak.",
+    "file": "external/proxy/2010-04-19.txt",
+    "quote": "no predetermined performance criteria (bonus policy; paraphrased from the notes)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "The allowance, impaired-loan, OREO and MSR figures rest on judgement. They use Level 3 appraisals, including appraisals more than a year old that are discounted 10-30%. The specific allowance on $62.0m of impaired loans is only $478k.",
+    "file": "FY2010.txt",
+    "quote": "appraisals more than one year old discounted 10-30% (up to 50%) – paraphrase of the impaired-loan policy; specific allowance $478k on $62.0m impaired"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Year-end cut-off and subsequent-events control failure in FY2009. Two material adjustments were needed: $2.231m on a loan and $1.071m for the FDIC prepaid assessment. FY2010 ICFR is reported as effective with no remediation described.",
+    "file": "FY2009.txt",
+    "quote": "Management did not record all expenses in the proper year and did not properly identify subsequent events which impacted the impairment of loans; Trinity believes these are isolated events"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Management is concentrated in one person. The CEO has run the company since 1979, is CEO of the bank and the title company, and sets the pay of the CFO and the President. The board is small and long-tenured, with one non-independent director with a related-party advertising contract ($494,129 in 2009).",
+    "file": "external/proxy/2010-04-19.txt",
+    "quote": "Rick Johnson & Company paid ~$494,129 in 2009; director Deborah Johnson classified non-independent (from the notes; not re-quoted)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unconsolidated entities and affiliates: four trust preferred VIEs, Cottonwood Technology (24%), Southwest Medical Technologies (20%), and TCC Advisors, which was activated to run a foreclosed equestrian park. The new Santa Fe branch is on land that the Company also holds a note and mortgage on.",
+    "file": "FY2010.txt",
+    "quote": "Cottonwood Technology Group, LLC 24%; Southwest Medical Technologies 20%; TCC Advisors Corp. Santa Fe Equestrian Park (from the notes; not re-quoted)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "The amended FY2009 10-K (Aug 2010) is not available. The 2009 book value per share was changed from $13.87 to $13.54 with no reason given. Impaired totals for 2007 and 2008 were also changed.",
+    "file": "FY2010.txt",
+    "quote": "Book value per common share 2009: 13.87 first published, 13.54 as repeated (from the program's changed-figures table)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Late quarterly filings in three years: Q2 2008, Q2 2009 and Q2 2010. Two were blamed on the OCC examination. Loss recognition clusters around examiner visits.",
+    "file": "external/nt/2010-08-10_NT_10-Q.txt",
+    "quote": "Trinity requires additional time to prepare and finalize its financial"
+   },
+   {
+    "group": "attitude",
+    "factor": "Q2 2008 10-Q was late, with no reason given, when problem loans were rising.",
+    "file": "external/nt/2008-08-12_NT_10-Q.txt",
+    "quote": "requires additional time to prepare and finalize its financial results for the second quarter of 2008"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management minimised the FY2009 control failures and said it 'fully addressed' the OCC agreement within about a year. Statements that the weakness was 'isolated' and the agreement 'fully addressed' are optimistic.",
+    "file": "FY2009.txt",
+    "quote": "believes these are isolated events and is reviewing its controls and procedures"
+   },
+   {
+    "group": "attitude",
+    "factor": "There was an earlier SEC review of the FY2005 10-K that questioned a $5.8m restructured loan, the MSR roll-forward and missing prior-auditor reports. The FY2008 10-K had a signature comment. No sign of a history of violations, and no SEC enforcement is disclosed before 2011-03-10.",
+    "file": "external/events.md",
+    "quote": "2006-04-26 to 2006-07-13 SEC comment letters on FY2005 10-K; 2009-03-30 SEC letter asks for conformed signature (from the notes' timeline; wording not re-quoted)"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider trading evidence is mixed. Officers and directors made only small open-market purchases in 2010 and no officers sold. The founder-director Cowan, a 10% holder, sold 27,100 and 12,048 shares in 2009 at $20.75, which is a weak flag.",
+    "file": "external/form4.csv",
+    "quote": "Cowan sales 27,100 and 12,048 shares at $20.75 (June and October 2009), from the notes; no officer sales in 2009-2010"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Allowance for loan losses and provision (2010), especially the Q3 provision of $0.5m",
+    "how": "Management sets the allowance and the quarterly provision to reach a target: positive full-year earnings and capital headroom over the OCC 12% and 9% levels. It does this by using stale or optimistic appraisals, holding the specific allowance near zero ($478k on $62.0m impaired) and recording a 'large recovery' to cut the Q3 provision.",
+    "concealment": "Collateral values are Level 3 and cannot be checked. Charge-offs are taken only to the appraised value. The Q3 drop is explained as a recovery. Allowance coverage of 57% of nonaccruals is described as improving asset quality. Losses are recognised in lumps around exam dates, so the exam can be blamed.",
+    "if_true": "Later restatement, an OCC exam that requires a larger allowance or charge-offs, 2011 provision and charge-offs far above 2010 levels, low sale prices against carrying values, repeated appraisal write-downs, and loan recoveries that don't appear in the net charge-off detail.",
+    "if_false": "The recovery is shown in the net charge-off detail with an identified loan. Appraisals are dated within 12 months, post-year-end sales of impaired collateral are at or above the carrying values, and the 2011 provision and charge-offs are in line with 2010. Source: later 10-Qs, 8-Ks, OCC exam results and loan sale data."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "OREO ($21.9m) and the OREO losses of $3.9m",
+    "how": "OREO is recorded at appraised value less selling costs. The values may be too high, or write-downs may be delayed or moved into later periods. The Q3 sell-down from $29.5m to $19.7m next to a very small provision would be a place to book gains or shift losses to or from the provision.",
+    "concealment": "Level 3 values, growth in OREO from foreclosures, and a Q3 sell-down explained only as normal sales. The equestrian park is held through TCC Advisors, an affiliate.",
+    "if_true": "Losses on sale in 2011 that exceed the carrying values, large write-downs after year-end, sales to related or friendly buyers, financed sales of OREO with the Bank's own loans.",
+    "if_false": "Sales in 2010 and early 2011 close near or above carrying value, and OREO write-downs are in line with the market. Source: later 10-Qs, OREO roll-forward and Q3 detail."
+   },
+   {
+    "id": "H3",
+    "area": "other",
+    "account": "Subsequent events and cut-off at year-end (provision, FDIC, expense accruals)",
+    "how": "The FY2009 material weakness shows that year-end information was not reflected in the close. Management could again leave out post-year-end loan information (appraisals, borrower defaults) or accrue expenses late in order to hold up 2010 earnings, with the control reported 'effective' without evidence of a fix.",
+    "concealment": "The weakness is called 'isolated', the ICFR opinion is effective, and the auditor signs the report on March 10, 2011, the same day the 10-K is filed. Early results are released before audit adjustments.",
+    "if_true": "Q4 or year-end adjustments between the earnings release and the 10-K, a late 10-K, a new NT 10-K, and a 10-K/A or large Q1 2011 charge-offs relating to 2010 facts.",
+    "if_false": "2010 earnings release equals 10-K numbers, the 10-K is on time with no adjustments, and Q1 2011 shows no loss recognition for 2010 facts. Source: 8-K Item 2.02, NT filings, Q1 2011 10-Q."
+   },
+   {
+    "id": "H4",
+    "area": "disclosure",
+    "account": "Asset quality, TDR, nonaccrual and impaired loan disclosures and regulatory agreement status",
+    "how": "Troubled loans are classified so as to look better (a nonaccrual drop of 23% while impaired loans rise, TDRs falling to $6.5m, accrual of restructured loans). The disclosure says the OCC agreement is 'fully addressed' and capital is adequate, which could omit exam findings, higher classified assets, or the risk of failing the capital plan.",
+    "concealment": "The categories are changed between years without explanation (impaired totals revised for 2007-08, 2009 book value changed). Language is 'improving asset quality'. The Q2 10-Q late for an OCC exam.",
+    "if_true": "OCC or SEC comments on classification, later 8-Ks revealing a stricter agreement or capital targets missed, restated impaired and TDR tables, and nonaccruals rising again in 2011.",
+    "if_false": "Classification matches the policy, nonaccrual declines come from charge-offs and OREO transfers shown in the roll-forwards, and the OCC agreement is terminated. Source: external/8k, SEC letters, later 10-Qs."
+   },
+   {
+    "id": "H5",
+    "area": "unusual_transactions",
+    "account": "Related-party and affiliate transactions, unconsolidated entities, and the Santa Fe land (ground lease with option plus a note and mortgage on the same land)",
+    "how": "Related parties or affiliates could receive loans, leases or contracts on non-arm's-length terms, or support assets to hide losses: the advertising contract of a non-independent director ($494,129), the Cottonwood and Southwest Medical ventures, the TCC Advisors park, and the VIE trusts. The land transaction could be a financing recorded as a lease.",
+    "concealment": "Small amounts in notes, 'independence' judgements, equity-method or cost-method treatment of affiliates, and non-consolidation of VIEs.",
+    "if_true": "Loans to affiliates or directors in the notes that are non-performing, larger related-party balances in the 2011 proxy, accounting questions from the SEC on VIEs or leases, or an impairment of the affiliates.",
+    "if_false": "Related-party amounts stay small, terms match market, nothing further in the proxy or SEC letters. Source: DEF 14A, Reg. O loan disclosure, SEC letters."
+   },
+   {
+    "id": "H6",
+    "area": "estimates",
+    "account": "Mortgage servicing rights ($8.0m net) and gain on sale of loans ($5.5m)",
+    "how": "Faster PSA speeds or lower discount rates raise the MSR at origination and shrink the valuation allowance. That lifts the gain on sale and non-interest income when the provision is high. The valuation allowance has shown credits in 2009 and 2010 after a $2.8m charge in 2008.",
+    "concealment": "Assumptions (PSA 233%, discount rate 10.75%) are internal, and they are disclosed only as a sensitivity.",
+    "if_true": "MSR value is above third-party valuations, large write-downs in 2011 when rates change, and gain per dollar sold above peers.",
+    "if_false": "Assumptions are in line with market and the MSR change tracks rates. Source: Fannie Mae servicing data, later 10-K MSR notes."
+   }
+  ],
+  "revenue_rebuttal": "Revenue fraud is implausible in the traditional sense, so H6 covers only the gain on sale and MSR estimates. Revenue is mostly net interest income from loan and security balances, which follows the rate environment, and fees that are recognised as earned. Operating cash flow ($14.3m) exceeds net income ($1.7m), and there are no long-term contracts, channel sales or bill-and-hold items. The risk lies in the credit-loss estimates and expenses, not in overstated revenue. The one open point is that net interest income rose in 2009 and 2010 against shrinking loans, which looks explainable by falling deposit costs."
+ }
+}

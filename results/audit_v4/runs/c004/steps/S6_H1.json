@@ -1,0 +1,106 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1684289,
+   "duration_ms": 27754,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "large recovery|recovery",
+     "/tmp/audit_v4_jail_htuxy1ms/external/10q"
+    ],
+    [
+     "Grep",
+     "appraisal.{0,200}(year|12 months)|subsequent event",
+     "/tmp/audit_v4_jail_htuxy1ms/FY2010.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_htuxy1ms; ls external/10q | tail -4; grep -n -i \"large recovery\" external/10q/2010-1* external/10q/2010-0[89]* | cut -c1-600; grep -n -i \"recoveries\" FY2010.txt | cut -c1-300 | head -15; grep -n -i \"appraisal\" FY2010.txt | cut -c1-400 | head -12",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_htuxy1ms; sed -n 5810,5822p external/10q/2010-11-09_2010-09-30.txt|cut -c1-500; sed -n 8900,8925p external/10q/2010-11-09_2010-09-30.txt|cut -c1-500; ls external/8k | tail -8; grep -n -i \"specific\\|collateral dependent\" FY2010.txt | cut -c1-350 | head -12",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60712,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the Q3 2010 10-Q (external/10q/2010-11-09_2010-09-30.txt) to see how the 'large recovery' is described and whether the net charge-off detail shows it. It says the recovery was 'on a previously charged-off loan' in the commercial non-real-estate portfolio, giving a net recovery of $2.1m in that category for Q3.",
+   "Checked the FY2010 10-K charge-off table (FY2010.txt, around lines 1215-1228). Total recoveries were $3,506k in 2010 against $629k in 2009. The text attributes the rise to commercial non-real-estate recoveries of $2.9m, so the recovery is in the net charge-off detail and reconciles to the allowance roll-forward.",
+   "Compared Q3 2010 net charge-offs ($1.3m, down from $4.0m) with the $0.5m provision, and with Q4 (provision $4.4m, charge-offs $4.5m). I used the program's quarterly table for this. The allowance fell only $0.8m in Q3 and ended the year at $28.7m, above Q1 2010. This shows the Q3 provision was low because net charge-offs were low, which supports the recovery explanation. The 10-Q gives no loan identity or amount for the recovery.",
+   "Searched the FY2010 10-K for appraisal age and the specific-allowance policy (FY2010.txt, around line 2964 and the risk factors). The note describes collateral-based Level 3 measurement. I did not find a statement that appraisals are dated within 12 months. The earlier discount of 10-30% on appraisals older than one year therefore remains unresolved.",
+   "Looked in the external filings for independent evidence on 2010 reserve adequacy: 8-Ks (the last are 2010-06-24 and 2011-01-10), the OCC agreement, and the Moss Adams ICFR and audit opinions. No OCC exam result, 2011 provision or charge-off data, post-year-end collateral sales or restatement is in the data, which ends on 2011-03-10. The company's statement that it 'fully addressed' the OCC agreement is management's own, and there is no OCC confirmation.",
+   "Checked whether the SEC staff questioned the allowance. SEC letters exist only for FY2005 (restructured loan, MSR) and FY2008 (conformed signature). None concern the 2010 allowance."
+  ],
+  "anomalies": [
+   {
+    "item": "Q3 2010 provision fell to $0.5m (from $11.1m) while nonaccruals were flat at about $52m, and Q4 net income was 142% of the full-year figure",
+    "explained": "partly",
+    "why": "The 10-Q and 10-K both show a large recovery of a previously charged-off commercial loan. Net charge-offs fell to $1.3m, and the annual recoveries of $3.5m reconcile to the roll-forward. All of this comes from management's own filings, with no loan identified and no independent confirmation. The Q4 provision returned to $4.4m, which was below net charge-offs of $4.5m."
+   },
+   {
+    "item": "Specific allowance of only $478k on $62.0m of impaired loans, and $0 in 2008 and 2009",
+    "explained": "partly",
+    "why": "Collateral-dependent loans written down to appraised value leave little specific reserve, and 2010 partial charge-offs of $7.6m fit this. The valuations are Level 3, and the appraisal dates and the discount for appraisals over a year old are management's own description. The auditor's unqualified opinion is independent support, but the 2009 weakness was in this same area."
+   },
+   {
+    "item": "Losses recognised in lumps at Q2 each year (Q2 provision $12.6m in 2009 and $11.1m in 2010), with late 10-Qs because of OCC exams",
+    "explained": "partly",
+    "why": "The NT 10-Q filings and the OCC written agreement of 1/26/2010 are independent facts. They show that regulators drove loss recognition and that the OCC exam occurred and found classified assets. This supports provisioning reacting to regulators rather than being set to a target. It also shows timing was driven by external challenge, not internal controls."
+   },
+   {
+    "item": "FY2009 material weakness (loan impairment cut-off, subsequent events) reported as remediated in FY2010 with no remediation described",
+    "explained": "partly",
+    "why": "Moss Adams issued an effective ICFR opinion for 2010, which is independent. No remediation steps are disclosed, and the 10-K/A of Aug 2010 is not in the data."
+   },
+   {
+    "item": "Equity rose $7.0m and allowance coverage rose to 57% of nonaccruals, helping headroom over the OCC capital levels of 12% and 9%",
+    "explained": "partly",
+    "why": "The coverage increase came mainly from nonaccruals falling 23%, not from a larger allowance. Equity rose largely because the ESOP-owned stock line fell by $6.4m. Reported ratios of 14.50% and 9.82% are management figures, with no OCC confirmation in the data."
+   },
+   {
+    "item": "No evidence is available on 2011 provision, post-year-end collateral sales or OCC exam results",
+    "explained": "no",
+    "why": "The filings stop at 2011-03-10, so the key tests of the hypothesis (later restatement, 2011 charge-offs, sale prices against carrying values) cannot be run. The absence of evidence does not clear the hypothesis."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/10q/2010-11-09_2010-09-30.txt",
+    "kind": "management",
+    "detail": "'decrease in provision for loan losses was due to a large recovery that increased the balance of the allowance'. Q3 net charge-offs $1.3m, commercial non-RE net recovery $2.1m. Provision down $3.5m (87.5%) 'based upon management's estimate of the adequacy of the reserve'."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Charge-off table: total recoveries $3,506k (2010) vs $629k (2009). Net charge-offs $16.0m, down $710k, with commercial non-RE recoveries up $2.9m. Impaired loans $62.0m and specific allowance $478k. Collateral-based Level 3 measurement."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "The allowance roll-forward reconciles (opening + provision - net charge-offs = closing) for every quarter of 2009-10. Moss Adams gave an unqualified financial statement opinion and an effective ICFR opinion dated March 10, 2011."
+   },
+   {
+    "file": "external/events.md (8-K 2010-02-01 and 2010-03-09, NT 10-Q 2010-08-10)",
+    "kind": "independent",
+    "detail": "OCC written agreement of 1/26/2010 citing excessive classified assets. Q4 2009 results were cut from $2.07m to $0.43m by a $2.231m loan provision and a $1.071m FDIC correction. Q2 2010 10-Q filed late because of the OCC exam. The late-filing notices are facts, but their stated reasons are management's."
+   }
+  ],
+  "innocent_explanation": "A real, large recovery on a previously charged-off commercial loan lifted Q3 net recoveries and allowed a very low provision. Net charge-offs of $1.3m were the real driver. The allowance still ended 2010 above its Q1 level, and the Q4 provision resumed at $4.4m. Provisioning clustered around OCC exams because examiners forced recognition of classified assets, which is what the 2010 written agreement shows. The low specific reserve is the normal result of charging impaired collateral-dependent loans down to appraised value. The weak points are the stale-appraisal risk and the 2009 ICFR weakness in this area. The data has no post-year-end evidence either way."
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2030554,
+   "duration_ms": 29604,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qpkuwa60; ls external/10q | tail -5; grep -n -i \"other real estate owned\\|OREO\" FY2010.txt | head -60",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qpkuwa60; sed -n 1175,1197p FY2010.txt; sed -n 2499,2515p FY2010.txt; grep -n -i \"other real estate\\|OREO\\|large recovery\" external/10q/2010-11-09_2010-09-30.txt | head -30; grep -n -i \"equestrian\" FY2010.txt | head; grep -il \"other real estate\\|OREO\" external/8k/2011* 2>/dev/n",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qpkuwa60; f=external/10q/2010-11-09_2010-09-30.txt; sed -n 8668,8680p $f; sed -n 1480,1490p $f; sed -n 1684,1692p $f; sed -n 3536,3550p $f; grep -n -i \"Other real estate owned\" external/10q/2010-08-16_2010-06-30.txt | head -5; grep -n \"Santa Fe Equestrian\\|Equestrian\" external/",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qpkuwa60; sed -n 8668,8680p external/10q/2010-11-09_2010-09-30.txt; sed -n 1480,1490p external/10q/2010-11-09_2010-09-30.txt; sed -n 1684,1692p external/10q/2010-11-09_2010-09-30.txt; sed -n 3536,3550p external/10q/2010-11-09_2010-09-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_qpkuwa60; grep -n -A3 \"from sale of other real estate owned\\|from loans to other real estate owned\\|on sale of other real estate\" external/10q/2010-08-16_2010-06-30.txt | grep -v \"^--\" | tr -s ' \\n' ' ' | head -c 900; echo; grep -n -B2 -A8 \"large recovery\" external/10q/2010-11-",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60230,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the OREO roll-forward in the MD&A of FY2010.txt: opening $16,750k, transfers in $25,163k, fair value adjustments -$1,931k, net losses on sales -$1,994k, cash received -$16,128k, closing $21,860k. It reconciles exactly, and the two losses total $3,925k, which matches the $3.9m expense line.",
+   "Compared the OREO roll-forward with the cash flow statement in FY2010.txt. Proceeds from OREO sales are $16,128k, transfers from loans are $25,163k, and the loss on disposal and write-down lines are $1,994k and $1,931k. These agree with the roll-forward.",
+   "Used the 9-month and 6-month cash flow statements in external/10q/2010-11-09_2010-09-30.txt and external/10q/2010-08-16_2010-06-30.txt to rebuild the Q3 movement. Sale proceeds were $5.1m at 6 months and $13.5m at 9 months, so about $8.4m was sold in Q3. Transfers in were $19.3m and $19.9m, so about $0.5m came in during Q3. This explains most of the $9.8m fall from $29.5m to $19.7m, with the rest being write-downs and losses. Q4 sales were only about $2.6m and Q4 transfers about $5.3m.",
+   "Read the Q3 2010 10-Q MD&A and the FY2010 10-K. They attribute the provision decline to 'a large recovery on a previously charged-off loan' (a net recovery of $2.1m in the quarter). They also say the loss on sale of OREO rose 244.5% for the year because of higher volume and write-downs in a weak market. So OREO losses ran up in 2010 rather than down.",
+   "Checked the OREO policy and collateral statements in FY2010.txt. OREO is carried at fair value less selling costs, and shortfalls at transfer are charged to the allowance. All collateral-dependent impaired loans are said to be 'charged down to the collateral value, less selling costs'. This is management's statement only.",
+   "Checked the Equestrian Park disclosure in FY2010.txt. It is described as a foreclosed property run through TCC Advisors from April 2010, with $572k invested in 'other investments'. TCC Advisors is a wholly owned, consolidated subsidiary, so it is not an outside affiliate. Its operating costs are outside the OREO balance.",
+   "Searched external/8k and external/10q for filings after year-end. The only 2011 8-K is the 2011-01-10 dividend notice, and the latest 10-Q is for Q3 2010. There are no 2011 sales, write-downs or related-party sale disclosures to test, so the 'if true' signs could not be checked."
+  ],
+  "anomalies": [
+   {
+    "item": "OREO fell from $29.5m (Q2) to $19.7m (Q3) while the Q3 provision was only $0.5m",
+    "explained": "partly",
+    "why": "The cash flow statements show about $8.4m of cash sale proceeds in Q3 and almost no new foreclosures ($0.5m), which accounts for most of the drop. The only support is management's own filings and figures that reconcile internally, and the Q3 sale prices and buyers cannot be checked against independent evidence."
+   },
+   {
+    "item": "OREO losses and write-downs of $3.9m ($1.9m write-downs, $2.0m net losses on sale) against $16.1m of sales",
+    "explained": "partly",
+    "why": "Losses on sale were about 11% of cash proceeds, and the expense rose 244% year on year. Both facts point to losses being recognised, not deferred. The fair values are Level 3 and management-controlled, and no independent appraisal evidence or 2011 sale results are in the files."
+   },
+   {
+    "item": "OREO rose to $21.9m (50 properties, 35 of them construction) and grew from $2.4m in 2008, with Level 3 values",
+    "explained": "partly",
+    "why": "The increase follows the rise in nonaccruals and the transfers of $25.2m and $25.0m are consistent with the rise in nonaccruals. Valuations rest on management's estimates, and the OCC agreement (2010-01-26) covers excessive classified assets, which implies regulator pressure on collateral values. The files do not show whether the OCC reviewed OREO values."
+   },
+   {
+    "item": "Q4 OREO sales of only about $2.6m after $8.4m in Q3, and a Q4 OREO balance up $2.2m",
+    "explained": "no",
+    "why": "Sales slowed sharply in Q4 and the balance rose again, which fits no particular story and was not explained by management. It is small and does not by itself indicate misstatement, but there is no 2011 evidence to confirm that Q4 carrying values were reached on sale."
+   },
+   {
+    "item": "Equestrian Park held in the TCC Advisors subsidiary, with the investment growing from $322k to $572k",
+    "explained": "partly",
+    "why": "TCC Advisors is a consolidated wholly owned subsidiary, so there is no unconsolidated affiliate. The extra $250k is shown as 'other investments' and not as OREO, and the filings do not say whether the property's carrying value is supported."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "OREO roll-forward reconciles (16,750 + 25,163 - 1,931 - 1,994 - 16,128 = 21,860); loss on sale of OREO $3,886k vs $1,128k; all collateral-dependent impaired loans charged down to collateral value less selling costs; 50 properties"
+   },
+   {
+    "file": "external/10q/2010-11-09_2010-09-30.txt",
+    "kind": "management",
+    "detail": "9-month OREO sale proceeds $13,497k and transfers $19,868k; Q3 provision decline attributed to 'a large recovery on a previously charged-off loan'"
+   },
+   {
+    "file": "external/10q/2010-08-16_2010-06-30.txt",
+    "kind": "management",
+    "detail": "6-month OREO sale proceeds $5,063k and transfers $19,329k, which gives about $8.4m of Q3 sales"
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Moss Adams unqualified opinion on the financial statements and an effective ICFR opinion dated March 10, 2011; the OCC written agreement of 2010-01-26 over excessive classified assets (a regulatory action, not a review of OREO values)"
+   },
+   {
+    "file": "external/8k/2011-01-10_0000099771-11-000003.txt",
+    "kind": "management",
+    "detail": "The only 2011 8-K, on the dividend; it contains no OREO sale or write-down data, so later sales cannot be tested"
+   }
+  ],
+  "innocent_explanation": "Foreclosures rose with nonaccrual loans and the OCC examination, and the bank then sold properties in 2010 (about $16m of cash proceeds). Q3 had $8.4m of sales and almost no new transfers, so the balance fell. Losses on sale and write-downs rose to $3.9m in a weak market, as would be expected if values were not being held up. The low Q3 provision came from a $2.1m net recovery on a previously charged-off loan, unrelated to OREO. TCC Advisors is a consolidated subsidiary, so operating the Equestrian Park does not hide anything."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.219826,
+   "duration_ms": 29890,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 109099,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Mostly refinements, no outright contradiction. (1) The notes (profile, risk factors, H6) said the MSR valuation allowance showed credits in 2009-10. The test shows a net credit of $759k in 2009 but a net $192k charge in 2010, so H6 was partly mis-specified. (2) The comparison flagged equity rising in 2010 as 'unexpected'; the tests attribute it largely to the ESOP-owned stock line falling ($12.5m to $6.1m), a reclassification, not performance. (3) The notes said the 2007-08 impaired restatements were unexplained; the tests show they only add accruing restructured loans, which does not flatter results. (4) The Q3 2010 provision drop, treated as the main anomaly, is reconciled to a $2.9m recovery from a legal settlement, with net charge-offs falling, though only on management's word. (5) TCC Advisors is consolidated, so the profile's 'unconsolidated affiliate' framing of the Equestrian Park was wrong. (6) Test H3 says the FY2010 10-K was filed before the 2010 date (2011-03-10 vs 2010-03-16), which is consistent with timely filing, whereas the risk factors suggested year-end process weakness. None of this overturns the earlier view that the allowance and loss timing is the key risk area.",
+  "unresolved": [
+   "Adequacy of the 2010 allowance and provision: there is no post-year-end evidence (2011 provision, charge-offs, OCC exam results, collateral sale prices), because the data end on 2011-03-10. The key tests of H1 could not be run.",
+   "Appraisal currency and the 10-30% (up to 50%) discount on appraisals over a year old: the 10-K does not state that appraisals are dated within 12 months, and nothing independent confirms them.",
+   "The zero specific allowance on $39m and $60m of impaired loans in 2008-09 and $478k on $62m in 2010, versus about 26% in 2006-07: the change in method is not explained. Charge-off timeliness is untested.",
+   "The 'large recovery' behind the Q3 2010 provision of $0.5m has no loan identity, no court record and no auditor comment. Q4 net income at 142% of the full year, and a Q4 provision just below net charge-offs, remain notable.",
+   "The FY2009 material weakness (cut-off and subsequent events on loan impairment) is reported remediated in FY2010 with no description of remediation. The auditor signed on the filing day. The 10-K/A of Aug 2010 and the reason for the book value change ($13.87 to $13.54) are not in the data.",
+   "The statement that the OCC Agreement was 'fully addressed' at 3/10/2011 is management's only, with no OCC termination. The OCC examination findings are not public. The Q2 provision spikes and late filings point to examiner-driven recognition.",
+   "Under-provisioning in 2007-2008, when nonaccruals rose 34% and then 183% and the provision/net charge-offs ratio was only 1.26x in 2008. This is now history for FY2010 but it bears on the integrity of the reserve process.",
+   "Q4 2010 OREO sales slowed to about $2.6m while the balance rose $2.2m, and the Q4 carrying values cannot be tested against sale prices.",
+   "Net interest income rising in 2009-10 while the loan book was flat or shrinking and nonaccruals were high was only plausibly explained (deposit costs, TARP). No interest income and expense detail was tested.",
+   "Weak H2 2010 cash flow from operations ($0.6m and $0.4m) beside the Q3-Q4 profit recovery was not tested.",
+   "The MSR assumptions (PSA 233%, discount rate 10.75%) have no sensitivity or third-party valuation. Fair value above book value is the only comfort."
+  ],
+  "strengthened": [
+   "The FY2009 close failure is confirmed by independent evidence (the auditor's adverse ICFR opinion and the 8-K of 2010-03-09). With no remediation disclosed, the same area (subsequent events and loan impairment) stays the main control risk in FY2010.",
+   "Losses are recognised under examiner pressure, not steadily. Independent NT 10-Qs and the OCC Agreement confirm that the Q2 spikes ($12.6m and $11.1m) came with exams. This points to estimates that follow external challenge, which implies the year-end allowance may still lag unseen regulator views.",
+   "Management's 'fully addressed' OCC claim (a reach from 'substantially addressed' at year-end to 'fully addressed' on the filing date) is unconfirmed by the OCC, and the leverage margin is thin (9.64% at the Bank vs 9%), so the incentive to keep losses small remains.",
+   "Evidence is one-sided on the key estimate. Every explanation for the Q3 provision, appraisal currency and specific reserve is management's own. The test results neither confirm nor remove the concern, so it is concentrated in a single judgemental account.",
+   "OREO losses rose 244% to $3.9m, which contradicts the idea of deferred loss recognition on OREO. This weakens H2 but strengthens the view that real-estate collateral values were falling and that Level 3 values for $62m of impaired loans may be the pressure point.",
+   "Accruing restructured loans rose from $2.5m to $5.6m while TDRs left the disclosed category after the stated one-year market-rate rule. This is a management-controlled exit and fits the direction that H4 predicted."
+  ],
+  "weakened": [
+   {
+    "concern": "H1: the Q3 2010 provision was set to meet an earnings target",
+    "evidence": "The recovery shows up in the 10-K charge-off table (total recoveries $3,506k vs $629k, commercial non-RE up $2.9m), and the allowance roll-forward reconciles every quarter. The Q3 net charge-offs of $1.3m are the actual driver. The allowance ended 2010 above Q1, and Q4 returned to a $4.4m provision. This is partly independent, in that the Moss Adams opinion covers the roll-forward arithmetic."
+   },
+   {
+    "concern": "H2: OREO values inflated or write-downs delayed",
+    "evidence": "The OREO roll-forward reconciles to the cash flow statement ($16,128k proceeds, $25,163k transfers, $1,931k write-downs, $1,994k losses). The 10-Q cash flows for six and nine months show about $8.4m of Q3 sales, which explains most of the Q3 fall. Losses on sale were about 11% of proceeds, and the expense rose 244%, so losses were being recognised. Moss Adams gave an unqualified opinion."
+   },
+   {
+    "concern": "H3: year-end information left out of 2010 results, with late adjustments",
+    "evidence": "There was no NT 10-K for FY2010, the 10-K was filed on 2011-03-10, there was no Q4 earnings release to differ from it, and no disclosed adjusting subsequent event. Moss Adams reported ICFR effective. The pattern of late catch-up in Q2 fits conservative examiner-driven recognition."
+   },
+   {
+    "concern": "H4: impaired-loan restatements hide asset-quality problems",
+    "evidence": "The 2007-08 revised impaired totals reconcile exactly to the originals plus accruing restructured loans ($521k, $940k) shown in the FY2009/FY2010 tables, so the change adds to impaired loans. Impaired $62.0m is made up of $50.0m of nonaccruals plus accruing items, and all non-performing loans are shown as Substandard. The insider purchases and absence of officer sales add weak support."
+   },
+   {
+    "concern": "H5: related-party, affiliate and VIE vehicles hide losses",
+    "evidence": "Insider loans are $4.0m (about 0.3% of loans) and fell in 2010. The RJC contract was bid in 2007 and its payments are stable ($527k in 2006, $494k in 2009), with Johnson treated as non-independent. The Santa Fe land is already a $2.2m capital lease at 12.12%. TCC Advisors is consolidated, and Cottonwood ($150k) and Southwest Medical ($36k funded) are immaterial. SEC letters in 2006-09 raised no VIE, lease or related-party issue."
+   },
+   {
+    "concern": "H6: MSR and gain on sale used to lift earnings",
+    "evidence": "Gain on sale fell 30% ($7.77m to $5.47m) in 2010 on lower volume, and the MSR valuation allowance moved by a net $192k charge, not a credit. Fair value ($8.6m, $8.8m in 2009) is above net book ($7.96m, $7.65m), so the MSR is not overstated. The assumptions barely changed from 2009 to 2010. The SEC raised MSR issues only in 2006."
+   },
+   {
+    "concern": "Equity increase of $7.0m in 2010 despite minimal earnings suggests capital flattery",
+    "evidence": "The ESOP-owned stock line fell $6.4m ($12.5m to $6.1m), a reclassification that explains most of the rise. The ratios and the 9.64% Bank leverage margin are disclosed, so the headroom is not hidden."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "ESOP-related equity, 'stock owned by ESOP participants' ($12.5m to $6.1m), and the changed 2009 book value per share ($13.87 to $13.54)",
+    "how": "The reclassification of ESOP stock out of temporary equity and the unexplained change in 2009 book value could reflect an error correction, repurchase-obligation accounting or a classification that raises reported equity and regulatory capital headroom in 2010. The $6.4m fall in the ESOP line accounts for most of the 2010 equity rise ($7.0m) while net income was only $1.7m, and equity ratios matter under the OCC capital plan.",
+    "concealment": "The change appears as a routine movement in the equity section. The 10-K/A of Aug 2010 that may explain the book value change is not in the data. No reason is given for the $0.33 change, and the ESOP put-right valuation is an internal estimate.",
+    "if_true": "The 10-K/A and the 2010 notes show a restatement or reclassification of ESOP shares. The ESOP repurchase obligation or fair value is stated differently across years, and regulatory capital includes amounts that would otherwise be a liability. The OCC or SEC raise comments on ESOP classification.",
+    "if_false": "The ESOP line fell because participants' put rights lapsed or shares were repurchased and distributed, the book value change is a stated share-count or preferred-dividend correction, and regulatory capital ratios are unaffected. Source: the 10-K/A of Aug 2010, the ESOP note, the statement of changes in equity and SEC letters."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Net interest income and interest income recognition on nonaccrual and restructured loans (NII $54.7m, up in both 2009 and 2010)",
+    "how": "Interest income may be overstated if non-accrual placement is delayed or accrual is kept on restructured and impaired loans ($5.6m accruing TDRs at 2010, $2.5m at 2009). NII above its 2007 level while nonaccruals went from $11.8m to $50-65m and loans shrank is not fully explained by deposit costs. Interest reserves or capitalised interest on construction loans could also keep loans current.",
+    "concealment": "The explanation is falling deposit costs and TARP funds. Accrual status is a management decision, and foregone interest ($4.4m) is disclosed in aggregate only. The 90-day policy has a 'collection is doubtful' override.",
+    "if_true": "The interest income and expense breakdown shows loan yield holding up beyond what rates explain, accruing TDRs re-default after year-end, foregone interest is small against nonaccrual balances, and later filings or the OCC reclassify loans to nonaccrual.",
+    "if_false": "Loan yields fall in line with rates, the deposit cost decline accounts for the NII increase (including the shift in funding mix and TARP proceeds), foregone interest equals about 8-9% of average nonaccruals, and accruing TDRs perform after year-end. Source: the rate/volume table, the average balance sheet, the net interest margin disclosure and the 2011 10-Qs."
+   }
+  ]
+ }
+}

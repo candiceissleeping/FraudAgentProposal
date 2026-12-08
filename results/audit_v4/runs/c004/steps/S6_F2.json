@@ -1,0 +1,117 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19679839999999998,
+   "duration_ms": 32026,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "foregone interest|forgone interest|net interest margin|Total interest income|yield on (loans|earning)|restructured loans still accruing|interest reserve",
+     "/tmp/audit_v4_jail_1wvj8v5p/FY2010.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1wvj8v5p/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "foregone|forgone",
+     "/tmp/audit_v4_jail_1wvj8v5p"
+    ],
+    [
+     "Grep",
+     "interest income (that )?would have|would have been recorded|not recognized|accruing interest|still accruing",
+     "/tmp/audit_v4_jail_1wvj8v5p/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "nonaccrual|non-accrual|restructur",
+     "/tmp/audit_v4_jail_1wvj8v5p/external/10q"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1wvj8v5p/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "interest reserve|capitalized interest|interest rate floor|floors",
+     "/tmp/audit_v4_jail_1wvj8v5p/FY2010.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60749,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the FY2010 average balance sheet and yield table (FY2010.txt, MD&A, lines 891-923). Loan yield was 6.55% in 2008, 5.88% in 2009 and 5.67% in 2010, so loan yield fell with rates and did not hold up.",
+   "Read the FY2010 rate/volume table and commentary (FY2010.txt, lines 937-966). The 2009 NII rise of $6.7m (FTE) comes from interest expense down $11.9m (rate effect -$15.6m) against interest income down $5.2m. The 2010 rise of $0.98m comes from interest expense down $6.2m against interest income down $5.2m.",
+   "Compared foregone interest with average nonaccrual loans (FY2010.txt, line 927 and line 2281). Foregone interest was $4.4m on $59.3m average nonaccruals in 2010 (7.4%), $3.4m on $53.8m in 2009 (6.3%) and $2.3m on $26.5m in 2008 (8.7%). The hypothesis expected about 8-9%, so the 2009-10 ratios are a little light.",
+   "Checked accruing restructured loans and impaired-loan interest (FY2010.txt, lines 1130-1135 and 2308-2326). Accruing TDRs were $5.6m in 2010, $2.5m in 2009, $0.9m in 2008, $0.5m in 2007 and $0.4m in 2006. Loans 90 or more days past due and still accruing were zero in 2006-2010, apart from $1k in 2006. Past-due-90-days-or-more loans of $46.3m sit close to nonaccruals of $50.0m. Interest recognized on impaired loans was $502k on an accrual basis and $1,395k on a cash basis.",
+   "Searched FY2010.txt for interest reserves, capitalised interest and rate floors. Nothing disclosed.",
+   "Searched all FY files for the foregone-interest disclosure. It appears only in the FY2010 line quoted, as an aggregate number, so no per-year trend check was possible beyond the three years shown.",
+   "Reviewed the external timeline and the program's quarterly data. No SEC comment, OCC finding or later filing (none exist after 2011-03-10) reclassified accruing loans to nonaccrual. Quarterly nonaccruals fell from $64.5m (Q1 2010) to $52.0m (Q2) and $50.0m (Q4), but the filings do not say why."
+  ],
+  "anomalies": [
+   {
+    "item": "NII rose in 2009 (+13.8%) and 2010 (+1.7%) and ended above its 2007 level while nonaccruals rose from $11.8m to $50-65m and loans shrank in 2010",
+    "explained": "partly",
+    "why": "The rate/volume table is arithmetic that reconciles to the income statement. Loan yield fell 88bp over 2008-10 and the cost of liabilities fell 170bp, with average earning assets up about 12% from 2008 (TARP and deposit inflows). Management wrote the narrative, and independent evidence is limited to the reconciling figures, so the explanation is only partly independent."
+   },
+   {
+    "item": "Foregone interest of $4.4m (2010) and $3.4m (2009) is about 6-7% of average nonaccruals, below the 8-9% expected",
+    "explained": "partly",
+    "why": "It is plausible if the loans went on nonaccrual part-way through the year, if average balances include partial charge-offs, or if yields are lower. The figure is disclosed only in aggregate by management, so it cannot be verified independently. The gap is modest, about $0.5-1m."
+   },
+   {
+    "item": "Accruing TDRs rose from $0.9m (2008) to $2.5m (2009) and $5.6m (2010), and $1.4m of cash-basis interest was recognized on impaired loans",
+    "explained": "partly",
+    "why": "The amounts are small against $1.19bn of loans and $73m of interest income. Total TDRs fell in 2010. The policy says cash on nonaccrual loans is applied to principal, yet cash-basis interest income is recognized, which is a mild inconsistency. No subsequent re-default evidence exists in the filings."
+   },
+   {
+    "item": "Nonaccruals fell $12.5m in Q2 2010 and 23% over 2010 while impaired loans rose",
+    "explained": "no",
+    "why": "The filings give no independent reason, such as a loan-by-loan roll-forward. It may reflect foreclosure, because OREO rose $9.5m in Q2, or charge-offs, but this was not verified. It does not itself indicate overstated interest income."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Average balance table: loan yield 6.55%/5.88%/5.67%; cost of interest-bearing liabilities 3.00%/1.79%/1.30%. NIM (FTE) 3.52%/3.64%/3.66%. Average nonaccrual loans $26.5m/$53.8m/$59.3m. Foregone interest $2.3m/$3.4m/$4.4m."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Rate/volume table: 2009 interest expense change -$11,959k (rate -$15,579k) against interest income -$5,239k. 2010 interest expense -$6,162k against interest income -$5,184k. MD&A attributes the NII rise to lower deposit costs and a better deposit mix."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Accruing restructured loans $5,588k/$2,513k/$940k/$521k/$393k (2010-2006). No loans 90 or more days past due and still accruing in 2007-2010. Interest recognized on impaired loans: $502k accrual and $1,395k cash basis."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "The audited income statement shows total interest income of $72,497k/$77,768k/$83,200k, and the allowance, nonaccrual and past-due tables tie to the program's figures. The auditor's ICFR opinion was unqualified in 2010. The 2009 weakness concerned expense cut-off and loan impairment subsequent events, not interest accrual."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment, OCC finding or other action on interest accrual or nonaccrual classification appears through 2011-03-10. The OCC Agreement (2010-01-26) concerns classified assets and concentrations of credit."
+   }
+  ],
+  "innocent_explanation": "The NII rise is mostly funding cost. Deposit and borrowing costs reset down much faster than loan yields (liability cost down 170bp from 2008 to 2010 against loan yield down 88bp), and average earning assets grew about 12% from 2008 on TARP funds and deposit inflows. Loan yield fell in line with rates, nonaccrual loans were already excluded from interest (about $4.4m foregone), and the 90-day past-due and nonaccrual figures nearly match. The 2007 NII of $49.0m was earned on a smaller asset base."
+ }
+}

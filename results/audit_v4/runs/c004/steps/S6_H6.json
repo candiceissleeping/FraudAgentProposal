@@ -1,0 +1,106 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1798091,
+   "duration_ms": 25612,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "servicing right|MSR|PSA|prepayment speed",
+     "/tmp/audit_v4_jail_3di5m7z0/FY2010.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_3di5m7z0/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_3di5m7z0/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "gain on sale of loans|loans sold|mortgage loans sold|sold \\$",
+     "/tmp/audit_v4_jail_3di5m7z0/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "servicing right|PSA",
+     "/tmp/audit_v4_jail_3di5m7z0/external/letters"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_3di5m7z0; sed -n 880,882p FY2010.txt | cut -c1-1800; python3 -c \"print(2161/225.7e3, 5473/225.7e3)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60095,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the MSR roll-forward and valuation-allowance table in Note 5 of FY2010.txt. The net 2010 allowance change was a $192k charge (additions $1,748k, reductions $1,556k), not a credit.",
+   "Compared the Note 5 MSR assumptions across 2008-2010 in FY2010.txt. PSA was 390%, 232% and 233.33%. The discount rate was 10.76%, 10.76% and 10.75%. The earnings rate was 3.50%, 2.75% and 2.17%.",
+   "Compared MSR fair value with carrying value in FY2010.txt. Fair value was $8.6m against net book $7.96m (2010) and $8.8m against $7.65m (2009). The fair value table shows only $2.2m (2010) and $3.0m (2009) of MSRs carried at fair value as impaired.",
+   "Recomputed MSR capitalisation and gain on sale from the 2010 figures in FY2010.txt. Capitalised MSR of $2.16m is about 0.96% of the $225.7m sold. Gain on sale of $5.47m is about 2.4% of volume.",
+   "Checked the change in gain on sale. It fell from $7.77m (2009) to $5.47m (2010), and MD&A in FY2010.txt attributes this to lower loan volume. In 2008 it was $2.03m. The cash flow line for valuation-allowance changes was +1,453 (2008), -759 (2009) and +192 (2010), so it did not boost 2010 income.",
+   "Searched external/letters for servicing-right and PSA comments. The only hits are the 2006 SEC review of the FY2005 10-K (MSR roll-forward and FAS 140 allowance method), which closed 2006-07-13. No later SEC or OCC comment on MSRs was found."
+  ],
+  "anomalies": [
+   {
+    "item": "PSA assumption dropped from 390% (2008) to 232% (2009) and stayed at 233% in 2010. Lower prepayment speeds raise MSR value, and the 2009 capitalisation of $4.1m and gain on sale of $7.8m were large.",
+    "explained": "partly",
+    "why": "The fall in speeds is disclosed, and a refinance wave plausibly explains the 2009 volume and the larger gains. Fair value ($8.8m) is above book value ($7.65m), which makes overstatement less likely. The explanation rests on management's own assumptions and statements. No third-party valuation or peer data is in the filings."
+   },
+   {
+    "item": "The hypothesis says the valuation allowance showed credits in 2009 and 2010 after the $2.8m charge in 2008.",
+    "explained": "yes",
+    "why": "Gross additions and reductions both occur each year. The net 2009 credit was $759k. The net 2010 effect was a $192k charge. The allowance balance moved from $1,637k to $878k to $1,070k. The effect is small against a $1.9m pre-tax result, and the table reconciles."
+   },
+   {
+    "item": "Gain on sale of loans of $5.5m (2.4% of volume sold) sits beside a MSR of about 1% of volume. This is a large share of non-interest income in a year of high provisions.",
+    "explained": "partly",
+    "why": "The gain fell 30% in 2010 on lower volume. That is the opposite of earnings management. The gain per dollar cannot be compared with peers from these filings. The only independent checks are the 2006 SEC review and the program's roll-forward reconciliation."
+   },
+   {
+    "item": "The assumptions (PSA 233%, discount rate 10.75%) are internal, and the filings give no sensitivity.",
+    "explained": "no",
+    "why": "The filings give no sensitivity analysis and no third-party valuation. The assumptions barely changed between 2009 and 2010. That is a limit on the evidence, not a sign of misstatement."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Note 5: MSR $9,030k gross, valuation allowance $(1,070)k, fair value $8.6m (2010) and $8.8m (2009). PSA 233.33%, 232%, 390%. Discount rate 10.75%. Valuation allowance additions $1,748k and reductions $1,556k in 2010. Serviced portfolio $1.0bn, servicing fees $2.6m."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Gain on sale of loans $5,473k (2010), $7,766k (2009), $2,027k (2008). MD&A says the decline is due to lower loan volume. MSR impairment is assessed monthly against 'MSRs that are traded on the open market'."
+   },
+   {
+    "file": "external/letters/2006-04-26_UPLOAD_0000000000-06-019643.txt",
+    "kind": "independent",
+    "detail": "SEC comments on the MSR roll-forward and valuation allowance method in the FY2005 10-K. Closed 2006-07-13. Nothing similar was raised for FY2008-FY2010."
+   },
+   {
+    "file": "FY2010.txt",
+    "kind": "independent",
+    "detail": "Moss Adams issued an unqualified opinion and an effective ICFR opinion for FY2010. The roll-forward arithmetic reconciles across the notes, the cash flow statement and the income statement."
+   }
+  ],
+  "innocent_explanation": "The MSR and gain-on-sale movements follow the interest-rate and refinance cycle. In 2008-09, falling rates and a refinance wave raised origination volume, capitalisation ($4.1m) and gains ($7.8m). The PSA assumption shifted from 390% to about 232%. In 2010 volume and gains fell, and the allowance moved by a small net $192k. Fair value is above carrying value, and the MSR is small ($8m of $1.57bn assets) next to the loan allowance and OREO. The Fannie Mae servicing book is stable at about $1.0bn. This does not look like a vehicle for material misstatement."
+ }
+}

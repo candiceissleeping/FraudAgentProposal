@@ -1,0 +1,132 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.19115120000000002,
+   "duration_ms": 33963,
+   "num_turns": 12,
+   "n_tool_calls": 11,
+   "tool_calls": [
+    [
+     "Grep",
+     "ESOP participants|put right|put option|repurchase obligation",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "book value",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "fair value of (the )?(shares|stock)|redeem|put",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "ESOP",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt"
+    ],
+    [
+     "Grep",
+     "13\\.87|ESOP|amend",
+     "/tmp/audit_v4_jail_by4ov_ym/external"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_by4ov_ym/FY2010.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "ESOP|amended|10-K/A",
+     "/tmp/audit_v4_jail_by4ov_ym/external/10q/2010-08-16_2010-06-30.txt"
+    ],
+    [
+     "Grep",
+     "ESOP|13\\.87|13\\.54|book value",
+     "/tmp/audit_v4_jail_by4ov_ym/external/letters"
+    ],
+    [
+     "Grep",
+     "13\\.87|13\\.54",
+     "/tmp/audit_v4_jail_by4ov_ym"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 60826,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the FY2010 statement of changes in equity (FY2010.txt, lines ~1838-1849) to see what moved the ESOP line in 2010: a 'Net change in the fair value of stock owned by ESOP participants' of +$6,446k and a $38k increase in ESOP stock.",
+   "Read the FY2010 ESOP note and balance sheet (FY2010.txt, lines ~2661-2680 and 3092): the line is $6,132k at 2010 against $12,541k at 2009, covering 636,585 shares, and the note says nothing about a restatement or an error correction.",
+   "Checked the 2008 equity statement (FY2010.txt, line 1780): the same fair-value line showed +$3,157k in 2008, so the mechanism is recurring and not new in 2010.",
+   "Recomputed the price effect: roughly 636,585 shares times a fall in share price from about $20 to $9.75 gives about $6.5m, which matches the $6.4m fall in the ESOP line.",
+   "Compared book value per share across FY2009.txt (13.87), FY2010.txt (13.54 for 2009) and the 2010 10-Qs (external/10q/2010-05-10, 2010-08-16, 2010-11-09). The 10-Qs still show $13.87 for Dec 2009, even the Nov 2010 one filed after the Aug 2010 10-K/A.",
+   "Searched external/letters for SEC comments on ESOP classification or book value. The only ESOP hit is in the 2006 correspondence on the FY2005 10-K, with no comment on temporary equity. I found no OCC or SEC action on ESOP accounting before 2011-03-10.",
+   "Checked the Aug 2010 10-K/A. It is referenced in the 10-Qs ('as amended') but is not in the data, so I could not confirm what it changed."
+  ],
+  "anomalies": [
+   {
+    "item": "ESOP participants' stock fell from $12.5m to $6.1m and drove most of the 2010 equity rise ($7.0m on net income of $1.7m)",
+    "explained": "partly",
+    "why": "The equity statement shows a $6,446k fair-value adjustment, which fits the share price fall (~$20 to ~$9.75) on ~637k shares. The fair value of those shares is not independently confirmed. The ESOP line was not reclassified or restated, and the same fair-value mechanism ran in 2008. No regulator or SEC comment contradicts it."
+   },
+   {
+    "item": "2009 book value per share changed from $13.87 to $13.54 with no reason given",
+    "explained": "no",
+    "why": "The 2010 10-Qs, including the one filed after the 10-K/A, still show $13.87, so the change first appears in the FY2010 10-K. The change is about $2m of equity. No filing in the data explains it, and the 10-K/A is missing. It could be a share-count or ESOP-treatment correction, but nothing independent confirms that."
+   },
+   {
+    "item": "Equity ratios and capital headroom against the OCC plan",
+    "explained": "partly",
+    "why": "The fair-value movement is a transfer between temporary equity and permanent equity and comes from the share price. It is not a discretionary estimate that creates income. The Bank's reported capital ratios are above the OCC Agreement targets (12% total, 9% leverage), and the Bank's Tier 1 ratio is 12.99%. That supports the view that it is not manipulation, but the evidence is only management's own figures."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2010.txt",
+    "kind": "management",
+    "detail": "Equity statement: net change in fair value of ESOP stock +6,446 (2010), +3,157 (2008); ESOP line 6,132 vs 12,541; book value per share 13.58 (2010) and 13.54 (2009)."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Selected data show 2009 book value per share of 13.87."
+   },
+   {
+    "file": "external/10q/2010-11-09_2010-09-30.txt",
+    "kind": "management",
+    "detail": "Still shows Dec 2009 book value of $13.87 after the Aug 2010 10-K/A, so the 13.54 restatement is not carried in the 10-Qs."
+   },
+   {
+    "file": "external/letters",
+    "kind": "independent",
+    "detail": "No SEC comment on ESOP classification or book value in the data; the 2006 letters concern restructured loans and MSRs."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "The share price fall from about $20 to about $9.75 is consistent with the dividend suspension and the OCC Agreement, which supports the fair-value drop."
+   }
+  ],
+  "innocent_explanation": "ESOP participants hold put rights, so their shares sit in temporary equity at fair value. The share price fell from about $20 to about $9.75, so the line fell by about $6.4m. The offsetting amount went to permanent equity (retained earnings) and not through income. This mechanism ran in 2008 too (+$3.2m). The $0.33 book value change is most likely a recomputation, for example of the share count or the treatment of preferred dividends and ESOP shares, made around the Aug 2010 10-K/A. That amendment was prompted by the 2009 subsequent-event and FDIC adjustments."
+ }
+}
