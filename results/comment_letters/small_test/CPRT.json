@@ -1,0 +1,234 @@
+{
+ "case": {
+  "symbol": "CPRT",
+  "company": "COPART INC",
+  "industry": "Retail-Auto Dealers & Gasoline Stations",
+  "cik": 900075,
+  "letter_date": "2026-04-14",
+  "letter_accession": "0000000000-26-003760",
+  "n_comments": 2,
+  "subject": "Copart, Inc. Form 10-K for the Fiscal Year Ended July 31, 2025 File No. 000-23255 Dear Leah Stearns: We have limited our review of your filing to the financial statements and related disclosures and h",
+  "tenk_filed": "2025-09-26",
+  "tenk_accession": "0001628280-25-042946",
+  "tenk_words": 50229,
+  "press_filed": "2025-09-04",
+  "press_words": 2064
+ },
+ "predictions": {
+  "LLM": [
+   {
+    "rank": 1,
+    "location": "Note 14 \u2014 Segments and Other Geographic Reporting",
+    "issue": "Segment disclosures under ASU 2023-07",
+    "comment": "You identify service revenue, vehicle sales and operating income as the CODM's primary measures, while Item 1 refers to total revenues, operating income and income before income taxes. Please clarify which measure of segment profit or loss is reported under ASC 280-10-50-28A. Tell us how you determined the significant segment expenses regularly provided to the CODM, and revise to disclose how the CODM uses the reported measure in assessing performance and allocating resources.",
+    "basis": "ASC 280-10-50-26A, 50-28A, 50-29(f); ASU 2023-07",
+    "evidence": "Note 14 names three 'primary financial measures' and presents only consolidated income statement captions by segment. Item 1 names a different set of measures. The filing says adoption of ASU 2023-07 had no material impact on disclosures."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A \u2014 Results of Operations",
+    "issue": "Quantify drivers of revenue and expense changes",
+    "comment": "You attribute changes in service revenues, vehicle sales and facility operations expenses to multiple factors, such as volume, revenue per car and mix, without quantifying them. Where two or more factors contribute to a material change, please revise to quantify each factor, including offsetting factors. Tell us what consideration you gave to disclosing units sold and revenue per unit as key performance metrics.",
+    "basis": "Item 303(a) and 303(b)(2) of Regulation S-K; SEC Release 33-10751 (key performance indicators)",
+    "evidence": "Service revenue growth of $407.7 million is attributed to 'an increase in revenue per car and an increase in volume' with no amounts. The filing states it 'cannot specifically quantify' pricing and mix impacts. The press release cites more than 4 million units sold."
+   },
+   {
+    "rank": 3,
+    "location": "Note 15 \u2014 Commitments and Contingencies",
+    "issue": "DOJ investigation loss contingency disclosure",
+    "comment": "Regarding the DOJ money laundering investigation, you state you are unable to predict the range of possible loss. Please tell us whether a loss is probable or reasonably possible and whether any amount has been accrued. Revise to disclose an estimate of the reasonably possible loss or range of loss, or state that such an estimate cannot be made, and explain the facts that prevent an estimate given the October 2023 letter.",
+    "basis": "ASC 450-20-50-3 through 50-5; Item 103 of Regulation S-K",
+    "evidence": "Note 15 says the DOJ indicated in October 2023 that the company 'may have exposure' and that the company is 'unable to predict the range of possible loss.' Legal and compliance costs are cited as a driver of the general and administrative increase."
+   },
+   {
+    "rank": 4,
+    "location": "Consolidated Statements of Income; Note 1 \u2014 Facility Operations",
+    "issue": "Presentation of costs of services and vehicle sales",
+    "comment": "You present cost of vehicle sales separately, yet describe facility operations expenses as including costs of vehicles sold. Please clarify what vehicle-related costs are included in each line item. Tell us how your presentation complies with Rule 5-03(b)(2) of Regulation S-X, which requires costs applicable to each revenue category to be stated separately, and whether facility operations relates to both service revenues and vehicle sales.",
+    "basis": "Rule 5-03(b)(1) and (2) of Regulation S-X; SAB Topic 11.B",
+    "evidence": "Note 1 lists '(v) costs of vehicles sold' as a component of facility operations, while the income statement carries a separate 'Cost of vehicle sales' line. The earnings release presents a 'gross profit' subtotal that does not appear in the 10-K."
+   },
+   {
+    "rank": 5,
+    "location": "MD&A \u2014 Liquidity and Capital Resources; Note 1 \u2014 Held to Maturity Securities",
+    "issue": "Sale of held-to-maturity securities",
+    "comment": "You state that investing cash flows changed due to an increase in proceeds from the sale of held to maturity securities. Please tell us whether any securities classified as held to maturity were sold before maturity. If so, tell us the circumstances and how you concluded the remaining portfolio continues to qualify for held-to-maturity classification, and provide the disclosures required by ASC 320-10-50-10. Otherwise, revise to describe the proceeds as maturities.",
+    "basis": "ASC 320-10-25-6, 320-10-35-8 and 320-10-50-10",
+    "evidence": "MD&A refers to 'proceeds from the sale of held to maturity securities.' The cash flow statement shows $3.96 billion of 'Proceeds from held to maturity securities' against a $2.0 billion portfolio carried at amortized cost."
+   },
+   {
+    "rank": 6,
+    "location": "MD&A \u2014 Liquidity and Capital Resources (operating cash flows)",
+    "issue": "Operating cash flow discussion inconsistent with statement",
+    "comment": "Your discussion of changes in operating assets and liabilities cites amounts, such as a decrease in accounts receivable of $111.4 million, that do not agree with your statements of cash flows. Please reconcile these amounts for us. Revise to discuss the underlying drivers of material changes in working capital, including advance charges receivable and the $123 million increase in income taxes paid, rather than reciting line item changes.",
+    "basis": "Item 303(b)(1) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "MD&A cites changes of $111.4 million, $26.4 million, $78.8 million and $90.8 million, which are year-over-year differences in cash flow line items. Income taxes paid rose from $285.9 million to $409.0 million. Advance charges receivable fell from $598.8 million to $540.7 million."
+   },
+   {
+    "rank": 7,
+    "location": "Note 9 \u2014 Long-Term Debt",
+    "issue": "Leverage ratio and minimum liquidity disclosure",
+    "comment": "You disclose that your consolidated total net leverage ratio was (2.35):1 and that the 'minimum liquidity requirement' as of July 31, 2025 was $6.0 billion, while the agreement requires minimum liquidity of not less than $75.0 million. Please clarify whether $6.0 billion is your actual liquidity as defined rather than a requirement. Revise to explain how these measures are calculated and what a negative ratio means.",
+    "basis": "Item 303(b)(1) of Regulation S-K; ASC 470-10-50; Rule 4-08(e) of Regulation S-X",
+    "evidence": "Note 9 states 'the consolidated total net leverage ratio was (2.35):1. Minimum liquidity requirement as of July 31, 2025 was $6.0 billion.' The covenant threshold disclosed in the same note is $75.0 million."
+   },
+   {
+    "rank": 8,
+    "location": "Note 1 \u2014 Revenue Recognition (Contract assets)",
+    "issue": "Nature and accounting for capitalized contract costs",
+    "comment": "You capitalize 'contract assets related to obtaining a contract' and amortize them as an offset to revenue. Please describe the nature of these costs, including the $32.6 million capitalized in fiscal 2024, and tell us whether they are consideration payable to a customer under ASC 606-10-32-25 or incremental costs of obtaining a contract under ASC 340-40. Explain the basis for your terminology, classification and amortization period.",
+    "basis": "ASC 606-10-32-25 through 32-27; ASC 340-40-25-1, 340-40-35-1 and 340-40-50; ASC 606-10-45-3",
+    "evidence": "The contract asset rollforward shows $32.6 million capitalized in fiscal 2024 and $22 thousand in fiscal 2025. The assets are amortized 'as an offset to the associated revenues' over the expected life of the customer relationship."
+   },
+   {
+    "rank": 9,
+    "location": "Note 1 \u2014 Revenue Recognition; Vehicle Pooling Costs",
+    "issue": "Single performance obligation and timing of recognition",
+    "comment": "You state that transportation, storage, title processing and other auction-related services are not distinct and are recognized at completion of the auction, yet you also earn fees for services subsequent to the auction, such as delivery and storage. Please tell us how you concluded these services are not distinct under ASC 606-10-25-19 through 25-22 and how post-auction services are recognized. Also tell us where rental income is presented within disaggregated revenue.",
+    "basis": "ASC 606-10-25-14 through 25-22; ASC 606-10-50-5, 50-12 and 50-17; ASC 842-30-50",
+    "evidence": "The business section refers to 'fees for services subsequent to the auction, such as delivery and storage.' Note 1 says all services form a single performance obligation satisfied at auction. Note 5 says $20.7 million of rental income is included in service revenues."
+   },
+   {
+    "rank": 10,
+    "location": "Note 13 \u2014 Income Taxes",
+    "issue": "Effective tax rate reconciliation and unrecognized tax benefits",
+    "comment": "Please tell us the nature of the items in the 'Compensation and fringe benefits' and 'Other differences' lines of your rate reconciliation and whether any individual item exceeds five percent of the statutory amount. Also explain the facts underlying the $9.7 million decrease in prior year tax positions and $9.0 million of cash settlements in fiscal 2025, and why you cannot estimate reasonably possible changes in the next twelve months.",
+    "basis": "Rule 4-08(h)(2) of Regulation S-X; ASC 740-10-50-12, 50-15 and 50-15A",
+    "evidence": "'Other differences' ranged from 1.6% to (0.6)% over the three years. Unrecognized tax benefits fell from $45.7 million to $25.2 million. The note states an estimate of the range of possible change 'cannot be made at this time.'"
+   }
+  ],
+  "AGENT": [
+   {
+    "rank": 1,
+    "location": "MD&A \u2013 Results of Operations, Comparison of Fiscal Years (Service Revenues, Vehicle Sales)",
+    "issue": "Quantify revenue drivers: volume vs. revenue per car",
+    "comment": "You attribute revenue changes to increases in revenue per car and volume without quantifying either. Please revise to quantify each factor cited, including the relative impact of volume and pricing, and consider disclosing units sold and average revenue per unit. Where several factors contribute to a change, quantify each. Refer to Item 303(b) and (b)(2)(i)-(iii) of Regulation S-K and Section III.D of Release No. 33-6835.",
+    "basis": "Regulation S-K Item 303(b), 303(b)(2)(i)-(iii); SEC Release 33-6835 (FRC 501.04)",
+    "evidence": "U.S. service revenue rose $325.5 million, 'driven primarily by an increase in revenue per car and an increase in volume'; International vehicle sales fell $62.4 million on mix and sellers switching to consignment. No unit volumes or per-unit figures are given."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A \u2013 Results of Operations (Facility Operations Expenses; General and Administrative Expenses)",
+    "issue": "Quantify expense variance factors",
+    "comment": "Your discussion of facility operations and general and administrative expenses cites multiple factors (volume, subhaul, labor, facility costs, outside services, legal, compliance, system implementations, sales force expansion) without quantifying them. Please revise to quantify each material factor in dollars and explain the underlying reasons, including whether increases in cost to process a car and outside services represent known trends. Refer to Item 303(b) of Regulation S-K.",
+    "basis": "Regulation S-K Item 303(a), 303(b), 303(b)(2)(ii)",
+    "evidence": "Facility operations expenses rose $234.2 million (13.7%), outpacing revenue growth, with only the $56 million of hurricane costs quantified. U.S. G&A rose 23.9% (after 39.7% the prior year), attributed to unquantified outside services, labor, facility costs and travel."
+   },
+   {
+    "rank": 3,
+    "location": "Note 14 \u2014 Segments and Other Geographic Reporting",
+    "issue": "CODM use of segment profit measure; ASU 2023-07 disclosures",
+    "comment": "Please tell us how your disclosure complies with the requirement in ASC 280-10-50-29(f) to explain how the CODM uses the reported measure of segment profit or loss in assessing performance and allocating resources. Also clarify which measure is the segment profit measure, since you identify service revenue, vehicle sales and operating income, and how you determined the significant segment expenses regularly provided to the CODM under ASC 280-10-50-26A. Refer to ASC 280-10-55-47(bb).",
+    "basis": "ASC 280-10-50-26A, 50-26B, 50-29(f); ASC 280-10-55-47(bb)",
+    "evidence": "Note 14 says only that 'the primary financial measures used by the CODM for assessing performance and allocating resources are service revenue, vehicle sales, and operating income', with no description of how they are used. The expense lines shown are the same as the income statement captions."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A \u2013 Liquidity and Capital Resources (operating cash flows)",
+    "issue": "Operating cash flow analysis",
+    "comment": "Your discussion of the $327.2 million increase in operating cash flows largely recites changes in balance sheet line items shown in the statement of cash flows. Please revise to discuss the underlying drivers of material changes in working capital components, such as the decrease in accounts receivable and the changes in income taxes, and quantify all material factors. Refer to Item 303(b)(1) of Regulation S-K and Section IV.B of Release No. 33-8350.",
+    "basis": "Regulation S-K Item 303(b)(1); SEC Release 33-8350 Section IV.B",
+    "evidence": "The discussion lists a decrease in accounts receivable of $111.4 million, vehicle pooling costs of $26.4 million, prepaid and other assets of $78.8 million and income tax payable of $90.8 million, without explaining why these moved."
+   },
+   {
+    "rank": 5,
+    "location": "Note 15 \u2014 Commitments and Contingencies (Legal Proceedings)",
+    "issue": "DOJ money laundering investigation \u2013 loss contingency disclosure",
+    "comment": "Regarding the DOJ investigation into potential violations of money laundering laws, you state you are unable to predict the range of possible loss. Please tell us whether a loss is probable or reasonably possible, whether any amount has been accrued, and the specific factors that prevent you from estimating a range of reasonably possible loss given the investigation has been ongoing since at least October 2023. Refer to ASC 450-20-50-3 through 50-5.",
+    "basis": "ASC 450-20-50-1 through 50-5; Regulation S-K Item 103",
+    "evidence": "Note 15 says the DOJ Consumer Protection Branch indicated in an October 2023 letter that the Company 'may have exposure'. The Company says it is 'unable to predict the range of possible loss' and does not say whether a loss is probable or reasonably possible."
+   },
+   {
+    "rank": 6,
+    "location": "Note 1 \u2014 Revenue Recognition / Note 14",
+    "issue": "Disaggregation of revenue",
+    "comment": "You disaggregate revenue only between service revenues and vehicle sales by segment. Please tell us how you considered ASC 606-10-50-5 and 55-89 through 55-91 in determining whether further disaggregation is required, for example by type of service fee (auction, towing, storage, title), seller type (insurance versus non-insurance), or business line such as Purple Wave and powersports. Tell us what revenue information is provided to the CODM and discussed in earnings calls.",
+    "basis": "ASC 606-10-50-5, 606-10-55-89 through 55-91; ASC 280-10-50-40",
+    "evidence": "Note 1 states that disaggregation between service revenues and vehicle sales at the segment level is sufficient. Service revenues of $3.97 billion (85% of the total) are presented as a single category, although the business section describes several distinct fee types, seller types and businesses."
+   },
+   {
+    "rank": 7,
+    "location": "MD&A \u2013 Liquidity and Capital Resources; Note 14",
+    "issue": "Capital expenditures amounts inconsistent; cash and investments deployment",
+    "comment": "The fiscal 2024 'capital expenditures and acquisitions' amount in your liquidity table ($493.3 million) differs from 'capital expenditures, including acquisitions' in Note 14 ($605.4 million). Please reconcile these amounts and revise for consistency. Also expand your liquidity discussion to address your material cash requirements, expected capital expenditures, and plans for your cash and held-to-maturity securities, which you describe only as 'considering a variety of alternative potential uses.' Refer to Item 303(b)(1).",
+    "basis": "Regulation S-K Item 303(b)(1)(i)-(ii); ASC 280-10-50-25",
+    "evidence": "The MD&A liquidity table shows fiscal 2024 capital expenditures and acquisitions of $(493,328) thousand, while Note 14 shows $605,403 thousand for the same year. Cash is $2.8 billion and held-to-maturity Treasury Bills about $2.0 billion, with no stated deployment plan."
+   },
+   {
+    "rank": 8,
+    "location": "MD&A \u2013 Liquidity (investing activities); Note 1 \u2014 Investments in held to maturity securities",
+    "issue": "Held-to-maturity classification and reference to sales",
+    "comment": "You state that investing cash flows changed due to an increase in proceeds from the sale of held to maturity securities. Please tell us whether any held-to-maturity securities were sold or transferred before maturity and, if so, provide the disclosures required by ASC 320-10-50-10 and explain how the sales are consistent with your held-to-maturity classification under ASC 320-10-25. Otherwise, revise to clarify that the proceeds represent maturities.",
+    "basis": "ASC 320-10-25-1, 25-6, 25-14; ASC 320-10-50-10",
+    "evidence": "MD&A refers to 'an increase in proceeds from the sale of held to maturity securities'. The cash flow statement shows $3.96 billion of 'proceeds from held to maturity securities', and Note 1 asserts the intent and ability to hold these securities to maturity."
+   },
+   {
+    "rank": 9,
+    "location": "MD&A \u2013 Results of Operations (Vehicle Sales / Cost of Vehicle Sales)",
+    "issue": "Known trend: shift from principal to consignment model internationally",
+    "comment": "You attribute decreases in International vehicle sales and cost of vehicle sales to sellers switching to a consignment model. Please revise to discuss whether this shift is a known trend reasonably likely to continue, quantify its effect on revenues, costs and margins, and explain how the change in arrangements affected your principal versus agent conclusions under ASC 606-10-55-36 through 55-40. Refer to Item 303(b)(2)(ii) of Regulation S-K.",
+    "basis": "Regulation S-K Item 303(a), 303(b)(2)(ii); ASC 606-10-55-36 through 55-40",
+    "evidence": "International vehicle sales fell 18.5% and International cost of vehicle sales fell 26.5%, attributed partly to 'a decrease in volume related to sellers switching to a consignment model', with no quantification or trend discussion."
+   },
+   {
+    "rank": 10,
+    "location": "MD&A \u2013 Income Taxes; Note 13 \u2014 Income Taxes",
+    "issue": "Effective tax rate drivers and foreign earnings",
+    "comment": "Please expand your discussion of income taxes to explain the reasons for changes in the significant items affecting your effective tax rate, including the FDII deduction and excess stock compensation benefits, and whether you expect these benefits to continue in light of recently enacted U.S. tax legislation. Also clarify your statement that repatriation would not result in significant tax liability while asserting it is not practicable to estimate the deferred tax liability.",
+    "basis": "Regulation S-K Item 303(b)(2)(ii); ASC 740-10-50-12; ASC 740-30-50-2",
+    "evidence": "The effective tax rate fell to 18.3% from 20.5%, with a $55.0 million FDII benefit and $36.7 million of excess stock option benefits. Note 13 says estimating the deferred tax on $688.5 million of undistributed foreign earnings is not practicable, yet anticipates no significant liability."
+   }
+  ]
+ },
+ "judged": {
+  "LLM": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    }
+   ]
+  },
+  "AGENT": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 3,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 3,
+       "level": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "library": {
+  "tenk_parts": 13,
+  "precedent_letters": 561
+ },
+ "agent_tool_calls": 13
+}

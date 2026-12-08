@@ -1,0 +1,286 @@
+{
+ "case": {
+  "symbol": "COST",
+  "company": "COSTCO WHOLESALE CORP /NEW",
+  "industry": "Retail-Variety Stores",
+  "cik": 909832,
+  "letter_date": "2025-03-19",
+  "letter_accession": "0000000000-25-003004",
+  "n_comments": 5,
+  "subject": "Costco Wholesale Corporation Form 10-K for Fiscal Year Ended September 1, 2024 File No. 000-20355 Dear Gary Millerchip: We have limited our review of your filing to the financial statements and relate",
+  "tenk_filed": "2024-10-09",
+  "tenk_accession": "0000909832-24-000049",
+  "tenk_words": 34598,
+  "press_filed": "2024-09-26",
+  "press_words": 1646
+ },
+ "predictions": {
+  "LLM": [
+   {
+    "rank": 1,
+    "location": "Note 11\u2014Segment Reporting",
+    "issue": "Disaggregated revenue / product and service disclosures",
+    "comment": "You present Warehouse Ancillary and Other Businesses as a single revenue category of approximately $50 billion, although gasoline represents about 12% and e-commerce about 7% of net sales. Please tell us how you considered ASC 280-10-50-40 and ASC 606-10-55-89 through 55-91 in determining that further disaggregation, including separate presentation of gasoline, pharmacy and e-commerce revenues, is not required. In your response, tell us the revenues for each product and service included in this category.",
+    "basis": "ASC 280-10-50-40; ASC 606-10-50-5 and 55-89 through 55-91",
+    "evidence": "Disaggregated revenue table shows four categories; Warehouse Ancillary and Other Businesses of $49,969 combines gasoline, pharmacy, optical, food court, e-commerce, business centers, travel; Item 1 states gasoline is ~12% of net sales."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A \u2013 Results of Operations \u2013 Net Sales / Comparable Sales",
+    "issue": "Quantification of drivers of sales changes",
+    "comment": "You attribute the increase in net sales to comparable sales growth and new warehouses, partially offset by one less week, and state comparable sales benefited from shopping frequency, partially offset by a slight decrease in average ticket. Please revise future filings to quantify each material factor, including the impact of the 53rd week, new warehouses, changes in traffic and average ticket, and the extent to which changes are attributable to price versus volume.",
+    "basis": "Item 303(b)(2) of Regulation S-K; SEC Release No. 33-8350",
+    "evidence": "Net sales discussion cites multiple offsetting factors without quantification; comparable sales discussion references frequency and ticket without percentages."
+   },
+   {
+    "rank": 3,
+    "location": "MD&A \u2013 Gross Margin",
+    "issue": "Non-GAAP measures excluding gasoline price impact; core-on-core margin",
+    "comment": "You present gross margin percentage and SG&A as a percentage of net sales excluding the impact of gasoline price deflation, and gross margin in core merchandise categories as a percentage of core merchandise sales. Please tell us whether you consider these to be non-GAAP measures and, if so, how your disclosure complies with Item 10(e) of Regulation S-K, including reconciliation to the most directly comparable GAAP measure and disclosure of usefulness.",
+    "basis": "Item 10(e) of Regulation S-K; Non-GAAP C&DIs",
+    "evidence": "\"Excluding the impact of gasoline price deflation on net sales, gross margin percentage was 10.88%\"; SG&A \"excluding the impact of gasoline price deflation was 9.10%\"; core merchandise gross margin \"increased 11 basis points\" with no reconciliation."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A \u2013 Gross Margin and SG&A (segment discussion)",
+    "issue": "Segment-level results analysis lacks quantification",
+    "comment": "Your discussion of segment gross margin and SG&A is qualitative only, noting directional changes for the U.S., Canadian and Other International segments. Please revise future filings to provide a quantified discussion of segment operating income and the material factors driving changes in each reportable segment's profitability, consistent with the measure of segment profit reported in Note 11.",
+    "basis": "Item 303(b) of Regulation S-K; SEC Release No. 33-8350; ASC 280",
+    "evidence": "Segment gross margin discussion states only that percentages \"increased\" or \"decreased\"; segment operating income rose 15% in U.S. and 14% in Canada with no segment-level analysis."
+   },
+   {
+    "rank": 5,
+    "location": "MD&A \u2013 Liquidity and Capital Resources \u2013 Cash Flows from Operating Activities",
+    "issue": "Operating cash flow analysis is generic",
+    "comment": "Your discussion of operating cash flows describes the general sources and uses of cash but does not analyze the underlying reasons for period-to-period changes. Please revise future filings to discuss and quantify the material drivers of changes in operating cash flows, including the significant changes in merchandise inventories, accounts payable and other operating assets and liabilities, and whether these trends are expected to continue.",
+    "basis": "Item 303(b)(1) of Regulation S-K; SEC Release No. 33-8350, Section IV.B",
+    "evidence": "Inventories changed from a $1,228 source to a $2,068 use; accounts payable from $(382) to $1,938; other operating assets and liabilities, net $741 vs $172, without explanation."
+   },
+   {
+    "rank": 6,
+    "location": "Item 1 \u2013 Business \u2013 Membership; MD&A \u2013 Membership Fees",
+    "issue": "Membership metrics and renewal rate calculation",
+    "comment": "You disclose that membership counts include memberships that have not renewed within the 12 months prior to the reporting date, and that renewal rates exclude Business affiliates and are a trailing calculation. Please clarify in future filings how the renewal rate is calculated, quantify non-renewed memberships included in paid member counts, and discuss renewal rate trends by region, including newer markets you indicate may adversely impact the worldwide rate.",
+    "basis": "Item 303(a) of Regulation S-K; SEC Release No. 33-10751 (key performance indicators and metrics)",
+    "evidence": "\"Our membership counts include active memberships as well as memberships that have not renewed within the 12 months prior to the reporting date\"; renewal rate 92.9% U.S./Canada and 90.5% worldwide with only current-year figures."
+   },
+   {
+    "rank": 7,
+    "location": "MD&A \u2013 Critical Accounting Estimates",
+    "issue": "Insufficient critical accounting estimate disclosure",
+    "comment": "Your critical accounting estimates disclosure for insurance/self-insurance liabilities largely repeats your accounting policy. Please revise future filings to provide qualitative and quantitative information necessary to understand the estimation uncertainty, including how much the estimate has changed over the relevant period and the sensitivity of reported amounts to the methods, assumptions and estimates underlying the calculation, such as loss rates and expected losses.",
+    "basis": "Item 303(b)(3) of Regulation S-K",
+    "evidence": "Self-insurance liabilities of $1,612 identified as a critical audit matter; CAE section provides no sensitivity analysis and states only that adjustments have been immaterial."
+   },
+   {
+    "rank": 8,
+    "location": "Note 10\u2014Commitments and Contingencies \u2013 Legal Proceedings",
+    "issue": "Reasonably possible loss disclosure",
+    "comment": "You state that for matters where no accrual has been recorded, the possible loss or range of loss cannot be reasonably estimated. For matters where a loss is reasonably possible, including the opioid litigation and the False Claims Act investigation, please disclose an estimate of the possible loss or range of loss in excess of amounts accrued, or explain to us in detail why such an estimate cannot be made for each matter.",
+    "basis": "ASC 450-20-50-3 and 50-4",
+    "evidence": "Note 10 blanket statement that loss ranges cannot be estimated; opioid MDL pending since 2017; DOJ civil investigative demand since January 2023; EPA FIFRA notice."
+   },
+   {
+    "rank": 9,
+    "location": "Note 8\u2014Taxes",
+    "issue": "Rate reconciliation and unrecognized tax benefits",
+    "comment": "Please tell us the nature of the $64 million increase in gross unrecognized tax benefits for prior-year tax positions and how it relates to the $63 million net non-recurring benefit from a transfer pricing settlement and true-ups of tax reserves. Also tell us the significant components of the \"Foreign taxes, net\" and \"Other\" line items in your rate reconciliation and how you considered separately disclosing reconciling items exceeding five percent of the statutory amount.",
+    "basis": "ASC 740-10-50-12 and 50-15; Rule 4-08(h) of Regulation S-X",
+    "evidence": "Unrecognized tax benefits rose from $16 to $81; rate reconciliation shows Foreign taxes, net of $109 and Other of $51 (2022: $(196)); $63 transfer pricing settlement benefit."
+   },
+   {
+    "rank": 10,
+    "location": "Note 1\u2014Summary of Significant Accounting Policies \u2013 Reclassification; Consolidated Statements of Cash Flows",
+    "issue": "Cash flow reclassifications and large non-cash line",
+    "comment": "You disclose that reclassifications were made to the 2023 and 2022 consolidated statements of cash flows to conform to the current year presentation. Please tell us the nature and amounts of the reclassifications and how you concluded they did not represent the correction of an error. Also tell us the significant components of \"Impairment of assets and other non-cash operating activities, net\" for each period presented.",
+    "basis": "ASC 230; ASC 250-10; Rule 5-02 of Regulation S-X",
+    "evidence": "Note 1 Reclassification paragraph gives no detail; \"Impairment of assets and other non-cash operating activities, net\" was $(9), $495 and $39; press release cash flow labelled \"Subject to Reclassification.\""
+   }
+  ],
+  "AGENT": [
+   {
+    "rank": 1,
+    "location": "Item 7 MD&A \u2013 Results of Operations (Gross Margin; SG&A)",
+    "issue": "Segment results not quantified or analyzed",
+    "comment": "You describe segment gross margin percentage and SG&A changes only directionally and do not discuss segment operating income. Please revise to quantify and analyze each reportable segment's results, including the underlying reasons for material changes, where needed to understand the business as a whole. Refer to Item 303(b) of Regulation S-K.",
+    "basis": "Item 303(a) and 303(b) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "MD&A says segment gross margin percentage \"increased in our U.S. and Canadian segments\" and \"decreased in our Other International segment\" with no figures. Note 11 shows U.S. operating income rising from $5,392 to $6,217, with no MD&A discussion of segment profit."
+   },
+   {
+    "rank": 2,
+    "location": "Item 7 MD&A \u2013 Net Sales / Comparable Sales",
+    "issue": "Multiple drivers of sales change not quantified",
+    "comment": "You attribute the net sales increase to comparable sales, new warehouses and one less week, and comparable sales to shopping frequency offset by lower average ticket, without quantifying each. Where two or more factors contribute to a material change, please quantify each, including price versus volume and the 53rd week effect. Refer to Item 303(b)(2) of Regulation S-K.",
+    "basis": "Item 303(b)(2)(i)-(iii) of Regulation S-K",
+    "evidence": "\"Comparable sales increased 5% ... positively impacted by an increase in shopping frequency, partially offset by a slight decrease in average ticket.\" The effects of new warehouses and the extra week in 2023 are not quantified."
+   },
+   {
+    "rank": 3,
+    "location": "Item 7 MD&A \u2013 Net Sales table; Earnings release Exhibit 99.1",
+    "issue": "Comparable sales excluding FX and gasoline as non-GAAP",
+    "comment": "Your comparable sales measures excluding the impact of foreign currency and gasoline prices appear to be non-GAAP measures. Please tell us how you considered Item 10(e) of Regulation S-K and Regulation G, including a reconciliation and a statement of why the measures are useful to investors. Also explain how \"comparable retail weeks\" were determined for the 53-week prior year.",
+    "basis": "Item 10(e)(1)(i) of Regulation S-K; Regulation G; Non-GAAP C&DIs",
+    "evidence": "The MD&A table and press release present \"adjusted\" comparable sales, gross margin percentage excluding gasoline deflation (10.88%) and SG&A percentage excluding gasoline deflation (9.10%) with no reconciliation. Footnote (1) says 2024 comparable sales used \"comparable retail weeks.\""
+   },
+   {
+    "rank": 4,
+    "location": "Item 7 MD&A \u2013 Membership Fees; Item 1 Business",
+    "issue": "Membership metrics and fee increase effects",
+    "comment": "Please expand your membership fee discussion to quantify the drivers of the change, including new sign-ups, Executive upgrades and the extra week in 2023. Tell us how renewal rates are calculated and whether newer-market rates are a known trend. Also discuss the expected effect of the September 2024 fee increase on renewals and on member rewards expense.",
+    "basis": "Item 303(a), 303(b)(2)(ii) of Regulation S-K; SEC Release 33-10751 (key performance indicators)",
+    "evidence": "Renewal rates of 92.9% U.S./Canada and 90.5% worldwide are given as a \"trailing calculation.\" The fee increase effective September 1, 2024 is expected to add about $370 over two years, and the maximum 2% reward rises to $1,250."
+   },
+   {
+    "rank": 5,
+    "location": "Item 7 MD&A \u2013 Results of Operations (e-commerce)",
+    "issue": "Sales channel impact on results",
+    "comment": "You state e-commerce has a lower gross margin percentage than warehouse operations, and e-commerce comparable sales grew 16%. Please revise to discuss how differing sales channels affect your results. To the extent trends are not consistent across channels, quantify the dollar or percentage impact each channel had and is expected to have on net sales and margins. Refer to Item 303 of Regulation S-K.",
+    "basis": "Item 303(a), 303(b)(2) of Regulation S-K",
+    "evidence": "E-commerce comparable sales rose 16% against 5% for the total company. E-commerce sales are allocated to merchandise categories and not separately quantified, yet gross margin improvement is attributed \"primarily\" to e-commerce and gasoline."
+   },
+   {
+    "rank": 6,
+    "location": "Note 11 \u2013 Segment Reporting",
+    "issue": "Aggregation of operating segments; entity-wide disclosures",
+    "comment": "Please tell us your operating segments and, for those aggregated into Other International, how you concluded aggregation was appropriate under ASC 280-10-50-11, including similar economic characteristics. In this regard, MD&A indicates certain of these operations differ in growth, wage costs and competition. Also tell us how you considered ASC 280-10-50-41 for revenues and long-lived assets of individually material foreign countries.",
+    "basis": "ASC 280-10-50-11, 50-12, 50-21, 50-41",
+    "evidence": "Note 11 says reportable segments are \"largely based on management's organization of the operating segments.\" MD&A says certain Other International operations have higher square footage growth, lower wage costs, less competition, or lack e-commerce."
+   },
+   {
+    "rank": 7,
+    "location": "Note 11 \u2013 Disaggregated Revenue; Note 1 \u2013 Revenue Recognition",
+    "issue": "Revenue disaggregation of ancillary and other businesses",
+    "comment": "Warehouse Ancillary and Other Businesses represents about $50 billion, or 20% of net sales, and combines gasoline, pharmacy, food court, optical, travel and other. Please tell us how you considered ASC 606-10-50-5 and 55-89 through 55-91 in concluding further disaggregation was not required, given that you discuss gasoline and pharmacy separately in MD&A and gasoline has different margin characteristics.",
+    "basis": "ASC 606-10-50-5, 606-10-55-89 to 55-91; ASC 280-10-50-40",
+    "evidence": "The disaggregation table shows Warehouse Ancillary and Other Businesses at $49,969. MD&A separately discusses gasoline volume and price effects and says ancillary sales growth was \"led by pharmacy.\""
+   },
+   {
+    "rank": 8,
+    "location": "Item 7 MD&A \u2013 Liquidity and Capital Resources (Operating Activities)",
+    "issue": "Boilerplate cash flow analysis",
+    "comment": "Your operating cash flow discussion describes the general components of cash flows and does not analyze the year-over-year change. Please revise to discuss the underlying drivers of material changes in working capital, including the $2.1 billion increase in merchandise inventories and the $1.9 billion increase in accounts payable. Also tell us whether you use supplier finance programs.",
+    "basis": "Item 303(b)(1) of Regulation S-K; SEC Release 33-8350, Section IV.B; ASU 2022-04",
+    "evidence": "The cash flow statement shows inventories of (2,068) in 2024 against 1,228 in 2023, and accounts payable of 1,938 against (382). The MD&A narrative only lists general sources and uses of cash."
+   },
+   {
+    "rank": 9,
+    "location": "Note 8 \u2013 Taxes; MD&A \u2013 Provision for Income Taxes",
+    "issue": "Unrecognized tax benefits and transfer pricing settlement",
+    "comment": "Gross unrecognized tax benefits increased from $16 million to $81 million for prior-year positions, while you recorded a net non-recurring benefit of $63 million related to a transfer pricing settlement and reserve true-ups. Please tell us the nature of the settlement and the positions giving rise to the increase, and how these items are reflected in your rate reconciliation.",
+    "basis": "ASC 740-10-50-12, 50-15, 50-15A; Item 303 of Regulation S-K",
+    "evidence": "The unrecognized tax benefit roll-forward shows \"Gross increases\u2014tax positions in prior years\" of $64. The rate reconciliation \"Other\" line moved from (0.3)% to 0.5%, alongside a $63 benefit from a \"transfer pricing settlement and certain true-ups of tax reserves.\""
+   },
+   {
+    "rank": 10,
+    "location": "Note 10 \u2013 Commitments and Contingencies",
+    "issue": "Reasonably possible loss disclosures",
+    "comment": "You state that a reasonable possibility of loss exists in each described matter, including the opioid litigation, the False Claims Act investigation and the EPA FIFRA notice. Please disclose an estimate of the reasonably possible loss or range of loss in excess of amounts accrued, individually or in the aggregate, or explain in more detail why such an estimate cannot be made. Refer to ASC 450-20-50-3 and 50-4.",
+    "basis": "ASC 450-20-50-3 through 50-5",
+    "evidence": "Note 10 says \"In each case, there is a reasonable possibility that a loss may be incurred\" and that the loss or range \"cannot... be reasonably estimated.\" It adds that an unfavorable outcome could be material to a quarter or year."
+   }
+  ]
+ },
+ "judged": {
+  "LLM": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 6,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 6,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 3,
+     "predicted": [
+      {
+       "rank": 6,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 4,
+     "predicted": [
+      {
+       "rank": 2,
+       "level": 2
+      },
+      {
+       "rank": 4,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 5,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 1
+      }
+     ]
+    }
+   ]
+  },
+  "AGENT": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 4,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": []
+    },
+    {
+     "actual": 3,
+     "predicted": []
+    },
+    {
+     "actual": 4,
+     "predicted": [
+      {
+       "rank": 2,
+       "level": 2
+      },
+      {
+       "rank": 1,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 5,
+     "predicted": [
+      {
+       "rank": 7,
+       "level": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "library": {
+  "tenk_parts": 9,
+  "precedent_letters": 464
+ },
+ "agent_tool_calls": 16
+}

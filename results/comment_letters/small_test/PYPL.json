@@ -1,0 +1,228 @@
+{
+ "case": {
+  "symbol": "PYPL",
+  "company": "PayPal Holdings, Inc.",
+  "industry": "Services-Business Services, NEC",
+  "cik": 1633917,
+  "letter_date": "2025-05-05",
+  "letter_accession": "0000000000-25-004741",
+  "n_comments": 2,
+  "subject": "PayPal Holdings, Inc. Form 10-K for Fiscal Year Ended December 31, 2024 Filed February 4, 2025 File No. 001-36859 Dear Jamie Miller: We have reviewed your filing and have the following comment(s). Ple",
+  "tenk_filed": "2025-02-04",
+  "tenk_accession": "0001633917-25-000019",
+  "tenk_words": 74941,
+  "press_filed": "2025-02-04",
+  "press_words": 7587
+ },
+ "predictions": {
+  "LLM": [
+   {
+    "rank": 1,
+    "location": "MD&A \u2013 Net Revenues / Transaction revenues",
+    "issue": "Quantify drivers of revenue; branded vs. unbranded mix and take rate",
+    "comment": "You attribute transaction revenue growth to Braintree, core PayPal and Venmo and state growth lagged TPV due to mix and large-merchant pricing. Please revise to quantify each material factor, including TPV and revenue by branded checkout, unbranded (Braintree/PayPal Complete Payments), P2P and Venmo, and discuss the known trend of lower Braintree volume from merchant renegotiations and its expected effect on revenue and margins.",
+    "basis": "Item 303(a), (b)(2)(i)-(iii) of Regulation S-K; SEC Release 33-10751 (key performance indicators)",
+    "evidence": "MD&A cites ~$1.3B, $0.5B, $0.2B revenue increases from Braintree, core PayPal, Venmo; says transaction revenue growth trailed TPV due to mix; expects lower Braintree volume and revenue growth in 2025 from merchant negotiations; no TPV by product disclosed."
+   },
+   {
+    "rank": 2,
+    "location": "Note 18 \u2013 Segment Information",
+    "issue": "Single segment; CODM measure and significant expenses under ASU 2023-07",
+    "comment": "You state your CODM evaluates performance based on consolidated net income and you have one reportable segment. Tell us how you identified operating segments under ASC 280-10-50-1, including whether the CODM regularly receives discrete financial information (e.g., transaction margin) for branded checkout, Braintree/unbranded, Venmo or credit. Also explain how you determined the significant segment expenses regularly provided to the CODM and how the CODM uses net income to allocate resources.",
+    "basis": "ASC 280-10-50-1 through 50-9, 280-10-50-26A, 280-10-50-29(f); ASU 2023-07",
+    "evidence": "Note 18 reports one segment with net income as measure; MD&A and earnings release discuss Braintree, core PayPal, Venmo results separately and emphasize transaction margin dollars; management organized by business lines (e.g., EVP GM Large Enterprise and Merchant Platform Group)."
+   },
+   {
+    "rank": 3,
+    "location": "Earnings release (Item 2.02 Form 8-K) \u2013 Non-GAAP measures / Adjusted free cash flow",
+    "issue": "Adjusted free cash flow and transaction margin dollars",
+    "comment": "Your adjusted free cash flow measure excludes the net timing impact between originating and selling European BNPL receivables held for sale. Tell us how this adjustment complies with Item 10(e)(1)(ii)(A) of Regulation S-K, which prohibits excluding charges requiring cash settlement from liquidity measures, and Question 102.07 of the Non-GAAP C&DIs. Also tell us whether you consider transaction margin dollars a non-GAAP measure and, if so, provide the required reconciliation.",
+    "basis": "Item 10(e) of Regulation S-K; Regulation G; Non-GAAP Financial Measures C&DI Questions 100.01, 102.07",
+    "evidence": "Press release presents adjusted FCF of $6.6B excluding BNPL held-for-sale timing impact and highlights transaction margin dollars of $14.7B without reconciliation; under GAAP heading."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A \u2013 Key Metrics; Risk Factors (key metrics accuracy)",
+    "issue": "Key metrics: active accounts, monthly active accounts, adjustments",
+    "comment": "You state driving monthly active accounts is a critical element of your growth strategy, yet you disclose only 12-month active accounts, which you note may not directly relate to operating results. Tell us what consideration you gave to disclosing monthly active accounts and other metrics management uses. Also quantify any adjustments for illegitimate accounts removed from reported metrics and explain how you determine whether prior periods are recast.",
+    "basis": "SEC Release 33-10751, Commission Guidance on MD&A (key performance indicators and metrics); Item 303(a) of Regulation S-K",
+    "evidence": "Strategy section references monthly active accounts; key metrics exclude it; disclosure that illegitimate activity is removed without updating prior periods unless material; 4Q payment transactions declined 3% while payment transactions per active account rose."
+   },
+   {
+    "rank": 5,
+    "location": "Cover page; Note 1 \u2013 Basis of presentation",
+    "issue": "Error correction check box on cover page",
+    "comment": "We note you checked the box indicating the financial statements reflect the correction of an error to previously issued financial statements. Please tell us the nature and amount of the error(s) corrected, where the related disclosures required by ASC 250 are provided, and how you concluded that no recovery analysis of incentive-based compensation under Rule 10D-1(b) was required.",
+    "basis": "Form 10-K cover page requirements; ASC 250-10-50-7; Exchange Act Rule 10D-1",
+    "evidence": "Cover page check box for error correction is marked while the recovery analysis box is not; Note 1 states only that certain prior-year amounts were reclassified to conform to current presentation, with no description of an error."
+   },
+   {
+    "rank": 6,
+    "location": "MD&A \u2013 Transaction expense; Transaction and credit losses",
+    "issue": "Quantify offsetting factors in expense discussion",
+    "comment": "Where you cite multiple factors for changes in transaction expense and the transaction expense rate (Braintree mix, regional mix, product mix, third-party pricing incentives), please quantify each factor's impact, including offsetting factors. Describe the nature, duration and expected recurrence of the third-party pricing incentives, and discuss the change from one payment processor representing 60% of transaction expense to two representing 48%.",
+    "basis": "Item 303(b) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "Transaction expense rose $1.3B attributed solely to Braintree; rate decline attributed to unquantified mix and pricing incentives; Note 1 concentration disclosure shows processor concentration shift."
+   },
+   {
+    "rank": 7,
+    "location": "Consolidated Statements of Cash Flows; Notes 1 and 11 \u2013 Loans held for sale",
+    "issue": "Cash flow classification of loan originations and sales; sale accounting",
+    "comment": "Please explain how you determine the classification of cash flows for originations, repayments and sales of consumer loans between operating and investing activities, including for loans originated as held for investment and later transferred to held for sale. Also provide your analysis under ASC 860-10-40-5 supporting sale accounting for the forward-flow arrangement, addressing your continuing involvement, servicing, indemnification and repurchase obligations, and any interests in the purchaser.",
+    "basis": "ASC 230-10-45-12, 45-21; ASC 860-10-40-5; ASC 860-20-50",
+    "evidence": "$24.5B originations of held-for-sale loans in operating activities; $20.8B loans sold to global investment firm; retained servicing; indemnification with $2.9B outstanding sold balances; exhibits reference Class C Lender structure; loss on sale recorded in restructuring and other."
+   },
+   {
+    "rank": 8,
+    "location": "Consolidated Statements of Income; Note 17 \u2013 Restructuring and Other",
+    "issue": "Classification of held-for-sale loan losses in restructuring and other",
+    "comment": "You record losses on sale, fair value adjustments and charge-offs on loans held for sale within restructuring and other. Given the forward-flow arrangement is a recurring funding activity extended through 2026, tell us why this classification is appropriate and how you considered presenting these amounts with transaction and credit losses or as a reduction of revenue. Quantify the charge-offs included.",
+    "basis": "Rule 5-03 of Regulation S-X; ASC 310-10; ASC 948-310-35; Item 303 of Regulation S-K",
+    "evidence": "$129M and $74M losses in 2024 and 2023 on held-for-sale loans recorded in restructuring and other; agreement amended to extend commitment period to December 2026."
+   },
+   {
+    "rank": 9,
+    "location": "Note 13 \u2013 Commitments and Contingencies",
+    "issue": "Reasonably possible loss disclosures for regulatory matters",
+    "comment": "For the CFPB, FTC, German FCO and SEC matters and the Hawai'i Action, please clarify whether a loss is reasonably possible and, if so, disclose an estimate of the loss or range of loss or state that such an estimate cannot be made. Also tell us the amount of the contingency reserve cited in MD&A as increasing general and administrative expense and the matter to which it relates.",
+    "basis": "ASC 450-20-50-3 through 50-5",
+    "evidence": "Note 13 describes multiple CIDs and proceedings without matter-specific loss estimates; MD&A cites 'a contingency reserve' as a driver of G&A increase while Note 13 states accruals were not material."
+   },
+   {
+    "rank": 10,
+    "location": "Note 16 \u2013 Income Taxes",
+    "issue": "Unrecognized tax benefits and rate reconciliation",
+    "comment": "Please describe the nature of the tax positions underlying your $2.3 billion of gross unrecognized tax benefits, including the $201 million decrease related to prior period positions, and provide the disclosures in ASC 740-10-50-15(d) regarding reasonably possible changes within twelve months. Also explain the components of 'Other' and 'Domestic income taxed at different rates' in your rate reconciliation.",
+    "basis": "ASC 740-10-50-15, 50-15A; Rule 4-08(h) of Regulation S-X",
+    "evidence": "UTBs of $2.3B with $556M accrued interest and penalties; statement that the company cannot estimate the range of possible adjustments; examinations for 2013\u20132023; 'Other' of 3.2% in 2023."
+   }
+  ],
+  "AGENT": [
+   {
+    "rank": 1,
+    "location": "Earnings press release (Form 8-K furnished February 4, 2025) \u2013 4Q'24 and FY'24 Financial Results tables",
+    "issue": "Transaction margin dollars presented as a GAAP measure",
+    "comment": "You present transaction margin dollars and transaction margin under the \"GAAP\" heading and highlight them ahead of operating income. These appear to be non-GAAP measures. Please revise to identify them as non-GAAP, reconcile them to the most directly comparable GAAP measure, which appears to be a fully-burdened GAAP gross profit, and explain why they are useful to investors. Alternatively, tell us why you believe they are not non-GAAP measures.",
+    "basis": "Item 10(e)(1)(i) of Regulation S-K; Regulation G; Non-GAAP C&DI Questions 100.05 and 102.10",
+    "evidence": "The press release tables list \"Transaction margin dollars $14,658\" under both the \"GAAP\" and \"Non-GAAP\" headings. The measure is defined only in a footnote as net revenues less transaction expense and transaction and credit losses. It is not in the list of non-GAAP measures and has no reconciliation. The 10-K income statement has no gross profit subtotal."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A \u2013 Net Revenues \u2013 Transaction revenues",
+    "issue": "Quantify price, volume and mix drivers of revenue",
+    "comment": "You attribute transaction revenue growth to Braintree, core PayPal and Venmo and state that growth lagged TPV due to mix and lower pricing for large merchants. Please revise to quantify the extent to which changes in revenue are attributable to changes in volume, price (take rate) and mix, and to discuss TPV and revenue trends for your significant products, such as branded checkout, Braintree/unbranded processing and Venmo. Provide us your proposed disclosure.",
+    "basis": "Item 303(a) and 303(b)(2)(i)-(iii) of Regulation S-K; SEC Release No. 33-8350",
+    "evidence": "MD&A says revenue rose by about $1.3 billion, $0.5 billion and $0.2 billion from Braintree, core PayPal and Venmo, \"which resulted from growth in TPV and the number of payment transactions.\" It says growth was lower than TPV \"due primarily to changes in mix... large merchants, which have lower pricing,\" with no amounts. TPV is not given by product."
+   },
+   {
+    "rank": 3,
+    "location": "Note 2 \u2013 Revenue \u2013 Disaggregation of Revenue",
+    "issue": "Disaggregated revenue categories too broad",
+    "comment": "You disaggregate revenue only by U.S. and other countries and by two categories, with transaction revenues being 91% of the total. We note you discuss branded checkout, Braintree (PSP/unbranded), Venmo, P2P and other products separately in MD&A, earnings releases and investor presentations. Please tell us how you considered ASC 606-10-50-5 and 55-89 through 55-91 in determining your disaggregation, and ASC 280-10-50-40 regarding revenues from each group of similar products and services.",
+    "basis": "ASC 606-10-50-5, 606-10-55-89 through 55-91; ASC 280-10-50-40",
+    "evidence": "The Note 2 table shows only U.S. and other countries, and transaction revenues ($28,842 million) and other value added services ($2,955 million). MD&A quantifies revenue changes for Braintree, core PayPal and Venmo, and says Braintree has a higher expense rate and lower pricing. The press release CEO quote highlights branded checkout, peer-to-peer and Venmo."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A \u2013 Net Revenues \u2013 Known trends (Braintree)",
+    "issue": "Known trend from Braintree merchant renegotiations",
+    "comment": "You disclose that, as a result of ongoing negotiations with merchants and a stronger focus on profitable growth, you expect lower volume and transaction revenue growth from Braintree in 2025. Please expand your disclosure to quantify, to the extent practicable, the reasonably likely impact of this trend on TPV, net revenues, transaction expense and operating income, and to describe the nature of the renegotiations and the volume affected.",
+    "basis": "Item 303(a) and 303(b)(2)(ii) of Regulation S-K (known trends and uncertainties)",
+    "evidence": "MD&A states: \"As a result of ongoing negotiations with merchants, including our stronger focus on profitable growth, we expect lower volume and transaction revenue growth from our Braintree offerings in 2025.\" Braintree contributed about $1.3 billion of the $2.0 billion increase in transaction revenues in 2024."
+   },
+   {
+    "rank": 5,
+    "location": "MD&A \u2013 Operating Expenses \u2013 Transaction expense and other expense lines",
+    "issue": "Unquantified and offsetting expense factors",
+    "comment": "Where you cite multiple factors for changes in expense line items, please quantify each material factor, including offsetting ones. For example, quantify the effects of Braintree volume, regional mix, product mix and third-party pricing incentives on transaction expense and its rate, and the factors affecting technology and development and general and administrative expenses. Also tell us the nature of the third-party pricing incentives, how you account for them and whether they are expected to continue.",
+    "basis": "Item 303(b) of Regulation S-K; SEC Release No. 33-8350",
+    "evidence": "Transaction expense rose $1.3 billion \"due to Braintree.\" The rate decrease is attributed to \"favorable changes in regional mix, product mix, and certain third-party pricing incentives\" with no amounts. Technology and development and general and administrative changes are explained by several unquantified factors, including \"a contingency reserve.\""
+   },
+   {
+    "rank": 6,
+    "location": "Earnings press release \u2013 Reconciliation of Operating Cash Flow to Free Cash Flow and Adjusted Free Cash Flow",
+    "issue": "Adjusted free cash flow adjustment",
+    "comment": "You present adjusted free cash flow, which excludes the net timing impact between originating European BNPL receivables as held for sale and their subsequent sale. Please explain how this adjustment is calculated and why the measure is useful to investors given the ongoing forward-flow arrangement. Tell us how you considered Item 10(e)(1)(ii)(A) of Regulation S-K, and whether the adjustment presents a liquidity measure that excludes charges requiring cash settlement.",
+    "basis": "Item 10(e)(1)(i)(C) and 10(e)(1)(ii)(A) of Regulation S-K; Non-GAAP C&DI Questions 102.07 and 100.03",
+    "evidence": "The press release shows FY'24 free cash flow of $6,767 million and adjusted free cash flow of $6,634 million, and 4Q'23 figures of $2,469 million versus $774 million. The adjustment is described only as \"net timing impact.\" The forward-flow agreement was extended to December 2026, and $20.8 billion of loans were sold in 2024."
+   },
+   {
+    "rank": 7,
+    "location": "Note 18 \u2013 Segment Information",
+    "issue": "Single segment and ASU 2023-07 disclosures",
+    "comment": "You state your CODM evaluates performance based on consolidated net income and that you have one reportable segment. Please tell us how you identified your operating segments under ASC 280-10-50-1, including what financial information the CODM regularly receives for products or businesses such as branded checkout, Braintree, Venmo and credit. Also explain how the CODM uses net income to allocate resources, and how you determined the significant segment expenses regularly provided to the CODM under ASC 280-10-50-26A.",
+    "basis": "ASC 280-10-50-1, 50-26A, 50-29(f) (as amended by ASU 2023-07)",
+    "evidence": "Note 18 says the CODM \"manages the business and evaluates operating performance based on consolidated net income\" and uses it \"to monitor budget versus actual results.\" The significant expenses shown simply repeat the income statement captions. MD&A and the press release discuss results by product."
+   },
+   {
+    "rank": 8,
+    "location": "MD&A \u2013 Key Metrics",
+    "issue": "Key metrics: active accounts and adjustments",
+    "comment": "You state active accounts \"may not have a direct relationship to our operating results\" and that you remove illegitimate activity from key metrics without updating prior periods unless material. Please tell us the amount of any such adjustments in the periods presented. Also tell us whether management uses other metrics, such as monthly active accounts, branded checkout TPV or transaction margin dollars, to manage the business, and how you considered disclosing them.",
+    "basis": "SEC Release No. 33-10751 (Guidance on MD&A \u2013 Key Performance Indicators and Metrics); Item 303(a) of Regulation S-K",
+    "evidence": "The Key Metrics section says methodologies \"require significant judgment\" and that prior-period metrics are generally not updated for adjustments. 4Q'24 payment transactions fell 3% while TPV rose 7%. The press release leads with transaction margin dollars, which is not discussed in the 10-K MD&A."
+   },
+   {
+    "rank": 9,
+    "location": "MD&A \u2013 Revenues from other value added services; Note 2 \u2013 Revenue",
+    "issue": "Interest on customer balances and partner revenue share",
+    "comment": "Please separately quantify, for each period presented, interest earned on assets underlying customer balances, interest and fees on loans receivable, and revenue share earned from your partner institution. Discuss the reasonably likely effect of changes in interest rates on these revenues. Also tell us how you account for the minimum return threshold provisions, including any potential payment to the partner institution, when estimating variable consideration.",
+    "basis": "Item 303(b)(2)(ii) of Regulation S-K; ASC 606-10-32-5 through 32-13; ASC 606-10-50-5",
+    "evidence": "Other value added services rose only 1%, reflecting about a $380 million increase in interest on customer balances offset by a roughly $160 million decline in partner revenue. $2.1 billion of net revenues is outside the scope of ASC 606. MD&A describes the minimum return threshold and a possible payment to the partner institution."
+   },
+   {
+    "rank": 10,
+    "location": "MD&A \u2013 Restructuring and other; Note 17 \u2013 Restructuring and Other",
+    "issue": "Loan sale losses in restructuring caption; cost savings",
+    "comment": "Please tell us why losses on sales of, and fair value adjustments to, loans held for sale under your ongoing forward-flow arrangement are classified in \"restructuring and other\" rather than with credit-related results, given the arrangement extends through 2026. Also clarify how much of the estimated $575 million annualized savings from the 2024 workforce reduction was realized and how much was reinvested.",
+    "basis": "Item 303(b) of Regulation S-K; SAB Topic 5.P; ASC 420-10-50",
+    "evidence": "$129 million (2024) and $74 million (2023) of losses on held-for-sale loans were recorded in restructuring and other. MD&A states estimated annualized savings of about $575 million and that \"We reinvested a portion of the reduction,\" without quantifying it."
+   }
+  ]
+ },
+ "judged": {
+  "LLM": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": []
+    }
+   ]
+  },
+  "AGENT": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 3,
+       "level": 2
+      },
+      {
+       "rank": 7,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": []
+    }
+   ]
+  }
+ },
+ "library": {
+  "tenk_parts": 19,
+  "precedent_letters": 492
+ },
+ "agent_tool_calls": 21
+}
