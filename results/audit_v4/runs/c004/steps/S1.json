@@ -1,0 +1,295 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 1.1454851,
+   "duration_ms": 155571,
+   "num_turns": 44,
+   "n_tool_calls": 43,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc; ls -la . external | head -50; wc -l FY*.txt; cat external/proxy_index.csv | head -20; head -c 3000 index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc; grep -n \"^## \" index.md; awk '/## FY2010.txt/,/## external|## 10Q|## Q/' index.md | head -120; cat external/letters.csv external/nt.csv; ls external/*/ | head -80; grep -E \"^2011|^2010\" external/proxy_index.csv | cut -c1-150",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n \"^## \" index.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cat external/letters.csv external/nt.csv; ls external/letters external/proxy external/8k | head -100; grep -E \"^2010\" external/proxy_index.csv | cut -c1-150",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 263,348p index.md; sed -n 1,60p external/letters/2009-03-30_UPLOAD_0000000000-09-016141.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 330,420p FY2010.txt | cut -c1-1800",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 601,700p FY2010.txt | cut -c1-2500",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 3165,3265p FY2010.txt | cut -c1-2500",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 696,830p FY2010.txt | cut -c1-2200",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 830,1000p FY2010.txt | cut -c1-1800",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1533,1600p FY2010.txt | cut -c1-2500; sed -n 1000,1100p FY2010.txt | cut -c1-1500",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 420,600p FY2010.txt | cut -c1-900",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 440,600p FY2010.txt | cut -c1-700 | grep -v \"^$\" | head -120",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/FY2010.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 1166,1200p FY2010.txt | cut -c1-1500; sed -n 2499,2512p FY2010.txt | cut -c1-800; sed -n 2825,2830p FY2010.txt | cut -c1-1500; sed -n 2852,2900p FY2010.txt | cut -c1-600; sed -n 2962,2990p FY2010.txt | cut -c1-1500",
+     ""
+    ],
+    [
+     "Grep",
+     "restate|10-K/A|as amended, filed|amended Form 10-K|Amendment No",
+     "/tmp/audit_v4_jail_52j10puc"
+    ],
+    [
+     "Bash",
+     "cut -c1-3000 external/8k/2010-02-01_0000099771-10-000004.txt | head -60; grep -n \"Item 9A\\|Item 3\\. Legal\\|REPORT OF INDEPENDENT\" FY2009.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 201,262p index.md | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -I - <<'E'\nimport re\nt=open('external/8k/2010-02-01_0000099771-10-000004.txt').read()\nt=re.sub(r'\\s+',' ',t)\ni=t.find('Other Events')\nprint(t[i:i+6000])\nE",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 4028,4265p FY2009.txt | tr '\\n' ' ' | cut -c1-9000",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -I - <<'E'\nimport re\nfor f in ['external/8k/2010-02-01_0000099771-10-000004.txt','external/8k/2010-02-01_0000099771-10-000003.txt']:\n    t=re.sub(r'\\s+',' ',open(f).read())\n    i=t.find('Beginning in late 2007')\n    print(f,len(t),i)\n    print(t[max(i,0):max(i,0)+5000] if i>=0 else t[1200:35",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"material weakness\\|10-K/A\\|amend\" external/10q/2010-0*.txt | cut -c1-400 | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -I - <<'E'\nimport re\nt=re.sub(r'\\s+',' ',open('external/8k/2010-03-09_0000099771-10-000007.txt').read())\ni=t.find('Item 2.02')\nprint(t[i:i+3500])\nE\ngrep -n -i \"adjustment\\|prepaid\\|material weakness\" FY2009.txt | sed -n 1,40p | cut -c1-250",
+     ""
+    ],
+    [
+     "Bash",
+     "for f in FY2006 FY2007 FY2008 FY2009; do echo \"=== $f\"; grep -n -i \"Moss Adams\\|Neff\\|/s/ \\|material weakness\\|not effective\\|significant deficienc\" $f.txt | cut -c1-200 | head -25; done",
+     ""
+    ],
+    [
+     "Grep",
+     "Moss Adams|Neff|/s/ |material weakness|not effective|significant deficienc|adverse opinion|qualified",
+     "/tmp/audit_v4_jail_52j10puc"
+    ],
+    [
+     "Bash",
+     "sed -n 3205,3240p FY2006.txt | cut -c1-600; sed -n 3095,3135p FY2007.txt | cut -c1-500; sed -n 1915,1960p FY2008.txt | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "python3 -I - <<'E'\nimport re\nfor f in ['FY2006','FY2007','FY2008','FY2009']:\n    L=open(f+'.txt').read().split('\\n')\n    for i,l in enumerate(L):\n        if re.search(r'Item 9\\. *Changes|Item 3\\. *Legal',l) and i>200:\n            print(f,i+1,' '.join(L[i:i+14])[:900]);print()\nE",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc/external/letters && python3 -I - <<'E'\nimport re\nfor f in ['2006-04-26_UPLOAD_0000000000-06-019643.txt','2006-05-26_UPLOAD_0000000000-06-024902.txt']:\n    t=open(f).read()\n    i=t.find('Form 10-K')\n    t=re.sub(r'[ \\t]+',' ',t)\n    j=t.find('1.')\n    print(f); print(t[",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc/external/proxy && grep -n -i \"related party\\|related-party\\|Transactions with\\|audit fees\\|Audit-related\\|Tax fees\\|chairman\\|bonus\\|target\\|incentive plan\\|independent\" 2010-04-19.txt | cut -c1-200 | head -100",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/proxy/2010-04-19.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/proxy/2010-04-19.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/proxy/2010-04-19.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/proxy/2010-04-19.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_52j10puc/external/proxy/2010-04-19.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc/external && python3 -I - <<'E'\nimport re\nfor f in ['8k/2006-12-22_0001104659-06-083698.txt','8k/2007-01-22_0001104659-07-003716.txt','8k/2007-12-20_0000099771-07-000013.txt','8k/2006-03-03_0001104659-06-014035.txt','8k/2006-01-10_0001104659-06-001437.txt','8k/2009-03-2",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc/external/proxy && sed -n 2146,2300p 2010-04-19.txt | tr '\\n' ' ' | tr -s ' ' | cut -c1-3500; echo; grep -n -i \"beneficial\\|ESOP.*%\\|% of\" 2010-04-19.txt | sed -n 1,40p | cut -c1-160",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 580,700p 2010-04-19.txt | tr '\\n' ' ' | tr -s ' ' | cut -c1-3500; echo; sed -n 1805,1832p 2010-04-19.txt | tr '\\n' ' ' | tr -s ' '; echo; sed -n 3300,3330p 2010-04-19.txt | tr '\\n' ' ' | tr -s ' '",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_52j10puc && grep -i \"sell\\|S,\" external/form4.csv | head -12 | cut -c1-250; head -3 external/form4.csv | cut -c1-300; sed -n 2556,2660p FY2010.txt | cut -c1-900",
+     ""
+    ],
+    [
+     "Bash",
+     "grep -n -i \"troubled debt\\|impaired loans\\b.*total\\|Total impaired\\|classified loans\\|nonaccrual\\b.*total\\|Total non-performing\\|Total non-accrual\\|Loans past due 90\" FY2010.txt | cut -c1-230 | head -30; grep -n -i \"third quarter\\|net loss\\|provision for loan losses\" external/10q/2010-11-09_2010-09-",
+     ""
+    ],
+    [
+     "Bash",
+     "sed -n 2314,2352p FY2010.txt | cut -c1-700; sed -n 5815,5822p external/10q/2010-11-09_2010-09-30.txt; sed -n 1268,1280p FY2010.txt | cut -c1-300",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4539,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "Trinity Capital Corporation (Los Alamos, NM) is a financial holding company. It owns Los Alamos National Bank (national bank, OCC-regulated, 6 offices in Los Alamos, White Rock, Santa Fe and Albuquerque, ~310-322 FTE, $1.6bn assets at 12/31/2010) and Title Guaranty & Insurance Company (title insurer in Los Alamos and Santa Fe counties). It is a community bank competing with large regional banks, local banks, thrifts, credit unions, mortgage bankers, finance companies and internet-based institutions. The 10-K says competition is on interest rates, fees, loan types and speed of service. Its legal lending limit is small ($27.6m at 2010; $20.2m at 2008), so it uses participations. Title Guaranty handled ~71% of Los Alamos County mortgages in 2010 (78% in 2009) and ~14% in Santa Fe County, where it has nine competitors. The Bank had the largest deposit share in Santa Fe County for 2007-2010. The market is geographically concentrated and depends on Los Alamos National Laboratory (~11,782 employees; ~$2.2bn of federal funding). Conditions changed sharply after 2007. Loan weakness began 'in late 2007' as real estate slowed and collateral values fell. Non-performing loans rose from 0.77% of loans (2006) to 5.24% (2009) and 4.19% (2010). Provision for loan losses went from $4.2m (2007) to $8.2m (2008), $26.0m (2009) and $20.3m (2010). Net income fell from $13.3m (2007) to $1.7m (2010), and ROA fell from 0.96% to 0.11%. The regulatory environment tightened: OCC written agreement (Jan 2010), TARP CPP, Dodd-Frank (July 2010) and Basel III.",
+  "revenue_sources": "Revenue is mainly net interest income. FY2010 interest income was $72.5m (2009 $77.8m; 2008 $83.2m; 2007 $97.0m; 2006 $85.0m) and net interest income $54.7m. The mix is loans, a growing securities book (~$183m at 2010, mostly residential MBS/CMOs and agencies) and low-yield cash. The loan book is $1.19bn gross at 12/31/2010: commercial real estate 35.7%, residential real estate 33.6%, construction 13.8%, commercial 12.6%, consumer 4.3%. Real estate is 83.1% of loans. Other income was $16.1m in 2010 ($20.5m in 2009; $11.5m in 2008): gain on sale of loans $5.5m (2009 $7.8m; 2008 $2.0m), mortgage servicing fees $2.6m, loan and other fees $3.0m, trust fees $1.7m, service charges $1.6m, title premiums $1.1m, gain on sale of securities $0.1m (2009 $2.5m). The bank services ~$1.0bn of loans sold to Fannie Mae and sold $225.7m of mortgages in 2010. Pre-tax income was only $1.9m in 2010, so the provision and other expenses (OREO losses $3.9m, collection costs $1.8m, FDIC $3.3m) matter more than revenue.",
+  "revenue_recognition": "Interest is accrued on daily principal balances by the interest method. Accrual stops at 90 days past due or when collection is doubtful, and cash collected on non-accrual loans is applied to principal. Foregone interest was $4.4m in 2010 and $3.4m in 2009. Loan origination fees and direct costs are deferred and amortised over the estimated loan life, and commitment and standby fees are recognised over the commitment period. Gains on sale of loans are recognised at settlement as proceeds plus the value of the mortgage servicing right (MSR) less carrying value; held-for-sale loans are carried at lower of cost or market and are generally sold within 30-60 days. Servicing fees, trust fees, deposit charges and title premiums are fee-based, recognised as earned. There are no long-term customer contracts. Noted points: (a) gain on sale and MSR capitalisation depend on refinance volume and on MSR valuation (assumptions: PSA 233%, discount rate 10.75%); (b) the 2009 gain jump ($7.8m) and securities gains ($2.5m) supported 2009 earnings; (c) a 'Q3 2010' provision decline was attributed in the 10-Q to 'a large recovery'.",
+  "customers_and_suppliers": "Customers are retail and small/medium business borrowers and depositors in Northern and Central New Mexico. They are concentrated geographically: Los Alamos County deposits $767m, Santa Fe $536m and Albuquerque $55m at 2010. The economy depends on Los Alamos National Laboratory and on state and federal government. No single customer is disclosed as material. Mortgage sales go mainly to Fannie Mae. Key suppliers and counterparties are the FHLB Dallas (borrowings $33.5m; blanket lien on $494m of loans), the FDIC (prepaid assessment $8.1m paid 12/31/2009), the U.S. Treasury (CPP preferred), and title underwriters (Chicago Title, Fidelity National, First American, Lawyers Title, Commonwealth). Director Deborah Johnson's firm, Rick Johnson & Company (advertising), was paid ~$494,129 in 2009, over 5% of its revenue, and she was classified as non-independent.",
+  "financing_and_covenants": "Deposits are $1.36bn at 2010 ($1.47bn at 2009), and the loan/deposit ratio is 87.6%. The company has $33.5m of FHLB advances (maturing 2011-2021; $20m new 3.05% advance due 2015), $37.1m of junior subordinated debentures owed to four unconsolidated trusts (Trusts I, III, IV, V; rates 10.875% fixed, 3% variable, 6.88%, 6.83%) and a $2.2m capital lease on Santa Fe land (12.12% effective). It also has ESOP-related borrowings, and 'stock owned by ESOP participants' of $6.1m (2009: $12.5m). On March 27, 2009 it issued $35.5m of CPP Series A preferred and 1,777 Series B preferred (5% dividend, 9% after 5 years) to Treasury. CPP limits common dividends to $0.40 per semi-annual period until 3/27/2012, with no buybacks or trust preferred redemption without consent. Regulatory capital at 12/31/2010: consolidated Tier 1/RWA 13.23%, total 14.50%, leverage 9.82%; Bank Tier 1 12.99%, total 14.26%, leverage 9.64%. Under the OCC Agreement of 1/26/2010 the Bank cannot be treated as 'well-capitalized', has a capital plan (total capital ≥12%, Tier 1 leverage ≥9%), needs prior approval for dividends, brokered deposits, new directors and senior officers, and faces severance limits. The Federal Reserve notified Trinity it will restrict dividends. In August 2010 the company began deferring interest on the trust preferred ($1.4m accrued) and dividends on the CPP preferred. The common dividend was cut from $0.40 to $0.27 (Jan 2010 payment), none for H1 2010, and a stock dividend for H2 2010 was also declined (8-K 2011-01-10). On 3/10/2011 it elected to pay the deferred trust preferred interest. Trust preferred remains in Tier 1 under grandfathering, and no new trust preferred can be issued. There are no financial covenants beyond the regulatory and CPP terms.",
+  "investments_acquisitions_unconsolidated": "(1) Four statutory trusts (Trust I 2000, III 2004, IV 2005, V 2006; Trust II redeemed Dec 2006) issued $36m of trust preferred; they are variable interest entities and are NOT consolidated, so $37.1m of debentures sit on the balance sheet. (2) Cottonwood Technology Group, LLC: bank bought 26% in Aug 2008, now 24%, $150k invested. It manages start-up and venture funds, and the Bank also invests in a Cottonwood venture fund. (3) Southwest Medical Technologies, LLC: 20% member from Sept 2010, $250k commitment, $36k funded. (4) Finance New Mexico Investment Fund IV, LLC (bank 100%) holds 99.99% of FNM CDE IV, a New Markets Tax Credit vehicle (created 2009; $5.2m loan, $1.9m tax credit); it is consolidated. (5) TCC Advisors Corp. (created Feb 2006) was activated in April 2010 to run the foreclosed Santa Fe Equestrian Park ($572k invested). (6) TCC Funds (dormant mutual fund trust). (7) Acquisition of the assets of Allocca & Brunett (investment advisory, Santa Fe) in October 2008, which adds trust fees; the assets were merged into the Bank by 2010. (8) Title Guaranty (bought 2000). (9) A new Santa Fe branch (Cerrillos Road, October 2009) is on a ground lease with a purchase option, and the Company also holds a note and mortgage on the same land. Other real estate owned (OREO) rose to $21.9m (50 properties) at 2010 from $16.8m in 2009 and $2.4m in 2008, and was recorded at Level 3 fair values. Securities of $183m include $98.7m of CMOs (AAA to Baa3, no OTTI) and $8.2m of FHLB/FRB stock.",
+  "judgemental_policies_and_estimates": [
+   "Allowance for loan losses ($28.7m, 2.41% of loans). Three methods are used: specific identification, migration analysis, and qualitative adjustments. The provision was $20.3m in 2010 and $26.0m in 2009, and the allowance is only 57% of non-performing loans.",
+   "Impaired loan measurement ($62.0m impaired at 2010, only $478k of allowance against them, partial charge-offs of $7.6m). Substantially all are measured on collateral value from Level 3 appraisals, with 10-30% (up to a further 50%) discounts on appraisals more than one year old. Timing of charge-offs and of subsequent events is judgemental.",
+   "Non-accrual and troubled debt restructuring classification ($6.5m TDRs; an SEC comment in 2006 questioned a $5.8m restructured loan).",
+   "OREO valuation ($21.9m; initial fair value less selling costs, write-downs and losses on sale of $3.9m in 2010).",
+   "Mortgage servicing rights ($9.0m gross, $8.0m net, valuation allowance $1.07m). Prepayment speed and discount-rate assumptions, tranche impairment, and the allowance swing ($2.8m charge in 2008 and credits in 2009-10).",
+   "Gain on sale of loans, including allocation of cost to the servicing right.",
+   "Income taxes, including deferred tax asset valuation, tax credits and an effective rate of 13.4% in 2010.",
+   "Other-than-temporary impairment of securities, especially private-label CMOs, and of cost-method investments (FHLB, venture funds, New Markets Tax Credit).",
+   "Intangible impairment (Allocca & Brunett).",
+   "Subsequent events and cut-off. In 2009 two audit adjustments were needed: a $2.231m extra loan provision on new collateral information, and a $1.071m FDIC prepaid assessment amortisation error.",
+   "Non-consolidation of trusts and VIEs.",
+   "Regulators may require changes to the allowance on examination."
+  ],
+  "performance_measures_and_targets": "Management and analysts focus on net interest margin (3.66% FTE, a non-GAAP measure), efficiency ratio (68.65% in 2010 vs 58.32% in 2009), ROA/ROE (0.11% / 1.37%), EPS (-$0.07 in 2010 vs $0.24), book value per share ($13.58), non-performing loans and assets (4.19% / 4.62%), classified loans and allowance coverage, and capital ratios (Tier 1 13.23%, total 14.50%, leverage 9.82%), because of the OCC Agreement and the 12% / 9% internal capital plan. Dividend payout and the semi-annual dividend are also watched. Compensation (2010 proxy): pay is mostly base salary (93% of CEO Enloe's total 2009 pay of $401,393; Wells $282,736; CFO Bartholomew $161,466). Bonuses are fully discretionary, with 'no predetermined performance criteria', and none were paid for 2009; earlier bonuses were small (Dec 2006: Enloe $30,000, Wells $15,000, Bartholomew $7,000; Dec 2007: $45,000, $20,000, $7,000). The profit-sharing/ESOP pool is about 7% of pre-tax net income each year, split 60% cash and 40% ESOP, which links to reported profit. Stock options and SARs carry no explicit performance targets, none were granted in 2009, and options are far out of the money (weighted-average exercise price $27.55 vs share price $9.75). CPP rules bar cash bonuses for the top five earners, including Enloe, Wells and Bartholomew in 2010, and bar severance and golden parachutes. Enloe has an employment agreement (January 2007; base $348,233, a three-year term that auto-renews). CFO Bartholomew received an 8.5% raise in February 2010 for 'financial reporting and controls', set by Enloe. No bank covenants are tied to earnings.",
+  "changes_over_five_years": [
+   "2006: Neff+Ricci merged into Moss Adams, which became auditor (Jan 2006); the SEC reviewed the 2005 10-K (restructured $5.8m loan, MSR roll-forward, missing prior-auditor report) and closed on 2006-07-13; $500k Galaxy CSI litigation settlement expensed; Trust V issued ($10m, Sept 2006); Trust II redeemed; TCC Advisors and TCC Funds created.",
+   "2007: peak earnings (net income $13.3m, EPS $2.05, ROE 15.6%); employment agreements for CEO Enloe and President Wells (January 2007); Albuquerque branch charter expanded (December 2007).",
+   "2008: provision up to $8.2m, NPLs 2.71%; Allocca & Brunett purchase (Oct 2008); Cottonwood 26% stake (Aug 2008); late Q2 2008 10-Q (NT 10-Q); net income down 40% to $8.0m.",
+   "2009: $35.5m TARP CPP preferred (Mar 2009); provision $26.0m, NPLs 5.24%, OREO jumps to $16.8m; net income $3.2m; Q4 results cut from $2.07m to $0.43m after $2.231m extra provision and $1.071m FDIC correction; material weakness in internal control; third Santa Fe branch (Oct 2009); loan-sale gains $7.8m and securities gains $2.5m; late Q2 10-Q.",
+   "2010: OCC written agreement (Jan 26, 2010); 10-K for 2009 later amended (referenced as filed Aug 9, 2010); net income $1.7m and loss to common of $(444)k; Q2 2010 loss of $4.6m; TARP and trust preferred payments deferred from August 2010; dividend suspended (June 2010) and stock price down from $20 to ~$9.75; assets shrank 6.6% to $1.57bn; $20m FHLB advance added; internal control reported effective; late Q2 10-Q again (OCC exam).",
+   "Over the period: equity rose from $63.2m to $117.3m (CPP), assets from $1.36bn to $1.57bn, the allowance from $12.2m to $28.7m, and the stock-owned-by-ESOP line fell from $17.4m to $6.1m."
+  ],
+  "auditor_by_year": {
+   "FY2006": "Moss Adams LLP (Albuquerque), unqualified opinion on 2006 and 2005 statements and on ICFR; 2004 statements audited by Neff+Ricci (report included)",
+   "FY2007": "Moss Adams LLP, unqualified opinion on the financial statements and ICFR",
+   "FY2008": "Moss Adams LLP, unqualified opinion on the financial statements and ICFR (dated March 16, 2009; SEC asked in March 2009 for a properly conformed signature on the report)",
+   "FY2009": "Moss Adams LLP, unqualified opinion on the financial statements (report dated March 16, 2010) but ADVERSE opinion on ICFR (material weakness)",
+   "FY2010": "Moss Adams LLP, unqualified opinion on the financial statements and unqualified (effective) ICFR opinion, dated March 10, 2011"
+  },
+  "auditor_changes_or_disagreements": "January 2006 (8-K item 4.01, filed 2006-01-10): Neff+Ricci LLP resigned on January 4, 2006 because it combined its practice with Moss Adams LLP, and Moss Adams was engaged. No adverse or qualified opinions, no disagreements and no reportable events. Item 9 says 'None' in every year FY2006-FY2010. The proxy audit fees for Moss Adams were $213,600 audit, $45,000 audit-related, $19,800 tax and $278,400 total in 2009, vs $208,391 in 2008 (audit $169,391). All services were pre-approved and there were no other fees. Moss Adams was proposed again for 2010.",
+  "internal_control_findings": "FY2006, FY2007, FY2008: management and the auditor reported ICFR effective, and no material weakness was disclosed. FY2009: management and Moss Adams reported ICFR NOT effective. The material weakness was that management 'did not record all expenses in the proper year and did not properly identify subsequent events which impacted the impairment of loans', producing two material audit adjustments (a $2.231m extra loan charge-off and provision from February 2010 information, and a $1.071m FDIC prepaid assessment accrual error). Management called these 'isolated events' and said it was reviewing controls for subsequent events and prepaid assessments. FY2010: management and the auditor concluded ICFR was effective at 12/31/2010 and disclosure controls effective, with no changes in the fourth quarter. The FY2010 report gives no description of remediation. This is a one-year remediation of a weakness in exactly the allowance and impairment area, with no other detail. SEC letter of 2009-03-30 on the FY2008 10-K asked only for a conformed signature on the auditor report; the response was 2009-04-09 and the SEC closed on 2009-04-23.",
+  "management_turnover": "Very stable management. William C. Enloe has been President and CEO of Trinity since 1979 (and Bank CEO/Chairman since 1994, and chairman and CEO of Title Guaranty and TCC Advisors). Steve W. Wells is President of LANB and Secretary. Daniel R. Bartholomew is CFO throughout FY2006-FY2010 and signed the SEC responses in 2009. No CEO or CFO change is disclosed. Directors: founding director George A. Cowan (Chairman 1977-2000, 11.3% holder) decided not to stand for re-election in 2006 (8-K 2006-03-03). In 2009-10 Lewis Muir (audit committee member) was age-limited out in 2010. Robert Worcester has been board Chairman since 2008. Jeffrey Howell is audit chair and financial expert. A 2010 audit committee change is therefore expected but no director resignation is reported. Under the OCC Agreement, new directors and senior officers need prior OCC approval. No change of general counsel is reported (communications go to 'General Counsel'). No outside auditor change except the 2006 merger of Neff+Ricci into Moss Adams.",
+  "management_domination": "Yes, moderately. Enloe has run Trinity for over 30 years and holds the CEO role at the holding company, the Bank and Title Guaranty. He directly sets the salary and bonus of Wells and Bartholomew, and the Committee's role for them is only advisory. CEO and Board Chair roles are separate (Worcester is Chair), the key committees (audit, compensation, compliance, nominating) are all independent, and the audit chair is a designated financial expert. But the board is small (about 11) with long-tenured local directors. Deborah Johnson is not independent (RJC paid $494,129 in 2009). Enloe (3.53%), Wells (1.81%) and other directors hold a large part of the stock. The ESOP owns 9.74% and Cowan 11.32%; Muir holds 4.44% and Kindsfather 1.94%. The CFO has a modest salary ($149k) and reports to the CEO. Insider purchases in 2010 were small. Executives hold options far out of the money and the profit-sharing pool is ~7% of pre-tax income. The pressure on earnings in 2010 is from the OCC agreement, lender-type covenants and the possible loss of financial holding company status.",
+  "legal_and_regulatory_proceedings": "Item 3 says only routine proceedings, in all years. Specific items: 2006 10-K - Galaxy CSI, LLC litigation (since 2004), settled in January 2007 for $500,000 payable February 16, 2007 and expensed in 2006. 2007 10-K - Visa class-action judgement exposure, immaterial. January 26, 2010 - formal written Agreement between the Bank and the OCC (excessive classified assets and concentrations of credit, from the 2009 exam on June 30, 2009 conditions), requiring a credit-risk reduction program, a capital program with higher-than-minimum ratios, prior approval for dividends, brokered-deposit ban, prior approval for new directors and senior officers, severance limits; it was filed with 8-K 2010-02-01. The company stated that by 12/31/2010 it had 'substantially addressed' it and by 3/10/2011 'fully addressed' it. Federal Reserve notice that it will restrict Trinity's dividends (2010). The SEC Corporation Finance reviews of the FY2005 10-K (April-July 2006) and FY2008 10-K (March-April 2009). CPP agreement with Treasury, March 27, 2009. No SEC enforcement or Wells notice is disclosed before 2011-03-10.",
+  "external_events": [
+   "2006-01-10 8-K item 4.01 (external/8k/2006-01-10_0001104659-06-001437.txt): Neff+Ricci resigns after merger into Moss Adams, no disagreements.",
+   "2006-03-03 8-K 5.02: founding director George Cowan will not stand for re-election.",
+   "2006-04-26 to 2006-07-13 SEC UPLOAD/CORRESP letters on the FY2005 10-K (external/letters/2006-04-26_UPLOAD..., 2006-05-26_UPLOAD...): comments on the $5.8m commercial loans restructured December 2005 (accounting policy, balances, allowance of $0.9m and $1.5m charge-off vs collateral over $8.0m), MSR roll-forward and valuation allowance method (FAS 140), and the missing Neff+Ricci reports (asked for an amended 10-K). Closed 2006-07-13 (closing letter).",
+   "2006-12-22 and 2007-12-20 8-K 5.02: year-end bonuses to Enloe ($30,000; $45,000), Wells ($15,000; $20,000) and Bartholomew ($7,000; $7,000); 2007-01-22 8-K 5.02: employment agreements for Enloe (base $348,233, 3-year term) and Wells.",
+   "2006-2008 8-K 8.01 and 7.01: share repurchase plans ($4.0m Sept 2006; $1.0m Jan 2007; plans extended May and July 2007). Semi-annual dividends: $0.34 (Jun 2006), $0.35 (Dec 2006, Jun 2007), $0.40 (Dec 2007 through Dec 2008, and Jun 2009), then $0.27 (Dec 2009).",
+   "2008-08-12 NT 10-Q (external/nt/): Q2 2008 10-Q filed late, 'requires additional time to prepare and finalize its financial results' (filed 2008-08-15); no regulator reason given, in the quarter when problem loans rose.",
+   "2009-03-27 8-K 1.01/3.02/3.03/5.02/5.03: $35.5m CPP preferred and Series B warrant preferred issued to Treasury.",
+   "2009-03-30 SEC UPLOAD (FY2008 10-K): asks for conformed signature of Moss Adams on the report on ICFR and statements (Rule 302 of Regulation S-T); company responds 2009-04-09; closing letter 2009-04-23.",
+   "2009-08-11 NT 10-Q: Q2 2009 10-Q late (filed 2009-08-17) because OCC exam was under way.",
+   "2010-02-01 8-K 8.01 and 2.02 (external/8k/2010-02-01_0000099771-10-000003.txt and -000004): announces OCC written Agreement dated 2010-01-26 and 'late 2007' deterioration; preliminary Q4 2009 results (net income $2.07m).",
+   "2010-03-09 8-K 2.02 (external/8k/2010-03-09_0000099771-10-000007.txt): revised preliminary 2009 results after 'material subsequent events on a particular loan' (+$2.231m provision) and FDIC premium correction (+$1.071m expense); the 10-K for FY2009 followed on 2010-03-16 with an ICFR material weakness. A later 10-K/A (Aug 2010) is referenced in the FY2010 10-K and the Q2 2010 10-Q but is not in the data.",
+   "2010-04-19 DEF 14A (external/proxy/2010-04-19.txt): CEO/CFO pay, no 2009 bonuses, RJC related-party payments ($494,129), Moss Adams fees $278,400.",
+   "2010-06-24 8-K 8.01 (external/8k/2010-06-24_0000099771-10-000025.txt): board voted not to pay the semi-annual dividend for H1 2010; 2011-01-10 8-K 7.01: no stock dividend for H2 2010.",
+   "2010-08-10 NT 10-Q: Q2 2010 10-Q late (filed 2010-08-16) because of OCC exam; the third late quarterly report in three years (2008, 2009, 2010). Deferral of trust preferred interest and CPP dividends began in August 2010.",
+   "Form 4 trades (external/form4.csv): officer and director open-market buys are small (e.g. 2007Q4 8 buys, $54,657; 2010Q3 $6,540; 2010Q4 $14,086; 2011Q1 $4,250). Sales are by founder-director/10% holder George Cowan: 14,769 shares at $26 (Jan 2006), 6,000 at $25 (Aug 2006), 8,000 and 6,000 at $25 (2007), 20,000 at $25 (Jan 2008), 27,100 and 12,048 at $20.75 (June and October 2009). No officer sales in 2009-2010; the CEO exercised options in 2006 and the 2008Q1 sale was Cowan's."
+  ]
+ }
+}
