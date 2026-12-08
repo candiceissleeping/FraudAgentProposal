@@ -1,0 +1,101 @@
+{
+ "step": "S6_F2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.15150840000000002,
+   "duration_ms": 22185,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "effective tax rate|income tax related|50\\.7|Income taxes paid|valuation allowance",
+     "/tmp/audit_v4_jail_8hcxl4pa/FY2001.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_8hcxl4pa/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_8hcxl4pa/FY2001.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "income taxes",
+     "/tmp/audit_v4_jail_8hcxl4pa/FY2001.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59315,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F2",
+  "tests_done": [
+   "Read the 2001 MD&A tax discussion in FY2001.txt. The rate fell from 37% to 35% 'due to several initiatives taken in 2001 and 2000 to reduce the structural rate', and the 2002 guide is 32%.",
+   "Read the Note 6 rate reconciliation in FY2001.txt for 2001, 2000 and 1999. It shows named items: foreign rate differential, repatriation of foreign earnings, state tax, goodwill, R&D credit, foreign sales corporation benefit, and other.",
+   "Read the deferred tax asset table in FY2001.txt: $297.6m in 2001 against $367.6m in 2000, with no valuation allowances. I checked whether the decline comes from a release.",
+   "Compared current and deferred tax provisions with cash taxes paid in FY2001.txt (cash flow supplemental line 2491).",
+   "Read the Q4 2001 discontinued-operations reversal text in FY2001.txt, where the $60.0m is described as including 'income tax related claims' and 'other income tax issues'. The statement of income shows a $50.7m tax benefit inside it."
+  ],
+  "anomalies": [
+   {
+    "item": "The effective rate fell 2 points (37% to 35%) in a year when continuing income fell about 18%, and the rate fall drives the 'as adjusted' EPS gain (MD&A cites lower interest and the lower tax rate).",
+    "explained": "partly",
+    "why": "The reconciliation names specific drivers: foreign sales corporation benefit up from 0.6 to 1.7 points, a lower foreign rate differential, and a smaller goodwill drag. Those items are recurring and plausible. They are partly offset by a 4.6-point repatriation cost and a -1.4 'other', so the 2-point cut was not achieved by an unexplained plug. All of this is management's own disclosure, though, and the 'initiatives' are not described. There is no independent confirmation, such as an SEC letter or auditor statement."
+   },
+   {
+    "item": "The $50.7m tax benefit sits in the $60.0m after-tax release of discontinued-operations accruals, described only as 'income tax related claims' and 'other income tax issues'. There is no roll-forward of the reserve.",
+    "explained": "no",
+    "why": "The size and nature of the tax reserve released cannot be checked in the filings, and the only support is management's narrative. The text ties part of the release to two arbitration resolutions, but the tax share cannot be tied to a settlement, to tax audit closures or to a reserve balance. This is also a Q4 item that turned a decline in net income into growth."
+   },
+   {
+    "item": "Deferred tax assets fell $70m (from $367.6m to $297.6m), mainly because nondeductible accruals fell from $298.7m to $250.3m, while the 2001 restructuring accrual of $97.7m was added.",
+    "explained": "partly",
+    "why": "A fall in accruals is consistent with spending on old reserves and with the discontinued-operations release. The deferred provision was -$88.6m in 2001 against +$4.2m in 2000, and the table carries no valuation allowance, so there is no sign of a valuation allowance release. Some of the fall may come from the reclassification of the reversed reserves. There is no breakdown to separate these effects."
+   },
+   {
+    "item": "Cash taxes paid were $84.6m in 2001, down from $108.6m in 2000, against a total provision of $116.7m. The current provision was only $28.1m, against $159.6m in 2000.",
+    "explained": "partly",
+    "why": "Cash taxes below the total provision are normal when deferred tax is large and a restructuring charge is only partly paid. The current provision fell much more than cash paid. This may reflect carryforwards or timing, but no independent evidence confirms it."
+   },
+   {
+    "item": "The 2002 rate guidance of 32% depends on 'further initiatives' plus the end of goodwill amortisation.",
+    "explained": "partly",
+    "why": "The SFAS 142 effect is mechanical and is quantified (about $41m of amortisation, about 200 bp). The remainder rests on unspecified initiatives. It cannot be tested with filings dated on or before 2002-03-26."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "MD&A: rate 35% vs 37% 'due to several initiatives'; 2002 rate 32%; $60.0m reversal 'including income tax related claims'; Q4 2001."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Note 6: rate reconciliation (foreign sales corporation 1.7, repatriation 4.6, other -1.4); deferred tax assets $297.6m vs $367.6m, no valuation allowance; current provision (28.1), deferred (88.6), total (116.7)."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Cash flow supplemental: income taxes paid $84.6m (2001), $108.6m (2000), $42.1m (1999). This is a figure that must reconcile with the statements. Arthur Andersen's report dated 1/23/2002 is unqualified."
+   },
+   {
+    "file": "external/letters.csv",
+    "kind": "independent",
+    "detail": "Empty. No SEC comment letters on tax or on the reserve reversal."
+   }
+  ],
+  "innocent_explanation": "The two-point rate cut comes from ordinary structural tax planning visible in the reconciliation (a larger foreign sales corporation benefit and a lower foreign rate differential). The $50.7m tax benefit is a release of indemnity and tax reserves from the 1998 automotive sale after the Valeo and Continental arbitrations and tax issues were resolved. The release is the kind of reserve true-up that follows the settlement of long-open claims. The fall in deferred tax assets reflects the use of old accruals.",
+  "conclusion_note": "The hypothesis is neither confirmed nor refuted. The rate reconciliation is specific, with no valuation allowance release and no large 'other' item. The $50.7m tax benefit cannot be verified from independent evidence. Residual risk is moderate."
+ }
+}

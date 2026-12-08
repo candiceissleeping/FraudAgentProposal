@@ -1,0 +1,68 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.079918,
+   "duration_ms": 20077,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 29231,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue (growth and days sales outstanding)",
+    "expected": "Receivables should grow roughly in line with sales, rising sharply in FY2009-FY2011 with acquisitions (revenue about 2.8x from FY2008 to FY2012) and then only about 5-10% in FY2012 on sales growth of 8.8%. DSO should stay stable at roughly 50-58 days, with only small changes from year to year. The allowance should stay at about 1.5-2% of receivables.",
+    "reason": "Customers are mostly large OEMs and defense/medical primes with fixed terms, and product revenue is recognised at shipment. Without bill-and-hold, percentage-of-completion or extended terms, receivables should track billings. Acquired receivables (Val-U-Tech, SCB) add step increases in the acquisition years. A year-end DSO rising faster than sales would signal cut-off problems or premature shipment recognition."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "Operating cash flow should be lower than or about equal to net income in the growth years FY2009-FY2011, because working capital absorbs cash. From FY2012, with growth slowing and debt being repaid, it should approach or exceed net income. Non-cash items (depreciation and amortization of roughly $4-5M a year, stock compensation, deferred tax expense) should lift CFO above net income. In FY2008 net income was inflated by the $8.8M tax-benefit release, so CFO should be much lower than net income that year. Cumulative CFO should be broadly in line with cumulative net income plus D&A.",
+    "reason": "A manufacturer funding inventory and receivables growth consumes cash. The NOL-driven deferred tax assets make book tax expense mostly non-cash, so cash taxes are low. A persistent gap with net income well above CFO, beyond the FY2008 tax release, would suggest earnings that are not turning into cash."
+   },
+   {
+    "relationship": "Inventory vs. revenue and cost of sales",
+    "expected": "Inventory should grow in line with sales and with acquisitions. Inventory turns should stay around 5-7x and days inventory around 55-70. FY2012 inventory growth of 20% against sales growth of 8.8% is a mild divergence, which can be explained partly by the lower year-end backlog, a new large medical order and safety stock for component shortages. The excess/obsolete reserve should rise with inventory (about 6% of gross inventory), and work-in-process should be a meaningful part of the total.",
+    "reason": "A high-mix, low-volume turnkey EMS business has to hold components and work in progress ahead of builds. Inventory growing faster than sales, with a falling backlog, could be benign (a new program ramp-up) but could also mean obsolescence or overstated costs, since inventory costing is a way to move margin."
+   },
+   {
+    "relationship": "Gross margin trend",
+    "expected": "Gross margin should be low and mildly cyclical, typical of EMS at 10-20%. Expected path: about 12% in FY2008 rising to the mid-to-high teens by FY2010-FY2012 (16-19%), as scale, higher-margin wire/cable and precision work (SCB) and the mix shift take effect. Quarter-to-quarter swings of a few points are normal. A step up in FY2012, when military volumes and backlog fell, would be harder to explain.",
+    "reason": "The EMS industry is competitive and passes through materials, which limits pricing power. Acquisitions of niche, higher-margin businesses and overhead absorption on higher volume justify some expansion. Margins moving up sharply against falling backlog and military sales, or after the $1.5M reclassification out of cost of sales, would not be explained by industry conditions."
+   },
+   {
+    "relationship": "Operating margin and SG&A as a percentage of sales",
+    "expected": "Operating margin should be in the mid-single digits, rising from about 4-5% in FY2008 to roughly 7-9% by FY2011-FY2012. SG&A should stay about 9-11% of sales, with operating leverage as sales grow. Operating income should move in step with gross profit, without a large swing in SG&A.",
+    "reason": "Fixed overhead is spread over higher volume, and acquisitions add amortization of intangibles and integration costs. Margins well above peers like Benchmark and Plexus (about 3-5%) would call for a business-mix explanation. Classification between cost of sales and S&A can change gross margin without changing operating income, so operating margin is the more reliable test."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. receivables",
+    "expected": "The allowance should be a steady 1.5-2.5% of gross receivables (the FY2012 $406K is 1.7%). It should rise in dollars with acquisitions and receivables, with few write-offs, because the customers are creditworthy OEMs. Bad-debt expense should be small, a fraction of 1% of sales.",
+    "reason": "Large, concentrated, well-rated customers (GE, Sigma International, defense primes) with no collateral produce few credit losses. A sharply falling allowance ratio while receivables grew would suggest earnings support from reserve releases."
+   },
+   {
+    "relationship": "Deferred revenue / customer deposits",
+    "expected": "Deferred revenue and customer deposits should be negligible (a very small share of sales, such as $146K at 9/30/12) and not a significant source of cash flow. No material trend.",
+    "reason": "Revenue is recognised on shipment of turnkey builds with no multiple-element or long-term contract accounting. Customers rarely prepay, and material-management arrangements are under 5% of sales. A large deferred revenue balance or a sudden change would be unexpected."
+   },
+   {
+    "relationship": "Goodwill, intangibles and acquisition accounting vs. acquisitions and debt",
+    "expected": "Goodwill and intangibles should jump in FY2011 with the SCB acquisition (goodwill about $13-14M, customer relationships about $6M) and then stay flat or decline only by amortization, with no impairment. The expected FY2012 intangible amortization is about $0.4-0.5M. Debt should rise with each acquisition (from about $9M to a peak of about $35M in FY2011) and fall after FY2011 as cash flow is applied to repayment (to about $27.6M). Total assets should grow from about $34M to about $89M. Equity should rise with earnings and no dividends, without much share issuance.",
+    "reason": "The acquisitions were nearly all bank-funded, so asset growth is matched by debt and then by retained earnings. Contingent-consideration gains (about $1.1M in each of FY2011 and FY2012) and bargain-purchase gains are estimate-dependent and should be small relative to income. Interest expense should follow the debt (about 3-5% of average debt, with a peak in FY2011-FY2012 from the SCB loan)."
+   },
+   {
+    "relationship": "Income taxes and deferred tax assets",
+    "expected": "FY2008 should show a very large tax benefit (about $8.8M) from the allowance release. In FY2009-FY2012 the effective tax rate should be about 35-40% of pre-tax income, with mostly non-cash deferred tax expense as NOLs are used. Net deferred tax assets should decline gradually from about $15M+ toward about $6.8M by FY2012. Cash taxes should be small relative to the book charge.",
+    "reason": "The company had large federal NOLs and had returned to profitability, so the earlier allowance was reversed. Using the NOLs lowers deferred tax assets every profitable year, and net income should be compared with pre-tax income to avoid reading the FY2008 one-off as operating performance."
+   }
+  ]
+ }
+}

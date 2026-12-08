@@ -1,0 +1,268 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.9998283000000001,
+   "duration_ms": 149081,
+   "num_turns": 36,
+   "n_tool_calls": 35,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; ls -la . external external/*/ | head -100; wc -l *.txt; cat external/proxy_index.csv | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; cat external/letters.csv external/nt.csv external/form4_quarterly.csv; ls external/letters external/amend external/proxy 2>&1; grep -n \"\" index.md | grep -i \"FY2012\" | head -60; grep -n \"2012\" external/proxy_index.csv | head -50",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; sed -n 128,200p index.md; grep \"2011-12-22\" external/proxy_index.csv; cat external/letters/2010-02-08*; cat external/letters/2010-03-11*",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; cat 8k/2011-12-28_*.txt | head -150; ls 8k | grep -E \"2012|2011-12\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; cat 10q/2012-09-04*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; sed -n 1,200p 8k/2012-05-30*.txt | cut -c1-1500 | head -120; echo ======; sed -n 1,80p 8k/2011-12-30*.txt | cut -c1-1500",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; sed -n 500,620p proxy/2011-12-22.txt; sed -n 820,950p proxy/2011-12-22.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/external/proxy/2011-12-22.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/external/proxy/2011-12-22.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; grep -n -i -E \"Insero|related person\" proxy/2011-12-22.txt | cut -c1-400 | head; sed -n 1129,1150p proxy/2011-12-22.txt | cut -c1-1500; grep -c \"\" 8k/2012-05-30*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; grep -v \"^\\s*$\" 8k/2012-05-30*.txt | cut -c1-1800 | sed -n 20,140p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; grep -v \"^\\s*$\" 8k/2011-12-30*.txt | cut -c1-1500 | sed -n 18,45p; echo =====; grep -v \"^\\s*$\" 8k/2012-11-20*.txt | cut -c1-2500 | sed -n 20,60p; echo ====; grep -il \"target\\|threshold\" 8k/2012-05-30*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; grep -v \"^\\s*$\" 8k/2011-12-30*.txt | cut -c1-2500 | sed -n 45,80p; echo ====; grep -v \"^\\s*$\" 8k/2012-11-06*.txt | cut -c1-1500 | sed -n 25,70p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz/external; grep -v \"^\\s*$\" 8k/2011-12-30*.txt | cut -c1-3000 | sed -n 78,95p; grep -n -i \"restate\\|material weakness\\|error\" ../FY2012.txt | head -20; sed -n 465,500p ../FY2012.txt | cut -c1-300",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; for y in 2008 2009 2010 2011; do echo \"=== FY$y\"; grep -n -i -E \"Rotenberg|EFP|ITEM 9A|material weakness|ITEM 3\\.|LEGAL PROCEEDINGS|opinion on|going concern\" FY$y.txt | cut -c1-200 | head -30; done",
+     ""
+    ],
+    [
+     "Grep",
+     "Rotenberg|EFP|ITEM 9A|material weakness|LEGAL PROCEEDINGS|going concern|not effective",
+     "/tmp/audit_v4_jail_1lhxsfmz"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; sed -n 1591,1640p FY2009.txt; sed -n 1689,1730p FY2010.txt; sed -n 1703,1740p FY2011.txt | cut -c1-900; sed -n 755,780p FY2011.txt | cut -c1-900; sed -n 2025,2052p FY2010.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; grep -n -i -E \"rotenberg|auditor|accountants\" FY2008.txt FY2009.txt | cut -c1-220 | head -30; sed -n 1,60p external/8k/2009-10-28*.txt | cut -c1-1500 | grep -v \"^\\s*$\" | tail -25",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; head -1 external/form4.csv; grep -i \"sale\\|,S,\" external/form4.csv | head -30; grep -n -i \"Rotenberg\\|/s/\" FY2008.txt | head; grep -n -i \"Rotenberg\" FY2009.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; grep -v \"^\\s*$\" external/8k/2009-10-28*.txt | cut -c1-1200 | sed -n 22,50p",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; grep -n -i \"REPORT OF INDEPENDENT\" FY2008.txt FY2009.txt FY2010.txt | head; grep -n -i \"largest customer\\|% of net sales\\|10% or more\" FY2008.txt FY2009.txt FY2010.txt FY2011.txt | cut -c1-260 | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; sed -n 2150,2200p FY2008.txt | cut -c1-400; grep -n -i \"rotenberg\" FY2008.txt FY2009.txt | head; grep -n \"Net sales\" FY2008.txt | head -5; sed -n 1330,1420p FY2008.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; sed -n 560,640p FY2011.txt | cut -c1-1200; grep -n -i \"covenant\" FY2011.txt | cut -c1-300 | head -12",
+     ""
+    ],
+    [
+     "Grep",
+     "reclassif|reclassed|conform",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "Gross profit|Selling and administrative",
+     "/tmp/audit_v4_jail_1lhxsfmz/external/10q/2012-02-13_2011-12-30.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1lhxsfmz/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1lhxsfmz; sed -n 1,40p external/proxy_index.csv >/dev/null; grep -n \"Gross\\|Cost of sales\" FY2011.txt | head -8; grep -n -i \"sale-leaseback\\|goodwill\" FY2011.txt | head -5; sed -n 1085,1100p FY2012.txt >/dev/null",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "IEC Electronics (Newark NY, NYSE MKT: IEC) is a US electronic contract manufacturer (EMS) serving high-reliability, low-to-medium-volume, high-mix customers. Its three product groups are circuit cards and system-level assemblies, cable and wire-harness assemblies, and precision sheet metal. Its markets are military/aerospace, medical, industrial, and communications/other. The FY2012 10-K calls the EMS industry 'highly fragmented and characterized by intense competition'. It names Flextronics, Benchmark and Plexus as competitors, and also competes with customers' in-house capabilities. Since 2004 it has targeted customers 'unlikely to utilize offshore suppliers' because of proprietary products, government restrictions or volume. It holds ISO 9001, AS9100, ISO 13485, Nadcap and ITAR registrations, and is an NSA-approved COMSEC supplier. Conditions changed in three ways. (1) The business grew from a small turnaround company to about $145M of sales through acquisitions. (2) The sector mix shifted from military and aerospace toward medical and industrial: Military & Aerospace was 56% of sales in FY2011 and 43% in FY2012, Industrial went from 13% to 25%, and Medical was 22% in both years. (3) FY2012 military/aerospace sales fell $12.0M (13%) on 'delays in military funding'. Year-end backlog fell 22%, from $121.5M to $94.8M. In Q4 FY2012 an aerospace customer took a product back in-house.",
+  "revenue_sources": "Net sales were $144.96M in FY2012, $133.30M in FY2011, $96.67M in FY2010, $67.81M in FY2009 and $51.09M in FY2008. That is about 2.8x growth in four years, from 3 acquisitions plus organic growth.\n\nFY2012 sales by sector: Military & Aerospace 43%, Industrial 25%, Medical 22%, Communications & Other 10%.\n\nFY2012 sales growth was $11.7M (8.8%). SCB, a full year versus about 9.5 months in FY2011, contributed about $3.3M, and continuing operations grew $8.4M (7.4%). Industrial sales rose $19.3M, mostly from one existing customer that won a new contract previously held by a competitor, plus higher volume. Medical rose $2.5M, communications/other rose $1.9M, and military/aerospace fell $12.0M.\n\nProduct sales are mainly turnkey builds to customer specification. Repair and other services are a minor part. Material-management revenue is under 5% of sales.\n\nQuarterly FY2012 sales were $33.9M, $38.0M, $36.0M and $37.1M. Gross margin was uneven: 16.2%, 21.7%, 20.6% and 18.3%.\n\nFY2012 gross profit was $27.96M (19.3%), operating profit $12.19M, and net income $7.76M.",
+  "revenue_recognition": "Policy (ASC 605): product revenue is recognised when (i) goods are shipped or title and risk of ownership have passed, (ii) the price is fixed or determinable, and (iii) realisation is reasonably assured. Service revenue is recognised when the service is rendered. Material-management arrangements (design, bid, procurement, testing, storage) are recognised 'in proportion to the materials procured to date' against total materials covered. That is a judgemental input, but it was under 5% of sales in FY2012 and FY2011. Discounts, rebates, returns and allowances are recorded in the period of sale. Warranty is generally up to 12 months, with a reserve.\n\nContract terms: formal agreements with OEM customers 'may provide fixed pricing for one year' and allow rolling forecasts. Pricing is adjustable for customer-driven changes. Materials are often protected by contract terms calling for customer reimbursement if the contract is terminated. Customer deposits are small ($146K at 9/30/12). Backlog is purchase orders plus 'firm forecasted commitments', and some orders ship within the quarter without appearing in backlog.\n\nCut-off and shipment timing at quarter end is the main revenue-recognition risk. No bill-and-hold, percentage-of-completion or multiple-element policy is disclosed. Customers 'generally are not required to post collateral'.",
+  "customers_and_suppliers": "Customers. FY2012: GE 19% of sales (Industrial) and Sigma International 15% (Medical). FY2011: Sigma 16% and GE 10%; GE was 14% in FY2010. One customer was 10% of receivables at 9/30/12; two customers were 28% at 9/30/11. The five largest customers were 62% of sales in FY2008, 55% in FY2009, 45% in FY2010 and 46% in FY2011. The single largest customer was 26% (FY2007), 21% (FY2008), 15% (FY2009) and 14% (FY2010). The SEC staff asked in Feb 2010 why the largest customer was not named, and the company first resisted. Customers are also the end-users of military primes and NASA through SCB.\n\nSuppliers. The company 'depends on a limited number of key suppliers'. Arrow Electronics and Avnet supplied 33% of materials in FY2012. Components can be in short supply, and printed circuit boards are covered by preferred-supplier agreements. In August 2011 an operating unit signed a five-year minimum-purchase agreement, with an early-termination fee falling from $365K to zero. Management expects to meet the minimums.\n\nAt 9/30/12 receivables were $23.2M (about 58 days of sales, versus 53 days in 2011). Inventory was $19.3M net, up 20% against sales up 8.8%.",
+  "financing_and_covenants": "Lender: Manufacturers & Traders Trust (M&T). Credit agreements: 5/30/2008 original, then amended and restated 12/16/2009, 7/30/2010 and 12/17/2010 (the Third Amended). A 11/17/2011 letter extended the equipment line to 12/17/2013.\n\nBorrowings are secured by all assets and are mostly variable-rate at LIBOR + 2.25-3.75%, priced off the debt/EBITDARS ratio. Total debt was $27.6M at 9/30/12 (down from $35.1M), of which $26.9M is variable.\n\nOutstanding balances at 9/30/12:\n- Revolver: $6.6M, limit $20M, matures 12/17/13, borrowing base is 85% of receivables plus 35% of inventory.\n- SCB term loan: $13.0M (originally $20M, 60 months).\n- Albuquerque term loan: $2.25M.\n- Albuquerque mortgage: $3.27M.\n- Celmet term loan: $1.17M.\n- Equipment loans: $0.67M and $0.11M.\n- Seller notes (Wire and Cable): $0.46M, subordinated.\n\nThe June 2008 sale-leaseback of equipment to M&T is treated as an operating lease for GAAP but as debt for covenants. Rent is $389K per year to May 2013.\n\nMaturities: $6.5M in FY2013, $12.5M in FY2014 (includes the revolver), $5.0M in FY2015, $3.6M in FY2016.\n\nCovenants at 9/30/12 against 9/30/11:\n- Quarterly EBITDARS minimum $1.5M: actual $4.66M, against $4.91M.\n- Debt/EBITDARS maximum 3.25x: actual 1.51x, against 2.08x.\n- Fixed charge coverage minimum 1.25x: actual 1.82x, against 2.07x.\n\nThe company was in compliance at both dates. The bank waived the 50% excess-cash-flow prepayment for FY2011 and FY2012. Dividends are restricted by the covenants and none are paid.\n\nThe interest rate depends on EBITDARS, so earnings management has a direct financing benefit. Fixed charge coverage is the tightest covenant. Cash and the revolver were swept through M&T, with cash of $2.7M at year end versus nil in 2011. No equity offerings. The 2008 and 2009 acquisitions were also bank-financed, and about 99% of the cost of the three acquisitions in FY2010 and FY2011 was bank-funded. Liquidity is described as sufficient for the next 12 months.",
+  "investments_acquisitions_unconsolidated": "No unconsolidated entities, no material off-balance-sheet arrangements (other than the operating-lease sale-leaseback) and no related-person transactions disclosed.\n\nAcquisitions:\n- Val-U-Tech (5/30/2008, wire harness, Victor NY; now Wire and Cable). Purchase price about $10.4M, of which $6.9M was allocated to deferred tax assets and no goodwill. The SEC questioned this in Feb 2010. A March 2009 settlement with the sellers followed, and a seller-director (Michael Brudek) resigned. Seller notes of $3.8M.\n- General Technology Corp (12/16/2009, from Crane; Albuquerque). A bargain-purchase gain of $418K was recorded in FY2010 other income, with a further $170K refund gain in Q1 FY2011.\n- Celmet (7/30/2010, metal chassis, Rochester).\n- Southern California Braiding (SCB) (12/17/2010, Bell Gardens CA). Contract price $25.0M, $26.6M at closing: $26.0M cash from M&T borrowings plus 100,000 shares worth $609K. $3.1M of the price was held in escrow. $5.9M was allocated to customer relationships (15-year life), $100K to a non-compete, and $13.7M to goodwill. SCB was 32% of total assets in the FY2011 ICFR exclusion. Opening values were revised retrospectively, and FY2011 cash-flow comparatives were restated in FY2012 (Note 3).\n\nContingent consideration: shortfalls in SCB's 2011 sales and backlog gave IEC a $1.1M estimated receivable at 9/30/11 (recorded as other income) and a further $1.1M in FY2012, a total of $2.2M. It was settled in Q3 FY2012 in cash plus 68,625 IEC shares. This is about 9% of FY2012 pre-tax income and an estimate-dependent gain.\n\nThe DRTL subsidiary (counterfeit-parts testing) is small. Goodwill was $13.8M (mostly SCB) and intangibles $5.5M, together 22% of assets. No impairment has been recorded. The goodwill test uses a qualitative screen.\n\nThe Victor plant is to be moved into Newark in December 2012.",
+  "judgemental_policies_and_estimates": [
+   "Inventory valuation: lower of cost or market under FIFO, with an excess/obsolete reserve of $1.26M (up from $0.90M). Work-in-process is $8.2M. Cost accounting and cost absorption on turnkey builds, including WIP costing at quarter end, is a high-risk area for acquired units such as SCB. Inventory grew 20% in FY2012 against sales up 8.8%.",
+   "Revenue cut-off and the shipment/title-transfer point at period ends, and the proportion-of-materials method for material-management arrangements.",
+   "Business combinations: fair value of acquired assets and liabilities, including Level 3 customer-relationship intangibles (attrition rate, cost-of-sales %, discount rate), opening working capital, and retrospective adjustments in the 12 months after acquisition.",
+   "Contingent consideration and escrow settlement on SCB, recorded as other income ($1.1M in each of FY2011 and FY2012), based on estimated calendar-2011 sales and backlog.",
+   "Goodwill ($13.8M) and long-lived asset impairment, using a qualitative screen; the SCB customer intangible is amortised over 15 years.",
+   "Deferred taxes: net deferred tax assets of $6.8M, mostly from NOLs ($11.9M federal), which depends on forecasts of future profit. A valuation allowance of $455K remains. The large 2008 allowance release ($8.9M benefit) and the Val-U-Tech tax-asset allocation drew SEC comments. Uncertain tax positions.",
+   "Allowance for doubtful accounts ($406K, 1.7% of receivables), based on invoice age.",
+   "Warranty reserve (12 months), stock-based compensation (Black-Scholes; performance awards accrued only if probable), legal contingencies (none accrued).",
+   "Classification between cost of sales and S&A. FY2011 comparatives in the FY2012 10-K show cost of sales of $107.5M and gross margin of 19.3%. The FY2011 10-K reported $109.0M and 18.2%, a $1.5M reclassification disclosed only generically ('reclassifications generally involve transfers... without affecting income')."
+  ],
+  "performance_measures_and_targets": "Measures management emphasises: revenue growth, gross margin, operating profit, pre-tax income (NIBT), EBITDA and EBITDA growth, EBITDARS (non-GAAP, defined in the credit agreement), cash flow and debt repayment, backlog, and sector diversification. The company tells investors it views EBITDA as 'useful... given its large NOL carryforwards'. The reconciliation of EBITDA is posted on its website rather than shown in full.\n\nGuidance: the 10/29/2012 investor slides gave FY2012 forecasts. The 11/6/2012 8-K narrowed them, 'beginning November 2 through 5', to operating income of $12.0-12.4M and EBITDA of $17.2-17.6M (+16% to +20%). The 10-K, filed three weeks later, reported operating income of $12.19M, within the range. The company cut its forecast a week before the 10-K closed, while the year-end close was 'not yet complete'.\n\nCompensation targets (latest proxy, 12/22/2011, covering FY2011):\n- MIP cash bonus. Weights: revenue 40%, NIBT and incentive 35%, cash flow (repayment of funded debt) 25%.\n  - Revenue: threshold $105.0M, target $117.4M, maximum $127.0M.\n  - NIBT: threshold $7.49M, target $9.72M, maximum $11.75M.\n  - Debt repayment: threshold $8.0M, target $8.0M, maximum $9.5M.\n  - Payout runs from 10% of target at threshold to 200% at maximum.\n- Long-term incentive plan (restricted stock): NIBT threshold $7.4M, target $9.221M, maximum $9.5M; return on sales 6.75% / 7.5% / 8.25%.\n- FY2011 actuals: sales $133.3M, above the maximum; NIBT $9.82M, above the LTIP maximum and between target and maximum of the MIP; operating margin 7.8%. The CEO's FY2011 non-equity incentive was $530,577 on salary of $298K.\n- The FY2012 and FY2013 MIP and LTIP are described only in exhibits, and the FY2012 proxy (filed after the 10-K) is not in the files. FY2012 NIBT of $12.0M exceeded the FY2011 maximum levels. The CFO is excluded from the incentive plans.\n\nCovenants tie to EBITDARS (minimum $1.5M quarterly, leverage maximum 3.25x, fixed charge coverage minimum 1.25x), and interest margins also tie to the debt/EBITDARS ratio.\n\nIncentive structure: revenue, pre-tax profit and debt repayment drive both bonuses and equity awards, with equity awards granted after the audit. Revenue and NIBT carry 75% of the MIP weight.",
+  "changes_over_five_years": [
+   "Revenue 2.8x, from $51.1M (FY2008) to $145.0M (FY2012). Total assets rose from $34.2M to $89.0M, and equity from $16.0M to $41.9M.",
+   "Gross margin rose from 12.2% (FY2008) to 16.0%, 16.8%, 18.2% (as first reported) and 19.3% (FY2012, with FY2011 recast to 19.3%). Operating margin rose from 4.7% to 8.4%.",
+   "FY2008 net income of $10.5M included an $8.8M tax benefit from releasing the deferred-tax valuation allowance (federal allowance fell from $19.4M to $3.3M). Accumulated deficit was eliminated by FY2012 (+$113K).",
+   "Four acquisitions: Val-U-Tech (May 2008), General Technology/Albuquerque (Dec 2009), Celmet (Jul 2010), SCB (Dec 2010). Debt rose from about $9M to a $35M peak in FY2011, then fell to $27.6M. The credit agreement was amended four times.",
+   "Listing moved from OTC (IECE.OB) to NYSE Amex (now NYSE MKT) in June 2009.",
+   "Sector mix moved toward medical and industrial; the single-customer share fell from 26% to 14-19%.",
+   "Compensation moved from options only to restricted stock tied to performance targets (FY2009); the 2010 Omnibus Plan was approved January 2011.",
+   "The finance function was repeatedly rebuilt: CFO Brian Davis retired February 2008, Michael Schlehr served 2008-May 2010, Susan Topel-Samek from May 2010 to January 2012, then the CFO role was outsourced to Vincent Leo of Insero & Co. from January 2012. Insero previously did SOX/internal-audit and acquisition support.",
+   "Company-wide cash management through M&T: cash balances were nil through FY2011 and $2.7M at 9/30/12.",
+   "In FY2012 the filings disclosed a reclassification of $1.5M from cost of sales to S&A in FY2011 and a restated FY2011 cash-flow statement for SCB purchase accounting.",
+   "FY2012: Q4 earnings and gross profit were lower than Q4 FY2011 (net income $2.0M against $2.6M). Backlog fell 22%. Forecasts were cut in early November 2012.",
+   "President and EVP/Operations were promoted (October 2010) and the by-laws were amended; directors were added in 2012 (Hudson in August, Kay in November)."
+  ],
+  "auditor_by_year": {
+   "FY2008": "Rotenberg & Co., LLP, Rochester NY: unqualified opinion (consent exhibit 23.1; the audit firm has served since May 2002)",
+   "FY2009": "EFP Rotenberg, LLP (successor after the 10/1/2009 merger of Rotenberg & Co. and EFP Group): unqualified opinion",
+   "FY2010": "EFP Rotenberg, LLP: unqualified opinion on 2010 and 2009",
+   "FY2011": "EFP Rotenberg, LLP, Rochester NY, report dated December 16, 2011: unqualified opinion on 2011 and 2010; no ICFR opinion (smaller reporting company)",
+   "FY2012": "EFP Rotenberg, LLP, Rochester NY, report dated November 26, 2012: unqualified opinion on 2012 and 2011; no ICFR opinion"
+  },
+  "auditor_changes_or_disagreements": "No disagreements disclosed. Item 9 says 'Not applicable' in FY2012. The only change is the 8-K Item 4.01 of 10/6/2009 (amended 10/28/2009): Rotenberg & Co. resigned on 10/2/2009 when it merged with EFP Group into EFP Rotenberg, LLP, which the company re-engaged. This was a firm merger rather than a change of auditor. The SEC staff asked about the 8-K on 10/9/2009 and closed it on 10/29/2009 with no comment. Audit fees are small for a $145M-revenue company: FY2011 $125,900 audit and $154,784 total, against FY2010 $186,595 audit (including $88.9K for the General Technology and Celmet acquisitions) and $208,805 total. There were no other services beyond tax, 401(k) and consultations. The same small local firm has audited since 2002.",
+  "internal_control_findings": "None disclosed. Management concluded that both disclosure controls and ICFR (COSO framework) were effective in every year, FY2008 through FY2012, with no material weaknesses reported. Details by year:\n- FY2009: Item 9A(T).\n- FY2011: SCB was excluded from the ICFR assessment (32.2% of assets, 8.5% of revenue) under the SEC acquisition-exclusion guidance.\n- FY2012: no changes in ICFR during the year. This was despite the January 2012 CFO change to a part-time outsourced CFO from Insero, who works on a contract and is 'not directly' paid per transaction, and the SCB integration.\n\nNo auditor ICFR attestation, because the company is a smaller reporting company. The audit reports state that no ICFR audit was performed. No late filing (NT 10-K or NT 10-Q); external/nt.csv is empty. The company did not file any amended 10-K. The only 10-Q/A (9/4/2012) was to add XBRL Exhibit 101. No restatement is disclosed in the filings through 11/26/2012, though FY2011 comparatives were adjusted (see changes). A risk factor mentions that 'a resulting material restatement could occur' if controls fail.",
+  "management_turnover": "CEO: W. Barry Gilbert has been CEO since January 2004 (acting from June 2002) and chairman since February 2001, with no change. His employment agreement dates from April 2009, amended October 2010.\n\nCFO:\n- Brian Davis retired 2/15/2008.\n- Michael Schlehr served 2/18/2008 to 5/28/2010, under a separation agreement and consulting agreement.\n- Susan Topel-Samek served 5/30/2010 to 1/2/2012. She left 'for personal reasons', with a $152,409 lump sum plus salary through 6/30/2012. The press release says the departure was effective January 2, 2011, evidently a typo for 2012.\n- Vincent Leo, a partner of Insero & Co. CPAs (ex-Arthur Andersen), was interim CFO from 1/2/2012 under a contract at $7,600 per week. It was changed on 5/25/2012 to $25,000 per month, and he was named CFO on 5/23/2012 with 20,000 restricted shares vesting over three years. He is not in the executive incentive plans. His firm is the former SOX/internal-audit and accounting support provider, with about $160K of fees through 11/2011 and a significant continuing fee stream. That is a self-review and independence consideration.\n\nOther officers: Jeffrey Schlarbaum became President on 10/1/2010 and Donald Doody EVP Operations the same day. Martin Weingarten is corporate secretary (counsel; no change reported).\n\nDirectors: Michael Brudek joined 11/19/2008 and resigned 3/17/2009 under the Val-U-Tech settlement. Amy Tait joined August 2009. Justin Vigdor signed the FY2008 10-K but is not in the FY2011 list. Carl Sassano is in the 2011 proxy but absent from the FY2012 signatures. Florence Hudson joined 8/7/2012 and Edward Kay 11/14/2012. The FY2012 board is Gilbert, Moulton, Rowe, Hudson, Tait, Zimmerman and Kay. Director changes are modest. The CFO position has turned over three times in five years, a notable risk signal.",
+  "management_domination": "The CEO dominates: W. Barry Gilbert is both Chief Executive Officer and Chairman of the Board and chairs the executive committee. The board does not require separation of the offices and has no formal lead director. He signs the 10-K and 8-Ks, and he holds the power of attorney with the CFO to sign amendments. The compensation committee uses his salary recommendations and evaluation of other executives. He was the largest individual beneficiary of the MIP, with a $530,577 bonus on salary of about $298K (FY2011). Management is a small group: CEO, President (Schlarbaum) and EVP Operations (Doody), plus a CFO who is an outside contractor from a CPA firm rather than an employee. The board mitigates this: the board has 7 members, 6 independent, and audit, compensation and nominating committees consist solely of independent directors. The audit committee (Rowe chair and financial expert, Tait, Zimmerman, an accounting professor) meets four times a year and meets privately with the auditors. A whistleblower policy and code of ethics exist, executive sessions of independent directors are held, and no related-person transactions were reported for FY2010 or FY2011. Mitigants are limited by the small finance staff and the outsourced CFO. Overall the risk of management domination is moderate to elevated.",
+  "legal_and_regulatory_proceedings": "No material legal proceedings are pending: Item 3 and Note 14 of the FY2012 10-K, and the same in FY2008-FY2011. No accruals for legal contingencies in FY2011 or FY2012. No SEC investigation, subpoena, Wells notice or regulatory agreement is disclosed in any filing through 11/26/2012. The company says it is in substantial compliance with ITAR/export and environmental rules.\n\nA settlement agreement of 3/17/2009 with Val-U-Tech and its sellers (the Brudeks) followed a dispute over the purchase. This was not a court proceeding.\n\nThe SEC Division of Corporation Finance reviewed the FY2009 10-K from 2/8/2010 to 4/30/2010 (see external events). It was closed with no further comment.",
+  "external_events": [
+   "2007-12-12, 2008-12-22, 2009-12-30, 2010-12-09, 2011-12-22: DEF 14A proxy statements (external/proxy/). An amended proxy was filed 2011-12-30, announced by 8-K 2011-12-30 (external/8k/2011-12-30_0001144204-11-072296.txt); the reason is not stated beyond 'Proxy Amendment'.",
+   "2008-02-19: 8-K Item 5.02, CFO Brian Davis retired and Michael Schlehr was appointed (external/8k/2008-02-19_0001144204-08-010509.txt).",
+   "2008-05-30 / 2008-06-05: 8-Ks, Val-U-Tech merger agreement and M&T credit facility; $5.4M revolver and $1.7M term loan disbursed at closing; first amendment 2008-07-29 (external/8k/2008-06-05_0001144204-08-033777.txt).",
+   "2008-11-26: 8-K Item 5.02, Michael Brudek elected a director (external/8k/2008-11-26_0001144204-08-066812.txt).",
+   "2009-03-23: 8-K Items 1.01 and 5.02, settlement agreement with Val-U-Tech and sellers; Michael Brudek resigned (external/8k/2009-03-23_0001144204-09-015603.txt).",
+   "2009-06-08: 8-K, shares to trade on NYSE Amex from 2009-06-09 (external/8k/2009-06-08_0001144204-09-031413.txt).",
+   "2009-08 (Form 4, form4.csv): heavy insider selling after the NYSE Amex listing. 2009Q3 had 9 sales totalling 324,950 shares for about $1.98M, at $5.67-$7.51. Sellers: Rowe (director, about 162,000 shares, in four sales), Moulton (director, 75,000), Gilbert (CEO, 30,000), Doody (37,500) and Schlarbaum (20,000). No insider sales in the periods around the Q4 FY2012 close except as below.",
+   "2009-10-06 and 2009-10-28: 8-K Item 4.01, Rotenberg & Co. resigned on its merger into EFP Rotenberg; the SEC upload of 2009-10-09 asked about the 8-K and closed it on 2009-10-29 (external/8k/2009-10-06_0001144204-09-051667.txt; external/letters/2009-10-09_UPLOAD_0000000000-09-057288.txt and 2009-10-29_UPLOAD_0000000000-09-061122.txt).",
+   "2009-12-23 and 2010-08-05 and 2010-12-23: 8-Ks, credit facility amendments and the General Technology, Celmet and SCB acquisitions (external/8k/2009-12-23_0001144204-09-065996.txt, 2010-08-05_0001144204-10-041446.txt, 2010-12-23 8-Ks).",
+   "2010-02-08 to 2010-04-30: SEC staff comment letters on the FY2009 10-K (external/letters/). Comments covered: the identity of the 15% customer (Item 101(c)(vii)); the contractual-obligations table (Item 303); scope of the auditor's report relative to Schedule II (Rule 5-04(c)); the Val-U-Tech allocation of $6.9M of the $10.4M price to deferred tax assets with no goodwill (ASC 805-30); and the $16.1M fall in the deferred tax valuation allowance, including the $8.9M 2008 reversal and $1.9M in 2009 versus $205K. The company replied on 2010-02-23, 2010-03-25 and 2010-04-29. The staff closed the review on 2010-04-30 with no further comments (external/letters/2010-04-30_UPLOAD_0000000000-10-023916.txt). No amendment was filed.",
+   "2010-06-03: 8-K Item 5.02, CFO Michael Schlehr resigned effective 2010-05-28; Susan Topel-Samek appointed (external/8k/2010-06-03_0001144204-10-031709.txt).",
+   "2010-10-01 and 2010-10-07: 8-Ks, CEO employment agreement amended, Schlarbaum named President, Doody EVP Operations, by-laws amended (Item 5.03) (external/8k/2010-10-07_*.txt).",
+   "2011-02 (Form 4): insider sales and purchases. 2011Q1 saw 8 sales (37,500 shares, $333K) by President Schlarbaum (25,000 shares at about $9.1-9.2) and CEO Gilbert, against 14 buys of 21,748 shares ($187K).",
+   "2011-03 to 2011-09 (Form 4): 16 insider buys of 53,000 shares for $265K in 2011Q3. 2012Q1: 8 buys of 61,877 shares for $308K. No sales in 2011Q3 or 2012Q1.",
+   "2011-11-21: 8-K Items 1.01 and 2.03, M&T letter of 2011-11-17 extending the equipment line to 12/17/2013 and changing the excess cash flow prepayment to fiscal years after 9/30/2011 (external/8k/2011-11-21_*.txt); the prepayment was later waived for FY2011 and FY2012.",
+   "2011-12-08: 8-K Item 2.02, FY2011 earnings release. The 10-K was filed on time (auditor's report 2011-12-16).",
+   "2011-12-28: 8-Ks Items 1.01, 1.02, 5.02, 7.01, CFO Topel-Samek resigned effective 2012-01-02 with a $152,409 lump sum; Vincent Leo of Insero named interim CFO at $7,600 per week; Insero had earned about $160K through 11/2011 (external/8k/2011-12-28_0001144204-11-071927.txt).",
+   "2012-02-08: 8-K Item 8.01, $17M+ medical order announced; Q1 FY2012 earnings the same day (external/8k/2012-02-08_0001144204-12-006524.txt). Q1 FY2012 gross profit was $5.5M and S&A $4.5M versus $2.8M a year earlier (external/10q/2012-02-13_2011-12-30.txt).",
+   "2012-05-30: 8-K Items 1.01 and 5.02, Leo appointed CFO (May 23) with 20,000 restricted shares; Insero's fee set at $25,000 per month; FY2012 MIP/LTIP approved (external/8k/2012-05-30_0001144204-12-032337.txt).",
+   "2012-08-09: 8-K Item 5.02, Florence Hudson appointed to the board (external/8k/2012-08-09_0001144204-12-043867.txt).",
+   "2012-09-04: 10-Q/A for the quarter ended 6/29/2012, filed only to furnish the XBRL Exhibit 101 (external/10q/2012-09-04_2012-06-29_amended.txt).",
+   "2012-10-29 and 2012-11-06: 8-Ks Items 2.02 and 7.01. FY2012 forecast furnished 10/29 and revised 11/6, with the range of operating income set at $12.0-12.4M and EBITDA at $17.2-17.6M, before the year-end close was finished (external/8k/2012-11-06_0001144204-12-059587.txt).",
+   "2012-11-16: 8-K Item 5.02, Edward Kay appointed to the board effective 11/14 (external/8k/2012-11-16_0001144204-12-063383.txt).",
+   "2012-11-20: 8-K Item 2.02, FY2012 results release (external/8k/2012-11-20_0001144204-12-064059.txt); the FY2012 10-K followed on 2012-11-26.",
+   "No NT 10-K or NT 10-Q late-filing notices (external/nt.csv is empty). No dividends have been paid or changed. No SEC enforcement action, trading halt or auditor withdrawal appears in any filing through 11/26/2012."
+  ]
+ }
+}

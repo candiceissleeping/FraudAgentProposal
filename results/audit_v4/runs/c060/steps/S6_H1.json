@@ -1,0 +1,118 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1754548,
+   "duration_ms": 26252,
+   "num_turns": 9,
+   "n_tool_calls": 8,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)(excess and obsolete|obsolescence|lower of cost|LIFO|FIFO)",
+     "/tmp/audit_v4_jail_d0liiipk/FY2009.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_d0liiipk/external; ls 10q | tail -8; ls letters; grep -il \"inventor\" letters/* | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_d0liiipk/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_d0liiipk/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)inventor",
+     "/tmp/audit_v4_jail_d0liiipk/external/letters/2009-04-08_CORRESP_0001042167-09-000071.txt"
+    ],
+    [
+     "Grep",
+     "(?i)inventor(y|ies) (increased|decreased|balance|levels|turn)|Juarez.*inventor|inventor.*(Power Access|SPA)",
+     "/tmp/audit_v4_jail_d0liiipk/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "(?i)Preferab|LIFO|FIFO",
+     "/tmp/audit_v4_jail_d0liiipk/external/8k"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_d0liiipk; sed -n 2750,2762p FY2009.txt; grep -n -i \"reserve\" FY2009.txt | grep -i -E \"repair|supply\" | head; grep -n -i -E \"write-?down|inventory reserve|slow\" FY2009.txt | head; grep -n -i \"EX-18\\|preferab\" FY2009.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59640,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2009 inventory note (FY2009.txt, lines 2657-2728). It gives the FIFO restatement tables for FY2007-FY2008 and for the first three quarters of FY2009, and states the effect on FY2009 cost of sales.",
+   "Compared the as-computed-under-FIFO quarterly inventory in the FY2009 note with the Q4 balance (FY2009.txt). Q3 FIFO inventory of $15,581K against year-end $16,589K means Q4 rose about $1.0M on a like basis, not $5.1M.",
+   "Checked the size of the FIFO effect on earnings (FY2009.txt). Without the change, FY2009 cost of sales would have been only $168K lower. The FIFO benefit to FY2009 earnings is therefore trivial.",
+   "Checked the Q1-Q3 FY2009 restated quarterly figures (FY2009.txt). Restated net income differs from reported by $18K, $31K and $10K, so Q1-Q3 cost of sales is consistent with the Q4 FIFO basis.",
+   "Searched FY2009.txt, the MD&A and the notes for an excess and obsolete or lower-of-cost-or-market reserve on production inventory. Only a repair and maintenance supply parts reserve is disclosed ($239K at FY2009, $247K at FY2008, against a gross balance of about $1.9M). It sits in other current assets. No reserve roll-forward is given for production inventory.",
+   "Checked the SEC comment and response letters (external/letters, 2009-04-08 CORRESP and UPLOAD, 2009-04-29 closing letter). They ask only about the 'Other Reserves' disclosure, which includes repair parts. They do not raise inventory costing, E&O or LCM. The review closed with no further comments before the LIFO change.",
+   "Checked the 8-K of 2009-08-05 (external/8k) and the FY2009 auditor's report (FY2009.txt, line 3761). The change is disclosed and the auditor added an explanatory paragraph. EX-18 is listed in the exhibit index at line 135. I did not read the EX-18 text itself.",
+   "Looked for any filing after FY2009 (FY2010 10-Qs) that would show later write-downs. None exist in the files because the cut-off is 2009-08-28. The retrospective test of subsequent write-downs cannot be done."
+  ],
+  "anomalies": [
+   {
+    "item": "LIFO to FIFO change in Q4 of a loss year, raising FY2008 equity by about $2.5M and inventory by about $4.0M",
+    "explained": "partly",
+    "why": "The auditor's paragraph and the quantified tables support a retrospective basis change. The FY2009 earnings effect is only $168K, and the restated FY2008 income falls ($3,267K to $2,781K), so the change does not help earnings. The preferability rationale is management's own, and the EX-18 letter was not read. The method change still lacks independent corroboration."
+   },
+   {
+    "item": "Inventory rose 62% as reported in FY2009 (+16% like-for-like) against sales down 21%; Q4 jump of $5.1M",
+    "explained": "partly",
+    "why": "The restatement table (management's own, but it must reconcile to the audited balance sheet) shows Q3 FIFO inventory of $15.6M, so the Q4 FIFO increase is about $1.0M and most of the $5.1M jump is the basis change. A like-for-like build of about $2.3M against falling sales remains. Management gives no explanation, and the reasons may be SPA stock, the Juarez move and the Q2 acquisition stock."
+   },
+   {
+    "item": "No disclosed E&O or LCM reserve roll-forward for production inventory",
+    "explained": "no",
+    "why": "Only the repair parts reserve is shown ($239K against $247K, about 12-13% of the gross balance). Nothing shows how production inventory is reserved, so a bias in the reserve cannot be tested or ruled out. The SEC reviewed 'Other Reserves' and closed with no comments, which is only weak independent comfort."
+   },
+   {
+    "item": "FY2008 gross margin flat as first published despite strike and raw-material cost inflation",
+    "explained": "yes",
+    "why": "The FIFO restatement removes it: FY2008 cost of sales rises by $784K and gross margin falls to about 15.5%, consistent with the expected compression. Capitalised-overhead manipulation is not indicated."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt (notes, inventories)",
+    "kind": "management",
+    "detail": "FIFO preferable and 'better reflects the current cost'. FY2008 inventory 10,269 to 14,314; Q3 FY2009 FIFO 15,581; FY2009 cost of sales would have been $168K lower without the change; repair parts reserve $239K / $247K."
+   },
+   {
+    "file": "FY2009.txt (auditor's report, line ~3761)",
+    "kind": "independent",
+    "detail": "Grant Thornton unqualified opinion with an explanatory paragraph on the LIFO-to-FIFO change applied retrospectively."
+   },
+   {
+    "file": "external/letters/2009-04-08_CORRESP, 2009-04-29_UPLOAD",
+    "kind": "independent",
+    "detail": "SEC staff comments cover EVA, MD&A, 'Other Reserves', SFAS 131 and lease costs. They do not mention inventory costing, E&O or LCM, and the review closed with 'no further comments'."
+   },
+   {
+    "file": "external/8k/2009-08-05",
+    "kind": "management",
+    "detail": "Press release says the inventory method changed in the quarter and that prior-year balances are restated on FIFO. It gives no more explanation than the notes."
+   }
+  ],
+  "innocent_explanation": "A genuine, low-impact change to a single FIFO costing basis for all inventory, applied retrospectively and audited. The apparent Q4 inventory build is mostly the one-off restatement of the Q3 LIFO balance (about +$4M). The remaining build is explained by acquired SPA stock, the Juarez relocation and an abrupt May-June volume collapse that left stock above the lower sales level. Only $168K of FY2009 cost of sales is affected."
+ }
+}

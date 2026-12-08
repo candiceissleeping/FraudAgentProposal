@@ -1,0 +1,131 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.20445790000000003,
+   "duration_ms": 31353,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "customer-funded|customer funded",
+     "FY*.txt"
+    ],
+    [
+     "Grep",
+     "research and development|RD&E",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "RD&E|research, development",
+     "FY*.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "reclassif|conform",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "[Cc]ost of sales",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "Costs of sales|Cost of sales|Selling, general|Research",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "research, development|RD&E|gross margin|cost of sales",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2000.txt"
+    ],
+    [
+     "Grep",
+     "Research, development and engineering expenses|Costs of sales and revenues\\.|Defense Electronics.*(margin|operating income)",
+     "/tmp/audit_v4_jail_ayvyz1ah/FY2001.txt"
+    ],
+    [
+     "Bash",
+     "python3 -I -c \"\nfor y,t,p in [(1999,264.4,.578),(2000,391.2,.746),(2001,424.7,.764)]: print(y,round(t*p,1),round(t*(1-p),1))\nprint(1413.9,1334.6,1304.8)\"",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59387,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Searched all five annual reports for the RD&E expense line and the share of RD&E spent under customer contracts (FY1997-FY2001.txt). The line is shown separately on the income statement, and the share is 71.5%, 67.4%, 57.8%, 74.6% and 76.4% for 1997-2001 in the notes.",
+   "Computed customer-funded and company-funded RD&E from the FY2000.txt and FY2001.txt totals. Customer-funded rose from $152.8m (1999) to $291.8m (2000) and $324.5m (2001). Company-funded stayed at about $100m ($111.6m, $99.4m, $100.2m).",
+   "Read the FY2000.txt and FY2001.txt income statements and the reclassification note. Total RD&E jumped from $264.4m (1999) to $391.2m (2000) while cost of sales fell from $3,265.8m to $3,195.3m. The note says only that prior-year amounts were reclassified 'to conform with the current year presentation', with no amount or reason.",
+   "Checked the FY2000.txt MD&A and notes for any explanation of the RD&E increase or a cost-of-sales reclassification. None found. The only cost-of-sales explanation is the EITF 00-10 gross-up of about $16m, which does not affect RD&E.",
+   "Compared Defense revenue in the segment tables (FY1999-FY2001.txt) with customer-funded RD&E. Defense revenue fell from $1,413.9m to $1,334.6m and $1,304.8m, while customer-funded RD&E roughly doubled.",
+   "Searched the FY2000-FY2001 annual reports for SEC comment letters, restatements, 10-K/A filings, or later re-presentation of cost of sales. None exist (external/letters.csv and nt.csv are empty, and there are no amended annual reports). The FY2001 statements show cost of sales for 1999-2000 unchanged ($3,265.8m and $3,195.3m), so no re-presentation occurred."
+  ],
+  "anomalies": [
+   {
+    "item": "Customer-funded RD&E nearly doubled in 2000 (about $153m to $292m, then $325m in 2001) while Defense revenue fell 5.6% and then 2.2%",
+    "explained": "partly",
+    "why": "The growth is consistent with acquired contract programs (Stanford Telecom in 1999, C&K and MMI in 2000) and with the MD&A mention of cost initiatives. All of that is management's own narrative, and no filing reconciles customer-funded RD&E to the related contract revenue, so the growth cannot be tied to revenue. The company-funded portion stayed flat at about $100m."
+   },
+   {
+    "item": "Total RD&E jumped $127m in 2000 and cost of sales fell $70.5m on revenue up $197m, with only 'conform to current presentation' as the stated reason for reclassification",
+    "explained": "no",
+    "why": "No filing quantifies the reclassification or ties the rise to contracts or acquisitions. The explanation rests on management's own boilerplate note. Operating income is unaffected by a move between lines, so this cannot be shown to be innocent or abusive from the public filings."
+   },
+   {
+    "item": "Gross margin rose from 29.5% (1999) to 33.8% (2000) and 34.9% (2001)",
+    "explained": "no",
+    "why": "Part of the gain could come from moving contract-development costs from cost of sales into RD&E, as the hypothesis suggests, and no independent source confirms or rules this out. The $16m EITF 00-10 effect is far too small to explain it. Operating margin before charges stayed near 10%."
+   },
+   {
+    "item": "Defense margin rising (7.7% to 9.5%) while revenue falls",
+    "explained": "partly",
+    "why": "Management cites productivity, restructuring benefits and pricing. There is no independent corroboration, no disclosed catch-up adjustments and no disclosed contract losses. The auditor's reports are unqualified."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "Income statement: cost of sales $3,195.3m (1999: $3,265.8m), RD&E $391.2m (1999: $264.4m). Note: 74.6%, 57.8% and 67.4% of RD&E was expended under customer contracts in 2000, 1999 and 1998. 'Certain amounts in the prior years' consolidated financial statements have been reclassified to conform with the current year presentation.' The MD&A attributes the 2000 operating income increase to 'higher prices, higher productivity... benefits of restructuring and cost initiatives'."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "RD&E $424.7m (2001), $391.2m (2000), $264.4m (1999), with 76.4%, 74.6% and 57.8% under customer contracts. Cost of sales is $3,044.5m for 2001, with 1999 and 2000 unchanged. Defense revenue is $1,304.8m."
+   },
+   {
+    "file": "FY1999.txt",
+    "kind": "management",
+    "detail": "RD&E $264.4m in 1999, with 57.8% customer-funded; Defense revenue $1,413.9m. These are the baseline before the jump."
+   },
+   {
+    "file": "FY2001.txt",
+    "kind": "independent",
+    "detail": "Arthur Andersen's unqualified opinion on 2001, 2000 and 1999 (report dated 1/23/2002). It is silent on RD&E classification."
+   },
+   {
+    "file": "external/events.md",
+    "kind": "independent",
+    "detail": "No SEC comment letters, no NT filings, no 10-K/A, and no restatement. The 8-K of 3/26/2002 reports no disagreements with the auditor."
+   }
+  ],
+  "innocent_explanation": "Customer-funded RD&E is the cost of company-performed development and engineering work done under customer contracts (largely Defense, plus Electronic Components). Under ITT's policy those costs are reported in the RD&E line rather than in cost of sales, and the related revenue is in sales. The jump in 2000 is consistent with acquired contract programs (Stanford Telecom, MMI, C&K) and with a presentation alignment applied after those acquisitions. It would also explain why cost of sales fell while total RD&E rose. Gross margin would then be a presentation effect, not a profit effect, and operating income is unchanged. The flat $100m of company-funded RD&E and the clean audit opinion fit this."
+ }
+}

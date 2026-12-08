@@ -1,0 +1,154 @@
+{
+ "step": "S4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.199668,
+   "duration_ms": 80647,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 46146,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "checks": [
+   {
+    "expectation": "Accounts receivable vs revenue: receivables grow about in line with sales, rise sharply in FY2009-FY2011 with the acquisitions, and grow only about 5-10% in FY2012 on 8.8% sales growth. DSO stays about 50-58 days and the allowance about 1.5-2% of receivables.",
+    "observed": "FY2009-FY2011 DSO was 56, 62 and 53 days, mostly in range. FY2010 AR grew 57.6% against sales growth of 42.6% (DSO 62). In FY2012 AR grew 19.4% ($19.4M to $23.2M) on sales growth of 8.8%, and DSO rose from 53 to 58. At a constant 53 days AR would be about $21.0M, so about $2.1M is unexplained. The FY2012 expectation of 5-10% AR growth was not met. DSO is at the top of the expected range and moved the wrong way. FY2008 DSO of 74 is well above the range, and FY2009 AR was flat (+0.1%) on sales up 33%. The allowance ratio of 1.4%, 0.8%, 1.5%, 1.6% and 1.8% is mostly in range.",
+    "consistent": false
+   },
+   {
+    "expectation": "Cash flow from operations vs net income: CFO below or about equal to net income in the growth years, then at or above it from FY2012. CFO far below net income in FY2008 because of the tax-benefit release.",
+    "observed": "FY2008 CFO was $51K against net income of $10.5M, as expected. FY2009 CFO was $3.0M against net income of $5.0M, as expected. FY2010 CFO ($7.8M) exceeded net income ($4.7M) despite inventory up 86%. This is the opposite of the growth-year expectation, though D&A and non-cash deferred tax can explain it. FY2011 CFO was $14.0M as first reported ($12.8M restated) against net income of $6.8M. FY2012 CFO was $13.0M against net income of $7.8M. Cumulative CFO of $37.9M exceeds cumulative net income of $34.6M, even though net income includes the non-cash $8.8M tax benefit. Accruals are negative from FY2010 (accruals/assets -0.057, -0.085, -0.059; TATA -0.059). The cash profile supports earnings quality overall, but it is more favourable than expected in FY2010-FY2011.",
+    "consistent": true
+   },
+   {
+    "expectation": "Inventory vs revenue and cost of sales: inventory grows with sales and acquisitions, with days of 55-70 and turns of 5-7x. FY2012 growth of 20% against 8.8% is a mild divergence. The reserve rises with inventory.",
+    "observed": "Inventory grew 20.2% against sales growth of 8.8%. Days rose from 54 to 60 and turns were about 6.0x ($117.0M cost of sales on $19.3M), inside the expected range. The reserve rose from $0.90M to $1.26M, about 6% of gross inventory. Inventory growth outpaced sales by 2.3 times, while backlog fell 22% and military sales fell 13%. FY2010 growth of 86% (days 42 to 55) is partly explained by the General Technology and Celmet acquisitions. Quarterly inventory in FY2012 rose from $17.1M (Q1) to $19.6M (Q3) and then eased to $19.3M.",
+    "consistent": true
+   },
+   {
+    "expectation": "Gross margin trend: about 12% in FY2008 rising to 16-19% by FY2010-FY2012, with quarterly swings of a few points. A further step up in FY2012, when military volume and backlog fell, would be hard to explain.",
+    "observed": "Gross margin was 12.2%, 16.0%, 16.8%, 18.2% and 19.3%. On the recast FY2011 basis (19.3%) FY2012 margin of 19.3% is flat, so the apparent FY2012 step-up is only an artefact of the $1.5M reclassification out of cost of sales. The path is within the expected range. FY2012 quarterly margins of 16.2%, 21.7%, 20.6% and 18.3% span 5.5 points, which is wider than a few points. The Q2 spike to 21.7% and the Q4 fall are not explained by the profile.",
+    "consistent": true
+   },
+   {
+    "expectation": "Operating margin and SG&A: operating margin rises from about 4-5% to 7-9% and SG&A stays 9-11% of sales, with operating income moving in step with gross profit.",
+    "observed": "Operating margin was 4.7%, 7.1%, 8.0%, 7.8% and 8.4%, inside the range. On the recast basis FY2012 S&A was about $15.8M (10.9% of sales) against $15.4M (11.5%) in FY2011, up only about 2.6% on sales up 8.8%. The whole 0.6-point operating-margin gain therefore comes from S&A leverage rather than gross margin. Operating income rose 17.3% on sales growth of 8.8%. The company's level is well above the 3-5% of EMS peers such as Benchmark and Plexus, which is explained only partly by its niche mix.",
+    "consistent": true
+   },
+   {
+    "expectation": "Allowance for doubtful accounts steady at 1.5-2.5% of receivables, rising in dollars with receivables, with small bad-debt expense.",
+    "observed": "The allowance was $145K, $85K, $250K, $305K and $406K, or 1.4%, 0.8%, 1.5%, 1.6% and 1.8% of receivables. It rises with AR in FY2010-FY2012, so there is no sign of reserve releases propping up profit. The FY2009 dip (allowance cut 41% while AR was flat) is below the expected range, but it is old and small.",
+    "consistent": true
+   },
+   {
+    "expectation": "Deferred revenue and customer deposits negligible, with no trend.",
+    "observed": "Deferred revenue is not reported (n/a). Customer deposits are only $146K at 9/30/12. The FY2008 deposits of $664K had previously been netted in the inventory reserve and were reclassified to liabilities. This does not point to a revenue-deferral issue.",
+    "consistent": true
+   },
+   {
+    "expectation": "Goodwill, intangibles, debt, assets and equity follow the bank-funded acquisitions: assets from about $34M to about $89M, debt peaking at about $35M in FY2011 and falling to about $27.6M, and equity rising with earnings.",
+    "observed": "Total assets were $33.5M, $34.5M, $55.7M, $85.8M and $89.0M, with growth of 61.5% and 54.1% in the acquisition years and 3.7% in FY2012. Debt was $10.0M, $7.7M, $18.9M, $35.1M and $27.6M, peaking in FY2011 and falling in FY2012. Debt/assets was 0.30, 0.23, 0.34, 0.41 and 0.31. Equity rose from $16.0M to $41.9M, broadly in line with net income plus small share issuance. All of this matches expectations. The F-score issuance flag is set (issue = 1) because of the SCB share consideration and the contingent-consideration settlement shares.",
+    "consistent": true
+   },
+   {
+    "expectation": "Income taxes and deferred tax assets: a large FY2008 benefit, then an effective tax rate of about 35-40% from FY2009, with mostly non-cash deferred taxes.",
+    "observed": "FY2008 net income of $10.5M against operating income of $2.4M reflects the $8.8M benefit. In FY2009 net income ($4.96M) exceeded operating income ($4.82M) despite interest cost, implying a further tax benefit of about $1.9M from the valuation allowance, consistent with the SEC's FY2009 comments. For FY2010-FY2012 net income was 61%, 65% and 64% of operating income, consistent with a normal tax rate (FY2012 about 35%) after interest. Net income is therefore broadly consistent with the expected relationship. The FY2009 benefit is a one-off, not a trend.",
+    "consistent": true
+   }
+  ],
+  "unexpected": [
+   {
+    "item": "Receivables grew faster than sales and DSO rose in FY2012",
+    "years": "FY2012 (also FY2010)",
+    "observed": "AR rose 19.4% on 8.8% sales growth, and DSO moved from 53 to 58. AR rose every FY2012 quarter ($19.4M, $21.0M, $22.7M, $23.2M) while quarterly sales were flat after Q2 ($38.0M, $36.0M, $37.1M). AR/Q4 sales was 62.6% against 55.6% a year earlier. About $2.1M of AR is above what a constant DSO would give. In FY2010 AR grew 57.6% against sales growth of 42.6%.",
+    "why_unexpected": "The profile (OEM customers, fixed terms, shipment-based recognition, no bill-and-hold) implies AR tracks billings. With backlog down 22% and military sales down, sales were softening, so rising DSO could indicate quarter-end shipment cut-off pressure, concentration on GE (19%), or collection slippage. The M-score DSRI of 1.10 reflects it.",
+    "size": "moderate"
+   },
+   {
+    "item": "Fourth-quarter FY2011 earnings and cash flow concentrated",
+    "years": "FY2011",
+    "observed": "Q4 FY2011 was 26.2% of revenue but 38.9% of net income ($2.6M). Q4 CFO was $10.9M of the $14.0M annual total (77%), against $3.2M in Q1-Q3 combined. AR fell $0.9M and inventory fell $2.4M in Q4 while revenue was flat. In FY2012, Q4 was 25.6% of revenue and 25.8% of net income, and 47% of annual CFO.",
+    "why_unexpected": "A heavy Q4 profit share and working-capital release in the year that set bonus and covenant baselines needs an explanation. Part of it may be the $1.1M contingent-consideration gain booked at 9/30/11 and the debt-repayment target (25% of the MIP), but the profile does not fully explain it. The FY2012 Q4 pattern is normal.",
+    "size": "moderate"
+   },
+   {
+    "item": "Reclassification of FY2011 cost of sales to S&A",
+    "years": "FY2011 as restated in FY2012",
+    "observed": "$1.5M moved from cost of sales to S&A: cost of sales $109.0M to $107.5M, gross profit $24.3M to $25.8M (gross margin 18.2% to 19.3%), S&A $13.9M to $15.4M. Pre-tax income is unchanged. The reason is not given, apart from a generic statement on reclassifications. The program's FY2011 gross margin (0.182) and the M-score GMI (0.94) use the original figure; on the recast basis GMI would be about 1.00.",
+    "why_unexpected": "A change of $1.5M (1.1% of sales) in gross margin with no specific explanation. It removes the FY2012 gross-margin expansion shown by the unadjusted figures, so FY2012 margin looks flat, and it moves expense into S&A, which makes S&A look more favourable in FY2012. Classification is a way to manage gross margin without changing income.",
+    "size": "moderate"
+   },
+   {
+    "item": "Restated FY2011 cash flow from operations",
+    "years": "FY2011 (and FY2012 growth rate)",
+    "observed": "FY2011 CFO went from $14,035K to $12,806K (-$1.2M, -8.8%), with SCB investing outflows falling by the same amount ($30.5M to $29.3M). Other current assets in the cash flow went from -$1.5M to -$2.7M. The FY2012 table explains only $27K and $954K of reclassifications. The reported FY2012 CFO growth of -7.6% becomes about +1.3% on the restated base.",
+    "why_unexpected": "Operating cash flow was cut after the fact by moving items between operating and investing, with SCB final purchase accounting and Note 3 as the explanation. A later restatement of CFO in the direction of lower operating cash flow is unusual, and the explanation given covers only part of it.",
+    "size": "small"
+   },
+   {
+    "item": "Operating margin and income grew faster than sales despite weaker demand indicators",
+    "years": "FY2012",
+    "observed": "Operating income grew 17.3% ($10.4M to $12.2M) and operating margin rose to 8.4%, while sales growth was only 8.8%, military sales fell 13% ($12.0M), backlog fell 22%, Q4 net income fell ($2.0M against $2.6M) and the CFO was replaced by a part-time outsourced contractor. S&A grew only about 2.6% on the recast basis. Quarterly gross margin ranged from 16.2% to 21.7%, with Q2 at 21.7%. Operating income landed within a guidance range given three weeks before the 10-K and before the close was complete.",
+    "why_unexpected": "Falling backlog and military volume, and mix shift to industrial work (one GE-related customer drove +$19.3M), would normally pressure margin. Margin of 8.4% is well above peers. Company bonuses are driven 75% by revenue and pre-tax income, and the interest rate by EBITDARS, so there is an incentive to report strong operating profit.",
+    "size": "moderate"
+   },
+   {
+    "item": "Inventory growth in excess of sales while backlog falls",
+    "years": "FY2012 (and FY2010)",
+    "observed": "Inventory grew 20.2% against sales of 8.8%, days rose from 54 to 60, and the reserve rose only from $0.90M to $1.26M, about 6% of gross inventory. Backlog fell 22% and military sales fell 13%. Inventory was $19.3M at year end after peaking at $19.6M in Q3. In FY2010 inventory grew 86% against sales of 43%.",
+    "why_unexpected": "Falling backlog should slow inventory build. The profile gives benign reasons (a $17M medical order, safety stock for shortages), but WIP/FIFO cost absorption, particularly at SCB, is a risk area, and inventory growth could hold costs that should have been expensed.",
+    "size": "moderate"
+   },
+   {
+    "item": "CFO well above net income in FY2010-FY2011",
+    "years": "FY2010, FY2011",
+    "observed": "FY2010 CFO $7.8M against net income $4.7M (CFO growth 159%). FY2011 CFO $14.0M (restated $12.8M) against net income $6.8M. Accruals are negative.",
+    "why_unexpected": "The expectation was CFO at or below net income while inventory and AR were absorbing cash (inventory up 86% in FY2010). Non-cash charges (D&A, deferred taxes from the NOLs) probably explain it, but the excess could also reflect timing of payables or the cash sweep with M&T. It does not point to income overstatement, but it is a gap against what was expected.",
+    "size": "small"
+   },
+   {
+    "item": "Tax benefit and allowance releases in FY2009",
+    "years": "FY2008-FY2009",
+    "observed": "FY2008 net income of $10.5M includes the $8.8M valuation-allowance release (accruals/assets 0.311). In FY2009 net income ($4.96M) was above operating income ($4.82M) because of a further benefit of about $1.9M. The SEC staff questioned the $16.1M fall in the allowance and the Val-U-Tech allocation of $6.9M of the $10.4M price to deferred tax assets. The review was closed in April 2010 with no further comment.",
+    "why_unexpected": "A tax benefit that large, at a time when the company had only just returned to profit, is judgement-dependent. Net deferred tax assets of $6.8M still depend on future profit forecasts. This is mostly historical but remains a source of estimate risk.",
+    "size": "small"
+   },
+   {
+    "item": "FY2008 DSO and FY2009 flat receivables",
+    "years": "FY2008, FY2009",
+    "observed": "FY2008 DSO was 74 days. FY2009 AR was flat (+0.1%) on 32.7% sales growth, with DSO falling to 56. The allowance fell from $145K to $85K, or 0.8% of AR.",
+    "why_unexpected": "A DSO of 74 days is outside the 50-58 range, and a sudden 18-day fall is not explained by terms. Acquisition timing (Val-U-Tech from May 2008) can distort the FY2008 ratio. A fall in DSO is not itself a sign of overstated revenue. It is old and small.",
+    "size": "small"
+   },
+   {
+    "item": "Contingent-consideration gain and other estimate-dependent income",
+    "years": "FY2011-FY2012",
+    "observed": "Gains of $1.1M in each year ($2.2M total, about 9% of FY2012 pre-tax income of $12.0M) from the SCB sales and backlog shortfall, settled in Q3 FY2012 in cash plus 68,625 shares. In FY2010 a $418K bargain-purchase gain was booked, with a further $170K in FY2011. Pre-tax income of $12.0M sits just below operating income of $12.19M, so interest of about $1.5M is offset by other income.",
+    "why_unexpected": "Non-operating gains based on an estimate help meet profit targets. The restatement of SCB opening values and FY2011 cash flows shows that the acquisition accounting was still being adjusted a year later. The amounts are small relative to income.",
+    "size": "small"
+   },
+   {
+    "item": "Other indicators: Benford test and scores",
+    "years": "FY2012",
+    "observed": "Benford first-digit MAD of 0.0202 on 569 numbers, above the 0.015 non-conformity threshold. The F-score of 1.64 is below the 1.85 'substantial risk' level but above the 1.00 base rate (rsst 0.063, ch_rec 0.043, ch_inv 0.037, soft 0.778, issue 1). The M-score of -2.65 is below the -1.78 threshold (DSRI 1.10, SGI 1.09, DEPI 0.77, SGAI 1.05, AQI 0.90, LVGI 0.87, GMI 0.94, TATA -0.059).",
+    "why_unexpected": "The Benford result is a mild non-conformity signal, but the tables contain many allocated, rounded and constrained numbers (acquisition allocations, covenant and tax tables), so it is weak evidence. The F-score is moderately elevated, driven by receivable, inventory and soft-asset growth. The M-score is clear of the manipulation threshold, and the unadjusted FY2011 gross margin used in GMI slightly flatters it (about -2.60 on the recast basis).",
+    "size": "small"
+   },
+   {
+    "item": "Smaller changes to prior-year figures",
+    "years": "FY2008-FY2010",
+    "observed": "FY2008 customer deposits of $664K were reclassified from inventory reserves to current liabilities, changing inventory ($5,566K to $6,230K) and total assets ($33,520K to $34,184K). FY2010 AR changed by $27K (to other current assets) and the AR cash-flow line by $27K. FY2009 operating income was changed by $1K and FY2010 capex by $1K (rounding).",
+    "why_unexpected": "These are small, and the FY2008 deposit reclassification has an explanation in the FY2012 selected-data note. The FY2010 AR and cash-flow changes are unexplained, but trivial. They do show that the numbers are revised without much disclosure.",
+    "size": "small"
+   }
+  ]
+ }
+}

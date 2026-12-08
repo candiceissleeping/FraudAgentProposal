@@ -1,0 +1,142 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2401172,
+   "duration_ms": 41110,
+   "num_turns": 13,
+   "n_tool_calls": 12,
+   "tool_calls": [
+    [
+     "Grep",
+     "reclassif",
+     "/tmp/audit_v4_jail_togclkqm"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external; ls letters; tail -5 letters.csv; grep -n \"2012\" events.md | grep -i -E \"letter|UPLOAD|CORRESP\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; grep -n -i -E \"selling and administrative|gross profit|cost of sales\" 2012-02-13_2011-12-30.txt | head -20; grep -n -i -E \"selling and administrative\" 2011-02*.txt | head -5; grep -n -i -E \"9A|material weakness\" ../../FY2012.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; grep -n -i -E \"selling and administrative|gross profit|cost of sales\" 2012-02-13_2011-12-30.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm; grep -n -i -E \"S&A|selling and administrative\" FY2012.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_togclkqm/FY2012.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; ls | head -30; grep -n -i -E \"^ ?(Cost of sales|Selling and administrative expenses|Gross profit) \\|\" 2011-02*.txt 2011-05*.txt 2011-08*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; for f in 2011-02-08_2010-12-31.txt 2011-05-09_2011-04-01.txt 2011-08-12_2011-07-01.txt 2012-05-10_2012-03-30.txt 2012-08-09_2012-06-29.txt; do echo == $f; grep -n -E \"^ ?(Cost of sales|Selling and administrative expenses|Gross profit) \\|\" $f | head -4; do",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; grep -n -E \"Cost of sales \\||Selling and administrative expenses \\||Gross profit \\|\" 2011-02-08_2010-12-31.txt 2011-05-09_2011-04-01.txt 2011-08-12_2011-07-01.txt 2012-05-10_2012-03-30.txt 2012-08-09_2012-06-29.txt | head -30",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_togclkqm/external/10q/2012-02-13_2011-12-30.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; grep -n -i -E \"cost of sales|selling and admin|gross profit\" 2011-02-08_2010-12-31.txt | head -8",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_togclkqm/external/10q; grep -n -i -E \"S&A|administrative\" 2011-02-08_2010-12-31.txt | head -8; grep -n -i -E \"gross profit|S&A\" 2011-08-12_2011-07-01.txt | head -8",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67168,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2012 10-K reclassification policy and Note 3 (FY2012.txt, lines ~1760 and 2171-2199). Note 3 reconciles the restated FY2011 cash flow: the totals are unchanged at -$28,940K, and $1,229K moves from operating to investing outflows (SCB refund receivable $248K, $981K SCB closing payment refunded, $27K miscellaneous receivables).",
+   "Compared FY2011 S&A in the FY2012 10-K ($15,368K) with the originally reported $13,868K (FY2012.txt, FY2011.txt). The $1.5M cost-of-sales to S&A shift leaves pre-tax income unchanged, and the 10-K gives only the generic 'reclassifications generally involve transfers of individual accounts' wording with no specific reason.",
+   "Checked the three FY2012 10-Qs (2012-02-13, 2012-05-10, 2012-08-09). Their prior-year comparatives already use the recast split: 9-month FY2011 gross profit is $18,735K, about 19.0% against 18.0% originally reported, and Q1 FY2011 S&A is $2,841K. The classification was applied consistently from Q1 FY2012. The 10-Qs repeat the same generic wording and the same SCB cash-flow adjustment table.",
+   "Reviewed external/letters and letters.csv. The only SEC review covers the FY2009 10-K (Feb-Apr 2010) and was closed on 2010-04-30. It raised no reclassification, cash-flow, ICFR or CFO-independence comments. There is no letter on FY2011 or FY2012, but the FY2012 10-K was filed only on 2012-11-26, so a later review cannot be seen.",
+   "Checked external/events.md and nt.csv. There is no NT 10-K or NT 10-Q, no 10-K/A, and no restatement or Item 4.02 8-K. The only 10-Q/A (2012-09-04) was filed to add XBRL. The CFO change (Insero's Vincent Leo, 2011-12-28 and 2012-05-30 8-Ks) was disclosed with fees.",
+   "Reviewed the ICFR conclusion in the FY2012 10-K. Management reports effective controls with no changes in the year, and there is no auditor ICFR opinion because the company is a smaller reporting company. I could not test whether Item 9A changes in the FY2013 10-K, because that filing is not in the set.",
+   "Computed from the program figures that FY2012 operating income of $12,191K is unaffected by classification. On the recast basis FY2011 gross margin is 19.3%, so FY2012 gross margin (19.3%) is flat. The reclassification therefore removes an apparent FY2012 margin gain rather than creating one."
+  ],
+  "anomalies": [
+   {
+    "item": "$1.5M FY2011 cost of sales to S&A reclassification explained only by generic wording",
+    "explained": "partly",
+    "why": "The shift is pre-tax neutral, was applied to all 10-Q comparatives, and makes FY2012 gross margin look flat rather than higher, so it does not flatter the trend. No independent evidence (SEC letter, auditor statement) gives the reason, so the explanation rests on management's disclosure."
+   },
+   {
+    "item": "FY2011 operating cash flow cut from $14,035K to $12,806K (-$1.2M)",
+    "explained": "partly",
+    "why": "Note 3 shows a reconciling table with unchanged totals and the same adjustments in three 10-Qs, and the amounts tie across statements. Management supplied the explanation (refund receivable, $981K SCB payment reclassified). No SEC comment or auditor statement independently confirms it."
+   },
+   {
+    "item": "'Effective' ICFR conclusion despite the CFO turnover, SCB integration and prior-period revisions",
+    "explained": "no",
+    "why": "This rests only on management's assertion, and the auditor gave no ICFR opinion. No later admission of a weakness or restatement appears in the filings through 11/26/2012, which is consistent with the hypothesis being false but proves nothing. The revisions were small and mostly acquisition-related."
+   },
+   {
+    "item": "Insero (the outsourced CFO's firm) formerly provided SOX and acquisition support, and the self-review risk is not discussed",
+    "explained": "no",
+    "why": "The fees and the CFO appointment are disclosed in 8-Ks, but the filings contain no discussion of independence or self-review. Nothing independent addresses it, and the SEC has not commented."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note 3: restated FY2011 cash-flow table, totals -$28,940K before and after; S&A $15,765K (FY2012) vs $15,368K (FY2011 recast); generic reclassification policy wording."
+   },
+   {
+    "file": "external/10q/2012-02-13_2011-12-30.txt, 2012-05-10_2012-03-30.txt, 2012-08-09_2012-06-29.txt",
+    "kind": "management",
+    "detail": "Same generic reclassification text and SCB cash-flow adjustment table. Comparatives are recast: 9-month FY2011 gross profit $18,735K, S&A $10,826K. Q1 FY2012 S&A is 13.4% of sales vs 9.9%."
+   },
+   {
+    "file": "external/letters/2010-04-30_UPLOAD_0000000000-10-023916.txt",
+    "kind": "independent",
+    "detail": "SEC review of the FY2009 10-K closed with no further comment. There are no letters on FY2011/FY2012, and none on the reclassification, ICFR or CFO independence."
+   },
+   {
+    "file": "external/nt.csv and events.md",
+    "kind": "independent",
+    "detail": "No late-filing notices, no 10-K/A, no restatement 8-K; the only 10-Q/A (2012-09-04) was for XBRL."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "EFP Rotenberg's unqualified opinion on 2012 and 2011, dated 2012-11-26, with no ICFR audit. This is weak evidence on the specific reclassification."
+   }
+  ],
+  "innocent_explanation": "The company was still refining the SCB purchase accounting within the 12-month ASC 805 measurement period, which shifted $1.2M of cash flow between operating and investing with totals unchanged. It also aligned its cost-of-sales and S&A classification, probably moving SCB's higher-cost overhead into S&A, and recast all comparatives consistently from Q1 FY2012. The part-time outsourced CFO was an economical way to cover a vacancy after a resignation for personal reasons. The generic wording reflects a small, thinly staffed finance function, not concealment."
+ }
+}

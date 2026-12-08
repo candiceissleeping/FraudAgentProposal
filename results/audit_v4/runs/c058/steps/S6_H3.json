@@ -1,0 +1,167 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2522868,
+   "duration_ms": 56300,
+   "num_turns": 16,
+   "n_tool_calls": 15,
+   "tool_calls": [
+    [
+     "Grep",
+     "cost of sales|Costs of sales",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "Costs of sales|Selling, general|Research and development|Goodwill amortization|Restructuring",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2000.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2001.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2000.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "Research, development and engineering|research and development",
+     "/tmp/audit_v4_jail_1cz8z9uc"
+    ],
+    [
+     "Grep",
+     "research|engineering expense|gross margin|cost of sales",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2000.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1cz8z9uc/FY2001.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc; sed -n 886,905p FY2000.txt; grep -n -i \"RD&E\\|customer-funded\\|customer funded\" FY2001.txt FY2000.txt | head -30; grep -il \"cost of sales\\|classif\" external/10q/* | head; ls external/letters external/amend 2>/dev/null | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc; for f in external/10q/1999-11-15_1999-09-30.txt external/10q/2000-05-11_2000-03-31.txt external/10q/2001-05*_2001-03-31.txt; do echo == $f; grep -n -i \"Costs of sales\\|Research, development\\|Selling, general\\|Sales and revenues\\.\\.\" $f | head -8; done; grep -n -i \"ope",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc; ls external/10q | sed -n 1,40p; grep -n -i \"Research, development\" external/10q/2000-05-11_2000-03-31.txt | head; python3 -I -c \"\nfor y,t,p in((1999,264.4,.578),(2000,391.2,.746),(2001,424.7,.764)):print(y,round(t*p,1),round(t*(1-p),1))\"",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc; sed -n 80,92p external/10q/2000-05-11_2000-03-31.txt; grep -n -i \"gross\\|reclass\\|conform\" external/10q/2000-0*.txt external/10q/2001-0*.txt | head -15",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc; for f in external/10q/2000-08-07_2000-06-30.txt external/10q/2000-11-13_2000-09-30.txt external/10q/2001-05-11_2001-03-31.txt; do echo == $f; grep -n -i \"^Costs of sales\\|^Research, development\\|^Selling, general\\|^Sales and revenues\\.\" $f | head -8; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc/external/10q; grep -n -i \"^Costs of sales\\|^Research, development\\|^Selling, general\\|^Sales and revenues\\.\" 2000-08-07_2000-06-30.txt 2000-11-13_2000-09-30.txt 2001-05-11_2001-03-31.txt | head -30",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_1cz8z9uc/external/10q; sed -n 62,72p 2000-08-07_2000-06-30.txt; grep -n -i \"research, development\" 2000-08-07_2000-06-30.txt | head; grep -n -i \"gross\\|cost of sales\" 2000-08-07_2000-06-30.txt 2001-05-11_2001-03-31.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 58887,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Compared the FY2001 and FY2000 income statements: R&D and engineering (RD&E) is a separate line below cost of sales and rose from $264.4m (1999) to $391.2m (2000) and $424.7m (2001) (FY2001.txt line 2249, FY2000.txt line 2049).",
+   "Reconciled the quarterly note in FY2001.txt (Note 21): its cost of sales includes RD&E, giving 3,469.2 for 2001 (3,044.5+424.7) and 3,586.5 for 2000. On that basis gross margin is about 25.8% in 2001 and 25.7% in 2000, so the reported 34.9% depends on where RD&E is shown.",
+   "Read the RD&E policy notes in FY2000.txt and FY2001.txt: the share of RD&E spent under customer contracts rose from 57.8% (1999) to 74.6% (2000) and 76.4% (2001). I computed customer-funded RD&E of about $153m, $292m and $325m, against company-funded RD&E of about $112m, $99m and $100m.",
+   "Compared Q1 2000 across 10-Qs: the original Q1 2000 10-Q shows cost of sales 842.8 and RD&E 64.2; the Q1 2001 10-Q restates the same quarter to 811.7 and 99.3. About $35m was moved from cost of sales to RD&E, and the stated reason is only 'reclassified to conform' (external/10q/2000-05-11 and 2001-05-11).",
+   "Read the 2000 10-Qs: 9-month 2000 RD&E was $294.0m against $199.9m in the prior year, and Q3 2000 was 92.7 against 63.7. The step-up happened during 2000 (external/10q/2000-11-13).",
+   "Checked inventory and receivables for deferral of costs: inventory days moved from 61 to 63 and inventory fell 0.5% (program figures). Deferred or pre-contract costs were not separately examined.",
+   "Searched external/letters.csv, the amend folder and the 8-Ks for any SEC comment on cost classification: there is none. The earlier steps found no staff comment letters and no 10-K/A."
+  ],
+  "anomalies": [
+   {
+    "item": "Gross margin rose from 29.5% to 33.8% (2000) and 34.9% (2001) while sales were flat to down and cost of sales fell.",
+    "explained": "partly",
+    "why": "Most of the movement is presentation. Customer-funded contract work is expensed on the RD&E line below gross profit, and that spending roughly doubled. The margin before RD&E was about 25.7-25.8% in 2000 and 2001. Operating income is unaffected, but the only support is the company's own policy note, and no independent source confirms the reason for the shift."
+   },
+   {
+    "item": "About $35m of Q1 2000 cost was moved from cost of sales to RD&E between the original and the restated 10-Q, and the full-year RD&E jumped $127m (2000) with the customer-funded share rising from 57.8% to 74.6%.",
+    "explained": "no",
+    "why": "The 10-Qs only say amounts were 'reclassified to conform to the current period presentation'. No filing explains why contract costs moved or whether the policy changed. I found no auditor, SEC or other independent statement on it."
+   },
+   {
+    "item": "Defense revenue fell (1,413.9 to 1,334.6 to 1,304.8) while customer-funded RD&E rose from about $153m to about $325m.",
+    "explained": "no",
+    "why": "Rising customer-funded development cost alongside falling segment revenue is not reconciled in the filings. It may reflect programme mix or acquired contract development (MMI, Stanford Telecom), but this cannot be verified. Contract-cost deferral cannot be ruled out, though the inventory and receivable figures show no build-up."
+   },
+   {
+    "item": "SG&A and goodwill amortisation were reclassified in successive years, and interest was shown net.",
+    "explained": "partly",
+    "why": "The goodwill amortisation split is disclosed and leaves operating income unchanged. The netting of interest was given no reason. These changes are minor and do not touch cost of sales."
+   },
+   {
+    "item": "Inventory days rose from 61 to 63 with no sign of cost capitalisation.",
+    "explained": "yes",
+    "why": "The rise is small and consistent with the telecom downturn. Inventory fell slightly (531.3 to 528.9), and quarterly balances were stable at 521-529 through 2001."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2001.txt",
+    "kind": "management",
+    "detail": "Income statement: cost of sales 3,044.5 and RD&E 424.7 (2001), 3,195.3 and 391.2 (2000), 3,265.8 and 264.4 (1999). Note 21 cost of sales including RD&E: 3,469.2 (2001) and 3,586.5 (2000). Customer-contract share of RD&E 76.4%, 74.6%, 57.8%."
+   },
+   {
+    "file": "FY2000.txt",
+    "kind": "management",
+    "detail": "RD&E 391.2 / 264.4 / 267.6; customer-contract share 74.6%, 57.8%, 67.4%; no explanation of the increase."
+   },
+   {
+    "file": "external/10q/2000-05-11_2000-03-31.txt and external/10q/2001-05-11_2001-03-31.txt",
+    "kind": "management",
+    "detail": "Q1 2000 cost of sales 842.8 and RD&E 64.2 as first filed; 811.7 and 99.3 as restated in the Q1 2001 10-Q, with only 'reclassified to conform' as the reason."
+   },
+   {
+    "file": "external/10q/2000-11-13_2000-09-30.txt",
+    "kind": "management",
+    "detail": "Nine-month 2000 RD&E 294.0 against 199.9 a year earlier."
+   },
+   {
+    "file": "external/letters.csv",
+    "kind": "independent",
+    "detail": "No SEC comment letters, so no regulator view on the classification. Arthur Andersen's reports were unqualified, but they do not address classification between cost of sales and RD&E."
+   },
+   {
+    "file": "Program indicators",
+    "kind": "independent",
+    "detail": "Beneish GMI 0.97, M-score -2.74, F-score 1.33, accruals to assets -0.044, all below alert levels. Inventory fell and receivables fell faster than sales."
+   }
+  ],
+  "innocent_explanation": "Most of the gross margin gain is presentation. ITT expenses customer-funded development and engineering for defense and electronics contracts on the RD&E line, below gross profit. That spending roughly doubled from 1999 to 2000, partly through the Stanford Telecom and MMI acquisitions and through reclassification of engineering cost, such as the Q1 2000 restatement. Gross profit is therefore not comparable with peers or with earlier years. Operating income, margin before charges (about 10-10.6%), receivables and inventory show no sign of cost deferral or inflated income."
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "anomalies": [
+  {
+   "item": "Receivables grew 19.4% on sales up 8.8%, and DSO rose from 53 to 58 days. About $2.1M of AR is above a constant-DSO level, and AR rose every quarter while sales were flat after Q2.",
+   "account_area": "Revenue / accounts receivable",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Only management's narrative supports it: a GE ramp-up and higher receivables in the Q3 10-Q. The year-end balance ties to the 11/20/2012 8-K, and Q4 sales were not unusual. Concentration in AR fell at year end. No independent evidence on collections or cut-off is available, because the Q1 FY2013 data is outside the file cut-off."
+  },
+  {
+   "item": "Inventory grew 20% on sales up 8.8% while backlog fell 22%. The reserve is about 6% of gross inventory, below the FY2009-FY2010 levels, with no rollforward. Quarterly gross margin ranged from 16.2% to 21.7%, attributed to 'purchasing and inventory management'.",
+   "account_area": "Inventory / cost of sales",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Raw materials and WIP rose in step with the total, and the reserve rose 40%. These are management's figures. Operating cash flow above net income and negative accruals are independent consistency signs. Costing at SCB cannot be verified from outside."
+  },
+  {
+   "item": "The FY2011 $1.5M reclassification from cost of sales to S&A and the cut in FY2011 operating cash flow from $14.0M to $12.8M, with generic or partial explanations.",
+   "account_area": "Disclosure / classification",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The change is pre-tax neutral and was applied consistently in the 10-Qs. The cash-flow table reconciles, with totals unchanged. The reasons given are generic: line 1762 of FY2012.txt carries only boilerplate wording. No SEC or auditor statement confirms the reasons."
+  },
+  {
+   "item": "FY2012 operating margin gain came entirely from S&A. Q1 S&A was $4.5M and Q2-Q4 averaged about $3.7M. Accrued payroll fell 13% while pre-tax income rose 22%. The warranty provision fell.",
+   "account_area": "Operating expenses / accruals",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Q1 had identifiable one-offs: CFO severance and a full quarter of SCB. Q4 is attributed to lower payroll and bonus costs, which is management's wording only. The accrued-bonus detail is not disclosed."
+  },
+  {
+   "item": "SCB goodwill ($13.8M) and customer intangible with no quantitative impairment test, despite the earn-out shortfall, the post-deal loss and a lost aerospace customer. Opening values were revised retrospectively.",
+   "account_area": "Goodwill / acquisition accounting",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The shortfall is confirmed by the escrow settlement. The goodwill judgement rests on management alone, with only a qualitative screen. The lender has raised no concern."
+  },
+  {
+   "item": "Contingent-consideration gains of $1.1M in each of FY2011 and FY2012, in other income, about 9% of FY2012 pre-tax income.",
+   "account_area": "Other income / earn-out",
+   "size": "small",
+   "explained": "yes",
+   "reason": "The settlement of $1.8M cash plus 68,625 shares (about $0.41M) was paid through a Wells Fargo escrow. It matches the $2.2M booked and ties across the 8-K, the 10-Qs and the equity statement."
+  },
+  {
+   "item": "Q4 FY2011 concentration: 39% of net income and 77% of operating cash flow. Payables jumped $5M in Q4 FY2011 and did not reverse afterward.",
+   "account_area": "Working capital / cash flow",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "Payables and inventory did not reverse in FY2012, which argues against year-end stretching. The cause is not given in the filings. The bonus and covenant baseline issue relates to FY2011, not FY2012."
+  },
+  {
+   "item": "Net deferred tax assets of $6.8M, after the FY2008-FY2009 allowance releases that the SEC questioned.",
+   "account_area": "Income taxes",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The NOL rollforward ($24.5M to $11.9M) reconciles to pre-tax income, and the FY2012 effective rate was a normal 35.4%. The SEC closed its review in April 2010. Realisation still depends on forecasts, and backlog fell 22%."
+  },
+  {
+   "item": "Control environment: a part-time outsourced CFO from Insero, which previously provided SOX support (self-review). The CFO changed three times in five years. A small audit firm audited without an ICFR opinion. ICFR was reported as effective.",
+   "account_area": "Controls / governance",
+   "size": "moderate",
+   "explained": "no",
+   "reason": "Rests on management's assertion alone. The independence issue is not discussed in the filings, and nothing independent confirms or refutes the conclusion."
+  },
+  {
+   "item": "Guidance narrowed on 11/6/2012 before the close was complete, with operating income of $12.19M landing inside the $12.0-12.4M range.",
+   "account_area": "Earnings targets",
+   "size": "small",
+   "explained": "partly",
+   "reason": "This is circumstantial only. Q4 profit fell year on year, and no unusual Q4 spike appears."
+  },
+  {
+   "item": "Benford MAD of 0.0202, F-score of 1.64, M-score of -2.65, and small unexplained prior-year revisions (FY2008 customer deposits, FY2010 AR).",
+   "account_area": "Indicators / prior-year figures",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The M-score is below the threshold and the F-score is below 1.85. Benford is weak evidence because the tables hold allocated and constrained numbers. The FY2008 reclassification is explained in note (e), line 1111 of FY2012.txt."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "Bonuses are weighted 75% on revenue and pre-tax income. The interest margin and covenants are tied to EBITDARS, and all assets are pledged to M&T. Backlog fell 22% and military sales fell 13%. Guidance was issued before the close. Covenant headroom is wide, which limits the pressure."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "The CEO is also Chairman. The CFO is part-time and outsourced, with a self-review issue at Insero. A small audit firm audits a $145M company and there is no ICFR attestation. The estimate-heavy areas are inventory/WIP, goodwill and deferred taxes, and acquisition accounting was revised."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "The 2010 SEC review was closed with no restatement, and there are no NT filings, no 10-K/A and no Item 4.02 8-K. Insiders were net buyers in FY2012 and made no sales near the close. Thin disclosure of reclassifications and the company's initial resistance to naming its largest customer are mild signs only."
+  }
+ },
+ "flags": [],
+ "red_flags": [
+  "Part-time outsourced CFO from a firm that previously did SOX work (self-review), after three CFO changes in five years",
+  "Receivables up 19% and inventory up 20% on sales up 8.8%, with backlog down 22%",
+  "The whole FY2012 operating-margin gain comes from S&A, with unexplained Q2-Q4 declines and lower accrued payroll",
+  "A $1.5M reclassification and a $1.2M operating cash flow restatement of FY2011, explained only generically",
+  "No quantitative impairment test for SCB goodwill after the earn-out shortfall",
+  "Weak external assurance: small audit firm, no ICFR opinion"
+ ],
+ "reasoning": "The company has the opportunity and incentive risk factors of a small, thinly staffed, bank-dependent acquirer. The numbers do not look manipulated. Operating cash flow is above net income, accruals are negative, the M-score is well below the threshold, and the earn-out gain reconciles to an independent escrow settlement. Revenue and inventory anomalies are moderate and only partly explained. There are no restatements, late filings, auditor changes or SEC actions through 11/26/2012, insiders were net buyers, and no candidate flags were found. Base-rate SEC accounting enforcement is low, so the probability is a little above the base rate.",
+ "prob": 0.06
+}

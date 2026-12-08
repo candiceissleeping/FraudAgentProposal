@@ -2,13 +2,13 @@
  "id": "c054",
  "version": 4,
  "industry": "general",
- "U": 14.0,
- "n_anomalies": 10,
+ "U": 7.0,
+ "n_anomalies": 11,
  "n_triangle": 2,
  "n_flags": 0,
- "E": 0.7333,
+ "E": 0.5533,
  "first_impression": 0.03,
- "score": 0.3817,
+ "score": 0.2917,
  "prob_model": 0.05,
  "steps_ok": {
   "S1": true,
@@ -17,20 +17,20 @@
   "S3Q": true,
   "S4": true,
   "S5": true,
-  "S6_H3": true,
   "S6_H1": true,
   "S6_H2": true,
   "S6_H4": true,
-  "S6_H5": true,
+  "S6_H3": true,
   "S6_H6": true,
+  "S6_H5": true,
   "S7": true,
   "S6_F1": true,
   "S6_F2": true,
-  "S8": false
+  "S8": true
  },
- "n_calls": 17,
- "cost_usd": 3.22,
- "minutes_sum": 9.7,
+ "n_calls": 16,
+ "cost_usd": 2.79,
+ "minutes_sum": 9.3,
  "n_tool_calls": 97,
  "served_models": [
   "claude-sonnet-5-5"
@@ -57,9 +57,6 @@
   },
   "S4": {},
   "S5": {},
-  "S6_H3": {
-   "FY": 7
-  },
   "S6_H1": {
    "FY": 4,
    "10q/": 1
@@ -73,13 +70,16 @@
    "form4": 2,
    "proxy/": 2
   },
-  "S6_H5": {
-   "FY": 5
+  "S6_H3": {
+   "FY": 7
   },
   "S6_H6": {
    "FY": 4,
    "events.md": 1,
    "proxy/": 2
+  },
+  "S6_H5": {
+   "FY": 5
   },
   "S7": {},
   "S6_F1": {

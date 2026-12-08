@@ -1,0 +1,104 @@
+{
+ "anomalies": [
+  {
+   "item": "LIFO to FIFO change in Q4 FY2009 and the inventory build (+16% like for like against sales down 21%)",
+   "account_area": "inventory",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The restatement tables reconcile to the audited balance sheet, and the auditor added an explanatory paragraph. The FY2009 earnings effect is only $168K, and restated FY2008 income is lower. The Q4 jump of $5.1M is mostly the basis change. The like-for-like build and the reserve for excess and obsolete stock rest on management's narrative alone, with no roll-forward."
+  },
+  {
+   "item": "Allowance of $750K against GM, Chrysler and Ford receivables, plus the Delphi write-off ($1.6M) versus reserve ($3.2M) inconsistency and the flat $250K allowance in FY2005-08",
+   "account_area": "receivables/allowance",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The $500K Chrysler provision was booked on time in Q3. The auditor gave a clean opinion, and the SEC review did not question it. Collectability rests on management's statement that pre-petition balances were paid. The Delphi figures do not reconcile."
+  },
+  {
+   "item": "Unexplained FY2006 comparative reclassifications in the FY2007 10-K (receivables +$2.9M, total assets +$5.7M, current liabilities +$4.0M)",
+   "account_area": "receivables/balance sheet presentation",
+   "size": "moderate",
+   "explained": "no",
+   "reason": "The only disclosure is one line saying the figures were reclassified to conform. CFO and net income were unchanged. Neither the auditor nor the SEC commented."
+  },
+  {
+   "item": "Operating expenses rose in FY2008 (+19%) and FY2009 (ES&A +6%) while sales fell",
+   "account_area": "operating expenses",
+   "size": "small",
+   "explained": "partly",
+   "reason": "ES&A of $25.5M plus the $0.5M provision reconciles to $26.0M. Capex, PP&E and tooling reconcile and show no sign of capitalisation. The causes (engineers, SPA, severance, patent costs) are management's account only."
+  },
+  {
+   "item": "Deferred tax assets with no valuation allowance after a loss; AQI of 3.52 and M-score of -1.45",
+   "account_area": "taxes/non-current assets",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "About $9.5M of the AQI jump is the deferred tax asset tied to the pension AOCI adjustment, and it reconciles across the statements. The $3.3M of carry-forwards relies on management's projections. The effective tax rate swing from 25.0% to 40.7% is reconciled, and it moves only a few hundred thousand dollars."
+  },
+  {
+   "item": "Pension assumptions (8.0% expected return against 10-year actual of 2.57%)",
+   "account_area": "pension",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The rate was cut stepwise and the full AOCI loss was booked. No independent benchmark supports 8.0%."
+  },
+  {
+   "item": "FY2008 Q4 reversal, receivables +$2.6M on flat revenue, and DSO of 54-59",
+   "account_area": "revenue/receivables",
+   "size": "small",
+   "explained": "no",
+   "reason": "No driver is given. Receivables fell sharply in FY2009, which is consistent with collection. Q4 revenue shares of 24.2% and 22.4% show no loading."
+  },
+  {
+   "item": "Delphi Power Products purchase accounting (Matamoros lease reserve, goodwill, SPA losses) and VAST income",
+   "account_area": "acquisition/JV",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The amounts are small. The SEC asked about the lease costs and closed with no further comments. The 10-K and the response letter agree with each other."
+  },
+  {
+   "item": "Disclosure gaps after the SEC review (EVA explanation, no revenue by product group, line of credit renewal)",
+   "account_area": "MD&A/non-GAAP",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The SEC raised disclosure comments only, and closed with no further comments. The company promised to expand disclosure in future filings."
+  },
+  {
+   "item": "Benford MAD of 0.0182",
+   "account_area": "general",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The test is weak on a small set of table figures with many repeated numbers."
+  }
+ ],
+ "triangle": {
+  "incentive_pressure": {
+   "present": true,
+   "evidence": "Sales fell 34% over five years and FY2009 had a $12.7M operating loss. GM and Chrysler were in Chapter 11. The $50M credit line expires in October 2009 and is being renewed at a lower amount. Counterweights: no debt, no covenants, $22.8M cash, and no bonuses were paid, so the incentive to inflate is weak."
+  },
+  "opportunity": {
+   "present": true,
+   "evidence": "Judgmental estimates (pension, allowance, inventory reserves, deferred tax assets, purchase accounting) and negotiated price adjustments. The finance function is thin, and the CEO and CFO have held their posts throughout. The SEC called the reserve disclosure vague. Mitigants: the auditor gave clean opinions on the statements and on ICFR, and there are no weaknesses."
+  },
+  "attitude": {
+   "present": false,
+   "evidence": "No auditor change, no NT filings, no restatement of errors, no enforcement history. Insider sales were small. The company was slow to expand disclosure after the SEC comments, but it answered them and the review closed."
+  }
+ },
+ "flags": [
+  {
+   "flag": "sec_comments_on_revenue_or_estimates_two_or_more_rounds: letters on Form 10-K (June 29, 2008)",
+   "holds": false,
+   "note": "I read the 26 March 2009 SEC letter. It gave one round of seven comments, mostly disclosure requests. Only comment 5 concerns estimates (the 'Other Reserves' disclosure), and comment 6 concerns revenue by product group under SFAS 131. The company replied on 2009-04-08, and on 2009-04-29 the staff closed with no further comments. There was no second round of comments, so the flag as worded does not hold."
+  }
+ ],
+ "red_flags": [
+  "Unexplained FY2006 reclassifications of comparatives",
+  "Thin allowance against GM and Chrysler receivables while both were in Chapter 11",
+  "Q4 FY2009 change from LIFO to FIFO in a loss year, and inventory rising while sales fell",
+  "Deferred tax assets with no valuation allowance after a loss, and the AQI-driven M-score of -1.45",
+  "Delphi reserve and write-off figures that do not reconcile"
+ ],
+ "reasoning": "Revenue is recognised on shipment to a few large OEMs, receivables fell faster than sales, and Q4 revenue was not loaded. The anomalies are mostly explained by reconciling figures, a clean audit and an SEC disclosure review that closed without further comment. Pressure is real but there is no covenant or bonus motive. Several estimates rest only on management's statements. Overall risk of an SEC accounting enforcement action for FY2009 is low.",
+ "prob": 0.04
+}

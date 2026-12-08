@@ -1,0 +1,181 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1602179,
+   "duration_ms": 38674,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "can be circumvented|actively encourage competition|not subject to any covenants|Revenue is recognized upon the shipment|preferab",
+     "/tmp/audit_v4_jail_9t81bmwv/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "vague|negative EVA|long-term decline",
+     "/tmp/audit_v4_jail_9t81bmwv/external/letters"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59639,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Severe, prolonged decline in sales and margins. FY2009 had an operating loss, and the customers' bankruptcies add pressure to show stability.",
+    "file": "FY2009.txt (MD&A); notes",
+    "quote": "Net sales fell from $190.3M (FY2005) to $126.1M (FY2009); gross margin 22.5% to 10.5%; operating loss $12.7M; North American builds at a '27 year low'"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Customer concentration and customer insolvency. GM and Chrysler were in Chapter 11 at year-end, and the receivable and tooling exposure is large.",
+    "file": "FY2009.txt; external/8k/2009-05-05",
+    "quote": "Four customers were 71% of FY2009 sales; receivables from GM $7.0M and Chrysler $2.6M; $500K reserve added for about $2.7M of pre-petition Chrysler receivables"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Financing need. The $50M line of credit expires 31 Oct 2009 and is being renewed at a lower amount. Cash fell by $28.7M, and the dividend was suspended. A reduced line makes the company want to look liquid.",
+    "file": "FY2009.txt",
+    "quote": "not subject to any covenants (the line expires 31 October 2009; renewal being negotiated at a reduced amount)"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Compensation tied to targets. The EVA bonus plan was missed in FY2006-FY2009. The FY2009 and FY2010 targets were reset to negative figures, and the committee may use discretion. The CEO's target bonus is 75% of salary. Bonuses are unlikely, so the incentive to inflate is weak but not nil.",
+    "file": "external/proxy (DEF 14A 2009); FY2009.txt",
+    "quote": "FY2009 EVA target -$2.3M vs actual -$13.7M; FY2010 target set at -$7.5M on 18 Aug 2009; no bonuses paid"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Underfunded pension plan with large unrecognised losses. The liability, expected-return and discount-rate assumptions drive equity and future expense.",
+    "file": "FY2009.txt",
+    "quote": "$36.2M of unrecognised actuarial losses; expected return cut from 8.25% to 8.0%; discount rate 6.86%"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Significant judgmental estimates. These are pension, the doubtful-accounts allowance, 'Other Reserves', excess and obsolete inventory, deferred tax assets with no valuation allowance despite a loss, and purchase accounting. The SEC called the reserve disclosure vague.",
+    "file": "external/letters/2009-04-08_UPLOAD_0000000000-09-018416.txt",
+    "quote": "reserves is vague. Please disclose the significant judgments,"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex year-end or unusual transactions. In Q4 FY2009 the company changed LIFO to FIFO retrospectively, and inventory rose $5.1M in Q4 while revenue fell. The Delphi Power Products acquisition and the lease reserve are also unusual items.",
+    "file": "FY2009.txt",
+    "quote": "change in inventory costing from LIFO to FIFO ... preferab[le]; auditor explanatory paragraph (EX-18 preferability letter)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Unexplained reclassifications of comparatives. The FY2006 comparatives in the FY2007 10-K moved receivables by +$2.9M and total assets by +$5.7M.",
+    "file": "FY2007.txt",
+    "quote": "certain reclassifications were made to conform to the 2007 presentation (FY2006 receivables 25,357 restated to 28,254)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Dominant management and a thin finance function. The same Chairman/President/CEO and CFO have held their posts throughout. The CEO is the only non-independent director, and there is no formal related-person policy. Management's own report concedes override is possible.",
+    "file": "FY2009.txt; external/proxy",
+    "quote": "controls ... can be circumvented or overridden"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Non-standard customer price adjustments. Quarterly raw-material price adjustments are negotiated customer by customer, and so are tooling billings. The SEC asked about both.",
+    "file": "external/letters/2009-04-08_CORRESP_0001042167-09-000071.txt",
+    "quote": "SEC comment 2 on raw-material price recovery from customers; the company agreed to expand MD&A disclosure"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Equity-method JV (VAST, one-third). Part of its results is not controlled. STRATTEC funded a capital call, and a large program was moved back to North America.",
+    "file": "FY2009.txt",
+    "quote": "STRATTEC contributed $551K of a $1.7M partner capital call; equity earnings $245K"
+   },
+   {
+    "group": "attitude",
+    "factor": "Repeated SEC comments on non-GAAP and disclosure. In March 2009 the SEC raised EVA, MD&A trends, reserves and revenue by product group. The company agreed to change most items only in future filings, and revenue by group is still not given.",
+    "file": "external/letters/2009-04-08_CORRESP_0001042167-09-000071.txt",
+    "quote": "specifically explain what it means to have negative EVA."
+   },
+   {
+    "group": "attitude",
+    "factor": "Aggressive customer-pricing and expectation setting. The company says it holds a dominant share, and in the FY2009 10-K it describes customers that 'actively encourage competition'. The EVA target was set at a negative number.",
+    "file": "FY2009.txt",
+    "quote": "actively encourage competition"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider selling. Heavy officer and director sales occurred in 2004-2005 (about 84,000 shares, about $5.0M). There were two small sales in late 2008 before the losses became known (about $28K). There were no purchases apart from a director's 300 shares. This is weak evidence of an attitude problem.",
+    "file": "external/form4.csv",
+    "quote": "CEO Stratton sold 20,095 shares at $50.50 on 2005-09-01; CFO Hansen sold 600 shares at $27.09 on 2008-11-10"
+   },
+   {
+    "group": "attitude",
+    "factor": "Mitigating: no auditor change or dispute, no NT filings, no restatement of errors, no ICFR weakness, and no history of enforcement. The auditor gave clean opinions on the statements and on ICFR.",
+    "file": "FY2009.txt; external/nt.csv",
+    "quote": "Item 9: None"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Inventory (FIFO conversion, excess and obsolete reserve, lower of cost or market)",
+    "how": "Management switched to FIFO in Q4, in a loss year, and adopted a method that raised equity by about $2.5M. It could understate E&O and LCM write-downs on the larger inventory (+16% on a like basis against sales -21%). Capitalised overhead or SPA and Juarez start-up costs could be left in inventory to reduce the cost of sales. Unit costs of the acquired stock were set at selling price less costs to sell.",
+    "concealment": "The change is shown as a preferable accounting method and is applied retrospectively with an auditor paragraph. The $5.1M Q4 jump is blamed on the FIFO conversion and the acquisition. The reserve roll-forward is not detailed, which hides the bias.",
+    "if_true": "The E&O reserve falls as a share of inventory. Inventory days stay high against falling volume. Gross margin is better than peers'. There are write-downs in FY2010 10-Qs. The SEC asks about inventory and the change in method. Quarterly cost of sales is inconsistent with the Q3 LIFO basis.",
+    "if_false": "Reserve rises with inventory and volume. The FY2010 quarters show no write-downs. Inventory days fall as SPA, Juarez and safety stock normalise. The FIFO effect is a pure basis difference of about $4M, as the restatement notes show. The sources are the FY2010 10-Qs, the EX-18 letter and any SEC letters."
+   },
+   {
+    "id": "H2",
+    "area": "estimates",
+    "account": "Allowance for doubtful accounts and customer-related receivables (GM, Chrysler, Ford) and tooling in progress",
+    "how": "Reserves for GM ($7.0M, filed 1 June 2009) and Ford were not raised. Only $500K was added against about $2.7M of Chrysler pre-petition receivables. Unbilled or customer-reimbursable tooling could be overstated, and recovery in bankruptcy could be over-optimistic. Losses are pushed into FY2010.",
+    "concealment": "It is argued that large OEM receivables are secured by continuing supply, critical-vendor status and set-off. The company does not give a roll-forward, and it reports no tooling detail.",
+    "if_true": "There are FY2010 write-offs or tooling impairments after the GM and Chrysler plans. Pre-petition receivables are cured at a discount. The allowance is below expected loss on the 8-K figures. Recoveries come in late. The sources are GM and Chrysler court claims, 8-Ks and FY2010 10-Qs.",
+    "if_false": "The receivables from GM and Chrysler are collected in full in July-Sept 2009 under the 'critical vendor' orders. Tooling is billed on schedule. FY2010 shows no unusual charges."
+   },
+   {
+    "id": "H3",
+    "area": "estimates",
+    "account": "Pension and postretirement obligations; deferred tax assets without a valuation allowance",
+    "how": "Discount rate, expected return (8.0%), salary scale and mortality were chosen to lessen the AOCI loss and expense. A deferred tax asset of $15.3M and $3.3M of carry-forwards were kept at full value despite the FY2009 loss and a bleak outlook, so the tax benefit (40.7%) is overstated. The unexplained rate swing from 25.0% in FY2008 to 40.7% invites suspicion.",
+    "concealment": "Assumptions are disclosed against the market. Forward-looking profit is supported by the cited history of profitability. Sensitivity is limited to a few lines.",
+    "if_true": "The assumptions are above peers' (discount rate versus Moody's Aa index). A valuation allowance is booked in FY2010. Plan returns fall short of 8%. The tax note has weak reconciling items.",
+    "if_false": "The rates match market indices. FY2010 shows a valuation allowance of nil. Actuarial reports and the benchmark curves support the assumptions."
+   },
+   {
+    "id": "H4",
+    "area": "disclosure",
+    "account": "MD&A, non-GAAP EVA, revenue by product group, and liquidity and going-concern disclosures",
+    "how": "The company may omit or soften disclosure of the revenue breakdown, raw-material price-recovery arrangements, the effects of customer bankruptcies and the line-of-credit renewal. EVA target resets may hide poor performance. The decline in sales and margin may be shown as cyclical.",
+    "concealment": "The company promised 'future filings' in the 2009 CORRESP letter and obtained an SEC 'no further comments' letter in April 2009. The 10-K carries the standard forward-looking safe-harbour language.",
+    "if_true": "The FY2009 10-K still does not cover the points the SEC raised. Later comment letters repeat them. The bank line is cut or lapses. Going-concern or liquidity language shifts in FY2010 10-Qs.",
+    "if_false": "The FY2009 10-K gives the expanded EVA, reserve and trend disclosures. The line is renewed. The sources are the FY2009 MD&A and the SEC letters and FY2010 filings."
+   },
+   {
+    "id": "H5",
+    "area": "unusual_transactions",
+    "account": "Delphi Power Products acquisition (SPA, 80%-owned), purchase accounting, lease reserve, and the VAST JV",
+    "how": "Fair values could be set to push costs into the opening balance sheet (the Matamoros lease reserve) and keep post-acquisition earnings higher. Intangibles of $890K and goodwill of $223K could be unimpaired though SPA lost $2.1M. The 80/20 structure with the partner WITTE could move losses to the minority interest. Equity income from VAST ($245K) and the funding of capital calls may flatter results. Delphi is both a customer and the seller.",
+    "concealment": "The amounts are small compared with the total. The SEC asked about lease termination costs and the company said it would add disclosure. VAST is not audited by the same team and is only equity-accounted.",
+    "if_true": "There are impairments or large lease charges later. Purchase price allocations change. SPA losses exceed what the minority interest absorbs. Related-party sales between Delphi and WITTE show up in later filings.",
+    "if_false": "Amounts match the 8-Ks. The reserve is used as planned. The FY2010 SPA loss narrows, and VAST income is steady. The sources are the 8-Ks of 2008-12-12 and later 10-Qs."
+   },
+   {
+    "id": "H6",
+    "area": "other",
+    "account": "Operating expenses and expense classification (SG&A, engineering, cost of sales) and prior-period comparatives",
+    "how": "Operating expenses rose about 8% against a 21% sales fall and cost cuts. Costs may be capitalised into inventory, tooling or PP&E (the Juarez plant). Costs may be moved between cost of sales and SG&A. FY2006 comparatives were reclassified without explanation, and similar presentation changes could hide the true trend.",
+    "concealment": "The changes are called 'reclassifications to conform' and the totals are the same (CFO unchanged). Costs rise because of acquisition and plant relocation, as the company states.",
+    "if_true": "Capex or tooling capitalised exceeds the construction costs. The tooling asset grows faster than programs. Depreciation does not follow the asset base. Cost of sales is out of line with quarterly figures.",
+    "if_false": "The cost increase is traced to SPA start-up, severance, the Juarez move and pension cost. Capex matches the plant budget. The sources are the cash-flow statement and the 10-Qs."
+   }
+  ],
+  "revenue_rebuttal": "Revenue fraud is implausible, though not impossible. Revenue is recognised on shipment of model-specific parts to a few large OEMs under weekly releases, with no backlog and no multi-element or percentage-of-completion contracts. Sales fell 21% in FY2009, in line with the industry's collapse. Receivables fell 27% and DSO was flat at 50. Q4 was 22.4% of the year, below an even 25%, with no period-end spike. Bonuses were not earned, there are no covenants, and there is little pressure to inflate. The residual risks are cut-off and customer price-adjustment or tooling billings, which are covered in H2."
+ }
+}

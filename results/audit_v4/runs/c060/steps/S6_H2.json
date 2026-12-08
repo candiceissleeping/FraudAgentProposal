@@ -1,0 +1,117 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1738244,
+   "duration_ms": 24318,
+   "num_turns": 8,
+   "n_tool_calls": 7,
+   "tool_calls": [
+    [
+     "Grep",
+     "allowance for doubtful|pre-petition|critical vendor|tooling",
+     "/tmp/audit_v4_jail_yqtroh_h/FY2009.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yqtroh_h/external; ls 10q | tail -5; grep -il \"pre-petition\\|prepetition\" 10q/* 8k/* letters/* | head",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yqtroh_h/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_yqtroh_h/FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yqtroh_h/external; grep -i -B2 -A4 \"chrysler\" 8k/2009-05-05* | head -50; grep -i -n \"bankruptcy\\|general motors\\|GM \" 10q/2009-05-08* | head -20; grep -i -n \"allowance\\|tooling\" 10q/2009-05-08* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yqtroh_h; sed -n 2728,2745p FY2009.txt; grep -n -i \"supplier support\\|subsequent event\\|Valuation and qualifying\\|write-off\\|written off\" FY2009.txt | head -20; grep -n -i \"tooling\" external/10q/2009-05-08* | head -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_yqtroh_h; sed -n 2639,2662p FY2009.txt; sed -n 2762,2775p FY2009.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59361,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2009 10-K critical accounting policy on the allowance for doubtful accounts (FY2009.txt, around line 2032) and the Chrysler/GM bankruptcy discussion.",
+   "Read the FY2009 receivables note and its allowance roll-forward (FY2009.txt, around line 2639): $250K opening, $500K provision, $0 written off, $750K closing. The FY2008 and FY2007 rows show $250K with no provision and no write-offs.",
+   "Compared the FY2009 note with the FY2006 Delphi disclosure (FY2009.txt, around line 2136), which says $1.6M of Delphi pre-petition receivables were written off in FY2006.",
+   "Checked the 2009-05-05 8-K and the Q3 FY2009 10-Q (external/8k, external/10q/2009-05-08_2009-03-29.txt) for the Chrysler provision. They give about $2.7M of pre-petition receivables, a $500K increase, and acceptance into the Treasury Auto Supplier Support Program.",
+   "Checked the customer tooling note and balance sheet (FY2009.txt, around lines 2364 and 2730): tooling in progress fell from $3,914K to $1,714K, and costs are billed on formal customer acceptance.",
+   "Checked the subsequent-events paragraph (FY2009.txt, around lines 1889 and 3070), which evaluates events through August 4, 2009 and reports none requiring recognition or disclosure.",
+   "Searched the files for any FY2010 write-off, tooling impairment or plan-related cure discount. The files end on 2009-08-28, so the hypothesis's if-true evidence cannot be observed."
+  ],
+  "anomalies": [
+   {
+    "item": "Allowance of only $750K (4.4% of receivables) against $7.0M owed by GM and $2.6M by Chrysler while both were in Chapter 11. No specific reserve for GM or Ford.",
+    "explained": "partly",
+    "why": "Management says most pre-petition amounts were paid on normal terms and that Chrysler was in the Treasury supplier program. That rests on management's own statements. The auditor's unqualified opinion on the financial statements and on internal control is independent support but weak. No outside evidence of collection is in the files."
+   },
+   {
+    "item": "The allowance stayed at $250K for FY2005 to FY2008 with no provision and no write-off, although the Delphi bankruptcy in FY2006 involved a $3.2M reserve increase on a $3.7M receivable. The 10-K says $1.6M was written off.",
+    "explained": "partly",
+    "why": "Contemporaneous 8-K and 10-K disclosures show the Delphi loss was recognised in FY2006, which is a retrospective check that went the right way. The FY2009 roll-forward does not show the reserve moving through the allowance. The $3.2M versus $1.6M difference is not reconciled in what was read."
+   },
+   {
+    "item": "Customer tooling in progress fell from $3.9M to $1.7M. The policy is to bill on formal customer acceptance, and there is no tooling roll-forward or impairment test disclosure.",
+    "explained": "partly",
+    "why": "The decline is consistent with lower program launches, and no tooling write-down is disclosed. There is no independent evidence on recoverability from GM or Chrysler."
+   },
+   {
+    "item": "Possible deferral of losses to FY2010: the Chrysler provision was booked in Q3, not Q4, and the year-end subsequent-events note reports nothing.",
+    "explained": "partly",
+    "why": "The Chrysler provision was timely: it was recorded in Q3 after the April 30 filing, and the 8-K was prompt. The SEC comment letter of March 2009 addressed other reserves and receivable liquidity, and its April 2009 closing letter had no further comments. This is independent but pre-dates the GM filing. Whether the GM and Chrysler receivables were collected cannot be tested because the files stop at August 28, 2009."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt (10-K/Exhibit 13, allowance note and critical accounting policies)",
+    "kind": "management",
+    "detail": "Allowance roll-forward $250K, +$500K, $0 written off, $750K. 'The bankruptcy filings did not significantly impact the collection of pre-bankruptcy receivable balances'; 'minor past-due pre-bankruptcy receivable balances' remain; the reserve is 'adequate'."
+   },
+   {
+    "file": "external/8k/2009-05-05 and external/10q/2009-05-08_2009-03-29.txt",
+    "kind": "management",
+    "detail": "$500K provision against about $2.7M of Chrysler pre-petition receivables. 'A portion' may be uncollectible; the company was accepted into the Treasury Auto Supplier Support Program."
+   },
+   {
+    "file": "FY2009.txt (auditor's reports)",
+    "kind": "independent",
+    "detail": "Grant Thornton, August 24, 2009: unqualified opinions on the financial statements and on internal control, with an added explanatory paragraph on the LIFO to FIFO change only. No comment on the allowance."
+   },
+   {
+    "file": "external/letters (2009-03-26 comment letter, 2009-04-08 response, 2009-04-29 closing letter)",
+    "kind": "independent",
+    "detail": "The SEC asked about liquidity effects of customer difficulties on receivables and about the 'vague' Other Reserves disclosure. It closed with 'no further comments' and demanded no restatement. The review pre-dates the GM bankruptcy."
+   },
+   {
+    "file": "FY2009.txt (balance sheet and tooling note)",
+    "kind": "management",
+    "detail": "Customer tooling in progress $1,714K (FY2008 $3,914K). Costs are billed on formal customer acceptance."
+   }
+  ],
+  "innocent_explanation": "The loss exposure on these large OEM receivables is modest. GM and Chrysler kept paying suppliers for pre-bankruptcy parts, and the Treasury Auto Supplier Support Program guaranteed Chrysler and GM supplier receivables. The provision was recorded promptly in Q3, and the company has a history of booking the Delphi loss when it occurred. Tooling fell with fewer launches. The thin allowance therefore reflects realistic expected losses and not earnings management. The hypothesis cannot be tested directly because FY2010 collections and write-offs are outside the filings."
+ }
+}

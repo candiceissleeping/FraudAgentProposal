@@ -1,0 +1,155 @@
+{
+ "step": "S6_H1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2021698,
+   "duration_ms": 37427,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)excess and obsolete|obsolescence|inventory reserve|reserve for (excess|obsolete)|purchasing and inventory",
+     "/tmp/audit_v4_jail_1md1bqxy/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "(?i)inventor",
+     "/tmp/audit_v4_jail_1md1bqxy/external/letters"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1md1bqxy/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)(write-?off|charged|deductions|balance at).*|Schedule II|valuation and qualifying",
+     "/tmp/audit_v4_jail_1md1bqxy/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "(?i)^(Gross profit|Gross margin|Inventor(y|ies)[^|]*\\|)",
+     "/tmp/audit_v4_jail_1md1bqxy/external/10q"
+    ],
+    [
+     "Grep",
+     "(?i)Reserve for excess|Total inventories|Work-in-process|Raw materials \\|",
+     "/tmp/audit_v4_jail_1md1bqxy"
+    ],
+    [
+     "Grep",
+     "(?i)inventor",
+     "/tmp/audit_v4_jail_1md1bqxy/external/10q/2012-02-13_2011-12-30.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_1md1bqxy/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)inventor",
+     "/tmp/audit_v4_jail_1md1bqxy/external/8k/2012-11-20_0001144204-12-064059.txt"
+    ],
+    [
+     "Grep",
+     "(?i)inventor",
+     "/tmp/audit_v4_jail_1md1bqxy/external/letters/2010-03-25_CORRESP_0001144204-10-015557.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67967,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H1",
+  "tests_done": [
+   "Read the FY2012 MD&A gross-profit paragraph (FY2012.txt, about line 1254). It credits the 8.5% gross-profit rise to volume, mix and 'improvements in purchasing and inventory management', with no quantification.",
+   "Compared the inventory notes across FY2010-FY2012 (FY2010.txt, FY2011.txt, FY2012.txt). Gross inventory and the reserve moved as follows: FY2009 $7,070K / $579K, FY2010 $12,979K / $911K, FY2011 $16,990K / $897K, FY2012 $20,608K / $1,260K.",
+   "Computed reserve ratios: 8.2%, 7.0%, 5.3% and 6.1% of gross inventory for FY2009-FY2012. The FY2011 ratio is the low point and FY2012 partly recovered.",
+   "Looked in FY2012.txt for an inventory reserve rollforward (provision, write-offs, usage) and found none. Note 4 gives the allowance for doubtful accounts activity, with write-offs of $0 in FY2012 and $16K in FY2011, but no equivalent for inventory. A retrospective comparison of past provisions with later write-offs cannot be done directly.",
+   "Checked the Q1 FY2012 10-Q (external/10q/2012-02-13_2011-12-30.txt). The reserve was $1,076K on gross inventory of $18,187K (5.9%), rising from $897K at year end. Reserve additions came during the year and were not concentrated in Q4.",
+   "Compared the work-in-process and raw-material split (FY2011.txt, FY2012.txt). WIP rose from $6.8M to $8.2M (+20%) and raw materials from $8.5M to $10.7M (+26%). Both rose in step with the 20% total, with finished goods about flat ($1.7M), so the growth is not concentrated in the judgemental WIP line.",
+   "Searched the SEC comment letters (external/letters/). The only 'inventor' hit is a word-play in the 2010-03-25 response. The staff never questioned inventory costing, reserves or cost of sales.",
+   "Checked the 11/20/2012 earnings 8-K (external/8k/2012-11-20_0001144204-12-064059.txt). Inventory of $19,348K ties to the 10-K. It gives no new information on a write-down or true-up.",
+   "Reviewed the program's quarterly series from the notes. Inventory was $17.1M, $19.0M, $19.6M and $19.3M in FY2012 and eased in Q4. Quarterly CFO was positive in all four quarters, and FY2012 Q4 shares of revenue (25.6%) and net income (25.8%) are normal.",
+   "Checked external/events.md and the filings through 11/26/2012 for NT filings, 8-K Item 4.02 non-reliance, restatements, auditor changes and inventory-related insider selling. None exist. Insiders were net buyers in 2011Q3 and 2012Q1."
+  ],
+  "anomalies": [
+   {
+    "item": "Inventory grew 20.2% against sales growth of 8.8%, inventory days rose from 54 to 60, and backlog fell 22%",
+    "explained": "partly",
+    "why": "The mix of the increase (raw materials +26%, WIP +20%, finished goods flat) fits a component build for the new $17M medical order and safety stock. That explanation rests on management's own narrative, and there is no independent confirmation. The filings show no write-down, no SEC question and no restatement, but those are only weak negative evidence."
+   },
+   {
+    "item": "The excess/obsolete reserve is about 6% of gross inventory. It fell to 5.3% in FY2011 while inventory grew 31%, then rose to 6.1% in FY2012 (from $897K to $1,260K)",
+    "explained": "partly",
+    "why": "The FY2012 increase of $363K (+40%) is in the earnings-unfavourable direction and outpaced inventory growth, which is not what an inflated-inventory story predicts. The FY2011 dip and the absence of an inventory rollforward leave the retrospective test incomplete, and the reserve rests on management judgement."
+   },
+   {
+    "item": "FY2012 gross margin of 19.3% is attributed to 'improvements in purchasing and inventory management', and quarterly margin ranged from 16.2% to 21.7%",
+    "explained": "no",
+    "why": "The attribution is management's own and unquantified. The wide quarterly swing (Q2 21.7%, Q4 18.3%) is not independently explained, and a Q4 fall in margin is the opposite of Q4 margin support. The full-year margin is flat against the recast FY2011 figure, so there is no step-up to explain."
+   },
+   {
+    "item": "The FY2011 $1.5M reclassification from cost of sales to S&A, disclosed only generically",
+    "explained": "no",
+    "why": "No specific reason is given and there is no independent confirmation. It leaves operating income unchanged, so it shifts classification rather than profit. Moving cost out of cost of sales in the other direction would have helped gross margin, but the recast lowered FY2011 cost of sales and made FY2012 look flat. It is a disclosure weakness more than evidence of inventory manipulation."
+   },
+   {
+    "item": "Inventory costing at SCB (excluded from the FY2011 ICFR scope), an outsourced part-time CFO and a small auditor",
+    "explained": "no",
+    "why": "These are control-environment risk factors, and nothing independent confirms or refutes cost errors. SCB was in the FY2012 scope, with no weakness reported and no auditor ICFR opinion. Audit fees are small."
+   },
+   {
+    "item": "Strong Q4 FY2011 inventory release ($2.4M) and cash flow ($10.9M)",
+    "explained": "no",
+    "why": "Inventory fell in Q4 FY2011 (from $17.5M to $16.1M), which is a cash-flow, not an overstatement, pattern. The cause is not given. It points to year-end working-capital management, not to inflated inventory."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "MD&A: gross profit +8.5% to $28.0M from 'changes in product mix and improvements in purchasing and inventory management'. Note: total inventories $20,608K, reserve $(1,260)K, net $19,348K; WIP $8,215K, raw materials $10,732K."
+   },
+   {
+    "file": "FY2011.txt and FY2010.txt",
+    "kind": "management",
+    "detail": "Reserves of $897K on $16,990K gross (FY2011) and $911K on $12,979K (FY2010), about 5.3% and 7.0%. WIP $6,821K and $3,974K. No rollforward is presented."
+   },
+   {
+    "file": "external/10q/2012-02-13_2011-12-30.txt",
+    "kind": "management",
+    "detail": "Q1 FY2012 inventory $18,187K gross with a $1,076K reserve. Inventory build described as funding growth. Cash used for inventory of $1.0M."
+   },
+   {
+    "file": "external/letters/ (2010 comment letters and responses)",
+    "kind": "independent",
+    "detail": "The SEC staff raised the customer name, the contractual obligations table, the auditor's report scope and the deferred tax allowance. It raised nothing on inventory or cost of sales. The review was closed on 2010-04-30."
+   },
+   {
+    "file": "external/events.md and external/nt.csv",
+    "kind": "independent",
+    "detail": "No NT 10-K, no Item 4.02 non-reliance 8-K, no amended 10-K and no auditor change. Insiders were net buyers in 2011Q3 and 2012Q1, with no sales around the Q4 FY2012 close."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "EFP Rotenberg unqualified opinion dated 2012-11-26. This carries limited weight given the firm's small size and the absence of an ICFR audit."
+   },
+   {
+    "file": "Program indicators (from the notes)",
+    "kind": "independent",
+    "detail": "M-score -2.65, below the -1.78 threshold. F-score 1.64, with ch_inv 0.037 and soft assets 0.778. Operating cash flow of $13.0M exceeds net income of $7.8M, and accruals are negative."
+   }
+  ],
+  "innocent_explanation": "The FY2012 inventory build most plausibly reflects a ramp-up for the large new medical order, safety stock for component shortages and a full year of SCB. Raw materials and WIP rose in proportion, finished goods were flat, and Q4 inventory eased. The reserve rose faster than inventory, to about 6% of gross, which is conservative for FY2012. Gross margin was flat against the recast FY2011 level, so there was no margin step-up to manufacture. The $1.5M reclassification moved cost between expense lines without changing income. Operating cash flow above net income with negative accruals does not fit inventory-driven income inflation. The filings show no SEC inventory comments, restatement or write-down. These are weak negatives, and the lack of an inventory rollforward and the unexplained reclassification leave a residual, low risk."
+ }
+}

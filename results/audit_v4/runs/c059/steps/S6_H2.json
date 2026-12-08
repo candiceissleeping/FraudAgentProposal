@@ -1,0 +1,114 @@
+{
+ "step": "S6_H2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1691446,
+   "duration_ms": 21922,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_l4hju4o9; ls external/10q | tail -5; grep -n -i -E \"days sales|receivable\" FY2012.txt | head -40; grep -n -i -E \"bill and hold|bill-and-hold|returns|credit memo\" FY2012.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_l4hju4o9; sed -n 1920,1935p FY2012.txt; grep -n -i -E \"receivable|days|backlog\" external/10q/2012-08-09_2012-06-29.txt | head -20; grep -n -i -E \"receivable|DSO|collect\" external/8k/2012-11-20*.txt | head; grep -i -n -E \"revenue|sales\" external/letters/*2010* | head -10",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_l4hju4o9; sed -n 1580,1592p external/10q/2012-08-09_2012-06-29.txt; grep -n -i -E \"accounts receivable|higher receiv|receivable\" FY2012.txt | sed -n 1,3p; grep -n -i -E \"cash flow|working capital\" FY2012.txt | grep -i -E \"receiv\" | head; grep -n -i \"Sigma\" external/10q/2012-08-",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67287,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H2",
+  "tests_done": [
+   "Read the FY2012 revenue-recognition note: product revenue is recognised on shipment or title transfer. Material-management revenue is under 5% of sales. There is no bill-and-hold or percentage-of-completion policy (FY2012.txt).",
+   "Compared quarterly AR and sales from the program table. AR was 19.4M, 21.0M, 22.7M and 23.2M while sales were 33.9M, 38.0M, 36.0M and 37.1M. Q4 sales were 3% above Q3 and in line with Q2, so there is no Q4 revenue spike (10-Q files, FY2012.txt).",
+   "Checked receivable concentration. At 6/29/12 two customers held 22.8% of AR, and at 9/30/12 one customer held 10%. Concentration fell at year end, which does not fit pulling GE or Sigma shipments into Q4 (external/10q/2012-08-09_2012-06-29.txt, FY2012.txt).",
+   "Read the Q3 FY2012 10-Q liquidity discussion. It attributes the nine-month working-capital outflow of $6.9M to higher receivables and inventories (external/10q/2012-08-09_2012-06-29.txt).",
+   "Checked the allowance for doubtful accounts, which rose from 305K to 406K (1.8% of AR). The program ratios show no reserve release (annual figures).",
+   "Looked for a Q1 FY2013 10-Q, post-year-end collections and credit notes. The files end on 2012-11-26, so no Q1 FY2013 10-Q is available. The 8-K of 2012-11-20 gives no collection data (external/8k/2012-11-20_0001144204-12-064059.txt).",
+   "Checked the SEC comment letters of 2010. They covered customer identity, the tax allowance and the Val-U-Tech allocation. They did not ask about revenue recognition or cut-off (external/letters/).",
+   "Checked the NT filings, proxy and Form 4 data. There are no late filings. Insiders bought stock in 2011Q3 and 2012Q1, and the notes record no sales around the FY2012 close (external/nt.csv, external/form4.csv).",
+   "Compared the 9/30/12 AR balance in the 8-K with the 10-K. Both show 23,193 (external/8k/2012-11-20_0001144204-12-064059.txt, FY2012.txt)."
+  ],
+  "anomalies": [
+   {
+    "item": "AR grew 19.4% on sales up 8.8%, and DSO rose from 53 to 58 days. About $2.1M of AR is above what a constant DSO implies.",
+    "explained": "partly",
+    "why": "The 10-Qs show the build was gradual through the year and is in line with reported working-capital use, and Q4 sales were not abnormal. AR concentration fell at year end. No independent evidence such as collections, ageing or confirmations is public, and the explanation rests on management's own MD&A."
+   },
+   {
+    "item": "AR rose every quarter while sales were flat after Q2.",
+    "explained": "partly",
+    "why": "The Q3 10-Q cites higher receivables. The GE ramp-up (+$19.3M industrial) is a plausible driver, but it comes from management narrative. The annual and 10-Q figures reconcile, but that is only internal consistency."
+   },
+   {
+    "item": "Q4 revenue pulled in to meet guidance and bonus targets.",
+    "explained": "yes",
+    "why": "Q4 sales of 37.1M were 25.6% of the year, and Q4 net income was a normal 25.8% share, with gross margin lower in Q4. There is no year-end concentration, and Q4 profit was below Q4 FY2011. The guidance-range closeness is circumstantial only."
+   },
+   {
+    "item": "The Q1 FY2013 reversal, post-year-end credit notes and collections cannot be tested.",
+    "explained": "no",
+    "why": "The filing cut-off is 2012-11-26, so the decisive subsequent-event evidence is unavailable. This is an untestable gap, not evidence in either direction."
+   },
+   {
+    "item": "No independent evidence on cut-off. The auditor is a small local firm, there is no ICFR audit, and the CFO is a part-time outsourced contractor.",
+    "explained": "no",
+    "why": "The unqualified audit opinion is the only independent comfort, and it is weak given the audit-fee level and the lack of ICFR attestation. The SEC reviews did not reach revenue."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Revenue policy: shipment or title transfer. AR 23,193 vs 19,423. Material-management revenue <5%. One customer was 10% of AR."
+   },
+   {
+    "file": "external/10q/2012-08-09_2012-06-29.txt",
+    "kind": "management",
+    "detail": "AR 22,678 at Q3. 'higher receivables and inventories'. Two customers were 22.8% of AR at 6/29/12."
+   },
+   {
+    "file": "external/8k/2012-11-20_0001144204-12-064059.txt",
+    "kind": "management",
+    "detail": "Press release balance sheet AR 23,193, consistent with the 10-K."
+   },
+   {
+    "file": "external/letters/2010-02-08_UPLOAD_0000000000-10-007603.txt",
+    "kind": "independent",
+    "detail": "SEC comments on the FY2009 10-K cover customer disclosure and taxes, with no revenue-recognition or cut-off comment."
+   },
+   {
+    "file": "external/nt.csv",
+    "kind": "independent",
+    "detail": "Empty: no late-filing notices."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Insider buying in 2011Q3 and 2012Q1. No insider sales around the FY2012 close."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "EFP Rotenberg unqualified opinion dated 11/26/2012, with no ICFR opinion."
+   }
+  ],
+  "innocent_explanation": "The GE ramp-up and the new $17M medical order raised billings late in the year. Billing timing and slightly slower payment from a few large customers increased AR gradually, and the AR rise was matched by inventory build for the new programs. Quarterly AR and sales both rose through the year, and Q4 revenue was not unusual."
+ }
+}

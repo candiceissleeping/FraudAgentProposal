@@ -1,0 +1,255 @@
+{
+ "step": "S1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.6740451000000002,
+   "duration_ms": 116716,
+   "num_turns": 36,
+   "n_tool_calls": 35,
+   "tool_calls": [
+    [
+     "Read",
+     "/tmp/audit_v4_jail_dzunpgoc/external/events.md",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; ls -la . external | head -60; wc -l FY*.txt; cat external/proxy_index.csv | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external; ls letters proxy 8k | head -80; cat letters.csv nt.csv; grep '^2009-08-28' proxy_index.csv | head -80; head -c 3000 form4.csv",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n \"^#\\|=====\" index.md | sed -n 1,400p | grep -i -n \"FY2009\" | head -80",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 174,260p index.md; tail -n +2 external/form4.csv | awk -F, '$1>\"2005-06\"' | cut -d, -f1,3,7,9-12 | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 174,260p index.md; grep -E '^(2005-(0[7-9]|1)|2006|2007|2008|2009)' external/form4.csv | cut -d, -f1,3,7,9-12",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_dzunpgoc/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_dzunpgoc/FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n \"Item 9A\\|Item 9\\.\\|Controls and Procedures\\|material weakness\" FY2009.txt | head -30; sed -n 1700,1830p FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 1440,1700p FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 1330,1440p FY2009.txt; sed -n 1905,2100p FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 2660,2760p FY2009.txt; sed -n 2800,2870p FY2009.txt; sed -n 3640,3770p FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n \"LIFO\\|preferab\" FY2009.txt | head -40; grep -n -i \"restat\" FY2009.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external; cat letters/2009-04-08_UPLOAD*.txt; cat letters/2009-04-29*.txt; head -c 9000 letters/2009-04-08_CORRESP*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/8k; cat 2009-05-01*.txt | head -60; sed -n 1,80p 2009-05-05*.txt | cut -c1-1500; cat 2005-10-14*.txt | head -50; cat 2009-03-02*.txt | head -60; cat 2004-09-24*.txt | head -40; cat 2006-05-25*.txt | head -40",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/8k; for f in 2009-05-01*.txt 2009-05-05*.txt 2005-10-14*.txt 2009-03-02*.txt 2004-09-24*.txt 2006-05-25*.txt; do echo \"=== $f\"; head -c 3500 $f; done",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/8k; head -c 3500 2009-05-01_0001042167-09-000078.txt; echo ======; head -c 4500 2009-05-05_0001042167-09-000080.txt; echo =====; head -c 3000 2005-10-14_0001042167-05-000416.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/8k; head -c 2500 2009-03-02_0001042167-09-000050.txt; echo =====; head -c 2500 2004-09-24_0001042167-04-000313.txt; echo =====; head -c 2500 2006-05-25_0001042167-06-000256.txt; echo ====; head -c 2500 2008-05-28_0001042167-08-000114.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; for y in 2005 2006 2007 2008; do echo \"#### $y\"; grep -n \"Grant Thornton\\|Deloitte\\|Ernst\\|PricewaterhouseCoopers\\|KPMG\\|Item 3\\. Legal\" FY$y.txt | head -12; done; grep -n \"Five Year Financial Summary\\|FIVE YEAR\" FY2009.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n \"Grant Thornton\\|Deloitte\\|Ernst\\|PricewaterhouseCoopers\\|KPMG\\|Legal Proceedings\" FY2005.txt FY2006.txt FY2007.txt FY2008.txt | head -60; grep -n \"Five Year Financial Summary\\|FIVE YEAR\" FY2009.txt | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 440,460p FY2005.txt; sed -n 570,600p FY2005.txt; sed -n 385,395p FY2005.txt; sed -n 2640,2700p FY2005.txt | cut -c1-400",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n \"Net sales\\|Net income\\|Cash and cash\\|Total assets\" FY2009.txt | sed -n 1,40p; grep -n -i \"locks and keys\\|Product Groups\\|percent of.*sales\" FY2009.txt | head -20",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 3780,3865p FY2009.txt; sed -n 1020,1060p FY2009.txt; sed -n 1140,1175p FY2009.txt; sed -n 3570,3600p FY2009.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/proxy; sed -n 120,260p 2009-08-28.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/proxy; wc -l 2009-08-28.txt; sed -n 761,800p 2009-08-28.txt | tr '\\n' ' '; echo; sed -n 1900,2070p 2009-08-28.txt | tr '\\n' ' ' | tr -s ' ' | fold -w 220",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/proxy; sed -n 770,830p 2009-08-28.txt | tr '\\n' ' ' | tr -s ' '; echo; grep -n -i \"related person\\|Stratton.*salary\\|Employment Agreement\\|change.in.control\\|independent\" 2009-08-28.txt | head -40; sed -n 2940,3010p 2009-08-28.txt | tr '\\n' ' ' | tr -s ' '",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/proxy; sed -n 575,600p 2009-08-28.txt | tr '\\n' ' ' | tr -s ' '; echo; sed -n 1822,1840p 2009-08-28.txt | tr '\\n' ' '; echo; grep -n \"Related Person Transactions\" 2009-08-28.txt; awk 'NR>=4900 && NR<=5153' 2009-08-28.txt | grep -n -i \"related person\" | head; g",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; sed -n 3600,3640p FY2009.txt | tr '\\n' ' ' | tr -s ' '; echo; grep -n \"Stock Repurchase\\|special dividend\\|special cash\" FY2008.txt | head -8; grep -n -i \"line of credit\" FY2005.txt FY2007.txt FY2008.txt | head -12; grep -n -i \"stratton\" FY2005.txt | head -3",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc/external/proxy; grep -n -i -A8 \"Related Person Transactions$\" 2009-08-28.txt | tail -30; grep -n -i \"has not been any\\|no related\\|not aware of any\" 2009-08-28.txt | head; grep -n -i \"Harold M. Stratton II\" 2009-08-28.txt | head -5",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_dzunpgoc; grep -n -i \"material weakness\\|not effective\\|ineffective\" FY2005.txt FY2006.txt FY2007.txt FY2008.txt | head; grep -n -i \"line of credit\" FY2008.txt | head -6; grep -n -i \"special dividend\\|\\$1.00 per share\\|special cash\" FY2008.txt | head -5; grep -n -i \"Delphi\" FY2",
+     ""
+    ],
+    [
+     "Grep",
+     "Transactions With Related Persons|Related Person Transactions",
+     "/tmp/audit_v4_jail_dzunpgoc/external/proxy/2009-08-28.txt"
+    ],
+    [
+     "Grep",
+     "material weakness|not effective|special dividend|special cash|Delphi.*reserve",
+     "/tmp/audit_v4_jail_dzunpgoc"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_dzunpgoc/external/proxy/2009-08-28.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_dzunpgoc/external/proxy/2009-08-28.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "special dividend|Line of Credit.*(expire|renew)|\\$50 million|Delphi.*bankrupt|provision for doubtful",
+     "/tmp/audit_v4_jail_dzunpgoc"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 4633,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "industry_and_competition": "STRATTEC (Milwaukee, Wisconsin; spun off from Briggs & Stratton in 1995; NASDAQ: STRT) is a Tier 2 and some Tier 1 supplier of automotive access and security products to North American vehicle makers. Products are locks and keys, ignition lock housings, latches, power sliding door, liftgate and decklid systems, and door handles. The 10-K says it is the world's largest producer of automotive locks and keys, with 'a dominant share of the North American markets'. Competitors named in the FY2009 10-K: Huf, Ushin-Ortech, Tokai-Rika, Alpha-Tech, Valeo, Honda Lock, Methode, Shin Chang, Magna, Edscha, Stabilus, Aisin, Brose, Mitsuba, Ohi, Kiekert, Inteva and Gecom. Sourcing is by competitive bid. Customers 'actively encourage competition', price pressure is strong, and annual productivity price-downs are built into contracts. Conditions worsened over the five years. Net sales fell every year, from $190.3M (FY2005) to $181.2M, $167.7M, $159.6M and $126.1M (FY2009). Gross margin fell from 22.5% to 10.5%. Causes: Detroit-3 market-share loss and weaker truck/SUV demand, raw-material (zinc, brass) cost inflation that customers only partly reimbursed, and a 12-week strike at a GM supplier in FY2008. In FY2009 North American vehicle builds hit a '27 year low'. Chrysler filed for Chapter 11 on 2009-04-30 and GM on 2009-06-01. May and June 2009 sales were about 45% below April. The company expects builds to stay below the previous 15–16 million units a year for 5 years. Operating loss in FY2009 was $12.7M. R&D is about $1.9M a year. Emerging electronics could bring new competitors.",
+  "revenue_sources": "Four product groups: Locks and Keys; Latches and Power Access Devices; Driver Control/Ignition Lock Housings; Electrical. The company does not report revenue by group. The SEC staff asked for this in March 2009 (SFAS 131 comment 6). Most sales are model-specific parts for new vehicles, plus service and aftermarket sales to locksmith distributors. Export sales (Canada, Mexico, Korea) were $28.1M, or 22% of sales, in FY2009 ($25.7M, 16%, in FY2008; $30.6M, 18%, in FY2007). The Delphi Power Products acquisition (effective 2008-11-30) added SPA, which contributed about $11.4M of FY2009 sales: Chrysler $9.8M, GM $0.8M and Ford $0.8M. ADAC-STRATTEC LLC (50.1% owned, door handles, Mexico) had sales of $5.2M in FY2008. Net sales by year (FY2005 to FY2009, $M): 190.3, 181.2, 167.7, 159.6, 126.1.",
+  "revenue_recognition": "Policy: 'Revenue is recognized upon the shipment of products, which is when title passes, payment terms are final, we have no remaining obligations and the customer is required to pay', net of estimated returns and discounts. Customers issue a blanket purchase order for each model year, with weekly release schedules. Contracts for a vehicle program are awarded 1–3 years before production and include annual price-downs. The company is a just-in-time supplier with no backlog. Since FY2008 it has quoted quarterly raw-material price adjustments. These are negotiated customer by customer and are not standard. The SEC asked about this in March 2009 and the company agreed to expand the MD&A disclosure. Tooling costs that customers reimburse are accumulated on the balance sheet and billed on formal customer acceptance. Other tooling is capitalised and amortised over the product life. Shipment-based recognition is simple. The main risks are cut-off at period end, price-adjustment and tooling billings, and returns estimates.",
+  "customers_and_suppliers": "Four customers made up 71% of FY2009 sales (80% in FY2007; 75% in FY2008). FY2009 sales: GM $39.2M (31%), Chrysler $31.9M (25%), Ford $12.6M (10%) and Delphi $6.3M (5%). FY2007 comparatives were Chrysler 35%, GM 21%, Ford 13% and Delphi 11%. Receivables at 28 June 2009 were $12.2M, 71% of gross receivables: GM $7.0M (41%), Chrysler $2.6M (15%), Ford $2.4M (14%) and Delphi $0.1M (1%). Customers GM and Chrysler were in bankruptcy and Ford was at risk. Delphi filed for Chapter 11 on 2005-10-08. The FY2006 allowance was raised by $3.2M against a $3.7M pre-petition receivable, giving a $1.6M net provision. A $0.5M provision was added in Q3 FY2009 for Chrysler's $2.7M pre-petition receivable. Suppliers: raw materials are zinc, brass, magnesium, aluminium and plastic resins, with one primary vendor per commodity. About 24% of FY2009 purchases came from four major suppliers (25% from three in FY2008; 31% in FY2007). The company has no significant supply problems and does not hedge zinc or the Mexican peso. About 12.7% of its 1,655 employees (210 people, all Milwaukee production staff) are unionised. The contract runs to 30 June 2012. There was a 16-day strike in 2001.",
+  "financing_and_covenants": "No debt and no borrowings under any facility in FY2007–FY2009. There is a $50M unsecured short-term line of credit with M&I Marshall & Ilsley Bank that expires 31 October 2009. FY2009 says it 'is not subject to any covenants'. FY2005 said it had 'various restrictive non-financial covenants' and restrictions on dividends. The company says it is negotiating a renewal 'at a reduced available borrowing amount'. The SEC letter of March 2009 refers to the 'recent expiration' of the line, so renewal is a live issue. No regulatory capital requirements apply. Cash fell from $51.5M (June 2008) to $22.8M (June 2009). Operating cash flow was −$6.8M in FY2009 (+$3.8M in FY2008). Capex was $12.5M (FY2008: $10.9M) and is planned at about $5M in FY2010. The qualified pension plan is underfunded: the liability was $14.5M at FY2009 and there is $36.2M of unrecognised actuarial losses. The funded-status adjustment added $17.8M of liability in FY2009, and 2010 contributions of about $4M ($7.5M including postretirement) are planned. Capital returns: $136.4M of cumulative buybacks (3,655,322 shares). 193,989 shares ($6.2M) were bought in FY2009 and the company expects minimal buybacks in FY2010. A special dividend was declared in August 2007, giving $1.60 per share in FY2008. Dividends were suspended on 2009-02-26 after two $0.15 quarterly payments. Contractual obligations are small ($20.3M in total). No market-risk instruments are held. No debt or equity issues are planned.",
+  "investments_acquisitions_unconsolidated": "(1) VAST LLC, a one-third joint venture with WITTE Automotive (Germany) and ADAC Automotive, is equity-accounted. It holds ventures in Brazil, China (VAST Fuzhou, VAST Great Shanghai) and branch offices in Korea and Japan. Equity earnings were $245K in FY2009 and $561K in FY2008. STRATTEC contributed $551K of a $1.7M partner capital call in FY2009. A large ignition-housing program originally planned for VAST Fuzhou was moved back to North American plants. (2) ADAC-STRATTEC LLC (formed 27 October 2006, 50.1% owned) is consolidated, with a minority interest. (3) Delphi Power Products acquisition, effective 2008-11-30, bought with WITTE for about $7.3M. The North American portion cost about $4.4M, of which STRATTEC paid about $3.5M, through STRATTEC POWER ACCESS LLC (80% STRATTEC, 20% WITTE). The Asian portion was bought on 12 February 2009 for about $0.5M. Intangibles are $890K, amortised over 9 years, and goodwill is about $223K. SPA lost about $2.1M in FY2009. The acquired finished-goods inventory was written to selling price less costs to sell, giving a $152K non-recurring cost-of-sales charge. A purchase-accounting reserve was set up for the Matamoros lease. The company announced the deal on 2008-05-28 and closed it on 2008-12-12. (4) A Rabbi Trust funds the SERP and is held as trading securities (a $393K loss in FY2009). (5) A new owned plant in Juarez was completed in November 2008 and the leased plants were vacated in February 2009. No special-purpose or off-balance-sheet entities beyond the JVs are disclosed.",
+  "judgemental_policies_and_estimates": [
+   "Pension and postretirement health obligations and expense: discount rate 6.86% (down 0.27 points), expected return on plan assets reduced from 8.25% to 8.0% for FY2010, salary scale cut from 3.5% to 3%, mortality and early-retirement assumptions, health-care trend rates. $36.2M of unrecognised actuarial losses and $19.3M of deferred asset losses.",
+   "Allowance for doubtful accounts: heavy customer concentration, with Chrysler and GM in bankruptcy. $500K added in FY2009. FY2006 Delphi reserve of $3.2M.",
+   "Other reserves: Milwaukee solvent-spill environmental reserve (1985 spill, based on a third-party assessment), self-insured medical/dental and workers' compensation IBNR, repair and maintenance supply parts obsolescence reserve (about $1.9M gross balance). The SEC said the disclosure on these was 'vague'.",
+   "Inventory costing: changed from LIFO to FIFO in Q4 FY2009 and applied retrospectively (SFAS 154). This raised retained earnings by about $2.2M at 3 July 2006, cut FY2008 net income from $3,267K to $2,781K, and moved inventories by about +$4.0M at FY2008. A preferability letter is filed as EX-18. Excess and obsolete inventory is also an estimate.",
+   "Deferred tax assets: $3.3M of loss and credit carry-forwards (expiring 2017–2029) with no valuation allowance despite the FY2009 loss. Uncertain tax benefits of $1.2M. Effective tax rate of 40.7% in FY2009 against 25.0% in FY2008. Mexican tax benefits ($573K favourable adjustment in FY2008).",
+   "Stock-based compensation (Black-Scholes).",
+   "Tooling in progress and customer reimbursement.",
+   "Purchase accounting for Delphi Power Products: intangibles, goodwill and the lease reserve.",
+   "Long-lived asset recoverability: the customer-specific asset disposal in FY2008 ($382K loss) and low vehicle volumes.",
+   "Price adjustments and recovery of raw-material costs.",
+   "Equity-method investments in VAST."
+  ],
+  "performance_measures_and_targets": "Management and the board focus on Economic Value Added (EVA), a non-GAAP measure: net operating profit after cash-basis taxes less a capital charge. The charge is cost of capital (10%, 80% equity and 20% debt weighting, with Stern Stewart's risk premium and index) times average net capital employed. Cash was added to capital employed in FY2008, which raised the capital charge. The SEC (comment 1, March 2009) asked for a fuller explanation of why EVA is useful and what negative EVA means. The company agreed to expand the disclosure in future filings. Targets and results: FY2008 target +$1.15M against actual −$6.3M. FY2009 target −$2.3M against actual −$13.7M (net operating loss after taxes −$5.2M; average capital $84.8M; capital charge $8.5M). The FY2010 target was set on 18 August 2009 at −$7.5M, which is a $6.2M improvement on the FY2009 actual. The plan's company performance factor is based on a targeted cash-based return on capital. The 'Bonus Bank' pays up to 125% of target plus 33% of the banked balance. The CEO's target bonus is 75% of base salary, against 35–45% for other officers. Bonus formula: base salary × target award × (50% company factor + 50% individual factor). The Compensation Committee may set the cost of capital at a different level and may grant discretionary bonuses for events such as an acquisition. Actual EVA missed target in each of FY2006–FY2009, so no bonuses were paid to executives or associates in any of those years (the proxy says FY2007–FY2009 for the named officers). That lowers the incentive to inflate results, although the EVA target was reset to a negative figure in FY2009 and FY2010. Equity awards are restricted shares (annual grants of 400–1,000 shares) and options (187,780 outstanding at a $58.74 weighted-average exercise price, far above the $13.90 June 2009 price). Executive salaries were frozen from 1 January 2009. The CEO's salary was cut to $327,000 and salaried staff pay was reduced on 15 May 2009. Other measures: gross margin (10.5%), sales by customer, cash, and pension funding. There are no debt covenants. Analysts focus on North American build rates and the customers' viability.",
+  "changes_over_five_years": [
+   "Sales fell 34% from $190.3M (FY2005) to $126.1M (FY2009). Operating income went from $22.1M to a $12.7M loss. Net income went from $15.1M to a $6.1M loss. Dividends were $1.60 per share in FY2008 (including a special dividend) and $0.30 in FY2009, then suspended.",
+   "FY2006: Delphi (a customer) filed for bankruptcy in October 2005 and the company took a $3.2M receivable reserve ($1.6M net provision). Shareholders approved an amended stock plan on 2005-10-04 and the board created a new class of officers titled vice president.",
+   "Sept 2004: President and COO John Cahill resigned. CEO Harold Stratton became Chairman, President and CEO.",
+   "FY2007: the ADAC-STRATTEC LLC joint venture was formed (October 2006). Service assembly moved from Milwaukee to Mexico (a $366K severance charge). The EVA bonus plan produced no payouts.",
+   "FY2008: UAW strike at a GM supplier and the shift away from large vehicles. Special dividend of $1.00 on top of the quarterly dividend. New four-year union contract. Quarterly raw-material price adjustments introduced. EVA plan modified to include cash in capital employed.",
+   "FY2009: Delphi Power Products acquisition and new 80%-owned SPA subsidiary. Chrysler and GM bankruptcies. 10% reduction in the salaried workforce and pay cuts. Dividend suspended. New Juarez plant. Inventory method changed from LIFO to FIFO with retrospective restatement. Cash fell by $28.7M. Pension liability up $17.8M. SEC comment review closed in April 2009.",
+   "Mexico operations expanded (Juarez plants, closure of the Matamoros and leased Juarez sites)."
+  ],
+  "auditor_by_year": {
+   "FY2005": "Grant Thornton LLP, Milwaukee: unqualified opinion on the financial statements and an unqualified opinion on internal control (August 19, 2005). Deloitte & Touche LLP's report on FY2003 is also included (the prior auditor, report dated July 29, 2003).",
+   "FY2006": "Grant Thornton LLP: unqualified opinion on the financial statements and on internal control (August 22, 2006)",
+   "FY2007": "Grant Thornton LLP: unqualified opinions (August 21, 2007)",
+   "FY2008": "Grant Thornton LLP: unqualified opinions (August 19, 2008)",
+   "FY2009": "Grant Thornton LLP: unqualified opinions on the financial statements and on internal control (August 24, 2009). The report adds an explanatory paragraph on the change from LIFO to FIFO applied retrospectively under SFAS 154."
+  },
+  "auditor_changes_or_disagreements": "No change of auditor or disagreement during FY2005–FY2009. Item 9 reads 'Not applicable' (FY2005) or 'None' (FY2009). The one change is older: Grant Thornton replaced Deloitte & Touche (the FY2003 auditor) before FY2004. Deloitte's report on FY2003 is still reproduced in the FY2005 10-K. The FY2004 transition is outside the five-year window and is not described in these files. The company changed its accounting method (LIFO to FIFO) in Q4 FY2009, and the auditor's report flags it. Audit fees were $150.5K in FY2009 ($135K in FY2008), plus $36K audit-related fees (benefit-plan audits and due diligence consultations) and $5K tax. Total fees were $191.5K, which is small. Non-audit fees were about 21% of the total. The audit committee pre-approves engagements.",
+  "internal_control_findings": "None disclosed. Management assessed internal control over financial reporting as effective under COSO in each of FY2005–FY2009, and Grant Thornton gave unqualified internal-control opinions each year. FY2009 says disclosure controls were effective and there was no change in controls during Q4. The management report refers to 'a program of internal audits'. Management's own report acknowledges the possibility that controls 'can be circumvented or overridden'. No NT 10-K or NT 10-Q was filed (nt.csv holds no notifications of late filing). The Q3 FY2009 earnings release was delayed from mid-April to 5 May 2009 pending Chrysler's bankruptcy, but the 10-Q was filed on 2009-05-08, which is on time. The LIFO-to-FIFO restatement of prior years is an accounting-method change, not a correction of an error. The SEC comments did not address internal control.",
+  "management_turnover": "CEO: Harold M. Stratton II has been Chairman, CEO and (from September 2004) President throughout. CFO: Patrick J. Hansen (VP then Senior VP, CFO, Treasurer and Secretary) throughout, and he signs the 8-Ks. Sept 2004: President and COO John G. Cahill resigned from both posts and from the board. May 2006: David R. Zimmer joined the board (now on the audit committee). Oct 2005: a new class of vice-president officers was created. Dec 2008: Donald J. Harrod, VP Engineering, retired. New officers appearing in 2009 filings: Brian J. Reetz (VP Security Products) and Richard P. Messina (VP Power Access Products). Board in FY2009: Stratton, Robert Feitler (78), Michael Koss (audit chair), Frank Krejci and David Zimmer, so five directors of whom four are independent. There is no disclosure of any change of general counsel or outside legal counsel. Management is stable.",
+  "management_domination": "Moderate, the usual pattern for a small company. Harold Stratton has been Chairman, President and CEO since 2004 (combined roles), and he is the only non-independent director. CFO Hansen has held his role for the full period. The 2009 proxy also says the Compensation Committee sets pay on the CEO's recommendation for participants. Mitigating factors: the board has four independent directors, the audit, compensation and nominating committees are fully independent, there is no Lead Director disclosure in what was read, and no related-party transactions in FY2009 (the proxy says there were none, although it has no formal written related-person policy). Executives received no EVA bonuses in FY2006–FY2009. Their pay was cut in 2009. Only one open-market purchase (a director, 300 shares at $48.77 in August 2007) and a few small sales by officers are on record. The 2009-10-06 annual meeting is routine. No evidence of one person overriding controls, and no related-party dealings. The company has few executives, so the finance function is thin.",
+  "legal_and_regulatory_proceedings": "Item 3 (FY2005–FY2009): no claim or action that would have a material adverse effect. The company is not in any SEC enforcement or regulatory agreement. Contingencies: environmental monitoring and remediation of a solvent spill at Milwaukee dating from 1985 (a reserve is recorded); a 2001 strike (16 days); outside legal costs in FY2009 to defend a STRATTEC patent, net of a third-party recovery. The only regulatory contact was the SEC Corporation Finance routine review: the staff letter of 2009-03-26 (received March 2009, with the company's response filed 2009-04-08) and the 2009-04-29 closing letter ('no further comments'). It was a disclosure review, not an investigation. Chrysler (2009-04-30) and GM (2009-06-01) bankruptcies, and Delphi's (2005-10-08), matter as customer events, not as proceedings against the company.",
+  "external_events": [
+   "2004-09-24, 8-K item 5.02 (8k/2004-09-24): resignation of President/COO and director John G. Cahill, effective 24 September 2004.",
+   "2005-02-18 and 2006-02-16, 8-K item 7.01: share repurchase program expanded (the 2006 release authorised an additional 200,000 shares). 2008-08-22: expansion again.",
+   "2005-10-07, 8-Ks items 1.01 and 5.03: shareholders approved the amended and restated stock incentive plan on 4 October 2005, and by-law changes created a new class of vice-president officers.",
+   "2005-10-14, 8-K item 2.06 (8k/2005-10-14): Delphi bankruptcy. Potential loss on the $3.7M receivable, with a $3.2M reserve increase.",
+   "2006-05-25, 8-K item 5.02: David R. Zimmer appointed director (24 May 2006).",
+   "2007-08-24, 8-K item 7.01: quarterly and special dividend declared, payable 1 October 2007 (FY2008 dividends $1.60 per share).",
+   "2008-05-28, 8-K item 7.01: agreement signed with WITTE and VAST to acquire Delphi's Power Products business. 2008-12-12, 8-K: acquisition completed (effective 30 November 2008) and a quarterly dividend declared.",
+   "2009-03-02, 8-Ks items 5.02 and 7.01: VP Engineering Donald Harrod retired (effective 31 December 2008); quarterly dividend temporarily suspended (announced 27 February 2009).",
+   "2009-03-26 letter (received March 2009), filed 2009-04-08 (letters/2009-04-08_UPLOAD, 2009-04-08_CORRESP): SEC staff comments on the FY2008 10-K and the Q2 FY2009 10-Q. Asked for: (1) a fuller explanation of the non-GAAP EVA measure, with what negative EVA means and how the capital charge is computed; (2) whether raw-material price recovery from customers is common practice; (3) an MD&A overview of the long-term decline in sales, gross profit and net income since 2004; (4) liquidity effects of the customers' difficulties on receivables, fixed assets and plans; (5) more specific disclosure of the judgments and sensitivity behind the 'Other Reserves'; (6) revenue by product group under SFAS 131; (7) lease termination costs for the Juarez and Matamoros sites. The company responded on 2009-04-08, agreeing to expand most of the disclosures in future filings.",
+   "2009-04-29, SEC closing letter (letters/2009-04-29_UPLOAD): 'no further comments'. No restatement or amendment was demanded.",
+   "2009-05-01, 8-K item 7.01 (8k/2009-05-01): fiscal Q3 results delayed pending the Chrysler bankruptcy filed 30 April 2009. 2009-05-05, 8-K item 2.02 (8k/2009-05-05): Q3 results released and a $500K increase to the receivable reserve for about $2.7M of pre-petition Chrysler receivables. The Q3 10-Q was filed on 2009-05-08. No NT filings exist.",
+   "2009-08-05, 8-K item 2.02: FY2009 fourth-quarter and year results. The FY2009 10-K was filed on 2009-08-28 (audit report dated 24 August 2009), together with the DEF 14A for the 6 October 2009 annual meeting.",
+   "Form 4 insider trades: heavy officer and director selling in 2004Q3–2005Q1 (about 84,000 shares, roughly $5.0M, at $62 or more; CEO Stratton alone sold 20,095 shares at $50.50 on 2005-09-01). Only one open-market purchase (director Zimmer, 300 shares at $48.77, August 2007). Two small officer sales in 2008Q4: 600 shares by VP Milan Bundalo at $19.34 on 2008-10-30 and 600 shares by CFO Patrick Hansen at $27.09 on 2008-11-10, about $28K in total. These came before the March 2009 SEC comment letter and the FY2009 losses and are too small to indicate concern. The rest are routine restricted-stock grants in August or October each year.",
+   "Dividend changes: special dividend in FY2008, quarterly $0.15, then suspension on 2009-02-26 to 'conserve cash'.",
+   "Earlier proxies and 10-Qs (2004 to 2009) were filed on a regular schedule: no late filings and no amended 10-Ks (external/amend has none)."
+  ]
+ }
+}

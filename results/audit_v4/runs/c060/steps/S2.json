@@ -1,0 +1,78 @@
+{
+ "step": "S2",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.07073600000000001,
+   "duration_ms": 22384,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 24312,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "expectations": [
+   {
+    "relationship": "Accounts receivable vs. revenue (and DSO)",
+    "expected": "Receivables should move roughly in line with sales and fall in FY2009 as sales dropped 21% (FY2009 sales $126.1M vs. $159.6M). DSO should stay about 35-50 days, since sales are just-in-time to large OEMs on standard terms. Small increases are plausible from the Delphi Power Products business added in December 2008 and from slower-paying bankrupt customers. Year-end receivables in the low-to-mid teens of $M in FY2009 are consistent with this. A rise in receivables or DSO against falling sales would be unexpected.",
+    "reason": "Revenue is recognised on shipment, with no backlog, short weekly release cycles, and four customers (GM, Chrysler, Ford, Delphi) making up 71-80% of sales. Collection is predictable, so receivables should track the last 1-2 months of sales. Production fell sharply in May-June 2009, so year-end receivables should be proportionally lower."
+   },
+   {
+    "relationship": "Allowance for doubtful accounts vs. receivables and customer credit risk",
+    "expected": "The allowance should be small relative to gross receivables (about 1-5%) except in years with specific bankruptcies. It should step up in FY2006 (Delphi, $3.2M reserve) and rise modestly in FY2009 (Chrysler pre-petition, about $0.5M). It should not fall while GM and Chrysler are in bankruptcy. Write-offs should be low.",
+    "reason": "Customers are large OEMs and Tier 1 suppliers, so losses are rare, but they are concentrated and event-driven. Delphi (2005), Chrysler and GM (2009) are specific credit events. Lower reserves despite higher customer risk would suggest earnings management."
+   },
+   {
+    "relationship": "Cash flow from operations vs. net income",
+    "expected": "In FY2005-FY2007 operating cash flow should be close to or somewhat above net income, given depreciation of about $10-12M a year, and net income of about $15M down to a lower figure. In FY2009, with a net loss of about $6M, operating cash flow should be about break-even to modestly negative (the company reports roughly -$7M), with working-capital releases partly offsetting pension contributions and losses. Cumulative CFO should be at or above cumulative net income over a cycle, apart from pension funding and the FY2009 stress.",
+    "reason": "It is a capital-intensive manufacturer with high depreciation, and receivables and inventory shrink as sales fall. Cash profits should therefore exceed accounting profit unless working capital expands or large pension contributions are made. Net income well above CFO over several years would indicate aggressive accruals."
+   },
+   {
+    "relationship": "Gross margin trend",
+    "expected": "A steady decline, from about 22% in FY2005 to about 10-11% in FY2009. There should be no sudden, unexplained improvement. The sharpest compression should come in FY2008-FY2009.",
+    "reason": "Annual contractual price-downs, partial recovery of zinc and brass costs, a Detroit-3 volume decline, and fixed-cost under-absorption at lower volume all squeeze margins. Strikes, the new Juarez plant start-up and the loss-making SPA business add to the pressure in FY2009. The company has little pricing power against customers who 'actively encourage competition'."
+   },
+   {
+    "relationship": "Operating margin and SG&A / R&D",
+    "expected": "Operating margin should drop from about 11-12% (FY2005) to a loss of about -10% (FY2009, about -$12.7M). Engineering, selling and administrative costs should be fairly sticky in dollars, at about $1.9M R&D and roughly flat or slightly lower SG&A, so they rise as a percentage of sales. A cost-cutting cut in FY2009 (10% salaried headcount, pay cuts) should lower SG&A only modestly.",
+    "reason": "Operating leverage is high because costs are largely fixed. The gross profit decline of about $24M from FY2005 to FY2009 should flow almost directly into operating income. The absence of bonuses (EVA targets missed) removes variable pay."
+   },
+   {
+    "relationship": "Inventory vs. sales and inventory days",
+    "expected": "Inventory should fall with volume by FY2009, although days may rise slightly. It should be low relative to sales (about 40-60 days, as a just-in-time supplier). The Delphi acquisition and the Juarez move may add some stock. The LIFO-to-FIFO change should raise reported inventory by about $4M at FY2008, restated. Excess and obsolete reserves should rise with volume declines and model cancellations.",
+    "reason": "Parts are made to weekly release schedules, with no backlog and one primary vendor per commodity, so there is little reason to build stock. Falling zinc and brass prices in 2009 and the inventory write-downs from lower-of-cost-or-market, not a stock build, would drive any increase. Inventory growing against falling sales would be a red flag for obsolescence or channel stuffing."
+   },
+   {
+    "relationship": "Deferred revenue / customer tooling and advances",
+    "expected": "Deferred revenue should be nil or immaterial because revenue is recognised on shipment. Instead there should be a tooling-in-progress asset (customer-reimbursable) and perhaps small customer-related accruals. These should be modest and move with new program launches, with no large unbilled amounts that grow faster than sales.",
+    "reason": "The business sells physical parts shipped just-in-time. Tooling is billed on customer acceptance, so the main revenue-related balance is unbilled tooling, which can hold deferred costs and so is a possible area for capitalisation."
+   },
+   {
+    "relationship": "Pension and accrued liabilities vs. equity",
+    "expected": "The pension liability should rise sharply in FY2008-FY2009 (the profile suggests about +$17.8M in FY2009, to about $14.5M net liability), with a matching loss in accumulated other comprehensive income. Unrecognised actuarial losses should grow. Net income should not be affected much, but equity should fall by more than the net loss, dividends and buybacks together.",
+    "reason": "Equity markets and discount rates fell in 2008-2009, which cut asset values. The plan has an expected return of 8.25% and a discount rate near 6.9%. Pension expense should rise in FY2010."
+   },
+   {
+    "relationship": "Cash, capital returns and capex",
+    "expected": "Cash should fall from about $51M (FY2008) to about $23M (FY2009) because of the operating loss, $12.5M capex, the acquisition (about $3.5-4M), buybacks ($6M) and dividends. Capex should exceed depreciation in FY2008-FY2009 because of the Juarez plant, then fall. Debt should remain zero.",
+    "reason": "No borrowings and no covenants are disclosed, so all of the decline should be explained by the identified uses. Interest income should fall with balances and rates."
+   },
+   {
+    "relationship": "Effective tax rate and deferred taxes",
+    "expected": "A rate around 33-37% in the profitable years, with a benefit on the FY2009 loss at roughly 35-40% and a small valuation allowance or none. Deferred tax assets should rise with pension and loss carry-forwards. The rate can vary with Mexican items and the minority interest.",
+    "reason": "The company is a US taxpayer with Mexican operations, and a loss year generates a tax benefit. A large unexplained swing in rates would point to estimate management."
+   },
+   {
+    "relationship": "Revenue growth vs. industry builds and customer mix",
+    "expected": "Revenue should fall in line with North American light-vehicle builds and the Detroit-3 share (about -5% to -8% a year through FY2008, then about -20% in FY2009), with SPA adding about $11M. Export sales should rise as a share. GM and Chrysler shares should fall, and revenue should not outperform the industry.",
+    "reason": "Sales are model-specific parts for a few OEMs, so revenue is closely correlated with customer volumes. Growth beating the market during the 2008-2009 downturn would be unusual and warrant scrutiny."
+   }
+  ]
+ }
+}

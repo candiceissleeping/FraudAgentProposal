@@ -1,0 +1,113 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1848376,
+   "duration_ms": 26735,
+   "num_turns": 4,
+   "n_tool_calls": 3,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_vntjl55s; ls external/10q | tail -8; grep -n -i -E \"selling and administrative|accrued (payroll|compensation|expenses)|warranty\" FY2012.txt | head -50",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_vntjl55s; sed -n 1155,1165p FY2012.txt; sed -n 1185,1235p FY2012.txt; sed -n 2140,2170p FY2012.txt; sed -n 2540,2556p FY2012.txt; grep -n -i -E \"selling and administrative\" external/10q/2012-0[258]*.txt | head; grep -n -i \"accrued payroll\" external/10q/2012-0*.txt",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_vntjl55s; sed -n 1385,1395p external/10q/2012-02-13_2011-12-30.txt; sed -n 1434,1442p external/10q/2012-05-10_2012-03-30.txt; grep -n -i -E \"bonus|incentive\" FY2012.txt | head -20; grep -n -i -E \"bonus|MIP\" external/8k/2012-11-20*.txt | head",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67933,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the Q4 and full-year income statement data and MD&A in FY2012.txt. Q4 S&A was $3,579K against $4,544K a year earlier. Full-year S&A was $15,765K against $15,368K.",
+   "Pulled S&A from the Q1 and Q2 FY2012 10-Qs: Q1 $4,533K and Q2 $3,770K. Computed Q3 as $3,883K (15,765 - 4,533 - 3,770 - 3,579) and Q4 as $3,579K. The Q1 spike is therefore real, and Q2-Q4 average about $3.74M.",
+   "Read the MD&A explanations for S&A in the Q1 10-Q (2012-02-13). Q1 S&A rose $1.7M: $0.9M from a full quarter of SCB, $0.2M of severance to the former CFO, and added salaries and health-insurance costs.",
+   "Read the Q4 explanation in FY2012.txt. S&A fell $1.0M to 9.7% of sales 'primarily... decreased payroll and bonus costs'. This is management's wording only, with no amounts or accrual rollforward.",
+   "Compared accrued payroll and related expenses on the balance sheets. The figures were $3,092K at 9/30/11, $2,837K at Q1, $2,707K at Q2, $2,987K at Q3 and $2,676K at 9/30/12 (FY2012.txt and the 10-Qs). Accrued payroll fell about 13% while pre-tax income rose 22%.",
+   "Checked the warranty reserve rollforward in Note 11 of FY2012.txt. The provision fell from $412K to $167K, and the reserve fell from $448K to $388K. Actual claims were $227K against $376K, so the provision tracks usage.",
+   "Searched FY2012.txt for any disclosed bonus true-up, out-of-period adjustment or change in cost-capitalisation policy. I found none. I could not test FY2013 filings because they are not in the files, so the 'if true' signs (S&A rebound, out-of-period item) cannot be checked.",
+   "Reviewed the inventory evidence from the notes. Inventory rose 20% and the reserve rose from $0.90M to $1.26M, about 6% of gross inventory, so the reserve ratio was not cut. Nothing in the filings points to capitalised period costs, and nothing rules it out."
+  ],
+  "anomalies": [
+   {
+    "item": "Q4 FY2012 S&A dropped to $3.58M (9.7% of sales) from $4.54M in Q4 FY2011. Q2-Q4 S&A averaged about $3.7M against $4.5M in Q1, while the Q4 pre-tax margin held up.",
+    "explained": "partly",
+    "why": "Management attributes it to 'decreased payroll and bonus costs', and Q1 had identifiable one-offs: $0.2M CFO severance and a full quarter of SCB. Nothing independent confirms the Q4 bonus accrual, and the Q4 FY2011 comparator of $4.54M may itself have been inflated. A Q4 bonus accrual release in a year when pre-tax income beat the prior MIP maximum is therefore not ruled out."
+   },
+   {
+    "item": "Accrued payroll and related expenses fell from $3,092K to $2,676K (-13%) while pre-tax income rose 22% and bonuses are tied to pre-tax income.",
+    "explained": "no",
+    "why": "The filings give no accrued-bonus detail, and the FY2012 MIP targets are not in the files. The fall fits a lower payout accrual, which would help earnings, but a bonus paid out in the year or a change in the plan would also fit. Only management's own statement exists."
+   },
+   {
+    "item": "Full-year S&A rose only 2.6% on a recast FY2011 base, on sales up 8.8%. The whole operating-margin gain comes from S&A, and the FY2011 base was recast by $1.5M from cost of sales to S&A.",
+    "explained": "partly",
+    "why": "SCB's full-year effect and the Q1 one-offs would push S&A up, which makes the small rise harder to explain, but the recast base itself raised the FY2011 comparator. The recast lowers FY2011 gross margin and leaves total operating income unchanged, so it does not obviously help FY2012 income. The reason for the reclassification remains unexplained apart from generic wording."
+   },
+   {
+    "item": "Warranty provision fell from $412K to $167K, and the reserve fell from $448K to $388K.",
+    "explained": "partly",
+    "why": "Actual claims fell from $376K to $227K, so the provision tracks usage. The only evidence is management's rollforward, and the fall is small ($0.25M, about 2% of pre-tax income). The reserve is not drained below usage."
+   },
+   {
+    "item": "Inventory grew 20% against 8.8% sales growth, with no disclosed overhead analysis. This could hide capitalised costs.",
+    "explained": "partly",
+    "why": "The reserve ratio was maintained at about 6% and FY2012 gross margin was flat on the recast basis (19.3%). Quarterly inventory peaked in Q3 and eased in Q4. Without cost-absorption data, the filings give no independent evidence that costs were capitalised, and none that they were not."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Q4 S&A $3,579K vs $4,544K, 'decreased payroll and bonus costs'; FY S&A $15,765K vs $15,368K; accrued payroll $2,676K vs $3,092K; warranty provision $167K vs $412K, reserve $388K vs $448K."
+   },
+   {
+    "file": "external/10q/2012-02-13_2011-12-30.txt",
+    "kind": "management",
+    "detail": "Q1 FY2012 S&A $4,533K, up $1.7M: $0.9M SCB full quarter, $0.2M CFO severance, added salaries and health-insurance costs. Accrued payroll $2,837K."
+   },
+   {
+    "file": "external/10q/2012-05-10_2012-03-30.txt",
+    "kind": "management",
+    "detail": "Q2 S&A $3,770K vs $4,038K; six-month S&A $8,307K; accrued payroll $2,707K."
+   },
+   {
+    "file": "external/10q/2012-08-09_2012-06-29.txt",
+    "kind": "management",
+    "detail": "Accrued payroll $2,987K at Q3. Q3 S&A computed as about $3,883K."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "Unqualified opinion from EFP Rotenberg dated 11/26/2012. It gives no specific assurance on accruals or cost classification and carries no ICFR opinion."
+   },
+   {
+    "file": "external/letters/ (SEC comment letters)",
+    "kind": "independent",
+    "detail": "The 2010 SEC review of the FY2009 10-K covered the customer disclosure, the contractual-obligations table and deferred taxes. It did not cover S&A, accruals or bonus estimates, so nothing independent has tested them."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "The notes record no insider sales around the Q4 FY2012 close and insider buying in FY2012Q1, so insider trades give no sign of earnings management."
+   }
+  ],
+  "innocent_explanation": "Q1 FY2012 S&A was temporarily high from CFO severance and a full quarter of SCB's higher cost structure. Q4 FY2011 was high from bonus accruals on a strong year, with the contingent-consideration gain in other income. Q4 FY2012 had lower payroll and bonus accruals, which the 10-K attributes to a lower payout under the MIP formulas. The FY2011 reclassification of $1.5M moved cost between cost of sales and S&A without changing income. The warranty provision fell with claims, and the inventory reserve kept pace with inventory. The anomaly is a modest decline in bonus accrual that independent evidence neither confirms nor refutes."
+ }
+}

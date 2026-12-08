@@ -1,88 +1,105 @@
 {
  "anomalies": [
   {
-   "item": "Year-end receivables up 24.9% against revenue up 9.7% (DSO 17 to 20). Note 3 shows the rise is mortgage loans to be funded, and trade receivables fell. This includes the Q4 closing cut-off and the $47.4M of loans funded after year end.",
-   "account_area": "Revenue / receivables / cut-off",
+   "item": "Receivables up 24.9% vs revenue +9.7% (DSO 17 to 20)",
+   "account_area": "Receivables / revenue cut-off",
    "size": "moderate",
-   "reason": "Note 3 splits the balance, and the Q4 revenue share, margin, backlog conversion and cancellation rates match 1999. All of that is management's own data. Subsequent funding is unconfirmed because there is no Q1 2001 10-Q in the files. Only the unqualified audit opinion and the cross-statement reconciliation are independent. The test said partly, and I keep that."
+   "explained": "yes",
+   "reason": "Note 3 (which I read) shows the rise is mortgage loans to be funded, $47.4M vs $36.8M. Trade receivables fell from $3.2M to $2.6M. The balance depends on the day of the week the year ends. The 1998 balance was $40.3M, so 1999 was unusually low. Q4 revenue share, Q4 margin, backlog conversion and cancellation rates match 1999. The note is management's own, and no Q1 2001 data exists to confirm the funding. Deloitte's clean opinion and the reconciliation across statements give some independent support."
   },
   {
-   "item": "Q4 2000 operating cash flow was $51.4M (98% of the year), and inventory fell $37.8M in Q4. The cash flow figures for 1996-1999 were also re-presented (deposits and escrow moved into operating activities).",
-   "account_area": "Cash flow / inventory",
+   "item": "Q4 2000 operating cash flow was $51.4M, 98% of the year, with inventory down $37.8M",
+   "account_area": "Inventory / cash flow",
    "size": "moderate",
-   "reason": "The Q4 delivery bulge and fewer spec homes (135 to 107) fit. The $20.2M of non-cash JV lot distributions reconcile the inventory difference. The re-presentations were applied consistently, and net income and total liabilities did not change. Nothing outside management corroborates the Q4 size, and the post-year-end rebuild cannot be tested."
+   "explained": "partly",
+   "reason": "Seasonal delivery peak and fewer spec homes (135 to 107) explain it, and the cash flow statement reconciles. The Q4 release is much larger than in 1999. A Q1 2001 rebuild cannot be tested."
   },
   {
-   "item": "Inventory grew 3.9% in the program figures against 12.6% in the profile.",
+   "item": "Inventory +3.9% vs land and development +12.6%",
    "account_area": "Inventory",
    "size": "small",
-   "reason": "Land and development rose 12.6%, and houses under construction fell. The two figures reconcile within the audited balance sheet. This is a definitional difference."
+   "explained": "yes",
+   "reason": "The two figures reconcile within the balance sheet. Houses under construction fell. $20.2M of non-cash JV lot distributions explains the gap between the balance sheet and cash flow inventory changes."
   },
   {
-   "item": "Gain on sale of loans per dollar of volume rose (1.40%, 1.49%, 1.64%). Financial services revenue grew 13.7% against 3.3% growth in deliveries. Deferred hedge gains fell from $6.2M to $3.9M, so about $2.3M may have been released into income. The forward contracts show a $0.9M fair-value loss.",
-   "account_area": "Mortgage banking / estimates",
+   "item": "Financial services revenue +13.7% vs deliveries +3.3%; gain on sale per dollar of loans rose to 1.64% from 1.49% and 1.40%; deferred hedge gains fell from $6.2M to $3.9M",
+   "account_area": "Mortgage banking gain on sale",
    "size": "moderate",
-   "reason": "The only support is management's statement about favourable market conditions. The segment figures tie to the notes, but the release of deferred hedge gains was not analysed. Nothing independent confirms the pricing."
+   "explained": "partly",
+   "reason": "Larger loans, title income and better secondary-market pricing explain part of the rise. The rest rests on management's narrative. The roughly $2.3M release of deferred hedge gains is not reconciled to the pipeline. Segment pre-tax income ties to the segment note."
   },
   {
-   "item": "Net income growth slowed to 6.8% after +50.5%. The CEO bonus was at the 5x cap in 1999 and nearly at the cap in 2000. The effective tax rate fell from 40.6% to 39.5% to 38.8%. The MD&A attributes the fall to lower state taxes, but state tax rose in dollars, and the change comes from the 'Other' line (about $0.5M).",
-   "account_area": "Earnings pressure / tax",
-   "size": "small",
-   "reason": "The rate was a flat 38.8% in every 2000 quarter, so there is no Q4 cushion. The stated cause is not supported by the reconciliation. The amount is small, and the bonus targets are undisclosed."
-  },
-  {
-   "item": "Reserve adequacy (inventory, warranty, other) is boilerplate with no roll-forward. Warranty expense is stable at about 1% of cost of sales. Customer deposits of $13.7M were reclassified into 'Other liabilities'. The Benford test shows nonconformity (MAD 0.0166). The F-score and M-score are not available.",
-   "account_area": "Estimates / reserves",
-   "size": "small",
-   "reason": "The deferred tax asset on reserves rose, the 10-Q accruals show no Q4 reversal, and no write-down or restatement appears in five years. Adequacy cannot be tested independently. The Benford test is weak evidence on tables with many derived numbers."
-  },
-  {
-   "item": "Lot and land margin swung from 28.8% to 17.3%. The company takes about $20M a year of lots from 27 unconsolidated JVs, with about $5.2M of completion-bond letters of credit.",
-   "account_area": "JVs / lot sales",
-   "size": "small",
-   "reason": "The JV balance sheet agrees with the company's equity of $21.3M. The distributions tie to the cash flow disclosures. JV debt is nil, and lot sales are about 2% of revenue. The explanations are management's own."
-  },
-  {
-   "item": "Related-party and governance items. The 75,000 shares bought from the President in Nov 2000 are in the proxy but omitted from Note 2. The family dominates management, there is no nominating committee, and the former CFO joined the audit committee on 2/13/2001 although she is not independent. The CFO changed in Sept 2000. The audit fee is small ($191K). There is no internal control report.",
-   "account_area": "Governance / related parties / controls",
+   "item": "Net income growth slowed to 6.8% after +50.5%, with the CEO bonus at or near the 5x cap in 1999 and 2000, and 1999 margin gains from a high-margin lot sale",
+   "account_area": "Earnings and incentives",
    "size": "moderate",
-   "reason": "The items are disclosed, and the Board approved the purchase at the market close less $0.125. The amount ($1.7M) is immaterial. The justification for the committee seat is the Board's own judgment. No 8-K, SEC letter or auditor finding challenges any of it."
+   "explained": "partly",
+   "reason": "The strong industry year and the 1999 Maryland lot sale explain the margin. Bonus targets are undisclosed. Housing margin slipped 0.2 points in 2000, which is not what earnings inflation would look like."
   },
   {
-   "item": "Covenant headroom was thin. Only $2.15M of retained earnings was available for dividends and buybacks, down from $7.8M, after $15.6M of buybacks in 2000. The $30M warehouse line is 89% drawn and expires 6/22/2001.",
-   "account_area": "Debt / covenants",
+   "item": "Effective tax rate fell from 40.6% to 39.5% to 38.8%",
+   "account_area": "Income tax",
    "size": "small",
-   "reason": "The note at FY2000.txt line 2908 states the figure. No waiver or breach is reported. The bank group expanded the facility in Aug 2000 and $167.5M was unused, which is independent evidence of lender comfort. The covenant levels are undisclosed."
+   "explained": "partly",
+   "reason": "The rate was 38.8% in every 2000 quarter, so there is no Q4 cushion. The drop comes from the 'Other' reconciling line (about $0.5M). State tax rose in dollars, so management's stated 'lower state taxes' cause is not clearly supported."
   },
   {
-   "item": "The 1997-98 intersegment eliminations were re-presented without a stated reason and move non-monotonically.",
-   "account_area": "Segment disclosure",
+   "item": "Prior-year cash flow reclassifications (deposits, escrow, land bought with notes) and unexplained re-presentation of segment eliminations",
+   "account_area": "Disclosure / cash flow",
    "size": "small",
-   "reason": "This affects segment revenue only. Total revenue is unchanged, and no explanation was found."
+   "explained": "partly",
+   "reason": "Changes were applied consistently to all comparative years. Net income and total liabilities are unchanged. Deloitte audited the later filings. No reason is given for the segment eliminations, which affect segment data only."
+  },
+  {
+   "item": "Covenant capacity for dividends and buybacks fell to $2.15M, and the company repurchased shares (including 75,000 from the President) and refinanced in August 2000",
+   "account_area": "Debt covenants / equity",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "I read the note: $2,153,000 was available under the loan agreement. The bank group expanded the facility to $280M with a longer maturity, $167.5M was unused, and there is no waiver, breach or going-concern language. Those are independent signs of no breach. The covenant formula is not public, and the warehouse line expires 6/2001."
+  },
+  {
+   "item": "Related-party disclosure: the President's Nov 2000 share sale is in the proxy but not in Note 2. JV lot distributions of $20.2M at cost",
+   "account_area": "Related parties / JVs",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The $1.7M amount is immaterial and was Board-approved at market less $0.125. JV figures reconcile to the company's equity and cash flow disclosures. JV debt is nil. Form 4 data is empty, so there is no independent check."
+  },
+  {
+   "item": "Governance: former CFO joined the audit committee 2/13/2001 although not independent; CFO changed in Sept 2000; family control; no nominating committee; small audit fee ($191K); no 8-K",
+   "account_area": "Controls / governance",
+   "size": "moderate",
+   "explained": "partly",
+   "reason": "The seat is disclosed and justified only by the Board's own judgement. No weakness was reported, the auditor was unchanged for five years, and there are no SEC letters or NT filings."
+  },
+  {
+   "item": "Benford MAD 0.0166 and missing F/M-scores",
+   "account_area": "Statistical indicators",
+   "size": "small",
+   "explained": "partly",
+   "reason": "The tables mix many rounded and derived numbers, so the test is weak. The F-score and M-score could not be computed."
   }
  ],
  "triangle": {
   "incentive_pressure": {
    "present": true,
-   "evidence": "Bonuses tied to net income and ROE were at or near the cap two years running (CEO $2.81M on $575K salary). Net income growth slowed to 6.8% after +50.5%. Covenant headroom for buybacks was only $2.15M. The EPS-accretive buyback was running. The $30M warehouse line needs renewal."
+   "evidence": "Bonuses tied to net income and ROE were at or near the cap (CEO $2.81M in 2000, exactly 5x salary in 1999). Net income growth slowed to 6.8% after +50.5%. Covenant headroom was tight ($2.15M). Prime rate rose four times and contracts were flat. The buyback raised EPS."
   },
   "opportunity": {
    "present": true,
-   "evidence": "A family-controlled management has no nominating committee, and the family-led Executive Committee can act for the Board. Revenue recognition at closing is weighted to Q4 (30%). The estimates are judgmental (inventory, warranty, loan gain on sale, hedge deferral). There are 27 off-balance-sheet JVs. The CFO changed in the audit year, and the former CFO then joined the audit committee. The audit fee is small and there is no internal control report."
+   "evidence": "Family control (CEO and two sons), no nominating committee, and an Executive Committee that can act for the Board. Revenue is recognized at closing, with a Q4 bulge. Judgemental inventory, warranty and hedge estimates. Unconsolidated JVs. A new CFO in the audit year, and a non-independent former CFO on the audit committee."
   },
   "attitude": {
    "present": false,
-   "evidence": "There is no SEC letter, restatement, auditor change or disagreement, late filing, litigation or insider selling. Only minor presentation changes and omissions were found, such as the related-party footnote and the unexplained segment eliminations. Nothing shows a rationalizing attitude."
+   "evidence": "No auditor disputes, restatements, SEC letters, NT filings, 8-Ks or insider sales. Only routine litigation. Deloitte was the auditor for five years with unqualified opinions. The only attitude signals are the large family pay and perks, and the unexplained segment re-presentations."
   }
  },
  "flags": [],
  "red_flags": [
-  "Bonuses at or near the cap two years running, with undisclosed targets, after net income growth slowed to 6.8%",
-  "Family domination of the Board, and a non-independent former CFO on the audit committee after the CFO changed in the audit year",
-  "Q4 holds 98% of 2000 operating cash flow, and receivables rose 25% (mortgage loans to be funded) on year-end closings",
-  "Gain on sale of loans per dollar rose, and about $2.3M of deferred hedge gains may have been released in 2000",
-  "Covenant headroom for buybacks was only $2.15M"
+  "Bonuses at the cap with earnings growth slowing to 6.8%",
+  "Gain on sale per dollar of loans up in a slow year, with about $2.3M of deferred hedge gains released",
+  "Q4 concentration of 2000 operating cash flow and $47.4M of loans to be funded at year end, not verifiable after year end",
+  "Family-dominated board; former CFO on the audit committee",
+  "Covenant capacity of only $2.15M while buying back shares"
  ],
- "reasoning": "The program found no candidate flags. The main anomalies, receivables, inventory and tax, are reconciled by the notes and by cross-statement agreement, and the explanations are mostly management's own. No independent signal points to fraud: there are no SEC letters, 8-Ks, restatements, auditor issues, late filings or insider selling, and the auditor's opinion is unqualified for all five years. Incentive and opportunity factors are present: bonuses at the cap, family control, thin covenant headroom, judgmental mortgage banking income, and a CFO change. Attitude is not evidenced. The base rate for an SEC enforcement action is low, and the evidence adds only modest risk.",
+ "reasoning": "Most anomalies are explained by reconciliations within the filings: the receivable rise is mortgage loans in transit, the inventory difference is definitional, and the tax rate was flat across quarters. Incentive and opportunity factors are present, mainly bonuses at the cap and family control. There is no sign of attitude problems: no restatement, no SEC or auditor friction, no insider selling, and no covenant breach. The sector had a strong year. The residual risk is in mortgage banking gain estimates and in cut-off. The prior chance of an SEC accounting action is low.",
  "prob": 0.05
 }

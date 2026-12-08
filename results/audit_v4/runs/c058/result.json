@@ -1,0 +1,105 @@
+{
+ "id": "c058",
+ "version": 4,
+ "industry": "general",
+ "U": 7.0,
+ "n_anomalies": 10,
+ "n_triangle": 2,
+ "n_flags": 1,
+ "E": 0.6533,
+ "first_impression": 0.04,
+ "score": 0.3467,
+ "prob_model": 0.07,
+ "steps_ok": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S3Q": true,
+  "S4": true,
+  "S5": true,
+  "S6_H1": true,
+  "S6_H2": true,
+  "S6_H4": true,
+  "S6_H3": true,
+  "S6_H5": true,
+  "S6_H6": true,
+  "S7": true,
+  "S6_F2": true,
+  "S6_F1": true,
+  "S8": true
+ },
+ "n_calls": 17,
+ "cost_usd": 3.56,
+ "minutes_sum": 10.9,
+ "n_tool_calls": 128,
+ "served_models": [
+  "claude-sonnet-5-5"
+ ],
+ "candidate_flags": [
+  {
+   "flag": "auditor_change_last_year",
+   "found": "2002-03-26 8-K item 4"
+  }
+ ],
+ "used_files": {
+  "S1": {
+   "events.md": 1,
+   "index.md": 3,
+   "FY": 14,
+   "letters.csv": 3,
+   "proxy/": 3,
+   "form4": 1
+  },
+  "S2": {},
+  "S3": {
+   "FY": 11,
+   "index.md": 1,
+   "events.md": 1
+  },
+  "S3Q": {
+   "events.md": 1
+  },
+  "S4": {},
+  "S5": {
+   "FY": 5,
+   "proxy/": 2
+  },
+  "S6_H1": {
+   "FY": 5,
+   "events.md": 1,
+   "10q/": 1
+  },
+  "S6_H2": {
+   "FY": 4,
+   "events.md": 1
+  },
+  "S6_H4": {
+   "FY": 4,
+   "proxy/": 1,
+   "10q/": 1
+  },
+  "S6_H3": {
+   "FY": 8,
+   "10q/": 5
+  },
+  "S6_H5": {
+   "FY": 13
+  },
+  "S6_H6": {
+   "FY": 8,
+   "letters.csv": 1
+  },
+  "S7": {},
+  "S6_F2": {
+   "FY": 4
+  },
+  "S6_F1": {
+   "FY": 9
+  },
+  "S8": {
+   "FY": 1,
+   "8k/": 1
+  }
+ },
+ "indicators_table": "Annual figures and ratios (program; ratios as decimals):\nyear                                FY1997    FY1998    FY1999    FY2000    FY2001\nrevenue                          8,777,100 4,492,700 4,632,200 4,829,400 4,675,700\ncost_of_sales                    6,916,400 3,165,900 3,265,800 3,195,300 3,044,500\noperating_income                   286,600   -74,600   415,200   493,100   396,800\nnet_income                         108,100 1,532,500   232,900   264,500   276,700\ncash_flow_from_operations          783,100   188,500   343,200   414,600   476,600\naccounts_receivable              1,252,400   842,600   834,700   814,900   741,700\nallowance_for_doubtful_accounts     40,200    22,700    22,100    21,000    21,700\ninventory                          812,800   578,900   545,800   531,300   528,900\ntotal_assets                     6,220,500 5,048,800 4,529,800 4,611,400 4,508,400\ntotal_debt                       2,183,000   767,100 1,088,100 1,038,300   973,400\nshareholders_equity                822,300 1,300,000 1,099,100 1,211,200 1,375,800\ndeferred_revenue                       n/a       n/a       n/a       n/a       n/a\ndso                                     52        68        66        62        58\ninventory_days                          43        67        61        61        63\ngross_margin                         0.212     0.295     0.295     0.338     0.349\noperating_margin                     0.033    -0.017     0.090     0.102     0.085\nallowance_ratio                      0.032     0.027     0.026     0.026     0.029\ndebt_to_assets                       0.351     0.152     0.240     0.225     0.216\naccruals_to_assets                  -0.109     0.266    -0.024    -0.033    -0.044\nrevenue_growth                         n/a    -0.488     0.031     0.043    -0.032\naccounts_receivable_growth             n/a    -0.327    -0.009    -0.024    -0.090\ninventory_growth                       n/a    -0.288    -0.057    -0.027    -0.005\nnet_income_growth                      n/a        13    -0.848     0.136     0.046\ncash_flow_from_operations_growth       n/a    -0.759     0.821     0.208     0.150\ntotal_assets_growth                    n/a    -0.188    -0.103     0.018    -0.022\n\nQuarterly figures (program; Q1-Q3 from the 10-Qs, Q4 = annual minus Q1-Q3, cash flow from operations = year to date differences):\n                    revenue  net_income  accounts_receivable  inventory  cash_flow_from_operations\n2000Q1            1,206,000      51,300              894,300    540,300                     18,300\n2000Q2            1,223,500      70,200              929,600    538,600                    124,000\n2000Q3            1,172,700      64,900              866,500    551,700                     96,800\n2000Q4 (computed) 1,227,200      78,100              814,900    531,300                    175,500\n2001Q1            1,186,000      59,100              815,200    521,300                     80,000\n2001Q2            1,184,300      76,100              810,700    524,000                    123,400\n2001Q3            1,123,600      67,500              799,100    528,300                     78,600\n2001Q4 (computed) 1,181,800      74,000              741,700    528,900                    194,600\nFY2000 Q4 share of revenue: 0.254\nFY2000 Q4 share of net_income: 0.295\nFY2001 Q4 share of revenue: 0.253\nFY2001 Q4 share of net_income: 0.267\n\nF-score (Dechow et al. 2011, model 1; 1.00 = unconditional rate, above 1.85 'substantial risk'): 1.33 (rsst 0.029, ch_rec -0.016, ch_inv -0.001, soft 0.798, ch_cs -0.021, ch_roa 0.003, issue 1)\n\nM-score (Beneish 1999, eight variables; above -1.78 suggests manipulation): -2.74 (DSRI 0.94, GMI 0.97, AQI 1.03, SGI 0.97, DEPI 0.89, SGAI 0.92, LVGI 0.91, TATA -0.044)\n\nBenford first-digit test on 647 numbers in the tables of the FY2001 annual report: MAD 0.0352 (nonconformity; Nigrini: < 0.006 close, < 0.012 acceptable, < 0.015 marginal, above nonconformity)."
+}

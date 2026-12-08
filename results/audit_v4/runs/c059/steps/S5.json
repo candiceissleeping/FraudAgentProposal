@@ -1,0 +1,181 @@
+{
+ "step": "S5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1868059,
+   "duration_ms": 40567,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__gb0k82b; grep -n -i -m3 \"improvements in purchasing\" FY2012.txt | cut -c1-400; grep -n -i -m2 \"interim chief financial\\|Insero\" FY2012.txt | cut -c1-300; grep -n -i -m3 \"does not require the separation\\|separate the offices\\|lead director\" FY2012.txt | cut -c1-300; grep -n -i ",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail__gb0k82b; sed -n 1252,1257p FY2012.txt | cut -c1-300; sed -n 868,872p FY2012.txt | cut -c1-300; grep -n -i -m3 \"Chairman of the Board\" FY2012.txt | cut -c1-250; grep -n -i -m3 \"fixed charge coverage\" FY2012.txt | cut -c1-250",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 68449,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "risk_factors": [
+   {
+    "group": "incentive_pressure",
+    "factor": "Covenants and interest pricing tied to EBITDARS. Fixed charge coverage is the tightest covenant, and the bank is the sole lender with all assets pledged.",
+    "file": "FY2012.txt",
+    "quote": "Fixed charge coverage ratio (a) | Minimum 1.25x | 1.82 | x | 2.07 | x"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Bonuses and restricted stock are driven by revenue and pre-tax income (75% of the MIP weight). The FY2011 targets were already exceeded, and equity awards are granted after the audit.",
+    "file": "external/proxy/ (DEF 14A 2011-12-22) and earlier steps",
+    "quote": "MIP weights: revenue 40%, NIBT and incentive 35%, cash flow (debt repayment) 25%. The CEO's FY2011 non-equity incentive was $530,577 on salary of about $298K."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Market expectations. Backlog fell 22% and military sales fell 13%. Guidance was narrowed on 11/6/2012, before the year-end close was complete. Reported operating income of $12.19M landed inside the $12.0-12.4M range.",
+    "file": "external/8k/2012-11-06_0001144204-12-059587.txt",
+    "quote": "FY2012 forecast: operating income $12.0-12.4M, EBITDA $17.2-17.6M"
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Earnings growth that outpaces the demand indicators. Operating income rose 17% on sales up 8.8%, with weaker backlog. A $1.5M cost-of-sales to S&A reclassification in FY2011 left FY2012 gross margin flat at 19.3%.",
+    "file": "FY2012.txt",
+    "quote": "changes in product mix and improvements in purchasing and inventory management."
+   },
+   {
+    "group": "incentive_pressure",
+    "factor": "Dependence on bank financing. About 99% of the acquisitions were bank-funded, and the $13.0M SCB term loan and the revolver mature in FY2014.",
+    "file": "FY2012.txt",
+    "quote": "Maturities: $6.5M in FY2013, $12.5M in FY2014 (includes the revolver)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Estimate-heavy accounts. WIP and FIFO cost absorption in inventory (up 20% against sales up 8.8%, with backlog down). Receivables up 19%. SCB goodwill of $13.7M, a customer intangible and no impairment. Net deferred tax assets of $6.8M. A contingent-consideration gain of $1.1M a year.",
+    "file": "FY2012.txt",
+    "quote": "contingent consideration owed to IEC by the sellers of Southern California Braiding Company, Inc. The income is the result of"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Complex and revised acquisition accounting for SCB. Opening values were revised retrospectively, and FY2011 operating cash flow was cut from $14.0M to $12.8M. Auditors and management had to assess a unit that was excluded from the FY2011 ICFR scope.",
+    "file": "FY2012.txt",
+    "quote": "Note 3: adjustment of prior year cash flow information (final SCB acquisition-date values and reclassifications)"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Finance function instability. The CFO changed three times in five years, and since 1/2012 the CFO has been a part-time outsourced partner of Insero & Co. Insero formerly supplied SOX/internal-audit and acquisition support, which is a self-review concern. ICFR is reported as effective.",
+    "file": "FY2012.txt",
+    "quote": "Chief Financial Officer pursuant to an engagement letter dated December 28, 2011 between the Company and Insero & Company CPAs, P.C."
+   },
+   {
+    "group": "opportunity",
+    "factor": "CEO dominance. The CEO is also Chairman, there is no lead director, and management is small. The mitigants are an independent board and audit committee.",
+    "file": "FY2012.txt",
+    "quote": "W. Barry Gilbert | 66 | Chief Executive Officer and Chairman of the Board"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Weak external assurance. A small local audit firm (EFP Rotenberg) with low audit fees (about $126K in FY2011) audits a $145M-revenue company with three acquisitions. There is no ICFR attestation because the company is a smaller reporting company.",
+    "file": "FY2011.txt / FY2012.txt (auditor reports)",
+    "quote": "audit fees FY2011 $125,900 audit, $154,784 total; no ICFR audit performed"
+   },
+   {
+    "group": "opportunity",
+    "factor": "Year-end concentration and period-end judgement. Q4 FY2011 had 77% of annual operating cash flow and 39% of net income. Quarterly gross margin in FY2012 ranged from 16.2% to 21.7%.",
+    "file": "10-Qs and FY2012.txt (computed in earlier steps)",
+    "quote": "Q4 FY2011 CFO $10.9M of $14.0M; FY2012 gross margin by quarter 16.2%, 21.7%, 20.6%, 18.3%"
+   },
+   {
+    "group": "attitude",
+    "factor": "Repeated SEC staff comments on the same accounts. In 2010 the staff questioned the Val-U-Tech deferred-tax allocation ($6.9M of a $10.4M price), the $8.9M valuation-allowance release, and the identity of the largest customer. The company first resisted naming the customer. The review was closed with no amendment.",
+    "file": "external/letters/ (2010-02-08 to 2010-04-30)",
+    "quote": "SEC staff comment letters on FY2009 10-K: ASC 805-30 deferred tax allocation; valuation allowance decrease; Item 101(c)(vii) customer identity"
+   },
+   {
+    "group": "attitude",
+    "factor": "Prior-period numbers revised with thin explanation, including the FY2011 cost-of-sales reclassification and the FY2011 operating cash flow. Both are explained only by generic wording. A restatement is flagged as a possibility in the risk factors.",
+    "file": "FY2012.txt",
+    "quote": "a resulting material restatement could occur or a resulting loss of investor confidence in the reliability of our financial statements"
+   },
+   {
+    "group": "attitude",
+    "factor": "Insider selling in 2009 after the NYSE Amex listing: 9 sales of 324,950 shares for about $1.98M by directors, the CEO and officers. Insiders bought in 2011-2012, and there were no sales near the FY2012 close, so the signal is weak and old.",
+    "file": "external/form4.csv",
+    "quote": "2009Q3: 9 sales totalling 324,950 shares, about $1.98M, $5.67-$7.51"
+   },
+   {
+    "group": "attitude",
+    "factor": "Management's emphasis on non-GAAP measures. EBITDA is promoted as useful given the NOLs, and the full reconciliation is posted on the website. The company also gives aggressive near-term guidance.",
+    "file": "external/8k/2012-11-06_0001144204-12-059587.txt",
+    "quote": "EBITDA $17.2-17.6M (+16% to +20%)"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "area": "estimates",
+    "account": "Inventory (WIP and raw materials) and cost of sales, mainly at the acquired SCB unit",
+    "how": "Inventory is overstated and cost of sales understated through inflated WIP quantities or costs, unsupported overhead absorption, or too-low excess and obsolete reserves. The company was under pressure to hold gross margin at 19.3% and to meet guidance, covenants and bonus targets. Inventory grew 20% on sales up 8.8% and backlog down 22%. The reserve is only about 6% of gross inventory. The MD&A credits 'improvements in purchasing and inventory management' for the margin.",
+    "concealment": "Quarter-end counts and costing sit in an acquired unit that was excluded from the FY2011 ICFR scope. An outsourced part-time CFO and a small auditor give little challenge. Manual cost roll-ups and year-end adjustments are not visible externally. The generic reclassification wording in FY2011 and the 'purchasing improvements' narrative explain the margin.",
+    "if_true": "Gross margin held flat while mix, backlog and military volume worsened. Inventory days keep rising. Later quarters or the next 10-K show write-downs, cost-of-sales corrections or restated quarters, or the 10-Qs show margins that do not fit the cost data. The reserve fails to track slow-moving stock. Auditor or SEC correspondence asks about inventory costing. Q4 S&A falls with bonus accruals while margin holds.",
+    "if_false": "A documented ramp-up explains the build (the $17M medical order and safety stock). Reserve and shrink results are stable and write-offs are small. Margin by quarter is consistent with mix. Q1 FY2013 shows no inventory true-ups, and independent sources show no restatement. Check later 10-Qs and 10-Ks, SEC letters, and the 8-K Item 4.02 filings."
+   },
+   {
+    "id": "H2",
+    "area": "revenue",
+    "account": "Product sales and accounts receivable at quarter-end and year-end (cut-off, premature shipment)",
+    "how": "Shipments or invoices for turnkey builds are recorded before title passes. Examples are early shipments to GE (19% of sales) or Sigma (15%), or invoicing of goods not shipped. Revenue is pulled into Q4 to meet the guidance and bonus thresholds. Receivables grew 19% on sales up 8.8%, and DSO rose from 53 to 58 days. AR rose every quarter while sales were flat after Q2.",
+    "concealment": "Customers are large and creditworthy. The policy of recognising on shipment looks standard. Backlog is not audited, and no confirmation evidence is public.",
+    "if_true": "DSO keeps rising or collections slip in the 1Q FY2013 10-Q. Credit notes and returns appear after year end. Allowance additions or write-offs rise. Q4 revenue and receivables are out of line with the Q1 FY2013 sales trend. Auditors or the SEC ask about revenue.",
+    "if_false": "Collections after year end are normal and the ageing is stable. Q1 FY2013 sales do not reverse. The rise in AR comes from the invoice timing of one large customer. Revenue is a plain shipment-based stream with no bill-and-hold or percentage-of-completion. Check the 10-Q for Q1 FY2013, customer 10-K data and subsequent receipts."
+   },
+   {
+    "id": "H3",
+    "area": "estimates",
+    "account": "SCB acquisition accounting: contingent consideration, goodwill, customer intangible and impairment",
+    "how": "The $1.1M annual gain on the earn-out shortfall (total $2.2M) is set by estimate. The fair values behind the $13.7M goodwill and $5.9M intangible are favourable. No impairment is recorded despite SCB's weaker post-deal results and the loss of an aerospace customer to in-house production. Goodwill is tested only by a qualitative screen.",
+    "concealment": "The gain is shown in other income, outside operating income. The test uses a qualitative screen. Opening balances were revised through retrospective adjustments within the measurement period.",
+    "if_true": "SCB results fall short of the acquisition model. Later filings record impairment or revised fair values. The settlement values differ from the estimates (cash plus 68,625 shares). Operating income is supported by the other income.",
+    "if_false": "The settlement matches the booked receivable. SCB meets its forecasts, and later impairment tests show headroom. See the 8-Ks and 10-Qs after the year end."
+   },
+   {
+    "id": "H4",
+    "area": "disclosure",
+    "account": "Prior-period reclassification, restated cash flow, ICFR conclusion and CFO arrangements",
+    "how": "The $1.5M FY2011 move from cost of sales to S&A and the cut of $1.2M in FY2011 operating cash flow are described generically. This hides control and cost-classification problems and flatters the FY2012 trend. The 'effective' ICFR conclusion is given despite the CFO change, the SCB integration and the revisions. The Insero self-review is not discussed as a risk.",
+    "concealment": "Generic wording, small amounts, a smaller-reporting-company exemption from the auditor's ICFR opinion, and the effect of a pre-tax-neutral classification.",
+    "if_true": "Later filings admit a material weakness or restate. SEC comment letters ask about the reclassification, ICFR and the CFO's independence. Items 9A change in the next 10-K.",
+    "if_false": "The reclassification is consistent with a documented policy change. Quarterly 10-Qs show the same classification. No SEC comments follow. Check external/letters for FY2012 review and Item 9A in the FY2013 10-K."
+   },
+   {
+    "id": "H5",
+    "area": "estimates",
+    "account": "Deferred tax assets and valuation allowance ($6.8M net)",
+    "how": "The remaining valuation allowance ($455K) is kept low. Forecast profit is optimistic about NOL use. The history of 2008-2009 releases of $8.9M and $1.9M already drew SEC comments.",
+    "concealment": "Forecast-based, with no external check on future profits. The SEC closed the earlier review without further comment.",
+    "if_true": "Falling profits or a rising allowance later. Tax rates that look inconsistent with the mix. New SEC comments on tax.",
+    "if_false": "Stable profit, steady use of NOLs, an effective tax rate of about 35% and no allowance change."
+   },
+   {
+    "id": "H6",
+    "area": "unusual_transactions",
+    "account": "Year-end and non-routine items: SCB earn-out settlement, equity issuance, bank waivers and the sale-leaseback",
+    "how": "Settlement terms, escrow releases or the cash and share mix are used to book income or hit covenant and bonus metrics. The 2008 sale-leaseback is treated as an operating lease for GAAP but as debt for the covenants. The waivers of excess-cash-flow prepayments are used to preserve liquidity.",
+    "concealment": "The settlement is disclosed as routine. The covenant and GAAP treatments differ, and only the amount is disclosed.",
+    "if_true": "The settlement values differ from the books. Covenant ratios at quarter-ends sit just above the minimum, or waivers and amendments follow. A related party is found.",
+    "if_false": "Covenant headroom is wide (1.51x against 3.25x, 1.82x against 1.25x). The settlement matches the 8-K and 10-Q. No related parties exist in the proxy."
+   }
+  ],
+  "revenue_rebuttal": null
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2074129,
+   "duration_ms": 39508,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "(?i)engineering, selling and administrative|capital expenditures|severance|start-up|startup",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt"
+    ],
+    [
+     "Grep",
+     "(?i)engineering, selling and administrative expenses",
+     "/tmp/audit_v4_jail_hds5_abo"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hds5_abo/FY2008.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)^\\s*(depreciation|purchase of property|additions to property|provision for doubtful|loss on disposal|Tooling|Inventories|Property, plant)",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "(?i)reclassif|conform to",
+     "/tmp/audit_v4_jail_hds5_abo/FY2007.txt"
+    ],
+    [
+     "Grep",
+     "(?i)tooling",
+     "/tmp/audit_v4_jail_hds5_abo/FY2009.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 58848,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Read the FY2009 MD&A (FY2009.txt ~lines 1465-1530) to trace the rise in engineering, selling and administrative (ES&A) expense, which was $25.5M against $24.0M, and the separate $500K bad-debt provision.",
+   "Added the $25.5M of ES&A and the $0.5M provision to get $26.0M, which matches the implied operating expense figure of about $26.0M. The 'about 8% rise' is therefore partly a presentation effect: the doubtful-accounts provision is now a separate line, and ES&A alone rose about 6%.",
+   "Read the FY2008 MD&A (FY2008.txt ~line 1236) for the FY2008 jump from $20.2M to $24.0M, which management attributes to hiring engineers for new programs under launch.",
+   "Compared FY2009 capex of $12.5M and FY2008 capex of $10.9M in the cash-flow statement and liquidity section with the PP&E note (FY2009.txt ~2781-2789). Gross PP&E rose $12.1M, of which buildings and improvements rose $4.9M (the Juarez plant) and machinery rose $7.6M. Net PP&E rose from $30.3M to $36.9M.",
+   "Checked depreciation against the asset base. D&A was $6.3M, $6.8M and $7.0M in FY2009, FY2008 and FY2007 (FY2009.txt ~2468). It fell slightly while the gross base grew, which is expected because the Juarez plant was completed only in November 2008 and is depreciated over 20-35 years.",
+   "Checked customer tooling in progress (FY2009.txt line 2364). It fell from $3.9M to $1.7M, which is the opposite of capitalising costs into tooling.",
+   "Checked the LIFO-to-FIFO note (FY2009.txt ~2657-2722). The restated quarterly cost of goods sold differs from the originally reported figure by only $10-31K per quarter, so cost of sales was not reshuffled.",
+   "Compared the inventory change in the cash-flow statement (a $1,033K change) with the jump of $5.1M in Q4 FY2009. Most of that jump is the move from LIFO to FIFO: Q3 inventory was $11.5M on LIFO and $15.6M on FIFO, against $16.6M at year-end.",
+   "Read the 'Reclassifications' note in FY2007.txt (~line 2202). It says only that 'certain reclassifications have been made to the 2005 and 2006 financial statements to conform to the 2007 presentation', with no amounts or reasons.",
+   "Reviewed the profile of external filings for independent evidence. The SEC staff's March 2009 comment letter (seven comments, closed 2009-04-29 with 'no further comments') did not challenge cost classification, capitalisation or comparatives. Grant Thornton gave unqualified financial-statement and internal-control opinions with only a LIFO/FIFO explanatory paragraph. No NT filings, 10-K/As or restatements exist."
+  ],
+  "anomalies": [
+   {
+    "item": "Operating expenses rose about 8% (to about $26.0M) while sales fell 21% and costs were being cut",
+    "explained": "partly",
+    "why": "MD&A attributes the rise to SPA engineers, Delphi transition services, patent legal costs and a $350K severance charge, and the $0.5M bad-debt provision explains part of the total. These are management statements, and nothing independent confirms the amounts. The independent checks that were run (reconciling ES&A of $25.5M plus $0.5M to $26.0M, and the SEC review) found no sign of costs being moved."
+   },
+   {
+    "item": "ES&A jumped 19% in FY2008 ($20.2M to $24.0M) on falling sales, then dipped in FY2007",
+    "explained": "partly",
+    "why": "Management cites engineers hired for new programs. The FY2009 patent costs and the later SPA business fit that story, but it rests on management's narrative. The SEC review did not question it, and no capitalisation trace was found (tooling and PP&E do not support it)."
+   },
+   {
+    "item": "Possible capitalisation of costs into PP&E or tooling (Juarez plant)",
+    "explained": "partly",
+    "why": "Capex of $12.5M reconciles with the PP&E note: buildings rose $4.9M, which fits the new Juarez plant, and depreciation did not rise out of line. Tooling in progress fell by $2.2M. Together these argue against capitalisation. The reconciliation uses the company's own figures, but the cash-flow statement, balance sheet and note must agree with each other and the auditor gave a clean opinion."
+   },
+   {
+    "item": "Q4 FY2009 inventory rise of $5.1M with falling revenue",
+    "explained": "yes",
+    "why": "The 10-Q figures restated on a FIFO basis show Q3 inventory of $15.6M. The real Q4 build was about $1.0M, which matches the $1,033K inventory line in the cash-flow statement. Most of the jump comes from the accounting-basis change, and the figures reconcile across the filings."
+   },
+   {
+    "item": "Unexplained FY2006 comparative reclassifications in the FY2007 10-K (receivables +$2.9M, current liabilities +$4.0M, pension gross-up, cash-flow lines moved, CFO unchanged)",
+    "explained": "no",
+    "why": "The only disclosure is the one-line 'certain reclassifications... to conform' note, which is management's own wording, and the amounts are never explained. The SEC and the auditor did not challenge it, but those are silences, not explanations. Net income and CFO were unchanged, and the shifts are balance-sheet gross-ups and working-capital line moves, so they do not obviously affect expenses. The mismatch stays open."
+   },
+   {
+    "item": "Reclassification of a bad-debt provision out of cost of goods sold in FY2005 ($80K, with gross profit changed)",
+    "explained": "yes",
+    "why": "The amount is small. The provision was shown on its own line, and operating income and CFO did not change. This is a presentation change with no effect on operating results."
+   },
+   {
+    "item": "FY2008 gross margin held up (first published 16.0%, restated 15.5%) despite the strike and the raw-material costs",
+    "explained": "partly",
+    "why": "The LIFO-to-FIFO restatement lowered FY2008 gross profit by $784K, which brings it closer to expectations. The restatement is real and shown in the filings and the auditor flagged it. Management's explanation of the original margin relies on its own account."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "MD&A: ES&A $25.5M vs $24.0M due to SPA engineers, Delphi transition services, patent legal costs and a $350K severance charge; $500K bad-debt provision; capex $12.5M for new programs, replacement equipment and the new Juarez building."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Notes: gross PP&E $131.5M vs $119.4M (buildings $17.9M vs $12.9M); D&A $6,264K vs $6,830K; tooling in progress $1,714K vs $3,914K; the capex line of $12,492K agrees to the MD&A."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "independent",
+    "detail": "Figures that must reconcile: the quarterly LIFO/FIFO table (Q3 inventory $11,513K as reported, $15,581K on FIFO; cost of goods sold changes of only $10-31K per quarter), the cash-flow inventory line of $1,033K, and the PP&E roll-forward. All agree. Grant Thornton gave an unqualified opinion on the statements and on internal control (24 Aug 2009), with an explanatory paragraph on the inventory method change."
+   },
+   {
+    "file": "FY2008.txt",
+    "kind": "management",
+    "detail": "MD&A: ES&A of $24.0M vs $20.2M 'attributed to hiring additional engineers to support new product development and new customer programs'."
+   },
+   {
+    "file": "FY2007.txt",
+    "kind": "management",
+    "detail": "Reclassifications note: 'Certain reclassifications have been made to the 2005 and 2006 financial statements to conform to the 2007 presentation'. Gives no amounts or reasons."
+   },
+   {
+    "file": "external/letters (2009-03-26 comments, 2009-04-29 closing letter)",
+    "kind": "independent",
+    "detail": "From the earlier-step notes, not re-read in this step: the SEC staff reviewed the FY2008 10-K and the Q2 FY2009 10-Q, raised seven disclosure comments (none on cost classification, capitalisation or comparatives), and closed the review with 'no further comments'."
+   }
+  ],
+  "innocent_explanation": "The expense increase is mostly real and one-off: SPA engineering hires and Delphi transition fees after the December 2008 acquisition, patent defence costs, a $350K severance charge, and the $0.5M Chrysler provision, which is now a separate line. FY2008's rise reflects engineers hired for program launches. Capex went into the owned Juarez plant, and tooling and depreciation behave normally. The FY2006 reclassifications look like balance-sheet gross-ups and working-capital line moves that did not touch net income or CFO. The Q4 inventory jump is mostly the LIFO-to-FIFO basis change. Limitation: I did not open the individual 10-Qs to test cost of sales by quarter. I relied on the quarterly restatement table in the FY2009 notes."
+ }
+}

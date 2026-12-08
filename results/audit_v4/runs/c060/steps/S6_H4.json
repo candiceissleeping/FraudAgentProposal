@@ -1,0 +1,126 @@
+{
+ "step": "S6_H4",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1813311,
+   "duration_ms": 25283,
+   "num_turns": 7,
+   "n_tool_calls": 6,
+   "tool_calls": [
+    [
+     "Grep",
+     "negative EVA|line of credit|product group|price adjust|going concern|pre-petition",
+     "/tmp/audit_v4_jail_jcnyeygp/FY2009.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_jcnyeygp/external; ls letters 10q | tail -30; grep -i -E \"letters|credit|10-Q\" events.md | tail -25",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_jcnyeygp/FY2009.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_jcnyeygp/FY2009.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "since 2004|lease termination|Matamoros|sensitivity|one percent|1%",
+     "/tmp/audit_v4_jail_jcnyeygp/FY2009.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_jcnyeygp; sed -n 1140,1155p FY2009.txt; grep -n -i -E \"product group|future filings|will expand|revenue by\" external/letters/2009-04-08_CORRESP*.txt | head -20",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59123,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H4",
+  "tests_done": [
+   "Read the FY2009 10-K MD&A liquidity section (FY2009.txt lines 1661-1760) for the effects of the Chrysler/GM bankruptcies, the $500K reserve, receivables by customer and the M&I line of credit.",
+   "Read the FY2009 EVA discussion (FY2009.txt about lines 955-985) and compared it with the SEC comment 1 and the company's 2009-04-08 promise to expand it.",
+   "Searched the FY2009 10-K for raw-material price-adjustment wording (lines 1590-1631, 2218-2223) and compared it with the company's response to SEC comment 2.",
+   "Searched the FY2009 10-K for revenue by product group (line 1149) and compared it with the company's CORRESP position on SFAS 131.",
+   "Checked the FY2009 10-K for the Juarez/Matamoros lease-termination disclosure (lines 1412-1422) and for any long-term decline overview or reserve sensitivity wording.",
+   "Listed external/letters and external/10q to confirm that the only SEC letters are the March/April 2009 exchange and the 2009-04-29 'no further comments' closing; no later comment letters or FY2010 filings exist before the cutoff, so the line renewal and later liquidity language cannot be tested."
+  ],
+  "anomalies": [
+   {
+    "item": "EVA disclosure still thin after the company promised in CORRESP to expand it in the FY2009 Annual Report",
+    "explained": "partly",
+    "why": "The FY2009 10-K shows the EVA components table and says cash in capital employed contributed to the negative EVA, but it sends readers to the proxy for what negative EVA means. The SEC closed the review with 'no further comments' (independent), and the proxy does carry the explanation. Targets were reset to negative figures (-$2.3M, then -$7.5M) and no bonuses were paid."
+   },
+   {
+    "item": "Revenue by product group not disclosed",
+    "explained": "partly",
+    "why": "The 10-K names four product groups but gives no revenue for them. The company argued in CORRESP that SFAS 131 did not require it, and the SEC closed without further comment. That is independent acceptance of the omission, not proof that it is appropriate."
+   },
+   {
+    "item": "Raw-material price-recovery disclosure",
+    "explained": "yes",
+    "why": "The FY2009 10-K states that the price adjustments are negotiated customer by customer, are not standard, and were not obtained from all customers. This matches the SEC's request and is not softened."
+   },
+   {
+    "item": "Customer bankruptcies and liquidity",
+    "explained": "yes",
+    "why": "The 10-K discloses the GM, Chrysler and Ford exposure by customer ($7.0M, $2.6M, $2.4M), the $500K reserve, the plant shutdowns and the expected hit to FY2010 Q1 cash flow. It also says some pre-petition balances remain past due. Candid wording, though the reserve is small against the exposure."
+   },
+   {
+    "item": "Line of credit expires 2009-10-31 with renewal 'anticipated' at a reduced amount",
+    "explained": "partly",
+    "why": "The expiry and the planned reduction are disclosed, and there are no borrowings, no covenants and $22.8M of cash. Management's adequacy statement is its own, and no filing after the cutoff exists to confirm renewal."
+   },
+   {
+    "item": "Sales and margin decline presented as cyclical or event-driven",
+    "explained": "partly",
+    "why": "The MD&A attributes the decline to the strike, the shift away from large vehicles, builds at a 27-year low, price-downs and costs. The industry events are externally verifiable, and the customers' bankruptcies are independent facts. The 10-K also calls the vehicle-mix shift a 'long-term issue' and expects builds to stay low for 5 years, so it is not shown as only cyclical."
+   },
+   {
+    "item": "Unexplained opex rise in FY2009",
+    "explained": "no",
+    "why": "Operating expenses rose in a year of sales down 21% and a headcount cut. The MD&A attributes the FY2008 rise to hiring engineers, but the FY2009 rise is not independently explained. This is a general anomaly, not specific to disclosure."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "MD&A: customer receivables GM $7,029K, Chrysler $2,627K, Ford $2,376K. A $500K provision. 'Line of Credit ... expires October 31, 2009 ... renewed but at a reduced available borrowing amount.' Price adjustments 'not a standard practice'. EVA -$13.7M with the 'negative EVA' explanation referred to the proxy."
+   },
+   {
+    "file": "external/letters/2009-04-08_CORRESP_0001042167-09-000071.txt",
+    "kind": "management",
+    "detail": "The company agrees to expand the EVA, raw-material recovery, customer-concentration and 'Other Reserves' disclosures in future filings, including the fiscal 2009 Annual Report. It takes the position that separate revenue by product group is not required."
+   },
+   {
+    "file": "external/letters/2009-04-29_UPLOAD_0000000000-09-022769.txt",
+    "kind": "independent",
+    "detail": "The SEC staff closing letter states 'no further comments'. There are no later comment letters, no restatement or amendment demand, and no NT filings."
+   },
+   {
+    "file": "external/letters/2009-04-08_UPLOAD_0000000000-09-018416.txt",
+    "kind": "independent",
+    "detail": "The staff comments raised EVA, raw-material recovery, the MD&A trend overview, liquidity, reserves, SFAS 131 and lease costs. These are disclosure requests, and no accounting error was alleged."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "independent",
+    "detail": "The auditor's unqualified opinions, on the financial statements and on internal control, dated 2009-08-24, with an explanatory paragraph on the LIFO-to-FIFO change. Customer concentration table: four customers 71% of sales."
+   }
+  ],
+  "innocent_explanation": "This is a small company that is disclosing a deteriorating position fairly. It answered the SEC's routine disclosure review with partial expansions and kept some detail in the proxy. It has no debt, no covenants and about $23M of cash, so the line renewal is not a going-concern issue. The thin points (EVA explanation, no product-group revenue, a small reserve against concentrated bankrupt-customer receivables) are disclosure-quality gaps and judgment calls, not concealment. The SEC accepted them and closed the review."
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.252588,
+   "duration_ms": 42401,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 117371,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "Nothing in the tests overturns the earlier view of moderate-to-low fraud risk with a few elevated areas. Five points of friction remain. (1) H5 attributes the heavy Q4 FY2011 profit share to the contingent-consideration gain, but H6 says the rest of that concentration is unexplained. The $1.1M gain is only part of Q4 pre-tax income and does not explain the $10.9M of Q4 operating cash flow. (2) H2 marks 'Q4 revenue pulled in' as explained 'yes', yet the support is only circumstantial: a normal Q4 share and no public collection or credit-note data. That is better described as 'not indicated' than 'explained'. (3) H1 and H4 treat the reclassification as harmless because FY2012 gross margin looks flat. The H4 tests also show Q1 FY2012 S&A of $4.5M (13.4% of sales) against $2.8M a year earlier. Full-year S&A rose only about 2.6% ($15.8M against $15.4M), so Q2-Q4 S&A averaged about $3.8M a quarter, against $4.5M in Q4 FY2011 on the recast basis. All of the FY2012 operating-margin gain therefore comes from S&A, and no hypothesis explains that path. (4) The 'conservative' reserve reading in H1 is weak. The reserve at 6.1% of gross inventory is still below the FY2009 (8.2%) and FY2010 (7.0%) levels, and no rollforward exists. (5) The H3 and H6 'explained' ratings rest on a matching earn-out settlement, which supports the gain estimate but not the goodwill, intangible or impairment judgements.",
+  "unresolved": [
+   "Cut-off, receivables collectability and the roughly $2.1M of AR above constant DSO. The decisive evidence (Q1 FY2013 sales, post-year-end collections, credit notes) is outside the file cut-off of 2012-11-26.",
+   "The inventory reserve and WIP costing. There is no reserve rollforward, so past provisions cannot be compared with later write-offs. Inventory growth rests on management's account of the $17M medical order and safety stock. SCB cost accounting has no independent check.",
+   "Management attributes the Q1-Q4 FY2012 gross-margin swing (16.2%, 21.7%, 20.6%, 18.3%) to 'purchasing and inventory management', unquantified. The Q2 spike is unexplained.",
+   "No quantitative goodwill or customer-intangible impairment test or headroom disclosure for SCB, despite the sales and backlog shortfall, the $222K post-deal loss and the Q4 FY2012 loss of an aerospace customer.",
+   "The reason for the $1.5M cost-of-sales to S&A reclassification, and the part of the FY2011 operating cash-flow cut (about $1.2M) not covered by the $27K and $954K reconciling items.",
+   "The effective-ICFR conclusion rests on management's assertion alone. There is no auditor ICFR opinion, the CFO is a part-time outsourced partner from a firm that previously provided SOX and acquisition support (self-review), and independence is not discussed in the filings.",
+   "Audit quality. A small local firm with fees of about $126K audits a $145M-revenue company with four acquisitions. Nothing independent reaches the substantive risk areas.",
+   "The Q4 FY2011 concentration (39% of net income, 77% of operating cash flow) and its role in setting bonus and covenant baselines.",
+   "Realisability of the $6.8M net deferred tax asset if profits weaken (backlog down 22%). Only the roughly $4.5M NOL benefit is covered by about a year of taxable income.",
+   "The guidance range was set on 11/6/2012, before the close was finished, and operating income landed inside it. The reason for the 12/30/2011 proxy amendment is not stated."
+  ],
+  "strengthened": [
+   "Weak external assurance and control environment. The tests found no independent check on revenue, inventory or SCB impairment other than a small firm's unqualified opinion, and no ICFR attestation. The Insero self-review issue is undisclosed.",
+   "Operating-margin quality. The FY2012 operating-margin gain comes entirely from S&A leverage. Q1 S&A was 13.4% of sales and then fell sharply in Q2-Q4, which is unexplained and could reflect accrual releases, bonus-accrual timing or cost absorption into inventory.",
+   "Inventory and cost-of-sales risk. The reserve ratio is below FY2009-FY2010 levels, there is no rollforward, margins swing by 5.5 points across quarters, and the explanation is management narrative only.",
+   "SCB goodwill and intangibles risk. The earn-out shortfall, the post-deal loss and the lost customer are all confirmed, but no quantitative impairment test is disclosed.",
+   "Disclosure thinness on prior-period changes. Both the reclassification and the cash-flow restatement carry generic or partial explanations, and the same pattern appears in smaller FY2008-FY2010 changes.",
+   "Incentive pressure. Without the earn-out gain, FY2012 pre-tax income would be about $10.9M, still far above the FY2011 maximum bonus targets, and EBITDARS drives the interest margin."
+  ],
+  "weakened": [
+   {
+    "concern": "H3/H6 estimate-driven earn-out gain and unusual year-end transactions",
+    "evidence": "The 5/15/2012 8-K and the equity statement show a settlement of $1.8M cash plus 68,625 shares (about $0.41M, about $2.2M in total) through a Wells Fargo third-party escrow. This matches the $2.2M booked. The share retirement agrees across the 8-K, the 10-Q and the 10-K."
+   },
+   {
+    "concern": "Covenant-driven earnings management",
+    "evidence": "Lender-measured covenants at 9/30/12 show wide headroom (leverage 1.51x against a 3.25x maximum, fixed charge coverage 1.82x against 1.25x, EBITDARS $4.66M against a $1.5M minimum). M&T granted the excess-cash-flow waivers while the company was in compliance. No NT filing, amendment or default appears."
+   },
+   {
+    "concern": "H5 deferred-tax and NOL overstatement",
+    "evidence": "Federal NOLs fell from $24.5M to $11.9M, in step with about $12M of pre-tax income. Current tax was only $421K and the FY2012 rate was a normal 35.4%. The SEC closed its 2010 review of the allowance releases on 4/30/2010 with no further comment."
+   },
+   {
+    "concern": "Earnings overstatement shown by accruals",
+    "evidence": "Operating cash flow ($13.0M) exceeds net income ($7.8M), accruals are negative in FY2010-FY2012, and the M-score of -2.65 is below the -1.78 threshold. The balance-sheet AR figure of 23,193 ties to the 11/20/2012 8-K."
+   },
+   {
+    "concern": "Q4 FY2012 revenue pull-forward",
+    "evidence": "The 10-Qs and 10-K show Q4 sales of $37.1M (25.6% of the year), only 3% above Q3, with a normal Q4 profit share and Q4 gross margin falling to 18.3%. Year-end AR concentration also fell (one customer at 10% of AR against two at 22.8% at 6/29/12)."
+   },
+   {
+    "concern": "The reclassification inflating the FY2012 gross-margin trend",
+    "evidence": "The three FY2012 10-Qs applied the recast classification consistently from Q1. On the recast basis FY2011 gross margin is 19.3%, so FY2012 is flat, and pre-tax income is unchanged."
+   },
+   {
+    "concern": "Concealed restatement or inventory write-down",
+    "evidence": "The filings through 11/26/2012 show no 8-K Item 4.02, no 10-K/A, no auditor change, no NT filing, and no SEC comment on inventory or revenue. Insiders were net buyers in 2011Q3 and 2012Q1, with no sales near the FY2012 close."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "estimates",
+    "account": "Operating expenses and accrued liabilities (S&A, bonus/MIP accrual, warranty and other accruals) and capitalisation of costs into inventory",
+    "how": "FY2012 operating income is supported by under-accrued or released expenses, or by capitalising period costs into inventory. Q1 FY2012 S&A was $4.5M (13.4% of sales), but Q2-Q4 averaged about $3.8M a quarter. Full-year S&A rose only 2.6% on sales up 8.8%, and the whole 0.6-point operating-margin gain comes from S&A. The MIP pays on pre-tax income (75% of the weight with revenue), and the interest margin depends on EBITDARS. Inventory growth and a below-historical reserve ratio could hide capitalised costs. The recast FY2011 base makes the S&A comparison look favourable.",
+    "concealment": "S&A is a single line in the filings with no accrual rollforwards. Bonus and warranty accruals are judgemental. The generic reclassification wording obscures what moved between cost of sales and S&A. The outsourced CFO and small auditor give little challenge, and the quarter-by-quarter S&A path is visible only through the 10-Qs.",
+    "if_true": "A Q4 FY2012 bonus-accrual reversal or true-up appears in the next 10-K or Q1 FY2013 10-Q. Accrued liabilities fall while profit rises. S&A rebounds sharply in FY2013. Inventory shows overhead or cost build-up not tied to volume. The next filings disclose an out-of-period adjustment or change in the classification policy.",
+    "if_false": "The Q2-Q4 S&A decline is explained by specific items (integration costs in Q1, lower professional fees, the CFO transition). Accrued compensation and warranty balances move with expected payouts, and the FY2013 10-Qs show S&A in line with FY2012 without out-of-period items."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Accounts payable, working-capital cash flow and the cash-sweep arrangement, including the Q4 FY2011 release that set the baseline",
+    "how": "Operating cash flow and the debt-repayment bonus measure (25% of the MIP) are enhanced at year end by stretching payables, delaying supplier payments, or classifying book overdrafts and sweep balances favourably. This would explain Q4 FY2011 operating cash flow of $10.9M (77% of the annual total) and CFO exceeding net income in FY2010-FY2011. The FY2011 operating cash flow was already revised down by $1.2M through moves between operating and investing. Cash was nil through FY2011, with the revolver swept daily at M&T.",
+    "concealment": "Payables and accruals are shown only in aggregate. Sweep and revolver mechanics blur the line between operating and financing flows. The restatement note explains only part of the CFO change. No ICFR audit or detailed cash-flow review exists.",
+    "if_true": "Payables days rise at year end and reverse in the next quarter. Quarterly operating cash flow turns negative after each year end, and FY2013 repayment slows. Further cash-flow classification changes follow. Supplier or customer comments about payment terms appear.",
+    "if_false": "Payables days are stable across quarters and with Arrow and Avnet terms. The Q4 FY2011 release is explained by identifiable inventory reduction and collections, with no reversal in Q1 FY2012. Q1 FY2012 operating cash flow was $2.6M, positive. No further cash-flow revisions follow."
+   }
+  ]
+ }
+}

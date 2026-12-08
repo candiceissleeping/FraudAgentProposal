@@ -1,0 +1,96 @@
+{
+ "step": "S7",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.22202,
+   "duration_ms": 33818,
+   "num_turns": 1,
+   "n_tool_calls": 0,
+   "tool_calls": [],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 108275,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "contradictions": "No test overturned the earlier view that FY2009 misstatement risk is low-to-moderate, with revenue fraud implausible. Three results did correct the earlier numbers. (1) The Q4 FY2009 inventory 'jump' of $5.1M is mostly the LIFO-to-FIFO basis change. The like-for-like Q4 build is about $1.0M, which matches the cash-flow line of $1,033K. (2) The 8% rise in operating expenses is partly presentation: the $0.5M bad-debt provision is now a separate line, and engineering, selling and administrative (ES&A) costs alone rose about 6%. (3) The H2 test found a Delphi receivable inconsistency not in the earlier notes. The profile says a $3.2M reserve increase and a $1.6M net provision. The FY2009 10-K says $1.6M was written off in FY2006. The allowance roll-forward shows a flat $250K for FY2005-FY2008 with no provision or write-off shown. These figures do not reconcile. The FY2008 gross margin anomaly is also resolved: FIFO restatement takes it to about 15.5%, in line with the expected compression. Expected return on plan assets was cut stepwise (8.5%, 8.25%, 8.0%), which is conservative, not earnings-friendly.",
+  "unresolved": [
+   "Delphi/FY2006 allowance: the $3.2M reserve, the $1.6M write-off and the flat $250K allowance are not reconciled. Allowance roll-forwards for FY2005-FY2008 were not seen.",
+   "Unexplained FY2006 comparative reclassifications in the FY2007 10-K: receivables +$2.9M, total assets +$5.7M, current liabilities +$4.0M, pension gross-up, and moved cash-flow lines. The only disclosure is one line, and the SEC and the auditor said nothing. Whether the reclassified items touched earnings remains open.",
+   "Adequacy of the allowance against GM ($7.0M, filed 1 June 2009), Ford and Chrysler. It rests on management's statements that pre-petition balances were paid. Collection after 28 August 2009 cannot be observed.",
+   "Excess and obsolete / lower-of-cost-or-market reserve on production inventory: no roll-forward is disclosed. A like-for-like build of about $2.3M (+16% against sales -21%) is explained only by management's narrative.",
+   "Deferred tax assets without a valuation allowance after a $12.7M operating loss. The support is management's projections. The pension item reverses independently, but the $3.3M of carry-forwards depends on future profit.",
+   "Unexplained rise in operating expenses in FY2008 (+19%, $20.2M to $24.0M, 'hired engineers') and FY2009 (ES&A +6%). Only management's narrative supports them.",
+   "Beneish M-score of -1.45 is driven by AQI (3.52). No test traced the non-current asset components behind it. The Benford MAD of 0.0182 is also untested, though weak.",
+   "FY2008 Q4 reversal: three profitable quarters, then a computed Q4 loss of -$921K, Q4 CFO of -$4.1M and receivables +$2.6M on flat revenue. This was not examined.",
+   "Disclosure gaps after the SEC review: EVA explanation deferred to the proxy, no revenue by product group, and the line-of-credit renewal unconfirmed.",
+   "SPA goodwill and intangibles impairment, the size of the Matamoros lease reserve, and VAST income are unverified.",
+   "All 'if true' evidence that lies in FY2010 filings is untestable because the file cut-off is 2009-08-28."
+  ],
+  "strengthened": [
+   "The Delphi/allowance reconciliation gap: a testing step exposed an inconsistency between the write-off figure and the reserve history. This is a documentation and estimate-quality concern, not evidence of fraud.",
+   "Thin or non-independent support for estimates. Tests of H1, H2, H3 and H5 mostly came back 'partly explained' and rested on management's own statements. The only independent sources were a clean audit opinion and an SEC disclosure review, which is not an investigation.",
+   "The unexplained FY2006 reclassifications: H6 confirmed that the note gives no amounts or reasons, so the item remains 'not explained'.",
+   "Large deferred tax asset ($15.3M) and pension deferral ($36.2M unrecognised losses) as estimate-bias areas. Management's return assumption of 8.0% is still above the 10-year (2.57%) and 15-year (6.97%) actual returns.",
+   "Disclosure-quality attitude concern: the company promised to expand disclosures only in future filings, and EVA and product-group revenue are still thin."
+  ],
+  "weakened": [
+   {
+    "concern": "The Q4 FY2009 inventory jump of $5.1M as a possible build or cost deferral",
+    "evidence": "The FIFO restatement table in the notes (Q3 FIFO inventory $15,581K against $11,513K as reported) and the cash-flow inventory change of $1,033K reconcile to the audited balance sheet. Grant Thornton's explanatory paragraph covers the change."
+   },
+   {
+    "concern": "The LIFO-to-FIFO change as earnings management",
+    "evidence": "The FY2009 earnings effect is only $168K, and restated FY2008 net income falls from $3,267K to $2,781K, so the change did not help earnings. Quarterly cost of goods sold moved by only $10-31K."
+   },
+   {
+    "concern": "Capitalisation of costs into PP&E or tooling to flatter expenses",
+    "evidence": "The $12.5M capex agrees across the cash-flow statement, MD&A and PP&E note (buildings +$4.9M for Juarez). Depreciation moved sensibly and tooling in progress fell from $3.9M to $1.7M."
+   },
+   {
+    "concern": "Opex rise as concealed cost shifting",
+    "evidence": "ES&A of $25.5M plus the $0.5M provision reconciles to the $26.0M implied operating expense. The SEC review raised no comment on classification."
+   },
+   {
+    "concern": "Timeliness of the Chrysler reserve",
+    "evidence": "The $500K provision was booked in Q3 after the 30 April filing and announced in the 8-K of 2009-05-05. The 10-Q was filed on time with no NT filing."
+   },
+   {
+    "concern": "Revenue manipulation",
+    "evidence": "Receivables fell 27%, DSO was flat at 50, Q4 was 22.4% of sales, and the F-score was 0.81. DSRI was 0.93 and TATA 0.006. Shipment-based recognition has no backlog. No bonuses were paid, which weakens the incentive, and there are no covenants."
+   },
+   {
+    "concern": "Tax-rate manipulation (40.7% against 25.0%)",
+    "evidence": "The rate reconciliation shows the swing arithmetically (foreign subsidiaries -9.8% to +4.6%, state taxes 4.7% to 1.3%). The rate difference moves only a few hundred thousand dollars on the loss."
+   },
+   {
+    "concern": "Pension assumptions chosen to flatter results",
+    "evidence": "The discount rate fell 0.27 points and the expected return was cut in two steps, and the funded-status loss of $17.8M was booked in AOCI in full."
+   }
+  ],
+  "further_hypotheses": [
+   {
+    "id": "F1",
+    "area": "revenue",
+    "account": "Receivables and revenue from negotiated raw-material price adjustments and cut-off (DSO 50-59 days, above the 35-50 expected)",
+    "how": "Quarterly price adjustments for zinc and brass are negotiated customer by customer. Revenue could be accrued before the customer accepts them, or shipments could be pulled forward at period end. The FY2008 Q4 receivables rise of $2.6M on flat revenue, the elevated DSO, and the FY2006 receivables reclassification (+$2.9M) could hide unbilled or disputed adjustments inside trade receivables.",
+    "concealment": "Adjustments are blended into net sales and receivables with no separate disclosure. Reclassification notes give no amounts. Large OEM counterparties make the balances look safe, and the SEC's closing letter covered disclosure only.",
+    "if_true": "Receivables from price adjustments are unbilled or long outstanding. Credit memos and customer disputes appear in FY2010 quarters. Q4 shipments are above the weekly release schedules. DSO is high relative to terms, and collection of the year-end balances lags.",
+    "if_false": "Adjustments are billed with the shipment or the following month and collected within terms. The DSO excess is explained by Delphi and Tier 1 terms and the FY2006 reclassification. Year-end receivables of $17.2M are collected in July-September 2009 with no credits. Q4 shipments match release schedules."
+   },
+   {
+    "id": "F2",
+    "area": "estimates",
+    "account": "Non-current other assets behind the AQI jump (prepaid pension, deferred taxes, equity-method and acquisition intangibles) and year-end true-up accruals (self-insurance, environmental, and other reserves)",
+    "how": "The M-score flag comes from AQI of 3.52 and the FY2008 Q4 reversal pattern (profits for three quarters, then a loss). Year-end accruals could be tuned and costs deferred into non-current assets, such as prepaid pension, deferred tax assets without allowance, VAST investment and acquisition intangibles. The SEC called the 'Other Reserves' disclosure vague.",
+    "concealment": "Pension gross-up and AOCI presentation make asset growth look like a mechanical effect of the funded-status adjustment. Reserve roll-forwards are not given. Quarterly accrual patterns are hidden in Q4 'true-ups'.",
+    "if_true": "Non-current assets other than PP&E grow beyond what the pension and deferred tax adjustments explain. Reserves (self-insurance, environmental) fall as a share of exposure while claims rise. FY2010 shows write-offs of those assets or large catch-up charges. Q4 accrual changes are unexplained.",
+    "if_false": "A reconciliation of the AQI increase shows it is almost entirely the $16.5M deferred tax asset and the pension and postretirement AOCI adjustments. Reserve balances track claims and third-party assessments. Quarterly reserve changes are stable. FY2010 shows no reversals."
+   }
+  ]
+ }
+}

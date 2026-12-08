@@ -1,0 +1,122 @@
+{
+ "step": "S6_H6",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.18487140000000002,
+   "duration_ms": 25690,
+   "num_turns": 6,
+   "n_tool_calls": 5,
+   "tool_calls": [
+    [
+     "Grep",
+     "68,625|escrow|sale-leaseback|sale and leaseback|waive",
+     "/tmp/audit_v4_jail_bdc371m7"
+    ],
+    [
+     "Grep",
+     "related.person|related party|Item 13",
+     "/tmp/audit_v4_jail_bdc371m7/external/proxy"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bdc371m7/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bdc371m7/external/8k/2012-05-15_0001144204-12-028985.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_bdc371m7/FY2012.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 66987,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H6",
+  "tests_done": [
+   "Compared the SCB escrow settlement in FY2012.txt (Note 3) with the 8-K of 2012-05-15 (external/8k/2012-05-15_0001144204-12-028985.txt) and the Q3 FY2012 10-Q. The 8-K says $1.8M cash plus 68,625 shares, out of an escrow of $2.0M cash plus 77,176 shares. The 10-K and 10-Q describe the same cash-and-shares settlement.",
+   "Checked that the equity effect of the settlement is booked as a retirement of shares. The statement of shareholders' equity in FY2012.txt and the Q3 10-Q both show 'SCB escrow settlement retirement of stock (414)'. This agrees with the 8-K statement that the shares 'will be retired'.",
+   "Traced the contingent-consideration gain through the filings. The $1.1M receivable at 9/30/11 and the further $1.1M in FY2012 (total $2.2M, booked in other income) appear in the FY2012 10-K, the Q1 and Q2 10-Qs ('we expect the receivable to be paid from the escrow account') and the Q3 10-Q. They are consistent in all of them.",
+   "Reviewed the sale-leaseback in FY2012.txt (lease-accounting note). It was a June 2008 sale of assets with a $2.0M net book value and a $15.6M original cost, leased back under a five-year operating lease with minimal loss, and it was disclosed in every 10-K and 10-Q. The covenant definition of fixed charges includes the sale-leaseback payments, which is stated openly.",
+   "Reviewed the covenant disclosures and the excess-cash-flow waivers in FY2012.txt and the 10-Qs. At 9/30/12 EBITDARS was $4.66M against a $1.5M minimum, leverage was 1.51x against a 3.25x maximum, and fixed charge coverage was 1.82x against a 1.25x minimum. The waivers of the excess-cash-flow prepayment for FY2011 and FY2012 are disclosed. Fixed charge coverage is the tightest ratio, and its headroom has narrowed from 2.07x at 9/30/11.",
+   "Searched the proxy statements (external/proxy/) for related-person transactions. They contain the Related Person Transactions Policy and no reported transactions. The earlier notes record none for FY2010 or FY2011, and the SCB sellers are not directors. The only related-party link in the file history is the Val-U-Tech seller-director (Brudek), who resigned in 2009 and has no connection to the FY2012 events.",
+   "Looked at the timing of the unusual items against quarter-ends and the year-end. The settlement was agreed on 5/11/12 and closed in Q3, not at year-end. Insider trades were buys in 2011Q3 and 2012Q1 and there were no sales around the settlement. The earlier notes record no NT filings and no covenant amendment or waiver at any FY2012 quarter-end other than the excess-cash-flow waivers."
+  ],
+  "anomalies": [
+   {
+    "item": "$2.2M of contingent-consideration gains in other income (FY2011 $1.1M, FY2012 $1.1M), about 9% of FY2012 pre-tax income, based on management's estimate of SCB's calendar-2011 sales and backlog",
+    "explained": "partly",
+    "why": "The final settlement is independently confirmed. The cash and shares received ($1.8M plus 68,625 shares) match the 8-K, the 10-Q and the equity statement, and the final amount is close to the cumulative estimate. The quarterly estimates themselves rest on management's own statements, and the gain adds to pre-tax income, which drives the bonus plan, so it is only partly explained."
+   },
+   {
+    "item": "Sale-leaseback treated as an operating lease for GAAP but as debt for covenants",
+    "explained": "yes",
+    "why": "Both treatments are disclosed. Debt is not understated: M&T, the counterparty, applies its own covenant definition, which includes the lease payments as a fixed charge. The $389K annual rent is small, and the lease ends in May 2013."
+   },
+   {
+    "item": "Waivers of the excess-cash-flow prepayment for FY2011 and FY2012",
+    "explained": "partly",
+    "why": "The waivers come from the lender, which is independent, and they were granted while the company was in compliance and with covenant headroom wide. They preserve liquidity, but no covenant breach or distress is visible."
+   },
+   {
+    "item": "Fixed charge coverage headroom narrowed from 2.07x to 1.82x (minimum 1.25x), and the debt ratio is tied to the interest margin",
+    "explained": "yes",
+    "why": "Headroom is still about 46% above the minimum, and the company pays down debt, so it has no covenant reason to manage the settlement. Quarterly covenant figures in the 10-Qs show no sign of sitting just above a threshold."
+   },
+   {
+    "item": "Q4 FY2011 earnings and operating cash flow were concentrated in the fourth quarter, and the FY2011 gain was booked at 9/30/11",
+    "explained": "partly",
+    "why": "The $1.1M gain at 9/30/11 was later confirmed by the settlement, which supports the estimate. The rest of the Q4 FY2011 concentration is not explained by this hypothesis."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/8k/2012-05-15_0001144204-12-028985.txt",
+    "kind": "management",
+    "detail": "Final agreement of 5/11/12: the company receives $1.8M cash and 68,625 shares, which will be retired, out of $2M cash and 77,176 shares held in escrow with Wells Fargo."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note 3: $1.1M of other income recorded in FY2012 plus $1.1M in FY2011 gives $2.2M. The equity statement shows 'SCB escrow settlement retirement of stock (414)'. The covenants are met (1.51x, 1.82x). The sale-leaseback was a $15.6M-cost asset sale with a five-year operating lease."
+   },
+   {
+    "file": "external/10q/2012-08-09_2012-06-29.txt",
+    "kind": "management",
+    "detail": "Q3 FY2012 10-Q: the settlement was received in the quarter in cash and 68,625 shares; the equity statement shows the (414) retirement and the other income of $0.2M. It matches the 8-K and the 10-K."
+   },
+   {
+    "file": "external/10q/2012-02-13_2011-12-30.txt and 2012-05-10_2012-03-30.txt",
+    "kind": "management",
+    "detail": "The escrow at 12/30/11 and 3/30/12 was $2.0M cash plus 77,176 shares, with the receivable expected to be paid from escrow. The estimates are consistent over time."
+   },
+   {
+    "file": "external/proxy/ (2007-2011)",
+    "kind": "management",
+    "detail": "A related-person transactions policy is in place, and no reportable related-person transactions are disclosed."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Insiders bought shares in 2011Q3 and 2012Q1 and made no sales near the settlement or the year-end."
+   },
+   {
+    "file": "external/nt.csv and external/events.md",
+    "kind": "independent",
+    "detail": "No late-filing notices and no covenant default or amendment in FY2012. The lender (M&T) granted waivers of the excess-cash-flow prepayment while the company was in compliance."
+   }
+  ],
+  "innocent_explanation": "The SCB earn-out was an ordinary working-capital and performance adjustment on a bank-funded acquisition. SCB's 2011 sales and backlog fell short of the targets, so part of the escrow came back to IEC. The company estimated the return each quarter, and the final cash and share settlement came out close to the estimate. The sale-leaseback was an old, small and fully disclosed lease whose covenant treatment is set by the lender's own definition. The excess-cash-flow waivers were routine, granted by a lender to a compliant, deleveraging borrower."
+ }
+}

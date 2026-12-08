@@ -1,0 +1,144 @@
+{
+ "step": "S6_H3",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2333679,
+   "duration_ms": 37455,
+   "num_turns": 11,
+   "n_tool_calls": 10,
+   "tool_calls": [
+    [
+     "Grep",
+     "68,625|contingent consideration|impairment of goodwill|goodwill impairment|qualitative",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "68,625|escrow|shortfall",
+     "/tmp/audit_v4_jail_t_1_eggk/external"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/external/8k/2012-05-15_0001144204-12-028985.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt",
+     ""
+    ],
+    [
+     "Grep",
+     "SCB",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "retire|68,625|\\(414",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_t_1_eggk/FY2012.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 67305,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H3",
+  "tests_done": [
+   "Read the FY2012 10-K Note 2 (SCB Acquisition), lines 2037-2200. It gives the escrow terms, the $1.1M receivable at 9/30/11, the further $1.1M in FY2012, the $2.2M total, and settlement in cash plus 68,625 shares.",
+   "Read the 8-K of 2012-05-15, which has the press release on the final escrow agreement. IEC receives $1.8M cash and 68,625 shares, out of $2.0M cash and 77,176 shares held in escrow, and the shares are to be retired.",
+   "Reconciled the settlement to the booked gain. The $414K equity retirement in the FY2012 equity statement is about $6.03 a share, so $1.8M cash plus $0.414M shares is about $2.21M against $2.2M booked in total. The settlement therefore matches the estimates (FY2012.txt).",
+   "Compared the 10-Qs for Q1 to Q3 FY2012 (external/10q/2012-02-13, 2012-05-10, 2012-08-09). The receivable was carried against the escrow and was settled in the quarter ended 6/29/12, with the gain described the same way each quarter. The escrow was held by Wells Fargo as third-party agent.",
+   "Read the goodwill policy and the MD&A on other income (FY2012.txt lines 1830-1848 and 1230-1285). Other income was $1.05M in FY2012 and $1.03M in FY2011, almost all the contingent-consideration gain. It sits below operating income of $12.19M, and pre-tax income was $12.01M.",
+   "Checked the impairment disclosure. Goodwill is $13.8M, mostly SCB, with a qualitative screen and 'No goodwill impairment has been experienced to date'. The SCB table shows 290 days post-acquisition sales of $11.4M and a net loss of $222K for FY2011. The FY2012 10-K gives no SCB-level sales or margin, no headroom figure and no quantitative test.",
+   "Read Note 3 on retrospective adjustments (FY2012.txt lines 2172-2200). SCB opening values were revised under ASC 805 and the FY2011 cash flows were restated: operating cash flow fell from $14,035K to $12,806K, and the cash cost of SCB fell from $25,782K to $24,553K. The note says the income-statement effects were immaterial and were booked currently.",
+   "Looked at the 2010-2012 SEC comment-letter history in my notes. The SEC staff questioned the Val-U-Tech deferred-tax allocation and the valuation allowance, not the SCB accounting. No comment letter after the FY2011 10-K appears, and no NT filings or amended 10-K exist.",
+   "Looked at insider trades and the FY2012 proxy-period evidence in the notes. There were insider purchases of 53,000 shares in 2011Q3 and 61,877 in 2012Q1 and no sales around the year end. This is weak, ambiguous evidence."
+  ],
+  "anomalies": [
+   {
+    "item": "$2.2M contingent-consideration gain ($1.1M in each of FY2011 and FY2012) is estimate-based and lands in other income, about 9% of FY2012 pre-tax income and nearly all of other income",
+    "explained": "yes",
+    "why": "The May 2012 settlement was agreed with the sellers and paid through a third-party escrow agent: $1.8M cash plus 68,625 shares worth about $0.41M, about $2.2M, matching the total booked (8-K 2012-05-15, equity statement). The estimate was therefore not overstated, and the earn-out was an asset-purchase-agreement term that I did not find to be management-controlled."
+   },
+   {
+    "item": "No goodwill impairment, with only a qualitative screen, although SCB lost money after the deal (-$222K in 290 days), SCB missed its 2011 sales and backlog targets, and an aerospace customer was lost in Q4 FY2012",
+    "explained": "partly",
+    "why": "The earn-out shortfall shows SCB underperformed the deal model. The Q4 FY2012 aerospace loss points the same way, and no independent evidence such as an auditor's critical-audit-matter section, a valuation report or a regulator test addresses the headroom. The explanation rests on management's own statements. Against that, the shortfall was already priced into the purchase through the escrow return, and the earn-out cut the effective price. Lenders' covenants were comfortably met, and no impairment indicators appear in the 10-Qs."
+   },
+   {
+    "item": "SCB opening balance sheet and FY2011 cash flows revised retrospectively (CFO -$1.2M, investing +$1.2M); the FY2012 table explains only $27K and $981K of reclassifications",
+    "explained": "partly",
+    "why": "ASC 805 allows measurement-period changes, and the $248K refund from sellers was received in May 2011, so the cash outflow is real. The remaining difference is moved between operating and investing activities and the note calls the effect immaterial. This is a reclassification that lowers CFO and does not raise income. The auditor opinion is unqualified, but it is from a small local firm."
+   },
+   {
+    "item": "Fair values behind the $13.7M goodwill and the $5.9M customer intangible (Level 3, 15-year life) are management-determined",
+    "explained": "partly",
+    "why": "The note says appraisals and valuations were used. The 15-year amortisation, slow compared with the aerospace customer loss, and the lack of any impairment test go unchallenged by independent sources. The SEC's earlier comments covered Val-U-Tech and the tax allowance, not SCB. Amortisation of about $0.4M is an expense, so a high value would not inflate earnings."
+   },
+   {
+    "item": "Operating income is supported by other income",
+    "explained": "yes",
+    "why": "The gain is in other income, outside operating income of $12.19M. It is disclosed separately in MD&A and quantified, so it is not hidden. Without it pre-tax income would be about $10.9M, still above the FY2011 maximum bonus levels. That shows some incentive but no concealment of the amount."
+   }
+  ],
+  "sources": [
+   {
+    "file": "external/8k/2012-05-15_0001144204-12-028985.txt",
+    "kind": "management",
+    "detail": "Press release: sellers and IEC reached final escrow agreement on 5/11/2012. IEC receives $1.8M cash and 68,625 shares, which are to be retired. The escrow was $2.0M cash plus 77,176 shares and was held at Wells Fargo."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note 2: receivable of $1.1M at 9/30/11 plus $1.1M more in FY2012, total $2.2M. Equity statement: 'SCB escrow settlement retirement of stock (414)'. Goodwill policy: 'No goodwill impairment has been experienced to date'. SCB 290-day net loss of $222K."
+   },
+   {
+    "file": "FY2012.txt",
+    "kind": "independent",
+    "detail": "Figures that reconcile across filings: cash $1.8M plus shares $414K is about $2.2M, matching the booked gain. The unqualified EFP Rotenberg opinion of 11/26/2012 has no ICFR attestation and no critical-matter discussion. Other income $1,050K against $1,028K."
+   },
+   {
+    "file": "external/10q/2012-08-09_2012-06-29.txt",
+    "kind": "management",
+    "detail": "Gain on the contingent consideration recognised on settlement of the SCB escrow in Q3 FY2012, with the same description as the earlier 10-Qs. There is no impairment charge and no new SCB indicator."
+   },
+   {
+    "file": "external/letters.csv and external/letters/",
+    "kind": "independent",
+    "detail": "The SEC staff comments of 2010 covered the Val-U-Tech tax allocation and the valuation allowance and were closed 4/30/2010. There is no SEC comment on SCB, impairment or the contingent consideration."
+   },
+   {
+    "file": "external/form4.csv",
+    "kind": "independent",
+    "detail": "Insider buys of 53,000 shares in 2011Q3 and 61,877 in 2012Q1, with no sales around the Q4 FY2012 close. This gives mild comfort only."
+   }
+  ],
+  "innocent_explanation": "SCB underperformed its 2011 sales and backlog targets. The purchase agreement had an escrow clawback for that, and the sellers settled it in May 2012 for $1.8M cash plus 68,625 shares, about $2.2M, matching the gain booked over FY2011 and FY2012. The retrospective revisions are ordinary ASC 805 measurement-period adjustments, and the CFO restatement is a move between operating and investing. The remaining risk is that no quantitative impairment test or headroom disclosure was given for SCB goodwill after the loss and the customer loss. That is a disclosure and judgement weakness and does not show manipulation."
+ }
+}

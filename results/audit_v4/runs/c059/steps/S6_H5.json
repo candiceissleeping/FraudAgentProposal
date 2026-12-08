@@ -1,0 +1,102 @@
+{
+ "step": "S6_H5",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.167054,
+   "duration_ms": 22407,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "valuation allowance|effective tax rate|Deferred tax assets|net operating loss",
+     "/tmp/audit_v4_jail_oaqamipu/FY2012.txt"
+    ],
+    [
+     "Grep",
+     "valuation allowance",
+     "/tmp/audit_v4_jail_oaqamipu/FY2011.txt"
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_oaqamipu/FY2012.txt",
+     ""
+    ],
+    [
+     "Read",
+     "/tmp/audit_v4_jail_oaqamipu/FY2011.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 66854,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "H5",
+  "tests_done": [
+   "Read Note 10 in FY2012.txt. The deferred tax table shows a valuation allowance of $455K at both 9/30/12 and 9/30/11, and net deferred taxes of $6,798K, down from $10,631K.",
+   "Read Note 8 in FY2011.txt. The allowance fell from $1,765K to $455K in FY2011 (a release of about $1.3M). It is linked to NY credits that were expired or written off, which shows as a (2.3)% line in the rate reconciliation.",
+   "Compared the effective tax rate across years: 34.0% in FY2010, 31.1% in FY2011 and 35.4% in FY2012 (FY2012.txt, FY2011.txt). The FY2012 rate is close to the statutory federal rate plus state tax (34% + 2.4%), less credits.",
+   "Checked NOL usage against profit. Federal NOLs fell from $24.5M to $11.9M, which is $12.6M used against pre-tax income of about $12.0M. Current tax was only $421K and the NOL deferred tax asset fell from $8,853K to $4,483K (FY2012.txt, FY2011.txt). NOL use is consistent with reported profits.",
+   "Checked the timing of the NOL and the profit history. The NOLs expire mainly in 2020-2025, and pre-tax profit has been positive and growing for five years (FY2012.txt).",
+   "Checked quarterly and fourth-quarter pattern from the notes. The FY2012 Q4 shares of revenue (25.6%) and net income (25.8%) are normal, so tax is not concentrated in Q4. The FY2011 Q4 was heavy, but that is tied to the contingent-consideration gain and working capital.",
+   "Reviewed the SEC comment history in the notes (external/letters). Comments in Feb-Apr 2010 covered the FY2008 allowance release ($8.9M), the FY2009 release (about $1.9M) and the Val-U-Tech $6.9M tax-asset allocation. The staff closed the review on 4/30/2010 with no further comment. I found no tax comments after that and no restatement of tax in later years."
+  ],
+  "anomalies": [
+   {
+    "item": "Large valuation allowance releases in FY2008 ($8.8-8.9M) and FY2009 (about $1.9M), questioned by the SEC staff",
+    "explained": "partly",
+    "why": "The SEC staff reviewed these and closed the review in April 2010 with no further comment, which is independent support. That is only a limited-scope disclosure review, not an audit. The releases are old, but they created the $6.8M asset that still rests on forecast profit."
+   },
+   {
+    "item": "Net deferred tax assets of $6.8M, with the allowance held at $455K (federal NOL benefit $4.5M)",
+    "explained": "partly",
+    "why": "Realisation is supported by figures that reconcile: federal NOLs fell $12.6M in step with about $12M of pre-tax profit, and current tax stayed low. It still depends on forecast profit, and backlog fell 22%. Only the $4.5M NOL benefit is covered by roughly 1 year of recent taxable income. A very small remaining allowance does not look aggressive."
+   },
+   {
+    "item": "FY2011 effective rate of 31.1%, lowered by credits (-3.7%) and by the allowance release on credits (-2.3%)",
+    "explained": "partly",
+    "why": "The reconciliation items are disclosed and small, about $0.6M in total. The FY2012 rate returned to 35.4% with no allowance change, which fits the 'if false' pattern. The credit-related items rest on management's estimate."
+   },
+   {
+    "item": "Non-cash deferred tax expense makes up most of the tax charge ($3.8M of $4.25M in FY2012), so pre-tax income is not matched by cash taxes",
+    "explained": "yes",
+    "why": "This follows from the NOL carryforwards and is verified by the NOL roll-forward ($24.5M to $11.9M). The company's cash flow from operations ($13.0M) is also well above net income ($7.8M)."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2012.txt",
+    "kind": "management",
+    "detail": "Note 10: provision $4,254K, rate 35.4%, allowance $455K in both years, net deferred taxes $6,798K, NOL benefit $4.5M, federal NOLs $11.9M."
+   },
+   {
+    "file": "FY2011.txt",
+    "kind": "management",
+    "detail": "Note 8: rate 31.1%, allowance $1,765K to $455K, federal NOLs $24.5M, NOL deferred asset $8,853K, net deferred taxes $10,631K."
+   },
+   {
+    "file": "external/letters (2010-02-08 to 2010-04-30)",
+    "kind": "independent",
+    "detail": "SEC staff comments on the FY2009 10-K about the valuation allowance release ($8.9M in 2008, $1.9M in 2009) and the Val-U-Tech $6.9M deferred tax allocation. The review was closed 4/30/2010 with no further comment. No tax comments after that date."
+   },
+   {
+    "file": "FY2012.txt (cash flow and program indicators)",
+    "kind": "independent",
+    "detail": "CFO of $13.0M against net income of $7.8M. Accruals/assets of -0.059. M-score of -2.65, below the -1.78 threshold. These are checkable figures that do not point to an income overstatement."
+   },
+   {
+    "file": "FY2012.txt (auditor's report)",
+    "kind": "independent",
+    "detail": "EFP Rotenberg unqualified opinion dated 11/26/2012, with no ICFR opinion because the company is a smaller reporting company. No auditor or lender challenge of the deferred tax asset appears."
+   }
+  ],
+  "innocent_explanation": "The company used large NOLs from its earlier losses and released the allowance as it returned to steady profit. The roll-forward confirms the NOLs are being consumed at about the rate of reported pre-tax income. The effective rate is normal (35.4% in FY2012) and the remaining allowance covers only NY credits that cannot be used until the NY NOL is exhausted. The earlier SEC questions were answered and closed without a restatement."
+ }
+}

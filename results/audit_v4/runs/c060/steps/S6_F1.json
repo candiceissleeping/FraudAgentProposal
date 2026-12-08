@@ -1,0 +1,107 @@
+{
+ "step": "S6_F1",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.1444264,
+   "duration_ms": 20876,
+   "num_turns": 5,
+   "n_tool_calls": 4,
+   "tool_calls": [
+    [
+     "Grep",
+     "price adjustment|credit memo|returns and discounts|allowance for doubtful",
+     "/tmp/audit_v4_jail_5msfhteg/FY2009.txt"
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5msfhteg/external; ls 10q | tail -5; ls letters; grep -il \"price adjust\" letters/* | head",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5msfhteg/external; grep -n -i -B2 -A8 \"price adjust\" letters/2009-04-08_CORRESP*.txt | head -60; grep -n -i \"receivable\" 8k/2009-08-05* 2>/dev/null | head; ls 8k | tail -3",
+     ""
+    ],
+    [
+     "Bash",
+     "cd /tmp/audit_v4_jail_5msfhteg; sed -n 2028,2045p FY2009.txt",
+     ""
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 59406,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "id": "F1",
+  "tests_done": [
+   "Read the FY2009 MD&A and revenue-recognition note (FY2009.txt). Revenue is recognised on shipment, and quarterly raw-material price adjustments are negotiated customer by customer and are not standard contract terms. The disclosure gives no amounts or accrual method for the adjustments.",
+   "Read the FY2009 critical accounting policy on the allowance for doubtful accounts (FY2009.txt). The allowance rose by $500K for Chrysler's pre-petition receivable, to $750K (4.4% of receivables).",
+   "Read the SEC comment letter and the company's 2009-04-08 response (external/letters). The staff asked about raw-material price recovery and the company agreed to expand disclosure. The letter does not touch revenue recognition or receivable quality, and the 2009-04-29 closing letter had no further comments.",
+   "Read the 2009-05-05 8-K and the letters for collection evidence. They say Chrysler and GM kept paying pre-petition parts invoices and the majority of receivables were paid under normal terms. The 8-K is management's own statement.",
+   "Reviewed the program's quarterly series and ratios. Q4 shares of revenue were 24.2% (FY2008) and 22.4% (FY2009), so there is no period-end revenue spike. DSRI is 0.93, FY2009 receivables fell 26.7% against sales down 21%, and the F-score is 0.81. In FY2008 Q4 receivables rose $2.6M on flat revenue.",
+   "Reviewed the FY2006 receivables reclassification in the FY2007 10-K. Receivables went from 25,357 to 28,254, the cash-flow receivables line changed, and CFO was unchanged at 19,296. No amounts or reasons were given beyond 'reclassifications'.",
+   "Checked external/ for late-filing notices, 10-K/A amendments and restatements of revenue. None exist. The only restatement is the LIFO-to-FIFO change (an accounting-method change, not an error correction), which the auditor flagged."
+  ],
+  "anomalies": [
+   {
+    "item": "DSO of 50-59 days, above the 35-50 days expected",
+    "explained": "partly",
+    "why": "The FY2009 DSO of 50 and the 26.7% fall in receivables fit a real sales decline, and the Q4 revenue shares show no loading. The earlier DSO of 54-59 days is explained only by management's statements and the FY2006 reclassification, and no independent source confirms terms or collections."
+   },
+   {
+    "item": "FY2008 Q4 receivables up $2.6M (20.9M to 23.5M) on flat revenue",
+    "explained": "no",
+    "why": "The filings give no driver, such as price-adjustment billings, timing of shipments or customer mix. Later collection of that balance cannot be verified from the files. The FY2009 Q1 receivables of 21.9M and the receivables decline in FY2009 are consistent with it being collected, but that is only an inference."
+   },
+   {
+    "item": "FY2006 receivables reclassification (+$2.9M) with no explanation",
+    "explained": "no",
+    "why": "The FY2007 10-K says only that reclassifications were made to conform to the presentation. Total assets, current liabilities and the cash-flow lines all moved, with CFO unchanged. This looks like a grossing-up and not a revenue effect, but nothing independent confirms it."
+   },
+   {
+    "item": "Negotiated quarterly price adjustments are not separately disclosed in revenue or receivables",
+    "explained": "partly",
+    "why": "The SEC staff raised price-recovery disclosure, and the company agreed to expand it and was not asked to restate. That is independent attention to disclosure, but the staff did not test the accrual or the collection of these amounts. The adjustment amounts are still unquantified."
+   },
+   {
+    "item": "Thin allowance ($750K, with GM and Chrysler in Chapter 11 at year end)",
+    "explained": "partly",
+    "why": "Management says GM and Chrysler kept paying pre-petition invoices, and both emerged from bankruptcy and resumed production in July 2009. This is management's statement only. The 2009-04-08 response and the 8-K are not independent evidence."
+   }
+  ],
+  "sources": [
+   {
+    "file": "FY2009.txt",
+    "kind": "management",
+    "detail": "Revenue recognised on shipment 'when title passes... customer is required to pay'. Quarterly price adjustments are 'dependant on separate negotiations with each customer' and 'not a standard practice'. Allowance raised by $500K for Chrysler. Receivables 17,235 against 23,518."
+   },
+   {
+    "file": "FY2009.txt",
+    "kind": "independent",
+    "detail": "Grant Thornton unqualified opinions on the financial statements and on internal control (24 Aug 2009), with an explanatory paragraph only for the LIFO-to-FIFO change. Receivables fell 26.7% against a 21% sales decline."
+   },
+   {
+    "file": "external/letters/2009-04-08_CORRESP_0001042167-09-000071.txt",
+    "kind": "management",
+    "detail": "The company says it recovered raw-material cost increases from 'some customers' through one-time and quarterly adjustments. It also says Chrysler and GM kept paying pre-petition parts invoices. Both statements are the company's own."
+   },
+   {
+    "file": "external/letters/2009-04-29_UPLOAD_0000000000-09-022769.txt",
+    "kind": "independent",
+    "detail": "SEC staff closing letter: no further comments. The review covered disclosure only, not revenue recognition or receivable collectability."
+   },
+   {
+    "file": "external/8k and external/10q",
+    "kind": "independent",
+    "detail": "No NT filings, no 10-K/A, and no amended 10-Qs. Program quarterly series: Q4 revenue shares of 24.2% and 22.4%, with no period-end spike. DSRI 0.93, F-score 0.81."
+   }
+  ],
+  "innocent_explanation": "The company ships just-in-time to large OEMs and Tier 1 suppliers on net-30 to net-60 terms, so DSO of 50-59 days is plausible. This is stronger for Delphi and Tier 1 payers, and for the locksmith distributor business. The FY2008 Q4 receivables rise is likely a timing effect of shipments, customer mix and quarterly price-adjustment billings. The FY2006 change is a balance-sheet presentation gross-up that left CFO unchanged. In FY2009, receivables fell faster than sales, Q4 revenue was not loaded, and GM and Chrysler kept paying. That points to genuine volume-driven declines and not to revenue inflation, though the price-adjustment accrual itself has not been tested by any independent source."
+ }
+}

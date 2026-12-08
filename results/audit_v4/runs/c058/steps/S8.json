@@ -1,0 +1,134 @@
+{
+ "step": "S8",
+ "ok": true,
+ "calls": [
+  {
+   "attempt": 1,
+   "cost_usd": 0.2547053,
+   "duration_ms": 22860,
+   "num_turns": 3,
+   "n_tool_calls": 2,
+   "tool_calls": [
+    [
+     "Grep",
+     "reassessed accruals for discontinued|favorably resolved",
+     "/tmp/audit_v4_jail_tq8k3wdu/FY2001.txt"
+    ],
+    [
+     "Grep",
+     "disagreement|reportable event",
+     "/tmp/audit_v4_jail_tq8k3wdu/external/8k/2002-03-26_0000950123-02-002926.txt"
+    ]
+   ],
+   "served_models": [
+    "claude-sonnet-5-5"
+   ],
+   "prompt_chars": 133968,
+   "rejected": null
+  }
+ ],
+ "answer": {
+  "anomalies": [
+   {
+    "item": "Q4 2001 reversal of $60.0m after-tax of discontinued-operations accruals (including a $50.7m tax benefit). It turned a roughly 18% fall in continuing income into +4.6% net income growth.",
+    "account_area": "Discontinued-operations reserves / income tax",
+    "size": "large",
+    "explained": "partly",
+    "reason": "Management ties the release to the Valeo and Continental arbitrations, which it says were 'favorably resolved' in late 2001 and early 2002. The release is disclosed and quantified. Nothing independent shows the settlement amounts, the opening reserve, a roll-forward or the tax settlement. The Q3 10-Q is silent on the arbitrations and there is no 8-K. The Andersen opinion is clean but does not address this item. The release is 21.7% of net income, so it is material."
+   },
+   {
+    "item": "Pattern of Q4 reserve releases and 'big bath' charges: the $44.8m reversal in 1999, then the $97.7m charge dated 12/14/2001 together with the $60m release. Results are also shown 'as adjusted'.",
+    "account_area": "Restructuring reserves",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "The Note 4 roll-forward ties out, and the old accruals were used down to $2.5m, so the 1999 reversal did not leave a cookie jar. The 2001 charge fits the 16.5% sales fall at Electronic Components. The 2002 drawdown cannot be tested because it falls after the filing window. The support is mostly management's own narrative."
+   },
+   {
+    "item": "Gross margin rose from 29.5% to 34.9% while sales fell. Cost of sales moved about $35m into RD&E in 2000 with only a 'conform to presentation' reason. Customer-funded RD&E nearly doubled while Defense revenue fell.",
+    "account_area": "Cost classification / RD&E / Defense contract costs",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Most of the margin gain is presentation. Including RD&E, gross margin is about 25.7-25.8% in both years, and operating income is unaffected. The reconciling Note 21 supports this. No filing explains why the contract costs moved or why customer-funded RD&E doubled. Inventory and receivables show no build-up, and the M-score is -2.74."
+   },
+   {
+    "item": "Defense margin rose from 7.7% to 9.5% on falling revenue. There is no disclosure of catch-up adjustments or loss provisions on fixed-price contracts. Unbilled receivables rose from $27m to $33m.",
+    "account_area": "Percentage-of-completion estimates (Defense)",
+    "size": "moderate",
+    "explained": "partly",
+    "reason": "Management cites contract mix and cost control. The unbilled balance is small. Nothing independent can test the estimates at completion."
+   },
+   {
+    "item": "The effective tax rate fell from 37% to 35% through unspecified 'initiatives'. Deferred tax assets fell $70m. The current provision fell much more than cash taxes paid.",
+    "account_area": "Income taxes",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The rate reconciliation names specific items and shows no valuation allowance release. Cash taxes and the provision are consistent in direction. The initiatives are not described."
+   },
+   {
+    "item": "Operating cash flow was 2.2x continuing income, with strong Q4 collections. Receivables fell 9% against a 3.2% fall in sales.",
+    "account_area": "Cash flow / receivables",
+    "size": "small",
+    "explained": "yes",
+    "reason": "The unpaid restructuring accrual and the working-capital focus explain it. The Q4 pattern repeats seasonally from 2000. Receivables falling faster than sales is the opposite of a revenue-inflation signal. These are figures that must reconcile across statements."
+   },
+   {
+    "item": "Sale and leaseback of two corporate planes for $30.7m, and small acquisitions with preliminary allocations (goodwill $72.1m of $90.9m).",
+    "account_area": "Unusual transactions / acquisitions",
+    "size": "small",
+    "explained": "partly",
+    "reason": "Rent expense fell, the Q2 10-Q shows no unusual gain, and the goodwill share matches earlier deals. The gain or loss and the lease terms are not disclosed. The effect is immaterial."
+   },
+   {
+    "item": "Insurance receivable (Pacific Indemnity) after the January 2002 dismissal, and a pension expected return of 9.61% with a funded-status swing.",
+    "account_area": "Environmental / pension estimates",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The dismissal is disclosed, but the receivable amount is not. The pension assumption was trimmed slightly, the swing comes from market returns, and the credit is small."
+   },
+   {
+    "item": "Segment and SG&A reclassifications over three years, a $1.5m segment sum gap, interest shown net, and a Benford MAD of 0.0352.",
+    "account_area": "Presentation / data quality",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The reclassifications leave operating income unchanged and the goodwill split is disclosed. The Benford test is weak evidence on financial-statement tables."
+   },
+   {
+    "item": "Andersen non-audit fees were 2.7x the audit fee, and Andersen was dismissed on 3/22/2002.",
+    "account_area": "Audit independence / auditor change",
+    "size": "small",
+    "explained": "partly",
+    "reason": "The 8-K reports no disagreements and no reportable events. The timing fits Andersen's wider collapse. The fee ratio weakens independence."
+   }
+  ],
+  "triangle": {
+   "incentive_pressure": {
+    "present": true,
+    "evidence": "Continuing income fell about 18% in 2001, and a new CEO took over on 3/1/2001. Bonuses are EVA-based, the LTIP rests on relative shareholder return, and options vest only after a 25% price rise. Management stresses 'as adjusted' EPS and 2002 guidance of EPS growth. The covenant pressure is low."
+   },
+   "opportunity": {
+    "present": true,
+    "evidence": "Large judgmental reserves: a $60m release including a $50.7m tax benefit, with no roll-forward of the discontinued-operations accruals. Also a $97.7m restructuring charge, fixed-price defense estimates at completion, and flexible cost classification between cost of sales and RD&E. Tax judgment is concentrated in the Treasurer. Andersen's non-audit fees were 2.7x the audit fee."
+   },
+   "attitude": {
+    "present": false,
+    "evidence": "No disagreements with the auditor, no SEC comment letters, no restatements or 10-K/A, no late filings and no insider trades. The only warning sign is a pattern of charges followed by reserve releases, which is weak and consistent with a conglomerate reshaping its portfolio."
+   }
+  },
+  "flags": [
+   {
+    "flag": "auditor_change_last_year: 2002-03-26 8-K item 4",
+    "holds": true,
+    "note": "The 8-K shows Andersen was dismissed on 3/22/2002 and Deloitte engaged. The change came after the audit report of 1/23/2002. The 8-K reports no disagreements and no reportable events, and no modified opinion. The timing fits Andersen's industry-wide collapse, so it is weak as a fraud signal."
+   }
+  ],
+  "red_flags": [
+   "$60.0m after-tax release of discontinued-operations accruals in Q4 2001, with no roll-forward or settlement amounts, converted an 18% fall in continuing income into net income growth",
+   "A pattern of Q4 reserve releases alongside new charges (1999 and 2001) and heavy use of 'as adjusted' earnings",
+   "A $50.7m tax benefit with no independent support, and an effective tax rate cut by unspecified 'initiatives'",
+   "Customer-funded RD&E doubled and cost was reclassified with no explanation, while Defense margin rose on falling revenue",
+   "Andersen's non-audit fees were 2.7x the audit fee, and the auditor was dismissed right after the audit"
+  ],
+  "reasoning": "The main risk is earnings management through the $60m reserve and tax release. It is disclosed and has a plausible cause in the arbitration settlements, but it is not independently verified. The rest of the evidence is benign. Receivables, inventory, accruals and cash flow are healthy, and the M-score and F-score are below their alert levels. There are no restatements, SEC letters, late filings, disputes with the auditor or insider trades. Gross margin expansion is mostly presentation. Opportunity and pressure are present, but there is no sign of an intent to misstate. The chance of an SEC accounting enforcement action covering 2001 is low, though above the base rate because of the large reserve release.",
+  "prob": 0.07
+ }
+}
