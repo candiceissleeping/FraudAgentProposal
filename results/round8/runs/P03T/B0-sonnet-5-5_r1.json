@@ -1,0 +1,24 @@
+{
+ "parsed": {
+  "risk_score": 40,
+  "main_reasons": [
+   "Adverse ICFR opinion: auditor and management report multiple material weaknesses (entity-level controls, segregation of duties, journal entry review where preparers also review, period-end reporting, IT general controls), with no whistleblower hotline until just before filing",
+   "Goodwill of $90.9M and acquired intangibles of ~$129M make up about half of total assets; goodwill impairment is a critical audit matter, and the qualitative assessment was used despite the market cap falling well below book equity. Market cap of roughly $230M against equity of $373M implies likely understated impairment",
+   "Revenue fell 20% and the company swung to an operating loss, while the ammunition segment lost $9.6M and had a gross margin near 1%. Inventory of $54M and receivables of $29M (allowance of $3.2M) depend on estimates and could be overstated, and the inventory note says all unneeded inventory was expensed",
+   "Heavy use of non-GAAP Adjusted EBITDA add-backs (stock comp, proxy contest, 'nonrecurring' legal fees) and a changed EBITDA definition; the cash flow statement shows $35.6M of operating cash flow driven largely by working capital liquidation",
+   "Governance turmoil: proxy contest and settlement with Urvan, who is a director and then sued for rescission alleging fraud and misrepresentation in the GunBroker acquisition; there are also whistleblower and OSHA complaints, employee arbitration cases, and related-party transactions with JSC and a director's entities",
+   "Presentation inconsistencies and errors in the filing: the equity statement shows duplicate lines, the cash flow statement has an unlabeled preferred dividend year, the 2021 EPS numerator is inconsistent, the Jesse James license expiry differs between sections (2026 vs 2027), and the effective tax rate reconciliation is odd. These point to weak close and review processes, though the audit opinion on the financial statements is unqualified and management states there were no identified misstatements"
+  ],
+  "recognised_company": true,
+  "company_name_guess": "AMMO, Inc. (POWW), later renamed GunBroker.com / Gunbroker Inc.",
+  "knows_later_problems": true
+ },
+ "cost_usd": 0.225974,
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "input_tokens": 109262,
+ "output_tokens": 745,
+ "duration_ms": 8595,
+ "prompt_words": 48270
+}

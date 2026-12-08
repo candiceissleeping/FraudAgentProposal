@@ -1,0 +1,26 @@
+{
+ "parsed": {
+  "risk_score": 82,
+  "main_reasons": [
+   "Filing is for FY2018 but was filed in January 2021, about two years late, and is the company's first periodic filing since the Q3 2018 10-Q. This indicates severe breakdowns in financial reporting.",
+   "Management concluded that disclosure controls and ICFR were not effective, citing a lack of monitoring over the completeness and accuracy of accounting records, inadequate segregation of duties, and a history of untimely filings. Remediation is not expected until March 2021.",
+   "The auditor was changed repeatedly: Gumbiner was dismissed in Feb 2018, BDO was dismissed in Sept 2018, and Marcum was engaged in Jan 2019. Marcum's FY2018 opinion is clean but was issued in Jan 2021 with no going-concern paragraph, even though the company had a working capital deficit of $12.3M and an accumulated deficit of $34.5M.",
+   "Complex, judgment-heavy accounting: derivative liabilities (embedded and warrant) with large fair value swings, a $18M beneficial conversion deemed dividend, liquidated damages accruals of $3.6M, and a $3.4M loss on settling promissory notes receivable. All of these carry significant estimation risk.",
+   "Aggressive capitalization: platform development costs are capitalized including stock-based compensation, and $14.75M of developed technology plus $7.3M of goodwill were recognized from two acquisitions in 2018 with no impairment testing disclosed in detail. Revenue is reported gross with channel partner guarantees, and the company has a limited operating history.",
+   "Heavy related-party financing involving B. Riley and its affiliated directors, with insiders participating in the debt and preferred issuances. Many Section 16 filings were delinquent. Equity awards were granted beyond the authorized share count ('unfunded' options), which creates sequencing and classification risk.",
+   "Revenue concentration: two customers account for about 50% of revenue, and factor receivables of $6.1M are large relative to $5.7M of revenue, driven by the Say Media acquisition, which suggests receivable quality and cutoff risk.",
+   "The filing mixes 2020/2021 subsequent-event disclosures into the FY2018 statements, and contains internal inconsistencies, such as the cover page referencing 2020 dates, a going-concern conclusion that references 2020, and several mislabeled cross-references. These are signs of weak review quality."
+  ],
+  "recognised_company": true,
+  "company_name_guess": "TheMaven, Inc. (later renamed Arena Group Holdings)",
+  "knows_later_problems": true
+ },
+ "cost_usd": 0.403522,
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "input_tokens": 197386,
+ "output_tokens": 875,
+ "duration_ms": 9609,
+ "prompt_words": 89525
+}
