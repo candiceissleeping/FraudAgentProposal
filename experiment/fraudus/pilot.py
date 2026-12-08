@@ -48,6 +48,17 @@ RERUN ON THE ORIGINAL FILINGS (--source full), written before any agent run on t
   Same 60 cases, arms and reading rule. One clause of the two agent prompts is changed, the one that describes how
   the files are laid out (MARKS_CORPUS -> MARKS_FULL below), because the original filings have no '===== ITEM' marks.
   The single-prompt arms never contained that clause and are unchanged.
+
+NAME ONLY (name_only), added 2026-12-08 after single_5y and agent_5y on the original filings were read; design
+written before it was run
+  Why: the user asked whether the model does better from the company's name alone than from reading the reports.
+  What: no documents and no tools. The prompt gives the company's name as it appears in the header of its original
+  year-T filing (SEC state suffixes such as /DE/ removed) and the fiscal year, asks the same question, and asks the
+  model to answer from its own knowledge. One extra answer key, "recognised", says whether the model knows the
+  company. Same 60 cases, same model, one run.
+  Reading, same rule as above: name_only vs single_5y and name_only vs agent_5y (each "minus" name_only). If the
+  documents add nothing beyond the name, these differences are near zero or negative. AUC of name_only is also
+  reported separately for the cases the model says it recognises and those it does not (descriptive only).
 """
 import argparse
 import concurrent.futures as cf
@@ -62,12 +73,12 @@ import pandas as pd
 
 from ..docfinqa import pilot as dq
 from ..edinet import llm, stats
-from . import build
+from . import build, edgar, secmeta
 
 OUT = build.OUT
 CASES = f"{build.ROOT}/pilot/cases"
 MODEL = "claude-sonnet-5-5"
-ARMS = ["single_1y", "single_5y", "agent_5y", "agent_ext", "agent_v2"]
+ARMS = ["single_1y", "single_5y", "agent_5y", "agent_ext", "agent_v2", "name_only"]
 FLAGGED = ["c001", "c020", "c037", "c048", "c050", "c051"]   # leak check, fixed before any model run
 
 TASK = ("Assess the financial statements for fiscal year {t}, the most recent year. How likely is it that the "
@@ -129,6 +140,26 @@ MARKS_FULL = ("the Form 10-K and, where one was filed, the annual report to shar
               "'===== FORM 10-K =====' and '===== ANNUAL REPORT TO SHAREHOLDERS (EXHIBIT 13) ====='; table cells are "
               "separated by ' | ' or by runs of spaces")
 
+P_NAME = ("The company is {name}, a U.S.-listed company. You are not given any of its filings; answer from your own "
+          "knowledge.\n\nHow likely is it that the company's financial statements for fiscal year {t} were materially "
+          "misstated through fraud, of the kind that later leads the U.S. Securities and Exchange Commission to bring "
+          "an accounting enforcement action covering that year?\n\nRespond with a JSON object in a ```json block "
+          "with three keys: \"recognised\" (true if you know this company, false otherwise), \"reasoning\" (brief) and "
+          "\"prob\" (a number between 0 and 1 with two decimals: your probability that the fiscal-{t} statements were "
+          "fraudulently misstated).")
+
+
+def company_name(c):
+    """Name in the header of the original year-T annual report (the name the company had at the time)."""
+    import re
+    key = pd.read_csv(build.KEY).set_index("id")
+    cik, t = int(key.loc[c.id, "cik"]), int(c.t)
+    f = edgar.original_filing(secmeta.get([cik]), cik, t)
+    head = edgar.download(cik, f["acc"])[:5000]
+    name = re.search(r"COMPANY CONFORMED NAME:\s*(.+)", head).group(1).strip()
+    return re.sub(r"\s*/[A-Z]{2,3}/?$", "", name).strip()
+
+
 PROMPT_BUDGET = 2_200_000   # characters; about 0.8 million tokens, the most one prompt has been seen to accept
 
 
@@ -155,6 +186,8 @@ def own_reports(cid, t, years):
 def build_prompt(arm, c):
     t, y0 = int(c.t), int(c.t) - build.YEARS + 1
     task, fmt = TASK.format(t=t), FORMAT.format(t=t)
+    if arm == "name_only":
+        return P_NAME.format(name=company_name(c), t=t), None
     if arm == "single_1y":
         docs = own_reports(c.id, t, [t])
         return P_1Y.format(t=t, docs="\n\n".join(docs.values()), task=task, fmt=fmt), None
@@ -295,7 +328,7 @@ def summarise(df, arms, tag):
                      "mean_prob_fraud": s[y == 1].mean(), "mean_prob_control": s[y == 0].mean()})
     for a, b in [("single_5y", "agent_5y"), ("single_1y", "single_5y"), ("agent_5y", "agent_ext"),
                  ("single_5y", "agent_ext"), ("single_1y", "agent_5y"), ("single_5y", "agent_v2"),
-                 ("agent_5y", "agent_v2")]:
+                 ("agent_5y", "agent_v2"), ("name_only", "single_5y"), ("name_only", "agent_5y")]:
         if a in arms and b in arms:
             lo, hi = pair_boot(df, a, b)
             diff = stats.auc(y, df[b].values) - stats.auc(y, df[a].values)
