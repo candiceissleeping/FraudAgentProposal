@@ -63,6 +63,14 @@ FIRST TRIAL: 10 PAIRS (written before any run of this arm)
   Rerun on the same four cases. These four cases (two of them fraud) have now shaped the design twice, so any
   result on them is a development result. Reading for this rerun (descriptive): do the probabilities spread out,
   and does each fraud company get a higher probability than its matched control?
+  REMAINING 8 PAIRS WITH VERSION 3 (user's decision, 2026-12-08, written before they were run). Version 3 is
+  frozen; no change after this point. The 16 cases of the other 8 pairs have not been used for any design
+  decision. Reported, descriptive only (8 pairs cannot establish a difference):
+    - for the 8 unused pairs and for all 10 pairs: AUC with pair-bootstrap interval, and in how many pairs the
+      fraud company gets the higher probability (ties counted separately), for agent_audit (version 3) and for
+      single_5y, agent_5y and name_only on the same cases;
+    - spread of the probabilities and the distribution of the S6 assessments;
+    - cost and whether every step passed its check.
   Whether to run the other 20 pairs is the user's decision after this trial. If it is run, the reading rule of
   pilot.py applies to the 30 pairs (agent_audit vs single_5y main, agent_audit vs agent_5y second).
 """
@@ -87,7 +95,8 @@ N_PAIRS = 10
 MAX_TESTS = 6
 MAX_FURTHER = 2
 ASSESSMENTS = ("strongly_towards_fraud", "towards_fraud", "neutral", "towards_honest", "strongly_towards_honest")
-MUST_READ = {"S8"}   # steps whose answer is rejected if the model made no Grep or Read call
+MUST_READ = {"S8"}
+DEV_CASES = {"c004", "c035", "c011", "c003"}   # the two pairs that shaped versions 2 and 3   # steps whose answer is rejected if the model made no Grep or Read call
 
 FIELDS = ["revenue", "cost_of_sales", "gross_profit", "sga_expense", "operating_income", "net_income",
           "cash_flow_from_operations", "capital_expenditure", "accounts_receivable", "allowance_for_doubtful_accounts",
@@ -503,11 +512,19 @@ def report():
     full = full[full.groupby("pair").id.transform("size") == 2]
     from ..edinet import stats
     rows = []
-    for a in arms:
-        lo, hi = pilot.pair_boot(full, a)
-        rows.append({"arm": a, "n": len(full), "pairs": full.pair.nunique(), "auc": stats.auc(full.label.values, full[a].values),
-                     "ci_lo": lo, "ci_hi": hi, "mean_prob_fraud": full[full.label == 1][a].mean(),
-                     "mean_prob_control": full[full.label == 0][a].mean()})
+    dev = set(cs[cs.id.isin(DEV_CASES)].pair)
+    for tag, sub in [("all 10 pairs", full), ("8 pairs not used in development", full[~full.pair.isin(dev)])]:
+        if sub.empty:
+            continue
+        for a in arms:
+            lo, hi = pilot.pair_boot(sub, a)
+            fh = sum(p[p.label == 1][a].iloc[0] > p[p.label == 0][a].iloc[0] for _, p in sub.groupby("pair"))
+            ties = sum(p[p.label == 1][a].iloc[0] == p[p.label == 0][a].iloc[0] for _, p in sub.groupby("pair"))
+            rows.append({"set": tag, "arm": a, "n": len(sub), "pairs": sub.pair.nunique(),
+                         "auc": stats.auc(sub.label.values, sub[a].values), "ci_lo": lo, "ci_hi": hi,
+                         "pairs_fraud_higher": int(fh), "pairs_tied": int(ties),
+                         "mean_prob_fraud": sub[sub.label == 1][a].mean(),
+                         "mean_prob_control": sub[sub.label == 0][a].mean()})
     steps = pd.DataFrame([{"id": i, **r} for i, r in d.steps_ok.items()]).set_index("id")
     comp = pd.DataFrame({"cases": steps.notna().sum(), "passed": steps.fillna(False).astype(bool).sum()})
     cost = d[["cost_usd", "n_calls", "n_tool_calls", "duration_ms_sum"]].describe().T
