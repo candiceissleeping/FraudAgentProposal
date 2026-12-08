@@ -1,0 +1,33 @@
+{
+ "parsed": [
+  {
+   "account": "Management changes",
+   "finding": "Several executive officer changes took effect on the same date. Two long-tenured internal employees were promoted to executive officer roles in engineering and sales.",
+   "quote": "Also on February 21, 2018, the Company announced that Matthew Chiodo, the Company's Vice President of Sales, was appointed an executive officer effective February 15, 2018.",
+   "direction": "lowers risk",
+   "why": "These are orderly internal successions of employees who have been with the company since 2001, not abrupt departures. The changes do not involve finance or accounting officers, so they give no sign of turmoil in financial reporting."
+  },
+  {
+   "account": "Management changes / Purchasing",
+   "finding": "The head of purchasing stopped being an executive officer but stayed employed in the same VP role. No reason is given.",
+   "quote": "As of February 15, 2018, Joseph Matthews is no longer any executive officer of the Company, but remains employed as Vice President, Purchasing.",
+   "direction": "raises risk",
+   "why": "The section does not explain why he was redesignated. Purchasing feeds inventory and cost of goods sold, so this is worth a minor follow-up. It most likely reflects a reorganization of executive designations."
+  },
+  {
+   "account": "Governance / Code of Ethics",
+   "finding": "The company has a code of ethics covering its senior financial officers and commits to disclosing any waivers on its website. The Audit Committee and financial expert information is incorporated from the proxy statement.",
+   "quote": "The Company has adopted a Code of Ethics for Certain Senior Officers that applies to its principal executive officer, principal financial officer, and principal accounting officer as well as all other officers of the Corporation.",
+   "direction": "lowers risk",
+   "why": "These are standard governance controls, and the section discloses no waivers."
+  }
+ ],
+ "cost_usd": 0.025564000000000003,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 2746,
+ "output_tokens": 729,
+ "duration_ms": 6894,
+ "prompt_words": 597
+}

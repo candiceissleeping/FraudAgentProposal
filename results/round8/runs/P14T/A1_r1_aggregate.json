@@ -1,0 +1,101 @@
+{
+ "parsed": {
+  "hypotheses": [
+   {
+    "account": "Inventory / cost of goods sold",
+    "scheme": "Overstated inventory, through under-reserved obsolescence or over-absorbed fixed overhead, propping up gross margin while customer price-downs compress it",
+    "evidence_for": "Inventory grew 14.5% against revenue growth of 6.9%, and raw materials rose 21%. The obsolescence allowance is a flat 3% of the balance. MD&A's quantified margin drivers imply 125-250 bps of erosion, but the actual decline was 110 bps. Q4 gross profit rebounded after weak Q2 and Q3. Management publicly guides gross margin to 38-39%.",
+    "evidence_against": "Management attributes the build to extended electronics lead times and Q1 2018 demand. Unit shipments rose 9% and fit within disclosed plant capacity. Gross margin still fell 110 bps, so it was not being held up. ch_inv is only 0.012. Cash from operations exceeds net income (1.23x). EY's ICFR opinion is clean.",
+    "strength": "weak"
+   },
+   {
+    "account": "Income taxes",
+    "scheme": "Misstated provisional TCJA deferred-tax remeasurement or other tax items, inflating net income and EPS",
+    "evidence_for": "A $38.4M Q4 benefit drives most of the 17% net income growth, and Q4 holds 32% of annual net income. The deferred tax swing does not visibly reconcile with the change in the net deferred tax liability. The stock-comp tax benefit is given as $5.2M in one note and $8.3M in another. A 0.8% foreign tax credit appears even though foreign income is described as immaterial.",
+    "evidence_for_note": "",
+    "evidence_against": "TCJA remeasurement was booked industry-wide in Q4 2017 and is clearly disclosed under SAB 118. It is a mechanical rate change on a known deferred tax liability. The discrepancies are small relative to net income of about $407M. Uncertain tax positions are small at $4.4M.",
+    "strength": "weak"
+   },
+   {
+    "account": "Accounts receivable / allowance",
+    "scheme": "Revenue pull-forward or an under-reserved allowance for doubtful accounts",
+    "evidence_for": "Receivables grew 9.2% against 6.9% sales growth. No bad-debt expense was recorded in three years, and the allowance relates to distressed customers. Bonuses scale with each point of sales growth.",
+    "evidence_against": "DSRI is 1.02 and the receivables-minus-sales growth gap is only 2.3 points. Q4 revenue share is a normal 25.6%. Year-end receivables of $231M are below the Q1 and Q3 balances. Revenue is recognized at shipment, returns are insignificant, and the 9% unit growth supports the revenue figure.",
+    "strength": "weak"
+   },
+   {
+    "account": "Goodwill and indefinite-lived intangibles",
+    "scheme": "Delayed impairment, or avoided amortization by classifying the $96M HomeLink exclusive licensing agreement as indefinite-lived",
+    "evidence_for": "Goodwill of $307M and intangibles of $289M make up about 25% of assets. No impairment has ever been recorded and no headroom is disclosed. Management itself names connectivity competition as a threat to HomeLink.",
+    "evidence_against": "Market capitalization (about $5.3B non-affiliate) far exceeds book equity of $2.05B. The business is profitable with a 93% market share. No impairment triggers were noted. Finite-lived amortization reconciles exactly to the stated lives.",
+    "strength": "weak"
+   },
+   {
+    "account": "Cash flow / prior-period figures",
+    "scheme": "Unexplained revision of prior-year operating cash flow",
+    "evidence_for": "FY2016 cash from operations was changed from $471.5M to $477.0M, and financing changed by an offsetting amount.",
+    "evidence_against": "The change matches the retrospective ASU 2016-09 reclassification of the excess stock-comp tax benefit ($5.6M) from financing to operating, which the notes reference. The retained-earnings check fails only because retired repurchased shares are charged against retained earnings.",
+    "strength": "weak"
+   }
+  ],
+  "risk_score": 12,
+  "reasons": [
+   {
+    "claim": "Operating cash flow exceeds net income (CFO/NI 1.23) and accruals are negative. Earnings are backed by cash.",
+    "quote": "Net cash flows from operating activities  501,002,780  477,048,185  354,416,152",
+    "source": "S13",
+    "account": "Cash flow / earnings quality"
+   },
+   {
+    "claim": "Net income growth comes largely from the disclosed, provisional TCJA deferred-tax remeasurement booked in Q4. It is judgmental, but transparent and common to all filers.",
+    "quote": "the Company reduced the value of its net deferred tax liability by $38.4 million which was recorded as a reduction to income tax expense during the fourth quarter of 2017",
+    "source": "S14",
+    "account": "Income taxes"
+   },
+   {
+    "claim": "Inventory grew about twice as fast as sales while the obsolescence reserve is a fixed 3%. This is the main balance-sheet item to watch, though management gives a plausible lead-time explanation.",
+    "quote": "The overall allowance remained consistent at 3% of the inventory balance.",
+    "source": "S13",
+    "account": "Inventory"
+   },
+   {
+    "claim": "The quantified gross margin drivers do not add up to the reported 110 bps decline, leaving a small favorable residual in COGS.",
+    "quote": "Annual price reductions and fixed overhead costs independently impacted cost of goods sold as a percentage of net sales by approximately 100 - 150 basis points.  These negative impacts were partially offset by the impact of purchasing cost reductions of 50 - 75 basis points.",
+    "source": "S06",
+    "account": "Cost of goods sold"
+   },
+   {
+    "claim": "The Beneish M-score of -2.52 is well below the -1.78 threshold and the F-score of 0.83 is below 1. All Beneish indices are near 1.",
+    "quote": "",
+    "source": "numbers",
+    "account": "Overall"
+   },
+   {
+    "claim": "Revenue is corroborated by physical unit growth consistent with the sales increase.",
+    "quote": "9% increase in automatic-dimming mirror shipments, from 36.1 million units in 2016 to 39.3 million units in 2017",
+    "source": "S06",
+    "account": "Revenue"
+   },
+   {
+    "claim": "Inconsistent stock-comp tax benefit figures across the notes point to weaker disclosure review, but the amounts are immaterial.",
+    "quote": "These reductions totaled approximately $8.3 million, $11.8 million and $5.0 million in 2017, 2016 and 2015, respectively.",
+    "source": "S14",
+    "account": "Income taxes"
+   },
+   {
+    "claim": "Clean integrated audit by EY with effective ICFR. Leadership turnover was an orderly internal succession.",
+    "quote": "In our opinion, Gentex Corporation and subsidiaries (the Company) maintained, in all material respects, effective internal control over financial reporting as of December 31, 2017",
+    "source": "S13",
+    "account": "Internal control"
+   }
+  ]
+ },
+ "cost_usd": 0.159556,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 26174,
+ "output_tokens": 2743,
+ "duration_ms": 22335,
+ "prompt_words": 9772
+}

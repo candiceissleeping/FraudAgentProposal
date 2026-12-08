@@ -1,0 +1,47 @@
+{
+ "parsed": [
+  {
+   "account": "Management changes / financial reporting leadership",
+   "finding": "The CEO and CFO both changed within weeks of each other around year-end. The CEO started January 1, 2018 and the CFO was appointed effective February 15, 2018, likely during the year-end close and audit.",
+   "quote": "On February 21, 2018, the Company announced that Kevin Nash was appointed as the Company's Vice President, Finance, Chief Financial Officer, and Treasurer, effective as of February 15, 2018.",
+   "direction": "raises risk",
+   "why": "Senior finance leadership changing during the close and audit period can weaken oversight of year-end estimates and controls, and needs attention even when the transition is orderly."
+  },
+  {
+   "account": "Management changes / executive turnover",
+   "finding": "Leadership turned over quickly. Downing went from CFO to President and COO in August 2017 and then to CEO in January 2018. The CTO also took his role in February 2018.",
+   "quote": "He previously served as President and Chief Operating Officer from August 2017 to December 2017, as Senior Vice President and Chief Financial Officer from June 2015 to August 2017",
+   "direction": "raises risk",
+   "why": "Several top-level changes over about six months point to an organization in transition. The section does not explain why the predecessors left."
+  },
+  {
+   "account": "Internal controls / segregation of duties",
+   "finding": "The new CFO keeps the Chief Accounting Officer role, so the CFO, CAO and Treasurer roles are held by one person.",
+   "quote": "He will remain the Company's Chief Accounting Officer.",
+   "direction": "raises risk",
+   "why": "Putting treasury, finance and accounting oversight in one person reduces independent review of accounting judgments and makes it easier for management to override controls."
+  },
+  {
+   "account": "Management changes / succession quality",
+   "finding": "Both successors are long-tenured insiders with accounting and finance backgrounds. Nash has been with the company since 1999 and has been CAO since 2014. Downing has been with the company since 2002 and was CFO from 2013 to 2017.",
+   "quote": "He has been employed by the Company since 1999, beginning as a senior accountant, progressing to accounting manager, Corporate Controller and then Director of Accounting and Chief Accounting Officer",
+   "direction": "lowers risk",
+   "why": "Planned internal succession by experienced finance staff suggests continuity rather than a disruptive exit, and lowers the risk that turnover reflects disputes over accounting."
+  },
+  {
+   "account": "Other information",
+   "finding": "Item 9B reports nothing that was required on Form 8-K and not reported.",
+   "quote": "Item 9B.  Other Information.\nNone.",
+   "direction": "lowers risk",
+   "why": "There are no undisclosed late-year events or agreements flagged in this item."
+  }
+ ],
+ "cost_usd": 0.031108000000000004,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 2377,
+ "output_tokens": 1080,
+ "duration_ms": 9657,
+ "prompt_words": 394
+}

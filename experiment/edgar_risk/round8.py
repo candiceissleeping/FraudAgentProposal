@@ -247,7 +247,8 @@ def run_a1(pid, run):
     for i, s in enumerate(secs, 1):
         sid = f"S{i:02d}"
         res = rp.call_model(SYS_READ, f"SECTION {sid}\n\n{s}", f"{d}/A1_r{run}_read_{sid}.json")
-        for f in rp.as_list(res):
+        items = res if isinstance(res, list) else next((v for v in res.values() if isinstance(v, list)), []) if isinstance(res, dict) else []
+        for f in items:
             if isinstance(f, dict):
                 found.append({"section": sid, **f})
     json.dump({"sections": len(secs), "words": [len(s.split()) for s in secs]}, open(f"{d}/A1_r{run}_sections.json", "w"))

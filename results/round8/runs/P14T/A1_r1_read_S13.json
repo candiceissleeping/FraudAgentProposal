@@ -1,0 +1,96 @@
+{
+ "parsed": [
+  {
+   "account": "Income taxes",
+   "finding": "The provision fell from $163.0M to $125.0M while pre-tax income rose. The effective rate dropped from about 31.9% to 23.5%, and deferred taxes swung from a $22.5M expense to a $15.0M benefit. This is most likely the remeasurement of deferred taxes under the 2017 Tax Act (TCJA), but this section gives no explanation, and the tax benefit drives much of the 17% net income growth.",
+   "quote": "PROVISION FOR INCOME TAXES  125,004,782  162,969,497  145,121,597",
+   "direction": "raises risk",
+   "why": "A large estimate-driven change in tax expense inflates net income growth and needs to be checked against the tax note for TCJA remeasurement and any provisional (SAB 118) amounts."
+  },
+  {
+   "account": "Allowance for doubtful accounts",
+   "finding": "No bad-debt expense was charged in any of the three years. The allowance moves only through 'deductions and other adjustments', including a positive $254K in 2016. It is about 1.2% of receivables even though receivables grew. Recoveries are credited back to the allowance.",
+   "quote": "Allowance for Doubtful Accounts  $2,917,424  $\u2014  $(202,891)  $2,714,533",
+   "direction": "raises risk",
+   "why": "A static allowance with zero provisions, while receivables grow and distressed customers are cited, may understate the reserve. Unexplained 'other adjustments' reduce transparency."
+  },
+  {
+   "account": "Accounts receivable",
+   "finding": "Receivables grew 9.2% ($211.6M to $231.1M), faster than sales at 6.9%. The allowance is said to relate to financially distressed automotive customers, and no collateral is required.",
+   "quote": "The Company\u2019s overall allowance for doubtful accounts primarily relates to financially distressed automotive customers.",
+   "direction": "raises risk",
+   "why": "Receivables outpacing sales, combined with credit exposure to distressed customers, is a mild indicator of possible revenue pull-forward or collectability risk."
+  },
+  {
+   "account": "Inventories",
+   "finding": "Inventory rose 14.5% (raw materials up 21%) against 6.9% sales growth. The obsolescence allowance is simply held at a constant 3% of the balance rather than based on specific analysis.",
+   "quote": "The overall allowance remained consistent at 3% of the inventory balance.",
+   "direction": "raises risk",
+   "why": "Inventory building faster than sales, with a formula-driven reserve, could understate obsolescence and overstate gross margin."
+  },
+  {
+   "account": "Goodwill and intangible assets",
+   "finding": "Goodwill of $307M is unchanged and intangibles are $289M, together about 25% of assets. Impairment testing relies on management projections, WACC and growth-rate assumptions. No impairment has ever been recorded, and indefinite-lived intangibles were found not impaired by 'the annual test prepared by management'.",
+   "quote": "There have been no impairment charges booked currently or in prior periods in which goodwill existed.",
+   "direction": "raises risk",
+   "why": "These are large judgment-based balances, and management controls the key valuation assumptions."
+  },
+  {
+   "account": "Product warranty",
+   "finding": "The warranty liability is described as not significant and is not quantified, despite automotive electronics sales of about $1.8B.",
+   "quote": "Any liabilities associated with product warranty are estimated based on known facts and circumstances and are not significant",
+   "direction": "raises risk",
+   "why": "Automotive suppliers often face recall and warranty claims. An unquantified 'not significant' reserve could understate liabilities."
+  },
+  {
+   "account": "Other income / Other, net",
+   "finding": "'Other, net' was a $5.97M loss in 2016 and a $1.0M loss in 2017, with no explanation in this section.",
+   "quote": "Other, net  (1,004,035)  (5,969,290)  (165,794)",
+   "direction": "raises risk",
+   "why": "A sizeable miscellaneous line is unexplained here and should be checked in the notes."
+  },
+  {
+   "account": "Filing quality / signatures",
+   "finding": "The signature block has a garbled date ('nd day of February, 2017') in a filing dated February 21, 2018. Useful-life ranges for plant and equipment are also missing from the text.",
+   "quote": "this report has been signed below on this nd day of February, 2017, by the following persons on behalf of the registrant",
+   "direction": "raises risk",
+   "why": "These are minor drafting errors that suggest weaker review of the filing. They are not by themselves evidence of misstatement."
+  },
+  {
+   "account": "Revenue recognition",
+   "finding": "Revenue policy is simple: recognized at shipment when title passes, with no multiple-deliverable arrangements. Adoption of ASC 606 had no material impact.",
+   "quote": "Sales are recognized when the product is shipped and legal title has passed to the customer. The Company does not generate sales from arrangements with multiple deliverables.",
+   "direction": "lowers risk",
+   "why": "Straightforward revenue recognition limits the room for judgment-based manipulation."
+  },
+  {
+   "account": "Cash flow / earnings quality",
+   "finding": "Operating cash flow of $501.0M exceeds net income of $406.8M. The company holds $570M in cash and its debt is being paid down to $78M.",
+   "quote": "Net cash flows from operating activities  501,002,780  477,048,185  354,416,152",
+   "direction": "lowers risk",
+   "why": "Earnings are strongly backed by cash, and a strong balance sheet reduces pressure to manipulate results."
+  },
+  {
+   "account": "Audit / internal control",
+   "finding": "EY, the long-tenured auditor, issued unqualified opinions on both the financial statements and internal control over financial reporting (ICFR). No material weakness was reported.",
+   "quote": "In our opinion, Gentex Corporation and subsidiaries (the Company) maintained, in all material respects, effective internal control over financial reporting as of December 31, 2017",
+   "direction": "lowers risk",
+   "why": "Effective internal controls and clean opinions reduce the likelihood of material misstatement."
+  },
+  {
+   "account": "Investments",
+   "finding": "Investments are almost entirely Level 1 or Level 2, with no Level 3 assets. No other-than-temporary impairments are needed, and unrealized losses are small at $0.37M.",
+   "quote": "Total  $776,854,969  $751,486,539  $25,368,430  $\u2014",
+   "direction": "lowers risk",
+   "why": "Observable valuations leave little room for judgment in fair value measurement."
+  }
+ ],
+ "cost_usd": 0.130776,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 17844,
+ "output_tokens": 2970,
+ "duration_ms": 24590,
+ "prompt_words": 5969
+}

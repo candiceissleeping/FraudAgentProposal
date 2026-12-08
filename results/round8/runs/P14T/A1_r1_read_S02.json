@@ -1,0 +1,68 @@
+{
+ "parsed": [
+  {
+   "account": "Revenue / customer concentration",
+   "finding": "Four customers each account for 10% or more of net sales, so revenue depends heavily on a few large OEM relationships. That creates exposure to pricing pressure, price-downs and rebates, which require estimates.",
+   "quote": "four of which each account for 10% or more of the Company's net sales in 2017 (including direct sales to OEM customers and sales through their Tier 1 suppliers): Volkswagen Group, Toyota Motor Company, Daimler Group, and Ford Motor Company",
+   "direction": "raises risk",
+   "why": "Concentrated OEM revenue makes customer-specific price concessions and the related accruals material judgments."
+  },
+  {
+   "account": "Related parties / investments",
+   "finding": "The company repeatedly says agreements were entered 'in the ordinary course of business'. These include the TransCore, VOXX, Fingerprint and Yonomi agreements, and Yonomi is an equity financing participation. The phrasing looks designed to head off related-party or material-contract characterization. The Yonomi investment will also need valuation and impairment judgments.",
+   "quote": "an agreement had been signed, in the ordinary course of business, to participate in a round of financing with Yonomi, the Company's partner in home automation technology.",
+   "direction": "raises risk",
+   "why": "Investments in a commercial partner create valuation judgment and possible arrangements that blur revenue and investment."
+  },
+  {
+   "account": "Revenue / aftermarket distribution",
+   "finding": "There is an exclusive aftermarket distributor arrangement with VOXX. Revenue through a distributor raises questions about whether revenue is recognized on sell-in or sell-through, and about return rights.",
+   "quote": "an agreement entered into during the ordinary course of business with VOXX to become the exclusive aftermarket distributor of the Gentex Aftermarket Full Display Mirror",
+   "direction": "raises risk",
+   "why": "Distributor channels can be used for channel stuffing if return or price-protection terms exist."
+  },
+  {
+   "account": "Revenue / market position",
+   "finding": "The company has a dominant market share that rose to about 93%. Backlog was stable, giving a business model with predictable, contract-based demand.",
+   "quote": "dominant supplier to the automotive industry with an approximate 93% market share worldwide in 2017 and an approximate 92% market share in 2016",
+   "direction": "lowers risk",
+   "why": "A strong competitive position and steady demand reduce pressure to manipulate results."
+  },
+  {
+   "account": "Backlog / revenue trend",
+   "finding": "Backlog was essentially flat year over year ($463.3M vs $459.6M). That suggests limited growth and could put pressure on meeting growth expectations.",
+   "quote": "The Company\u2019s backlog of unshipped orders was $463.3 million and $459.6 million at February 1, 2018, and 2017, respectively.",
+   "direction": "raises risk",
+   "why": "Flat forward demand for a historically growing company may create pressure to meet targets."
+  },
+  {
+   "account": "Segments",
+   "finding": "Automotive is about 98% of revenue, so the other segments (aircraft windows, fire protection) are immaterial. Segment reporting gives little room to shift costs between segments in a meaningful way.",
+   "quote": "Automotive rearview mirrors and electronics accounted for\n98%\nof the Company\u2019s consolidated net sales in 2017.",
+   "direction": "lowers risk",
+   "why": "Simple, concentrated operations reduce complexity in segment allocations."
+  },
+  {
+   "account": "Intangibles / goodwill (HomeLink acquisition)",
+   "finding": "The 2013 HomeLink acquisition produced intangible assets and goodwill that need impairment testing. The company itself notes a growing competitive threat from other connectivity devices.",
+   "quote": "the increased focus on vehicle and home connectivity through other devices represents a competitive threat to this business.",
+   "direction": "raises risk",
+   "why": "A known threat to an acquired business raises the question of whether intangible values and impairment tests are appropriate."
+  },
+  {
+   "account": "Revenue / contracts",
+   "finding": "Sales are mostly made under annual blanket purchase orders rather than complex multi-element contracts. Revenue recognition at shipment is relatively simple.",
+   "quote": "The Company generally supplies automatic-dimming mirrors and mirrors with advanced electronic features to its customers worldwide under annual blanket purchase orders with customers",
+   "direction": "lowers risk",
+   "why": "Straightforward product sales reduce the scope for revenue recognition judgment."
+  }
+ ],
+ "cost_usd": 0.070412,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 9528,
+ "output_tokens": 1615,
+ "duration_ms": 13793,
+ "prompt_words": 3542
+}

@@ -1,0 +1,89 @@
+{
+ "parsed": [
+  {
+   "account": "Income taxes / Tax Cuts and Jobs Act",
+   "finding": "Most of the 2017 earnings growth came from a provisional $37.2M tax benefit, mainly the remeasurement of deferred taxes. The effective tax rate fell from 31.9% to 23.5%. The amounts are provisional under SAB 118 and may change within the measurement period.",
+   "quote": "The total impact of the tax adjustments reduced the Company\u2019s income tax expense during the year by $37.2 million.",
+   "direction": "raises risk",
+   "why": "This is a large estimate-based, non-operating benefit that inflates 17% net income growth. Operating income grew only 2.3%. Deferred tax remeasurement is a judgmental area."
+  },
+  {
+   "account": "Net income / earnings quality",
+   "finding": "Net income rose 17%, but operating income rose only 2.3% and gross margin fell 110 bps. Reported growth depends on taxes and other income rather than operations.",
+   "quote": "Net income increased by $59.2 million, or 17% year over year, primarily due to the lower effective tax rate as well and a 7% percent increase in revenue",
+   "direction": "raises risk",
+   "why": "The gap between headline earnings and operating performance suggests reliance on non-recurring items."
+  },
+  {
+   "account": "Cost of goods sold / gross margin",
+   "finding": "The quantified margin drivers do not add up to the reported change. Price reductions and fixed overhead are each said to cost 100-150 bps, with only 50-75 bps of purchasing offset. That implies at least a 125-250 bps deterioration, against an actual 110 bps.",
+   "quote": "Annual price reductions and fixed overhead costs independently impacted cost of goods sold as a percentage of net sales by approximately 100 - 150 basis points.  These negative impacts were partially offset by the impact of purchasing cost reductions of 50 - 75 basis points.",
+   "direction": "raises risk",
+   "why": "An unexplained favorable residual in COGS could point to inventory costing or capitalization of overhead that props up margin."
+  },
+  {
+   "account": "Inventories",
+   "finding": "Inventory rose $27.5M while sales grew 7%. Management attributes the build to electronics lead times and support for Q1 2018 forecasts.",
+   "quote": "Inventories as of December 31, 2017, increased $27.5 million compared to December 31, 2016, primarily due to extended lead times on certain electronics and raw material inventory levels",
+   "direction": "raises risk",
+   "why": "An inventory build alongside negative product mix and under-absorbed fixed overhead warrants testing of costing, overhead absorption and obsolescence reserves."
+  },
+  {
+   "account": "Accounts receivable",
+   "finding": "Receivables increased $19.5M, attributed to higher sequential sales.",
+   "quote": "Accounts receivable as of December 31, 2017 increased $19.5 million compared to December 31, 2016, primarily due to the higher sequential sales level.",
+   "direction": "raises risk",
+   "why": "Year-end receivable growth should be compared with Q4 sales to rule out pull-forward or extended terms. The risk here is modest."
+  },
+  {
+   "account": "Revenue / channel inventory",
+   "finding": "In Q4 2016, a plastic shortage plus OEM shutdowns and Tier 1 customer inventory adjustments cut revenue by about $15M.",
+   "quote": "incremental plant shutdowns at OEM\u2019s and inventory adjustments at certain Tier 1 customers negatively impacted quarterly unit shipments and revenue.  The combined negative impact on revenue of these issues was approximately $15 million.",
+   "direction": "raises risk",
+   "why": "Tier 1 inventory adjustments suggest customer stocking dynamics that could affect the timing of revenue recognition between periods."
+  },
+  {
+   "account": "Other income / investment gains",
+   "finding": "Other income rose on realized gains from sales of equity investments and on higher mutual fund distributions. Management controls the timing of these items.",
+   "quote": "Other income \u2013 net increased $5.0 million in 2017 versus 2016, primarily due to increased realized gains on the sale of equity investments",
+   "direction": "raises risk",
+   "why": "Discretionary gain realization can be used to smooth or support earnings."
+  },
+  {
+   "account": "Management change / SG&A",
+   "finding": "The prior CEO and Chairman retired, and $4.4M of related expense is included in SG&A, which rose 14%.",
+   "quote": "approximately $4.4 million in certain previously announced retirement related expenses associated with the retirement of the Company's previous CEO and Chairman of the Board.",
+   "direction": "raises risk",
+   "why": "A change in top leadership is a recognized risk factor, although this one appears planned and disclosed."
+  },
+  {
+   "account": "Operating cash flow",
+   "finding": "Operating cash flow of $501.0M exceeds net income of $406.8M and has grown steadily. Cash is $569.7M, and debt is being repaid in full.",
+   "quote": "Cash flow from operating activities was $501.0 million, $477.0 million and $354.4 million for the years ended December 31, 2017, 2016 and 2015, respectively.",
+   "direction": "lowers risk",
+   "why": "Strong cash conversion supports the reported earnings. Low leverage reduces covenant pressure to manipulate results."
+  },
+  {
+   "account": "Revenue / unit volumes",
+   "finding": "Revenue growth is backed by disclosed physical unit shipments. Mirror units rose 9% from 36.1M to 39.3M, consistent with the 7% sales growth net of price reductions.",
+   "quote": "9% increase in automatic-dimming mirror shipments, from 36.1 million units in 2016 to 39.3 million units in 2017",
+   "direction": "lowers risk",
+   "why": "Unit data corroborates the reported revenue trend."
+  },
+  {
+   "account": "Debt classification / liquidity",
+   "finding": "The remaining $78.0M of the term loan was properly reclassified to current ahead of its September 2018 maturity, which explains the drop in the current ratio.",
+   "quote": "reclassifying the remaining $78.0 million as short term debt due to the maturity of the Company's term loan in September 2018",
+   "direction": "lowers risk",
+   "why": "Appropriate classification is backed by ample liquidity, so there is no going-concern or covenant stress."
+  }
+ ],
+ "cost_usd": 0.08684800000000001,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 7642,
+ "output_tokens": 2814,
+ "duration_ms": 23628,
+ "prompt_words": 2750
+}

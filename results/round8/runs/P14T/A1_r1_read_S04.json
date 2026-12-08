@@ -1,0 +1,47 @@
+{
+ "parsed": [
+  {
+   "account": "Related parties / Property, plant and equipment",
+   "finding": "The Company is buying the Fire Protection Products Group building that it has leased since 1978. The section does not name the lessor, give the price or say how the price was set. A purchase from a long-standing lessor can be a related-party transaction.",
+   "quote": "leased by the Company since 1978, which will be acquired by the Company in the first quarter of 2018 as previously announced",
+   "direction": "raises risk",
+   "why": "Who the seller is and the purchase price should be checked in the related-party and commitments disclosures."
+  },
+  {
+   "account": "Property, plant and equipment / Cash",
+   "finding": "Every facility project is described as paid from cash on hand, with specific costs for each. The largest is the $63M Zeeland facility completed in 2017. The section mentions no debt or off-balance-sheet financing.",
+   "quote": "with a total cost of approximately $63 million, which was funded from cash and cash equivalents on hand",
+   "direction": "lowers risk",
+   "why": "Capital spending paid in cash, with stated costs, is easy to trace and points to low financing pressure."
+  },
+  {
+   "account": "Revenue / Operations",
+   "finding": "Units shipped fit within the stated building capacity: 28.3M interior mirrors against 30\u201333M capacity, and 11.0M exterior mirrors against 13\u201315M capacity. The volumes are physically plausible.",
+   "quote": "the Company shipped 28.3 million interior automatic-dimming mirrors",
+   "direction": "lowers risk",
+   "why": "Reported volumes match the capacity disclosed, which supports reported revenue volumes."
+  },
+  {
+   "account": "Property, plant and equipment / Depreciation",
+   "finding": "The 2017 facility opened in stages: the distribution portion was operational in 2016 and manufacturing in early 2017. When depreciation starts depends on when each part was placed in service.",
+   "quote": "The distribution portion of the facility was operational in 2016, and the manufacturing portion of the facility became operational in early 2017.",
+   "direction": "raises risk",
+   "why": "Placed-in-service judgments on a large asset affect depreciation expense, though the potential effect is modest."
+  },
+  {
+   "account": "Regulatory",
+   "finding": "The company reports no unresolved SEC staff comments.",
+   "quote": "Item 1B.  Unresolved Staff Comments.\nNone",
+   "direction": "lowers risk",
+   "why": "There are no open SEC comment disputes about the company's disclosures or accounting."
+  }
+ ],
+ "cost_usd": 0.031028,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 3767,
+ "output_tokens": 798,
+ "duration_ms": 7189,
+ "prompt_words": 1053
+}
