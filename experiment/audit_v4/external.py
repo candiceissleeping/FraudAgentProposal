@@ -129,7 +129,8 @@ def submissions(cik):
             out.append({"form": b["form"][i], "filed": b["filingDate"][i], "acc": b["accessionNumber"][i],
                         "period": b["reportDate"][i], "items": (b.get("items") or [""] * n)[i],
                         "primary": (b.get("primaryDocument") or [""] * n)[i]})
-    return j["name"], sorted(out, key=lambda r: (r["filed"], r["acc"]))
+    return {"name": j["name"], "sic": j.get("sic"), "sic_desc": j.get("sicDescription")}, \
+        sorted(out, key=lambda r: (r["filed"], r["acc"]))
 
 
 def filing_docs(cik, acc):
@@ -347,7 +348,7 @@ def save(path, text):
 
 
 def build(case, cik, t):
-    name, subs = submissions(cik)
+    info, subs = submissions(cik)
     start, T, tk = window(subs, t)
     out = f"{ROOT}/{case}/external"
     os.makedirs(out, exist_ok=True)
@@ -402,7 +403,8 @@ def build(case, cik, t):
     write_csv(f"{out}/form4_quarterly.csv", q4,
               ["quarter", "buys_n", "buys_shares", "buys_usd", "sells_n", "sells_shares", "sells_usd"])
     write_csv(f"{out}/letters.csv", letters)
-    meta = {"case": case, "cik": cik, "company": name, "fiscal_year": t, "window_start": start, "T": T,
+    meta = {"case": case, "cik": cik, "company": info["name"], "sic": info["sic"], "sic_desc": info["sic_desc"],
+            "fiscal_year": t, "window_start": start, "T": T,
             "tenk_accession": tk["acc"], "built": dt.date.today().isoformat()}
     json.dump(meta, open(f"{out}/case.json", "w"), indent=1)
     save(f"{out}/events.md", timeline(meta, manifest, events8k, nts, q4, letters))
