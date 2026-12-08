@@ -8,6 +8,7 @@ company. For each, the script counts headlines about that company in the window 
 News files are licensed data: keep them and <out.md> out of git.
 """
 import csv
+import gzip
 import datetime as dt
 import json
 import os
@@ -15,6 +16,7 @@ import re
 import sys
 
 ENTITY = {"AAPL": r"\bapple\b", "MSFT": "microsoft", "COST": "costco"}
+RP_ID = {"D8442A": "AAPL", "228D42": "MSFT", "B8EF97": "COST"}  # RavenPack entity ids
 
 
 def col(fields, *names):
@@ -31,16 +33,17 @@ def col(fields, *names):
 
 def main(news_csv, labels_csv, out_md, days="90"):
     events = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "external_events.json")))
-    rows = list(csv.DictReader(open(news_csv, encoding="utf-8", errors="replace")))
+    opener = gzip.open if news_csv.endswith(".gz") else open
+    rows = list(csv.DictReader(opener(news_csv, "rt", encoding="utf-8", errors="replace")))
     f = rows[0].keys()
     c_date = col(f, "rpa_date_utc", "timestamp_utc", "date")
-    c_ent, c_head = col(f, "entity_name"), col(f, "headline", "event_text")
+    c_ent, c_head = col(f, "entity_name", "rp_entity_id"), col(f, "headline", "event_text")
     c_src = col(f, "source_name")
     print("columns used:", c_date, c_ent, c_head, c_src, "| rows:", len(rows))
     news = {s: [] for s in ENTITY}
     for r in rows:
         for s, pat in ENTITY.items():
-            if re.search(pat, r[c_ent] or "", re.I):
+            if RP_ID.get(r[c_ent]) == s or re.search(pat, r[c_ent] or "", re.I):
                 news[s].append((dt.date.fromisoformat(r[c_date][:10]), r[c_head] or "", r.get(c_src) or ""))
     labels = {f"{r['symbol']}|{r['date']}|{r['question']}|{r['part']}": r for r in csv.DictReader(open(labels_csv))}
     L, found = ["# 外部事件能否在法說會前的新聞標題中找到\n"], 0

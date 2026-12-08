@@ -63,3 +63,24 @@ Calls: 12 (AAPL, COST, MSFT; the four most recent calls of each in the dataset).
   policy, regulation and court cases 15; industry, technology or supply-chain news 13; media reports or market
   talk about the company itself 11; actions or statements of competitors and peers 11.
 - The six question turns without a label are greetings or thanks that passed the length filter.
+
+## Can a news feed supply the outside events?
+
+`news_check.csv` records, for each of the 50 questions whose primary source is outside the company, whether
+RavenPack (Dow Jones and PR edition, company-level records with relevance of at least 75) had a headline about the
+event within 90 days before the call, tagged to the same company. Verdicts are one reader's judgment after reading
+the headlines (Y found, P related but not the specific point, N not found); the licensed headlines are not stored here.
+
+| Company | Found | Related only | Not found |
+|---|---|---|---|
+| AAPL | 16 | 2 | 5 |
+| COST | 3 | 1 | 13 |
+| MSFT | 7 | 1 | 2 |
+| Total | 26 | 4 | 20 |
+
+| Kind of event | Found | Related only | Not found |
+|---|---|---|---|
+| Media reports about the company itself | 13 | 1 | 0 |
+| Policy, regulation and court cases | 8 | 2 | 4 |
+| Competitors and peers | 3 | 0 | 6 |
+| Industry, technology and supply chain | 2 | 1 | 10 |
