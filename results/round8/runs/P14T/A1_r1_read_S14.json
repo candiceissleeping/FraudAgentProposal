@@ -1,0 +1,96 @@
+{
+ "parsed": [
+  {
+   "account": "Income taxes \u2013 Tax Act deferred tax remeasurement",
+   "finding": "A $38.4M provisional benefit from remeasuring the net deferred tax liability was booked in Q4 2017. It drove Q4 net income to $130.5M against roughly $88\u201398M in the other quarters, and cut the effective rate to 23.5% from 31.9%. The amount can still be adjusted under SAB 118.",
+   "quote": "the Company reduced the value of its net deferred tax liability by $38.4 million which was recorded as a reduction to income tax expense during the fourth quarter of 2017",
+   "direction": "raises risk",
+   "why": "A large, judgment-based, provisional non-operating benefit flatters reported earnings growth. It may be revised later, so it should be separated from operating performance."
+  },
+  {
+   "account": "Income taxes \u2013 deferred tax swing",
+   "finding": "Deferred tax moved from a $22.5M expense in 2016 to a $14.6M benefit in 2017. The net deferred tax liability fell only $12.3M, which is less than the $38.4M remeasurement. That implies about $26M of underlying deferred expense, and no roll-forward is given to reconcile it.",
+   "quote": "Primarily federal  (14,585,412)  22,500,000  12,558,000",
+   "direction": "raises risk",
+   "why": "When the deferred balance change and the remeasurement do not visibly reconcile, a forensic reader should tie them out."
+  },
+  {
+   "account": "Stock compensation tax benefits (ASU 2016-09)",
+   "finding": "The section gives three different figures for the 2017 stock-comp tax benefit. Note 1 says the discrete benefit through the income statement was $5.2M. Note 3 says reductions of $8.3M were recognized through income tax expense in 2017. For 2016, a $5.6M reclassification of 'tax expense' does not match the $3.2M net or $11.8M gross benefit.",
+   "quote": "These reductions totaled approximately $8.3 million, $11.8 million and $5.0 million in 2017, 2016 and 2015, respectively.",
+   "direction": "raises risk",
+   "why": "The tax benefit and cash flow reclassification figures conflict across the notes. That suggests weak disclosure controls or errors in the tax provision."
+  },
+  {
+   "account": "Income taxes \u2013 foreign tax credit",
+   "finding": "A new 0.8% foreign tax credit reconciling item appears in 2017, worth about $4M on roughly $532M of pretax income. Yet foreign pretax income is described as not material, and current foreign tax is only $2.4M.",
+   "quote": "Foreign Tax Credit  (0.80)  \u2014  \u2014",
+   "direction": "raises risk",
+   "why": "A credit larger than the foreign tax recorded, with no explanation, is an unsupported reduction to tax expense."
+  },
+  {
+   "account": "Income taxes \u2013 deferred tax asset for stock compensation",
+   "finding": "The stock compensation deferred tax asset fell from $18.7M to $8.6M, a 54% drop. That is more than the 35% to 21% rate change alone explains (about 40%), and no explanation is given.",
+   "quote": "Stock based compensation  8,594,640  18,701,361",
+   "direction": "raises risk",
+   "why": "This is a large unexplained movement in a deferred tax balance during a year of provisional remeasurement."
+  },
+  {
+   "account": "Stock-based compensation \u2013 valuation assumptions",
+   "finding": "The expected volatility assumption for employee options fell from 33.2% to 26.7%. The expected term was shortened from 4.7 to 4.2 years. Both changes lower option fair value and therefore compensation expense.",
+   "quote": "Expected volatility (2)  26.7  %  33.2  %  35.8  %",
+   "direction": "raises risk",
+   "why": "Assumption changes that reduce expense deserve review, although they are said to be based on history and the dollar effect appears small."
+  },
+  {
+   "account": "Investments \u2013 realized gains and ASU 2016-01",
+   "finding": "Realized gains on available-for-sale securities run through 'Other, net' and vary widely ($7.0M in 2015, $0.3M in 2016, $0.9M in 2017). Under ASU 2016-01, equity fair value changes will hit net income starting in 2018, alongside about a $7M cumulative-effect adjustment.",
+   "quote": "The adoption of ASU 2016-01 is expected to increase volatility in net income as changes in the fair value of available-for-sale equity investments",
+   "direction": "raises risk",
+   "why": "Discretionary timing of investment sales and fair value changes can be used to smooth non-operating income."
+  },
+  {
+   "account": "Revenue recognition (ASC 606)",
+   "finding": "Revenue is recognized at a point in time on shipment or delivery. Adopting ASC 606 had no material impact.",
+   "quote": "the Company continues to recognize revenue at a particular point in time for the majority of its contracts with customers, which is generally when products are either shipped or delivered",
+   "direction": "lowers risk",
+   "why": "A simple product-sale model with no transition impact limits the room for revenue judgments."
+  },
+  {
+   "account": "Customer concentration",
+   "finding": "Four OEM customers (Toyota, VW, Ford, Daimler) each accounted for 10% or more of 2017 sales, together about 47%.",
+   "quote": "In 2017, the Company had four automotive customers (including direct sales to OEM customers and sales through their Tier 1 suppliers), which individually accounted for 10% or more of net sales",
+   "direction": "raises risk",
+   "why": "Concentration raises the stakes on pricing concessions and rebates, and on receivables collectibility with powerful customers. It is a business risk rather than direct evidence of misstatement."
+  },
+  {
+   "account": "Gross margin \u2013 quarterly trend",
+   "finding": "In Q2 and Q3 2017, sales rose year over year but gross profit was flat or lower than in 2016. For example, Q3 sales were $438.6M versus $429.6M while gross profit fell to $171.2M from $173.8M. Gross profit then rebounded in Q4.",
+   "quote": "Gross Profit  175,801  158,691  167,208  166,773  171,230  173,822  180,290  169,167",
+   "direction": "raises risk",
+   "why": "Margin pressure from OEM price-downs followed by a Q4 rebound warrants checking year-end inventory and cost accruals."
+  },
+  {
+   "account": "Debt and liquidity",
+   "finding": "The company prepaid $100M of debt in 2017, leaving only $78M on the term loan. It complies with its covenants, is retiring the facility in 2018, and has large corporate cash and investments.",
+   "quote": "As of December 31, 2017, the Company was in compliance with its covenants under the Credit Agreement.",
+   "direction": "lowers risk",
+   "why": "Low leverage and no covenant pressure reduce the incentive to manipulate results."
+  },
+  {
+   "account": "Uncertain tax positions and contingencies",
+   "finding": "Unrecognized tax benefits are small ($4.4M). Tax years before 2012 are closed. No material legal proceedings are pending.",
+   "quote": "The Company does not believe, however, that at the current time there are matters that constitute material pending legal proceedings that will have a material adverse effect",
+   "direction": "lowers risk",
+   "why": "Small reserves and no disclosed disputes limit exposure from these judgment areas."
+  }
+ ],
+ "cost_usd": 0.139816,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 16679,
+ "output_tokens": 3655,
+ "duration_ms": 30085,
+ "prompt_words": 5993
+}

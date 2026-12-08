@@ -1,0 +1,54 @@
+{
+ "parsed": [
+  {
+   "account": "Income taxes",
+   "finding": "Q4 2017 net income ($130.5M) almost equals operating income ($134.0M), implying a near-zero effective tax rate. Operating income was nearly flat year over year. The Q4 jump to $0.46 EPS from $0.31 seems to come mostly from a tax item, likely remeasuring deferred taxes under the 2017 Tax Act, and this section does not explain it.",
+   "quote": "Net Income  97,557  80,280  88,536  86,485  90,230  92,065  130,469  88,761",
+   "direction": "raises risk",
+   "why": "A large non-operating tax benefit drives the EPS increase. Deferred tax remeasurement involves estimates, so the tax note should be checked to confirm the amount and that it is non-recurring."
+  },
+  {
+   "account": "Gross margin / inventory / cost of sales",
+   "finding": "Gross margin fell year over year in every quarter. In 2017 it was about 38.8%, 37.7%, 39.0% and 39.2%, against about 39.1%, 39.4%, 40.5% and 40.3% in 2016. Q2 and Q3 2017 gross profit was lower than 2016 even though sales were higher.",
+   "quote": "Gross Profit  175,801  158,691  167,208  166,773  171,230  173,822  180,290  169,167",
+   "direction": "raises risk",
+   "why": "Margins are under pressure, which can create incentives to manage cost of sales, inventory valuation or reserves. It is also a trend to reconcile with the MD&A explanation."
+  },
+  {
+   "account": "Operating income",
+   "finding": "Operating income was below the prior year in Q2 and Q3 2017 despite higher sales. Full-year operating growth is modest compared with sales growth of about 6%.",
+   "quote": "Operating Income  134,427  120,849  125,865  128,746  129,073  134,212  133,994  127,936",
+   "direction": "raises risk",
+   "why": "Sales grew faster than profit, so operating expenses and cost absorption should be checked against the narrative."
+  },
+  {
+   "account": "Related parties",
+   "finding": "Related-party transactions are not described here. They are only incorporated by reference to Item 13 'Certain Transactions' in the proxy statement.",
+   "quote": "Item 13 of Part III\nwith respect to \u201cCertain Transactions\u201d, which is incorporated herein.",
+   "direction": "raises risk",
+   "why": "Related-party dealings exist but are disclosed elsewhere and need separate review."
+  },
+  {
+   "account": "Auditor",
+   "finding": "The company reports no changes in, or disagreements with, its accountants over the past 24 months.",
+   "quote": "there have been no changes in, or disagreements with, accountants during the 24-month period ended\nDecember 31, 2017",
+   "direction": "lowers risk",
+   "why": "A stable auditor relationship with no disagreements reduces the risk of a dispute over accounting."
+  },
+  {
+   "account": "Internal control",
+   "finding": "The filing includes an auditor's report on internal control over financial reporting (an integrated audit).",
+   "quote": "Report of Independent Registered Public Accounting Firm on Internal Control over Financial Reporting  38",
+   "direction": "lowers risk",
+   "why": "External testing of internal controls provides additional assurance over financial reporting."
+  }
+ ],
+ "cost_usd": 0.041328,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 2352,
+ "output_tokens": 1596,
+ "duration_ms": 13438,
+ "prompt_words": 314
+}

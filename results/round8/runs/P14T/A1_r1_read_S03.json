@@ -1,0 +1,96 @@
+{
+ "parsed": [
+  {
+   "account": "Debt / interest rate swap (hedge accounting)",
+   "finding": "The section says the swap converts $150 million of variable-rate debt to fixed, but total variable-rate debt is only $78.0 million. The swap notional is almost twice the debt it is meant to hedge. That raises questions about hedge effectiveness, possible hedge accounting ineffectiveness, and whether the disclosure is accurate.",
+   "quote": "The Company's total variable-rate debt was $78.0 million as of December 31, 2017",
+   "direction": "raises risk",
+   "why": "If debt has been paid down below the swap notional, part of the swap no longer hedges anything. The excess should go through earnings, not OCI. The numbers in this section do not fit each other."
+  },
+  {
+   "account": "Debt / interest rate swap (hedge accounting)",
+   "finding": "The sensitivity disclosure says a 1% rate rise would increase interest expense by less than $0.1 million. With the debt over-hedged by about $72 million, that statement is hard to reconcile with the debt and swap figures. It may be copied boilerplate.",
+   "quote": "a one percent increase in the Company's borrowing rate would increase net interest expense paid by the Company on its borrowings by less than $0.1 million on an annual basis",
+   "direction": "raises risk",
+   "why": "An over-hedged position should benefit from rising rates. The disclosure does not appear to reflect the actual position, which suggests weak quality control over financial disclosures."
+  },
+  {
+   "account": "Accounts receivable / allowance for doubtful accounts",
+   "finding": "The allowance relates mainly to financially distressed customers whose past-due balances the company is still working to collect. Estimating it involves judgment.",
+   "quote": "Our overall allowance for doubtful accounts primarily relates to financially distressed automotive mirror and electronics customers. We continue to work with these financially distressed customers in collecting past due balances.",
+   "direction": "raises risk",
+   "why": "Allowances on past-due balances from distressed customers are a judgmental reserve that can be used to manage earnings."
+  },
+  {
+   "account": "Revenue / customer concentration",
+   "finding": "Four customers each account for 10% or more of net sales, and 98% of sales are automotive.",
+   "quote": "four automotive customers which each account for 10% or more of our annual net sales in 2017",
+   "direction": "raises risk",
+   "why": "Concentration gives customers leverage over pricing and rebate terms. It also increases exposure to receivable and revenue-adjustment estimates."
+  },
+  {
+   "account": "Revenue / price reductions",
+   "finding": "The company faces ongoing price-down pressure and uncertain pricing negotiations with customers.",
+   "quote": "continued uncertainty in pricing negotiations with customers",
+   "direction": "raises risk",
+   "why": "Unsettled retroactive price concessions require accrual estimates that reduce revenue. Timing those accruals is a common lever for misstatement."
+  },
+  {
+   "account": "Goodwill / intangibles (acquisitions)",
+   "finding": "Debt was used to finance an acquisition, and further acquisitions are expected. The section notes risks in integrating acquisitions and maximizing the value of acquired technologies.",
+   "quote": "costs or difficulties related to the integration and/or ability to maximize the value of any new or acquired technologies and businesses",
+   "direction": "raises risk",
+   "why": "Acquired intangibles and goodwill depend on purchase-price allocation and impairment judgments."
+  },
+  {
+   "account": "Investments (available-for-sale securities)",
+   "finding": "The company holds equity investments whose losses depend on other-than-temporary impairment determinations.",
+   "quote": "recognized losses due to an Other-Than-Temporary Impairment adjustment on available-for-sale securities",
+   "direction": "raises risk",
+   "why": "Deciding when an impairment is other-than-temporary is a judgment. It also gives discretion over when gains and losses are realized, which can be used to smooth earnings."
+  },
+  {
+   "account": "Internal controls / IT systems",
+   "finding": "ERP and other IT systems are being implemented over several years alongside older legacy systems, and the company says these systems may not perform as expected.",
+   "quote": "We also face the challenge of supporting our older systems and implementing necessary upgrades.",
+   "direction": "raises risk",
+   "why": "System transitions are a common source of control deficiencies and accounting errors."
+  },
+  {
+   "account": "Management / governance",
+   "finding": "The section flags organizational and reporting changes within management, with possible turnover.",
+   "quote": "Organizational and reporting changes within management could result in increased turnover.",
+   "direction": "raises risk",
+   "why": "Management changes can weaken the control environment and continuity in the finance function."
+  },
+  {
+   "account": "Warranty reserves",
+   "finding": "Warranty, recall and quality obligations are cited as risks. Reserving for them requires estimates.",
+   "quote": "Obligations and costs associated with addressing quality issues or warranty claims may adversely affect our business",
+   "direction": "raises risk",
+   "why": "Warranty and recall reserves are judgmental accruals that can be under-reserved."
+  },
+  {
+   "account": "Litigation / investigations",
+   "finding": "The forward-looking statement lists governmental investigations and associated securities litigation as a risk. No specific matter is described in this section.",
+   "quote": "negative impact of any governmental investigations and associated litigations including securities litigations relating to the conduct of our business",
+   "direction": "raises risk",
+   "why": "This may be boilerplate, but it should be checked against the legal proceedings note for any actual investigation."
+  },
+  {
+   "account": "Derivatives / general",
+   "finding": "The company has a simple, concentrated business. It uses a single plain-vanilla swap with no speculative or leveraged derivatives, and its share price range was relatively narrow.",
+   "quote": "The Company does not enter into contracts for speculative or trading purposes, nor is it a party to any leveraged derivative instruments.",
+   "direction": "lowers risk",
+   "why": "Limited complexity in financial instruments reduces the opportunity for valuation-driven misstatement."
+  }
+ ],
+ "cost_usd": 0.092308,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 10417,
+ "output_tokens": 2532,
+ "duration_ms": 20821,
+ "prompt_words": 4388
+}

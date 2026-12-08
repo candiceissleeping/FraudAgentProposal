@@ -1,0 +1,96 @@
+{
+ "parsed": [
+  {
+   "account": "Related parties / equity (share repurchase)",
+   "finding": "The company agreed to buy about 5.5 million shares from the retiring former CEO at $20.98 per share, about $115.5 million. The purchase sat outside the existing repurchase plan and closed in January 2018. CEO succession and a large negotiated related-party transaction both happened at year-end.",
+   "quote": "The Company agreed to repurchase approximately 5.5 million shares of common stock from the former CEO, pursuant to his previously disclosed retirement agreement, which was effective December 31, 2017, at an average price of $20.98 per share.",
+   "direction": "raises risk",
+   "why": "A management change plus a negotiated, off-plan buyback from an insider calls for review of pricing, board approval and disclosure. The CEO transition also changes the tone-at-the-top environment."
+  },
+  {
+   "account": "Debt / derivatives (interest rate swap)",
+   "finding": "The swap fixes interest on $150 million of debt, but the obligations table shows only $78.0 million of short-term debt and no long-term debt. The notional amount appears to exceed the hedged borrowings. The swap dates are also described inconsistently (entered October 1, 2014, effective July 31, 2016).",
+   "quote": "The Company has entered into an interest rate swap transaction that has the effect of fixing the annual interest rate payable on $150 million of the Company\u2019s outstanding debt",
+   "direction": "raises risk",
+   "why": "Debt is described as $150 million in one place and $78 million in another. An over-hedged position could affect hedge accounting designation and effectiveness, and the fair value of the swap."
+  },
+  {
+   "account": "Debt classification",
+   "finding": "All debt ($78.0 million) is shown as short-term, with nothing long-term. Yet the market risk discussion refers to 'long term debt financing' under the credit facility.",
+   "quote": "Short-term debt  78.0  78.0  \u2014\nLong-term debt  \u2014  \u2014  \u2014",
+   "direction": "raises risk",
+   "why": "The narrative and the table describe the debt differently. Current versus non-current classification should be checked against the facility's terms."
+  },
+  {
+   "account": "Gross margin / pricing pressure",
+   "finding": "Management guides to a 38\u201339% gross margin. It relies on cost reductions and fixed-overhead leverage to offset the annual price reductions customers demand.",
+   "quote": "Historically, annual customer price reductions place significant pressure on gross margin on an annual basis.",
+   "direction": "raises risk",
+   "why": "Public margin guidance combined with structural price-down pressure creates an incentive to manage cost of sales, inventory costing and accruals for customer price concessions."
+  },
+  {
+   "account": "Revenue recognition",
+   "finding": "Revenue is recognized at shipment under customer purchase orders. There are no multiple-deliverable arrangements, and returns are historically insignificant.",
+   "quote": "Sales are shown net of returns, which have not historically been significant. The Company does not generate sales from sale arrangements with multiple deliverables.",
+   "direction": "lowers risk",
+   "why": "A simple point-in-time model with few judgment areas limits room to manipulate revenue."
+  },
+  {
+   "account": "Revenue recognition (ASC 606 adoption)",
+   "finding": "ASC 606 was adopted January 1, 2018 under the modified retrospective method, with no material impact expected. Customer price-down agreements and any variable consideration are not discussed.",
+   "quote": "the Company expects to continue recognizing revenue at a particular point in time for the majority of its contracts with customers... and therefore does not anticipate a material impact",
+   "direction": "lowers risk",
+   "why": "Continuity of the revenue model reduces transition risk. However, the treatment of retroactive price reductions to automotive OEMs is not addressed."
+  },
+  {
+   "account": "Accounts receivable allowance",
+   "finding": "Allowances are based on aging, monitoring of customer condition and history. Adjustments have historically been immaterial.",
+   "quote": "Actual collections can differ, requiring adjustments to the allowances, but historically such adjustments have not been material.",
+   "direction": "lowers risk",
+   "why": "A stable reserve history suggests limited use of the allowance as an earnings lever."
+  },
+  {
+   "account": "Inventory reserves",
+   "finding": "The slow-moving and obsolete inventory allowance depends on management's demand forecasts and on longer lead times for electronic components. No amounts or sensitivity are given.",
+   "quote": "Estimated inventory allowances for slow-moving and obsolete inventories are based on current assessments of future demands, market conditions, evaluation of longer lead times for certain electronic components and related management initiatives.",
+   "direction": "raises risk",
+   "why": "A subjective reserve under margin pressure could be under-provided to support gross margin."
+  },
+  {
+   "account": "Goodwill and indefinite-lived intangibles",
+   "finding": "Goodwill impairment testing depends on management cash-flow projections, discount rates and growth rates. No impairment has ever been recorded, and no headroom is disclosed.",
+   "quote": "There have been no impairment charges booked currently or in prior periods in which goodwill existed.",
+   "direction": "raises risk",
+   "why": "Judgmental fair-value inputs with no disclosed cushion could delay recognition of impairment of acquired intangibles."
+  },
+  {
+   "account": "Investments (other-than-temporary impairment / ASU 2016-01)",
+   "finding": "Equity investments managed by outside managers are subject to judgmental other-than-temporary impairment assessment. ASU 2016-01 adoption will produce a cumulative-effect adjustment of about $7 million in Q1 2018, and future fair-value changes will go through earnings.",
+   "quote": "The Company will have a cumulative-effect adjustment in the first quarter of 2018 of approximately $7 million as a result of the implementation of this guidance.",
+   "direction": "raises risk",
+   "why": "Discretion over the timing of other-than-temporary impairment, and earnings volatility under the new standard, affect comparability."
+  },
+  {
+   "account": "Income taxes",
+   "finding": "The 2018 tax rate is guided at 18\u201321%, a sharp drop from the prior regime and presumably due to tax reform. Uncertain tax positions are discussed only in boilerplate.",
+   "quote": "The Company is further estimating that its tax rate will be between 18.0% and 21.0% for calendar year 2018.",
+   "direction": "raises risk",
+   "why": "The tax reform remeasurement and uncertain tax position estimates are judgmental, with limited disclosure here."
+  },
+  {
+   "account": "Foreign currency",
+   "finding": "Only about 8% of sales are invoiced in foreign currencies, foreign operations are not significant, and there is no FX hedging.",
+   "quote": "during 2017, approximately 8% of the Company\u2019s net sales were invoiced and paid in foreign currencies (compared to 7% for 2016 and 6% for 2015).",
+   "direction": "lowers risk",
+   "why": "Limited foreign exposure and no complex hedging reduce accounting complexity."
+  }
+ ],
+ "cost_usd": 0.08496400000000001,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 7006,
+ "output_tokens": 2847,
+ "duration_ms": 24057,
+ "prompt_words": 2730
+}

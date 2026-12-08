@@ -1,0 +1,75 @@
+{
+ "parsed": [
+  {
+   "account": "Intangible assets \u2013 Exclusive Licensing Agreement",
+   "finding": "A $96M exclusive licensing agreement from the HomeLink acquisition is treated as indefinite-lived and not amortized. Licensing agreements usually have finite terms, so this is an unusual and judgmental classification that keeps amortization expense lower.",
+   "quote": "Exclusive Licensing Agreement  96,000,000  \u2014  $96,000,000  Indefinite",
+   "direction": "raises risk",
+   "why": "Classifying a contract-based intangible as indefinite-lived avoids about $96M of amortization. Its value then depends only on impairment testing, which management judgment drives."
+  },
+  {
+   "account": "Intangible assets \u2013 Trade names",
+   "finding": "The $52M HomeLink trade names are also indefinite-lived. Together with the licensing agreement, $148M of intangibles are never amortized.",
+   "quote": "HomeLink\u00ae Trade Names and Trademarks  $52,000,000  $\u2014  $52,000,000  Indefinite",
+   "direction": "raises risk",
+   "why": "Large non-amortizing intangibles rely on impairment judgments, and the section does not disclose any test results or assumptions for them."
+  },
+  {
+   "account": "Goodwill",
+   "finding": "Goodwill of $307.4M from the 2013 HomeLink acquisition has never been impaired. The impairment disclosure is boilerplate, with no quantitative headroom or key assumptions.",
+   "quote": "The Company has not recognized any impairment of goodwill in the current or prior periods.",
+   "direction": "raises risk",
+   "why": "Material goodwill with an opaque impairment analysis is an account where judgment could delay write-downs. The risk is modest given no stated triggers."
+  },
+  {
+   "account": "Goodwill",
+   "finding": "Management states it monitored indicators, such as market capitalization, discount rates and growth projections, and noted no interim triggers.",
+   "quote": "no such matters were noted in the current period.",
+   "direction": "lowers risk",
+   "why": "This is an explicit assertion that no impairment indicators existed during the period."
+  },
+  {
+   "account": "Intangible assets \u2013 amortization",
+   "finding": "Amortization of the finite-lived intangibles reconciles exactly to straight-line over the stated lives: $15.0M/yr for technology and $4.3M/yr for customer platforms. Projected future amortization of about $22M per year is consistent with history.",
+   "quote": "HomeLink\u00ae Technology  180,000,000  (63,750,000)  $116,250,000  12 years",
+   "direction": "lowers risk",
+   "why": "The internal consistency of the amortization schedule suggests mechanical, rule-based accounting."
+  },
+  {
+   "account": "Patents / accumulated amortization",
+   "finding": "The change in total accumulated amortization ($101.0M less $79.2M = $21.8M) is about $0.7M below reported amortization expense of $22.5M. The difference is unexplained, possibly from patent write-offs or disposals.",
+   "quote": "Accumulated amortization on patents and intangible assets was approximately $101.0 million and $79.2 million",
+   "direction": "raises risk",
+   "why": "This is a minor rollforward inconsistency that is not explained. It is likely immaterial."
+  },
+  {
+   "account": "Related party / management change",
+   "finding": "There are a CEO retirement agreement, a new employment agreement and a stock redemption agreement with Fred Bauer, the founder and long-time CEO. This is a leadership transition plus a company repurchase of an insider's shares.",
+   "quote": "Stock Redemption Agreement between Gentex Corporation and Fred Bauer filed as exhibit to Registrant's Report on Form 10-K dated February 21, 2018.",
+   "direction": "raises risk",
+   "why": "Management changes and related-party share redemptions with a founder deserve scrutiny of pricing and disclosure. The section gives no terms."
+  },
+  {
+   "account": "Compensation / incentives",
+   "finding": "The performance-based annual bonus plan was amended in February 2018, at the time of filing.",
+   "quote": "Gentex Corporation Amended and Restated Annual Incentive Performance-Based Bonus Plan (as amended on February 15, 2018)",
+   "direction": "raises risk",
+   "why": "Performance-based bonus plans create incentives to meet targets. The concurrent amendment is a minor pressure indicator."
+  },
+  {
+   "account": "Derivatives / AOCI reclassification",
+   "finding": "Realized losses on the interest rate swap reclassified from AOCI carry a consistent 35% tax effect each year, so the figures are internally consistent.",
+   "quote": "Realized loss on interest rate swap  $(1,340,329)  $(2,139,958)  $(1,080,750)  Other, net",
+   "direction": "lowers risk",
+   "why": "The tax effect computes correctly and the amounts are small, so there is no sign of manipulation."
+  }
+ ],
+ "cost_usd": 0.069944,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 6291,
+ "output_tokens": 2239,
+ "duration_ms": 19263,
+ "prompt_words": 1761
+}

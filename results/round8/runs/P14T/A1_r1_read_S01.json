@@ -1,0 +1,40 @@
+{
+ "parsed": [
+  {
+   "account": "Equity / share repurchases",
+   "finding": "Shares outstanding fell from 286.2 million at June 30, 2017 to 274.4 million at February 1, 2018, about 4% in seven months. This implies heavy buybacks that would boost per-share results independently of operating performance.",
+   "quote": "As of June 30, 2017 (the last business day of the registrant\u2019s most recently completed second fiscal quarter), 286,208,624 shares of the registrant\u2019s common stock, par value $.06 per share, were outstanding.",
+   "direction": "raises risk",
+   "why": "Large repurchases can support EPS targets. Other sections should be checked to confirm that the buyback amounts reconcile to cash flow and equity, and that per-share growth is not relying on them."
+  },
+  {
+   "account": "Filing status / reporting history",
+   "finding": "The company is a large accelerated filer and well-known seasoned issuer. It is current in all required filings and Interactive Data submissions, and it is not a shell company.",
+   "quote": "Large accelerated filer  \u00fc  Accelerated filer",
+   "direction": "lowers risk",
+   "why": "Large accelerated filers must have an auditor attestation on internal controls under SOX 404(b). Timely filing with no indicated delinquencies suggests a stable reporting environment."
+  },
+  {
+   "account": "Market capitalization / company scale",
+   "finding": "Non-affiliate market value was about $5.3 billion, an established large-cap company with broad analyst and market scrutiny.",
+   "quote": "$5,284,326,964",
+   "direction": "lowers risk",
+   "why": "Mature, widely followed issuers face more external monitoring, which modestly lowers the likelihood of undetected misstatement."
+  },
+  {
+   "account": "Disclosure quality",
+   "finding": "The cover page incorporates the proxy statement for the '2017 Annual Meeting' into a 10-K for fiscal 2017, which would normally reference the 2018 meeting. This looks like a minor drafting carryover.",
+   "quote": "Portions of the Company\u2019s Proxy Statement for its 2017 Annual Meeting of Shareholders are incorporated by reference into Part III.",
+   "direction": "raises risk",
+   "why": "This is a minor sign of careless document preparation. It is not itself indicative of misstatement, but it is worth noting for disclosure-control quality."
+  }
+ ],
+ "cost_usd": 0.031512,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "input_tokens": 3013,
+ "output_tokens": 973,
+ "duration_ms": 8100,
+ "prompt_words": 625
+}
