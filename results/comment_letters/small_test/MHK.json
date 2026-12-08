@@ -1,0 +1,392 @@
+{
+ "case": {
+  "symbol": "MHK",
+  "company": "MOHAWK INDUSTRIES INC",
+  "industry": "Carpets & Rugs",
+  "cik": 851968,
+  "letter_date": "2025-12-19",
+  "letter_accession": "0000000000-25-011704",
+  "n_comments": 4,
+  "subject": "MOHAWK INDUSTRIES INC Form 10-K for the fiscal year ended December 31, 2024 Filed February 20, 2025 File No. 001-13697 Dear James Brunk: We have limited our review of your filing to the financial stat",
+  "tenk_filed": "2025-02-20",
+  "tenk_accession": "0000851968-25-000023",
+  "tenk_words": 47793,
+  "press_filed": "2025-02-06",
+  "press_words": 4874
+ },
+ "predictions": {
+  "LLM": [
+   {
+    "rank": 1,
+    "location": "Note 17, Segment Reporting",
+    "issue": "ASU 2023-07 significant segment expenses and CODM disclosures",
+    "comment": "You state the CODM is provided segment gross profit and SG&A. Please tell us how you considered ASC 280-10-50-26A through 26C in identifying significant segment expenses, including whether cost of sales and other segment items should be disclosed by segment with a description of their composition. Also revise to explain how the CODM uses segment operating income in assessing performance and allocating resources per ASC 280-10-50-29(f).",
+    "basis": "ASC 280-10-50-26A, 50-26B, 50-26C, 50-29(f) (ASU 2023-07)",
+    "evidence": "Note 17 lists gross profit, SG&A, and operating income by segment but does not present cost of sales as a significant expense, 'other segment items,' or describe how the CODM uses the measure; states adoption effect 'was not material.'"
+   },
+   {
+    "rank": 2,
+    "location": "Note 17, Segment Reporting",
+    "issue": "Multiple measures of segment profit or loss",
+    "comment": "You disclose both gross profit and operating income by segment and state segment performance is evaluated based on operating income. Please clarify which measure is the segment measure of profit or loss required by ASC 280-10-50-28 and, if more than one is reported, how you determined each is used by the CODM. Also reconcile the total of reportable segments' measure to consolidated earnings before income taxes per ASC 280-10-50-30(b).",
+    "basis": "ASC 280-10-50-28, 50-28A, 50-30(b)",
+    "evidence": "Note 17 presents segment gross profit and segment operating income; reconciliation stops at consolidated operating income rather than pre-tax income."
+   },
+   {
+    "rank": 3,
+    "location": "Item 7. MD&A, Results of Operations",
+    "issue": "Quantification and analysis of drivers, including SG&A and cost of sales",
+    "comment": "SG&A decreased $134.9 million, yet you attribute the change only to $78 million lower legal settlements. Please revise future filings to quantify and discuss all material factors, including offsetting items, underlying changes in SG&A and cost of sales. Also separately quantify the effects of price and of product mix rather than presenting them net, and explain the underlying reasons for the changes. Refer to Item 303(b) of Regulation S-K.",
+    "basis": "Item 303(a) and 303(b)(2) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "SG&A discussion explains only $78M of a $135M decline; 'unfavorable net impact of price and product mix' of $397M is presented as a single combined factor; no cost of sales discussion."
+   },
+   {
+    "rank": 4,
+    "location": "Earnings Press Release (Form 8-K), Non-GAAP reconciliations",
+    "issue": "Non-GAAP adjustments and free cash flow presentation",
+    "comment": "Please tell us the nature of the amounts included in 'restructuring, acquisition and integration-related and other costs' and 'software implementation cost write-off,' and why excluding them is consistent with Question 100.01 of the Non-GAAP C&DIs given restructuring charges in each period presented. Also explain how the income tax effect of adjusting items is computed, and label and reconcile free cash flow as a non-GAAP liquidity measure with equal prominence of GAAP cash flow measures.",
+    "basis": "Item 10(e) of Regulation S-K; Regulation G; Non-GAAP C&DI Questions 100.01, 102.07, 102.10, 102.11",
+    "evidence": "Recurring restructuring adjustments in 2022-2024 with $65-$80M more expected; press release highlights free cash flow of $680M and adjusted EPS; adjustments to net sales for shipping days and acquisition volume."
+   },
+   {
+    "rank": 5,
+    "location": "Note 15, Commitments and Contingencies",
+    "issue": "Loss contingency disclosures: PFAS, silica, securities actions",
+    "comment": "You state you are unable to estimate the amount or range of loss in excess of amounts accrued. For the PFAS, silica and securities matters, please disclose the amounts accrued where necessary to keep the financial statements from being misleading, and either an estimate of reasonably possible loss or range of loss or, for each matter, a statement that such an estimate cannot be made, explaining why. Refer to ASC 450-20-50-1 through 50-4.",
+    "basis": "ASC 450-20-50-1 through 50-5; SAB Topic 5.Y",
+    "evidence": "Blanket statement that the company is 'unable to estimate the amount or range of loss'; about 100 silica claims, multiple new PFAS suits including a CERCLA claim; no accrual amounts disclosed."
+   },
+   {
+    "rank": 6,
+    "location": "Note 14, Income Taxes \u2014 Belgian Tax Matter and unrecognized tax benefits",
+    "issue": "EUR 1.0 billion Belgian assessments and $1.2 billion unrecognized tax benefits",
+    "comment": "Regarding the EUR 1.0 billion Belgian assessments, please tell us and disclose whether any amount has been recognized as an unrecognized tax benefit, how you concluded your position is more likely than not to be sustained, the status of each assessed year, and the potential effect on liquidity, including any requirement to pay or post security during appeal. Also clarify the relationship, if any, to the $1,092.9 million hybrid instrument liability.",
+    "basis": "ASC 740-10-25-6, 740-10-50-15 and 50-15A; Item 303(b)(1) of Regulation S-K",
+    "evidence": "BTA assessments totaling EUR 1.0 billion for 2017, 2018, 2020 and 2021; gross UTBs of $1,195.7M of which only $83.0M would affect the rate; no discussion of accrual or liquidity effect."
+   },
+   {
+    "rank": 7,
+    "location": "Note 14, Income Taxes \u2014 rate reconciliation and valuation allowance",
+    "issue": "Rate reconciliation items and valuation allowance changes",
+    "comment": "Please explain the nature of the significant reconciling items in your rate reconciliation, including foreign income taxes of $(173.0) million, change in valuation allowance of $218.7 million, tax impact of restructuring of $(50.8) million and impact of foreign disregarded entities of $(28.5) million. Also reconcile the $218.7 million to the $177.8 million increase in the valuation allowance and expand MD&A to discuss these factors' effect on your effective rate.",
+    "basis": "ASC 740-10-50-12; Rule 4-08(h) of Regulation S-X; Item 303 of Regulation S-K",
+    "evidence": "Large offsetting reconciling items relative to $135.7M statutory tax; valuation allowance rose to $760.5M; MD&A attributes rate change only to shift from loss to earnings and lower impairment."
+   },
+   {
+    "rank": 8,
+    "location": "Item 7. MD&A \u2014 Critical Accounting Policies (Goodwill and other intangibles)",
+    "issue": "Reporting units at risk of goodwill impairment",
+    "comment": "Given the 2022 and 2023 goodwill impairments, please disclose whether the Flooring NA and Flooring ROW reporting units are at risk of failing the quantitative test. If so, disclose the percentage by which fair value exceeded carrying value, the key assumptions used and how they were determined, the uncertainty associated with them, and potential events that could negatively affect them. Otherwise, state that fair values substantially exceed carrying values.",
+    "basis": "Item 303(b)(3) of Regulation S-K; SEC Release 33-10890; FRM 9510",
+    "evidence": "Impairments of $870.8M in 2023 and $695.8M in 2022 reset carrying values near fair value; $1,112.1M goodwill remains; CAM on goodwill; no cushion or sensitivity disclosed; additional $8.2M tradename impairment in Q4 2024."
+   },
+   {
+    "rank": 9,
+    "location": "Item 7. MD&A \u2014 Overview; Note 4, Restructuring",
+    "issue": "Restructuring savings and charges by segment",
+    "comment": "You disclose anticipated annual savings of approximately $145 million and $140 million from your restructuring plans. Please revise to disclose, by plan and segment, the total expected costs, costs incurred to date, savings realized to date, the periods in which savings are expected, and whether savings are expected to be offset by other costs or reduced revenues. Refer to SAB Topic 5.P.4 and ASC 420-10-50-1.",
+    "basis": "SAB Topic 5.P.4; ASC 420-10-50-1; Item 303 of Regulation S-K",
+    "evidence": "MD&A cites aggregate cost and savings estimates only; Note 4 gives expected remaining costs of $65-$80M without segment or cumulative amounts; productivity gains of $176M cited without tie to restructuring."
+   },
+   {
+    "rank": 10,
+    "location": "Item 1A. Risk Factors; Item 7. MD&A \u2014 Russia operations",
+    "issue": "Russian operations exposure",
+    "comment": "You state Russian operations represented approximately 4% of net sales. Please tell us and disclose the carrying amount of your Russian net assets, cash held in Russia, any restrictions on your ability to repatriate cash or dividends, and how you considered the potential for impairment or loss of control given sanctions and possible nationalization.",
+    "basis": "Item 303 and Item 105 of Regulation S-K; CF Sample Letter Regarding Russia's Invasion of Ukraine; ASC 810-10-15; ASC 360-10-35",
+    "evidence": "Risk factor cites potential nationalization or seizure of assets and sanctions; no disclosure of Russian assets, cash, or transfer restrictions; $181.6M cash held outside the U.S."
+   }
+  ],
+  "AGENT": [
+   {
+    "rank": 1,
+    "location": "Note 17, Segment Reporting",
+    "issue": "ASU 2023-07 significant segment expenses and multiple profit measures",
+    "comment": "You state the CODM evaluates segment performance based on operating income, yet you also present segment gross profit. Tell us whether gross profit is an additional measure of segment profit or loss and how the CODM uses each measure. Tell us how you identified significant segment expenses, why cost of sales and impairment charges are not separately presented by segment, and where you disclose other segment items and their composition. Refer to ASC 280-10-50-26A through 50-26C and 50-29(f).",
+    "basis": "ASC 280-10-50-26A, 50-26B, 50-26C, 50-28A to 50-28C, 50-29(f); ASU 2023-07",
+    "evidence": "The segment note lists gross profit, SG&A and operating income by segment. It does not show cost of sales or the $877.7 million 2023 impairment by segment, has no 'other segment items' line, and gives only a generic statement of how the CODM uses the information. Note 1 says the effect of adoption was not material."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A, Results of Operations (net sales, gross profit, SG&A, segment operating income)",
+    "issue": "Quantify and explain drivers; separate price from mix",
+    "comment": "You attribute changes in net sales and operating income to the \"net impact of price and product mix,\" \"input costs\" and \"productivity gains.\" Please revise future filings to separately quantify price and mix, describe the underlying reasons for each factor, and identify the specific input costs. Also, SG&A decreased $134.9 million but you explain only $78 million of the change. Please discuss the remaining factors. Refer to Item 303(b)(2) of Regulation S-K.",
+    "basis": "Item 303(a), 303(b)(2)(i)-(iii) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "Net sales cites an unfavorable price and product mix of about $397 million as one figure. The SG&A discussion names only lower legal settlements of about $78 million against a decline from $2,119.7 million to $1,984.8 million. There is no cost of sales discussion, and the operating cash flow discussion only recites working capital changes."
+   },
+   {
+    "rank": 3,
+    "location": "MD&A, Overview / Item 9A (Flooring North America order management system)",
+    "issue": "Known trend not disclosed: order system conversion",
+    "comment": "Your February 6, 2025 earnings release and January 24, 2025 Form 8-K disclose that the Flooring North America order management system implementation caused shipping and invoicing errors, with an estimated $25 million to $30 million first-quarter operating income impact. Tell us why this known event and uncertainty is not discussed in MD&A. Also tell us how you considered it in your disclosure of changes in internal control over financial reporting and your conclusions on disclosure controls.",
+    "basis": "Item 303(a) and 303(b)(2)(ii) of Regulation S-K; Item 308(c) of Regulation S-K",
+    "evidence": "The press release describes delayed invoicing, missed sales, extraordinary costs and a $0.35 EPS impact on Q1 2025 guidance. A search of the 10-K finds no mention of the order management system."
+   },
+   {
+    "rank": 4,
+    "location": "Note 14, Income Taxes \u2013 Belgian Tax Matter",
+    "issue": "Loss contingency and uncertain tax position disclosure",
+    "comment": "You disclose that the Belgian Tax Authority issued assessments totaling EUR 1.0 billion, excluding late payment interest. Please tell us whether any amount has been recognized as an unrecognized tax benefit for this matter, how you concluded your position is more likely than not to be sustained, and the amount of interest exposure. Revise future filings to discuss the potential impact on your liquidity and results, including any payment or guarantee required to pursue appeals.",
+    "basis": "ASC 740-10-25-6, 740-10-50-15 and 50-15A; Item 303(b)(1) of Regulation S-K",
+    "evidence": "The note describes assessments of EUR 1.0 billion for 2017, 2018, 2020 and 2021 on IVC BV, still in the administrative phase. It discloses no accrual, interest amount or liquidity effect, and the matter is not discussed in MD&A liquidity or critical accounting policies."
+   },
+   {
+    "rank": 5,
+    "location": "Note 15, Commitments and Contingencies (PFAS, silica and securities litigation)",
+    "issue": "Reasonably possible loss and accrual disclosure",
+    "comment": "You state you are unable to estimate the amount or range of loss in excess of amounts accrued. For the PFAS, silica and securities matters, please tell us the amounts accrued and explain why you cannot estimate a reasonably possible loss or range of loss for each matter, particularly those pending for several years. Revise future filings to disclose the estimate, or state that it cannot be made, for each matter. Refer to ASC 450-20-50-3 and 50-4.",
+    "basis": "ASC 450-20-50-1, 50-3, 50-4",
+    "evidence": "The note says about nine additional PFAS suits were filed since Q3 2024, plus a City of Dalton CERCLA action and a consumer class action. About 100 silica claims are outstanding from one California plaintiff group. A general boilerplate paragraph covers all matters, and no accrual amounts are disclosed despite $87.8 million of legal charges in 2023."
+   },
+   {
+    "rank": 6,
+    "location": "MD&A, Critical Accounting Policies \u2013 Goodwill and other intangibles",
+    "issue": "Reporting units at risk of impairment",
+    "comment": "Following $870.8 million of goodwill impairment in 2023 that reset carrying values near fair value, please disclose whether any reporting unit is at risk of failing the quantitative test. If so, disclose the percentage by which fair value exceeded carrying value, the goodwill allocated, the key assumptions and their sensitivity, and the events that could reasonably be expected to negatively affect them. Otherwise, state that fair values substantially exceed carrying values.",
+    "basis": "Item 303(b)(3) of Regulation S-K; SEC Release 33-10890",
+    "evidence": "The critical accounting policy gives no cushion percentages, assumption values or sensitivity analysis. Goodwill of $1,112.1 million sits in Flooring ROW and Flooring NA, and the auditor's critical audit matter cites growth rates, margins, discount rates and multiples. The company describes continued soft demand and pricing pressure."
+   },
+   {
+    "rank": 7,
+    "location": "Form 8-K furnished February 6, 2025, Exhibit 99.1 \u2013 Reconciliation of Net Sales to Adjusted Net Sales",
+    "issue": "Shipping-days adjustment to net sales",
+    "comment": "We note you adjust net sales for \"constant shipping days\" in arriving at adjusted net sales. Please tell us how this adjustment is calculated and why it does not substitute an individually tailored recognition and measurement method for GAAP revenue. Also tell us why adjusting for acquisition volume and shipping days provides useful information to investors. Refer to Question 100.04 of the Non-GAAP Financial Measures Compliance and Disclosure Interpretations and Rule 100(b) of Regulation G.",
+    "basis": "Non-GAAP C&DI Question 100.04; Rule 100(b) of Regulation G; Item 10(e)(1)(i)(C) of Regulation S-K",
+    "evidence": "The reconciliation deducts $85.9 million (Q4) and $91.7 million (full year) for constant shipping days and $47.8 million for acquisition volume. The headline paragraph cites net sales change 'on an adjusted basis' for the consolidated company and each segment."
+   },
+   {
+    "rank": 8,
+    "location": "Form 8-K furnished February 6, 2025, Exhibit 99.1 \u2013 Non-GAAP profitability measures",
+    "issue": "Restructuring and other adjustments; normal recurring operating expenses",
+    "comment": "You exclude \"restructuring, acquisition and integration-related and other costs\" and \"software implementation cost write-off\" from your non-GAAP measures in each period presented. Please describe the nature and amounts of the components, including \"other costs,\" and tell us why these are not normal, recurring cash operating expenses given restructuring programs announced in 2022, 2023 and 2024. Refer to Question 100.01 of the Non-GAAP Financial Measures Compliance and Disclosure Interpretations.",
+    "basis": "Non-GAAP C&DI Question 100.01; Item 10(e)(1)(i)(C) of Regulation S-K",
+    "evidence": "Adjustments of $94.4 million (2024) and $129.3 million (2023) appear under a combined caption, plus a $12.9 million software write-off. MD&A describes multi-year restructuring with estimated costs of $215 million and $140 million. The 10-K table footnotes also show unexplained 'Other charges' of $2.3 million and $10.7 million."
+   },
+   {
+    "rank": 9,
+    "location": "Form 8-K furnished February 6, 2025, Exhibit 99.1 \u2013 Free cash flow, net debt to adjusted EBITDA, income tax effect",
+    "issue": "Prominence, labeling and reconciliation of non-GAAP measures",
+    "comment": "You discuss free cash flow, debt leverage and adjusted segment operating margins without identifying them as non-GAAP or presenting the comparable GAAP measures with equal or greater prominence. Your EBITDA reconciliation also begins with a caption that does not agree with the amount presented. Please revise. Additionally, explain how the income tax effect of adjusting items was calculated. Refer to Item 10(e)(1)(i)(A) of Regulation S-K and Questions 102.10 and 102.11 of the Non-GAAP C&DIs.",
+    "basis": "Item 10(e)(1)(i)(A) and (B) of Regulation S-K; Non-GAAP C&DI Questions 102.10, 102.11; Regulation G",
+    "evidence": "The CEO commentary cites 'free cash flow of $680 million' and 'debt leverage of 1.1 times' with no GAAP counterpart. Free cash flow is shown under 'Other Financial Information' without a non-GAAP label. The EBITDA table labels $517.7 million as 'net earnings including noncontrolling interests' (which is $517.8 million). The income tax effect of adjusting items ($26.9 million) is not explained."
+   },
+   {
+    "rank": 10,
+    "location": "MD&A, Overview / Risk Factors / Note 17 (Russia operations)",
+    "issue": "Quantify Russia exposure",
+    "comment": "You disclose operations in Russia, that Russian revenue is included in Europe, and risks of sanctions and nationalization of foreign-owned businesses. Please revise future filings to quantify the net sales, operating income, cash and net assets attributable to your Russian operations. Discuss any restrictions on your ability to transfer cash out of Russia and any known trends or uncertainties reasonably likely to materially affect your results or liquidity, including potential impairment.",
+    "basis": "Item 303(a), 303(b)(1) and 303(b)(2)(ii) of Regulation S-K; ASC 280-10-50-41; CF Sample Letter on Russia/Ukraine",
+    "evidence": "MD&A says new investment in Russia has been suspended since Q1 2022 and cites nationalization risk. The geographic table footnote reads 'Russia revenue included in Europe' with no amount. $181.6 million of cash is held outside the U.S., and the ruble is listed as a principal currency exposure."
+   }
+  ],
+  "NAME": [
+   {
+    "rank": 1,
+    "location": "Notes to Consolidated Financial Statements - Segment Reporting",
+    "issue": "ASU 2023-07 significant segment expenses",
+    "comment": "Please tell us how your segment disclosures comply with ASC 280-10-50-26A through 50-26C. Specifically, identify the significant segment expense categories and amounts regularly provided to the CODM, disclose other segment items and their composition, and explain how the CODM uses the reported measure of segment profit or loss in assessing performance and allocating resources. Revise future filings accordingly.",
+    "basis": "ASC 280-10-50-26A, 50-26B, 50-29(f); ASU 2023-07",
+    "evidence": "First 10-K adopting ASU 2023-07; staff has widely issued comments on new segment expense disclosures in FY2024 reviews."
+   },
+   {
+    "rank": 2,
+    "location": "MD&A - Results of Operations",
+    "issue": "Quantification of factors affecting results",
+    "comment": "You attribute changes in net sales and gross profit to multiple factors such as unfavorable price and product mix, volume, foreign exchange, productivity gains and input costs. Where two or more factors contribute to a material change, please quantify each factor, including offsetting factors, and discuss the underlying reasons, for both consolidated and segment results. Please also clarify how price/mix and productivity are calculated.",
+    "basis": "Item 303(b) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "Mohawk's MD&A describes drivers in a list of offsetting factors; a frequent staff comment for manufacturers."
+   },
+   {
+    "rank": 3,
+    "location": "MD&A - Reconciliation of Non-GAAP Measures",
+    "issue": "Non-GAAP adjustments for restructuring and other items",
+    "comment": "We note your non-GAAP measures exclude restructuring, acquisition and integration-related and other costs in each period presented, as well as items such as legal settlements and software implementation cost write-offs. Please tell us the nature of each component and explain why these are not normal, recurring cash operating expenses necessary to operate your business. Refer to Question 100.01 of the Non-GAAP Financial Measures C&DIs.",
+    "basis": "Item 10(e) of Regulation S-K; Non-GAAP C&DI 100.01, 102.03",
+    "evidence": "Mohawk reports adjusted operating income, adjusted EBITDA and adjusted EPS with recurring restructuring adjustments every year."
+   },
+   {
+    "rank": 4,
+    "location": "MD&A - Non-GAAP Measures (constant currency / constant days / excluding acquisition volume)",
+    "issue": "Non-GAAP sales measures presentation and prominence",
+    "comment": "You present adjusted net sales on a constant exchange rate and constant shipping days basis, excluding acquisition volume. Please explain how each adjustment is calculated, why management believes these measures provide useful information to investors, and ensure the most directly comparable GAAP measures are presented with equal or greater prominence. Tell us how the shipping days adjustment is consistent with Question 100.04 of the Non-GAAP C&DIs.",
+    "basis": "Item 10(e)(1)(i) of Regulation S-K; Non-GAAP C&DI 100.04, 102.10",
+    "evidence": "Mohawk's shipping-day adjustment is unusual and could be seen as individually tailored measurement."
+   },
+   {
+    "rank": 5,
+    "location": "Critical Accounting Estimates - Goodwill and Indefinite-lived Intangibles",
+    "issue": "Impairment testing, at-risk reporting units",
+    "comment": "You recorded significant goodwill and intangible impairments in 2023. Please disclose whether any reporting unit or indefinite-lived tradename is at risk of failing the impairment test. If so, disclose the percentage by which fair value exceeded carrying value, the goodwill allocated, key assumptions such as discount rates and growth rates, the uncertainty associated with them, and potential events that could negatively affect these assumptions.",
+    "basis": "Item 303(b)(3) of Regulation S-K; ASC 350-20-50",
+    "evidence": "Large 2023 goodwill impairment (~$878 million), weak housing and remodeling demand, and stock price trading near or below book value."
+   },
+   {
+    "rank": 6,
+    "location": "Notes - Commitments and Contingencies",
+    "issue": "Loss contingency disclosures (PFAS, securities and antitrust matters)",
+    "comment": "For the legal matters described, including the PFAS-related lawsuits, please disclose the amount accrued, if material, and an estimate of the reasonably possible loss or range of loss in excess of amounts accrued, or state that such an estimate cannot be made. If you conclude you cannot estimate the range, tell us the specific factors preventing an estimate for each matter.",
+    "basis": "ASC 450-20-50-3 through 50-5",
+    "evidence": "Mohawk has ongoing PFAS water contamination litigation in Georgia and Alabama, Belgian tax matters and other proceedings, with general statements on estimability."
+   },
+   {
+    "rank": 7,
+    "location": "Notes - Income Taxes",
+    "issue": "Effective tax rate and valuation allowance",
+    "comment": "Please expand your disclosure to explain the nature of the significant reconciling items in your effective tax rate reconciliation, including foreign rate differentials, changes in valuation allowance and uncertain tax positions related to the Belgian tax matter. In MD&A, discuss the factors driving changes in your effective rate and the extent to which they are expected to recur.",
+    "basis": "ASC 740-10-50; Item 303 of Regulation S-K",
+    "evidence": "Mohawk has a complex international tax structure, prior Belgian excess profit ruling disputes and volatile effective tax rate."
+   },
+   {
+    "rank": 8,
+    "location": "Notes - Segment Reporting / Revenue",
+    "issue": "Disaggregation of revenue by product",
+    "comment": "Please tell us how you considered the guidance in ASC 606-10-55-89 through 55-91 and ASC 280-10-50-40 in determining your product categories for disaggregated revenue. In this regard, we note that your earnings materials and business discussion refer to a range of products such as ceramic, carpet, laminate, LVT, countertops, insulation and panels.",
+    "basis": "ASC 606-10-50-5; ASC 280-10-50-40",
+    "evidence": "Mohawk discloses only broad product groupings (ceramic & stone; carpet & resilient; laminate & wood; other) while discussing more granular product lines."
+   },
+   {
+    "rank": 9,
+    "location": "MD&A - Liquidity and Capital Resources",
+    "issue": "Receivables securitization / factoring and cash flow analysis",
+    "comment": "Please expand your liquidity discussion to analyze the underlying drivers of changes in operating cash flows rather than reciting changes in balance sheet line items. Also, quantify the impact of any receivables factoring or securitization programs on operating cash flows and days sales outstanding for each period presented, and disclose the material terms of such arrangements.",
+    "basis": "Item 303(b)(1) of Regulation S-K; SEC Release 33-8350",
+    "evidence": "Mohawk uses receivable factoring/securitization arrangements and commercial paper; staff frequently asks for cash flow driver analysis."
+   },
+   {
+    "rank": 10,
+    "location": "Notes - Restructuring, Acquisition and Integration-Related Costs",
+    "issue": "Restructuring disclosure completeness",
+    "comment": "Please revise to disclose, for each restructuring plan, the total amount expected to be incurred, the amount incurred in the period and cumulative amount incurred to date by major cost type and by reportable segment, along with the expected completion date. In MD&A, quantify the anticipated cost savings and whether actual savings are being achieved as expected.",
+    "basis": "ASC 420-10-50-1; SAB Topic 5.P.4",
+    "evidence": "Mohawk has multiple ongoing multi-year restructuring actions across all three segments with announced savings targets."
+   }
+  ]
+ },
+ "judged": {
+  "LLM": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 8,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 2,
+       "level": 2
+      },
+      {
+       "rank": 1,
+       "level": 1
+      }
+     ]
+    },
+    {
+     "actual": 3,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 4,
+     "predicted": [
+      {
+       "rank": 2,
+       "level": 2
+      }
+     ]
+    }
+   ]
+  },
+  "AGENT": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 6,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 3,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 4,
+     "predicted": []
+    }
+   ]
+  },
+  "NAME": {
+   "matches": [
+    {
+     "actual": 1,
+     "predicted": [
+      {
+       "rank": 5,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 2,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 3,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 2
+      }
+     ]
+    },
+    {
+     "actual": 4,
+     "predicted": [
+      {
+       "rank": 1,
+       "level": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "library": {
+  "tenk_parts": 12,
+  "precedent_letters": 495
+ },
+ "agent_tool_calls": 20,
+ "actual": "Critical Accounting Policies, page 33\n1.     We note that you recorded material goodwill and intangible asset\nimpairment charges\n       in prior periods. We also note that the assessment of goodwill for\nimpairment is\n       identified by your auditor as a critical audit matter in their audit\nreport. Based on the\n       continued materiality of goodwill and intangible assets to your\nfinancial statements,\n       underlying negative operating trends, and the fact that your net book\nvalue exceeds\n       your market capitalization, please more fully explain to us how you\ndetermined the\n       estimated fair values of your reporting units exceed their carrying\nvalues. In addition,\n       to the extent you conclude an impairment charge that could materially\nimpact your\n       financial statements is reasonable possible, expand your disclosures to\naddress the\n       following:\n           Disclose whether you performed an impairment test since your most\nrecent annual\n December 19, 2025\nPage 2\n           impairment test and explain why or why not.\n             Disclose the number of reporting units with goodwill and state\nwhether you\n           performed quantitative or qualitative impairment tests as of the\nmost recent\n           impairment test date.\n             Disclose the percentages by which estimated fair values exceeded\ncarrying value,\n           as of the most recent impairment test date, for each at risk\nreporting unit.\n             Disclose the amount of goodwill and the amount of intangible\nassets allocated to\n           each at risk reporting unit.\n             More fully describe the methods and key assumptions used to\nestimate fair values,\n           including how key assumptions are determined and how key assumptions\nchanged\n           changed over relevant periods, including the reasons why they\nchanged.\n             More fully discuss the degree of uncertainty associated with key\nassumptions,\n           including specifics to the extent possible.\n             More fully describe the potential events and/or changes in\ncircumstances that\n           could reasonably be expected to negatively affect each key\nassumption.\n             Explain if, and how, you consider differences between net book\nvalue and market\n           capitalization in assessing the reasonableness of the estimated fair\nvalues of your\n           reporting units.\nItem 8. Consolidated Financial Statements and Supplementary Data\nNotes to the Consolidated Financial Statements\n(17) Segment Reporting, page 76\n2.    We note you present both gross profit (loss) and operating income (loss).\nPlease\n      clearly identify the measure or measures of a segment   s profit or loss\nthat the chief\n      operating decision maker uses in assessing segment performance and\ndeciding how to\n      allocate resources. If the CODM uses more than one measure of a segment\ns profit or\n      loss in assessing segment performance and deciding how to allocate\nresources,\n      disclose the measure required to be reported, which is the measure that\nmanagement\n      believes is determined in accordance with the measurement principles most\nconsistent\n      with those used in measuring the corresponding amounts in the\nconsolidated financial\n      statements. For each measure of a segment   s profit or loss used by the\nCODM, please\n      disclose and discuss how the CODM uses the measure in assessing segment\n      performance and deciding how to allocate resources. Refer to ASC\n280-10-50-28A,\n      50-29(f) and 55-47(bb).\n3.    We note you disclose selling, general and administrative expenses by\nsegment. Please\n      tell us whether any other significant segment expenses are regularly\nprovided to the\n      CODM or easily computable from information that is regularly provided to\nthe\n      CODM. In particular, tell us your consideration of presenting cost of\nsales by\n      segment, which is easily computable from gross profit and net sales. In\naddition, for\n      each reportable segment, disclose an amount for other segment items,\nalong with a\n      description of the composition of other segment items. Refer to ASC\n280-10-50-26A,\n      50-26B and 55-15B.\n December 19, 2025\nPage 3\n4.     Please provide reconciliations of the totals of your reportable\nsegments' measures of\n       profit or loss to your consolidated income before income taxes, in\naccordance with\n       ASC 280-10-50-28C and 50-30(b)."
+}
