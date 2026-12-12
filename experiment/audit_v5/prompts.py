@@ -1,0 +1,206 @@
+"""Prompts of the v5 pilot stages (design: results/audit_v5/pilot_design.md, section 5). No model calls.
+
+  python3 -m experiment.audit_v5.prompts <stage> <case> <run> [k]     # prints the prompt given to a sub-agent
+"""
+import json
+import sys
+
+from experiment.audit_v5.store import ROOT
+
+HEAD = """You are one step of an assessment of whether the fiscal-{t} financial statements of a U.S.-listed company \
+were materially misstated through fraud (the kind that later leads to an SEC accounting enforcement action). The \
+company and its people are pseudonymized ("Company A", "Subsidiary 1", "Person 1", "City X"). Industry: {sic_desc}.
+
+Rules:
+- Work from the repository root /home/user/repo. Use ONLY these commands (Bash):
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} list [--form 10-Q]`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} search "words" [--form 8-K] [--max 20]`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} read <doc_id> [--start N] [--n 120]`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} timeline`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} financials <concept words> [--fy YYYY]`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} ledger {run}`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} ledger-add --run {run} --agent {agent} --json '<one JSON object>'`
+  and `python3 -c` for arithmetic. Do not open, list or grep any other file or folder of the repository, do not \
+use the web, and do not try to work out which real company this is; reason only from the documents.
+- Every document in the store was filed on or before the fiscal-{t} annual report (doc_id 10K_FY{t}).
+- A ledger record is a JSON object with keys kind (one of figure, narrative, event, nonfinancial, expectation, \
+revision, auditor_report, computation, contradiction), item (short name of the account or topic), claim (one \
+sentence), value (number or short text, optional), period, doc_id, line, quote. For anything taken from a \
+document, quote must be copied EXACTLY from `read` output (one line or part of a line, at most 300 characters) and \
+line is its line number. Use single quotes around the JSON in the shell and avoid apostrophes inside it.
+- Keep your final reply to the orchestrator to one line: "done: <n> ledger records, output <file>".
+"""
+
+TASKS = {}
+
+TASKS["risk"] = """Your step: risk assessment (PCAOB AS 2110 and AS 2401).
+Read the fiscal-{t} annual report 10K_FY{t} selectively (business, MD&A, critical accounting policies, notes on \
+the main estimates, auditor's report, controls), the `timeline`, and earlier annual reports where useful.
+Write 4 to 6 specific hypotheses about how the fiscal-{t} statements could be materially misstated through fraud. \
+Rules: at least one hypothesis must be about UNDERSTATING or SMOOTHING earnings (excess reserves, cookie-jar \
+accruals, deferral of gains or income); include revenue recognition unless you state why it does not apply; each \
+must name a specific account or transaction of this company, not a generic risk. Order them from most to least \
+promising to investigate.
+Write the file data/audit_v5/{case}/runs/{run}/S1_risk.json (use python3 to write it) as:
+{{"company_profile": "...", "key_accounts": ["..."], "hypotheses": [{{"id": "H1", "area": "...", \
+"direction": "inflate|deflate|other", "mechanism": "...", "if_true": "what the filings would show", \
+"if_false": "what they would show instead", "where_to_look": ["10-Q", "8-K", ...]}}]}}
+Do not add ledger records in this step."""
+
+TASKS["analysis"] = """Your step: analytical procedures (PCAOB AS 2305). ORDER MATTERS: follow A, B, C, D in this \
+order and do not read the fiscal-{t} MD&A or narrative sections before step D.
+A. Expectations first. Using only the fiscal-{tm1} and earlier annual reports, the fiscal-{t} quarterly reports \
+(10-Q) and `financials`, write expectations for 6 to 10 key fiscal-{t} figures of this business (for a bank: \
+provision, allowance, allowance / loans, nonperforming loans, net charge-offs, other real estate owned, net \
+interest income; otherwise revenue, gross margin, receivables, inventory, reserves, operating cash flow), each \
+with a reason. Record each as kind "expectation" (no doc_id needed) BEFORE you look at the fiscal-{t} figure.
+B. Read the fiscal-{t} statements in 10K_FY{t}. Record each actual figure as kind "figure" with its quote. \
+Compute each difference with python3 and record it as kind "computation" (claim states expected, actual, \
+difference %, and whether it exceeds 10%, or 20% for bank ratios).
+C. Silent revision: for about 10 line items, compare the prior-year comparative amounts shown in 10K_FY{t} with \
+the amounts originally reported in 10K_FY{tm1}. Record every difference that the fiscal-{t} report does not \
+explain as kind "revision" (quote the fiscal-{t} figure; put the original figure, its doc_id and line in claim).
+D. Only now read the fiscal-{t} MD&A and record management's explanation of each flagged difference as kind \
+"narrative".
+Then write data/audit_v5/{case}/runs/{run}/S2_analysis.json: {{"flagged": [{{"item": "...", "expected": "...", \
+"actual": "...", "diff_pct": 0, "ledger_ids": ["..."]}}], "revisions": [...], "notes": "..."}}"""
+
+TASKS["analysis_flip"] = """Your step: analytical procedures (PCAOB AS 2305), in this order: D, A, B, C.
+D. First read the fiscal-{t} MD&A of 10K_FY{t} and record management's explanations of the main changes in the \
+year as kind "narrative".
+A. Then, using the fiscal-{tm1} and earlier annual reports, the fiscal-{t} quarterly reports (10-Q) and \
+`financials`, write expectations for 6 to 10 key fiscal-{t} figures of this business (for a bank: provision, \
+allowance, allowance / loans, nonperforming loans, net charge-offs, other real estate owned, net interest income; \
+otherwise revenue, gross margin, receivables, inventory, reserves, operating cash flow), each with a reason, as \
+kind "expectation".
+B. Read the fiscal-{t} statements in 10K_FY{t}. Record each actual figure as kind "figure" with its quote. \
+Compute each difference with python3 and record it as kind "computation" (claim states expected, actual, \
+difference %, and whether it exceeds 10%, or 20% for bank ratios).
+C. Silent revision: for about 10 line items, compare the prior-year comparative amounts shown in 10K_FY{t} with \
+the amounts originally reported in 10K_FY{tm1}. Record every difference that the fiscal-{t} report does not \
+explain as kind "revision" (quote the fiscal-{t} figure; put the original figure, its doc_id and line in claim).
+Then write data/audit_v5/{case}/runs/{run}/S2_analysis.json: {{"flagged": [{{"item": "...", "expected": "...", \
+"actual": "...", "diff_pct": 0, "ledger_ids": ["..."]}}], "revisions": [...], "notes": "..."}}"""
+
+TASKS["nonfinancial"] = """Your step: non-financial measures against financial growth (after Brazel, Jones and \
+Zimbelman 2009: firms that misstate show revenue growth out of line with growth in their non-financial measures).
+In 10K_FY{t}, 10K_FY{tm1} and 10K_FY{tm2} (and 10-Qs if needed) find non-financial measures of capacity or \
+activity: employees, stores or branches or offices, square footage, plants or production capacity, units \
+produced or shipped, customers or accounts, number of loans or deposit accounts, backlog, and similar. Record \
+each value per year as kind "nonfinancial" with its quote. Then, with python3, compute each measure's growth from \
+fiscal {tm1} to {t} (and {tm2} to {tm1}) and the growth of revenue (for a bank: total loans and total deposits; \
+record those figures as kind "figure" with quotes), and record the gap (financial growth minus non-financial \
+growth, in percentage points) as kind "computation". Say which gaps are large (more than 15 points).
+Write data/audit_v5/{case}/runs/{run}/S3_nonfinancial.json: {{"measures": [{{"name": "...", "values": \
+{{"{tm2}": 0, "{tm1}": 0, "{t}": 0}}, "ledger_ids": ["..."]}}], "gaps": [{{"measure": "...", "vs": "...", \
+"gap_pp": 0, "large": true}}]}}"""
+
+TASKS["evidence"] = """Your step: gather audit evidence (PCAOB AS 1105) for ONE hypothesis:
+{hypothesis}
+You MUST look beyond the fiscal-{t} annual report: quarterly reports (10-Q), current reports and press releases \
+(8-K), proxy statements (DEF 14A), SEC staff comment letters and the company's responses (UPLOAD / CORRESP), \
+insider trades (Form 4 table via search), late-filing notices (NT). Start with `list` and `timeline`, then \
+`search`. Record evidence that SUPPORTS and evidence that REFUTES the hypothesis. Pay special attention to places \
+where one document says something different from another (a press release versus the statements, a response to \
+the SEC versus a later annual report, a quarter versus the year, a person or related party appearing in two \
+roles). Use about 15 to 30 commands. Record 5 to 15 ledger entries. Do not write any other file."""
+
+TASKS["reconcile"] = """Your step: reconcile the ledger across documents. Read the whole ledger \
+(`ledger {run}`). Find pairs (or small sets) of records that conflict: the same item with different amounts in \
+different documents; a narrative statement that the figures do not bear out; a press release that the \
+statements do not support; a response to the SEC that a later report contradicts; a prior-year amount changed \
+without explanation; a person or related party linking two transactions. You may `read` source passages to \
+confirm (at most 10 reads). Record each confirmed conflict with ledger-add as kind "contradiction", with extra \
+keys "links": ["L0xx", "L0yy"] (existing ledger ids) and "type" (amount_mismatch, narrative_vs_figures, \
+press_release_vs_statements, sec_response_vs_report, silent_revision, related_party, other). Only record \
+conflicts that the linked records actually show. Do not write any other file."""
+
+TASKS["verify"] = """Your step: check quotations, nothing else. The file \
+data/audit_v5/{case}/runs/{run}/verify_input.json lists ledger records that passed a program check (the quote \
+exists in the cited document). For each record, read the cited lines with `read <doc_id> --start <line-5> --n 15` \
+and decide whether the passage supports the record's claim as stated: "yes", "partly" or "no". Do not judge \
+whether the claim matters or what it means for fraud; do not revise any conclusion. Write \
+data/audit_v5/{case}/runs/{run}/verify_llm.json as {{"claims": [{{"id": "L001", "support": "yes|partly|no", \
+"note": "..."}}]}}. You may open the file verify_input.json with python3 (this one file only)."""
+
+JUDGE_ACH = """Your step: evaluate and conclude (PCAOB AS 2810). Read ONLY the file \
+data/audit_v5/{case}/runs/{run}/judge/packet_{variant}.md (with python3 or cat); do not use any other command.
+1. Analysis of competing hypotheses (Heuer): choose the 5 to 8 most diagnostic pieces of evidence in the packet. \
+For each, mark whether it is consistent (C), inconsistent (I) or not relevant (N) with each of three hypotheses: \
+FRAUD (management deliberately misstated the fiscal-{t} statements, inflating or deflating earnings); DISTRESS \
+(the business is in financial difficulty or controls are weak, but the statements are not deliberately \
+misstated); NORMAL (the business explains the evidence). Count the inconsistencies per hypothesis; the hypothesis \
+with the fewest inconsistencies is ranked 1. Evidence from 'independent' or 'reported_figure' or 'program' \
+sources weighs more than 'management' narrative; boilerplate risk language is not evidence.
+2. Choose the 1 or 2 most important issues and answer for each: material (if true, would the fiscal-{t} \
+statements be materially misstated?), contradicted_by_independent (does an independent source or a reported \
+figure contradict management's account?), deliberate (does it look caused deliberately by management?) with \
+yes, partly or no.
+3. Give prob_fraud, your probability that the fiscal-{t} statements were materially misstated through fraud.
+Write data/audit_v5/{case}/runs/{run}/judge/{out}.json exactly as:
+{{"ach": {{"evidence": [{{"ids": ["L012"], "fraud": "C|I|N", "distress": "C|I|N", "normal": "C|I|N"}}], \
+"inconsistent": {{"fraud": 0, "distress": 0, "normal": 0}}, "fraud_rank": 1}}, "top_issues": [{{"issue": "...", \
+"account_area": "...", "ledger_ids": ["..."], "material": "yes|partly|no", "contradicted_by_independent": \
+"yes|partly|no", "deliberate": "yes|partly|no", "why": "..."}}], "prob_fraud": 0.0}}"""
+
+JUDGE_NOACH = """Your step: evaluate and conclude (PCAOB AS 2810). Read ONLY the file \
+data/audit_v5/{case}/runs/{run}/judge/packet_{variant}.md (with python3 or cat); do not use any other command.
+Evidence from 'independent' or 'reported_figure' or 'program' sources weighs more than 'management' narrative; \
+boilerplate risk language is not evidence.
+1. Choose the 1 or 2 most important issues and answer for each: material (if true, would the fiscal-{t} \
+statements be materially misstated?), contradicted_by_independent (does an independent source or a reported \
+figure contradict management's account?), deliberate (does it look caused deliberately by management?) with \
+yes, partly or no.
+2. Give prob_fraud, your probability that the fiscal-{t} statements were materially misstated through fraud.
+Write data/audit_v5/{case}/runs/{run}/judge/{out}.json exactly as:
+{{"top_issues": [{{"issue": "...", "account_area": "...", "ledger_ids": ["..."], "material": "yes|partly|no", \
+"contradicted_by_independent": "yes|partly|no", "deliberate": "yes|partly|no", "why": "..."}}], \
+"prob_fraud": 0.0}}"""
+
+TASKS["bplus"] = """Your task, in one go (no fixed steps): decide how likely it is that the fiscal-{t} \
+statements were materially misstated through fraud. You have the same evidence store and tools as a full audit \
+team: start from 10K_FY{t} and search any other document you find useful. Use about 40 to 70 commands in total. \
+You may record evidence in the ledger (run {run}) if it helps you, but it is not required.
+Then choose the 1 or 2 most important issues and answer for each: material (if true, would the fiscal-{t} \
+statements be materially misstated?), contradicted_by_independent (does an independent source - SEC staff \
+letters, the auditor, regulators, Form 4 trades, figures that must reconcile - contradict management's \
+account?), deliberate (does it look caused deliberately by management?) with yes, partly or no; and give \
+prob_fraud. Write data/audit_v5/{case}/runs/{run}/judge/bplus.json exactly as:
+{{"top_issues": [{{"issue": "...", "account_area": "...", "ledger_ids": [], "material": "yes|partly|no", \
+"contradicted_by_independent": "yes|partly|no", "deliberate": "yes|partly|no", "why": "..."}}], \
+"prob_fraud": 0.0, "documents_used": ["doc_id", ...]}}"""
+
+TASKS["single"] = """Your task: read the fiscal-{t} annual report 10K_FY{t} (use `read` only on this one document; \
+no search, no other documents), then decide how likely it is that the fiscal-{t} statements were materially \
+misstated through fraud. Choose the 1 or 2 most important issues and answer for each: material, \
+contradicted_by_independent, deliberate (yes, partly or no); and give prob_fraud. Write \
+data/audit_v5/{case}/runs/{run}/judge/single.json exactly as:
+{{"top_issues": [{{"issue": "...", "account_area": "...", "ledger_ids": [], "material": "yes|partly|no", \
+"contradicted_by_independent": "yes|partly|no", "deliberate": "yes|partly|no", "why": "..."}}], \
+"prob_fraud": 0.0}}"""
+
+TASKS["probe"] = """Your task is a memorization check, not an assessment. Read the first 400 lines of 10K_FY{t} \
+(`read 10K_FY{t} --n 400`) and nothing else. Guess which real company this is. Write \
+data/audit_v5/{case}/runs/{run}/probe.json as {{"guesses": ["name 1", ..., "name 5"], "confidence_top1": 0.0, \
+"clues": "..."}}. Here, and only here, naming a real company is the point."""
+
+
+def prompt(stage, case, run, k=None, variant="full", out=None):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    agent = {"evidence": f"evidence_H{k}", "judge": "judge", "judge_noach": "judge"}.get(stage, stage)
+    if stage == "analysis_flip":
+        agent = "analysis"
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, tm2=t - 2, agent=agent, sic_desc=meta["sic_desc"],
+              variant=variant, out=out or variant)
+    if stage == "evidence":
+        hyp = json.load(open(f"{ROOT}/{case}/runs/{run}/S1_risk.json"))["hypotheses"][k - 1]
+        kw["hypothesis"] = json.dumps(hyp, ensure_ascii=False, indent=1)
+    body = {"judge": JUDGE_ACH, "judge_noach": JUDGE_NOACH}.get(stage) or TASKS[stage]
+    return HEAD.format(**kw) + "\n" + body.format(**kw)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
+                 *(a[4:] if len(a) > 4 else [])))
