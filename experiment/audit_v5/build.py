@@ -82,7 +82,7 @@ def name_variants(name):
     if not core:
         return None
     words = [re.escape(w) for w in re.split(r"[\s\-]+", core) if w]
-    return r"(?i)\b" + r"[\s\-]+".join(words) + SUFFIXES + r"\b"
+    return r"(?i)\b" + r"[\s\-]*".join(words) + SUFFIXES + r"\b"
 
 
 def person_variants(owner):
@@ -110,8 +110,9 @@ def build_mapping(case, cik, info_json, annual_rows):
     first = re.split(r"\s+", sub["name"].strip())[0]
     if len(first) >= 5 and first.upper() not in {"FIRST", "UNITED", "AMERICAN", "NATIONAL", "GENERAL", "INTERNATIONAL"}:
         m.append((rf"(?i)\b{re.escape(first)}\b", "CompanyA"))
-    for tk in sub.get("tickers", []):
-        m.append((rf"\b{re.escape(tk)}\b", "TICKA"))
+    texts = [open(f"{ROOT}/{case}/annual/FY{r['fy']}.txt", errors="replace").read()[:60000] for r in annual_rows]
+    for tk in set(sub.get("tickers", [])) | tickers_in(texts):
+        m.append((rf"(?i)\b{re.escape(tk)}(?:\.?[A-Z]{{1,2}})?\b", "TICKA"))
     k = 0
     generic = {"the", "of", "and", "a", "an", "company", "corporation", "capital", "bank", "national", "trust",
                "services", "financial", "insurance", "group", "holdings", "subsidiaries", "subsidiary", "new",
@@ -169,16 +170,48 @@ def build_mapping(case, cik, info_json, annual_rows):
               "WI": "Wisconsin", "MN": "Minnesota", "IN": "Indiana", "MD": "Maryland", "OR": "Oregon",
               "CT": "Connecticut", "UT": "Utah", "NV": "Nevada", "KY": "Kentucky", "LA": "Louisiana",
               "AL": "Alabama", "OK": "Oklahoma", "IA": "Iowa", "KS": "Kansas", "AR": "Arkansas", "MS": "Mississippi"}
+    for a2 in (sub.get("addresses") or {}).values():
+        z = (a2 or {}).get("zipCode") or ""
+        if re.fullmatch(r"\d{5}(-\d{4})?", z):
+            m.append((rf"\b{z[:5]}(?:-\d{{4}})?\b", "00000"))
+        if (a2 or {}).get("street1"):
+            m.append((rf"(?i)\b{re.escape(a2['street1'])}\b", "1 Main Street"))
     st = states.get(addr.get("stateOrCountry", ""))
     if st:                                               # home state of a regional business (banks) identifies it
         m.append((rf"\b{re.escape(st)}\b", "State S"))
     m.append((rf"\b0*{cik}\b", "0000000000"))
+    extra = f"{ROOT}/{case}/private/extra.json"            # hand-listed brands and places that name the firm
+    if os.path.exists(extra):
+        for e in json.load(open(extra)):
+            m.append((e["pattern"], e["replacement"]))
     m.sort(key=lambda x: -len(x[0]))
     return m
 
 
+SCRUB = [   # identifiers on cover pages and in letters (after the name mapping)
+    (r"(?i)\b(?:https?://)?www\.[\w\-]+(?:\.[\w\-]+)+\S*", "www.companya.example"),
+    (r"(?i)\b[\w.\-]+@[\w\-]+(?:\.[\w\-]+)+", "contact@companya.example"),
+    (r"\(?\b\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}\b", "(000) 000-0000"),
+    (r"\b([A-Z]{2}|State S)(,?\s+)\d{5}(?:-\d{4})?\b", r"\1\g<2>00000"),
+    (r"\b\d{2}-\d{7}\b", "00-0000000"),
+    (r"\b0{0,2}[01]-\d{5}\b", "000-00000"),
+]
+
+
+def tickers_in(texts):
+    out = set()
+    for t in texts:
+        for mm in re.finditer(r"(?i)(?:trading\s+)?(?:symbol|ticker)[^.\n]{0,40}?[\"\u201c\u2018']?\b([A-Z]{3,5})\b", t):
+            w = mm.group(1)
+            if w.isupper() and w not in {"THE", "AND", "OTC", "BB", "NYSE", "NASD", "AMEX", "UNDER", "FOR"}:
+                out.add(w)
+    return out
+
+
 def apply(m, text):
     for pat, rep in m:
+        text = re.sub(pat, rep, text)
+    for pat, rep in SCRUB:
         text = re.sub(pat, rep, text)
     return text
 

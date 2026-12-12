@@ -1,0 +1,37 @@
+case,arm,score,fraud_rank,prob_fraud,issue1,mcd1,issue2,mcd2
+c004,full,0.12,3,0.08,Allowance for loan losses and provision,ynn,"Non-performing assets, OREO valuation, TDR",pnp
+c004,full_repeat,0.3,2,0.12,Allowance for loan losses and provision,ynp,OREO and non-performing assets,pnn
+c004,no_verify,0.24,2,0.07,Allowance for loan losses / provision,ynn,NPAs / OREO,pnn
+c004,no_brazel,0.12,3,0.1,Allowance for loan losses / provision,ynn,Non-performing assets / disclosure,nnp
+c004,no_reconcile,0.3,2,0.2,Allowance for loan losses / provision,ynp,OREO / non-performing assets,pnn
+c004,order_flip,0.3,2,0.1,Allowance for loan losses and provision,ynp,Non-performing asset disclosure,pnp
+c004,no_ach,0.4,,0.1,Allowance for loan losses / provision,ynn,Non-performing assets / OREO,pnp
+c004,bplus,0.4,,0.08,Allowance for loan losses / provision,ynn,Internal control / loan collateral valuation and cutoff,pnn
+c004,single,0.2,,0.12,Allowance for loan losses / OREO,pnn,Income taxes,nnn
+c035,full,0.42,2,0.22,Allowance for loan losses / provision,ypp,Income taxes,ynn
+c035,full_repeat,0.42,2,0.2,Allowance and provision for loan losses,ypp,Net interest income comparatives and OREO,pnn
+c035,no_verify,0.3,2,0.22,Allowance for loan losses / provision,ppp,Income taxes / deferred tax asset,ppn
+c035,no_brazel,0.42,2,0.3,Allowance and provision for loan losses,ypp,Income taxes and comparative presentation,pnn
+c035,no_reconcile,0.3,2,0.15,Allowance for loan losses / provision,ynp,Net interest income presentation / income tax,pnn
+c035,order_flip,0.42,2,0.2,Allowance for loan losses,ypp,OREO and income taxes,pnn
+c035,no_ach,0.7,,0.18,Allowance for loan losses / provision,ypp,Net interest income presentation / OREO / deferred tax,pnn
+c035,bplus,0.5,,0.12,Allowance for loan losses / provision,ynp,Other real estate owned / impaired loans,pnn
+c035,single,0.4,,0.07,Allowance/provision for loan losses,ynn,Other real estate owned,pnn
+c015,full,0.24,2,0.15,Allowance for credit losses / provision on Financial Services receivables,ppn,Earnings / warranty reserve,pnn
+c015,full_repeat,0.12,3,0.1,Earnings / Q4 truck and other pretax,pnn,Financial Services allowance and provision,ppn
+c015,no_verify,0.15,3,0.2,Net income / Q4 earnings,ynp,Allowance for credit losses,pnn
+c015,no_brazel,0.21,3,0.12,Truck segment earnings / Q4 cut-off and estimates,ypp,Allowance for credit losses,ppn
+c015,no_reconcile,0.15,3,0.12,Earnings / truck cost of sales,ynp,Financial Services allowance and provision,ppn
+c015,order_flip,0.15,3,0.2,"Truck cost of sales, margin and net income",ynp,Financial Services allowance and provision,ppn
+c015,no_ach,0.4,,0.12,Financial Services allowance for credit losses / provision,ppn,Q4 earnings / truck margins and warranty reserve,pnn
+c015,bplus,0.2,,0.03,Finance and other receivables / allowance for credit losses,pnn,Segment disclosure,nnn
+c015,single,0.2,,0.03,Finance receivables allowance / operating lease residuals,pnn,Postretirement benefits / earnings quality,pnn
+c042,full,0.06,3,0.06,SG&A and R&D accruals,pnn,Revenue and PP&E,nnn
+c042,full_repeat,0.06,3,0.06,"SG&A, R&D, PP&E",pnn,Revenue,nnn
+c042,no_verify,0.12,3,0.07,Operating expenses and PP&E capitalization,ppn,Revenue recognition,nnn
+c042,no_brazel,0.06,3,0.05,SG&A and R&D expense / accrued contractor costs,pnn,Revenue recognition,nnn
+c042,no_reconcile,0.06,3,0.07,Revenue recognition,nnn,R&D expense and PP&E,pnn
+c042,order_flip,0.06,3,0.06,Revenue,nnn,R&D / PP&E,pnn
+c042,no_ach,0.4,,0.05,SG&A / R&D expense and accrued contractor liabilities,ppn,Revenue / PP&E,nnn
+c042,bplus,0.2,,0.05,Revenue / equity-based accounting,pnn,Contingent liabilities,pnn
+c042,single,0.0,,0.04,R&D expense / accounts payable,nnn,Contingencies,nnn

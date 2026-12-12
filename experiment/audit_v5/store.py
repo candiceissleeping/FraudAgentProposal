@@ -134,11 +134,14 @@ def cmd_ledger_add(case, a):
         sys.exit("rejected: a claim from a document needs doc_id and an exact quote (copied from 'read' output)")
     path = ledger_path(case, a.run)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    n = sum(1 for _ in open(path)) if os.path.exists(path) else 0
-    rec = {"id": f"L{n + 1:03d}", "agent": a.agent or os.environ.get("V5_AGENT", ""), **rec,
-           "source_class": reliability(case, rec)}
-    with open(path, "a") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    import fcntl
+    with open(path + ".lock", "w") as lk:                # several agents write to one ledger at once
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        n = sum(1 for _ in open(path)) if os.path.exists(path) else 0
+        rec = {"id": f"L{n + 1:03d}", "agent": a.agent or os.environ.get("V5_AGENT", ""), **rec,
+               "source_class": reliability(case, rec)}
+        with open(path, "a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"added {rec['id']} ({rec['source_class']})")
     log(case, {"cmd": "ledger-add", "run": a.run, "id": rec["id"], "kind": rec["kind"]})
 
