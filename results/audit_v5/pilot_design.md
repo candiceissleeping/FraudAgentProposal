@@ -235,6 +235,23 @@
 3. **預期與風險**：「經營困難不是解釋」可能讓評審改偏向困難的對照公司（例如 c035、n059 這類有真問題的對照），這正是要測的。舊 8 對的 packet 沒有 D 組。
 4. **花費**：6 家證據庫、24 個手法 agent、22 個抄錄 agent、95 次新評審、9 次舊評審，約與第九輪相當。
 
+## 19. 第十一輪（探索性）：重新設計調查員，兩種做法（2026-12-13，在任何第十一輪輸出之前寫定）
+使用者同意（2026-12-13，決策卡「兩種都跑 11 對」）。設計稿：`results/audit_v5/investigator_redesign.md`。**兩種設計都是看過第九、十輪錯誤之後才寫的，所以本輪是探索性結果，不是驗證**；要驗證需另找沒碰過的 AAER 案例。
+
+- **做法 A，COSO 清單**（run `v12c`，`prompts.py chk R|A|L|P|U`）：五位調查員，各負責 COSO 2010 Table 9/10 的一組手法：R 營收（R1–R3）、A 資產（A1–A6）、L 負債與年度移動（L1、L2、O1、O2）、P 關係人與揭露（P1、D1、X1）、U 單位層級。每位約 30–50 個指令，金額照科目規模估上下限，另有「清單外」欄位。輸出 `chk_<組>.json` 與共用的 `ledger.jsonl`。
+- **做法 B，開放式**（run `v12o`，`prompts.py open`）：每家一位調查員，先讀完當年 10-K 的 MD&A 與財報附註（`coverage` 指令量測，至少 80%；兩段合計超過 6,000 行時至少 60%），再讀前一年 10-K 的 MD&A 與會計政策附註，接著提出 3–5 個假設、正反找證據、估金額、排序。COSO 比例只當作最後的提醒。約 80–150 個指令。輸出 `open_hypotheses.json` 與 `ledger.jsonl`。
+- 新增 `store.py outline`（列出標題與行號）與 `coverage`（該 agent 讀過的行數比例），兩種做法都可用。
+- **對象**：第十輪測試組 11 對（22 家）：c004–c035、c042–c009、c023–n023、c029–n029、c058–n058、c056–n056、c059–n059、c016–n016、c001–c045、c010–c024、c040–c046。
+- **評審**：與完整筆記探索相同（`prompts.py pair3`，Sonnet，只讀兩家的 ledger），每對 5 次：舞弊為 X 3 次、為 Y 2 次。做法 A 輸出 `p13_1..5`，做法 B 輸出 `p14_1..5`。F-score 合併同第十輪（`judge10.py`，`J10_PREFIX`），`fscore.json` 從 v6s／v10 複製，不重抄。
+- **比較基準**（皆為已有結果）：舊評審 6/11；第十輪評審 5/11、+F 6/11；完整筆記 Sonnet（v6s/v10 筆記）5/11、+F 7/11；F-score 單獨 7/11。
+
+### 判讀規則（事先寫定）
+1. **「表現好」**（才跑開發組 8 對）：某一做法在 11 對中，評審 + F-score 至少 8/11 選對（多於 F-score 單獨的 7），或評審單獨至少 8/11。另報告排除 c001 後的 10 對。
+2. **次要**：調查員的筆記有沒有包含 SEC 指控的問題（科目與方向）。有 `target.json` 的 8 家由我依 target 檢查（yes／partly／no，附紀錄編號）；c040 依 SEC 公告（Polymer Additives 事業部假分錄）檢查；c001、c010 沒有 target，不評。此評分只用於評估，不給任何 agent。
+3. **過程指標**：做法 B 的實際讀取比例（coverage）、每家指令數、ledger 筆數。
+4. **花費**：110 個清單 agent、22 個開放式 agent、110 次評審，約為第十輪的 1.5 倍。
+5. 若某個 agent 被自動模式擋下或失敗，最多重跑一次；仍失敗就記入修訂紀錄，照現有輸出計算。
+
 ## 9. 修訂紀錄
 - 2026-12-12：初稿
 - 2026-12-12（跑的過程中，結果出來前）：化名修正。第一次探針從 ticker、網址、郵遞區號、電話認出兩家銀行，加入 SCRUB 規則、從 10-K 抓 ticker、郵遞區號/街道/州名與縮寫對照，並刪掉有洩漏的第一輪輸出重跑。c015、c042 另加手動品牌/產品/城市對照（`private/extra.json`），名稱比對改成允許無空白（UniPixel）。ledger-add 加檔案鎖（平行寫入）。B+ 與 single 改寫到另一個 run（`v5p_bplus`），避免寫進 v5 的帳本
@@ -251,3 +268,4 @@
 - 2026-12-13（第十輪執行中，在任何第十輪評審輸出之前；F-score 值已看過）：舊 16 家的 F-score 出現兩個不合理值（c004 pv 415：前一年營收沒抄到，現金營收變動率分母趨近 0；n059 pv −40：資產極小，ROA 變動 39）。修正 `fscore.py`：(1) 任一年營收缺值時現金營收變動視為未定義（0，列為缺值）；(2) 各連續變數限制在固定範圍（rsst_acc、ch_roa ±1；ch_rec、ch_inv ±0.5；soft_assets 0–1；ch_cs −1 至 2），類似 Dechow 等對極端值的縮尾處理。v6s、v9、v10 全部重算，第十輪一律使用修正後的值；第九輪報告中的 F-score 數字是修正前的（受影響的有 c055、c021 等）。
 - 2026-12-13（第十輪執行中，c001 評審之前）：c001 的 FY2003 10-K 晚到 2004-06-15 才申報，裡面已經包含重編（營收由 282.7M 改為 225.0M）。也就是說，「揭露前」的證據庫其實已含揭露，c001 不是有效的揭露前測試。第 17 節的篩選規則沒有檢查這點（只檢查 T 年是否在處分範圍）。處理：仍依原登錄計算 11 對的主要規則，另外報告排除 c001 後的 10 對結果；不換新公司。
 - (round 10, d) c046 group B (S3/S5) has no output. Two subagent runs were stopped by auto mode's permission checker (once on a batch script, once on a python3 -c arithmetic call), and a third launch was blocked. The packet is built from groups A, C and D only. The partial B run found one weak candidate only, the $1.0M tax reserve release, which group D already flags as D1. Logged before any judge output for c046.
+- 2026-12-13：新增第 19 節（第十一輪，兩種調查員設計，探索性），在任何第十一輪輸出之前提交

@@ -6,6 +6,8 @@ Every agent works only through these commands, run from the repository root:
   python3 -m experiment.audit_v5.store <case> search "allowance impaired" [--form 8-K] [--max 20]
   python3 -m experiment.audit_v5.store <case> read <doc_id> [--start 1] [--n 120]
   python3 -m experiment.audit_v5.store <case> timeline
+  python3 -m experiment.audit_v5.store <case> outline <doc_id>            (headings with line numbers)
+  python3 -m experiment.audit_v5.store <case> coverage <doc_id> [--ranges 100-900,1200-3000]  (share read by this agent)
   python3 -m experiment.audit_v5.store <case> financials <concept words> [--fy 2010]
   python3 -m experiment.audit_v5.store <case> ledger-add --run <run> --agent <name> --json '{...}'
   python3 -m experiment.audit_v5.store <case> ledger <run> [--kind X]
@@ -83,6 +85,57 @@ def cmd_read(case, a):
         print(f"{i + 1}\t{lines[i]}")
     print(f"-- {a.doc_id} ({d['form']}, filed {d['filed']}): lines {s}-{min(len(lines), s - 1 + a.n)} of {len(lines)}")
     log(case, {"cmd": "read", "doc": a.doc_id, "start": s, "n": a.n})
+
+
+def cmd_outline(case, a):
+    d, lines = doc_text(case, a.doc_id)
+    pat = re.compile(r"^\s*(item\s+\d+[a-z]?\b|notes?\s+to\s+(the\s+)?(consolidated\s+)?financial|note\s+\d+\b|\(?\d{1,2}\)?[\.\)]?\s+[A-Z][A-Za-z ,&\-]{3,60}$|management.s discussion)", re.I)
+    n = 0
+    for i, l in enumerate(lines, 1):
+        if len(l.strip()) < 120 and pat.match(l):
+            print(f"{i}\t{l.strip()}")
+            n += 1
+            if n >= 400:
+                break
+    print(f"-- {a.doc_id}: {len(lines)} lines")
+    log(case, {"cmd": "outline", "doc": a.doc_id})
+
+
+def read_lines(case, agent, doc_id):
+    seen = set()
+    path = f"{ROOT}/{case}/log/queries.jsonl"
+    if os.path.exists(path):
+        for l in open(path):
+            r = json.loads(l)
+            if r.get("cmd") == "read" and r.get("agent") == agent and r.get("doc") == doc_id:
+                seen.update(range(r["start"], r["start"] + r["n"]))
+    return seen
+
+
+def cmd_coverage(case, a):
+    d, lines = doc_text(case, a.doc_id)
+    agent = os.environ.get("V5_AGENT", "")
+    seen = read_lines(case, agent, a.doc_id)
+    ranges = []
+    for part in (a.ranges or f"1-{len(lines)}").split(","):
+        lo, hi = (int(x) for x in part.split("-"))
+        ranges.append((max(1, lo), min(len(lines), hi)))
+    tot = sum(hi - lo + 1 for lo, hi in ranges)
+    got = sum(1 for lo, hi in ranges for i in range(lo, hi + 1) if i in seen)
+    print(f"{agent} has read {got} of {tot} lines ({100 * got / max(tot, 1):.0f}%) of {a.doc_id} in ranges {a.ranges or 'whole document'}")
+    gaps, cur = [], None
+    for lo, hi in ranges:
+        for i in range(lo, hi + 1):
+            if i not in seen:
+                cur = [i, i] if cur is None or cur[1] != i - 1 else [cur[0], i]
+                if cur[0] == i:
+                    gaps.append(cur)
+                else:
+                    gaps[-1] = cur
+    big = [g for g in gaps if g[1] - g[0] >= 20][:30]
+    if big:
+        print("unread stretches of 20+ lines: " + ", ".join(f"{g[0]}-{g[1]}" for g in big))
+    log(case, {"cmd": "coverage", "doc": a.doc_id, "ranges": a.ranges, "pct": round(100 * got / max(tot, 1), 1)})
 
 
 def cmd_timeline(case, a):
@@ -167,13 +220,15 @@ def main():
     s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--form"); s.add_argument("--max", type=int, default=20)
     s = sub.add_parser("read"); s.add_argument("doc_id"); s.add_argument("--start", type=int, default=1); s.add_argument("--n", type=int, default=120)
     sub.add_parser("timeline")
+    s = sub.add_parser("outline"); s.add_argument("doc_id")
+    s = sub.add_parser("coverage"); s.add_argument("doc_id"); s.add_argument("--ranges")
     s = sub.add_parser("financials"); s.add_argument("concept", nargs="+"); s.add_argument("--fy", type=int); s.add_argument("--max", type=int, default=60)
     s = sub.add_parser("ledger-add"); s.add_argument("--run", required=True); s.add_argument("--agent"); s.add_argument("--json", required=True)
     s = sub.add_parser("ledger"); s.add_argument("run"); s.add_argument("--kind")
     a = ap.parse_args()
     if not os.path.exists(store(a.case)):
         sys.exit(f"no store for {a.case}")
-    {"list": cmd_list, "search": cmd_search, "read": cmd_read, "timeline": cmd_timeline, "financials": cmd_financials,
+    {"list": cmd_list, "search": cmd_search, "read": cmd_read, "timeline": cmd_timeline, "outline": cmd_outline, "coverage": cmd_coverage, "financials": cmd_financials,
      "ledger-add": cmd_ledger_add, "ledger": cmd_ledger}[a.cmd](a.case, a)
 
 

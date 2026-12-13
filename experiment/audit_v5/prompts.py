@@ -597,10 +597,170 @@ def issuehit_scheme_prompt(case, run, which="dev"):
     return ISSUEHIT_S.format(case=case, run=run, targets="\n".join(ts))
 
 
+# Round 11 (pilot_design.md section 19): investigator redesign, two arms (results/audit_v5/investigator_redesign.md).
+EXTRA_CMDS = """- Two more commands are allowed:
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} outline <doc_id>` (headings with line numbers)
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} coverage <doc_id> [--ranges A-B,C-D]` (share of \
+lines you have read). `read` accepts --n up to 400.
+"""
+
+CHK_COMMON = """Your step: one part of a complete fraud-scheme checklist built from COSO (2010), Fraudulent Financial \
+Reporting 1998-2007, a study of 347 SEC accounting enforcement cases. Your part is listed below. Work through EVERY \
+item of your part; for each item, find the accounts and documents it points to, read them, and record what you \
+find.
+How to work:
+- Start with `outline 10K_FY{t}` and read the parts of the fiscal-{t} 10-K that your items concern (MD&A, the \
+accounting-policy note and the notes on the accounts named). Then search the rest of the store (10-Qs, 8-Ks, \
+earlier 10-Ks, SEC comment letters, proxies) for each item.
+- Record evidence as you go: every figure you use as a ledger record of kind "figure" with its exact quote, every \
+relevant statement as "narrative" or "event", every calculation as "computation" (claim = formula and result), \
+and every case where two documents or two periods do not agree as "contradiction". Add ONE record per \
+ledger-add call. The final reviewer sees only the ledger, so anything you do not record is lost.
+- Unit level: COSO cases are often confined to one business unit, subsidiary, product line or region, so \
+whole-company figures look normal. Wherever the filings break an account out by unit, compare each unit with the \
+company as a whole and with its own prior year.
+- Amounts: estimate the possible misstatement on the scale of the account involved (for example the full \
+impairment that conditions would call for, the whole receivable from a doubtful customer, the whole revenue from \
+a questionable contract), give a low and a high estimate with the formula, and do NOT shrink it by applying a \
+small ratio. Also give fiscal-{t} pre-tax income and total assets (10K_FY{t}).
+- Business stress (losses, defaults, falling demand) is pressure to misstate, not an innocent explanation.
+- Anything material you see that fits none of your items goes into out_of_list, with the same fields as a finding.
+Write data/audit_v5/{case}/runs/{run}/chk_{group}.json (use python3) exactly as:
+{{"items": [{{"item": "R1", "checked": "what you looked at (doc_ids)", "result": "nothing found|weak|strong", \
+"ledger_ids": ["..."]}}], "findings": [{{"id": "{group}1", "item": "R1", "account": "...", "unit": "whole \
+company or the unit", "direction": "inflate|deflate", "finding": "one or two sentences", "amount_low_usd": 0, \
+"amount_high_usd": 0, "amount_formula": "...", "pretax_income_usd": 0, "total_assets_usd": 0, "ledger_ids": \
+["..."], "doc_ids": ["..."], "benign": "...", "benign_ruled_out": "yes|partly|no"}}], "out_of_list": [...same \
+fields as findings...]}}
+Report at most 4 findings plus at most 2 out_of_list; empty lists are valid. Use about 30 to 50 commands.
+Your items:
+{tests}"""
+
+CHK_TESTS = {
+"R": """Revenue (COSO Table 9: improper revenue recognition in 61% of cases; fictitious revenue 48%, premature 35%; \
+techniques on p.35).
+R1 Fictitious revenue: sham sales, round-tripping (cash flowing back to customers), loans or financing recorded as \
+sales, sales to new, unnamed or related distributors. Check receivables and inventory against revenue, cash from \
+operations against net income, and who the new customers are.
+R2 Premature revenue: conditional sales and side letters, bill-and-hold, cut-off at quarter or year end, \
+percentage-of-completion estimates, consignment, unauthorized shipments, rights of return. Check the fourth-quarter \
+share of revenue (annual minus the three 10-Qs) and days sales outstanding, both against the prior year.
+R3 Revenue-recognition policy: multiple-element arrangements, vendor-specific objective evidence (VSOE), licence \
+plus service bundles, gross versus net, deferred revenue. Read the revenue-recognition policy in both the \
+fiscal-{t} and fiscal-{tm1} 10-K, note any change, and check deferred revenue against billings.
+For a bank, apply R1-R3 to interest and fee income on nonaccrual, restructured or renewed loans.""",
+"A": """Assets (COSO Table 9: assets overstated in 51% of cases; existing assets overvalued or expenses \
+capitalized 46%, fictitious or not-owned assets 11%. Table 10, cases by account: inventory 51, receivables 43, \
+property and equipment 24, cash or securities 19, loans or notes 13, investments 12, prepaid 11).
+A1 Inventory: days inventory, work in process share, gross margin, inventory reserves, by unit if possible.
+A2 Receivables, loans and notes: allowance against overdue and impaired balances, renewals that keep loans current, \
+collateral values and appraisal dates, customers in trouble.
+A3 Long-lived assets: property and equipment, leased equipment, intangible assets and goodwill. Look for impairment \
+that conditions call for but that was not taken or was small: customers, lessees or units in trouble, assets idle, \
+fair values or residual values assumed, how impairment charges changed from the prior year.
+A4 Investments and securities: fair value levels, unrealized losses, other-than-temporary impairment, residual \
+values.
+A5 Costs capitalized or deferred: capitalized software, development, start-up or other costs, prepaid and other \
+assets, intercompany or affiliate charges carried as assets; growth against revenue.
+A6 Fictitious or not-owned assets: entities that should or should not be consolidated (VIEs, joint ventures), \
+assets held only under options, assets whose ownership is unclear.""",
+"L": """Liabilities, expenses and shifting between years (COSO Table 9: expenses or liabilities understated in 31% \
+of cases; other techniques such as acquisition reserves, joint ventures and netting 20%).
+L1 Reserves and accruals too low: warranties, returns, litigation, taxes, restructuring, claims or loss reserves. \
+Compare each reserve with the activity that drives it, in both years, and look for releases or reversals.
+L2 Hidden liabilities: borrowings dressed as sales or gains (repurchase agreements, sale-leasebacks), guarantees, \
+commitments, off-balance-sheet arrangements.
+O1 Other: acquisition reserves used later to lift results, joint-venture accounting, netting of gains against \
+losses, gross versus net presentation.
+O2 Earnings moved between years in either direction: reserves built beyond activity (cookie jar), reserve \
+releases, finite or retroactive reinsurance, sales or assignments of receivables, risk-transfer contracts. Compare \
+prior-year figures shown as comparatives in the fiscal-{t} 10-K with the same figures first published in the \
+fiscal-{tm1} 10-K, and record unexplained changes as kind "revision".""",
+"P": """Related parties and disclosure (COSO Table 9: related-party transactions in 18% of cases; disclosure-only \
+cases 1%, but misleading statements accompany many cases).
+P1 Related parties hiding a transaction: list counterparties of unusual or large transactions in notes and 8-Ks, \
+and compare them with other positions of directors and officers given in DEF 14A proxy statements.
+D1 Statements that do not match the figures: claims in press releases and 8-K exhibits (agreements, orders, \
+customers, capacity, milestones, amounts) against later 10-Q and 10-K figures; figures given in SEC comment letters \
+(UPLOAD) and company responses (CORRESP) against the same items in later filings; officer share sales or offerings \
+within 90 days after a claim (use `timeline`).
+X1 Misappropriation of assets (COSO 14%): note any sign of it (unusual payments, officer loans, internal-control \
+weaknesses), but it is not a main test.""",
+"U": """Unit level (the COSO categories above, applied to each business unit). List every segment, business unit, \
+subsidiary, product line and region that the filings report separately (segment note, MD&A, 10-Q segment tables, \
+press releases).
+U1 For each unit, compute revenue growth, margin (gross or operating), and where given receivables, inventory and \
+assets, for fiscal {t} and fiscal {tm1}; compare each unit with the company as a whole. Flag a unit whose margin, \
+growth or balances move unlike the rest of the company or unlike its own history.
+U2 Read what the filings say about the units that stand out: new managers, acquisitions, restructurings, changes \
+in how results are allocated between units, intercompany transactions, and unusual gains.
+U3 Look for a unit whose results changed the company's overall trend (for example one unit's profit offsetting \
+declines elsewhere), and for units the company stopped reporting or merged into others.""",
+}
+
+
+def chk_prompt(group, case, run):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, agent=f"chk_{group}", sic_desc=meta["sic_desc"], group=group)
+    return (HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n"
+            + CHK_COMMON.format(tests=CHK_TESTS[group].format(**kw), **kw))
+
+
+OPEN = """Your step: you are the only investigator for this company. Work like a detective, not like someone \
+ticking a checklist: read the case file first, form hypotheses about where the statements are most likely \
+misstated, and then test them.
+1. Read first. Use `outline 10K_FY{t}` to find the MD&A (Item 7) and the financial statements with their notes \
+(Item 8, or the F-pages near the end). Read them in full, in order, with `read --n 400`. Check yourself with \
+`coverage 10K_FY{t} --ranges <MD&A range>,<financial statements range>`: you must reach at least 80% of those \
+ranges (60% if together they exceed 6,000 lines) before step 3. Then read the MD&A and the accounting-policy note \
+of the fiscal-{tm1} 10-K (10K_FY{tm1}), if it is in the store.
+2. Understand the company. Record (kind "narrative") its business model, how it recognizes revenue, which accounts \
+rest most on management judgment (estimates, impairments, reserves, consolidation), and its pressures in fiscal \
+{t} (losses, covenants, targets, financing). Business stress is pressure to misstate, not an innocent explanation.
+3. Hypotheses. Write 3 to 5 hypotheses of the form: account, direction (income or assets overstated, or a loss \
+hidden or moved to another year), likely technique, and the unit (whole company, or a segment, subsidiary or \
+region). Base them on what you read, not on a generic list.
+4. Test each hypothesis, both ways: search the store (10-Qs, 8-Ks, earlier 10-Ks, SEC comment letters and \
+responses, proxies) for evidence for it and against it, including what you would expect to see if the figure \
+were right. Compare periods and documents.
+5. Amounts: for each hypothesis estimate the possible misstatement on the scale of the account (low and high, \
+with the formula and ledger ids); do not shrink it by a small ratio.
+6. Rank the hypotheses by how likely each is a misstatement the SEC would charge, and say which ones the \
+evidence rules out.
+Record evidence as you go: every figure you use as kind "figure" with its exact quote, every relevant statement \
+as "narrative" or "event", every calculation as "computation" (claim = formula and result), and every case where \
+two documents or two periods disagree as "contradiction". Add ONE record per ledger-add call. The final reviewer \
+sees only the ledger, so anything you do not record is lost.
+Write data/audit_v5/{case}/runs/{run}/open_hypotheses.json (use python3) exactly as:
+{{"coverage_pct": 0, "coverage_ranges": "A-B,C-D", "company": "two sentences", "pressures": "...", \
+"hypotheses": [{{"rank": 1, "account": "...", "direction": "inflate|deflate|hidden loss", "technique": "...", \
+"unit": "...", "evidence_for": ["ledger ids"], "evidence_against": ["ledger ids"], "amount_low_usd": 0, \
+"amount_high_usd": 0, "amount_formula": "...", "pretax_income_usd": 0, "total_assets_usd": 0, \
+"status": "supported|open|ruled out", "why": "..."}}]}}
+Use about 80 to 150 commands.
+Reminder, use only to check you have not overlooked a whole area (COSO 2010, 347 SEC cases): revenue recognized \
+improperly (61% of cases: fictitious, premature, multiple-element), assets overstated (51%: inventory, \
+receivables, property and equipment, investments, capitalized costs, assets not owned), expenses or liabilities \
+understated (31%: reserves, hidden borrowings), other (20%: acquisition reserves, joint ventures, netting), \
+related parties (18%), misleading disclosure."""
+
+
+def open_prompt(case, run):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, agent="open", sic_desc=meta["sic_desc"])
+    return HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n" + OPEN.format(**kw)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
+    if a[0] == "chk":                                    # chk <R|A|L|P|U> <case> <run>
+        print(chk_prompt(*a[1:4])); sys.exit()
+    if a[0] == "open":                                   # open <case> <run>
+        print(open_prompt(*a[1:3])); sys.exit()
     if a[0] == "pair3":                                  # pair3 <x> <y> <run> <out>
         print(pair3_prompt(*a[1:5])); sys.exit()
     if a[0] == "pair2":                                  # pair2 <x> <y> <run> <out>
