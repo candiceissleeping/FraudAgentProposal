@@ -442,7 +442,16 @@ Write data/audit_v5/{case}/runs/{run}/eval/issuehit_scheme.json (make the folder
 Keep your final reply to one line: "done: output <file>"."""
 
 
-def issuehit_scheme_prompt(case, run):
+VALIDATION = ["c023", "c059", "c016", "c029", "c058", "c056"]     # section 16: targets U1..U6
+
+
+def issuehit_scheme_prompt(case, run, which="dev"):
+    if which == "val":
+        ts = [f"U{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"] for i, c in enumerate(VALIDATION, 1)]
+        body = (ISSUEHIT_S.replace("three issue descriptions, T1 to T3", "six issue descriptions, U1 to U6")
+                .replace("issuehit_scheme.json", "issuehit_val.json")
+                .replace('"T1": {{"match"', '"U1": {{"match"').replace('"T2": ..., "T3": ...', '"U2": ..., "U6": ...'))
+        return body.format(case=case, run=run, targets="\n".join(ts))
     ts = [f"T{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"]
           for i, c in enumerate(["c004", "c042", "c015"], 1)]
     return ISSUEHIT_S.format(case=case, run=run, targets="\n".join(ts))
@@ -461,7 +470,7 @@ if __name__ == "__main__":
     if a[0] == "scheme":                                 # scheme <A|B|C> <case> <run>
         print(scheme_prompt(*a[1:4])); sys.exit()
     if a[0] == "issuehit_scheme":                        # issuehit_scheme <case> <run>; evaluation only
-        print(issuehit_scheme_prompt(*a[1:3])); sys.exit()
+        print(issuehit_scheme_prompt(*a[1:4])); sys.exit()
     if a[0] == "recall":                                 # recall <case>; for the orchestrator only (shows the real name)
         print(recall_prompt(a[1])); sys.exit()
     print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
