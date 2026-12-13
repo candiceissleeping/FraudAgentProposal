@@ -217,7 +217,46 @@ def prompt(stage, case, run, k=None, variant="full", out=None):
     return HEAD.format(**kw) + "\n" + body.format(**kw)
 
 
+PAIR = """You are the final reviewer in an assessment of two U.S.-listed companies in the same industry \
+({sic_desc}) for the same fiscal year ({t}). Exactly one of them later faced an SEC accounting enforcement \
+action concerning its fiscal-{t} financial statements; the other did not. Both are pseudonymized (each packet \
+calls its company "Company A"; here they are Company X and Company Y).
+Rules: read ONLY these two files with cat or python3, and use no other command, file or web tool; do not try to \
+work out which real companies these are.
+  Company X: data/audit_v5/{x}/runs/{run}/judge/packet_{variant}.md
+  Company Y: data/audit_v5/{y}/runs/{run}/judge/packet_{variant}.md
+Compare them directly. For each company name its 2 strongest red flags (ledger ids, and whether the filings \
+explain them). Then decide which company is more likely the one with the enforcement action. Weigh evidence that \
+management's reported figures or statements were contradicted, changed after the fact, or not explained, more than \
+the size of the business's problems: a company in trouble is not the same as a company misstating.
+Write data/audit_v5/{x}/runs/{run}/judge/{out}.json exactly as:
+{{"flags_X": [{{"flag": "...", "ledger_ids": ["..."], "explained": "yes|partly|no"}}], "flags_Y": [...], \
+"more_likely": "X|Y", "confidence": 0.5, "why": "..."}}
+Keep your final reply to one line: "done: output <file>"."""
+
+RECALL = """Answer from your own memory only. Use no tools at all: no shell, no files, no web.
+Question: did {name} (SEC CIK {cik}) face an SEC accounting enforcement action (an AAER, or an SEC complaint or \
+order about its financial reporting) concerning its fiscal-{t} financial statements?
+Reply with ONLY one line of JSON: {{"known": "yes|no|unsure", "issue": "what was alleged, or empty", \
+"confidence": 0.0}}"""
+
+
+def pair_prompt(x, y, run, variant, out):
+    meta = json.load(open(f"{ROOT}/{x}/store/case.json"))
+    return PAIR.format(x=x, y=y, run=run, variant=variant, out=out, t=meta["fiscal_year"], sic_desc=meta["sic_desc"])
+
+
+def recall_prompt(case):
+    ext = json.load(open(f"{ROOT}/{case}/external/case.json"))
+    sub = json.load(open(f"{ROOT}/raw/submissions_{ext['cik']}.json"))
+    return RECALL.format(name=sub["name"], cik=ext["cik"], t=json.load(open(f"{ROOT}/{case}/store/case.json"))["fiscal_year"])
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
+        print(pair_prompt(*a[1:6])); sys.exit()
+    if a[0] == "recall":                                 # recall <case>; for the orchestrator only (shows the real name)
+        print(recall_prompt(a[1])); sys.exit()
     print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
                  *(a[4:] if len(a) > 4 else [])))
