@@ -70,6 +70,21 @@ def verify(case, run):
     return out
 
 
+def flag_score(f):
+    """Second-version judge: 0.4 material + 0.3 (1 - explained) + 0.3 favorable."""
+    return 0.4 * YN.get(f.get("material"), 0) + 0.3 * (1 - YN.get(f.get("explained"), 1)) \
+        + 0.3 * YN.get(f.get("favorable"), 0)
+
+
+def score2(judges):
+    """S2 = mean over the judge runs of the mean of the two highest flag scores (design section 10)."""
+    vals = []
+    for j in judges:
+        fs = sorted((flag_score(f) for f in j.get("flags") or []), reverse=True)[:2]
+        vals.append(sum(fs) / 2 if fs else 0.0)
+    return round(sum(vals) / len(vals), 3) if vals else 0.0, [round(v, 3) for v in vals]
+
+
 def score(judge):
     """S = max over the top issues of (0.4 M + 0.4 C + 0.2 D) x w_ACH (design, scoring section).
     Without an ACH ranking (the no-ACH control) w_ACH = 1."""

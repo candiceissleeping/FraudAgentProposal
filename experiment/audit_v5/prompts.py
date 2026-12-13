@@ -143,6 +143,23 @@ Write data/audit_v5/{case}/runs/{run}/judge/{out}.json exactly as:
 "account_area": "...", "ledger_ids": ["..."], "material": "yes|partly|no", "contradicted_by_independent": \
 "yes|partly|no", "deliberate": "yes|partly|no", "why": "..."}}], "prob_fraud": 0.0}}"""
 
+JUDGE2 = """Your step: review the red flags one by one (PCAOB AS 2810, second version of the judge). Read ONLY the \
+file data/audit_v5/{case}/runs/{run}/judge/packet_{variant}.md (with python3 or cat); do not use any other command.
+1. List the red flags: every record under "Contradictions found across documents", every claim that reports a \
+prior-period amount changed or restated (silent revision, preliminary results revised, restatement, amended \
+filing), and up to 6 other claims that you find most diagnostic. Merge records about the same fact into one flag.
+2. For each flag answer three questions about what the packet shows, not about intent, with yes, partly or no:
+   material: if the flag reflects a misstatement, would it be material to the fiscal-{t} statements?
+   explained: do the filings in the packet give an explanation that fully accounts for it (a disclosed reason, \
+a reclassification shown with both amounts, a one-off event that the figures confirm)? Management saying it is \
+fine without showing why is not an explanation.
+   favorable: does it move fiscal-{t} results or the reported condition in management's favor (higher earnings or \
+assets, lower losses or reserves, smoother results, results landing near a target)?
+3. Give prob_fraud, your probability that the fiscal-{t} statements were materially misstated through fraud.
+Write data/audit_v5/{case}/runs/{run}/judge/{out}.json exactly as:
+{{"flags": [{{"flag": "...", "account_area": "...", "ledger_ids": ["..."], "material": "yes|partly|no", \
+"explained": "yes|partly|no", "favorable": "yes|partly|no", "why": "..."}}], "prob_fraud": 0.0}}"""
+
 JUDGE_NOACH = """Your step: evaluate and conclude (PCAOB AS 2810). Read ONLY the file \
 data/audit_v5/{case}/runs/{run}/judge/packet_{variant}.md (with python3 or cat); do not use any other command.
 Evidence from 'independent' or 'reported_figure' or 'program' sources weighs more than 'management' narrative; \
@@ -196,7 +213,7 @@ def prompt(stage, case, run, k=None, variant="full", out=None):
     if stage == "evidence":
         hyp = json.load(open(f"{ROOT}/{case}/runs/{run}/S1_risk.json"))["hypotheses"][k - 1]
         kw["hypothesis"] = json.dumps(hyp, ensure_ascii=False, indent=1)
-    body = {"judge": JUDGE_ACH, "judge_noach": JUDGE_NOACH}.get(stage) or TASKS[stage]
+    body = {"judge": JUDGE_ACH, "judge_noach": JUDGE_NOACH, "judge2": JUDGE2}.get(stage) or TASKS[stage]
     return HEAD.format(**kw) + "\n" + body.format(**kw)
 
 
