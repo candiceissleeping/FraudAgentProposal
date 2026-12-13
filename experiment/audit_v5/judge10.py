@@ -10,9 +10,13 @@ log odds ratio between the two firms. A pair counts as correct when the value is
 """
 import json
 import math
+import os
 import sys
 
 from experiment.audit_v5.store import ROOT
+
+
+PFX = os.environ.get("J10_PREFIX", "p10")
 
 
 def clip(p):
@@ -26,9 +30,9 @@ def logit(p):
 def score(run, f, c):
     ps = []
     for i in (1, 2, 3):
-        ps.append(clip(json.load(open(f"{ROOT}/{f}/runs/{run}/judge/p10_{i}.json"))["p_X"]))
+        ps.append(clip(json.load(open(f"{ROOT}/{f}/runs/{run}/judge/{PFX}_{i}.json"))["p_X"]))
     for i in (4, 5):
-        ps.append(1 - clip(json.load(open(f"{ROOT}/{c}/runs/{run}/judge/p10_{i}.json"))["p_X"]))
+        ps.append(1 - clip(json.load(open(f"{ROOT}/{c}/runs/{run}/judge/{PFX}_{i}.json"))["p_X"]))
     pj = sum(ps) / len(ps)
     pvf = json.load(open(f"{ROOT}/{f}/runs/{run}/fscore.json"))["pv"]
     pvc = json.load(open(f"{ROOT}/{c}/runs/{run}/fscore.json"))["pv"]
