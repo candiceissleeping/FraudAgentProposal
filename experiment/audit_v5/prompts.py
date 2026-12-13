@@ -415,7 +415,60 @@ S7 Statements to the SEC or in segment data that do not match the filings. For e
 same item and period in the later 10-Q or 10-K. Also compare the margins of business lines reported inside one \
 segment. Indicators: sec_letter_figure_mismatches (count), segment_margin_gap_pp (largest margin gap between \
 lines reported in one segment).""",
+# Round 9 (pilot_design.md section 17): earnings shifted between years, in either direction.
+"D": """S8 Earnings shifted between years (smoothing, cookie jar, deferral through contracts). The scheme can make \
+fiscal {t} look WORSE (income held back for later years) or BETTER (a loss pushed into later years); both count.
+Indicators:
+- silent_revisions_count: compare every prior-year figure shown as a comparative in the fiscal-{t} 10-K (balance \
+sheet, income statement, the main notes) with the same figure as first published in the fiscal-{tm1} 10-K. Count \
+the items that changed without a stated reclassification or restatement; record each pair as kind "revision".
+- reserve_growth_minus_activity_growth_pp: growth of accrued liabilities, other liabilities and reserves (each \
+reserve you can find) minus growth of revenue (or of the activity that drives the reserve: units sold, homes \
+closed, premiums, loans), fiscal {t} and fiscal {tm1}.
+- earnings_smoothness: for the last 8 quarters you can find, the standard deviation of quarterly net income \
+divided by the standard deviation of quarterly revenue (each as % of its own mean); also earnings_vs_target \
+(gap in % between reported EPS and any guidance or prior-year level the company itself stated).
+- risk_transfer_contracts_count: reinsurance (finite, retroactive, deposit), sales or assignments of receivables, \
+sale-leasebacks, guarantees or swaps entered in fiscal {t} whose income effect is deferred or that move a loss \
+or gain into another year. For each, note the counterparty and check it against directors' and officers' other \
+positions in DEF 14A proxy statements.
+- q4_charge_or_release_usd: large fourth-quarter charges, reserve releases or reversals (Q4 = annual minus the \
+three 10-Q quarters).
+Report a flag (even when an innocent explanation is plausible; say so in benign_ruled_out) when any of these \
+holds: an unexplained revision changes an income, reserve or liability figure by at least 5% of fiscal-{t} pre-tax \
+income; reserve_growth_minus_activity_growth_pp is 10 or more in fiscal {t}; a contract above moves at least 5% of \
+pre-tax income into another year; a Q4 charge, release or reversal is at least 10% of pre-tax income.
+Use direction "deflate" when fiscal-{t} income was held back (reserves built beyond activity, gains deferred) and \
+"inflate" when a fiscal-{t} loss or expense was pushed into a later year.""",
 }
+
+
+FSCORE = """Your step: copy figures for a standard accounting-ratio model. Use ONLY these commands (Bash):
+  `V5_AGENT=fscore python3 -m experiment.audit_v5.store {case} list [--form 10-K]`
+  `V5_AGENT=fscore python3 -m experiment.audit_v5.store {case} search "words" [--form 10-K] [--max 20]`
+  `V5_AGENT=fscore python3 -m experiment.audit_v5.store {case} read <doc_id> [--start N] [--n 120]`
+  and `python3 -c` to write the output. Do not open any other file, do not use the web, and do not try to work out \
+which real company this is.
+From the balance sheets, income statements and cash flow statements in 10K_FY{t} and 10K_FY{tm1} (each figure \
+from the report that first published that year where possible), copy for fiscal years {t}, {tm1} and {tm2} \
+(fiscal {tm2} balance sheet items only, from 10K_FY{tm1}):
+  total_assets, current_assets, cash_and_short_term_investments, short_term_investments, receivables (net), \
+  inventory, ppe_net, investments_and_advances (long-term investments, equity-method and other investments), \
+  total_liabilities, current_liabilities, debt_in_current_liabilities, long_term_debt, preferred_stock, \
+  sales (total revenue), net_income; and for fiscal {t} and {tm1}: stock_issued (cash proceeds from issuing \
+  shares) and debt_issued (cash proceeds from new long-term debt) from the cash flow statement.
+For a bank or insurer, use the same names: receivables = loans or premiums receivable net; current assets and \
+current liabilities = null when the balance sheet is not classified.
+Use the units of the statements and state them. A missing item is null; never guess.
+Write data/audit_v5/{case}/runs/{run}/fscore_inputs.json (use python3) as:
+{{"units": "thousands|millions|dollars", "items": {{"total_assets": {{"{t}": {{"value": 0, "doc_id": "...", "line": 0, \
+"quote": "the whole table line, label included, copied exactly from read output"}}, "{tm1}": {{...}}, "{tm2}": {{...}}}}, ...}}}}
+Keep your final reply to one line: "done: output <file>"."""
+
+
+def fscore_prompt(case, run):
+    t = json.load(open(f"{ROOT}/{case}/store/case.json"))["fiscal_year"]
+    return FSCORE.format(case=case, run=run, t=t, tm1=t - 1, tm2=t - 2)
 
 
 def scheme_prompt(group, case, run):
@@ -445,7 +498,16 @@ Keep your final reply to one line: "done: output <file>"."""
 VALIDATION = ["c023", "c059", "c016", "c029", "c058", "c056"]     # section 16: targets U1..U6
 
 
+VALIDATION2 = ["c007", "c008", "c019", "c027", "c031", "c047", "c050", "c055"]   # section 17: targets V1..V8
+
+
 def issuehit_scheme_prompt(case, run, which="dev"):
+    if which == "val2":
+        ts = [f"V{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"] for i, c in enumerate(VALIDATION2, 1)]
+        body = (ISSUEHIT_S.replace("three issue descriptions, T1 to T3", f"{len(ts)} issue descriptions, V1 to V{len(ts)}")
+                .replace("issuehit_scheme.json", "issuehit_val2.json")
+                .replace('"T1": {{"match"', '"V1": {{"match"').replace('"T2": ..., "T3": ...', f'"V2": ..., "V{len(ts)}": ...'))
+        return body.format(case=case, run=run, targets="\n".join(ts))
     if which == "val":
         ts = [f"U{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"] for i, c in enumerate(VALIDATION, 1)]
         body = (ISSUEHIT_S.replace("three issue descriptions, T1 to T3", "six issue descriptions, U1 to U6")
@@ -467,6 +529,8 @@ if __name__ == "__main__":
         print(issuehit_prompt(a[1])); sys.exit()
     if a[0] == "footprint":                              # footprint <case> <out>; evaluation only
         print(footprint_prompt(a[1], a[2])); sys.exit()
+    if a[0] == "fscore":                                 # fscore <case> <run>
+        print(fscore_prompt(a[1], a[2])); sys.exit()
     if a[0] == "scheme":                                 # scheme <A|B|C> <case> <run>
         print(scheme_prompt(*a[1:4])); sys.exit()
     if a[0] == "issuehit_scheme":                        # issuehit_scheme <case> <run>; evaluation only

@@ -20,7 +20,11 @@ WORSE = {
     "accruals_to_revenue_change_pp": 1, "reserve_reversal_usd": 1, "claims_without_matching_figures": 1,
     "announced_amount_without_matching_figures_usd": 1, "insider_sales_or_offerings_within_90_days": 1,
     "undisclosed_related_party_links": 1, "sec_letter_figure_mismatches": 1, "segment_margin_gap_pp": 1,
+    # round 9, group D (section 17)
+    "silent_revisions_count": 1, "reserve_growth_minus_activity_growth_pp": 1, "risk_transfer_contracts_count": 1,
+    "q4_charge_or_release_usd": 1,
 }
+GROUPS = {"v6s": "ABC"}          # rounds 7-8 stay as frozen; later runs add group D
 
 
 def num(x):
@@ -35,7 +39,7 @@ def load_case(case, run):
     led = {r["id"]: r for r in (json.loads(l) for l in open(f"{d}/ledger.jsonl"))} if os.path.exists(f"{d}/ledger.jsonl") else {}
     chk = {i: check_claim(case, r) for i, r in led.items()}
     flags, inds = [], []
-    for g in "ABC":
+    for g in GROUPS.get(run, "ABCD"):
         p = f"{d}/scheme_{g}.json"
         if os.path.exists(p):
             j = json.load(open(p))
@@ -116,7 +120,16 @@ def main(run, cases):
     for c in cs:
         d = f"{ROOT}/{c['case']}/runs/{run}"
         os.makedirs(f"{d}/judge", exist_ok=True)
-        open(f"{d}/judge/packet_scheme.md", "w").write(packet(c, ranks))
+        pk = packet(c, ranks)
+        open(f"{d}/judge/packet_scheme.md", "w").write(pk)
+        if os.path.exists(f"{d}/fscore.json"):                        # round 9: packet with the F-score added
+            fs = json.load(open(f"{d}/fscore.json"))
+            pk += ("\n## Accounting-ratio model (F-score, Dechow et al. 2011, model 1)\n\n"
+                   f"F-score {fs['fscore']:.2f} (1.00 = the average misstatement rate of listed companies; above 1 "
+                   "means more risk than average). Inputs (program-computed from quoted figures): "
+                   + ", ".join(f"{k} {v:.3f}" for k, v in fs["vars"].items())
+                   + (f". Missing inputs set to 0: {', '.join(fs['missing'])}" if fs["missing"] else "") + ".\n")
+            open(f"{d}/judge/packet_schemeF.md", "w").write(pk)
         json.dump([{k: f.get(k) for k in ("id", "scheme", "flag", "direction")} for f in c["flags"]],
                   open(f"{d}/scheme_flags.json", "w"), indent=1)         # what the blind matcher reads
         json.dump({"flags": c["flags"], "ranks": {n: list(v) for (cs_, n), v in ranks.items() if cs_ == c["case"]},
