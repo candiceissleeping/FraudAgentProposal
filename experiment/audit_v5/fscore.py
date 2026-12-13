@@ -30,6 +30,7 @@ def near_ok(case, v):
     want = numbers(f"{abs(float(v['value'])):,.0f}") | numbers(str(v["value"]))
     return bool(ln) and bool(want & numbers(" ".join(lines[max(0, ln - 7):ln + 6])))
 
+WIN = dict(rsst_acc=(-1, 1), ch_rec=(-0.5, 0.5), ch_inv=(-0.5, 0.5), soft_assets=(0, 1), ch_cs=(-1, 2), ch_roa=(-1, 1))
 COEF = dict(rsst_acc=0.790, ch_rec=2.518, ch_inv=1.191, soft_assets=1.979, ch_cs=0.171, ch_roa=-0.932, issue=1.029)
 
 
@@ -89,13 +90,20 @@ def compute(case, run):
         (g("total_assets", t) or float("nan"))
     cs1 = g("sales", t) - (g("receivables", t) - g("receivables", t - 1))
     cs0 = g("sales", t - 1) - (g("receivables", t - 1) - g("receivables", t - 2))
-    x["ch_cs"] = (cs1 - cs0) / cs0 if cs0 else 0.0
+    sales_ok = all((("sales", y) in v) for y in (t, t - 1))
+    x["ch_cs"] = (cs1 - cs0) / cs0 if (cs0 and sales_ok) else float("nan")
     x["ch_roa"] = g("net_income", t) / ata - g("net_income", t - 1) / avg_ta(t - 1)
     x["issue"] = 1.0 if (g("stock_issued", t, True) > 0 or g("debt_issued", t, True) > 0) else 0.0
     for k in x:
         if x[k] != x[k] or abs(x[k]) == float("inf"):          # NaN or inf from a missing denominator
             x[k] = 0.0
             miss.add(f"{k}:undefined")
+    # winsorize: a ratio far outside the range seen in Dechow et al.'s sample is an extraction artefact
+    # (tiny or missing denominator), so each continuous variable is held to a fixed range (round 10 revision)
+    for k, (lo, hi) in WIN.items():
+        if not lo <= x[k] <= hi:
+            x[k] = min(hi, max(lo, x[k]))
+            miss.add(f"{k}:winsorized")
     pv = -7.893 + sum(COEF[k] * x[k] for k in COEF)
     f = (math.exp(pv) / (1 + math.exp(pv))) / 0.0037
     out = dict(case=case, fy=t, classified=classified, vars=x, pv=pv, fscore=f,
