@@ -21,14 +21,14 @@ from experiment.audit_v5.verify import check_claim, numbers
 
 
 def near_ok(case, v):
-    """a short table quote passes if the figure itself is printed within 3 lines of the cited line"""
+    """a short table quote passes if the figure itself is printed within 6 lines of the cited line (tables put label and figures on separate lines)"""
     try:
         _, lines = doc_text(case, v.get("doc_id"))
     except SystemExit:
         return False
     ln = int(v.get("line") or 0)
     want = numbers(f"{abs(float(v['value'])):,.0f}") | numbers(str(v["value"]))
-    return bool(ln) and bool(want & numbers(" ".join(lines[max(0, ln - 4):ln + 3])))
+    return bool(ln) and bool(want & numbers(" ".join(lines[max(0, ln - 7):ln + 6])))
 
 COEF = dict(rsst_acc=0.790, ch_rec=2.518, ch_inv=1.191, soft_assets=1.979, ch_cs=0.171, ch_roa=-0.932, issue=1.029)
 
