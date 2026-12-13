@@ -252,10 +252,48 @@ def recall_prompt(case):
     return RECALL.format(name=sub["name"], cik=ext["cik"], t=json.load(open(f"{ROOT}/{case}/store/case.json"))["fiscal_year"])
 
 
+FLAG_TYPES = [
+    ("prior_period_change", "a prior-period amount in a later filing differs from the amount first reported, or preliminary results were revised"),
+    ("narrative_vs_figures", "management narrative (MD&A, press release, letter) that the reported figures do not bear out"),
+    ("press_release_claims", "claims about products, contracts, customers or milestones in press releases that the filings cannot support"),
+    ("period_end_spike", "an unusual jump or drop concentrated in the last quarter or at period end (revenue, expense, provision, margin)"),
+    ("reserve_or_allowance_cut", "a reserve, allowance, accrual or valuation allowance reduced or not increased despite worsening indicators"),
+    ("receivable_revenue_gap", "receivables, deferred revenue or cash collections moving out of line with revenue"),
+    ("timing_only_explanation", "a large movement explained only as timing or with no reason"),
+    ("estimate_or_policy_change", "a change in an accounting estimate, method, useful life, look-back period or classification"),
+    ("impairment_avoided", "no impairment or write-down despite indicators"),
+    ("internal_control_or_auditor", "material weakness, auditor change, going-concern language, late filing, amended filing"),
+    ("sec_comment_issue", "an SEC staff comment, or a company response that later filings contradict"),
+    ("insider_or_related_party", "insider trades, related-party dealings or management incentives linked to results"),
+    ("nonfinancial_gap", "revenue or output moving out of line with employees, capacity or other non-financial measures"),
+    ("other", "anything else"),
+]
+
+FLAGTYPE = """Your step: classify red flags. Read ONLY the file data/audit_v5/{case}/runs/{run}/judge/packet_full.md \
+(with cat or python3); use no other command, file or web tool; do not try to work out which real company this is.
+List every red flag the packet records: every item under "Contradictions found across documents", every claim \
+reporting a prior-period change or revision, and every other claim that the earlier steps flagged as an anomaly, \
+exception or unexplained movement. Merge records about the same fact into one flag. Give each flag exactly one \
+type from this list:
+{types}
+For each flag also answer explained: do the filings give an explanation that fully accounts for it (yes, partly, \
+no)?
+Write data/audit_v5/{case}/runs/{run}/judge/{out}.json exactly as:
+{{"flags": [{{"flag": "...", "type": "...", "ledger_ids": ["..."], "explained": "yes|partly|no"}}]}}
+Keep your final reply to one line: "done: <n> flags, output <file>"."""
+
+
+def flagtype_prompt(case, run, out):
+    types = "\n".join(f"  {k}: {v}" for k, v in FLAG_TYPES)
+    return FLAGTYPE.format(case=case, run=run, out=out, types=types)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
+    if a[0] == "flagtype":                               # flagtype <case> <run> <out>
+        print(flagtype_prompt(*a[1:4])); sys.exit()
     if a[0] == "recall":                                 # recall <case>; for the orchestrator only (shows the real name)
         print(recall_prompt(a[1])); sys.exit()
     print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
