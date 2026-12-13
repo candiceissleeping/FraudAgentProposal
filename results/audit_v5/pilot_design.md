@@ -270,3 +270,4 @@
 - (round 10, d) c046 group B (S3/S5) has no output. Two subagent runs were stopped by auto mode's permission checker (once on a batch script, once on a python3 -c arithmetic call), and a third launch was blocked. The packet is built from groups A, C and D only. The partial B run found one weak candidate only, the $1.0M tax reserve release, which group D already flags as D1. Logged before any judge output for c046.
 - 2026-12-13：新增第 19 節（第十一輪，兩種調查員設計，探索性），在任何第十一輪輸出之前提交
 - 2026-12-13（第十一輪執行中，在任何第十一輪評審輸出之前）：第一批 20 位開放式調查員同時跑時，幾位把輔助程式放在共用的 /tmp，被別人的同名檔覆蓋，結果有兩個 agent 執行了別家的程式，讓 c058 與 n016 的 v12o 筆記各多出一份完全相同的重複紀錄（c058 48 筆、n016 112 筆）。處理：刪除完全重複的紀錄（保留第一筆、不改編號），內容沒有跨公司混入（重複紀錄都是該公司自己的）。之後的 agent 提示詞加一行：輔助檔只能放在自己的 /tmp/<案例>_<run>_<agent>/ 資料夾。這只影響作業衛生，不改調查內容。
+- 2026-12-13（第十一輪執行中）：清單式第二批 20 位調查員遇到帳號用量上限，在寫入任何筆記之前中止；用量重置後原樣重跑（已確認那幾家的 v12c 筆記是空的）。
