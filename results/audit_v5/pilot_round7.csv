@@ -1,0 +1,52 @@
+case,group,flag_id,scheme,direction,strong,corroborated,material,benign_ruled_out,hit_target,flag
+c004,fraud,A1,S1,inflate,0,0,0,partly,,"Cash-basis interest of $1,395K on impaired loans in 2010 (4x 2009, 74% of pretax income) conflicts with stated policy that nonaccrual cash collections reduce principal and none of the $4.4M forgone nonaccrual interest was in income."
+c004,fraud,B1,S3,inflate,1,1,1,partly,T1:yes,2010 provision was cut 22% (5.8M) to a level only 1.26x net charge-offs while 62.0M of impaired loans carry a 478K specific allowance and the bank was under an OCC agreement for excessive classified assets; pretax income of 1.9M is barely positive.
+c042,fraud,B1,S3,inflate,0,1,0,no,,"Balance sheet carries no accrued liabilities at all (only accounts payable) despite 4.4M salaries, 1.7M lab expense, legal fees and executive bonuses, although accrued expenses existed in FY2010, so year-end expenses may be under-accrued."
+c042,fraud,C1,S4,inflate,1,1,1,partly,T2:yes,"Dec 2012 release and Feb 2013 release call the PC OEM license multi-million dollar, but the FY2012 10-K shows no license revenue, no deferred revenue, only 348,683 of accounts payable as liabilities, and no subsequent event"
+c042,fraud,C2,S4,inflate,0,1,1,no,,"Carestream qualification release (Jul 24) preceded by 7 days a public offering in which former-affiliate holders sold 1,037,080 shares, after the Jul 20 8-K reclassified them as non-affiliates; pilot orders and 100M sq ft capacity claims are not matched by revenue (Q3 revenue 0, FY 76,154)"
+c015,aaer_nonfraud,B1,S3,inflate,0,1,1,no,T1:partly,"Financial Services credit-loss provision (104.4) was below net charge-offs (121.8) while 30+ day past-dues rose to 3.8% (top of range) and non-accrual loans rose 48%, so allowance coverage of non-accrual fell from 3.0x to 1.9x."
+c015,aaer_nonfraud,B2,S5,inflate,0,1,1,no,,"Pretax income of 175.0M was supported by 66.0M of postretirement curtailment gains (38% of pretax); Truck segment pretax 25.9M only positive because of them, and Q3 gain offset plant closure costs."
+c015,aaer_nonfraud,C1,S7,inflate,1,1,1,partly,T3:yes,"Impaired-loan, non-accrual, specific-reserve and repossessed-asset figures for 12/31/2008 given to the SEC in 2009 do not match the 2008 comparatives later published in the FY2009 10-K (specific reserves 41.1 vs 4.8, impaired 123.3 vs 63.0, non-accrual 79.9 vs 59.8), suggesting the FY2009 impaired-loan reserve basis was weakened."
+c015,aaer_nonfraud,C2,S7,inflate,0,1,0,partly,,"Company told the SEC parts and trucks have similar economic characteristics and parts is low margin, yet the 10-K shows parts gross margin 33.1% versus trucks -0.9% (34pp gap), supporting single-segment aggregation that hides line profitability."
+c035,control,A1,S1,inflate,0,1,0,no,,"Four impaired loans totaling $1.91M were 90+ days past due yet still accruing interest at year-end 2010 (vs $40K in 2009), so interest may be overstated if collectability is doubtful."
+c035,control,B1,S3,inflate,1,1,1,partly,T1:yes,"Allowance cut 36% and specific reserves cut to 2.9% of impaired loans after about $30M of loans were reclassified out of impaired, while NPLs stayed above $21M and provision covered only 0.50x net charge-offs."
+c035,control,B2,S3,inflate,0,0,0,no,,"OREO of $14.7M (91% commercial, 71% coastal) carried with only $202,662 of write-downs, essentially all taken in the first nine months, with about $65 in Q4, while the filing states no level 3 inputs."
+c035,control,C1,S7,inflate,0,1,0,partly,T3:partly,"Company told the SEC total impaired loans at 6/30/2008 were 6.80M, but the 10-Q reported 3.31M and later 10-Qs reuse 3.31M as the comparative, so impaired loans and specific reserves were understated in filings that were not corrected."
+c009,control,A1,S2,inflate,0,1,1,no,,"Intangible (core technology) carrying value of 441,421 kept unimpaired at Dec 2012 although revenue fell 20%, license revenue halved and gross margin fell 9.5pp"
+c018,control,A1,S2,inflate,0,1,1,no,,"A 318,246 'Long-term contract' asset appeared in Q4 2012 as an operating cash outlay with no note disclosing what it is, so it may be an expense capitalized."
+c018,control,C1,S6,inflate,1,1,1,partly,,"10-K reports 1.0M related-party debt on the balance sheet while MD&A and Item 13 say 1.7M-1.75M was advanced by the controlling holder Newmark (earlier 8-K/A called the lender unrelated); about 750,000 of funding is not visibly recorded."
+c018,control,C2,S6,inflate,1,1,1,partly,,"Prior president Person 2 received a 150,000 cash plus 3,000,000 share termination fee and a 500,000 two-year consulting contract (capitalized as 318,246 long-term contract asset) and was re-elected VP in March 2013, yet Item 13 reports no other related-person transactions."
+c018,control,C3,S7,inflate,1,1,1,partly,,"Merger accounting is internally inconsistent: Note 9 records 500,636 patents (378,672 net) as an acquisition, Note 12 says no intangibles were recorded in a reverse merger, and the SEC asked in January 2013 how the deal is accounted for; the intangible is a residual built on 0.05 per share."
+c018,control,C4,S4,inflate,0,0,1,partly,,"Shares for the merger and for 3,000,000 services shares were valued at 0.05 although the company states current trading price is about 0.20, an April 2012 issuance was at 0.10 and an insider sold at 0.20 in Q1 2013, so stock compensation and consideration look undervalued."
+c060,control,A1,S2,inflate,0,0,1,no,,"Inventory rose 16% while sales fell 21% and COGS fell 16%, so DIO jumped about 15 days; the Q4 FY2009 LIFO to FIFO switch (with a cash-flow inventory source of 1,033 against a balance-sheet increase of 2,275) could hide stock overstatement or lift Q4 results."
+c060,control,B1,S3,inflate,1,1,1,partly,,"Doubtful-accounts allowance of 750K covers only about 29% of a 2.6M Chrysler (Chapter 11) receivable, and no Q4 top-up was booked despite the Q3 10-Q saying more reserve might be needed."
+c060,control,C1,S7,inflate,0,1,0,partly,,"Chrysler receivable of 2.6-2.7M carried with only a 750K total allowance and no Q4 addition, though Q3 10-Q said further reserve might be needed in Q4 and the 10-K calls remaining pre-bankruptcy balances minor"
+c022,control,A1,S2,inflate,1,1,1,partly,,"Inventory of 2.88M (up 1051%) held against annual revenue of 63K and only about 1.0M reserve, carried at cost while the company is a going concern with a 3.4x-per-year-of-sales-impossible turnover; net realizable value is likely overstated."
+c022,control,B1,S3,inflate,1,1,1,partly,,"Inventory of 2.88M net (46x annual revenue of 62.7K) is carried after only a 1.0M reserve despite almost no sales, going-concern doubt, and a staff cut from 77 to 6, so net realizable value looks overstated."
+c022,control,C1,S4,inflate,1,1,1,partly,,"Management promotes inventory as worth 4-7M at retail and carries 2.88M net (reserve only about 1.0M) after buying components for sales that did not occur (revenue 62.7K, 45.9x inventory/revenue), so inventory and income may be overstated."
+c002,control,B1,S5,inflate,0,1,0,no,,"MSR impairment valuation allowance released by a net 2.95M in 2003 (recovery 5.35M vs additions 2.4M) after 14.2M built in 2002, narrowing the pretax loss by 83%."
+c002,control,B2,S3,inflate,0,1,0,no,T1:partly,Allowance coverage of nonperforming loans stayed about 31% while residential nonaccruals rose 30% (15.1M to 19.6M); nine-month provision fell vs 2002; no impaired-loan or specific-allowance disclosure; Island Mortgage 6.1M preference claim with loss stated as not estimable.
+c002,control,C1,S4,inflate,1,1,1,partly,,"Sterling Trust judgment (6.2M damages plus fees) affirmed on appeal in July 2003 yet no loss accrued, with management calling the appeal meritorious; fee estimate also moved from 2.3M to 2.8M between filings"
+c002,control,C2,S4,inflate,0,1,0,no,,"Platform sale contingent production premium recognized as earned (6.836M through Dec 2003, against 4.9M floor and 9.1M cap) and netted against loss on sale in discontinued operations, while reported loss moved from 5.8M to 5.2M to 4.6M pretax across filings"
+c057,control,A1,S2,inflate,0,0,1,no,,"Deferred policy acquisition costs tripled (400 to 1,200) because 2001 deferrals of 23,962 exceeded amortization of 23,162, while revenue fell 18% and net premiums written were only 15,493; the +800 capitalization is 18% of pretax income."
+c057,control,B1,S3,inflate,1,1,1,partly,,"Environmental runoff reserves fell (IBNR 2,540 to 1,610; total 6,449 to 5,994) while MD&A says 2001 All Other loss came from environmental reserve strengthening, and the 2000 comparative differs from the FY2000 10-K (6,295; IBNR 3,025)."
+c057,control,B2,S3,inflate,0,0,1,no,,"Allowance for premiums and agents balances cut from 4,780 to 3,013 (74.5% to 53.6% of gross) while AC30 bad debts were 2,666 and premium finance was put into runoff."
+c057,control,B3,S5,inflate,0,0,1,no,,"Deferred policy acquisition costs tripled (400 to 1,200) because 23,962 was deferred against 23,162 amortized, lifting income while earned premium fell 43%."
+c057,control,C1,S6,inflate,0,0,1,no,,"FY2001 pretax includes 631 of amortized gain (14 percent of pretax) from the 2000 sale of the headquarters to the chairman and majority shareholder, a related-party transaction with a 3-year leaseback."
+
+pair,x,y,run,more_likely_case,confidence
+pair,c004,c035,pairS_1,c035,0.68
+pair,c004,c035,pairS_2,c035,0.68
+pair,c004,c035,pairS_3,c035,0.7
+pair,c035,c004,pairS_4,c035,0.7
+pair,c035,c004,pairS_5,c035,0.7
+pair,c042,c009,pairS_1,c042,0.75
+pair,c042,c009,pairS_2,c042,0.7
+pair,c042,c009,pairS_3,c042,0.7
+pair,c009,c042,pairS_4,c042,0.8
+pair,c009,c042,pairS_5,c042,0.75
+
+footprint,case,fp_1,fp_2
+footprint,c023,1,1
+footprint,c059,1,1
+footprint,c029,1,1
