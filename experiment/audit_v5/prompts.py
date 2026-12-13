@@ -283,6 +283,47 @@ def pair2_prompt(x, y, run, out):
     return PAIR2.format(x=x, y=y, run=run, out=out, t=meta["fiscal_year"], sic_desc=meta["sic_desc"])
 
 
+# round 11 exploratory (user design 2026-12-13): judge reads the full raw ledgers (all A-D notes), no flags
+PAIR3 = """You are the final reviewer in an assessment of two U.S.-listed companies for the same fiscal year ({t}). \
+Company X is in {sic_x}; Company Y is in {sic_y}. Exactly one of them later faced an SEC accounting enforcement \
+action for misstating its fiscal-{t} financial statements; the other did not. Both are pseudonymized.
+What you get: the complete working notes (ledger) of the investigators for each company, one JSON record per line, \
+taken from that company's SEC filings filed up to its fiscal-{t} annual report. Records are figures, quotes, \
+narratives, events and the investigators' own computations; quotes were copied from the filings. There are no \
+conclusions or flags: you must form your own view from the notes.
+Rules: read ONLY these two files with cat or python3, and use no other command, file or web tool; do not try to \
+work out which real companies these are.
+  Company X: data/audit_v5/{x}/runs/{run}/ledger.jsonl
+  Company Y: data/audit_v5/{y}/runs/{run}/ledger.jsonl
+What the SEC charges in accounting cases is a specific number that departs from GAAP: revenue recognized too \
+early or without a real sale; receivables, inventory or other assets carried too high; allowances, reserves or \
+impairments set too low; costs capitalized or deferred that should be expensed; losses hidden or moved to another \
+year (for example through reinsurance or other risk-transfer contracts); entities or related parties left out.
+Step 1. Read ALL records of both companies. For each company, identify the ONE issue in the notes that best fits \
+that description: a named account, a direction (income or assets overstated, or a loss hidden), and your own \
+estimate of the amount, computed from figures in the notes (cite the record ids), relative to pre-tax income and \
+to total assets. Several records may describe the same issue; treat them as one issue, not as more evidence.
+Step 2. Judge how well the filings explain that number. Business stress (losses, defaults, a downturn, a fund \
+winding down, customers not paying) is the pressure that leads managers to misstate; it is NOT an innocent \
+explanation. An allowance, reserve or impairment that looks too small while conditions get worse is exactly what \
+the SEC charges, so do not discount it because the company is in trouble. Count the number as explained only if \
+the filings give a specific, checkable reason that it is right (for example an independent appraisal, cash \
+collected after year-end, or a reconciliation that ties out).
+Step 3. Compare the two issues: which one is more likely an SEC-chargeable misstatement? Give the probability \
+that Company X is the company with the enforcement action. Use 0.5 when the notes give no basis to tell them \
+apart; stay between 0.05 and 0.95.
+Write data/audit_v5/{x}/runs/{run}/judge/{out}.json exactly as:
+{{"pick_X": {{"record_ids": ["..."], "account": "...", "direction": "...", "amount_usd": 0, "amount_formula": "...", \
+"explained": "yes|partly|no", "why": "..."}}, "pick_Y": {{...same keys...}}, "p_X": 0.5, "why": "..."}}
+Keep your final reply to one line: "done: output <file>"."""
+
+
+def pair3_prompt(x, y, run, out):
+    mx = json.load(open(f"{ROOT}/{x}/store/case.json"))
+    my = json.load(open(f"{ROOT}/{y}/store/case.json"))
+    return PAIR3.format(x=x, y=y, run=run, out=out, t=mx["fiscal_year"], sic_x=mx["sic_desc"], sic_y=my["sic_desc"])
+
+
 def recall_prompt(case):
     ext = json.load(open(f"{ROOT}/{case}/external/case.json"))
     sub = json.load(open(f"{ROOT}/raw/submissions_{ext['cik']}.json"))
@@ -560,6 +601,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
+    if a[0] == "pair3":                                  # pair3 <x> <y> <run> <out>
+        print(pair3_prompt(*a[1:5])); sys.exit()
     if a[0] == "pair2":                                  # pair2 <x> <y> <run> <out>
         print(pair2_prompt(*a[1:5])); sys.exit()
     if a[0] == "flagtype":                               # flagtype <case> <run> <out>
