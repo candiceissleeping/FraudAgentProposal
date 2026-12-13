@@ -602,6 +602,7 @@ EXTRA_CMDS = """- Two more commands are allowed:
   `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} outline <doc_id>` (headings with line numbers)
   `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} coverage <doc_id> [--ranges A-B,C-D]` (share of \
 lines you have read). `read` accepts --n up to 400.
+- Other agents run at the same time. If you write helper scripts or temporary files, put them ONLY in your own folder /tmp/{case}_{run}_{agent}/ (create it), never directly in /tmp.
 """
 
 CHK_COMMON = """Your step: one part of a complete fraud-scheme checklist built from COSO (2010), Fraudulent Financial \
