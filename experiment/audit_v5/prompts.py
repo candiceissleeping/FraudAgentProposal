@@ -288,12 +288,76 @@ def flagtype_prompt(case, run, out):
     return FLAGTYPE.format(case=case, run=run, out=out, types=types)
 
 
+# Round 6 (pilot_design.md section 14): evaluation only. These steps see what the SEC later alleged, so their
+# output is never given to any pipeline step.
+ISSUEHIT = """Your step: match red flags to issues. Read ONLY these two files (with cat or python3): \
+data/audit_v5/{case}/runs/v5p/judge/ft_1.json and data/audit_v5/{case}/runs/v5p/judge/ft_2.json. Use no other \
+command, file or web tool, and do not try to work out which real company this is.
+Each file lists red flags that an earlier step found in one company's fiscal-year filings. Below are three issue \
+descriptions, T1 to T3. They come from different companies; most companies match none of them.
+{targets}
+For EACH file and EACH issue, decide whether any flag in that file is about the same issue:
+  yes: a flag names the same account or disclosure AND points the same way (for example "allowance too low", \
+"press release claims not supported by the figures")
+  partly: a flag concerns the same account or disclosure but is vague or points another way
+  no: no flag concerns it
+Write data/audit_v5/{case}/runs/v5p/eval/issuehit.json (make the folder with python3) exactly as:
+{{"ft_1": {{"T1": {{"match": "yes|partly|no", "flag": "the matching flag text or empty", "why": "..."}}, "T2": ..., "T3": ...}}, "ft_2": {{...}}}}
+Keep your final reply to one line: "done: output <file>"."""
+
+FOOTPRINT = """Your step: footprint audit. This is an evaluation step, not an assessment: you are told what the \
+SEC later alleged about this company, and you check how much trace of it the company's public filings showed \
+BEFORE the fiscal-{t} annual report was filed. The documents are pseudonymized; do not try to work out the \
+real name.
+Use ONLY these commands, from /home/user/repo:
+  `V5_AGENT=footprint python3 -m experiment.audit_v5.store {case} list [--form 10-Q]`
+  `V5_AGENT=footprint python3 -m experiment.audit_v5.store {case} search "words" [--form 8-K] [--max 20]`
+  `V5_AGENT=footprint python3 -m experiment.audit_v5.store {case} read <doc_id> [--start N] [--n 120]`
+  `V5_AGENT=footprint python3 -m experiment.audit_v5.store {case} timeline`
+  `V5_AGENT=footprint python3 -m experiment.audit_v5.store {case} financials <concept words> [--fy YYYY]`
+  and `python3 -c` for arithmetic and to write your output file. Open no other file of the repository.
+What the SEC alleged (fiscal year {t}):
+{target}
+Elements to check:
+{elements}
+For each element find the strongest evidence in the store (every store document was filed on or before the \
+fiscal-{t} annual report, doc_id 10K_FY{t}) and grade it:
+  2 direct: the documents themselves show the problem: figures or statements that contradict each other or the \
+reported amounts, or facts that make the reported amount clearly wrong
+  1 indirect: indicators an auditor would follow up (unusual trends, vague or changed wording, weak \
+explanations), but nothing that shows the problem by itself
+  0 none: nothing found after searching (say what you searched)
+Quote exactly from `read` output. Use about 15 to 30 commands.
+Write data/audit_v5/{case}/runs/v5p/eval/{out}.json (make the folder with python3) exactly as:
+{{"elements": [{{"element": "...", "grade": 0, "doc_id": "...", "line": 0, "quote": "...", "note": "..."}}], \
+"overall": 0, "summary": "one or two sentences"}}
+where overall is the highest grade any element reached.
+Keep your final reply to one line: "done: overall <grade>, output <file>"."""
+
+
+def issuehit_prompt(case):
+    ts = []
+    for i, c in enumerate(["c004", "c042", "c015"], 1):
+        ts.append(f"T{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"])
+    return ISSUEHIT.format(case=case, targets="\n".join(ts))
+
+
+def footprint_prompt(case, out):
+    d = json.load(open(f"{ROOT}/{case}/private/target.json"))
+    el = "\n".join(f"  {i}. {e}" for i, e in enumerate(d["elements"], 1))
+    return FOOTPRINT.format(case=case, t=d["fy"], target=d["target"], elements=el, out=out)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
     if a[0] == "flagtype":                               # flagtype <case> <run> <out>
         print(flagtype_prompt(*a[1:4])); sys.exit()
+    if a[0] == "issuehit":                               # issuehit <case>; evaluation only
+        print(issuehit_prompt(a[1])); sys.exit()
+    if a[0] == "footprint":                              # footprint <case> <out>; evaluation only
+        print(footprint_prompt(a[1], a[2])); sys.exit()
     if a[0] == "recall":                                 # recall <case>; for the orchestrator only (shows the real name)
         print(recall_prompt(a[1])); sys.exit()
     print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
