@@ -348,6 +348,106 @@ def footprint_prompt(case, out):
     return FOOTPRINT.format(case=case, t=d["fy"], target=d["target"], elements=el, out=out)
 
 
+# Round 7 (pilot_design.md section 15): scheme-specific red flags. One agent per group of schemes.
+SCHEME_COMMON = """Your step: scheme-specific fraud tests. Do NOT write a general list of anomalies. Run the specific \
+tests below, each aimed at one known way companies misstate statements, and report a flag only when a test \
+points to that scheme.
+For EVERY test, compute the indicator values named below (use python3 for arithmetic; record each input figure \
+as a ledger record of kind "figure" with its exact quote, and each result as kind "computation"). If a test \
+does not apply to this business, say so in the indicators list with value null.
+A flag must state:
+- direction: "inflate" (makes fiscal-{t} results look better) or "deflate" (makes them look worse, e.g. reserves \
+kept for later)
+- amount_usd: your estimate of how much fiscal-{t} pre-tax income or the balance would be misstated if the flag \
+is true, with the formula; pretax_income_usd and total_assets_usd of fiscal {t} (from 10K_FY{t})
+- evidence from AT LEAST TWO different documents (different doc_ids), each as a ledger record with an exact \
+quote; list their ledger ids
+- benign: the most likely innocent explanation, and benign_ruled_out: yes (the documents rule it out), partly, \
+or no (the documents support the innocent explanation)
+Write data/audit_v5/{case}/runs/{run}/scheme_{group}.json (use python3) exactly as:
+{{"indicators": [{{"test": "S1", "name": "<name from the list>", "value_t": 0.0, "value_tm1": 0.0, \
+"formula": "...", "ledger_ids": ["..."]}}], "flags": [{{"id": "{group}1", "scheme": "S1", "flag": "one \
+sentence", "direction": "inflate|deflate", "amount_usd": 0, "amount_formula": "...", "pretax_income_usd": 0, \
+"total_assets_usd": 0, "ledger_ids": ["..."], "doc_ids": ["..."], "benign": "...", \
+"benign_ruled_out": "yes|partly|no"}}]}}
+Report at most 4 flags; an empty flags list is a valid result. Use about 25 to 45 commands.
+Tests:
+{tests}"""
+
+SCHEME_TESTS = {
+"A": """S1 Fictitious or premature revenue. Indicators: q4_revenue_share_change_pp (Q4 revenue as % of the year, \
+fiscal {t} minus fiscal {tm1}; Q4 = annual minus the three 10-Q quarters), dso_change_days (receivables / revenue \
+x 365, t minus t-1), ar_growth_minus_revenue_growth_pp, cfo_to_net_income (fiscal {t}), \
+deferred_revenue_change_pct. Then read who the revenue came from: new or unnamed distributors, customer \
+concentration, sales terms with return rights, consignment, side or contingent terms, bill-and-hold, \
+percentage-of-completion changes.
+S2 Overstated inventory or capitalized costs. Indicators: dio_change_days (inventory / cost of sales x 365, t \
+minus t-1), wip_share_change_pp (work in process as % of inventory), gross_margin_change_pp, \
+capitalized_cost_growth_minus_revenue_growth_pp (capitalized software, development, PP&E or other assets that \
+hold costs). Check whether margin rose while inventory rose, and whether one subsidiary or product line \
+drives it.
+For a bank, S1 and S2 mostly do not apply: test instead loan fee and interest income recognition on \
+nonaccrual or restructured loans (indicator: interest_on_impaired_to_impaired_pct).""",
+"B": """S3 Under-reserving (allowances, reserves, accruals too low). For a bank or a lender, indicators: \
+specific_allowance_to_impaired (specific allowance / impaired loans), allowance_to_npl (allowance / \
+nonperforming loans), provision_to_nco (provision / net charge-offs), oreo_writedown_to_additions (write-downs of \
+foreclosed real estate / transfers into it), allowance_to_loans_change_pp. Read: impaired loans carried with no \
+specific allowance and why (collateral value, appraisal dates), loans kept current by renewals or new credit, \
+regulatory agreements, and whether the reasons given for a lower provision are backed by figures. For other \
+businesses, indicators: reserve_to_revenue_change_pp for each of bad debts, returns, warranty and similar \
+reserves, and allowance_to_receivables_change_pp.
+S5 Earnings held back or smoothed (cookie jar). Indicators: accruals_to_revenue_change_pp (accrued liabilities \
+and reserves / revenue), earnings_vs_target (did earnings just meet a stated target, guidance or prior-year \
+level; value the gap in %), reserve_reversal_usd (releases of prior reserves that lifted results). Read for \
+unusual reinsurance, finite or deposit-like contracts, gains deferred, and reserves larger than activity \
+justifies.""",
+"C": """S4 Promotional claims. List every claim in 8-K exhibits and press releases in the store about \
+agreements, orders, licences, customers, production capacity or milestones, especially with amounts \
+("multi-million"). For each, check the next 10-Q or the 10-K for matching revenue, deferred revenue, \
+receivables, backlog or contract terms. Indicators: claims_without_matching_figures (count), \
+announced_amount_without_matching_figures_usd, insider_sales_or_offerings_within_90_days (count of officer \
+sales or share offerings within 90 days after such a claim; use `timeline`).
+S6 Related parties hiding a transaction. List counterparties named in notes and 8-Ks for unusual or large \
+transactions; compare them with other positions of directors and officers given in DEF 14A proxy statements. \
+Indicator: undisclosed_related_party_links (count).
+S7 Statements to the SEC or in segment data that do not match the filings. For every SEC comment letter \
+(UPLOAD) and company response (CORRESP) in the store, list each figure the company gave and compare it with the \
+same item and period in the later 10-Q or 10-K. Also compare the margins of business lines reported inside one \
+segment. Indicators: sec_letter_figure_mismatches (count), segment_margin_gap_pp (largest margin gap between \
+lines reported in one segment).""",
+}
+
+
+def scheme_prompt(group, case, run):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, tm2=t - 2, agent=f"scheme_{group}", sic_desc=meta["sic_desc"],
+              group=group)
+    tests = SCHEME_TESTS[group].format(**kw)
+    return HEAD.format(**kw) + "\n" + SCHEME_COMMON.format(tests=tests, **kw)
+
+
+ISSUEHIT_S = """Your step: match red flags to issues. Read ONLY the file \
+data/audit_v5/{case}/runs/{run}/scheme_flags.json (with cat or python3). Use no other command, file or web tool, \
+and do not try to work out which real company this is.
+The file lists red flags (each with an id) that an earlier step found in one company's fiscal-year filings. Below \
+are three issue descriptions, T1 to T3. They come from different companies; most companies match none of them.
+{targets}
+For each issue, decide whether any flag is about the same issue:
+  yes: a flag names the same account or disclosure AND points the same way
+  partly: a flag concerns the same account or disclosure but is vague or points another way
+  no: no flag concerns it
+Write data/audit_v5/{case}/runs/{run}/eval/issuehit_scheme.json (make the folder with python3) exactly as:
+{{"T1": {{"match": "yes|partly|no", "flag_id": "id or empty", "why": "..."}}, "T2": ..., "T3": ...}}
+Keep your final reply to one line: "done: output <file>"."""
+
+
+def issuehit_scheme_prompt(case, run):
+    ts = [f"T{i}: " + json.load(open(f"{ROOT}/{c}/private/target.json"))["target"]
+          for i, c in enumerate(["c004", "c042", "c015"], 1)]
+    return ISSUEHIT_S.format(case=case, run=run, targets="\n".join(ts))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
@@ -358,6 +458,10 @@ if __name__ == "__main__":
         print(issuehit_prompt(a[1])); sys.exit()
     if a[0] == "footprint":                              # footprint <case> <out>; evaluation only
         print(footprint_prompt(a[1], a[2])); sys.exit()
+    if a[0] == "scheme":                                 # scheme <A|B|C> <case> <run>
+        print(scheme_prompt(*a[1:4])); sys.exit()
+    if a[0] == "issuehit_scheme":                        # issuehit_scheme <case> <run>; evaluation only
+        print(issuehit_scheme_prompt(*a[1:3])); sys.exit()
     if a[0] == "recall":                                 # recall <case>; for the orchestrator only (shows the real name)
         print(recall_prompt(a[1])); sys.exit()
     print(prompt(a[0], a[1], a[2], int(a[3]) if len(a) > 3 and a[3].isdigit() else None,
