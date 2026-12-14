@@ -304,6 +304,13 @@ def render_md(doc, md, tables):
                 cp = para(doc, caption, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, before=4, after=10)
                 tables.append(caption)
             continue
+        elif ln.startswith("!["):
+            m = re.match(r"!\[(.+?)\]\((.+?)\)", ln)
+            pp = doc.add_paragraph()
+            pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pp.paragraph_format.space_before = Pt(6)
+            pp.add_run().add_picture(str(SRC / m.group(2)), width=Cm(15))
+            para(doc, m.group(1), size=11, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, after=10)
         elif ln.startswith("- "):
             p = para(doc, "", indent=False)
             p.paragraph_format.left_indent = Pt(24)
@@ -350,9 +357,15 @@ def main():
     add_field(toc, 'TOC \\o "1-3" \\h \\z \\u')
     body_tables = []
 
-    ch_md = [(SRC / f).read_text(encoding="utf-8") for f in ("ch1.md", "ch2.md")]
+    ch_md = [(SRC / f).read_text(encoding="utf-8") for f in ("ch1.md", "ch2.md", "ch3.md", "ch4.md")]
     # pre-scan for table captions to list them in 表次
     caps = [m for md in ch_md for m in re.findall(r"^: (.+)$", md, re.M)]
+    figs = [m for md in ch_md for m in re.findall(r"^!\[(.+?)\]", md, re.M)]
+    if figs:
+        doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+        para(doc, "圖次", 18, True, C, False, after=12)
+        for c in figs:
+            para(doc, c, 12, False, None, False)
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     para(doc, "表次", 18, True, C, False, after=12)
     for c in caps:
