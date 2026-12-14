@@ -812,6 +812,66 @@ def pair4_prompt(x, y, run, out):
     return base[:i] + PEER_ADD.format(x=x, y=y, run=run).lstrip("\n") + base[i:]
 
 
+EST = """Your step: accounting-estimate assumptions (PCAOB AS 2501, auditing accounting estimates). Other \
+investigators already recorded figures; you record HOW the company's main estimates were made. Do not judge fraud.
+1. Find the company's significant accounting estimates for fiscal {t} in 10K_FY{t}: critical accounting policies \
+or estimates in MD&A, the notes on allowances, reserves, impairments, valuation of loans, receivables, \
+inventory, goodwill and long-lived assets, insurance loss reserves and reinsurance, revenue estimates (returns, \
+rebates, chargebacks), fair-value measurements, and Schedule II (valuation and qualifying accounts). Use \
+`outline` and `search` (for example: "estimate", "allowance", "reserve", "impair", "fair value", "appraisal", \
+"guarant", "collateral", "reinsurance", "retroactive", "past due", "aging", "Level 3") and READ the passages.
+2. For each significant estimate (usually 3 to 8), add ledger records (kind "narrative" or "figure", item \
+starting with "estimate: ") that state:
+   - the amount at fiscal {t} year-end and at fiscal {tm1} year-end;
+   - the method and the inputs the company says it used, quoted exactly: for example payments expected from \
+borrowers or guarantors, internal versus third-party valuations, age of appraisals, historical loss ratios, \
+prior-year percentages, aging of receivables, reinsurance recoveries and whether the contracts are retroactive;
+   - whether an input can be checked independently (third-party appraisal, cash received, market price) or rests \
+on management's own judgment; say which in the claim;
+   - any change in method or assumptions from fiscal {tm1}, and any sign the estimate moved against the trend of \
+the underlying risk (for example the reserve fell as a share of past-due or impaired balances).
+Each record must quote one line exactly as printed by `read`, with its doc_id and line. About 40 to 80 commands; \
+5 to 20 records. Do not repeat records already in the ledger (check with the ledger command first)."""
+
+
+def est_prompt(case, run):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, agent="est", sic_desc=meta["sic_desc"])
+    return HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n" + EST.format(**kw)
+
+
+PAIR5_STEP = """Step 1. Read ALL records of both companies. For each company, identify the ONE issue in the notes that best fits \
+that description: a named account, a direction (income or assets overstated, or a loss hidden). Estimate the \
+amount as a RANGE from figures in the notes (cite the record ids): a low estimate (the smallest misstatement \
+consistent with the notes) and a high estimate (the largest that the notes still support, for example excess \
+receivables over the prior-year collection period, or impaired balances with no reserve), and take the MIDPOINT. \
+Use the midpoint, not the low end, when you compare the two companies, and express it relative to total assets \
+and to pre-tax income. Records whose item starts with "estimate:" describe how management made its estimates: \
+an estimate that rests on management's own unverifiable inputs (internal valuations, expected payments from \
+guarantors, unadjusted prior-year percentages) while risk is rising supports a higher midpoint. Several records \
+may describe the same issue; treat them as one issue, not as more evidence.
+Step 2. Judge how well the filings explain that number. Business stress (losses, defaults, a downturn, a fund \
+winding down, customers not paying) is the pressure that leads managers to misstate; it is NOT an innocent \
+explanation. An allowance, reserve or impairment that looks too small while conditions get worse is exactly what \
+the SEC charges, so do not discount it because the company is in trouble. Count the number as explained only if \
+the filings give a specific, checkable reason that it is right (for example an independent appraisal, cash \
+collected after year-end, or a reconciliation that ties out). An error that the company itself disclosed and \
+corrected before or in the fiscal-{t} filings (for example in a restatement note or a reply to an SEC comment \
+letter) is NOT a hidden misstatement: the SEC charges numbers that were kept wrong, so give such a disclosed and \
+corrected error little weight, unless the correction itself looks incomplete.
+"""
+
+
+def pair5_prompt(x, y, run, out):
+    base = pair3_prompt(x, y, run, out)
+    i, j = base.index("Step 1."), base.index("Step 3.")
+    t = json.load(open(f"{ROOT}/{x}/store/case.json"))["fiscal_year"]
+    base = base[:i] + PAIR5_STEP.format(t=t) + base[j:]
+    return base.replace('"amount_usd": 0, "amount_formula": "...",',
+                        '"amount_low_usd": 0, "amount_high_usd": 0, "amount_mid_usd": 0, "amount_formula": "...", "mid_pct_assets": 0,')
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
@@ -820,6 +880,10 @@ if __name__ == "__main__":
         print(chk_prompt(*a[1:4])); sys.exit()
     if a[0] == "pair4":                                  # pair4 <x> <y> <run> <out>; pair3 + peer table
         print(pair4_prompt(*a[1:5])); sys.exit()
+    if a[0] == "est":                                    # est <case> <run>
+        print(est_prompt(*a[1:3])); sys.exit()
+    if a[0] == "pair5":                                  # pair5 <x> <y> <run> <out>; midpoint + disclosed-error rule
+        print(pair5_prompt(*a[1:5])); sys.exit()
     if a[0] == "contra":                                 # contra <case> <run>
         print(contra_prompt(*a[1:3])); sys.exit()
     if a[0] == "open":                                   # open <case> <run>
