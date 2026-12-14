@@ -754,12 +754,56 @@ def open_prompt(case, run):
     return HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n" + OPEN.format(**kw)
 
 
+CONTRA = """Your step: cross-document NUMBER checker. You do not judge whether there is fraud and you do not list red \
+flags. You look for one thing only: the same number reported differently in two documents, where the later document \
+gives no explanation for the change. You do not need the ledger commands.
+
+Do these three comparisons, in this order:
+1. Prior-year comparatives. In 10K_FY{t}, take the fiscal-{tm1} column of the balance sheet, income statement and \
+cash flow statement, and the fiscal-{tm1} figures in the notes for receivables, allowances, reserves, inventory, \
+revenue by segment, and loans or loss reserves for a bank or insurer. Compare each with the same figure as first \
+published in 10K_FY{tm1}. Do the same for 10K_FY{tm1} against 10K_FY{tm2} if both are in the store.
+2. Press releases against filings. Search the 8-K filings (and their exhibits) for earnings releases for fiscal {t} \
+and fiscal {tm1} quarters and years. Compare revenue, net income, EPS, total assets, receivables, reserves and \
+other headline figures with the same period in the 10-Q or 10-K filed later.
+3. SEC letters against filings. If the store has CORRESP or UPLOAD letters, compare any figure the company or the \
+SEC states in them with the same figure in the filings.
+
+For every difference you find:
+- Copy both numbers exactly as printed, with their documents, line numbers and quotes (each quote at most 300 \
+characters, copied exactly from `read` output, containing the number).
+- Give the multiplier that turns each printed number into the units of the fiscal-{t} balance sheet in 10K_FY{t} \
+(for example 1 if both are in thousands, 0.001 if a press release prints dollars and the 10-K thousands).
+- Look for an explanation in the later document and its notes: restatement, reclassification, discontinued \
+operations, an acquisition or disposal, a change in accounting principle, or a stated correction. Search for these \
+words near the item. Set explained to true and copy the explaining sentence if you find one; otherwise false.
+- Skip rounding differences (under 1% of the item) and differences that only come from a change of units.
+
+Work through all three comparisons before you stop (about 60 to 120 commands). Write \
+data/audit_v5/{case}/runs/{run}/contra.json (use python3) as:
+{{"units_fy{t}": "thousands|millions|dollars", "checked": {{"prior_year": "what you compared", "press_releases": "...", \
+"letters": "..."}}, "items": [{{"type": "prior_year|press_release|letter", "item": "account and period", \
+"a": {{"doc_id": "earlier document", "line": 0, "quote": "...", "value": 0, "mult": 1}}, \
+"b": {{"doc_id": "later document", "line": 0, "quote": "...", "value": 0, "mult": 1}}, \
+"explained": false, "explanation_quote": "", "explanation_doc": "", "note": "one sentence"}}]}}
+Keep your final reply to one line: "done: <n> items, output <file>"."""
+
+
+def contra_prompt(case, run):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, tm2=t - 2, agent="contra", sic_desc=meta["sic_desc"])
+    return HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n" + CONTRA.format(**kw)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
     if a[0] == "chk":                                    # chk <R|A|L|P|U> <case> <run>
         print(chk_prompt(*a[1:4])); sys.exit()
+    if a[0] == "contra":                                 # contra <case> <run>
+        print(contra_prompt(*a[1:3])); sys.exit()
     if a[0] == "open":                                   # open <case> <run>
         print(open_prompt(*a[1:3])); sys.exit()
     if a[0] == "pair3":                                  # pair3 <x> <y> <run> <out>
