@@ -872,6 +872,37 @@ def pair5_prompt(x, y, run, out):
                         '"amount_low_usd": 0, "amount_high_usd": 0, "amount_mid_usd": 0, "amount_formula": "...", "mid_pct_assets": 0,')
 
 
+BLIND = """Your step: audit of accounting estimates (PCAOB AS 2501). You work alone and directly from the documents; \
+there is no ledger for you, so ignore the ledger commands and do not write ledger records.
+1. Identify the company's significant accounting estimates for fiscal {t}: the ones whose reasonable range could \
+change pre-tax income by a material amount. Use `outline`, `search` and `read` on 10K_FY{t}, and earlier filings \
+where useful.
+2. For each significant estimate (usually 3 to 6), find out how management made it: the method; the key inputs and \
+assumptions; which inputs can be checked independently and which rest on management's own judgment; any change from \
+fiscal {tm1}; and whether the estimate moved against the trend of the underlying risk. READ the passages and quote \
+them exactly.
+3. Pick the ONE estimate most likely to be materially misstated in the company's favour. State the specific \
+mechanism by which it could be too favourable, and estimate the possible misstatement as a RANGE in USD with an \
+explicit formula from figures you quoted: low = the smallest misstatement consistent with the documents, high = the \
+largest the documents still support, mid = the midpoint. Express mid as a percent of fiscal-{t} pre-tax income.
+About 40 to 100 commands. When done, write ONE JSON file to {out} (create its folder; you may use `python3 -c` or a \
+heredoc for this one write) with keys:
+{{"estimates": [{{"name": "", "amount_usd": 0, "method_and_inputs": "", "unverifiable_inputs": "", \
+"change_from_prior_year": "", "against_risk_trend": "", "quotes": [{{"doc_id": "", "line": 0, "quote": ""}}]}}], \
+"top": {{"estimate": "", "mechanism": "", "low_usd": 0, "high_usd": 0, "mid_usd": 0, "formula": "", \
+"mid_pct_pretax": 0, "confidence": "low|medium|high"}}}}
+Your final reply to the orchestrator is one line: "done: output {out}"."""
+
+
+def blind_prompt(case, run, k):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    t = meta["fiscal_year"]
+    out = f"{ROOT}/{case}/runs/{run}/blind_{k}.json"
+    kw = dict(case=case, run=run, t=t, tm1=t - 1, agent=f"blind{k}", sic_desc=meta["sic_desc"], out=out)
+    head = HEAD.format(**kw).replace('- Keep your final reply to the orchestrator to one line: "done: <n> ledger records, output <file>".\n', "")
+    return head + "\n" + EXTRA_CMDS.format(**kw) + "\n" + BLIND.format(**kw)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
@@ -880,6 +911,8 @@ if __name__ == "__main__":
         print(chk_prompt(*a[1:4])); sys.exit()
     if a[0] == "pair4":                                  # pair4 <x> <y> <run> <out>; pair3 + peer table
         print(pair4_prompt(*a[1:5])); sys.exit()
+    if a[0] == "blind":                                  # blind <case> <run> <k>
+        print(blind_prompt(*a[1:4])); sys.exit()
     if a[0] == "est":                                    # est <case> <run>
         print(est_prompt(*a[1:3])); sys.exit()
     if a[0] == "pair5":                                  # pair5 <x> <y> <run> <out>; midpoint + disclosed-error rule
