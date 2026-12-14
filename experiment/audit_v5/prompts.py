@@ -796,12 +796,30 @@ def contra_prompt(case, run):
     return HEAD.format(**kw) + "\n" + EXTRA_CMDS.format(**kw) + "\n" + CONTRA.format(**kw)
 
 
+PEER_ADD = """
+Also read this file (with cat), which gives industry norms for both companies:
+  data/audit_v5/{x}/runs/{run}/peers_{x}_{y}.md
+Use it to decide how unusual each number is. A ratio inside the range of the three peers is common in this \
+industry and is weak evidence on its own. A ratio outside the range of all three peers, in the direction that \
+would overstate income or assets, is stronger evidence. When an issue you pick in Step 1 involves one of these \
+ratios, say in "why" where the company falls against its peers.
+"""
+
+
+def pair4_prompt(x, y, run, out):
+    base = pair3_prompt(x, y, run, out).replace("read ONLY these two files", "read ONLY these two files and the peer file named below")
+    i = base.index("What the SEC charges")
+    return base[:i] + PEER_ADD.format(x=x, y=y, run=run).lstrip("\n") + base[i:]
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
         print(pair_prompt(*a[1:6])); sys.exit()
     if a[0] == "chk":                                    # chk <R|A|L|P|U> <case> <run>
         print(chk_prompt(*a[1:4])); sys.exit()
+    if a[0] == "pair4":                                  # pair4 <x> <y> <run> <out>; pair3 + peer table
+        print(pair4_prompt(*a[1:5])); sys.exit()
     if a[0] == "contra":                                 # contra <case> <run>
         print(contra_prompt(*a[1:3])); sys.exit()
     if a[0] == "open":                                   # open <case> <run>
