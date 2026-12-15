@@ -15,9 +15,9 @@ plt.rcParams["font.family"] = ["Noto Sans CJK TC", "Noto Sans CJK JP", "sans-ser
 OUT = Path(__file__).parent / "src" / "fig" / "architecture.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-fig, ax = plt.subplots(figsize=(10, 7.0), dpi=200)
+fig, ax = plt.subplots(figsize=(10, 6.6), dpi=200)
 ax.set_xlim(0, 100)
-ax.set_ylim(0, 70)
+ax.set_ylim(0, 66)
 ax.axis("off")
 
 INK, MUTED, ACCENT, FILL, LINE = "#222222", "#555555", "#1f4e79", "#f2f2f2", "#888888"
@@ -36,14 +36,13 @@ def arrow(x1, y1, x2, y2):
 
 
 # data & evidence
-rbox(1, 50.5, 98, 18.5)
-label(50, 66.4, "Data & Evidence", 10.5, True)
-for i, t in enumerate(["10-K（化名）", "財務數字", "同業 10-K", "8-K、委託書、SEC 意見信"]):
+rbox(1, 52, 98, 13)
+label(50, 62.4, "Data & Evidence（只用 10-K 申報日前已公開的資料）", 10.5, True)
+for i, t in enumerate(["10-K", "財務數字", "同業 10-K", "8-K、委託書、SEC 意見信"]):
     x = 3 + i * 24
-    rbox(x, 57.5, 22, 5.5, fc=FILL)
-    label(x + 11, 60.25, t, 9.3)
-label(50, 53.2, "記憶控制：全部化名＋只用申報日前的資料", 9.6, True, color=ACCENT)
-arrow(50, 50.1, 50, 47.6)
+    rbox(x, 54, 22, 5.5, fc=FILL)
+    label(x + 11, 56.75, t, 9.3)
+arrow(50, 51.6, 50, 47.6)
 
 # audit workflow
 rbox(1, 31, 98, 16)
