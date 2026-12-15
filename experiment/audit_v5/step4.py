@@ -6,6 +6,9 @@ v2 (2026-12-15, user-approved design change, not yet run):
   - contradiction counts only if code verifies both sides: both quotes found in their documents with the value
     in the quote or nearby lines, different documents, same date, same account name (normalized words equal),
     values differ by >= 1% and the difference passes the materiality gate.
+v2.1 (2026-12-15, user): both contradiction dates must fall inside the test fiscal year
+    (period end of FY t from annual/annual.json, minus one year, exclusive). Env STEP4_GATE=0 (exploratory)
+    drops the materiality gate for issues and for contradiction differences.
 """
 import json, math, re, sys, csv
 
@@ -14,6 +17,21 @@ MULT = {"trigger": 3.0, "contradiction": 3.0,
         "explanation": {"management_only": 2.0, "none": 1.5, "verifiable": 0.5},
         "direction": {"favorable": 1.0, "unclear": 1.0, "unfavorable": 0.3}}
 GATE_ASSETS, GATE_PRETAX, FLOOR = 0.005, 0.05, 0.5
+import os
+USE_GATE = os.environ.get("STEP4_GATE", "1") != "0"
+
+
+def material(x, ta, pt):
+    if not USE_GATE:
+        return True
+    return bool((ta and x >= GATE_ASSETS * ta) or (pt and x >= GATE_PRETAX * pt))
+
+
+def fy_window(case):
+    """(start exclusive, end inclusive) ISO dates of the test fiscal year."""
+    fy = json.load(open(f"{ROOT}/{case}/store/case.json"))["fiscal_year"]
+    end = next(r["period"] for r in json.load(open(f"{ROOT}/{case}/annual/annual.json")) if r["fy"] == fy)
+    return f"{int(end[:4]) - 1}{end[4:10]}", end[:10]
 
 
 def num(x):
@@ -53,6 +71,9 @@ def contradiction_ok(case, c, ta, pt):
         return False, "same document"
     if str(a["date"]).strip()[:10] != str(b["date"]).strip()[:10]:
         return False, "different date"
+    lo, hi = fy_window(case)
+    if not (lo < str(a["date"]).strip()[:10] <= hi):
+        return False, "outside test year"
     if acct_words(a["account"]) != acct_words(b["account"]) or not acct_words(a["account"]):
         return False, "different account"
     for side in (a, b):
@@ -67,7 +88,7 @@ def contradiction_ok(case, c, ta, pt):
     diff = abs(va - vb)
     if not max(abs(va), abs(vb)) or diff / max(abs(va), abs(vb)) < 0.01:
         return False, "difference < 1%"
-    if not ((ta and diff >= GATE_ASSETS * ta) or (pt and diff >= GATE_PRETAX * pt)):
+    if not material(diff, ta, pt):
         return False, "difference immaterial"
     return True, "verified"
 
@@ -81,8 +102,7 @@ def issue_score(it, ta, pt, case=None):
         amt = num(a.get("high_usd"))
     if amt is None:
         return None, "no_amount"
-    ok = (ta and amt >= GATE_ASSETS * ta) or (pt and amt >= GATE_PRETAX * pt)
-    if not ok:
+    if not material(amt, ta, pt):
         return None, "immaterial"
     s = 1.0
     if (it.get("trigger") or {}).get("present"):
