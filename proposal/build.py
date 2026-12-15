@@ -39,6 +39,7 @@ VENUE = {
     "huang2023": "In International Conference on Learning Representations (ICLR), 2024. arXiv:2310.01798",
     "du2023": "In Proceedings of the 41st International Conference on Machine Learning (ICML), 2024. arXiv:2305.14325",
     "auditagent": "arXiv preprint arXiv:2510.00156, 2025",
+    "xiong2024": "In Proceedings of the Twelfth International Conference on Learning Representations (ICLR), 2024. arXiv:2306.13063",
 }
 YEAR_FIX = {"bertomeu2021": 2021, "purda2015": 2015, "huang2014": 2014, "dyck2024": 2024}
 KEY_ALIAS = {"glasserman2023": "glasserman", "umar_arxiv": "umararx"}
