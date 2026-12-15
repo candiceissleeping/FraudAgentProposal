@@ -912,7 +912,8 @@ which real company this is. Every field you fill must cite record ids from the f
 a field, write false / "none" / null. Never guess beyond the notes.
 
 Step A, group. Group the records into ISSUES: one issue = one account or asset and one underlying event or \
-estimate (several records about the same thing are ONE issue). Keep only issues where a number in the fiscal-{t} \
+estimate (several records about the same thing are ONE issue; a revenue amount and its receivable are ONE issue; \
+do not cite the same record in two issues). Keep only issues where a number in the fiscal-{t} \
 statements could be wrong (an account balance, an allowance, reserve, impairment, valuation, revenue or expense). \
 Skip records that are only background figures. Usually 2 to 8 issues.
 
@@ -930,9 +931,12 @@ change, going-concern doubt, missed guidance), SEC comment letters, general econ
 appraisal or valuation, cash collected after year-end, market price, a reconciliation that ties out); \
 "management_only" if the reason rests on management's own assessment, internal estimates or projections; "none" \
 if no reason is given.
-- contradiction: true only if ANOTHER filing of the company (a different doc_id: 8-K, 10-Q, letter reply, earlier \
-10-K) states a number or fact inconsistent with this issue's number or assertion, with no reconciliation. \
-Inconsistencies inside one document do not count. List the two doc_ids.
+- contradiction: present true only if ANOTHER filing of the company (a different doc_id: 8-K, 10-Q, letter \
+reply, earlier 10-K) gives a different number for the SAME account at the SAME date, with no reconciliation. For \
+each side a and b give doc_id, line, quote (copied exactly from the notes or filing), account (the account name as \
+printed), date (YYYY-MM-DD of the balance or period end), value (the number as printed) and mult (1, 1000 or \
+1000000 to convert it to USD). A program checks both sides; if any part is missing or does not check out, the \
+field does not count.
 - self_corrected: true if the company itself disclosed and corrected this error (restatement note, reply to an \
 SEC letter admitting it, out-of-period adjustment).
 - amount: low_usd, high_usd, mid_usd of the possible misstatement, each with a formula from cited figures; low = \
@@ -945,7 +949,9 @@ Write ONE JSON file to {out} (create the folder; use python3 for this one write)
 {{"total_assets_usd": 0, "pretax_income_usd": 0, "fy_records": [], "issues": [{{"issue": "", "account": "", \
 "records": [], "direction": "favorable|unfavorable|unclear", "trigger": {{"present": false, "event": "", \
 "records": []}}, "explanation": {{"type": "verifiable|management_only|none", "records": []}}, "contradiction": \
-{{"present": false, "docs": [], "records": []}}, "self_corrected": false, "amount": {{"low_usd": 0, "high_usd": 0, \
+{{"present": false, "records": [], "a": {{"doc_id": "", "line": 0, "quote": "", "account": "", "date": "", \
+"value": 0, "mult": 1}}, "b": {{"doc_id": "", "line": 0, "quote": "", "account": "", "date": "", "value": 0, \
+"mult": 1}}}}, "self_corrected": false, "amount": {{"low_usd": 0, "high_usd": 0, \
 "mid_usd": 0, "unquantifiable": false, "formula": "", "records": []}}}}]}}
 Your final reply is one line: "done: output {out}"."""
 

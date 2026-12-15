@@ -1,5 +1,13 @@
-"""New Step 4 scoring: per-issue evidence form filled by an LLM, scored by code (pre-reg pilot_design.md §24)."""
-import json, math, sys, csv
+"""New Step 4 scoring: per-issue evidence form filled by an LLM, scored by code (pre-reg pilot_design.md §24).
+
+v2 (2026-12-15, user-approved design change, not yet run):
+  - merge: issues that cite the same ledger record are merged into one issue; the merged issue keeps the
+    highest member score (no merging on similar amounts);
+  - contradiction counts only if code verifies both sides: both quotes found in their documents with the value
+    in the quote or nearby lines, different documents, same date, same account name (normalized words equal),
+    values differ by >= 1% and the difference passes the materiality gate.
+"""
+import json, math, re, sys, csv
 
 ROOT = "data/audit_v5"
 MULT = {"trigger": 3.0, "contradiction": 3.0,
@@ -15,7 +23,56 @@ def num(x):
         return None
 
 
-def issue_score(it, ta, pt):
+STOP = {"of", "the", "and", "for", "&", "a", "an", "to", "in", "on", "net", "total"}
+
+
+def acct_words(name):
+    w = re.findall(r"[a-z]+", str(name or "").lower())
+    out = set()
+    for x in w:
+        if x in STOP:
+            continue
+        if x.endswith("ies") and len(x) > 4:
+            x = x[:-3] + "y"
+        elif x.endswith("s") and not x.endswith("ss") and len(x) > 3:
+            x = x[:-1]
+        out.add(x)
+    return out
+
+
+def contradiction_ok(case, c, ta, pt):
+    """Code check of the contradiction field; returns (ok, reason)."""
+    if not c or not c.get("present"):
+        return False, "not claimed"
+    from experiment.audit_v5.contra import side_ok
+    a, b = c.get("a") or {}, c.get("b") or {}
+    for k in ("doc_id", "quote", "account", "date", "value"):
+        if not a.get(k) or not b.get(k):
+            return False, f"missing {k}"
+    if a["doc_id"] == b["doc_id"]:
+        return False, "same document"
+    if str(a["date"]).strip()[:10] != str(b["date"]).strip()[:10]:
+        return False, "different date"
+    if acct_words(a["account"]) != acct_words(b["account"]) or not acct_words(a["account"]):
+        return False, "different account"
+    for side in (a, b):
+        ok, why = side_ok(case, side)
+        if not ok:
+            return False, why
+    try:
+        va = float(a["value"]) * float(a.get("mult") or 1)
+        vb = float(b["value"]) * float(b.get("mult") or 1)
+    except (TypeError, ValueError):
+        return False, "bad value"
+    diff = abs(va - vb)
+    if not max(abs(va), abs(vb)) or diff / max(abs(va), abs(vb)) < 0.01:
+        return False, "difference < 1%"
+    if not ((ta and diff >= GATE_ASSETS * ta) or (pt and diff >= GATE_PRETAX * pt)):
+        return False, "difference immaterial"
+    return True, "verified"
+
+
+def issue_score(it, ta, pt, case=None):
     if it.get("self_corrected"):
         return None, "self_corrected"
     a = it.get("amount") or {}
@@ -31,20 +88,53 @@ def issue_score(it, ta, pt):
     if (it.get("trigger") or {}).get("present"):
         s *= MULT["trigger"]
     s *= MULT["explanation"].get((it.get("explanation") or {}).get("type"), 1.0)
-    if (it.get("contradiction") or {}).get("present"):
+    if case is not None:
+        if contradiction_ok(case, it.get("contradiction"), ta, pt)[0]:
+            s *= MULT["contradiction"]
+    elif (it.get("contradiction") or {}).get("present"):        # v1 behaviour (unverified), kept for old runs
         s *= MULT["contradiction"]
     s *= MULT["direction"].get(it.get("direction"), 1.0)
     return s, "scored"
 
 
-def firm(case, run, name):
+def merge_groups(issues):
+    """Union issues that cite at least one common ledger record."""
+    parent = list(range(len(issues)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    owner = {}
+    for i, it in enumerate(issues):
+        for r in set(it.get("records") or []):
+            if r in owner:
+                parent[find(i)] = find(owner[r])
+            else:
+                owner[r] = i
+    groups = {}
+    for i in range(len(issues)):
+        groups.setdefault(find(i), []).append(i)
+    return list(groups.values())
+
+
+def firm(case, run, name, version=2):
     d = json.load(open(f"{ROOT}/{case}/runs/{run}/step4/{name}.json"))
     ta, pt = num(d.get("total_assets_usd")), num(d.get("pretax_income_usd"))
+    issues = d.get("issues", [])
     rows = []
-    for it in d.get("issues", []):
-        s, why = issue_score(it, ta, pt)
+    for it in issues:
+        s, why = issue_score(it, ta, pt, case if version >= 2 else None)
         rows.append((s, why, it.get("issue", "")[:80]))
-    scores = sorted([r[0] for r in rows if r[0] is not None], reverse=True)
+    if version >= 2:
+        scores = []
+        for g in merge_groups(issues):
+            member = [rows[i][0] for i in g if rows[i][0] is not None]
+            if member:
+                scores.append(max(member))
+        scores.sort(reverse=True)
+    else:
+        scores = sorted([r[0] for r in rows if r[0] is not None], reverse=True)
     return scores, rows
 
 
@@ -58,7 +148,9 @@ def compare(sf, sc):
 
 
 if __name__ == "__main__":
-    # pairs <name> <pv_csv> f:c:run ...
+    # pairs <name> <pv_csv> f:c:run ...   (env STEP4_VERSION=1 for the original scoring)
+    import os
+    ver = int(os.environ.get("STEP4_VERSION", "2"))
     name, pvcsv = sys.argv[2], sys.argv[3]
     pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
     w = csv.writer(sys.stdout)
@@ -66,8 +158,8 @@ if __name__ == "__main__":
                 "form_ok", "p_formF", "formF_ok"])
     for spec in sys.argv[4:]:
         f, c, run = spec.split(":")
-        sf, _ = firm(f, run, name)
-        sc, _ = firm(c, run, name)
+        sf, _ = firm(f, run, name, ver)
+        sc, _ = firm(c, run, name, ver)
         ok = compare(sf, sc)
         top_f, top_c = max(sf[0] if sf else 0, FLOOR), max(sc[0] if sc else 0, FLOOR)
         lg = math.log(top_f / top_c) + float(pv[f]["pv_fraud"]) - float(pv[f]["pv_control"])
