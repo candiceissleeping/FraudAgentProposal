@@ -903,6 +903,58 @@ def blind_prompt(case, run, k):
     return head + "\n" + EXTRA_CMDS.format(**kw) + "\n" + BLIND.format(**kw)
 
 
+STEP4 = """You fill in a fixed evidence form for ONE U.S.-listed company (pseudonymized; industry: {sic}) for \
+fiscal {t}. You do not decide whether there was fraud and you give no probability; a program scores your form.
+Input: the investigators' working notes (ledger) for this company, one JSON record per line, taken from its SEC \
+filings filed up to its fiscal-{t} annual report: data/audit_v5/{case}/runs/{run}/ledger.jsonl
+Rules: read ONLY that file, with cat or python3; use no other file, command or web tool; do not try to work out \
+which real company this is. Every field you fill must cite record ids from the file. If the notes do not support \
+a field, write false / "none" / null. Never guess beyond the notes.
+
+Step A, group. Group the records into ISSUES: one issue = one account or asset and one underlying event or \
+estimate (several records about the same thing are ONE issue). Keep only issues where a number in the fiscal-{t} \
+statements could be wrong (an account balance, an allowance, reserve, impairment, valuation, revenue or expense). \
+Skip records that are only background figures. Usually 2 to 8 issues.
+
+Step B, fill for each issue:
+- direction: "favorable" if the possible error makes income or assets look better or hides a loss; \
+"unfavorable" if it makes them look worse; "unclear".
+- trigger: true only if the notes show an EXTERNAL event tied directly to THIS account or asset, dated in or \
+before the filing, and the related number did not move in line with it. Allowed events: bankruptcy, default or \
+non-payment of a named customer, lessee, borrower or other counterparty; assets returned or repossessed; a stated \
+decline in market or collateral value of these specific assets; loss or cancellation of a major contract or \
+customer tied to the account; a recall or regulator action affecting the asset; the company admitting past-due \
+balances in this account. NOT triggers: company-level stress (losses, covenant breach, late filing, management \
+change, going-concern doubt, missed guidance), SEC comment letters, general economic statements.
+- explanation: "verifiable" if the filings give a reason that can be checked independently (third-party \
+appraisal or valuation, cash collected after year-end, market price, a reconciliation that ties out); \
+"management_only" if the reason rests on management's own assessment, internal estimates or projections; "none" \
+if no reason is given.
+- contradiction: true only if ANOTHER filing of the company (a different doc_id: 8-K, 10-Q, letter reply, earlier \
+10-K) states a number or fact inconsistent with this issue's number or assertion, with no reconciliation. \
+Inconsistencies inside one document do not count. List the two doc_ids.
+- self_corrected: true if the company itself disclosed and corrected this error (restatement note, reply to an \
+SEC letter admitting it, out-of-period adjustment).
+- amount: low_usd, high_usd, mid_usd of the possible misstatement, each with a formula from cited figures; low = \
+smallest consistent with the notes, high = largest the notes still support. If it cannot be measured, set \
+unquantifiable true and still give high_usd as an upper bound with its formula.
+Also give total_assets_usd and pretax_income_usd for fiscal {t} (cite records; for a fund or partnership without \
+tax, net income).
+
+Write ONE JSON file to {out} (create the folder; use python3 for this one write) with keys:
+{{"total_assets_usd": 0, "pretax_income_usd": 0, "fy_records": [], "issues": [{{"issue": "", "account": "", \
+"records": [], "direction": "favorable|unfavorable|unclear", "trigger": {{"present": false, "event": "", \
+"records": []}}, "explanation": {{"type": "verifiable|management_only|none", "records": []}}, "contradiction": \
+{{"present": false, "docs": [], "records": []}}, "self_corrected": false, "amount": {{"low_usd": 0, "high_usd": 0, \
+"mid_usd": 0, "unquantifiable": false, "formula": "", "records": []}}}}]}}
+Your final reply is one line: "done: output {out}"."""
+
+
+def step4_prompt(case, run, out):
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    return STEP4.format(case=case, run=run, out=out, t=meta["fiscal_year"], sic=meta["sic_desc"])
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "pair":                                   # pair <x> <y> <run> <variant> <out>
@@ -911,6 +963,8 @@ if __name__ == "__main__":
         print(chk_prompt(*a[1:4])); sys.exit()
     if a[0] == "pair4":                                  # pair4 <x> <y> <run> <out>; pair3 + peer table
         print(pair4_prompt(*a[1:5])); sys.exit()
+    if a[0] == "step4":                                  # step4 <case> <run> <out>
+        print(step4_prompt(*a[1:4])); sys.exit()
     if a[0] == "blind":                                  # blind <case> <run> <k>
         print(blind_prompt(*a[1:4])); sys.exit()
     if a[0] == "est":                                    # est <case> <run>
