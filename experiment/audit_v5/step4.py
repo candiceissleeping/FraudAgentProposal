@@ -9,6 +9,10 @@ v2 (2026-12-15, user-approved design change, not yet run):
 v2.1 (2026-12-15, user): both contradiction dates must fall inside the test fiscal year
     (period end of FY t from annual/annual.json, minus one year, exclusive). Env STEP4_GATE=0 (exploratory)
     drops the materiality gate for issues and for contradiction differences.
+v2.2 (2026-12-15, user "好 試試"): ties on the top score are broken by the top issue's amount as a share of
+    a size base, not by the second-highest issue. Base = max(|pretax income|, 1% of total assets), so loss or
+    near-zero-profit firms are not scaled by a tiny denominator (1% of assets ~ a normal pretax return).
+    Among top-scored issues the largest amount is used. Still equal -> 0.5. Env STEP4_TIE=second restores v2.1.
 """
 import json, math, re, sys, csv
 
@@ -93,6 +97,16 @@ def contradiction_ok(case, c, ta, pt):
     return True, "verified"
 
 
+def issue_amount(it):
+    a = it.get("amount") or {}
+    amt = num(a.get("high_usd")) if a.get("unquantifiable") else num(a.get("mid_usd"))
+    return amt if amt is not None else num(a.get("high_usd"))
+
+
+def size_base(ta, pt):
+    return max(pt or 0.0, 0.01 * (ta or 0.0)) or None
+
+
 def issue_score(it, ta, pt, case=None):
     if it.get("self_corrected"):
         return None, "self_corrected"
@@ -158,6 +172,28 @@ def firm(case, run, name, version=2):
     return scores, rows
 
 
+def firm_top(case, run, name):
+    """(top score, top issue amount / size base) for the v2.2 tie-break."""
+    d = json.load(open(f"{ROOT}/{case}/runs/{run}/step4/{name}.json"))
+    ta, pt = num(d.get("total_assets_usd")), num(d.get("pretax_income_usd"))
+    scored = [(issue_score(it, ta, pt, case)[0], issue_amount(it)) for it in d.get("issues", [])]
+    scored = [x for x in scored if x[0] is not None]
+    if not scored:
+        return 0.0, 0.0
+    top = max(x[0] for x in scored)
+    amt = max(x[1] or 0.0 for x in scored if x[0] == top)
+    base = size_base(ta, pt)
+    return top, (amt / base if base else 0.0)
+
+
+def compare_pct(tf, tc):
+    if tf[0] != tc[0]:
+        return 1.0 if tf[0] > tc[0] else 0.0
+    if tf[1] != tc[1]:
+        return 1.0 if tf[1] > tc[1] else 0.0
+    return 0.5
+
+
 def compare(sf, sc):
     for i in range(max(len(sf), len(sc))):
         a = sf[i] if i < len(sf) else 0.0
@@ -180,7 +216,11 @@ if __name__ == "__main__":
         f, c, run = spec.split(":")
         sf, _ = firm(f, run, name, ver)
         sc, _ = firm(c, run, name, ver)
-        ok = compare(sf, sc)
+        if os.environ.get("STEP4_TIE", "pct") == "second" or ver < 2:
+            ok = compare(sf, sc)
+        else:
+            tf, tc = firm_top(f, run, name), firm_top(c, run, name)
+            ok = compare_pct(tf, tc)
         top_f, top_c = max(sf[0] if sf else 0, FLOOR), max(sc[0] if sc else 0, FLOOR)
         lg = math.log(top_f / top_c) + float(pv[f]["pv_fraud"]) - float(pv[f]["pv_control"])
         p = 1 / (1 + math.exp(-lg))
