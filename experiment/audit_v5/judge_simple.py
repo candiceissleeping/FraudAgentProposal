@@ -4,6 +4,7 @@
   python3 -m experiment.audit_v5.judge_simple prompt <case> <run> <k>  # judge prompt, repeat k
   python3 -m experiment.audit_v5.judge_simple check <case> <run> <k>   # verify the judge's quotes
   python3 -m experiment.audit_v5.judge_simple pair <x> <y> <run>       # compare two companies' probabilities
+  (add --s12 to prompt / check / pair for the version that also reads Steps 1-2, steps12.py; outputs judge_s12_<k>)
 
 Design (results/audit_v5 design doc, Step 3 program part + a one-agent Step 4):
   The program turns the tables into signals; it applies no threshold and makes no judgement, it only ranks.
@@ -139,40 +140,50 @@ Write ONE JSON file {out} (use python3) with keys:
 Give at most 3 issues, most suspicious first. Your final reply is one line: "done: output {out}"."""
 
 
-def judge_out(case, run, k):
-    return f"{tdir(case, run)}/judge_{k}.json"
+S12_ADD = """
+
+Steps 1 and 2 have been done. Also read {s12} (with cat): the risk profile (K1..), the fraud hypotheses (H1..) and the fraud-triangle table; 'counted' marks triangle items backed by a checked quote. Test EVERY hypothesis against the signals and the documents before you give the probability (Step 3, AS 1105 / AS 2305 / AS 2501): look for its footprint and for the evidence that would refute it. Pressure or opportunity alone is not evidence of misstatement; use the counted triangle items only to weigh how suspicious a supported hypothesis is. Add to your JSON the key "hypotheses": [{{"id": "H1", "conclusion": "supported|refuted|uncertain", "why": "", "evidence": [{{"doc_id": "", "line": 0, "quote": ""}}]}}], and in each issue the key "hypothesis_ids"."""
 
 
-def prompt(case, run, k):
+def judge_out(case, run, k, s12=False):
+    return f"{tdir(case, run)}/judge{'_s12' if s12 else ''}_{k}.json"
+
+
+def prompt(case, run, k, s12=False):
     meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
     t = meta["fiscal_year"]
     docs = [d["doc_id"] for d in quarter_docs(case, t)] + [f"10K_FY{t}", f"10K_FY{t - 1}"]
-    return JUDGE.format(case=case, t=t, sic=meta["sic_desc"], sig=f"{tdir(case, run)}/signals.md",
-                        docs=", ".join(docs), doc_csv=",".join(docs), out=judge_out(case, run, k))
+    out = judge_out(case, run, k, s12)
+    p = JUDGE.format(case=case, t=t, sic=meta["sic_desc"], sig=f"{tdir(case, run)}/signals.md",
+                     docs=", ".join(docs), doc_csv=",".join(docs), out=out)
+    if s12:
+        last = p.rindex("Your final reply")
+        p = p[:last].rstrip() + S12_ADD.format(s12=f"{tdir(case, run)}/steps12.md") + "\n" + p[last:]
+    return p
 
 
-def check(case, run, k):
-    j = json.load(open(judge_out(case, run, k)))
+def check(case, run, k, s12=False):
+    j = json.load(open(judge_out(case, run, k, s12)))
     ok = bad = 0
-    for iss in j.get("issues", []):
+    for iss in j.get("issues", []) + j.get("hypotheses", []):
         for e in iss.get("evidence", []):
             r = check_claim(case, {"id": "q", "kind": "narrative", "doc_id": e.get("doc_id"), "line": e.get("line"),
                                    "quote": e.get("quote"), "value": ""})
             e["check"] = r["status"]
             ok += r["status"] == "pass"
             bad += r["status"] != "pass"
-    json.dump(j, open(judge_out(case, run, k).replace(".json", "_checked.json"), "w"), indent=1)
+    json.dump(j, open(judge_out(case, run, k, s12).replace(".json", "_checked.json"), "w"), indent=1)
     print(f"{case} judge {k}: p={j.get('probability')} quotes pass {ok}, fail {bad}")
     return j
 
 
-def pair(x, y, run):
+def pair(x, y, run, s12=False):
     res = []
     for c in (x, y):
         ps = []
         k = 1
-        while os.path.exists(judge_out(c, run, k)):
-            ps.append(float(json.load(open(judge_out(c, run, k)))["probability"]))
+        while os.path.exists(judge_out(c, run, k, s12)):
+            ps.append(float(json.load(open(judge_out(c, run, k, s12)))["probability"]))
             k += 1
         res.append(sum(ps) / len(ps) if ps else None)
     print(f"{x} {res[0]}  {y} {res[1]}  higher: {x if res[0] > res[1] else y if res[1] > res[0] else 'tie'}")
@@ -182,9 +193,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "signals":
         signals(a[1], a[2])
-    elif a[0] == "prompt":
-        print(prompt(a[1], a[2], a[3]))
+    elif a[0] == "prompt":                              # add --s12 to include Steps 1 and 2
+        print(prompt(a[1], a[2], a[3], "--s12" in a))
     elif a[0] == "check":
-        check(a[1], a[2], a[3])
+        check(a[1], a[2], a[3], "--s12" in a)
     elif a[0] == "pair":
-        pair(a[1], a[2], a[3])
+        pair(a[1], a[2], a[3], "--s12" in a)
