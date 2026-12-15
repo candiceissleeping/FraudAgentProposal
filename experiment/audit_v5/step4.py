@@ -12,7 +12,9 @@ v2.1 (2026-12-15, user): both contradiction dates must fall inside the test fisc
 v2.2 (2026-12-15, user "好 試試"): ties on the top score are broken by the top issue's amount as a share of
     a size base, not by the second-highest issue. Base = max(|pretax income|, 1% of total assets), so loss or
     near-zero-profit firms are not scaled by a tiny denominator (1% of assets ~ a normal pretax return).
-    Among top-scored issues the largest amount is used. Still equal -> 0.5. Env STEP4_TIE=second restores v2.1.
+    Among top-scored issues the largest amount is used. Still equal -> 0.5. Opt-in with env STEP4_TIE=pct.
+DEFAULT (2026-12-15, user "step4 先用最好的"): v1-form setup = gate on, tie-break by second-highest issue,
+    fiscal-year date fix and record-based merge kept (test 11: 7/11, +F 7/11 on s4_1 forms).
 """
 import json, math, re, sys, csv
 
@@ -216,7 +218,7 @@ if __name__ == "__main__":
         f, c, run = spec.split(":")
         sf, _ = firm(f, run, name, ver)
         sc, _ = firm(c, run, name, ver)
-        if os.environ.get("STEP4_TIE", "pct") == "second" or ver < 2:
+        if os.environ.get("STEP4_TIE", "second") == "second" or ver < 2:
             ok = compare(sf, sc)
         else:
             tf, tc = firm_top(f, run, name), firm_top(c, run, name)
