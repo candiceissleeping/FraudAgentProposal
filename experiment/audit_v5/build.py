@@ -125,6 +125,8 @@ def build_mapping(case, cik, info_json, annual_rows):
                 s = re.sub(r"^(?:and|with|the|its|of)\s+", "", s, flags=re.I)
                 if not s[:1].isupper() or re.search(r"(?i)exhibit|^(?:a|an|with|new mexico|new york|new jersey)\b", s):
                     continue
+                if re.search(r"(?i)^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}", s):
+                    continue
                 core = re.sub(r"(?i)" + SUFFIXES + r"\s*$", "", s).strip(" ,.")
                 words = [w for w in re.split(r"[\s\-]+", core) if w]
                 if not (2 <= len(words) <= 7) or len(s) > 70 or re.search(r"(?i)subsidiar|jurisdiction|incorporat|organiz|name of", s):
