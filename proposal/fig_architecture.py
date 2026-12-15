@@ -15,58 +15,70 @@ plt.rcParams["font.family"] = ["Noto Sans CJK TC", "Noto Sans CJK JP", "sans-ser
 OUT = Path(__file__).parent / "src" / "fig" / "architecture.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-fig, ax = plt.subplots(figsize=(10, 6.4), dpi=200)
+fig, ax = plt.subplots(figsize=(10, 6.6), dpi=200)
 ax.set_xlim(0, 100)
-ax.set_ylim(0, 64)
+ax.set_ylim(0, 66)
 ax.axis("off")
 
-INK, MUTED, ACCENT, FILL, FILL2 = "#222222", "#555555", "#1f4e79", "#eef3f8", "#f6f6f6"
+INK, MUTED, ACCENT, FILL, LINE = "#222222", "#555555", "#1f4e79", "#f2f2f2", "#888888"
 
 
-def box(x, y, w, h, title, body="", fill=FILL, edge=ACCENT, tsize=11.5, bsize=9.2, dashed=False):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
-                                fc=fill, ec=edge, lw=1.3, ls="--" if dashed else "-"))
-    if body:
-        ax.text(x + w / 2, y + h - 2.3, title, ha="center", va="top", fontsize=tsize, color=INK, weight="bold")
-        ax.text(x + w / 2, y + h - 6.2, body, ha="center", va="top", fontsize=bsize, color=MUTED, linespacing=1.45)
-    else:
-        ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=tsize, color=INK, weight="bold")
+def rbox(x, y, w, h, fc="white", ec=LINE, lw=1.0, ls="-"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", fc=fc, ec=ec, lw=lw, ls=ls))
 
 
-def arrow(x1, y1, x2, y2, both=False, color=INK):
-    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="<|-|>" if both else "-|>",
-                                 mutation_scale=13, lw=1.2, color=color))
+def label(x, y, t, size=9.5, bold=False, color=INK, ha="center"):
+    ax.text(x, y, t, ha=ha, va="center", fontsize=size, color=color, weight="bold" if bold else "normal", linespacing=1.35)
 
 
-# input
-box(0.5, 42, 13, 14, "輸入", "化名後的\nFY T 10-K")
-steps = [
-    ("步驟一\n找風險", "AS 2110\n選出 1–2 個\n高風險科目\n方法四、五"),
-    ("步驟二\n想像手法", "AS 2401\n列出可能手法\n與應有痕跡\n方法一"),
-    ("步驟三\n分析與查證", "AS 2305、2501、\n1105\n數字對照、估計\n跨文件核對\n方法二、三"),
-    ("步驟四\n整體評估", "AS 2810\n發現是否一致\n偏向有利公司"),
+def arrow(x1, y1, x2, y2):
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=12, lw=1.1, color=MUTED))
+
+
+# data & evidence
+rbox(1, 52, 98, 13)
+label(50, 62.4, "Data & Evidence（化名＋只用申報日前的資料）", 10.5, True)
+for i, t in enumerate(["10-K（化名）", "財務數字", "同業 10-K", "8-K、委託書、SEC 意見信"]):
+    x = 3 + i * 24
+    rbox(x, 54, 22, 5.5, fc=FILL)
+    label(x + 11, 56.75, t, 9.3)
+arrow(50, 51.6, 50, 47.6)
+
+# audit workflow
+rbox(1, 31, 98, 16)
+label(4, 44.6, "Audit Workflow（PCAOB）", 10.5, True, ha="left")
+steps = [("Step 1 找風險", "AS 2110"), ("Step 2 設想造假", "AS 2401"),
+         ("Step 3 查證據", "AS 2305/2501/1105"), ("Step 4 整體評估", "AS 2810")]
+for i, (t, b) in enumerate(steps):
+    x = 3 + i * 19.5
+    rbox(x, 33, 16.5, 8.5, ec=ACCENT, lw=1.3)
+    label(x + 8.25, 38.9, t, 9.8, True)
+    label(x + 8.25, 35.4, b, 8.6, color=MUTED)
+    arrow(x + 16.9, 37.25, x + 19.1, 37.25)
+rbox(81, 33, 16, 8.5, ec=ACCENT, lw=1.3)
+label(89, 38.9, "舞弊機率", 9.8, True)
+label(89, 35.4, "＋證據清單", 8.6, color=MUTED)
+
+# methodology modules
+label(97, 27, "Methodology Modules", 10.5, True, ha="right")
+mods = [  # x, y, title, ref, target step index
+    (3, 15, "造假手法", "COSO、ACFE", 0),
+    (22.5, 15, "動機與機會", "舞弊三角", 1),
+    (42, 19, "數字對照", "Brazel 2009", 2),
+    (42, 10.5, "外部證據", "AS 1105、Dyck 2010", 2),
+    (42, 2, "同業 MD&A 對照", "Hoberg & Lewis 2017", 2),
 ]
-xs = [17, 35, 53, 71]
-for (t, b), x in zip(steps, xs):
-    ax.add_patch(FancyBboxPatch((x, 36), 15, 24, boxstyle="round,pad=0.4,rounding_size=1.2", fc=FILL, ec=ACCENT, lw=1.3))
-    ax.text(x + 7.5, 58.3, t, ha="center", va="top", fontsize=10.5, color=INK, weight="bold", linespacing=1.3)
-    ax.text(x + 7.5, 50.2, b, ha="center", va="top", fontsize=8.6, color=MUTED, linespacing=1.45)
-arrow(14, 49, 16.6, 49)
-for a, b in zip(xs[:-1], xs[1:]):
-    arrow(a + 15.5, 49, b - 0.4, 49)
-box(89.5, 42, 10, 14, "輸出", "舞弊分數\n前兩項\n疑點與來源", tsize=10.5, bsize=8.6)
-arrow(86.5, 49, 89.1, 49)
-
-# bottom row
-box(18, 6, 26, 17, "程式計算", "比率、成長率\n財務與非財務差距\n（代理人不自行算數）", fill=FILL2, edge=MUTED)
-ax.add_patch(FancyBboxPatch((47, 2), 28, 26, boxstyle="round,pad=0.4,rounding_size=1.2", fc="white", ec=MUTED, lw=1.1, ls="--"))
-ax.text(61, 26.3, "記憶控制：只收申報日前文件、一致化名", ha="center", va="center", fontsize=8.4, color=MUTED)
-box(49, 4, 24, 19, "證據庫（EDGAR）", "10-Q、8-K、委託書\nSEC 意見函、XBRL\n同業 10-K\n檢索、讀取、財務、同業工具", fill=FILL2, edge=MUTED, bsize=8.6)
-box(78, 6, 21, 17, "證據帳本", "每項發現的\n方向、金額、\n來源文件與位置", fill=FILL2, edge=MUTED, bsize=8.6)
-arrow(42, 23.6, 55, 35.6, both=True, color=MUTED)
-arrow(61, 28.6, 61, 35.6, both=True, color=MUTED)
-arrow(67, 35.6, 82, 23.6, color=MUTED)
-arrow(90, 23.6, 80, 35.6, color=MUTED)
+for x, y, t, r, k in mods:
+    rbox(x, y, 16.5, 7, fc=FILL)
+    label(x + 8.25, y + 4.6, t, 9.6, True)
+    label(x + 8.25, y + 1.9, r, 8.4, color=MUTED)
+for k in (0, 1):
+    cx = 3 + k * 19.5 + 8.25
+    arrow(cx, 22.4, cx, 32.6)
+arrow(50.25, 26.4, 50.25, 32.6)
+label(11.25, 12.4, "用於 Step 1、2", 8.6, color=MUTED)
+label(30.75, 12.4, "用於 Step 2、4（權重）", 8.6, color=MUTED)
+label(60.5, 14, "三項皆用於 Step 3", 8.6, color=MUTED, ha="left")
 
 fig.savefig(OUT, bbox_inches="tight", facecolor="white")
 print("saved", OUT)
