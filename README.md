@@ -28,6 +28,9 @@ GE 原本在名單中，但其 FY2016 10-K 在資料集中為空（年報以引�
   - 流程：`results/round5/protocol.md` → SEC 原始申報檔 → `raw_values.tsv`（人工讀值）→ `round5 features` → `check_review.tsv`（人工判定）→ `round5 evaluate`
 - 全部 102 份總表：`results/summary_table.csv`
 
+## 其他分支的文件
+其他分支的報告、提案與文獻筆記已彙整到 [`archive_branches/`](archive_branches/README.md)（2026-12-12）。
+
 ## 流程
 1. **抓資料** `python -m experiment.edgar_risk.fetch`
    逐年串流 Hugging Face 上的原始 jsonl（每年約 1.2 GB），只保留目標公司的列，不存整個檔案。
