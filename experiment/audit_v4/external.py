@@ -375,7 +375,12 @@ def build(case, cik, t):
         if st != "kept":
             continue
         g = group(r["form"])
-        docs = filing_docs(cik, r["acc"])
+        try:
+            docs = filing_docs(cik, r["acc"])
+        except Exception as e:                           # EDGAR 5xx on one filing: record it and go on
+            row["status"] = f"fetch_failed: {e}"
+            print("FETCH FAILED", r["form"], r["filed"], r["acc"], e, flush=True)
+            continue
         if g == "10q":
             d = main_doc(docs, r["form"])
             row["file"] = f"10q/{r['filed']}_{r['period']}{'_amended' if r['form'].endswith('/A') else ''}.txt"

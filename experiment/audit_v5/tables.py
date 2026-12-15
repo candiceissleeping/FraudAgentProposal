@@ -116,7 +116,7 @@ def quarter_docs(case, t):
     """fiscal-t 10-Qs and 10-Q/As: period after the fiscal t-1 year end and before the fiscal t year end"""
     from experiment.audit_v5.store import manifest
     man = manifest(case)
-    ends = {d["doc_id"]: d["period"] for d in man if d["form"] == "10-K"}
+    ends = {d["doc_id"]: d["period"] for d in man if d["doc_id"].startswith("10K_FY")}
     lo, hi = ends.get(f"10K_FY{t - 1}", f"{t - 1}-01-01"), ends[f"10K_FY{t}"]
     qs = [d for d in man if d["form"] in ("10-Q", "10-Q/A") and lo < d["period"] < hi]
     return sorted(qs, key=lambda d: (d["period"], d["filed"]))

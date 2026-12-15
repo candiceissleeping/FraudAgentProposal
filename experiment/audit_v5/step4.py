@@ -154,9 +154,11 @@ def merge_groups(issues):
     return list(groups.values())
 
 
-def firm(case, run, name, version=2):
+def firm(case, run, name, version=2, base=None):
     d = json.load(open(f"{ROOT}/{case}/runs/{run}/step4/{name}.json"))
     ta, pt = num(d.get("total_assets_usd")), num(d.get("pretax_income_usd"))
+    if base is not None:                     # program-checked size base (step4_simple), used for every firm
+        ta, pt = num(base[0]), num(base[1])
     issues = d.get("issues", [])
     rows = []
     for it in issues:

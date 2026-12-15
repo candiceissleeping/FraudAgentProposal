@@ -13,7 +13,14 @@ are NOT included, so the form does not copy the agent's overall verdict.
 
   python3 -m experiment.audit_v5.step4_simple evidence <case> <run>   # -> tables/evidence.jsonl
   python3 -m experiment.audit_v5.step4_simple prompt <case> <run>     # form filler prompt -> runs/<run>/step4/simple.json
+  python3 -m experiment.audit_v5.step4_simple size prompt|check <case> <run>  # gate base -> tables/size.json
   python3 -m experiment.audit_v5.step4_simple pair <x> <y> <run>      # program score and pair result
+
+Size base (added during the 11-pair run, 2026-12-15): XBRL total assets / pretax income exist only for 10-Ks from
+about 2011 on, so for most test firms the gate had no base and no issue could pass it. A copy-only agent now takes
+total assets (fiscal-t year end) and income before income taxes (fiscal t) from the fiscal-t 10-K with a quote and
+line; the program checks the quote, scales by the printed units, and pair() uses these figures as the gate base for
+every firm (in place of what the form filler wrote), so all firms get the same, checked base.
 """
 import json
 import sys
@@ -106,10 +113,47 @@ def prompt(case, run):
             .replace("the investigators' working notes (ledger)", "the working notes (evidence list) of the earlier steps")
 
 
+SIZE = """Your step: copy two figures for fiscal {t} of a U.S.-listed company (industry: {sic}) from its fiscal-{t} \
+annual report 10K_FY{t}: (1) total assets at the fiscal-{t} year end, from the balance sheet; (2) income (or loss) \
+before income taxes for fiscal {t}, from the income statement (the line printed as income before income taxes / \
+provision for income taxes; if the statement has no such line, the line nearest to it, and say which in "label").
+Use ONLY these commands (Bash), and only on 10K_FY{t}:
+  `V5_AGENT=size python3 -m experiment.audit_v5.store {case} outline 10K_FY{t}`
+  `V5_AGENT=size python3 -m experiment.audit_v5.store {case} search "words" --docs 10K_FY{t} [--max 20]`
+  `V5_AGENT=size python3 -m experiment.audit_v5.store {case} read 10K_FY{t} [--start N] [--n 150]`
+  and `python3 -c` to write the output. Do not open any other document or file, do not use the web, and do not \
+try to work out which real company this is. Copy numbers as printed (parentheses = negative); do not compute.
+Write {out} (use python3) as:
+{{"units": "thousands|millions|dollars (as stated for that statement)", \
+"total_assets": {{"value": 0, "doc_id": "10K_FY{t}", "line": 0, "quote": "the whole table line copied exactly from read output", "label": "row label"}}, \
+"pretax_income": {{"value": 0, "doc_id": "10K_FY{t}", "line": 0, "quote": "...", "label": "row label"}}}}
+Keep your final reply to one line: "done: output {out}"."""
+
+SCALE = {"thousands": 1e3, "millions": 1e6, "dollars": 1.0}
+
+
+def size(cmd, case, run):
+    from experiment.audit_v5.tables import checked
+    meta = json.load(open(f"{ROOT}/{case}/store/case.json"))
+    out = f"{tdir(case, run)}/size_inputs.json"
+    if cmd == "prompt":
+        return print(SIZE.format(case=case, t=meta["fiscal_year"], sic=meta["sic_desc"], out=out))
+    d = json.load(open(out))
+    k = next((v for u, v in SCALE.items() if u in (d.get("units") or "").lower()), None)
+    res = {"units": d.get("units")}
+    for key in ("total_assets", "pretax_income"):
+        v, why = checked(case, d.get(key), key)
+        res[key] = v * k if v is not None and k else None
+        res[key + "_status"] = why if k else "units unclear"
+    json.dump(res, open(f"{tdir(case, run)}/size.json", "w"), indent=1)
+    print(case, res)
+
+
 def pair(x, y, run):
     res = {}
     for c in (x, y):
-        scores, rows = step4.firm(c, run, "simple")
+        sz = json.load(open(f"{tdir(c, run)}/size.json"))
+        scores, rows = step4.firm(c, run, "simple", base=(sz["total_assets"], sz["pretax_income"]))
         res[c] = scores
         print(f"{c}: scores {scores}")
         for s, why, name in rows:
@@ -121,4 +165,4 @@ def pair(x, y, run):
 if __name__ == "__main__":
     a = sys.argv[1:]
     {"evidence": lambda: evidence(a[1], a[2]), "prompt": lambda: print(prompt(a[1], a[2])),
-     "pair": lambda: pair(a[1], a[2], a[3])}[a[0]]()
+     "size": lambda: size(a[1], a[2], a[3]), "pair": lambda: pair(a[1], a[2], a[3])}[a[0]]()
