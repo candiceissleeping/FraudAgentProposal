@@ -241,7 +241,11 @@ def build_qtr(case, run, t):
             ratios.append((k, wip / inv if wip is not None and inv else None,
                            inv / cogs if inv is not None and cogs else None,
                            ar / rev if ar is not None and rev else None))
+    values = {it: {k: allv[(it, k)] for k in periods if (it, k) in allv} for it in items}
+    sources = {it: {k: ("computed" if (it, k) in implied else f"{items[it][k].get('doc_id')}:{items[it][k].get('line')}")
+                    for k in periods if (it, k) in allv} for it in items}
     return dict(units=d.get("units"), units_note=d.get("units_note"), periods=periods, rows=rows, derived=derived,
+                values=values, sources=sources,
                 qoq=qoq, ratios=ratios, checks=checks, conflicts=conflicts, failed_quotes=bad,
                 not_found=d.get("not_found") or [], quarterly_note_found=d.get("quarterly_note_found"),
                 quarterly_note_line=d.get("quarterly_note_line"))
