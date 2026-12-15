@@ -63,6 +63,8 @@ def cmd_search(case, a):
     for d in manifest(case):
         if a.form and not d["form"].upper().startswith(a.form.upper()):
             continue
+        if getattr(a, "docs", None) and d["doc_id"] not in a.docs.split(","):
+            continue
         lines = open(f"{store(case)}/{d['path']}", encoding="utf-8", errors="replace").read().splitlines()
         for i, line in enumerate(lines):
             low = line.lower()
@@ -218,6 +220,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("list"); s.add_argument("--form")
     s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--form"); s.add_argument("--max", type=int, default=20)
+    s.add_argument("--docs", help="comma-separated doc_ids to search (default: all)")
     s = sub.add_parser("read"); s.add_argument("doc_id"); s.add_argument("--start", type=int, default=1); s.add_argument("--n", type=int, default=120)
     sub.add_parser("timeline")
     s = sub.add_parser("outline"); s.add_argument("doc_id")

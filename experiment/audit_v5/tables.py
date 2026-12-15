@@ -1,4 +1,7 @@
-"""Simplest-first tables from the test-year 10-K only (thread "Build quarterly and nonfinancial tables from 10-K").
+"""Simplest-first tables (thread "Build quarterly and nonfinancial tables from 10-K").
+
+Inputs (user decision 2026-12-15): the fiscal-t 10-K, the fiscal-t 10-Qs (and 10-Q/As) filed on or before T, and
+the fiscal-(t-1) 10-K (for prior-year nonfinancial measures). Nothing else.
 
 Two tables, each built in two parts: an LLM agent copies figures with a quote and line number from 10K_FY{t}
 (no judgement), then this program checks every quote against the store and does all arithmetic.
@@ -30,26 +33,32 @@ BAL = ["accounts_receivable", "allowance_doubtful_accounts", "inventory_total", 
        "inventory_wip", "inventory_finished_goods", "inventory_reserve", "warranty_reserve",
        "accrued_liabilities", "other_reserves"]
 
-CMDS = """Use ONLY these commands (Bash), and only on document 10K_FY{t}:
-  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} outline 10K_FY{t}`
-  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} search "words" --form 10-K [--max 20]`
-  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} read 10K_FY{t} [--start N] [--n 150]`
-  and `python3 -c` to write the output. Ignore search hits in any other document. Do not open any other file, do \
-not use the web, and do not try to work out which real company this is. You only COPY numbers; you do not judge \
-anything and you do not compute anything (the program does all arithmetic)."""
+CMDS = """Use ONLY these commands (Bash), and only on these documents: {docs}
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} outline <doc_id>`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} search "words" --docs {doc_csv} [--max 20]`
+  `V5_AGENT={agent} python3 -m experiment.audit_v5.store {case} read <doc_id> [--start N] [--n 150]`
+  and `python3 -c` to write the output. Do not open any other document or file, do not use the web, and do not \
+try to work out which real company this is. You only COPY numbers; you do not judge anything and you do not \
+compute anything (the program does all arithmetic)."""
 
-QTR = """Your step: copy quarterly and year-end figures from the fiscal-{t} annual report (10K_FY{t}) of a \
-U.S.-listed company (industry: {sic_desc}).
+QTR = """Your step: copy quarterly and year-end figures for fiscal {t} of a U.S.-listed company (industry: \
+{sic_desc}) from its fiscal-{t} annual report and its fiscal-{t} quarterly reports.
 """ + CMDS + """
 
-Where to look: the note usually titled "Quarterly Financial Data (Unaudited)" or "Selected Quarterly Financial \
-Data" (it may be in Item 8, Item 6 or an exhibit 13 section of the same document), the primary statements, the \
-inventory note, the allowance / valuation-reserve schedule (often Schedule II), the accrued-liabilities note, and \
-MD&A text that states a quarter's figure.
+Documents and what each is for:
+{doc_lines}
+Where to look: each 10-Q's balance sheet, income statement, cash flow statement and notes (inventory note with raw \
+materials / work in process / finished goods, allowance and reserve notes, accrued liabilities); in the 10-K the \
+note usually titled "Quarterly Financial Data (Unaudited)" or "Selected Quarterly Financial Data", the primary \
+statements, the inventory note, the allowance / valuation-reserve schedule (often Schedule II) and the \
+accrued-liabilities note.
 
-Periods (use exactly these keys): "FY{t}Q1", "FY{t}Q2", "FY{t}Q3", "FY{t}Q4", "FY{t}" (full year for income and \
-cash-flow items; fiscal year-end for balance-sheet items), and "FY{tm1}Q1".."FY{tm1}Q4", "FY{tm1}" when the same \
-document prints them. For a balance-sheet item a quarter key means the balance at that quarter's end.
+Period keys (use exactly these):
+  "FY{t}Q1".."FY{t}Q4": a flow item's amount for that three-month quarter; a balance item's balance at that \
+quarter's end. "FY{t}H1", "FY{t}9M": year-to-date flow amounts as printed (six and nine months; cash-flow \
+statements in 10-Qs are usually only year-to-date). "FY{t}": full year (flows) or fiscal year end (balances). \
+"FY{tm1}Q1".."FY{tm1}Q4", "FY{tm1}H1", "FY{tm1}9M", "FY{tm1}": the same for fiscal {tm1}, only as printed in \
+these documents (comparative columns).
 Items (use exactly these names):
   flow items: {flow}
   balance items: {bal}
@@ -57,22 +66,25 @@ Items (use exactly these names):
   copy each as "accrued_liabilities_2", "accrued_liabilities_3", ... with its name in "label". \
   "other_reserves": any other named reserve, allowance or valuation account, e.g. returns, rebates, \
   restructuring, deferred-tax valuation allowance; not ordinary accruals such as payroll; put its name in "label"; \
-  you may add "other_reserves_2", "other_reserves_3".)
+  you may add "other_reserves_2", "other_reserves_3". Use the same item name for the same row in every document.)
+Copy a value only if a document prints it for that period. Do not add up quarters, do not subtract, do not \
+convert. Copy the number as printed in the table's units (a figure in parentheses is negative); if documents \
+use different units, note it in "units_note". Prefer the document that first reports the period (the 10-Q for \
+Q1-Q3, the 10-K for Q4 and the year). If a LATER document (a 10-Q/A, a later 10-Q's comparative column, or the \
+10-K) prints a DIFFERENT number for the same item and period, add it under "alt" inside that entry (same fields). \
 Always fill "label" with the row label as printed.
-Copy a value only if the document prints it for that period. Do not add up quarters, do not subtract, do not \
-convert. A period the document does not print is simply left out. Copy the number as printed (in the table's \
-units; a figure in parentheses is negative).
 
 Write data/audit_v5/{case}/runs/{run}/tables/qtr_inputs.json (use python3) as:
-{{"units": "thousands|millions|dollars", "fiscal_year_end": "month day as printed", \
+{{"units": "thousands|millions|dollars", "units_note": "", "fiscal_year_end": "month day as printed", \
 "quarterly_note_found": true, "quarterly_note_line": 0, \
-"items": {{"revenue": {{"FY{t}Q1": {{"value": 0, "doc_id": "10K_FY{t}", "line": 0, \
-"quote": "the whole table line, label included, copied exactly from read output", "label": "row label"}}, ...}}, ...}}, \
-"not_found": ["items you looked for and the document does not print for any quarter"]}}
+"items": {{"inventory_wip": {{"FY{t}Q1": {{"value": 0, "doc_id": "...", "line": 0, \
+"quote": "the whole table line, label included, copied exactly from read output", "label": "row label", \
+"alt": null}}, ...}}, ...}}, \
+"not_found": ["items you looked for that no document prints, and for which periods"]}}
 Keep your final reply to one line: "done: output <file>"."""
 
-NONFIN = """Your step: copy nonfinancial operating measures from the fiscal-{t} annual report (10K_FY{t}) of a \
-U.S.-listed company (industry: {sic_desc}).
+NONFIN = """Your step: copy nonfinancial operating measures for fiscal {t} and {tm1} of a U.S.-listed company \
+(industry: {sic_desc}) from its annual reports 10K_FY{t} and 10K_FY{tm1}.
 """ + CMDS + """
 
 A nonfinancial measure counts physical or operating size, not money: number of employees (full-time, total, \
@@ -81,9 +93,10 @@ facilities or selling space, production capacity, units produced or shipped, cus
 subscribers, patents, beds, rigs, wells, acres, and similar. Do NOT copy dollar amounts (backlog in dollars, \
 revenue per employee, and so on).
 Where to look: Item 1 Business (employees section), Item 2 Properties, MD&A, and the notes.
-For each measure, copy the fiscal-{t} value and, ONLY if this same document prints it, the fiscal-{tm1} value \
-of the SAME measure with the same scope (each with its own line and quote; one quote may serve both if both \
-numbers are in it). Also copy total revenue for fiscal {t} and {tm1} from the income statement.
+For each measure, copy the fiscal-{t} value from 10K_FY{t} and the fiscal-{tm1} value of the SAME measure with \
+the same scope, from 10K_FY{t} if it prints it, otherwise from 10K_FY{tm1} (each with its own doc_id, line and \
+quote). If the two reports describe the measure differently (e.g. "full-time" vs "total"), say so in "scope". \
+Also copy total revenue for fiscal {t} and {tm1} from the fiscal-{t} income statement.
 
 Write data/audit_v5/{case}/runs/{run}/tables/nonfin_inputs.json (use python3) as:
 {{"revenue_units": "thousands|millions|dollars", \
@@ -99,11 +112,31 @@ def meta(case):
     return json.load(open(f"{ROOT}/{case}/store/case.json"))
 
 
+def quarter_docs(case, t):
+    """fiscal-t 10-Qs and 10-Q/As: period after the fiscal t-1 year end and before the fiscal t year end"""
+    from experiment.audit_v5.store import manifest
+    man = manifest(case)
+    ends = {d["doc_id"]: d["period"] for d in man if d["form"] == "10-K"}
+    lo, hi = ends.get(f"10K_FY{t - 1}", f"{t - 1}-01-01"), ends[f"10K_FY{t}"]
+    qs = [d for d in man if d["form"] in ("10-Q", "10-Q/A") and lo < d["period"] < hi]
+    return sorted(qs, key=lambda d: (d["period"], d["filed"]))
+
+
 def prompt(kind, case, run):
     m = meta(case)
     t = m["fiscal_year"]
+    if kind == "qtr":
+        qs = quarter_docs(case, t)
+        docs = [d["doc_id"] for d in qs] + [f"10K_FY{t}"]
+        lines = [f"  {d['doc_id']}: {d['form']} for the quarter ended {d['period']} (filed {d['filed']})" for d in qs]
+        lines.append(f"  10K_FY{t}: annual report for fiscal {t} (fourth quarter, year end, quarterly note)")
+        if not qs:
+            lines.append("  (no fiscal-{t} 10-Q was filed on or before the 10-K; use the 10-K only)".format(t=t))
+    else:
+        docs = [f"10K_FY{t}", f"10K_FY{t - 1}"]
+        lines = []
     kw = dict(case=case, run=run, t=t, tm1=t - 1, sic_desc=m["sic_desc"], flow=", ".join(FLOW), bal=", ".join(BAL),
-              agent=f"tbl_{kind}")
+              agent=f"tbl_{kind}", docs=", ".join(docs), doc_csv=",".join(docs), doc_lines="\n".join(lines))
     os.makedirs(f"{ROOT}/{case}/runs/{run}/tables", exist_ok=True)
     return (QTR if kind == "qtr" else NONFIN).format(**kw)
 
@@ -128,65 +161,89 @@ def fmt(x, pct=False):
 
 
 def build_qtr(case, run, t):
-    p = f"{ROOT}/{case}/runs/{run}/tables/qtr_inputs.json"
-    d = json.load(open(p))
+    d = json.load(open(f"{ROOT}/{case}/runs/{run}/tables/qtr_inputs.json"))
+    items = d.get("items") or {}
     years = [t - 1, t]
     periods = [f"FY{y}Q{q}" for y in years for q in (1, 2, 3, 4)] + [f"FY{y}" for y in years]
-    val, src, bad = {}, {}, []
-    for item, per in (d.get("items") or {}).items():
+    val, bad, conflicts = {}, [], []
+    for item, per in items.items():
         for k, v in (per or {}).items():
             x, st = checked(case, v, f"{item}:{k}")
             if st == "ok":
                 val[(item, k)] = x
-                src[(item, k)] = f"line {v.get('line')}"
             elif st == "quote failed":
                 bad.append(f"{item}:{k}")
+            alt = v.get("alt") if isinstance(v, dict) else None
+            if isinstance(alt, dict):
+                y, st2 = checked(case, alt, f"{item}:{k}:alt")
+                if st2 == "ok" and x is not None and abs(y - x) > 0.5:
+                    conflicts.append(f"{item} {k}: {v.get('doc_id')} line {v.get('line')} = {x:,.0f}; "
+                                     f"{alt.get('doc_id')} line {alt.get('line')} = {y:,.0f}")
     implied = {}
-    for item in d.get("items") or {}:
-        is_flow = item in FLOW
+
+    def put(key, x):
+        if key not in val and x is not None:
+            implied[key] = x
+
+    for item in items:
         for y in years:
-            q = [val.get((item, f"FY{y}Q{i}")) for i in (1, 2, 3, 4)]
-            fy = val.get((item, f"FY{y}"))
-            if is_flow and q[3] is None and fy is not None and None not in q[:3]:
-                implied[(item, f"FY{y}Q4")] = fy - sum(q[:3])
-            if not is_flow and q[3] is None and fy is not None:
-                implied[(item, f"FY{y}Q4")] = fy          # fourth-quarter end = fiscal year end
+            g = lambda k: val.get((item, f"FY{y}{k}"))
+            if item in FLOW:                             # quarters from year-to-date figures
+                q1, h1, m9, fy = g("Q1"), g("H1"), g("9M"), g("")
+                q2 = g("Q2") if g("Q2") is not None else (h1 - q1 if h1 is not None and q1 is not None else None)
+                put((item, f"FY{y}Q2"), q2)
+                if h1 is None and q1 is not None and q2 is not None:
+                    h1 = q1 + q2
+                q3 = g("Q3") if g("Q3") is not None else (m9 - h1 if m9 is not None and h1 is not None else None)
+                put((item, f"FY{y}Q3"), q3)
+                if m9 is None and None not in (h1, q3):
+                    m9 = h1 + q3
+                if g("Q4") is None and fy is not None and m9 is not None:
+                    put((item, f"FY{y}Q4"), fy - m9)
+            elif g("Q4") is None and g("") is not None:
+                put((item, f"FY{y}Q4"), g(""))          # fourth-quarter end = fiscal year end
     allv = {**implied, **val}
     rows, checks = [], []
-    for item in d.get("items") or {}:
+    for item in items:
         if not any((item, k) in allv for k in periods):
             continue
-        cells = []
-        for k in periods:
-            x = allv.get((item, k))
-            cells.append(fmt(x) + ("*" if (item, k) in implied and (item, k) not in val else ""))
-        lab = next((v.get("label") for v in (d["items"][item] or {}).values() if isinstance(v, dict) and v.get("label")), "")
+        cells = [fmt(allv.get((item, k))) + ("*" if (item, k) in implied else "") for k in periods]
+        lab = next((v.get("label") for v in (items[item] or {}).values() if isinstance(v, dict) and v.get("label")), "")
         rows.append((f"{item} ({lab})" if lab and lab.lower().replace(" ", "_") != item else item, cells))
         if item in FLOW:
             for y in years:
                 q = [val.get((item, f"FY{y}Q{i}")) for i in (1, 2, 3, 4)]
                 fy = val.get((item, f"FY{y}"))
                 if None not in q and fy is not None and abs(sum(q) - fy) > max(1, 0.005 * abs(fy)):
-                    checks.append(f"{item} FY{y}: quarters add to {sum(q):,.0f}, full year {fy:,.0f}")
+                    checks.append(f"{item} FY{y}: printed quarters add to {sum(q):,.0f}, full year {fy:,.0f}")
     derived = []
     for y in years:
         for i in (1, 2, 3, 4):
             k = f"FY{y}Q{i}"
-            r, g = allv.get(("revenue", k)), allv.get(("gross_profit", k))
-            c = allv.get(("cogs", k))
-            if g is None and r is not None and c is not None:
-                g = r - c
+            r, g2, c = allv.get(("revenue", k)), allv.get(("gross_profit", k)), allv.get(("cogs", k))
+            if g2 is None and r is not None and c is not None:
+                g2 = r - c
             if r:
-                derived.append(("gross margin", k, None if g is None else g / r))
-    qoq = []
-    for item in ("accounts_receivable", "inventory_total", "inventory_wip", "revenue", "cogs"):
+                derived.append(("gross margin", k, None if g2 is None else g2 / r))
+    qoq = {}
+    for item in ("revenue", "cogs", "accounts_receivable", "inventory_total", "inventory_wip", "inventory_raw_materials",
+                 "inventory_finished_goods", "operating_cash_flow"):
         seq = [(f"FY{y}Q{i}", allv.get((item, f"FY{y}Q{i}"))) for y in years for i in (1, 2, 3, 4)]
-        for (k0, a), (k1, b) in zip(seq, seq[1:]):
-            if a and b is not None:
-                qoq.append((item, k1, (b - a) / abs(a)))
-    nf = d.get("not_found") or []
-    return dict(units=d.get("units"), periods=periods, rows=rows, derived=derived, qoq=qoq, checks=checks,
-                failed_quotes=bad, not_found=nf, quarterly_note_found=d.get("quarterly_note_found"),
+        ch = [(k1, (b2 - a2) / abs(a2)) for (k0, a2), (k1, b2) in zip(seq, seq[1:]) if a2 and b2 is not None]
+        if ch:
+            qoq[item] = ch
+    ratios = []                                          # simple same-quarter pairings, no thresholds
+    for y in years:
+        for i in (1, 2, 3, 4):
+            k = f"FY{y}Q{i}"
+            inv, wip, ar = allv.get(("inventory_total", k)), allv.get(("inventory_wip", k)), allv.get(("accounts_receivable", k))
+            rev, cogs = allv.get(("revenue", k)), allv.get(("cogs", k))
+            ratios.append((k, wip / inv if wip is not None and inv else None,
+                           inv / cogs if inv is not None and cogs else None,
+                           ar / rev if ar is not None and rev else None))
+    return dict(units=d.get("units"), units_note=d.get("units_note"), periods=periods, rows=rows, derived=derived,
+                qoq=qoq, ratios=ratios, checks=checks, conflicts=conflicts, failed_quotes=bad,
+                not_found=d.get("not_found") or [], quarterly_note_found=d.get("quarterly_note_found"),
                 quarterly_note_line=d.get("quarterly_note_line"))
 
 
@@ -212,23 +269,29 @@ def build_nonfin(case, run, t):
 def build(case, run):
     t = meta(case)["fiscal_year"]
     out = {"case": case, "fiscal_year": t}
-    md = [f"# {case}: tables from 10K_FY{t} only (run {run})", ""]
+    md = [f"# {case}: fiscal {t} tables (run {run})", ""]
     base = f"{ROOT}/{case}/runs/{run}/tables"
     if os.path.exists(f"{base}/qtr_inputs.json"):
         q = build_qtr(case, run, t)
         out["qtr"] = q
-        md += [f"## Quarterly table (units: {q['units']})", "",
-               f"Quarterly note found: {q['quarterly_note_found']} (line {q['quarterly_note_line']}). "
-               "* = computed by the program (Q4 = full year - Q1..Q3 for flows; Q4 end = year end for balances). "
-               "— = not printed in this 10-K.", "",
+        md += [f"## Quarterly table (units: {q['units']}{'; ' + q['units_note'] if q['units_note'] else ''})", "",
+               f"10-K quarterly note found: {q['quarterly_note_found']} (line {q['quarterly_note_line']}). "
+               "* = computed by the program (Q2 = H1 - Q1, Q3 = 9M - H1, Q4 = year - 9M for flows; "
+               "Q4 end = year end for balances). — = not printed in these documents.", "",
                "| item | " + " | ".join(q["periods"]) + " |", "|---" * (len(q["periods"]) + 1) + "|"]
         md += [f"| {it} | " + " | ".join(c) + " |" for it, c in q["rows"]]
         if q["derived"]:
             md += ["", "Gross margin by quarter: " + ", ".join(f"{k} {fmt(v, True) if v is not None else '—'}"
                                                          for _, k, v in q["derived"])]
+        md += ["", "| quarter | WIP / total inventory | inventory / quarterly COGS | AR / quarterly revenue |",
+               "|---|---|---|---|"]
+        md += [f"| {k} | {fmt(a, True)[1:] if a is not None else '—'} | {fmt(b)} | {fmt(c)} |" for k, a, b, c in q["ratios"]
+               if not (a is None and b is None and c is None)]
         if q["qoq"]:
-            md += ["", "Quarter-on-quarter change: " + "; ".join(f"{it} {k} {v:+.1%}" for it, k, v in q["qoq"])]
+            md += ["", "Quarter-on-quarter change:"]
+            md += [f"- {it}: " + ", ".join(f"{k} {v:+.1%}" for k, v in ch) for it, ch in q["qoq"].items()]
         md += ["", "Sum checks: " + ("; ".join(q["checks"]) or "all printed quarters add to the full year"),
+               "Same item and period, different number in a later document: " + ("; ".join(q["conflicts"]) or "none"),
                "Quotes that failed the check (value dropped): " + (", ".join(q["failed_quotes"]) or "none"),
                "Copier says not printed: " + (", ".join(q["not_found"]) or "—"), ""]
     if os.path.exists(f"{base}/nonfin_inputs.json"):
