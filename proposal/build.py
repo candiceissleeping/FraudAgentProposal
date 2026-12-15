@@ -24,8 +24,8 @@ OUT = Path(sys.argv[1])
 EA_FONT = sys.argv[2] if len(sys.argv) > 2 else "標楷體"
 LATIN = "Times New Roman"
 
-TITLE_ZH = "以證據取代記憶：跨文件審計代理人於財務報表舞弊偵測之研究"
-TITLE_EN = "Evidence, Not Recall: A Cross-Document Audit Agent for Financial Statement Fraud Detection"
+TITLE_ZH = "依審計流程查證的 LLM 代理人於 10-K 財務報表舞弊偵測之研究"
+TITLE_EN = "An Audit-Workflow LLM Agent for Fraud Detection in 10-K Financial Statements"
 
 # ---------------------------------------------------------------- references
 VENUE = {
