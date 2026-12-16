@@ -342,7 +342,7 @@ def main():
     para(doc, "", indent=False, after=30)
     para(doc, TITLE_ZH, 18, True, C, False)
     para(doc, TITLE_EN, 15, True, C, False, spacing=1.2, after=40)
-    para(doc, "〇〇〇（研究生姓名）", 15, False, C, False)
+    para(doc, "研究生：＿＿＿＿＿＿", 15, False, C, False)
     para(doc, "Student Name", 14, False, C, False, after=30)
     para(doc, "指導教授：莊裕澤 博士", 15, False, C, False)
     para(doc, "Advisor: Yuh-Jzer Joung, Ph.D.", 14, False, C, False, after=40)
