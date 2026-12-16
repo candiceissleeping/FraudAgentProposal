@@ -162,7 +162,113 @@ def pair(x, y, run):
     print(f"{x} vs {y}: {'first higher' if ok == 1 else 'second higher' if ok == 0 else 'tie'}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] != ["v3"]:
     a = sys.argv[1:]
     {"evidence": lambda: evidence(a[1], a[2]), "prompt": lambda: print(prompt(a[1], a[2])),
      "size": lambda: size(a[1], a[2], a[3]), "pair": lambda: pair(a[1], a[2], a[3])}[a[0]]()
+
+
+# ---- v3 scoring (pilot_design.md section 28, 2026-12-16, exploratory; same forms, program changes only) ----
+import csv as _csv
+import math as _math
+import re as _re
+
+V3_EXPL = {"management_only": 2.0, "none": 2.0, "verifiable": 0.5}        # none raised from 1.5
+RESERVE = _re.compile(r"(?i)reserve|allowance|accru|provision")
+ASSET_ITEMS = ("accounts_receivable", "inventory")
+
+
+def _v3_issue(it, ta, pt, case):
+    if it.get("self_corrected"):
+        return None, "self_corrected", 0.0
+    a = it.get("amount") or {}
+    amt = step4.num(a.get("high_usd")) if a.get("unquantifiable") else step4.num(a.get("mid_usd"))
+    if amt is None:
+        amt = step4.num(a.get("high_usd"))
+    if amt is None:
+        return None, "no_amount", 0.0
+    if not step4.material(amt, ta, pt):
+        return None, "immaterial", amt
+    s = 1.0
+    if (it.get("trigger") or {}).get("present"):
+        s *= step4.MULT["trigger"]
+    s *= V3_EXPL.get((it.get("explanation") or {}).get("type"), 1.0)
+    if step4.contradiction_ok(case, it.get("contradiction"), ta, pt)[0]:
+        s *= step4.MULT["contradiction"]
+    d = it.get("direction")
+    if d == "unfavorable" and not RESERVE.search(f"{it.get('account', '')} {it.get('issue', '')}"):
+        s *= 0.3
+    return s, "scored", amt
+
+
+def _v3_signals(case, run, ta, pt):
+    """program quarterly signals (SQ) as issues: no explanation by construction"""
+    d = tdir(case, run)
+    q = json.load(open(f"{d}/signals_q.json"))
+    u = (json.load(open(f"{d}/qtr_inputs.json")).get("units") or "").lower()
+    k = next((v for s, v in SCALE.items() if s in u), 1e3)
+    out = []
+    for x in q:
+        if x["driver_change"] > 10 or x["driver_change"] < -0.9:      # unit / derivation error
+            continue
+        amt = abs(x["diff"]) * k
+        if not step4.material(amt, ta, pt):
+            continue
+        asset = x["item"].startswith(ASSET_ITEMS)
+        favorable = (x["diff"] > 0) == asset
+        s = 2.0 * (1.0 if favorable or RESERVE.search(x["item"]) else 0.3)
+        out.append((s, "signal", amt, f"{x['id']} {x['item']} {x['period']} diff {x['diff']:,.0f}"))
+    return out
+
+
+def firm3(case, run):
+    sz = json.load(open(f"{tdir(case, run)}/size.json"))
+    ta, pt = step4.num(sz["total_assets"]), step4.num(sz["pretax_income"])
+    base = step4.size_base(ta, pt)
+    d = json.load(open(f"{ROOT}/{case}/runs/{run}/step4/simple.json"))
+    issues = d.get("issues", [])
+    rows = [_v3_issue(it, ta, pt, case) + (it.get("issue", "")[:80],) for it in issues]
+    scored = []
+    for g in step4.merge_groups(issues):                  # same-record merge kept
+        m = [rows[i] for i in g if rows[i][0] is not None]
+        if m:
+            best = max(m, key=lambda r: (r[0], r[2]))
+            scored.append((best[0], best[2] / base, best[3]))
+    for s, why, amt, name in _v3_signals(case, run, ta, pt):
+        scored.append((s, amt / base, name))
+        rows.append((s, why, amt, name))
+    scored.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    return scored, rows
+
+
+def compare3(a, b):
+    ta = (a[0][0], a[0][1]) if a else (0.0, 0.0)
+    tb = (b[0][0], b[0][1]) if b else (0.0, 0.0)
+    if ta[0] != tb[0]:
+        return 1.0 if ta[0] > tb[0] else 0.0
+    if ta[1] != tb[1]:
+        return 1.0 if ta[1] > tb[1] else 0.0
+    return 0.5
+
+
+def run3(run, pvcsv, pairs):
+    pv = {r["fraud"]: r for r in _csv.DictReader(open(pvcsv))}
+    w = _csv.writer(sys.stdout)
+    w.writerow(["fraud", "control", "top_fraud", "share_fraud", "top_issue_fraud", "top_control", "share_control",
+                "top_issue_control", "agent_ok", "p_agentF", "agentF_ok", "F_ok"])
+    for spec in pairs:
+        f, c = spec.split(":")
+        sf, _ = firm3(f, run)
+        sc, _ = firm3(c, run)
+        ok = compare3(sf, sc)
+        tf = max(sf[0][0] if sf else 0, step4.FLOOR)
+        tc = max(sc[0][0] if sc else 0, step4.FLOOR)
+        pf, pc = float(pv[f]["pv_fraud"]), float(pv[f]["pv_control"])
+        p = 1 / (1 + _math.exp(-(_math.log(tf / tc) + pf - pc)))
+        w.writerow([f, c, sf[0][0] if sf else 0, round(sf[0][1], 3) if sf else 0, sf[0][2] if sf else "",
+                    sc[0][0] if sc else 0, round(sc[0][1], 3) if sc else 0, sc[0][2] if sc else "", ok,
+                    round(p, 3), 1.0 if p > 0.5 else 0.0 if p < 0.5 else 0.5, 1.0 if pf > pc else 0.0])
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["v3"]:
+    run3(sys.argv[2], sys.argv[3], sys.argv[4:])
