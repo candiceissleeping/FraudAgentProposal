@@ -1,0 +1,102 @@
+"""Pair judge (pilot_design.md section 29, 2026-12-19 user option: "讓法官直接比兩家").
+
+The judge gets the evidence lists (evidence.jsonl from the earlier steps: checked quotes, program signals, Step 1-3
+notes) of BOTH firms of a pair, labelled only Company X and Company Y, plus each firm's program-checked size base,
+and must pick the one more likely to have a material misstatement, with reasons. No F-score in the input. Each pair
+is judged twice with the order swapped (fraud firm as X, then as Y), so position bias cancels.
+
+  python3 -m experiment.audit_v5.pair_judge setup <run>      # -> data/audit_v5/pairjudge/<run>/<pid>_<o>/
+  python3 -m experiment.audit_v5.pair_judge score <run> <pv_csv>
+"""
+import csv
+import json
+import math
+import os
+import shutil
+import sys
+
+from experiment.audit_v5.judge_simple import tdir
+from experiment.audit_v5.store import ROOT
+
+PAIRS = ["c004:c035", "c042:c009", "c023:n023", "c029:n029", "c058:n058", "c056:n056", "c059:n059",
+         "c016:n016", "c001:c045", "c010:c024", "c040:c046"]
+EVALUABLE_OUT = {"c058", "c056", "c040", "c001"}
+
+PROMPT = """You compare TWO U.S.-listed companies (pseudonymized) for fiscal {t}. Company X: {ind_x}. Company Y: \
+{ind_y}. For each company you get the evidence list an audit team built from its own SEC filings filed up to its \
+fiscal-{t} annual report (10-K, the fiscal-{t} 10-Qs, the prior 10-K): one JSON record per line, with quotes the \
+program has checked against the filings, program-computed signals (SQ: a balance compared with what its driver \
+implies; SX: the same figure differing across documents; SB: revenue growth vs nonfinancial measure growth), and \
+the team's risk, hypothesis and hypothesis-test notes.
+Files (read ONLY these, with cat or python3; no other file, command or web tool; do not try to work out which real \
+companies these are):
+  {dir}/X.jsonl   {dir}/Y.jsonl   {dir}/size.json (total assets and pretax income, program-checked, USD)
+Exactly ONE of the two companies later had its fiscal-{t} financial statements found by the SEC to be materially \
+misstated through fraud; the other did not. Decide which one is more likely the misstated one.
+How to judge: look for the specific number in the fiscal-{t} statements that could be wrong and how much it would \
+matter relative to the company's size; whether the records show a concrete reason the number is off (a balance \
+moving against its driver, a figure that differs between documents, an external event the accounts did not \
+follow, a transaction with a related party); and whether the filings give a checkable explanation. Problems \
+common to both companies' industry or both firms' situation do not separate them. Business stress is a motive, \
+not proof. You must choose one; no ties.
+Write ONE JSON file to {out} (use python3) with keys:
+{{"pick": "X|Y", "p_X": 0.0, "reasons": [{{"company": "X|Y", "point": "one sentence", "records": ["E012", "SQ3"]}}], \
+"key_issue_X": "the single most suspicious item for X", "key_issue_Y": "the same for Y"}}
+p_X is your probability that X is the misstated company (0.02 to 0.98; above 0.5 if pick is X).
+Your final reply is one line: "done: output {out}"."""
+
+
+def pdir(run):
+    return f"{ROOT}/pairjudge/{run}"
+
+
+def setup(run):
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
+            d = f"{pdir(run)}/p{i:02d}{o}"
+            os.makedirs(d, exist_ok=True)
+            shutil.copy(f"{tdir(x, run)}/evidence.jsonl", f"{d}/X.jsonl")
+            shutil.copy(f"{tdir(y, run)}/evidence.jsonl", f"{d}/Y.jsonl")
+            sz = {k: {kk: json.load(open(f"{tdir(z, run)}/size.json"))[kk] for kk in ("total_assets", "pretax_income")}
+                  for k, z in (("X", x), ("Y", y))}
+            json.dump(sz, open(f"{d}/size.json", "w"), indent=1)
+            m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
+            txt = PROMPT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
+                                out=f"{d}/out.json")
+            open(f"/tmp/pp/pj_p{i:02d}{o}.txt", "w").write(txt)
+    print("ok", len(PAIRS) * 2)
+
+
+def score(run, pvcsv):
+    pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
+    w = csv.writer(sys.stdout)
+    w.writerow(["pair", "fraud", "control", "pFraud_a", "pFraud_b", "pFraud_mean", "judge_ok", "orders_agree",
+                "p_judgeF", "judgeF_ok", "F_ok", "key_fraud_a", "key_control_a"])
+    tot = {"all": [0, 0, 0], "eval": [0, 0, 0]}
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        a = json.load(open(f"{pdir(run)}/p{i:02d}a/out.json"))
+        b = json.load(open(f"{pdir(run)}/p{i:02d}b/out.json"))
+        pa, pb = float(a["p_X"]), 1 - float(b["p_X"])          # P(fraud firm) in each order
+        pm = (pa + pb) / 2
+        ok = 1.0 if pm > 0.5 else 0.0 if pm < 0.5 else 0.5
+        pm_c = min(max(pm, 0.02), 0.98)
+        lg = math.log(pm_c / (1 - pm_c)) + float(pv[f]["pv_fraud"]) - float(pv[f]["pv_control"])
+        pf = 1 / (1 + math.exp(-lg))
+        fok = 1.0 if pf > 0.5 else 0.0 if pf < 0.5 else 0.5
+        Fok = 1.0 if float(pv[f]["pv_fraud"]) > float(pv[f]["pv_control"]) else 0.0
+        agree = (a["pick"] == "X") == (b["pick"] == "Y")
+        w.writerow([f"p{i:02d}", f, c, round(pa, 2), round(pb, 2), round(pm, 3), ok, agree, round(pf, 3), fok, Fok,
+                    a.get("key_issue_X", "")[:120], a.get("key_issue_Y", "")[:120]])
+        for k in ("all", "eval"):
+            if k == "eval" and f in EVALUABLE_OUT:
+                continue
+            tot[k][0] += ok
+            tot[k][1] += fok
+            tot[k][2] += Fok
+    print(f"# judge alone / judge+F / F alone: 11 pairs {tot['all']}, evaluable 7 {tot['eval']}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    {"setup": lambda: setup(sys.argv[2]), "score": lambda: score(sys.argv[2], sys.argv[3])}[sys.argv[1]]()
