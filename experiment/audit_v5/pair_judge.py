@@ -68,6 +68,16 @@ p_X is your probability that X is the misstated company (0.02 to 0.98; above 0.5
 Your final reply is one line: "done: output {out}"."""
 
 
+PROC = """
+ALSO write down HOW you decided, so a program could repeat it. Add two more keys to the same JSON:
+"procedure": a list, in the order you actually worked, of {"step": "what you looked at or computed (name the \
+account, document and formula if any)", "X": "what you found for X (numbers)", "Y": "the same for Y", \
+"effect": "how this step moved your choice (toward X, toward Y, or none) and why"};
+"decisive": "the one or two steps that settled the choice, and the rule you used to weigh them (for example: a \
+balance moving against its driver beats a large but explained estimate)".
+Describe what you really did, not a textbook procedure."""
+
+
 def setup_direct(run, tag):
     """direct-LLM arm (section 31): same question, raw filings instead of the evidence lists"""
     from experiment.audit_v5.store import manifest
@@ -86,6 +96,8 @@ def setup_direct(run, tag):
             m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
             txt = DIRECT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
                                 out=f"{pdir(run)}/p{i:02d}{o}/out{tag}.json")
+            if "proc" in tag:   # section 32: judge also records its decision procedure
+                txt = txt.replace("\nYour final reply is one line", PROC + "\nYour final reply is one line")
             open(f"/tmp/pp/pjd_p{i:02d}{o}{tag}.txt", "w").write(txt)
     print("ok")
 
