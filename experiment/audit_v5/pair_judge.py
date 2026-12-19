@@ -177,6 +177,69 @@ def score_fields(run, tag):
     print(f"# judge pick / code score: 11 pairs {tot['all']}, evaluable 7 {tot['eval']}", file=sys.stderr)
 
 
+FACTORS = """
+ALSO, for every issue in "issues", add a key "factors": the codes below that describe that issue (any number). \
+And add two top-level keys: "decisive": up to 3 codes that most separate the two companies in your pick, and \
+"other_factor": a short phrase for any consideration that mattered but is not on the list ("" if none). Codes:
+A1 the estimated error is large relative to the company's size
+A2 management's explanation cannot be checked by an outsider (judgment only, or none)
+A3 the same figure differs between documents
+A4 a balance moves against its driver (receivables / inventory / reserves vs sales or costs)
+A5 an outside event that the accounts do not reflect
+A6 a related-party transaction
+A7 concentrated at quarter end / fourth quarter, or an unusual quarterly pattern
+A8 a reserve, allowance or other estimate changed in the direction that raises income
+A9 an accounting policy or method change
+A10 a prior figure restated or silently revised
+A11 governance signal: auditor or CFO change, control weakness, late filing
+A12 business pressure: losses, covenants, financing need, targets
+A13 earnings not backed by operating cash flow
+A14 the issue is specific and traceable to records (a clear mechanism)
+A15 several issues point the same way
+B1 common in the industry or also present at the other company
+B2 the filings give an explanation an outsider can check
+B3 already disclosed or corrected by the company itself
+B4 too small to matter"""
+
+RED = {f"A{k}" for k in range(1, 16)}
+BENIGN = {"B1", "B2", "B3", "B4"}
+
+
+def issue_score_f(it):
+    """section 35 FROZEN rule (written before any factor output): issue score = number of A-codes minus number of
+    B-codes; firm = (max issue score, sum) compared in that order; equal = half."""
+    fs = set(it.get("factors") or [])
+    return len(fs & RED) - len(fs & BENIGN)
+
+
+def score_factors(run, tag, pvcsv):
+    pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
+    w = csv.writer(sys.stdout)
+    w.writerow(["set", "pair", "fraud", "control", "order", "judge_pickfraud", "frule_ok", "rule2_ok", "F_ok",
+                "fraud_codes", "control_codes", "decisive", "other_factor"])
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        for o, fl in (("a", "X"), ("b", "Y")):
+            d = f"{pdir(run)}/p{i:02d}{o}"
+            a = json.load(open(f"{d}/out{tag}.json"))
+            size = json.load(open(f"{d}/size.json"))
+            cl = "Y" if fl == "X" else "X"
+            iss = a.get("issues", [])
+
+            def cmp(fn, lab_f, lab_c):
+                def fs(lab):
+                    sc = sorted((fn(it, lab) for it in iss if it.get("company") == lab), reverse=True)
+                    return (sc[0] if sc else 0.0, sum(sc))
+                x, y = fs(lab_f), fs(lab_c)
+                return 1.0 if x > y else 0.0 if x < y else 0.5
+            fr = cmp(lambda it, lab: issue_score_f(it), fl, cl)
+            r2 = cmp(lambda it, lab: issue_score_v2(it, size[lab]), fl, cl)
+            codes = lambda lab: "|".join(sorted({k for it in iss if it.get("company") == lab for k in (it.get("factors") or [])}))
+            Fok = 1.0 if float(pv[f]["pv_fraud"]) > float(pv[f]["pv_control"]) else 0.0
+            w.writerow([os.environ.get("PJ_SET", "test"), f"p{i:02d}", f, c, o, 1.0 if a["pick"] == fl else 0.0,
+                        fr, r2, Fok, codes(fl), codes(cl), "|".join(a.get("decisive") or []), a.get("other_factor", "")])
+
+
 def issue_score_v2(it, size):
     """section 33 FROZEN rule (written 2026-12-19 before any dev-pair output): explanation weight
     (none 2, partly 1, checkable 0.5) x materiality (1 if |amount| >= 5% of base, else or unknown 0.5);
@@ -238,6 +301,8 @@ def setup(run, tag=""):
             if "fields" in tag:   # section 32: structured per-issue fields
                 txt = txt.replace("\nYour final reply is one line",
                                   FIELDS.replace("{t}", str(m[x]["fiscal_year"])) + "\nYour final reply is one line")
+            if "factors" in tag:   # section 35: candidate decision factors
+                txt = txt.replace("\nYour final reply is one line", FACTORS + "\nYour final reply is one line")
             open(f"/tmp/pp/pj_p{i:02d}{o}{tag}.txt", "w").write(txt)
     print("ok", len(PAIRS) * 2)
 
@@ -273,4 +338,4 @@ def score(run, pvcsv, tag=""):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "fields2": lambda: score_fields2(sys.argv[2], sys.argv[3], sys.argv[4]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "fields2": lambda: score_fields2(sys.argv[2], sys.argv[3], sys.argv[4]), "factors": lambda: score_factors(sys.argv[2], sys.argv[3], sys.argv[4]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
