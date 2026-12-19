@@ -6,7 +6,7 @@ and must pick the one more likely to have a material misstatement, with reasons.
 is judged twice with the order swapped (fraud firm as X, then as Y), so position bias cancels.
 
   python3 -m experiment.audit_v5.pair_judge setup <run>      # -> data/audit_v5/pairjudge/<run>/<pid>_<o>/
-  python3 -m experiment.audit_v5.pair_judge score <run> <pv_csv>
+  python3 -m experiment.audit_v5.pair_judge score <run> <pv_csv> [tag]   # tag "_sonnet": out_sonnet.json (Sonnet judge)
 """
 import csv
 import json
@@ -68,7 +68,7 @@ def setup(run):
     print("ok", len(PAIRS) * 2)
 
 
-def score(run, pvcsv):
+def score(run, pvcsv, tag=""):
     pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
     w = csv.writer(sys.stdout)
     w.writerow(["pair", "fraud", "control", "pFraud_a", "pFraud_b", "pFraud_mean", "judge_ok", "orders_agree",
@@ -76,8 +76,8 @@ def score(run, pvcsv):
     tot = {"all": [0, 0, 0], "eval": [0, 0, 0]}
     for i, p in enumerate(PAIRS, 1):
         f, c = p.split(":")
-        a = json.load(open(f"{pdir(run)}/p{i:02d}a/out.json"))
-        b = json.load(open(f"{pdir(run)}/p{i:02d}b/out.json"))
+        a = json.load(open(f"{pdir(run)}/p{i:02d}a/out{tag}.json"))
+        b = json.load(open(f"{pdir(run)}/p{i:02d}b/out{tag}.json"))
         pa, pb = float(a["p_X"]), 1 - float(b["p_X"])          # P(fraud firm) in each order
         pm = (pa + pb) / 2
         ok = 1.0 if pm > 0.5 else 0.0 if pm < 0.5 else 0.5
@@ -99,4 +99,4 @@ def score(run, pvcsv):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2]), "score": lambda: score(sys.argv[2], sys.argv[3])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
