@@ -24,8 +24,12 @@ PAIRS = ["c004:c035", "c042:c009", "c023:n023", "c029:n029", "c058:n058", "c056:
 EVALUABLE_OUT = {"c058", "c056", "c040", "c001"}
 # section 33: out-of-sample check on the 7 dev pairs (c019-c043 excluded: control not clean), run name t2d
 DEV_PAIRS = ["c007:c012", "c008:c037", "c027:c038", "c031:c021", "c047:c005", "c050:c014", "c055:c025"]
+NEW_PAIRS = ["c011:c003", "c013:c030", "c020:c036", "c028:c053", "c033:c006", "c039:c052", "c044:c032",
+             "c048:c017", "c049:c041", "c051:c034"]           # section 34: 10 unused v4 pairs (c015-c060 left out)
 if os.environ.get("PJ_SET") == "dev":
     PAIRS, EVALUABLE_OUT = DEV_PAIRS, set()
+elif os.environ.get("PJ_SET") == "new":
+    PAIRS, EVALUABLE_OUT = NEW_PAIRS, set()
 
 PROMPT = """You compare TWO U.S.-listed companies (pseudonymized) for fiscal {t}. Company X: {ind_x}. Company Y: \
 {ind_y}. For each company you get the evidence list an audit team built from its own SEC filings filed up to its \
