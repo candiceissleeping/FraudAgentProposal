@@ -106,7 +106,70 @@ def pdir(run):
     return f"{ROOT}/pairjudge/{run}"
 
 
-def setup(run):
+FIELDS = """
+ALSO fill structured fields, for each company's (up to) 3 most suspicious issues. Add one more key "issues" to the \
+same JSON: a list of {"company": "X|Y", "account": "the line item", "direction": "income_up|income_down|unclear" \
+(which way the suspected error moves fiscal-{t} pretax income), "amount_usd": number or null (your estimate of how \
+far the reported fiscal-{t} figure could be off, in USD; null if it cannot be estimated from the records), \
+"evidence_type": "contradiction|balance_vs_driver|external_event|related_party|other" (contradiction = the same \
+figure differs between documents; balance_vs_driver = a balance moves against what its driver implies; \
+external_event = an outside event the accounts did not follow; related_party = a transaction with a related \
+party), "explanation": "checkable|partly|none" (whether the filings give an explanation an outsider could \
+verify), "common_to_both": true|false (the same kind of issue is also present at the other company), \
+"records": ["E012", "SQ3"]}."""
+
+FIELD_W = {"contradiction": 3.0, "external_event": 3.0, "balance_vs_driver": 2.0, "related_party": 2.0,
+           "other": 1.0}
+EXPL_W = {"none": 2.0, "partly": 1.0, "checkable": 0.5}
+
+
+def issue_score(it, size):
+    """section 32 fixed rule, set before any output was read:
+    type weight x explanation weight x materiality (1 if amount >= 5% of base, 0.5 if smaller or unknown);
+    base = max(|pretax income|, 1% of total assets); 0 if common to both firms."""
+    if it.get("common_to_both") in (True, "true"):
+        return 0.0
+    base = max(abs(float(size["pretax_income"])), 0.01 * float(size["total_assets"]))
+    amt = it.get("amount_usd")
+    try:
+        mat = 1.0 if amt is not None and abs(float(amt)) >= 0.05 * base else 0.5
+    except (TypeError, ValueError):
+        mat = 0.5
+    return FIELD_W.get(it.get("evidence_type"), 1.0) * EXPL_W.get(it.get("explanation"), 1.0) * mat
+
+
+def firm_score(issues, lab, size):
+    sc = sorted((issue_score(i, size[lab]) for i in issues if i.get("company") == lab), reverse=True)
+    return (sc[0] if sc else 0.0, sum(sc))       # max issue, then sum as tie-break
+
+
+def score_fields(run, tag):
+    tot = {"all": [0, 0], "eval": [0, 0]}
+    w = csv.writer(sys.stdout)
+    w.writerow(["pair", "fraud", "control", "order", "judge_pickfraud", "code_fraud", "code_control", "code_pickfraud"])
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        jok = cok = 0.0
+        for o, fl in (("a", "X"), ("b", "Y")):
+            d = f"{pdir(run)}/p{i:02d}{o}"
+            a = json.load(open(f"{d}/out{tag}.json"))
+            size = json.load(open(f"{d}/size.json"))
+            cl = "Y" if fl == "X" else "X"
+            sf, sc = firm_score(a.get("issues", []), fl, size), firm_score(a.get("issues", []), cl, size)
+            j = 1.0 if a["pick"] == fl else 0.0
+            k = 1.0 if sf > sc else 0.0 if sf < sc else 0.5
+            jok += j / 2
+            cok += k / 2
+            w.writerow([f"p{i:02d}", f, c, o, j, sf, sc, k])
+        for kk in ("all", "eval"):
+            if kk == "eval" and f in EVALUABLE_OUT:
+                continue
+            tot[kk][0] += jok
+            tot[kk][1] += cok
+    print(f"# judge pick / code score: 11 pairs {tot['all']}, evaluable 7 {tot['eval']}", file=sys.stderr)
+
+
+def setup(run, tag=""):
     for i, p in enumerate(PAIRS, 1):
         f, c = p.split(":")
         for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
@@ -119,8 +182,11 @@ def setup(run):
             json.dump(sz, open(f"{d}/size.json", "w"), indent=1)
             m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
             txt = PROMPT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
-                                out=f"{d}/out.json")
-            open(f"/tmp/pp/pj_p{i:02d}{o}.txt", "w").write(txt)
+                                out=f"{d}/out{tag}.json")
+            if "fields" in tag:   # section 32: structured per-issue fields
+                txt = txt.replace("\nYour final reply is one line",
+                                  FIELDS.replace("{t}", str(m[x]["fiscal_year"])) + "\nYour final reply is one line")
+            open(f"/tmp/pp/pj_p{i:02d}{o}{tag}.txt", "w").write(txt)
     print("ok", len(PAIRS) * 2)
 
 
@@ -155,4 +221,4 @@ def score(run, pvcsv, tag=""):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
