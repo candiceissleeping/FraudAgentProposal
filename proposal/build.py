@@ -286,12 +286,17 @@ def render_md(doc, md, tables):
             t.alignment = WD_TABLE_ALIGNMENT.CENTER
             t.autofit = False
             set_cell_border(t)
+            trpr = t.rows[0]._tr.get_or_add_trPr()
+            hdr = OxmlElement("w:tblHeader"); hdr.set(qn("w:val"), "true"); trpr.append(hdr)
+            for row_ in t.rows:
+                cs = OxmlElement("w:cantSplit"); row_._tr.get_or_add_trPr().append(cs)
             # column widths proportional to the longest text in each column
             total = Cm(15.0)
             lens = [max(len(r[c]) for r in rows) for c in range(len(rows[0]))]
-            lens = [min(max(l, 4), 40) for l in lens]
+            lens = [min(max(l, 9), 36) for l in lens]
             widths = [int(total * l / sum(lens)) for l in lens]
             for c, w in enumerate(widths):
+                t.columns[c].width = w
                 for r in range(len(rows)):
                     t.cell(r, c).width = w
             for r, row in enumerate(rows):
