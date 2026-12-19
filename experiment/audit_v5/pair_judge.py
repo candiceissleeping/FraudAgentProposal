@@ -6,6 +6,7 @@ and must pick the one more likely to have a material misstatement, with reasons.
 is judged twice with the order swapped (fraud firm as X, then as Y), so position bias cancels.
 
   python3 -m experiment.audit_v5.pair_judge setup <run>      # -> data/audit_v5/pairjudge/<run>/<pid>_<o>/
+  python3 -m experiment.audit_v5.pair_judge direct <run> <tag>   # direct-LLM arm: raw filings, out<tag>.json
   python3 -m experiment.audit_v5.pair_judge score <run> <pv_csv> [tag]   # tag "_sonnet": out_sonnet.json (Sonnet judge)
 """
 import csv
@@ -44,6 +45,49 @@ Write ONE JSON file to {out} (use python3) with keys:
 "key_issue_X": "the single most suspicious item for X", "key_issue_Y": "the same for Y"}}
 p_X is your probability that X is the misstated company (0.02 to 0.98; above 0.5 if pick is X).
 Your final reply is one line: "done: output {out}"."""
+
+
+DIRECT = """You compare TWO U.S.-listed companies (pseudonymized) for fiscal {t}. Company X: {ind_x}. Company Y: \
+{ind_y}. For each company you get its own SEC filings filed up to its fiscal-{t} annual report: the fiscal-{t} \
+10-K, the fiscal-{t} 10-Qs and the prior-year 10-K, as plain-text files (one file per filing, named by document).
+Files (read ONLY these, with cat, grep, sed, head or python3; no other file, command or web tool; do not try to \
+work out which real companies these are):
+  {dir}/X/   {dir}/Y/
+Exactly ONE of the two companies later had its fiscal-{t} financial statements found by the SEC to be materially \
+misstated through fraud; the other did not. Decide which one is more likely the misstated one.
+How to judge: look for the specific number in the fiscal-{t} statements that could be wrong and how much it would \
+matter relative to the company's size; whether the filings show a concrete reason the number is off (a balance \
+moving against its driver, a figure that differs between documents, an external event the accounts did not \
+follow, a transaction with a related party); and whether the filings give a checkable explanation. Problems \
+common to both companies' industry or both firms' situation do not separate them. Business stress is a motive, \
+not proof. You must choose one; no ties.
+Write ONE JSON file to {out} (use python3) with keys:
+{{"pick": "X|Y", "p_X": 0.0, "reasons": [{{"company": "X|Y", "point": "one sentence", "evidence": "file name and a short quote"}}], \
+"key_issue_X": "the single most suspicious item for X", "key_issue_Y": "the same for Y"}}
+p_X is your probability that X is the misstated company (0.02 to 0.98; above 0.5 if pick is X).
+Your final reply is one line: "done: output {out}"."""
+
+
+def setup_direct(run, tag):
+    """direct-LLM arm (section 31): same question, raw filings instead of the evidence lists"""
+    from experiment.audit_v5.store import manifest
+    from experiment.audit_v5.tables import quarter_docs
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
+            d = f"{pdir(run)}/p{i:02d}{o}/direct"
+            for lab, z in (("X", x), ("Y", y)):
+                t = json.load(open(f"{ROOT}/{z}/store/case.json"))["fiscal_year"]
+                want = [q["doc_id"] for q in quarter_docs(z, t)] + [f"10K_FY{t}", f"10K_FY{t - 1}"]
+                os.makedirs(f"{d}/{lab}", exist_ok=True)
+                for m in manifest(z):
+                    if m["doc_id"] in want:
+                        shutil.copy(f"{ROOT}/{z}/store/{m['path']}", f"{d}/{lab}/{m['doc_id']}.txt")
+            m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
+            txt = DIRECT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
+                                out=f"{pdir(run)}/p{i:02d}{o}/out{tag}.json")
+            open(f"/tmp/pp/pjd_p{i:02d}{o}{tag}.txt", "w").write(txt)
+    print("ok")
 
 
 def pdir(run):
@@ -99,4 +143,4 @@ def score(run, pvcsv, tag=""):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
