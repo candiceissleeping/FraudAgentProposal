@@ -22,6 +22,10 @@ from experiment.audit_v5.store import ROOT
 PAIRS = ["c004:c035", "c042:c009", "c023:n023", "c029:n029", "c058:n058", "c056:n056", "c059:n059",
          "c016:n016", "c001:c045", "c010:c024", "c040:c046"]
 EVALUABLE_OUT = {"c058", "c056", "c040", "c001"}
+# section 33: out-of-sample check on the 7 dev pairs (c019-c043 excluded: control not clean), run name t2d
+DEV_PAIRS = ["c007:c012", "c008:c037", "c027:c038", "c031:c021", "c047:c005", "c050:c014", "c055:c025"]
+if os.environ.get("PJ_SET") == "dev":
+    PAIRS, EVALUABLE_OUT = DEV_PAIRS, set()
 
 PROMPT = """You compare TWO U.S.-listed companies (pseudonymized) for fiscal {t}. Company X: {ind_x}. Company Y: \
 {ind_y}. For each company you get the evidence list an audit team built from its own SEC filings filed up to its \
@@ -169,6 +173,50 @@ def score_fields(run, tag):
     print(f"# judge pick / code score: 11 pairs {tot['all']}, evaluable 7 {tot['eval']}", file=sys.stderr)
 
 
+def issue_score_v2(it, size):
+    """section 33 FROZEN rule (written 2026-12-19 before any dev-pair output): explanation weight
+    (none 2, partly 1, checkable 0.5) x materiality (1 if |amount| >= 5% of base, else or unknown 0.5);
+    base = max(|pretax income|, 1% of total assets). No evidence-type weight, no common-to-both zeroing."""
+    base = max(abs(float(size["pretax_income"])), 0.01 * float(size["total_assets"]))
+    amt = it.get("amount_usd")
+    try:
+        mat = 1.0 if amt is not None and abs(float(amt)) >= 0.05 * base else 0.5
+    except (TypeError, ValueError):
+        mat = 0.5
+    return EXPL_W.get(it.get("explanation"), 1.0) * mat
+
+
+def score_fields2(run, tag, pvcsv):
+    pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
+    tot = [0.0, 0.0, 0.0]
+    w = csv.writer(sys.stdout)
+    w.writerow(["pair", "fraud", "control", "order", "judge_pickfraud", "rule_fraud", "rule_control", "rule_ok", "F_ok"])
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        jok = rok = 0.0
+        for o, fl in (("a", "X"), ("b", "Y")):
+            d = f"{pdir(run)}/p{i:02d}{o}"
+            a = json.load(open(f"{d}/out{tag}.json"))
+            size = json.load(open(f"{d}/size.json"))
+            cl = "Y" if fl == "X" else "X"
+
+            def fs(lab):
+                sc = sorted((issue_score_v2(it, size[lab]) for it in a.get("issues", []) if it.get("company") == lab),
+                            reverse=True)
+                return (sc[0] if sc else 0.0, sum(sc))
+            sf, sc = fs(fl), fs(cl)
+            j = 1.0 if a["pick"] == fl else 0.0
+            k = 1.0 if sf > sc else 0.0 if sf < sc else 0.5
+            jok += j / 2
+            rok += k / 2
+            Fok = 1.0 if float(pv[f]["pv_fraud"]) > float(pv[f]["pv_control"]) else 0.0
+            w.writerow([f"p{i:02d}", f, c, o, j, sf, sc, k, Fok])
+        tot[0] += jok
+        tot[1] += rok
+        tot[2] += Fok
+    print(f"# {len(PAIRS)} pairs: judge pick / frozen rule / F alone = {tot}", file=sys.stderr)
+
+
 def setup(run, tag=""):
     for i, p in enumerate(PAIRS, 1):
         f, c = p.split(":")
@@ -221,4 +269,4 @@ def score(run, pvcsv, tag=""):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "fields2": lambda: score_fields2(sys.argv[2], sys.argv[3], sys.argv[4]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
