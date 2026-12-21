@@ -25,6 +25,7 @@ EA_FONT = sys.argv[2] if len(sys.argv) > 2 else "標楷體"
 LATIN = "Times New Roman"
 
 TITLE_ZH = "TRACE：依審計流程跨文件查證之 10-K 財務報表舞弊偵測代理人"
+TITLE_ZH_LINES = ["TRACE：依審計流程跨文件查證之", "10-K 財務報表舞弊偵測代理人"]
 TITLE_EN = "TRACE: Tracing Red flags Across Corporate filings for Evidence-based fraud detection"
 
 # ---------------------------------------------------------------- references
@@ -128,6 +129,20 @@ def add_text(p, text, size=12, bold=False):
             continue
         r = p.add_run(part)
         set_run_font(r, size, bold or (i % 2 == 1))
+
+
+def list_entry(doc, cap):
+    """One line of 圖次 / 表次: short caption, dot leader, page number (from a prior pass)."""
+    import json as _j, os as _o
+    pages = _j.load(open("/tmp/cap_pages.json")) if _o.path.exists("/tmp/cap_pages.json") else {}
+    label = cap.split("：")[0]
+    short = cap.split("。")[0]
+    p = para(doc, short, 12, False, None, False)
+    from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+    p.paragraph_format.tab_stops.add_tab_stop(Cm(15), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+    r = p.add_run("\t" + str(pages.get(label, "")))
+    set_run_font(r, 12)
+    return p
 
 
 def add_field(p, instr, size=12):
@@ -347,7 +362,8 @@ def main():
     for t in ("Department of Information Management", "College of Management", "National Taiwan University", "Master’s Thesis Proposal"):
         para(doc, t, 14, False, C, False, spacing=1.15)
     para(doc, "", indent=False, after=30)
-    para(doc, TITLE_ZH, 18, True, C, False)
+    for _t in TITLE_ZH_LINES:
+        para(doc, _t, 18, True, C, False)
     para(doc, TITLE_EN, 15, True, C, False, spacing=1.2, after=40)
     para(doc, "研究生：曹斯涵", 15, False, C, False)
     para(doc, "Student Name", 14, False, C, False, after=30)
@@ -373,11 +389,11 @@ def main():
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
         para(doc, "圖次", 18, True, C, False, after=12)
         for c in figs:
-            para(doc, c, 12, False, None, False)
+            list_entry(doc, c)
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     para(doc, "表次", 18, True, C, False, after=12)
     for c in caps:
-        para(doc, c, 12, False, None, False)
+        list_entry(doc, c)
 
     body = doc.add_section(WD_SECTION.NEW_PAGE)
     page_number_format(body, "decimal", 1)
