@@ -56,6 +56,8 @@ def fix_name(s):
 def join_authors(names):
     if len(names) == 1:
         return names[0]
+    if len(names) == 2:
+        return names[0] + " and " + names[1]
     if len(names) > 10:
         return ", ".join(names[:10]) + ", et al"
     return ", ".join(names[:-1]) + ", and " + names[-1]
