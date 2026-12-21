@@ -284,6 +284,75 @@ def score_fields2(run, tag, pvcsv):
     print(f"# {len(PAIRS)} pairs: judge pick / frozen rule / F alone = {tot}", file=sys.stderr)
 
 
+SBS = """You describe TWO U.S.-listed companies (pseudonymized) side by side for fiscal {t}. Company X: {ind_x}. \
+Company Y: {ind_y}. For each company you get the evidence list an audit team built from its own SEC filings filed up \
+to its fiscal-{t} annual report (10-K, the fiscal-{t} 10-Qs, the prior 10-K): one JSON record per line, with quotes \
+the program has checked against the filings, program-computed signals (SQ: a balance compared with what its driver \
+implies; SX: the same figure differing across documents; SB: revenue growth vs nonfinancial measure growth), and \
+the team's risk, hypothesis and hypothesis-test notes.
+Files (read ONLY these, with cat or python3; no other file, command or web tool; do not try to work out which real \
+companies these are):
+  {dir}/X.jsonl   {dir}/Y.jsonl   {dir}/size.json (total assets and pretax income, program-checked, USD)
+Task: read both lists, then for EACH company list its up to 3 most suspicious issues in its fiscal-{t} statements \
+(an amount that could be misstated). Look at the two companies together, so that you can judge, for each issue, \
+whether it is large for that company's size, specific, or also present at the other company. You do NOT decide \
+which company is more suspicious and you give no probability: only describe the issues and tick the codes.
+For every issue tick every code below that describes it:
+A1 the estimated error is large relative to the company's size
+A2 management's explanation cannot be checked by an outsider (judgment only, or none)
+A3 the same figure differs between documents
+A4 a balance moves against its driver (receivables / inventory / reserves vs sales or costs)
+A5 an outside event that the accounts do not reflect
+A6 a related-party transaction
+A7 concentrated at quarter end / fourth quarter, or an unusual quarterly pattern
+A8 a reserve, allowance or other estimate changed in the direction that raises income
+A9 an accounting policy or method change
+A10 a prior figure restated or silently revised
+A11 governance signal: auditor or CFO change, control weakness, late filing
+A12 business pressure: losses, covenants, financing need, targets
+A13 earnings not backed by operating cash flow
+A14 the issue is specific and traceable to records (a clear mechanism)
+A15 several issues point the same way
+B1 common in the industry or also present at the other company
+B2 the filings give an explanation an outsider can check
+B3 already disclosed or corrected by the company itself
+B4 too small to matter
+Write ONE JSON file to {out} (use python3):
+{{"issues": [{{"company": "X|Y", "account": "the line item", "direction": "income_up|income_down|unclear", \
+"amount_usd": number or null, "factors": ["A1", "A14"], "records": ["E012", "SQ3"], "note": "one sentence"}}]}}
+Your final reply is one line: "done: output {out}"."""
+
+
+def score_sbs(run, tag, pvcsv):
+    """section 37 FROZEN rule (same as section 35/36): issue score = #A - #B; firm = (max, sum); per order 1/0/0.5;
+    pair = mean of the two orders. Program decides; the agent never picks."""
+    pv = {r["fraud"]: r for r in csv.DictReader(open(pvcsv))}
+    w = csv.writer(sys.stdout)
+    w.writerow(["set", "pair", "fraud", "control", "rule_a", "rule_b", "rule_ok", "F_ok", "ruleF_ok",
+                "fraud_score_a", "control_score_a", "fraud_score_b", "control_score_b"])
+    tot, tev = [0, 0, 0], [0, 0, 0]
+    for i, p in enumerate(PAIRS, 1):
+        f, c = p.split(":")
+        res, scs = [], []
+        for o, fl in (("a", "X"), ("b", "Y")):
+            a = json.load(open(f"{pdir(run)}/p{i:02d}{o}/out{tag}.json"))
+            cl = "Y" if fl == "X" else "X"
+
+            def fs(lab):
+                sc = sorted((issue_score_f(it) for it in a.get("issues", []) if it.get("company") == lab), reverse=True)
+                return (sc[0] if sc else 0, sum(sc))
+            x, y = fs(fl), fs(cl)
+            res.append(1.0 if x > y else 0.0 if x < y else 0.5)
+            scs += [x, y]
+        ok = sum(res) / 2
+        Fok = 1.0 if float(pv[f]["pv_fraud"]) > float(pv[f]["pv_control"]) else 0.0
+        rF = Fok if ok == 0.5 else (1.0 if ok > 0.5 else 0.0)
+        w.writerow([os.environ.get("PJ_SET", "test"), f"p{i:02d}", f, c, res[0], res[1], ok, Fok, rF] + scs)
+        for t in ([tot] if f in EVALUABLE_OUT else [tot, tev]):
+            t[0] += ok; t[1] += Fok; t[2] += rF
+    print(f"# rule / F / rule-then-F: all {tot}, evaluable {tev}", file=sys.stderr)
+
+
 def setup(run, tag=""):
     for i, p in enumerate(PAIRS, 1):
         f, c = p.split(":")
@@ -296,14 +365,14 @@ def setup(run, tag=""):
                   for k, z in (("X", x), ("Y", y))}
             json.dump(sz, open(f"{d}/size.json", "w"), indent=1)
             m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
-            txt = PROMPT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
+            txt = (SBS if "sbs" in tag else PROMPT).format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
                                 out=f"{d}/out{tag}.json")
             if "fields" in tag:   # section 32: structured per-issue fields
                 txt = txt.replace("\nYour final reply is one line",
                                   FIELDS.replace("{t}", str(m[x]["fiscal_year"])) + "\nYour final reply is one line")
             if "factors" in tag:   # section 35: candidate decision factors
                 txt = txt.replace("\nYour final reply is one line", FACTORS + "\nYour final reply is one line")
-            open(f"/tmp/pp/pj_p{i:02d}{o}{tag}.txt", "w").write(txt)
+            open(f"/tmp/pp/pj_{run}_p{i:02d}{o}{tag}.txt", "w").write(txt)
     print("ok", len(PAIRS) * 2)
 
 
@@ -338,4 +407,4 @@ def score(run, pvcsv, tag=""):
 
 
 if __name__ == "__main__":
-    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "fields2": lambda: score_fields2(sys.argv[2], sys.argv[3], sys.argv[4]), "factors": lambda: score_factors(sys.argv[2], sys.argv[3], sys.argv[4]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
+    {"setup": lambda: setup(sys.argv[2], *sys.argv[3:4]), "fields": lambda: score_fields(sys.argv[2], sys.argv[3]), "fields2": lambda: score_fields2(sys.argv[2], sys.argv[3], sys.argv[4]), "sbs": lambda: score_sbs(sys.argv[2], sys.argv[3], sys.argv[4]), "factors": lambda: score_factors(sys.argv[2], sys.argv[3], sys.argv[4]), "direct": lambda: setup_direct(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], sys.argv[3], *sys.argv[4:5])}[sys.argv[1]]()
