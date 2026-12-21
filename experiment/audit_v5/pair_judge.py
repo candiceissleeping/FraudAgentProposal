@@ -106,7 +106,7 @@ def setup_direct(run, tag):
                                 out=f"{pdir(run)}/p{i:02d}{o}/out{tag}.json")
             if "proc" in tag:   # section 32: judge also records its decision procedure
                 txt = txt.replace("\nYour final reply is one line", PROC + "\nYour final reply is one line")
-            open(f"/tmp/pp/pjd_p{i:02d}{o}{tag}.txt", "w").write(txt)
+            open(f"/tmp/pp/pjd_{run}_p{i:02d}{o}{tag}.txt", "w").write(txt)
     print("ok")
 
 
