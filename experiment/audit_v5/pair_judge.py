@@ -27,7 +27,11 @@ EVALUABLE_OUT = {"c058", "c056", "c040", "c001"}
 DEV_PAIRS = ["c007:c012", "c008:c037", "c027:c038", "c031:c021", "c047:c005", "c050:c014", "c055:c025"]
 NEW_PAIRS = ["c011:c003", "c013:c030", "c020:c036", "c028:c053", "c033:c006", "c039:c052", "c044:c032",
              "c048:c017", "c049:c041", "c051:c034"]           # section 34: 10 unused v4 pairs (c015-c060 left out)
-if os.environ.get("PJ_SET") == "dev":
+# section 41: 10 pairs from AAERs released 2023-2026 (results/audit_v5/new2023_candidates.md), run t3g (Sonnet)
+G23_PAIRS = [f"g{i:02d}:g{i + 10:02d}" for i in range(1, 11)]
+if os.environ.get("PJ_SET") == "g23":
+    PAIRS, EVALUABLE_OUT = G23_PAIRS, set()
+elif os.environ.get("PJ_SET") == "dev":
     PAIRS, EVALUABLE_OUT = DEV_PAIRS, set()
 elif os.environ.get("PJ_SET") == "new":
     PAIRS, EVALUABLE_OUT = NEW_PAIRS, set()
