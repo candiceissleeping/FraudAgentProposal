@@ -110,7 +110,7 @@ def set_run_font(run, size=None, bold=None, ea=EA_FONT):
         run.bold = bold
 
 
-def para(doc, text="", size=12, bold=False, align=None, indent=True, spacing=1.48, before=0, after=0, style=None):
+def para(doc, text="", size=12, bold=False, align=None, indent=True, spacing=1.46, before=0, after=0, style=None):
     p = doc.add_paragraph(style=style)
     pf = p.paragraph_format
     pf.line_spacing = spacing
