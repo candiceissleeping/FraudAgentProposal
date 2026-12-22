@@ -31,3 +31,12 @@
 - 舞弊公司 Orrstown 分數 0.12，排第 2/50；但 Sonnet 自己說記得 SEC 約 2016 年對 Orrstown 的處分 → 這個分數可能受記憶污染。Baxter（邊界）0.02，並列第 14-27。
 - Token：共約 10.7M，平均每家 214k（含讀全文）。8 個子代理違規跑了無害的 shell 指令（wc/echo，只對同一檔案），記在 rule_note 欄。
 - 10-K 沒有匿名化，Sonnet 50 家幾乎都認得出公司名（名字就在檔案裡）。
+
+## 試跑：Sonnet + agent（5 家，run r50，2026-12-22）
+- 5 家：Orrstown（s26，舞弊）、Baxter（s48，邊界）、Xtreme Oil & Gas（s08，直接問最高分）、Manpower（s06）、J. Alexander's（s25）。
+- 資料：audit_v5 build.py 匿名化 store（FY2010 10-K、當年 10-Q、前一年 10-K）。補了 extra.json：Xtreme、J. Alexander's、Manpower 及其品牌（Right Management、Jefferson Wells、Experis、Elan、COMSYS）。
+- agent：audit_v5 現有流程（表格抄數 2 次 → Step 1 → Step 2 → 法官 2 次 judge_simple --s12），法官每家給 1 個機率，取 2 次平均。
+- 直接問（匿名）：同樣的檔案，一次讀完給分（prompts/<case>_direct.txt）。
+- 結果 data/agent_pilot5.csv。agent：Xtreme 0.29、Orrstown 0.06、Baxter 0.06、Manpower 0.04、J. Alexander's 0.04。直接問（匿名）：Orrstown 0.15、Xtreme 0.12、Baxter 0.02、J. Alexander's 0.015、Manpower 0.01。
+- Token：agent 平均每家 0.64M，直接問（匿名）0.23M（約 2.8 倍）。
+- 匿名化漏洞：s26 地址（Shippensburg）與簽名人名、s08 股票代號 XTOG 未遮；直接問的子代理因此認出 Orrstown，並說記得 SEC 處分（分數可能受污染）。直接問也從業務描述認出 Baxter、Manpower、J. Alexander's。

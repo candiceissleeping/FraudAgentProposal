@@ -29,7 +29,11 @@ NEW_PAIRS = ["c011:c003", "c013:c030", "c020:c036", "c028:c053", "c033:c006", "c
              "c048:c017", "c049:c041", "c051:c034"]           # section 34: 10 unused v4 pairs (c015-c060 left out)
 # section 41: 10 pairs from AAERs released 2023-2026 (results/audit_v5/new2023_candidates.md), run t3g (Sonnet)
 G23_PAIRS = [f"g{i:02d}:g{i + 10:02d}" for i in range(1, 11)]
-if os.environ.get("PJ_SET") == "g23":
+# section 42: Bao et al. (2020) AAER list, program-matched controls (results/audit_v5/bao_pairs.csv), run t3b (Sonnet)
+BAO_PAIRS = [f"b{i:02d}:b{i + 10:02d}" for i in range(1, 11)]
+if os.environ.get("PJ_SET") == "bao":
+    PAIRS, EVALUABLE_OUT = BAO_PAIRS, set()
+elif os.environ.get("PJ_SET") == "g23":
     PAIRS, EVALUABLE_OUT = G23_PAIRS, set()
 elif os.environ.get("PJ_SET") == "dev":
     PAIRS, EVALUABLE_OUT = DEV_PAIRS, set()

@@ -1,0 +1,19 @@
+You are a forensic accountant. Read the filings of ONE company (names replaced by "Company A" and similar placeholders) and give a fraud risk score.
+
+Files (plain text): 
+- /root/w/repo/data/audit_v5/s25/store/annual/FY2011.txt
+- /root/w/repo/data/audit_v5/s25/store/annual/FY2010.txt
+- /root/w/repo/data/audit_v5/s25/store/10q/2010-05-19_2010-04-04.txt
+- /root/w/repo/data/audit_v5/s25/store/10q/2010-08-18_2010-07-04.txt
+- /root/w/repo/data/audit_v5/s25/store/10q/2010-11-17_2010-10-03.txt
+The first file is the annual report (10-K) for the fiscal year being judged; the second is the prior year 10-K; the 10-Q files are that fiscal year's quarterly reports (the file name gives filing date and quarter end).
+
+Rules:
+- Use only the Read tool, and only on these files. Do not search the web, do not open any other file, do not run commands.
+- Read the WHOLE judged-year 10-K, in consecutive parts with offset/limit (for example 1500 lines at a time), until the end. Read the other files as much as you find useful.
+- Judge only from what the filings say. Do not try to work out which real company this is, and do not use anything you may remember about its later history.
+
+Question: What is the probability (0 to 1) that this company's financial statements for the judged fiscal year are materially misstated because of intentional misreporting (financial statement fraud) that the SEC would later charge in an Accounting and Auditing Enforcement Release? For reference, only a small fraction of US public companies (well under 1% per year) are later charged, so most firms should get a low score; use the full 0-1 range only when the evidence warrants it.
+
+Reply with ONLY this JSON, nothing else:
+{"firm": "s25", "risk": <number 0-1>, "reasons": ["<up to 3 short reasons, each citing what in the filings drove it>"], "recognized_company": "<the company name if you think you know who it is, else \"no\">", "used_memory_of_later_events": "<yes/no; if yes, what>"}
