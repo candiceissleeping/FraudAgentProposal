@@ -31,8 +31,13 @@ NEW_PAIRS = ["c011:c003", "c013:c030", "c020:c036", "c028:c053", "c033:c006", "c
 G23_PAIRS = [f"g{i:02d}:g{i + 10:02d}" for i in range(1, 11)]
 # section 42: Bao et al. (2020) AAER list, program-matched controls (results/audit_v5/bao_pairs.csv), run t3b (Sonnet)
 BAO_PAIRS = [f"b{i:02d}:b{i + 10:02d}" for i in range(1, 11)]
+PSTART = 1   # number of the first pair (pNN folder names)
 if os.environ.get("PJ_SET") == "bao":
     PAIRS, EVALUABLE_OUT = BAO_PAIRS, set()
+elif os.environ.get("PJ_SET") == "bao2":   # section 43: next pairs down the same order, numbered p11.. (bao_pairs2.csv)
+    import csv as _csv
+    PAIRS = [f"{r['fraud_case']}:{r['control_case']}" for r in _csv.DictReader(open("results/audit_v5/bao_pairs2.csv"))]
+    EVALUABLE_OUT, PSTART = set(), 11
 elif os.environ.get("PJ_SET") == "g23":
     PAIRS, EVALUABLE_OUT = G23_PAIRS, set()
 elif os.environ.get("PJ_SET") == "dev":
@@ -99,7 +104,7 @@ def setup_direct(run, tag):
     """direct-LLM arm (section 31): same question, raw filings instead of the evidence lists"""
     from experiment.audit_v5.store import manifest
     from experiment.audit_v5.tables import quarter_docs
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
             k10 = "10k" in tag   # section 40: test-year 10-K only
@@ -171,7 +176,7 @@ def score_fields(run, tag):
     tot = {"all": [0, 0], "eval": [0, 0]}
     w = csv.writer(sys.stdout)
     w.writerow(["pair", "fraud", "control", "order", "judge_pickfraud", "code_fraud", "code_control", "code_pickfraud"])
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         jok = cok = 0.0
         for o, fl in (("a", "X"), ("b", "Y")):
@@ -233,7 +238,7 @@ def score_factors(run, tag, pvcsv):
     w = csv.writer(sys.stdout)
     w.writerow(["set", "pair", "fraud", "control", "order", "judge_pickfraud", "frule_ok", "rule2_ok", "F_ok",
                 "fraud_codes", "control_codes", "decisive", "other_factor"])
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         for o, fl in (("a", "X"), ("b", "Y")):
             d = f"{pdir(run)}/p{i:02d}{o}"
@@ -274,7 +279,7 @@ def score_fields2(run, tag, pvcsv):
     tot = [0.0, 0.0, 0.0]
     w = csv.writer(sys.stdout)
     w.writerow(["pair", "fraud", "control", "order", "judge_pickfraud", "rule_fraud", "rule_control", "rule_ok", "F_ok"])
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         jok = rok = 0.0
         for o, fl in (("a", "X"), ("b", "Y")):
@@ -347,7 +352,7 @@ def score_sbs(run, tag, pvcsv):
     w.writerow(["set", "pair", "fraud", "control", "rule_a", "rule_b", "rule_ok", "F_ok", "ruleF_ok",
                 "fraud_score_a", "control_score_a", "fraud_score_b", "control_score_b"])
     tot, tev = [0, 0, 0], [0, 0, 0]
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         res, scs = [], []
         for o, fl in (("a", "X"), ("b", "Y")):
@@ -370,7 +375,7 @@ def score_sbs(run, tag, pvcsv):
 
 
 def setup(run, tag=""):
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
             d = f"{pdir(run)}/p{i:02d}{o}"
@@ -398,7 +403,7 @@ def score(run, pvcsv, tag=""):
     w.writerow(["pair", "fraud", "control", "pFraud_a", "pFraud_b", "pFraud_mean", "judge_ok", "orders_agree",
                 "p_judgeF", "judgeF_ok", "F_ok", "key_fraud_a", "key_control_a"])
     tot = {"all": [0, 0, 0], "eval": [0, 0, 0]}
-    for i, p in enumerate(PAIRS, 1):
+    for i, p in enumerate(PAIRS, PSTART):
         f, c = p.split(":")
         a = json.load(open(f"{pdir(run)}/p{i:02d}a/out{tag}.json"))
         b = json.load(open(f"{pdir(run)}/p{i:02d}b/out{tag}.json"))
