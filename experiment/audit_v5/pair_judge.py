@@ -7,6 +7,7 @@ is judged twice with the order swapped (fraud firm as X, then as Y), so position
 
   python3 -m experiment.audit_v5.pair_judge setup <run>      # -> data/audit_v5/pairjudge/<run>/<pid>_<o>/
   python3 -m experiment.audit_v5.pair_judge direct <run> <tag>   # direct-LLM arm: raw filings, out<tag>.json
+                                                               # tag containing "10k": test-year 10-K only (section 40)
   python3 -m experiment.audit_v5.pair_judge score <run> <pv_csv> [tag]   # tag "_sonnet": out_sonnet.json (Sonnet judge)
 """
 import csv
@@ -93,10 +94,11 @@ def setup_direct(run, tag):
     for i, p in enumerate(PAIRS, 1):
         f, c = p.split(":")
         for o, (x, y) in (("a", (f, c)), ("b", (c, f))):
-            d = f"{pdir(run)}/p{i:02d}{o}/direct"
+            k10 = "10k" in tag   # section 40: test-year 10-K only
+            d = f"{pdir(run)}/p{i:02d}{o}/" + ("direct10k" if k10 else "direct")
             for lab, z in (("X", x), ("Y", y)):
                 t = json.load(open(f"{ROOT}/{z}/store/case.json"))["fiscal_year"]
-                want = [q["doc_id"] for q in quarter_docs(z, t)] + [f"10K_FY{t}", f"10K_FY{t - 1}"]
+                want = [f"10K_FY{t}"] if k10 else [q["doc_id"] for q in quarter_docs(z, t)] + [f"10K_FY{t}", f"10K_FY{t - 1}"]
                 os.makedirs(f"{d}/{lab}", exist_ok=True)
                 for m in manifest(z):
                     if m["doc_id"] in want:
@@ -104,6 +106,12 @@ def setup_direct(run, tag):
             m = {z: json.load(open(f"{ROOT}/{z}/store/case.json")) for z in (x, y)}
             txt = DIRECT.format(t=m[x]["fiscal_year"], ind_x=m[x]["sic_desc"], ind_y=m[y]["sic_desc"], dir=d,
                                 out=f"{pdir(run)}/p{i:02d}{o}/out{tag}.json")
+            if k10:
+                txt = txt.replace("For each company you get its own SEC filings filed up to its fiscal-{0} annual report: the fiscal-{0} \
+10-K, the fiscal-{0} 10-Qs and the prior-year 10-K, as plain-text files (one file per filing, named by document).".format(m[x]["fiscal_year"]),
+                                  "For each company you get only its fiscal-{0} annual report on Form 10-K, as one plain-text \
+file.".format(m[x]["fiscal_year"]))
+                assert "only its fiscal" in txt
             if "proc" in tag:   # section 32: judge also records its decision procedure
                 txt = txt.replace("\nYour final reply is one line", PROC + "\nYour final reply is one line")
             open(f"/tmp/pp/pjd_{run}_p{i:02d}{o}{tag}.txt", "w").write(txt)
