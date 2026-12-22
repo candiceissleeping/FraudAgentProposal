@@ -156,9 +156,13 @@ def sic_companies(sic):
     return out
 
 
-def pick(n):
+def pick(n, after=0, first_case=1, ctrl_offset=10, out=PAIRS):
+    """walk the order after rank `after`; fraud cases b{first_case}.., controls + ctrl_offset (section 43)"""
     first = aaer()
-    order_rows = list(csv.DictReader(open(ORDER)))
+    used = set()
+    if after:   # controls already used in earlier pairs are not reused
+        used = {int(r["control_cik"]) for r in csv.DictReader(open(PAIRS))} | {1132651}
+    order_rows = [r for r in csv.DictReader(open(ORDER)) if int(r["rank"]) > after]
     log = []
     pairs = []
     for r in order_rows:
@@ -173,10 +177,11 @@ def pick(n):
             log.append((r["rank"], cik, t, "fraud", "total assets not read")); print(r["rank"], cik, "skip: TA", flush=True)
             continue
         sic = info.get("sic")
-        cands = [c for c in sic_companies(sic) if c != cik and c not in first]
+        cands = [c for c in sic_companies(sic) if c != cik and c not in first and c not in used]
         if len(cands) > 60:
             cands = random.Random(SEED + cik).sample(sorted(cands), 60)
         best = None
+        near = []
         for c in cands:
             ok2, _, k2, info2 = filings_ok(c, t)
             if not ok2:
@@ -185,24 +190,28 @@ def pick(n):
             if not ta2:
                 continue
             d = abs(math.log(ta2 / ta))
+            if d <= math.log(3):
+                near.append((round(d, 4), c, info2["name"], round(ta2)))
             if d <= math.log(3) and (best is None or d < best[0]):
                 best = (d, c, info2["name"], ta2, k2["filed"])
         if not best:
             log.append((r["rank"], cik, t, "control", f"no SIC {sic} control within 3x ({len(cands)} candidates)"))
             print(r["rank"], cik, "skip: no control", sic, len(cands), flush=True)
             continue
-        i = len(pairs) + 1
-        pairs.append({"fraud_case": f"b{i:02d}", "control_case": f"b{i + 10:02d}", "rank": r["rank"],
+        i = len(pairs) + first_case
+        used.add(best[1])
+        pairs.append({"fraud_case": f"b{i:02d}", "control_case": f"b{i + ctrl_offset:02d}", "rank": r["rank"],
                       "fraud_cik": cik, "fraud_name": info["name"], "t": t, "sic": sic, "fraud_T": k["filed"],
                       "fraud_ta": round(ta), "control_cik": best[1], "control_name": best[2],
                       "control_ta": round(best[3]), "control_T": best[4], "ratio": round(math.exp(best[0]), 2),
-                      "n_candidates": len(cands)})
+                      "n_candidates": len(cands),
+                      "next_controls": ";".join(f"{c}:{nm}:{t2}" for _, c, nm, t2 in sorted(near)[1:4])})
         print("PAIR", pairs[-1], flush=True)
-    with open(PAIRS, "w", newline="") as f:
+    with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(pairs[0].keys()))
         w.writeheader()
         w.writerows(pairs)
-    with open(PAIRS.replace(".csv", "_skipped.csv"), "w", newline="") as f:
+    with open(out.replace(".csv", "_skipped.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["rank", "cik", "t", "side", "reason"])
         w.writerows(log)
@@ -211,5 +220,7 @@ def pick(n):
 if __name__ == "__main__":
     if sys.argv[1] == "order":
         order()
+    elif len(sys.argv) > 3:   # pick <n> <after_rank> <first_case> <ctrl_offset> <out>
+        pick(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6])
     else:
         pick(int(sys.argv[2]))
