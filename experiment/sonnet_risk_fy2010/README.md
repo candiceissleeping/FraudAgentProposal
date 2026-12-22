@@ -17,3 +17,17 @@
 - aaer_fy2010_bao = 1：CIK 在 Bao et al. (2020) AAER_firm_year.csv 且 YEARA = 2010。50 家中 1 家（Orrstown Financial Services, CIK 826154）。
 - Bao 清單有收錄截止日（清單中最晚的舞弊年度是 2015）；之後才發布、涉及 FY2010 的 AAER 要另外對照 SEC 網站。
 - data/fraud2010.csv：Bao 清單中 FY2010 被標舞弊且有 FY2010 10-K 的 31 家（備用，若要另加一組已知舞弊公司）。
+
+## AAER 對照（SEC 網站，2026-12-22）
+- 抓 SEC 網站 AAER 清單（AAER-987 到 AAER-4614，共 3,362 筆），用 50 家的現名和曾用名比對被告名稱，再讀命中案件的 PDF 看舞弊年度。
+- Orrstown（firm_26）：AAER-3807（2016），涉及 2010 年報與 2010-11 季報 → 標 1。
+- Baxter（firm_48）：AAER-4283/4284/4285（2022），外匯交易操弄從 2009 年起，但重編只涵蓋 2017-2019；2010 年起的外匯收益共少報 $517M → 標「邊界」。
+- Interface（2015 年 Q2）、Singularity/Sino-Global（2019 年後）、Information Architects（2004 年）年度不符 → 0。
+- 限制：只比對公司名稱；只點名個人、沒點名公司的 AAER 會漏掉。
+
+## Sonnet 打分（2026-12-22）
+- 每家一個 Sonnet 子代理（Claude Code 的 sonnet），只讀該家 10-K 全文，回 JSON：risk、理由、是否認出公司、是否用到記憶。提示詞在 prompt.txt，不含任何標籤。
+- 結果 data/scores50.csv（依分數排序）、data/results.jsonl。
+- 舞弊公司 Orrstown 分數 0.12，排第 2/50；但 Sonnet 自己說記得 SEC 約 2016 年對 Orrstown 的處分 → 這個分數可能受記憶污染。Baxter（邊界）0.02，並列第 14-27。
+- Token：共約 10.7M，平均每家 214k（含讀全文）。8 個子代理違規跑了無害的 shell 指令（wc/echo，只對同一檔案），記在 rule_note 欄。
+- 10-K 沒有匿名化，Sonnet 50 家幾乎都認得出公司名（名字就在檔案裡）。

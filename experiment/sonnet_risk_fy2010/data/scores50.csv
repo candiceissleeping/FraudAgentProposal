@@ -1,0 +1,51 @@
+rank,rank_tie,firm,cik,company_in_10k,sic,period,risk,aaer_fy2010,aaer_note,sonnet_used_memory,top_reason,tokens,tool_uses,rule_note
+1,1,firm_08,1481218,Xtreme Oil & Gas (named in filing),7374,2010-12-31,0.15,0,,no,oil properties $6.6M unimpaired vs tiny sales; $4.3M investor deposits vs $0.66M cash; CEO 67% control,179853,9,
+2,2,firm_26,826154,Orrstown Financial Services,6022,2010-12-31,0.12,1,"AAER-3807 (2016): FY2010 10-K and 2010-11 10-Qs, loan-loss/impaired loans",yes: recalls ~2016 SEC action over 2010 impaired-loan reporting; score possibly contaminated,impaired-loan criteria changed so substandard performing loans excluded; coverage fell 259%->106%; offering motive,81279,18,agent ran empty echo
+3,3,firm_27,1448695,US Natural Gas Corp (named in filing),1311,2010-12-30,0.08,0,,no,"stock-acquired O&G properties at mgmt fair value, property-sale gains shown as revenue, auditor changes",199709,14,
+4,4,firm_01,1368620,Bioflamex (named in filing),1090,2011-02-28,0.07,0,,no,"patents booked at $1.19M for shares issued to insiders, ~all of assets; weak controls",106561,4,
+5,5,firm_15,946090,First Mariner Bancorp,6022,2010-12-31,0.06,0,,no,"incentive to understate credit losses, thin allowance, capital at threshold",188647,21,agent ran wc -l on same file
+6,6,firm_49,1285701,MMRGlobal (named in filing),7389,2010-12-31,0.04,0,,no,"year-end license revenue, receivables jump, related-party sales",282640,17,agent ran no-op echo
+7,7-13,firm_07,1419951,Data Storage Corp (named in filing),7374,2010-12-31,0.03,0,,no,"CEO=CFO=chair, MWs, Q3 restated for omitted grant",150106,6,
+8,7-13,firm_23,935419,Rick's Cabaret (named in filing),5812,2010-09-30,0.03,0,,no,"late goodwill impairment, table mismatch; cash business",292091,14,
+9,7-13,firm_24,875657,Ultralife (named in filing),3690,2010-12-31,0.03,0,,no,"losses, mgmt turnover, DoD IG pricing inquiry",309304,15,agent ran wc -l on same file
+10,7-13,firm_28,1372533,Green Planet Group (named in filing),2911,2011-03-31,0.03,0,,no,"going concern, MWs, R&D accrual reversal",180395,9,
+11,7-13,firm_38,1429627,Global NuTech (named in filing),5960,2010-12-31,0.03,0,,no,"penny-stock shell, stock to consultants, 2 auditor changes",92091,3,
+12,7-13,firm_39,32621,Emerson Radio,3651,2011-03-31,0.03,0,,no,"OCF > NI; governance risk from 56% holder in liquidation, related-party suits",160503,6,
+13,7-13,firm_50,1018336,Information Architects (named in filing),7372,2010-12-31,0.03,0,,no,"dormant shell, stock for services, prior SEC trading suspension",73052,1,
+14,14-27,firm_03,1504008,BankUnited,6035,2010-12-31,0.02,0,,no,"judgmental acquired-loan accounting, 2009 MWs remediated; mitigated by KPMG clean opinion",282934,29,
+15,14-27,firm_04,1062530,Digital River,5045,2010-12-31,0.02,0,,no,"openly reported decline, OCF > NI, clean EY opinion",347102,15,
+16,14-27,firm_09,866273,Matrix Service (named in filing),1700,2010-06-30,0.02,0,,no,bad news reported openly; self-reported small kickback scheme,244534,7,
+17,14-27,firm_13,1166928,West Bancorporation (named in filing),6022,2010-12-31,0.02,0,,no,allowance adequate; profit rebound from lower provision,288019,12,
+18,14-27,firm_17,1485527,Colonial Financial Services (named in filing),6035,2010-12-31,0.02,0,,no,"NPLs doubled, coverage fell; offering incentive",329151,13,
+19,14-27,firm_19,1403548,KL Energy (named in filing),8700,2010-12-31,0.02,0,,no,MWs; $1.64M old deferred revenue recognized in Dec on mgmt judgment,197817,6,
+20,14-27,firm_20,1452763,Encore Brands (named in filing),5180,2010-09-30,0.02,0,,no,only revenue $20k uncollected; weak controls; tiny shell,136804,5,
+21,14-27,firm_22,1467974,Wendy's/Arby's Group,5812,2011-01-02,0.02,0,,no,"clean Deloitte, OCF >> NI, impairments recorded",229315,30,
+22,14-27,firm_29,1354217,Volcano Corp,3845,2010-12-31,0.02,0,,no,"OCF >> NI, clean KPMG",316581,15,
+23,14-27,firm_30,1422892,Sino-Global Shipping (named in filing),4731,2010-06-30,0.02,0,,no,losses reported; allowance dropped; China VIE,142059,5,
+24,14-27,firm_31,1163573,ProText Mobility (named in filing),7380,2010-12-31,0.02,0,,no,"tiny revenue, big loss disclosed; insider deals",169284,6,
+25,14-27,firm_34,1130385,Foster Wheeler AG,1600,2010-12-31,0.02,0,,no,"clean PwC; POC estimates, receivables up while revenue fell",306752,28,agent ran no-op echo
+26,14-27,firm_43,1344394,Colorado Goldfields (named in filing),1000,2010-08-31,0.02,0,,no,"pre-revenue explorer; MW, heavy stock-for-services, promotional claims",182274,7,
+27,14-27,firm_48,10456,Baxter International (named in filing),3841,2010-12-31,0.02,borderline,AAER-4283/4284/4285 (2022): FX gain scheme began >=2009; restated 2017-2019 only; FX gains back to 2010 cut by $517M,no,"OCF >> NI, clean PwC; pump reserve judgmental; class actions/FCPA",384598,16,
+28,28,firm_36,1086319,Gasco Energy (named in filing),1311,2010-12-31,0.015,0,,no,clean KPMG; NI from disclosed non-operating gains,294998,9,
+29,29-43,firm_02,99302,Transcat (named in filing),3825,2011-03-26,0.01,0,,no,"clean audit, DSO down, OCF close to NI",307193,12,agent ran 1 bash line count on same file
+30,29-43,firm_05,1332474,Reef Global Energy VI (named in filing),1381,2010-12-31,0.01,0,,no,"non-traded LP, little incentive, impairments recorded",144634,4,
+31,29-43,firm_10,715787,Interface,2273,2011-01-02,0.01,0,,no,"OCF >> NI, clean BDO opinion",132015,19,agent ran no-op shell 'true' twice
+32,29-43,firm_12,934538,Teche Holding (named in filing),6022,2010-09-30,0.01,0,,no,"small simple thrift, flat results, clean opinion",290529,12,
+33,29-43,firm_14,1094392,Rudolph Technologies,3823,2010-12-31,0.01,0,,no,"rebound explained by cycle, clean EY opinion",195399,6,
+34,29-43,firm_16,1165002,Westwood Holdings (named in filing),6282,2010-12-31,0.01,0,,no,"simple fee model, OCF > NI",199084,8,
+35,29-43,firm_18,1038280,Mac-Gray (named in filing),7200,2010-12-31,0.01,0,,no,"OCF >> NI, clean PwC opinion",226350,10,
+36,29-43,firm_21,1304280,Novelis,3350,2011-03-31,0.01,0,,no,"clean PwC, OCF > NI",223224,22,
+37,29-43,firm_33,85974,Ryland Group (named in filing),1531,2010-12-31,0.01,0,,no,"big loss and impairments recorded, clean EY",268498,10,
+38,29-43,firm_37,749647,Celsion,2834,2010-12-31,0.01,0,,no,"pre-revenue drug developer, simple balance sheet",200390,8,
+39,29-43,firm_40,802681,Bryn Mawr Bank,6022,2010-12-31,0.01,0,,no,"clean KPMG, NI fell, OCF > NI",168495,19,
+40,29-43,firm_42,1367644,Emergent BioSolutions (named in filing),2834,2010-12-31,0.01,0,,no,"govt revenue, OCF > NI, clean EY",319920,19,
+41,29-43,firm_44,314203,US Gold Corp (named in filing),1040,2010-12-31,0.01,0,,no,"explorer, no revenue, clean KPMG",191542,10,
+42,29-43,firm_45,1373670,BioFuel Energy (named in filing),1531,2010-12-31,0.01,0,,no,"revenue via Cargill, loss reported; no plant impairment test",223880,17,agent ran wc on same file
+43,29-43,firm_46,1376610,Allied Nevada Gold (named in filing),1040,2010-12-31,0.01,0,,no,"clean audit, simple gold revenue",248088,14,agent ran wc on same file
+44,44,firm_11,728535,J.B. Hunt,4213,2010-12-31,0.008,0,,no,"OCF 2x NI, clean EY opinion",166325,5,
+45,45-46,firm_35,1294208,Atlas America Series 25-2004 (B) (named in filing),1311,2010-12-31,0.005,0,,no,"passive drilling LP, losses reported",133067,5,
+46,45-46,firm_47,1415751,ERE Management (named in filing),7372,2010-07-31,0.005,0,,no,tiny shell; auditor name mismatches,89310,2,
+47,47-49,firm_06,871763,Manpower,7363,2010-12-31,0.004,0,,no,"clean Deloitte opinion, big impairment recognized",280759,11,
+48,47-49,firm_25,103884,J. Alexander's (named in filing),5812,2011-01-02,0.004,0,,no,"OCF >> NI, conservative accounting",178773,7,
+49,47-49,firm_32,721765,LL&E Royalty Trust (named in filing),6792,2010-12-31,0.004,0,,no,passive royalty trust in liquidation,263397,13,
+50,50,firm_41,1413488,MicroChannel Technologies (named in filing),2836,2010-08-31,0.003,0,,no,shell with only cash,99883,3,
