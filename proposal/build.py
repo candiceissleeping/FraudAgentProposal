@@ -68,6 +68,9 @@ def format_ref(key, meta, extra):
     if key in extra:
         return extra[key]
     m = meta[KEY_ALIAS.get(key, key)]
+    def end(t):  # no extra period after a title that ends in ? or !
+        return t if t[-1] in "?!" else t + "."
+
     if m["type"] == "doi":
         names = [fix_name(f"{g} {f}".strip()) for f, g in m["authors"]]
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m["title"])).strip().rstrip("*")
@@ -83,11 +86,11 @@ def format_ref(key, meta, extra):
             body = f"{cont}, {vol}{iss}{pg}, {year}"
         else:
             body = f"SSRN Working Paper, {year}"
-        return f"{join_authors(names)}. {title}. {body}. doi:{m['id']}."
+        return f"{join_authors(names)}. {end(title)} {body}. doi:{m['id']}."
     names = m["authors"]
     title = m["title"].strip()
     venue = VENUE.get(key, f"arXiv preprint arXiv:{m['id']}, {m['year']}")
-    return f"{join_authors(names)}. {title}. {venue}."
+    return f"{join_authors(names)}. {end(title)} {venue}."
 
 
 # ---------------------------------------------------------------- docx helpers
