@@ -60,9 +60,8 @@ def signers(text):
                 j[-1] += t
             else:
                 j.append(t)
-        names = [t for t in j if len(t.rstrip(".")) >= 2]
-        if len(names) >= 2:
-            out.add((names[0].rstrip("."), names[-1].rstrip(".")))
+        if len(j) >= 2 and len(j[-1].rstrip(".")) >= 3:    # first may be an initial: 'B.F. Bailar'
+            out.add((j[0].rstrip("."), j[-1].rstrip(".")))
     return out
 
 
@@ -75,7 +74,8 @@ def rules(case):
         if re.fullmatch(r"Person|Company|Subsidiary|Brand|City", first) or last in STOPNAME:
             continue
         rep = f"Person S{i}"
-        new.append((rf"(?i)\b{flex(first)}\s+(?:[A-Z]\.?\s*){{0,2}}{flex(last)}\b", rep))
+        f1 = flex(first) if len(first) > 1 else re.escape(first)
+        new.append((rf"(?i)\b{f1}\.?\s*(?:[A-Z]\.?\s*){{0,2}}{flex(last)}\b", rep))
         new.append((rf"\b(?:Mr|Ms|Mrs|Dr)\.?\s+{flex(last)}\b", rep))
         if not common(last, text) and len(last) >= 4:
             new.append((rf"(?i)\b{flex(last)}\b", rep))
