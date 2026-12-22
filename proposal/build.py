@@ -110,7 +110,7 @@ def set_run_font(run, size=None, bold=None, ea=EA_FONT):
         run.bold = bold
 
 
-def para(doc, text="", size=12, bold=False, align=None, indent=True, spacing=1.5, before=0, after=0, style=None):
+def para(doc, text="", size=12, bold=False, align=None, indent=True, spacing=1.48, before=0, after=0, style=None):
     p = doc.add_paragraph(style=style)
     pf = p.paragraph_format
     pf.line_spacing = spacing
@@ -407,12 +407,13 @@ def main():
     page_number_format(body, "decimal", 1)
     footer_page_number(body)
     for k, md in enumerate(ch_md):
-        if k:
-            doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+        n = len(doc.paragraphs)
         render_md(doc, md, body_tables)
+        if k:  # on the heading itself, so a full last page never leaves a blank page
+            doc.paragraphs[n].paragraph_format.page_break_before = True
 
-    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     h = heading(doc, "參考文獻", 1)
+    doc.paragraphs[-1].paragraph_format.page_break_before = True
     missing = [k for k in order if k not in extra and KEY_ALIAS.get(k, k) not in meta]
     if missing:
         raise SystemExit(f"missing references: {missing}")
