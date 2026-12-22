@@ -15,5 +15,5 @@
 
 ## 標籤
 - aaer_fy2010_bao = 1：CIK 在 Bao et al. (2020) AAER_firm_year.csv 且 YEARA = 2010。50 家中 1 家（Orrstown Financial Services, CIK 826154）。
-- Bao 清單只涵蓋到約 2014 年發布的 AAER；之後發布、涉及 FY2010 的 AAER 還要另外對照 SEC 網站。
+- Bao 清單有收錄截止日（清單中最晚的舞弊年度是 2015）；之後才發布、涉及 FY2010 的 AAER 要另外對照 SEC 網站。
 - data/fraud2010.csv：Bao 清單中 FY2010 被標舞弊且有 FY2010 10-K 的 31 家（備用，若要另加一組已知舞弊公司）。
