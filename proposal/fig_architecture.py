@@ -61,7 +61,7 @@ for i, (t, b) in enumerate(steps):
         label(x + 8.25, 35.4, b, 8.6, color=MUTED)
     arrow(x + 16.9, 37.25, x + 19.1, 37.25)
 rbox(81, 33, 16, 8.5, ec=ACCENT, lw=1.3)
-label(89, 38.9, "舞弊機率", 9.8, True)
+label(89, 38.9, "舞弊分數", 9.8, True)
 label(89, 35.4, "＋證據清單", 8.6, color=MUTED)
 
 # methodology modules

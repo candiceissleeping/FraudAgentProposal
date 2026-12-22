@@ -323,6 +323,11 @@ def render_md(doc, md, tables):
                     p = cell.paragraphs[0]
                     p.paragraph_format.line_spacing = 1.15
                     add_text(p, cite(val), 10.5, bold=(r == 0))
+            if len(t.rows) <= 12:  # keep a short table (and its caption) on one page
+                for row_ in t.rows:
+                    for cell_ in row_.cells:
+                        for p_ in cell_.paragraphs:
+                            p_.paragraph_format.keep_with_next = True
             if caption:
                 cp = para(doc, caption, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, before=4, after=10)
                 tables.append(caption)
@@ -366,7 +371,7 @@ def main():
         para(doc, _t, 18, True, C, False)
     para(doc, TITLE_EN, 15, True, C, False, spacing=1.2, after=40)
     para(doc, "研究生：曹斯涵", 15, False, C, False)
-    para(doc, "Student Name", 14, False, C, False, after=30)
+    para(doc, "Szu-Han Tsao", 14, False, C, False, after=30)
     para(doc, "指導教授：莊裕澤 博士", 15, False, C, False)
     para(doc, "Advisor: Yuh-Jzer Joung, Ph.D.", 14, False, C, False, after=40)
     para(doc, "中華民國 115 年 12 月", 15, False, C, False)
