@@ -351,6 +351,19 @@ def render_md(doc, md, tables):
             p.paragraph_format.left_indent = Pt(24)
             p.paragraph_format.first_line_indent = Pt(-12)
             add_text(p, "• " + cite(ln[2:]))
+        elif ln.startswith("+ "):  # numbered research question, kept with its explanation
+            p = para(doc, "", before=3)
+            p.paragraph_format.left_indent = Pt(24)
+            p.paragraph_format.first_line_indent = Pt(0)
+            p.paragraph_format.keep_with_next = True
+            p.paragraph_format.keep_together = True
+            add_text(p, cite(ln[2:]))
+        elif ln.startswith("> "):
+            p = para(doc, "", after=3)
+            p.paragraph_format.left_indent = Pt(24)
+            p.paragraph_format.first_line_indent = Pt(0)
+            p.paragraph_format.keep_together = True
+            add_text(p, cite(ln[2:]))
         else:
             para(doc, cite(ln))
         i += 1
@@ -369,7 +382,7 @@ def main():
 
     # cover
     C = WD_ALIGN_PARAGRAPH.CENTER
-    para(doc, "國立臺灣大學管理學院資訊管理學系", 18, True, C, False, before=36)
+    para(doc, "國立臺灣大學管理學院資訊管理學研究所", 18, True, C, False, before=36)
     para(doc, "碩士論文計畫書", 18, True, C, False)
     for t in ("Department of Information Management", "College of Management", "National Taiwan University", "Master’s Thesis Proposal"):
         para(doc, t, 14, False, C, False, spacing=1.15)
@@ -388,7 +401,11 @@ def main():
     fm = doc.add_section(WD_SECTION.NEW_PAGE)
     page_number_format(fm, "lowerRoman", 1)
     footer_page_number(fm)
+    heading(doc, "摘要", 1)
+    for t in (SRC / "abstract_zh.md").read_text(encoding="utf-8").split("\n\n"):
+        para(doc, t.strip())
     p = para(doc, "目次", 18, True, C, False, after=12)
+    p.paragraph_format.page_break_before = True
     toc = doc.add_paragraph()
     add_field(toc, 'TOC \\o "1-3" \\h \\z \\u')
     body_tables = []
