@@ -133,7 +133,7 @@ def add_text(p, text, size=12, bold=False):
         if not part:
             continue
         # A zero-width space lets LibreOffice break between CJK punctuation and Latin text.
-        part = re.sub(r"(?<=[，。；：、）」])(?=[A-Za-z0-9\[（「])", "\u200b", part)
+        part = re.sub(r"(?<=[，。；：、）」])(?=[A-Za-z0-9\[（「])|(?<=[A-Za-z0-9%\]])(?=[（「])", "\u200b", part)
         r = p.add_run(part)
         set_run_font(r, size, bold or (i % 2 == 1))
 
