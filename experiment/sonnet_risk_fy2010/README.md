@@ -53,6 +53,6 @@ Firms 1-30 of `sample50_labeled.csv`. Both arms read the same pseudonymized stor
 
 - Direct arm's Orrstown score is contaminated: Sonnet recognized the firm from the head-office address and said it remembers the later SEC case. The agent arm's judges did not flag it (Step 1-2 found allowance issues but judges gave 0.06/0.07).
 - Agent top 3: Massive Interactive (ex-Xtreme, 0.415), Cann American (0.40), Sylios (0.285): small shell-like firms, none with an FY2010 AAER.
-- Masking still leaks: direct agents named 17 of 30 firms (headings, URLs, file names, product/subsidiary names, signature blocks). Fixed during the run: Reef (s05; agent arm saw it), volcanocorp (s29), ultralifecorp (s24), Planet (s28).
+- Masking still leaks: direct agents named 19 of 30 firms (headings, URLs, file names, product/subsidiary names, signature blocks). Fixed during the run: Reef (s05; agent arm saw it), volcanocorp (s29), ultralifecorp (s24), Planet (s28).
 - s22 10-Qs are the subsidiary's (Wendy's/Arby's Restaurants LLC). s13 10-K date was patched (EDGAR reportDate wrong). s01 tables/steps ran before the Bioflamex mask.
 - Several direct agents ran `wc -l` against the Read-only rule; one judge pair (s30) shared /tmp/j.py; outputs checked by `judge_simple check`.
