@@ -40,3 +40,19 @@
 - 結果 data/agent_pilot5.csv。agent：Xtreme 0.29、Orrstown 0.06、Baxter 0.06、Manpower 0.04、J. Alexander's 0.04。直接問（匿名）：Orrstown 0.15、Xtreme 0.12、Baxter 0.02、J. Alexander's 0.015、Manpower 0.01。
 - Token：agent 平均每家 0.64M，直接問（匿名）0.23M（約 2.8 倍）。
 - 匿名化漏洞：s26 地址（Shippensburg）與簽名人名、s08 股票代號 XTOG 未遮；直接問的子代理因此認出 Orrstown，並說記得 SEC 處分（分數可能受污染）。直接問也從業務描述認出 Baxter、Manpower、J. Alexander's。
+
+## 30-firm run: Sonnet + agent vs direct (2026-12-23)
+
+Firms 1-30 of `sample50_labeled.csv`. Both arms read the same pseudonymized store (audit_v5 build + `agent30/augment.py` masks for city, ticker, signers). Agent = audit_v5 tables (qtr, nonfin) + Step 1 + Step 2 + 2 `judge_simple --s12` judges, run r50; P = mean of the 2 judges. Direct = one Sonnet agent reads FY t 10-K, FY t-1 10-K and the last 3 10-Qs before the 10-K date (`agent30/direct_prompt_example.txt`). All Sonnet 5.6 subagents. Results: `data/agent_vs_direct30.csv`, tokens per call `data/tokens30.csv`.
+
+| | Agent | Direct (anonymized) | Direct (raw 10-K, earlier run) |
+|---|---|---|---|
+| Orrstown (AAER-3807) rank | 12-15 of 30 (P 0.065, tie of 4) | 1 (0.22) | 2 (0.12) |
+| Median score | 0.063 | 0.02 | 0.02 |
+| Tokens per firm | 0.64M (6 calls) | 0.22M (1 call) | 0.21M |
+
+- Direct arm's Orrstown score is contaminated: Sonnet recognized the firm from the head-office address and said it remembers the later SEC case. The agent arm's judges did not flag it (Step 1-2 found allowance issues but judges gave 0.06/0.07).
+- Agent top 3: Massive Interactive (ex-Xtreme, 0.415), Cann American (0.40), Sylios (0.285): small shell-like firms, none with an FY2010 AAER.
+- Masking still leaks: direct agents named 17 of 30 firms (headings, URLs, file names, product/subsidiary names, signature blocks). Fixed during the run: Reef (s05; agent arm saw it), volcanocorp (s29), ultralifecorp (s24), Planet (s28).
+- s22 10-Qs are the subsidiary's (Wendy's/Arby's Restaurants LLC). s13 10-K date was patched (EDGAR reportDate wrong). s01 tables/steps ran before the Bioflamex mask.
+- Several direct agents ran `wc -l` against the Read-only rule; one judge pair (s30) shared /tmp/j.py; outputs checked by `judge_simple check`.
