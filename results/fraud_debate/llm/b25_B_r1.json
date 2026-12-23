@@ -1,0 +1,11 @@
+{"case": "b25", "executor": "B", "round": 1, "p_fraud": 0.018, "confidence": 0.35,
+ "claims": [
+  {"text": "SG&A as a share of revenue rose across several comparisons, including one business unit. This is openly disclosed cost deterioration and may indicate some performance pressure, but it is weak evidence of manipulation.", "evidence_ids": ["N1", "N3", "N4", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "The company reports unfavorable cost trends plainly, which does not suggest that the narrative is hiding weakness. The narrative score of 0.0084 is close to the base rate.", "evidence_ids": ["N1", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "A September 2003 refinancing left about $360 million of debt, including a new $275 million term loan and a revolver draw. Lender scrutiny and covenants could create an incentive to present strong results.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "A high soft-asset share (0.75) leaves more room for judgment in asset carrying values and raises the model's risk estimate.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Inventory fell relative to assets, which argues against inventory build-up or overstatement.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Positive EBIT relative to assets (0.13) lowers the model's risk estimate and suggests limited distress-driven pressure.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "No long-term debt issuance is recorded in the quantitative data and the interest expense value lowers model risk. This tempers the financing-need concern, although the zero issuance appears inconsistent with the refinancing described in the narrative.", "evidence_ids": ["Q4", "Q1", "N2"], "construct": "financing_need", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

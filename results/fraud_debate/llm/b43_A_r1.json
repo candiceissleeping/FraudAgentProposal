@@ -1,0 +1,10 @@
+{"case": "b43", "executor": "A", "round": 1, "p_fraud": 0.017, "confidence": 0.5,
+ "claims": [
+  {"text": "Soft assets are 82% of the asset base, the largest upward SHAP driver, leaving more room for judgment in asset carrying values.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "Results depend on timely billing of payor agencies and on collections, so receivables and revenue carry some billing and collectability judgment.", "evidence_ids": ["N1", "Q2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.25},
+  {"text": "Contracts reimburse facility, program and allowable indirect costs plus a normally fixed-percentage management fee, which limits discretion over margins for that business. The packet does not say what share of revenue these contracts represent.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Working-capital accruals fell, which does not suggest income is being inflated through current accruals this year.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "Convertible preferred shares at a stated per-common-share value point to equity-linked financing, which could give a mild incentive to support the share price. The sentence alone does not show financial strain.", "evidence_ids": ["N5"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "The levels of interest expense, cost of goods sold, sales and gross PP&E all lower the model's risk estimate. These are model associations and not direct evidence about reporting quality.", "evidence_ids": ["Q1", "Q3", "Q4", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

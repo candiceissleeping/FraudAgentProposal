@@ -1,0 +1,11 @@
+{"case": "b45", "executor": "B", "round": 1, "p_fraud": 0.03, "confidence": 0.4,
+ "claims": [
+  {"text": "An acquisition paid in $32.76M cash plus about $18M of stock, with stated plans to keep growing through acquisitions, creates purchase-accounting and goodwill valuation exposure. The disclosure itself is routine.", "evidence_ids": ["N1", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Stock used as acquisition consideration, together with an acquisitive growth strategy, gives some incentive to support the share price and reported growth.", "evidence_ids": ["N1", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Short-term credit facilities secured by pledged bank deposits show reliance on bank credit and encumbered cash. This is a mild financing and cash-quality concern.", "evidence_ids": ["N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "No long-term debt was issued, and the model treats this as lowering risk, which tempers the external financing pressure.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Inventory fell relative to assets, so there is no sign of inventory build-up or overstatement.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "Cash sales declined. The model scores this as lowering risk, though a falling top line alongside an acquisitive strategy could also be a source of performance pressure, so the weight is small.", "evidence_ids": ["Q4", "N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "The pledged deposits and acquisition risks are disclosed openly and in plain cautionary language, with no evident promotional or evasive tone in the attributed sentences.", "evidence_ids": ["N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

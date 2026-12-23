@@ -1,0 +1,10 @@
+{"case": "b33", "executor": "A", "round": 1, "p_fraud": 0.05, "confidence": 0.35,
+ "claims": [
+  {"text": "Soft assets make up about 85% of the asset base (SHAP +0.41), which leaves wide room for judgment in carrying values and accruals.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.55},
+  {"text": "Long-term debt was issued during the year (SHAP +0.37), which may create an incentive to present stronger results to lenders.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": 1, "strength": 0.35},
+  {"text": "Working-capital accruals rose by 0.172. The model scores this as risk-lowering (SHAP -0.31), but a large accrual build is normally a warning sign, especially with a high soft-asset share, so I read it as risk-raising.", "evidence_ids": ["Q4", "Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "The change in cash sales is small and positive (0.0135) and is the largest downward driver in the model (SHAP -0.53), with no sign in this measure that sales are failing to turn into cash.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "EBIT of about 13% of assets is solidly profitable and the model treats it as lowering risk (SHAP -0.27), suggesting limited pressure from poor performance.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25},
+  {"text": "The model treats the cash and short-term investment level as modestly risk-lowering (SHAP -0.25).", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

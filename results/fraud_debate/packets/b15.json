@@ -1,0 +1,80 @@
+{
+ "case": "b15",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0238,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "che",
+    "meaning": "cash and short-term investments",
+    "value": 0.0,
+    "shap_contribution_logodds": -1.849
+   },
+   {
+    "id": "Q2",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 383.623,
+    "shap_contribution_logodds": -0.4
+   },
+   {
+    "id": "Q3",
+    "feature": "csho",
+    "meaning": "shares outstanding",
+    "value": 9.118,
+    "shap_contribution_logodds": -0.306
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cm",
+    "meaning": "change in cash margin",
+    "value": 0.0933,
+    "shap_contribution_logodds": -0.2
+   },
+   {
+    "id": "Q5",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 58.654,
+    "shap_contribution_logodds": 0.185
+   },
+   {
+    "id": "Q6",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.3587,
+    "shap_contribution_logodds": 0.176
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0125,
+  "lm_negative": 0.0122,
+  "lm_uncertainty": 0.0161,
+  "lm_positive": 0.0143,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "In fiscal 2005, the Company refinanced its secured term and revolving credit facilities and wrote off $1.1 million of unamortized debt issuance costs related to this debt."
+   },
+   {
+    "id": "N2",
+    "sentence": "dollar denominated term debt of $32.8 million at 4.18% and $4.2 million at 5.08%, plus the applicable margin under the Company\u2019s credit facility."
+   },
+   {
+    "id": "N3",
+    "sentence": "Interest expense for fiscal 2006 compared to fiscal 2005 rose on higher short-term interest rates on the Company\u2019s revolving line of credit and short-term borrowings."
+   },
+   {
+    "id": "N4",
+    "sentence": "The effective tax rate for fiscal 2007, at 31%, is lower than the statutory tax rate of 35% due to the tax benefits from domestic ([NAME].[NAME].) production activities, lower tax rates on foreign earnings, research and development tax incentives in the United States and [NAME], and the effects of a tax audit settled in fiscal 2007."
+   },
+   {
+    "id": "N5",
+    "sentence": "The effective tax rate for fiscal 2006 is lower than the statutory tax rate due to the tax benefits of the extraterritorial income exclusion (\u201c[NAME]\u201d) deduction, lower tax rates on foreign earnings and research and development tax credits."
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{"case": "b12", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "The packet has no narrative part (narrative is null), so disclosure tone cannot be assessed and the judgment rests on quantitative evidence only. The calibrated score of 0.037 is elevated against the 0.7% base rate, with soft assets the only listed feature pushing it up.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Soft assets are a very high share of total assets (0.896), leaving wide room for judgment in carrying values and accruals. This is the largest listed risk driver (+0.96 log-odds).", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "High retained earnings relative to assets (0.785) indicates a long record of accumulated profits, which suggests less pressure to manufacture results.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.45},
+  {"text": "Free cash flow improved, which gives less sign of earnings being propped up without cash support.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Current debt of 51.1 is small next to sales of 1223.7 (same packet units assumed), pointing to limited near-term refinancing pressure; the model also treats this value as lowering risk.", "evidence_ids": ["Q3", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Zero inventory removes inventory overstatement as a route for misstatement.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

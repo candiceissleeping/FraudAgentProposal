@@ -1,0 +1,80 @@
+{
+ "case": "b05",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0086,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 1.4,
+    "shap_contribution_logodds": -0.931
+   },
+   {
+    "id": "Q2",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.5779,
+    "shap_contribution_logodds": -0.642
+   },
+   {
+    "id": "Q3",
+    "feature": "ch_cm",
+    "meaning": "change in cash margin",
+    "value": 3.9949,
+    "shap_contribution_logodds": -0.498
+   },
+   {
+    "id": "Q4",
+    "feature": "dch_rec",
+    "meaning": "change in receivables / assets",
+    "value": -0.0355,
+    "shap_contribution_logodds": -0.446
+   },
+   {
+    "id": "Q5",
+    "feature": "rect",
+    "meaning": "receivables",
+    "value": 5.282,
+    "shap_contribution_logodds": -0.39
+   },
+   {
+    "id": "Q6",
+    "feature": "dlc",
+    "meaning": "debt in current liabilities",
+    "value": 0.023,
+    "shap_contribution_logodds": -0.333
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0079,
+  "lm_negative": 0.0141,
+  "lm_uncertainty": 0.011,
+  "lm_positive": 0.01,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Specific changes in SG&[NAME] expense is detailed in the following schedule:\nIncluded in our total increase in selling, general and administrative costs were $448,000 for payroll, $169,000 for marketing, and $267,000 for other administrative costs (total $884,000) due to the inclusion in our results of operations the results of Vital Living, [NAME]."
+   },
+   {
+    "id": "N2",
+    "sentence": "The preferred shares can be converted to shares of our common stock at a conversion rate of approximately 1,176 shares of common stock for each preferred share issued in the transaction."
+   },
+   {
+    "id": "N3",
+    "sentence": "These non-cash charges relate to issuances of common stock and common stock warrants and options in 2006 and 2005."
+   },
+   {
+    "id": "N4",
+    "sentence": "In June 2007, we entered into a joint venture with an [NAME] company to construct Rice Bran Stabilization facilities in Southeast [NAME]."
+   },
+   {
+    "id": "N5",
+    "sentence": "Assuming the merger with [NAME] was effective for the entire year of 2005, the unaudited pro forma condensed combined consolidated gross margins for the year ended December 31, 2005 would have been $4,351,000 ([NAME] year ended December 31, 2005 gross margins at $2,046,000 and [NAME] year ended December 31,2005 gross margins at $2,305,000)."
+   }
+  ]
+ }
+}

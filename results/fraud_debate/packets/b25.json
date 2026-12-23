@@ -1,0 +1,80 @@
+{
+ "case": "b25",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0332,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 25.645,
+    "shap_contribution_logodds": -0.563
+   },
+   {
+    "id": "Q2",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 134.875,
+    "shap_contribution_logodds": -0.374
+   },
+   {
+    "id": "Q3",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.7477,
+    "shap_contribution_logodds": 0.35
+   },
+   {
+    "id": "Q4",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.339
+   },
+   {
+    "id": "Q5",
+    "feature": "EBIT",
+    "meaning": "EBIT / assets",
+    "value": 0.1285,
+    "shap_contribution_logodds": -0.33
+   },
+   {
+    "id": "Q6",
+    "feature": "dch_inv",
+    "meaning": "change in inventory / assets",
+    "value": -0.022,
+    "shap_contribution_logodds": -0.317
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0084,
+  "lm_negative": 0.0113,
+  "lm_uncertainty": 0.0145,
+  "lm_positive": 0.011,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Selling, general and administrative costs as a percentage of revenue increased to 6% compared to 5% for the year-to-date period."
+   },
+   {
+    "id": "N2",
+    "sentence": "The results of the sensitivity analysis at June 30, 2003, are as follows:\nInterest Rate Risk:\nUpon completion of the Refinancing in September 2003, we had total debt of approximately $360 million, consisting primarily of the new $275 million term loan and the initial $70 million borrowing on the revolver."
+   },
+   {
+    "id": "N3",
+    "sentence": "Selling, general and administrative costs as a percentage of revenue increased to 22% compared to 18% for the year-to-date-period."
+   },
+   {
+    "id": "N4",
+    "sentence": "Selling, general and administrative costs as a percentage of revenue increased to 22% compared to 21% for the year-to-date-period."
+   },
+   {
+    "id": "N5",
+    "sentence": "Selling, general and administrative costs as a percentage of this business unit\u2019s revenue increased slightly to 24% in the current year-to-date period compared to 23% for the prior year-to-date period."
+   }
+  ]
+ }
+}

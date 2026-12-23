@@ -1,0 +1,11 @@
+{"case": "b02", "executor": "B", "round": 1, "p_fraud": 0.003, "confidence": 0.4,
+ "claims": [
+  {"text": "No narrative evidence is in the packet, so disclosure tone and MD&A wording cannot be assessed; this judgment rests on the quantitative items only.", "evidence_ids": ["Q1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.05},
+  {"text": "A low soft-assets share (0.30) leaves relatively little balance sheet room for judgment-based misvaluation or accrual manipulation.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "No common or preferred stock was sold, which removes a common incentive to inflate results ahead of or during an equity raise.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "A large drop in receivables relative to assets (-0.30) runs against the usual pattern of fictitious or premature revenue building up in receivables.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "A very large change in cash margin (6.87) is an unusual swing that could reflect an unstable or small revenue base; without context it is only a weak flag.", "evidence_ids": ["Q4", "Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "A low year-end share price (2.27) may indicate distress and some pressure to manage results, although the model treats it as lowering risk.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Other investments and advances (65.5) are a possible valuation area, but the packet gives no scale or detail, and the model contribution is risk-lowering.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

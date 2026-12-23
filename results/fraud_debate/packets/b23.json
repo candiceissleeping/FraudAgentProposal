@@ -1,0 +1,80 @@
+{
+ "case": "b23",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0219,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ivao",
+    "meaning": "other investments and advances",
+    "value": 127.821,
+    "shap_contribution_logodds": -0.769
+   },
+   {
+    "id": "Q2",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 28.44,
+    "shap_contribution_logodds": -0.591
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.603,
+    "shap_contribution_logodds": -0.45
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": 1.2959,
+    "shap_contribution_logodds": 0.355
+   },
+   {
+    "id": "Q5",
+    "feature": "cogs",
+    "meaning": "cost of goods sold",
+    "value": 989.037,
+    "shap_contribution_logodds": -0.318
+   },
+   {
+    "id": "Q6",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 472.791,
+    "shap_contribution_logodds": -0.314
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0069,
+  "lm_negative": 0.0077,
+  "lm_uncertainty": 0.0133,
+  "lm_positive": 0.0075,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Of the $106 million, $4 million represents a debt guarantee to a joint venture that was acquired in June 2002."
+   },
+   {
+    "id": "N2",
+    "sentence": "Our total investment in these joint ventures is comprised of our direct capital investment in these joint ventures and, when agreed to, subordinated debt provided and other short-term advances."
+   },
+   {
+    "id": "N3",
+    "sentence": "As part of our fee-development for joint ventures, we typically guarantee that communities will be completed at budgeted costs approved by all partners in the joint venture."
+   },
+   {
+    "id": "N4",
+    "sentence": "At December 31, 2003, we have guaranteed $106 million of debt for our business ventures which represents our maximum exposure under our debt guarantees."
+   },
+   {
+    "id": "N5",
+    "sentence": "For example, when our joint venture partner has a 75% ownership interest in the joint venture, we only record 75% of the fee revenue."
+   }
+  ]
+ }
+}

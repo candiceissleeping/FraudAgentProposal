@@ -1,0 +1,80 @@
+{
+ "case": "b54",
+ "fiscal_year": 2005,
+ "quant": {
+  "score": 0.0153,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "dlc",
+    "meaning": "debt in current liabilities",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.379
+   },
+   {
+    "id": "Q2",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.372
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.7206,
+    "shap_contribution_logodds": -0.276
+   },
+   {
+    "id": "Q4",
+    "feature": "csho",
+    "meaning": "shares outstanding",
+    "value": 9.599,
+    "shap_contribution_logodds": -0.262
+   },
+   {
+    "id": "Q5",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 9.02,
+    "shap_contribution_logodds": -0.256
+   },
+   {
+    "id": "Q6",
+    "feature": "ivst",
+    "meaning": "short-term investments",
+    "value": 14.553,
+    "shap_contribution_logodds": -0.216
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.015,
+  "lm_negative": 0.0106,
+  "lm_uncertainty": 0.0206,
+  "lm_positive": 0.0047,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Recruiting costs increased by approximately $300,000, to support the growth of our business and its infrastructure."
+   },
+   {
+    "id": "N2",
+    "sentence": "We ended fiscal 2005 with $50.8 million of cash, cash equivalents and short-term investments, and no long-term debt."
+   },
+   {
+    "id": "N3",
+    "sentence": "Debt Instruments and Related Covenants\nWe maintain a working capital line of credit with our bank."
+   },
+   {
+    "id": "N4",
+    "sentence": "Goodwill\nAt October 2, 2005, we had approximately $22 million in goodwill primarily resulting from our acquisition of [NAME] Corporation (approximately $18 million), and Infusion Dynamics (approximately $4 million)."
+   },
+   {
+    "id": "N5",
+    "sentence": "This increase results from increased volume of shipments and additional market share since we believe this market was growing at approximately 20% per year."
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "case": "b26",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0271,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.8721,
+    "shap_contribution_logodds": 0.524
+   },
+   {
+    "id": "Q2",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 25.744,
+    "shap_contribution_logodds": -0.506
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 1.0119,
+    "shap_contribution_logodds": -0.493
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": -0.0544,
+    "shap_contribution_logodds": -0.424
+   },
+   {
+    "id": "Q5",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 115.079,
+    "shap_contribution_logodds": -0.284
+   },
+   {
+    "id": "Q6",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 3.095,
+    "shap_contribution_logodds": 0.268
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0148,
+  "lm_negative": 0.0174,
+  "lm_uncertainty": 0.0156,
+  "lm_positive": 0.0052,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Quarterly results may also be materially affected by the timing of new construction projects, acquisitions and the timing and magnitude of acquisition assimilation costs."
+   },
+   {
+    "id": "N2",
+    "sentence": "Contract costs include all direct material and labor costs and those indirect costs related to contract performance, such as indirect labor, supplies, tools, repairs and depreciation costs."
+   },
+   {
+    "id": "N3",
+    "sentence": "Revenues from construction contracts are recognized on the percentage-of-completion method in accordance with the [NAME] Institute of Certified Public Accountants Statement of Position 81-1 \"Accounting for Performance of Construction-Type and Certain Production-Type Contracts.\" Percentage-of-completion for construction contracts is measured principally by the percentage of costs incurred and accrued to date for each contract to the estimated total costs for each contract at completion."
+   },
+   {
+    "id": "N4",
+    "sentence": "Net cash used by financing activities was $24.0 million, resulting primarily from $16.3 in repayments of debt and the repurchase of the senior subordinated notes and $10.2 million for the acquisition of treasury stock."
+   },
+   {
+    "id": "N5",
+    "sentence": "We are insured for workers' compensation, automobile liability, general liability and employee-related health care claims, subject to large deductibles."
+   }
+  ]
+ }
+}

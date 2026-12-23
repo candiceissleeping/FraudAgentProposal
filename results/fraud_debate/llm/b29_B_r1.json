@@ -1,0 +1,10 @@
+{"case": "b29", "executor": "B", "round": 1, "p_fraud": 0.02, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no narrative part (no MD&A score, tone shares or attributed sentences), so there is no textual evidence of misleading disclosure and this judgment rests on the quantitative evidence alone.", "evidence_ids": ["Q1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.05},
+  {"text": "Inventory is zero, which removes inventory overstatement as a channel for asset misstatement; the model also treats this as lowering risk.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Working-capital accruals changed sharply downward (-0.133). The model reads this as raising risk, but a large negative accrual change does not by itself indicate income inflation; it could reflect write-downs, reversal of earlier accruals or rising liabilities. It is a weak and ambiguous flag.", "evidence_ids": ["Q6"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "A book-to-market of 0.72 does not suggest a richly valued growth firm with strong market expectations to sustain, and the model treats it as the largest risk-lowering factor shown.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "The share count, share price and interest expense values each lower the model's estimate; the interest expense contribution gives no sign of debt-driven financing pressure.", "evidence_ids": ["Q2", "Q3", "Q4"], "construct": "financing_need", "direction": -1, "strength": 0.25},
+  {"text": "The calibrated score of 0.0345 is about 5 times the base rate, yet the listed contributions are mostly negative. The elevation therefore comes from factors not shown in the packet, which warrants some caution but cannot be checked.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

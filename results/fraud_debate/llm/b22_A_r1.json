@@ -1,0 +1,11 @@
+{"case": "b22", "executor": "A", "round": 1, "p_fraud": 0.007, "confidence": 0.6,
+ "claims": [
+  {"text": "Calibrated quant score of 0.0192 is above the 0.7% base rate, but the listed SHAP drivers are mostly negative, with soft assets the only positive one.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Soft assets share of 0.826 is high and leaves more room for judgment in asset carrying values. It may simply reflect a labor-based business, which the narrative suggests through its direct labor cost discussion.", "evidence_ids": ["Q4", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Change in cash sales of -0.0088 is nearly flat and contributes strongly toward lower risk in the model.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "No long-term debt was issued and stock sales are small, so there is little sign of pressure to raise external capital.", "evidence_ids": ["Q2", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "The company bought back 300,000 shares for 7.95 million dollars, which points to available cash rather than a need for financing. The seller was an estate, so this was a negotiated block purchase.", "evidence_ids": ["N3"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Gross margin improvement is explained by specific, concrete factors (workers' compensation claims, payroll taxes, business mix). Workers' compensation cost does depend on claim estimates, so part of the gain could rest on reserve judgment.", "evidence_ids": ["N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "The narrative sentences are factual and routine, with low negative and uncertainty tone and a narrative score of 0.0174 that shows no distinct warning sign.", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

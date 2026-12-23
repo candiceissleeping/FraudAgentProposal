@@ -1,0 +1,11 @@
+{"case": "b22", "executor": "B", "round": 1, "p_fraud": 0.007, "confidence": 0.55,
+ "claims": [
+  {"text": "Gross margin improvement is partly attributed to lower workers' compensation costs from better claims experience and the regulatory environment. Claims cost rests on estimates, so it is a possible reserve lever, but the MD&A gives specific, quantified drivers.", "evidence_ids": ["N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "The margin explanation is decomposed into specific percentage-point drivers plus a mix shift, and the tax rate change is given a plain cause. This is concrete disclosure rather than vague or promotional.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Negative, uncertainty and positive tone shares are all below 1% with no visible promotional excess, and the narrative model score of 0.0174 is modest, though above the base rate.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15},
+  {"text": "The company bought back 300,000 shares for about $7.95 million from a former insider's estate, stock sales are very small and no long-term debt was issued. This points to little pressure to raise external capital.", "evidence_ids": ["N3", "Q2", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.5},
+  {"text": "A multi-bank credit facility implies lender monitoring. Current debt is present, but the model treats its level as risk-reducing.", "evidence_ids": ["N5", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.15},
+  {"text": "Soft assets make up a high share of total assets (0.826), leaving more room for discretion in accruals and asset values.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "Cash sales declined only slightly, and the model reads this as lowering risk. Nothing in the packet shows reported growth diverging from cash collection.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

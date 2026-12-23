@@ -1,0 +1,11 @@
+{"case": "b26", "executor": "A", "round": 1, "p_fraud": 0.022, "confidence": 0.55,
+ "claims": [
+  {"text": "Soft assets are a very high share of assets (0.87), leaving much room for judgment in carrying values; this is the largest upward driver of the model score.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "Construction contract revenue uses percentage-of-completion based on costs incurred and accrued over estimated total costs, so reported revenue depends on management's cost estimates.", "evidence_ids": ["N3", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.45},
+  {"text": "The firm reports acquisitions with assimilation costs and uneven timing of projects, which adds some complexity to period results; this is largely generic risk language.", "evidence_ids": ["N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Some stock was sold during the year, a mild sign of possible financing motive.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "Net cash went to repaying debt, repurchasing senior subordinated notes and buying treasury stock, which points to low dependence on external financing and outweighs the small stock sale.", "evidence_ids": ["N4", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "Book-to-market near 1.0 suggests the market prices in little growth, so there is limited pressure to sustain high expectations.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4},
+  {"text": "Cash sales declined and the model treats this as lowering risk; there is no sign in the packet of an effort to show growth.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

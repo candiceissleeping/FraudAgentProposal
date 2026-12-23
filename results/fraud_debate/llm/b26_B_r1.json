@@ -1,0 +1,12 @@
+{"case": "b26", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "Construction revenue is recognized by percentage-of-completion, measured by costs incurred and accrued against estimated total contract cost. This relies on management estimates and leaves room to shift revenue between periods, though the disclosure itself is standard and shows no irregularity.", "evidence_ids": ["N3", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "Soft assets are a very high share of total assets (0.87), which gives more room for judgmental valuation and is the largest upward driver in the quantitative model.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "Insurance for workers' compensation, liability and health claims carries large deductibles, so self-retained loss accruals are estimates that could be understated. The sentence gives no sign that they are.", "evidence_ids": ["N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "The mention of acquisitions and assimilation costs indicates an acquisitive business, which adds some accounting judgment and complexity. It is worded as an ordinary risk caveat about quarterly results.", "evidence_ids": ["N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The firm was a net user of cash in financing, repaying debt, repurchasing senior subordinated notes and buying treasury stock. This points to little pressure to raise external capital.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "Stock sales are small (3.1), which suggests limited reliance on new equity even though the model treats the item as a mild upward factor.", "evidence_ids": ["Q6", "N4"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "Cash sales declined and book-to-market is about 1.0, so there is no sign of a high-growth valuation that management would need to sustain.", "evidence_ids": ["Q4", "Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "The narrative score (0.0148) is modest, and the most-attributed sentences are routine accounting policy, insurance, cash flow and risk wording with low negative and uncertainty tone shares.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,80 @@
+{
+ "case": "b34",
+ "fiscal_year": 2005,
+ "quant": {
+  "score": 0.0588,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 42.14,
+    "shap_contribution_logodds": 0.511
+   },
+   {
+    "id": "Q2",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.358
+   },
+   {
+    "id": "Q3",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.7905,
+    "shap_contribution_logodds": 0.351
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_roa",
+    "meaning": "change in ROA",
+    "value": 0.231,
+    "shap_contribution_logodds": 0.342
+   },
+   {
+    "id": "Q5",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 17.751,
+    "shap_contribution_logodds": 0.292
+   },
+   {
+    "id": "Q6",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 83.101,
+    "shap_contribution_logodds": -0.285
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0173,
+  "lm_negative": 0.0099,
+  "lm_uncertainty": 0.0151,
+  "lm_positive": 0.0053,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increase in research and development costs in 2004 as compared to 2003 is primarily due to continued investments in [NAME] based products and in the [NAME] product line and is comprised of $1.2 million in increased compensation and related expense due to increased headcount and $0.6 million in increased prototype development costs."
+   },
+   {
+    "id": "N2",
+    "sentence": "Acquired in-process research and development costs ([NAME]&D), incurred in connection with the research and development efforts acquired in our acquisition of [NAME] during the quarter ended September 30, 2005, totaled $2.4 million."
+   },
+   {
+    "id": "N3",
+    "sentence": "At December 31, 2005, approximately 75% of the projected $1.6 million of research costs had been incurred and the remainder is expected to be incurred in the first half of 2006."
+   },
+   {
+    "id": "N4",
+    "sentence": "The decrease in gross margin percentage in 2004 compared to 2003 was a result of $1.4 million in charges relating to purchase price adjustments to inventory due to the [NAME] and Opus [NAME] acquisitions and start-up costs associated with our third-party logistics project."
+   },
+   {
+    "id": "N5",
+    "sentence": "In October 2004, in anticipation of the acquisition of Opus [NAME], the Company amended and restated its existing credit facility with Bank of [NAME], [NAME].[NAME]."
+   }
+  ]
+ }
+}

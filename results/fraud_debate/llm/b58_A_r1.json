@@ -1,0 +1,11 @@
+{"case": "b58", "executor": "A", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "The calibrated quant score of 0.032 is several times the 0.7% base rate, though still low in absolute terms. The narrative score of 0.022 points the same way at a somewhat lower level.", "evidence_ids": ["Q3", "Q4", "Q6"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Soft assets are about 79% of the asset base, which leaves room for judgment in asset carrying values. The model treats this as raising risk.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "The firm reports a net loss, high leverage (69% debt to capitalization) and interest expense under a multi-tranche loan agreement, which gives some pressure to present better results for lenders.", "evidence_ids": ["N1", "N3", "N5", "Q4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "A proposed issuance of stock and warrants to Bedford, alongside very low cash, indicates a need for financing.", "evidence_ids": ["N2", "Q2"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "Bedford would hold about 38% of the stock plus further warrants. A large investor of that size is likely to scrutinize the company and monitor it afterwards.", "evidence_ids": ["N4", "N2"], "construct": "opportunity_governance", "direction": -1, "strength": 0.2},
+  {"text": "The low share price and low cash are the largest contributions in the model, and both lower the estimated risk.", "evidence_ids": ["Q1", "Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "The loss is disclosed plainly, with no sign in the excerpts of inflated performance or aggressive revenue recognition.", "evidence_ids": ["N3", "N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

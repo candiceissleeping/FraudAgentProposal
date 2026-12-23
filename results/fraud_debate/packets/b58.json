@@ -1,0 +1,80 @@
+{
+ "case": "b58",
+ "fiscal_year": 2006,
+ "quant": {
+  "score": 0.0322,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 1.95,
+    "shap_contribution_logodds": -1.134
+   },
+   {
+    "id": "Q2",
+    "feature": "che",
+    "meaning": "cash and short-term investments",
+    "value": 0.054,
+    "shap_contribution_logodds": -0.545
+   },
+   {
+    "id": "Q3",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.7895,
+    "shap_contribution_logodds": 0.254
+   },
+   {
+    "id": "Q4",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 1.314,
+    "shap_contribution_logodds": 0.25
+   },
+   {
+    "id": "Q5",
+    "feature": "dp",
+    "meaning": "depreciation and amortization",
+    "value": 0.993,
+    "shap_contribution_logodds": -0.24
+   },
+   {
+    "id": "Q6",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 15.694,
+    "shap_contribution_logodds": 0.232
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0221,
+  "lm_negative": 0.0135,
+  "lm_uncertainty": 0.0148,
+  "lm_positive": 0.0038,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The ratio of long-term debt-to-total capitalization was 69% at December 31, 2006 and 74% at December 31, 2005."
+   },
+   {
+    "id": "N2",
+    "sentence": "Bedford would receive 2,400,000 shares of Common Stock; two year warrants to purchase 500,000 shares of Common Stock at an exercise price of $1.25 per share; three-year warrants to purchase 500,000 shares of Common Stock at an exercise price of $1.50 per share; four-year warrants to purchase 500,000 shares of Common Stock at an exercise price of $1.50 per share; and five-year warrants to purchase 500,000 shares of Common Stock at an exercise price of $1.75 per share."
+   },
+   {
+    "id": "N3",
+    "sentence": "As a result of the operating results described above, net loss for the year ended December 31, 2006 was approximately $(2,391,000) or approximately $(0.51) per share on both a basic and diluted per share basis."
+   },
+   {
+    "id": "N4",
+    "sentence": "Bedford would own approximately 38.2% of the Company\u2019s outstanding common stock and warrants to acquire another 10.3%."
+   },
+   {
+    "id": "N5",
+    "sentence": "The original Loan Agreement provided for a two-year $8,500,000 revolving line of credit (the \u2018revolver\u2019), a five-year $6,500,000 term loan (the \u2018Term [NAME] Loan\u201d) and a six-year $3,000,000 term loan (the \u201cTerm [NAME] Loan\u201d)."
+   }
+  ]
+ }
+}

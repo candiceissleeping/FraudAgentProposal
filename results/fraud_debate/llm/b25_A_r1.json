@@ -1,0 +1,12 @@
+{"case": "b25", "executor": "A", "round": 1, "p_fraud": 0.022, "confidence": 0.45,
+ "claims": [
+  {"text": "Soft assets are about 75% of the asset base, which leaves more room for judgment in asset carrying values and accruals.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "Inventory fell relative to assets, so there is no sign of inventory build-up that would suggest overstated assets or understated cost of sales.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "EBIT of about 13% of assets is solid, which suggests limited pressure from weak operating performance.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "SG&A as a share of revenue rose in several year-to-date comparisons (5% to 6%, 18% to 22%, 21% to 22%, 23% to 24%). This points to some margin pressure. It is also openly disclosed and does not suggest expenses are being hidden.", "evidence_ids": ["N1", "N3", "N4", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "A refinancing in September 2003 left about $360 million of total debt, mainly a new $275 million term loan and a revolver draw. Arranging it may have created an incentive to present strong results to lenders.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "No long-term debt issuance is recorded in the quantitative data and the model treats this and the interest expense level as lowering risk. The narrative's September 2003 refinancing may fall outside the measured period, so the reassurance from the zero-issuance feature is weakened.", "evidence_ids": ["Q4", "Q1", "N2"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "The model's gross PP&E and interest expense features both pull risk down materially.", "evidence_ids": ["Q1", "Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "The narrative score (0.0084) is near the base rate and the excerpts are routine cost and market-risk disclosures with no clear warning signs in tone.", "evidence_ids": ["N1", "N2", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

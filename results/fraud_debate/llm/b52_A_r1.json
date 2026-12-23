@@ -1,0 +1,11 @@
+{"case": "b52", "executor": "A", "round": 1, "p_fraud": 0.019, "confidence": 0.5,
+ "claims": [
+  {"text": "Soft assets are about 95% of the asset base, leaving wide room for judgmental valuation. This is the only quantitative feature shown that pushes risk up, and it is a structural trait, not direct evidence of misstatement.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "Receivables fell relative to assets, which does not fit the usual pattern of premature or fictitious revenue building up receivables.", "evidence_ids": ["Q3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.45},
+  {"text": "Inventory is zero, so inventory overstatement is not an available channel.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "The depreciation index of 0.71 gives no sign that depreciation was slowed to lift earnings, and the model reads it as lowering risk.", "evidence_ids": ["Q5"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.25},
+  {"text": "Interest expense and book-to-market both lower the model's risk estimate, suggesting limited market-expectation or financing pressure on the figures shown.", "evidence_ids": ["Q2", "Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "A restructuring program with about $1.9 million of further exit costs expected in early 2004 involves estimates of accrual timing and amount. The disclosure is explicit and the sum is stated, so the added risk is slight.", "evidence_ids": ["N1", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "The risk-factor, hedging and assumption language reads as routine disclosure with no clear sign of obfuscation.", "evidence_ids": ["N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

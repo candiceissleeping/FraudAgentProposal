@@ -1,0 +1,80 @@
+{
+ "case": "b47",
+ "fiscal_year": 2004,
+ "quant": {
+  "score": 0.1473,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 2777.6,
+    "shap_contribution_logodds": 0.657
+   },
+   {
+    "id": "Q2",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 3795.3,
+    "shap_contribution_logodds": -0.593
+   },
+   {
+    "id": "Q3",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.7381,
+    "shap_contribution_logodds": 0.46
+   },
+   {
+    "id": "Q4",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.6638,
+    "shap_contribution_logodds": -0.443
+   },
+   {
+    "id": "Q5",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 61.01,
+    "shap_contribution_logodds": 0.405
+   },
+   {
+    "id": "Q6",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 621.2,
+    "shap_contribution_logodds": -0.287
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0493,
+  "lm_negative": 0.018,
+  "lm_uncertainty": 0.0182,
+  "lm_positive": 0.0112,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Net repayments of our short-term and long-term debt were $79 million in 2004 as compared to $167 million in 2003."
+   },
+   {
+    "id": "N2",
+    "sentence": "See \u201c- Forward-Looking Statements\u201d and \u201c- Risk Factors - High raw material costs may continue to have a significant adverse impact on our profitability.\u201d\nFor further information related to the financial instruments described above, see Note 7, \u201cLong-Term Debt,\u201d and Note 12, \u201cFinancial Instruments,\u201d to the consolidated financial statements included in this Report."
+   },
+   {
+    "id": "N3",
+    "sentence": "Pre-Production Costs Related to Long-Term Supply Arrangements\nWe incur pre-production engineering, research and development (\u201c[NAME]&D\u201d) and tooling costs related to the products produced for our customers under long-term supply agreements."
+   },
+   {
+    "id": "N4",
+    "sentence": "New business, net of selling price reductions, and net foreign exchange rate fluctuations each increased net sales by $1.0 billion."
+   },
+   {
+    "id": "N5",
+    "sentence": "Gains and losses related to foreign exchange contracts are deferred and included in the measurement of the foreign currency transaction subject to the hedge."
+   }
+  ]
+ }
+}

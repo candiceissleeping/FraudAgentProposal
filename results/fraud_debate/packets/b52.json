@@ -1,0 +1,80 @@
+{
+ "case": "b52",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0279,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.9494,
+    "shap_contribution_logodds": 0.765
+   },
+   {
+    "id": "Q2",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 24.29,
+    "shap_contribution_logodds": -0.757
+   },
+   {
+    "id": "Q3",
+    "feature": "dch_rec",
+    "meaning": "change in receivables / assets",
+    "value": -0.0234,
+    "shap_contribution_logodds": -0.463
+   },
+   {
+    "id": "Q4",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.7276,
+    "shap_contribution_logodds": -0.422
+   },
+   {
+    "id": "Q5",
+    "feature": "dpi",
+    "meaning": "depreciation index",
+    "value": 0.707,
+    "shap_contribution_logodds": -0.356
+   },
+   {
+    "id": "Q6",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.262
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.012,
+  "lm_negative": 0.024,
+  "lm_uncertainty": 0.0211,
+  "lm_positive": 0.0085,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Additional charges of approximately $1.9 million related to this\nprogram are expected in the first quarter of 2004 due to severance, lease termination, and other exit costs and these costs are not included in our earnings per share estimates."
+   },
+   {
+    "id": "N2",
+    "sentence": "Any such financial liability or business disruption could have a material adverse effect on our financial condition and results of operations."
+   },
+   {
+    "id": "N3",
+    "sentence": "Additionally, [NAME]-Alpine has entered into forward contracts to cover its currency risk related to accounts receivables and accounts payables and has also entered into interest rate swap agreements to reduce its exposure to changes in floating interest rate payments of its long-term bonds."
+   },
+   {
+    "id": "N4",
+    "sentence": "We also expect to incur approximately $1.9 million in severance, lease termination, and other exit costs during the first quarter of 2004."
+   },
+   {
+    "id": "N5",
+    "sentence": "o We will not incur any material currency remeasurement or transactional losses or other foreign currency losses."
+   }
+  ]
+ }
+}

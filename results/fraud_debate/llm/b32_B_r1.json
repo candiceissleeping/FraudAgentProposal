@@ -1,0 +1,9 @@
+{"case": "b32", "executor": "B", "round": 1, "p_fraud": 0.035, "confidence": 0.4,
+ "claims": [
+  {"text": "Revenue and profit on long-term fixed-price contracts are recognized by percentage-of-completion, which depends on management estimates of total contract revenue and cost and so leaves room for misstatement.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.55},
+  {"text": "Financing activities provided cash mainly through revolving credit borrowings and option exercises, and subordinated debt and leases remain outstanding, suggesting some reliance on lenders; the amounts cited are modest.", "evidence_ids": ["N4", "N5", "Q5"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "Stock sale proceeds are small relative to sales, yet the model treats them as raising risk; they point to little equity-market pressure in substance.", "evidence_ids": ["Q6", "Q5", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "The narrative score is low and negative and uncertainty tone shares are small; the attributed sentences are routine disclosures on pledges, debt costs and debt balances with no evident obfuscation.", "evidence_ids": ["N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The quantitative model score is well above base rate, with retained earnings to assets contributing upward, although book-to-market, cost of goods sold, gross PP&E and sales offset in part.", "evidence_ids": ["Q2", "Q1", "Q3", "Q4", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3}
+ ],
+ "recognized_company": false}

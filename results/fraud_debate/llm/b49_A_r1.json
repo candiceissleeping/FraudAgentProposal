@@ -1,0 +1,10 @@
+{"case": "b49", "executor": "A", "round": 1, "p_fraud": 0.02, "confidence": 0.4,
+ "claims": [
+  {"text": "Soft assets are about 89% of assets, leaving much room for judgment in carrying values and accruals. This is the largest upward driver in the model.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.55},
+  {"text": "Book-to-market of 1.21 means the market values equity below book, while assets are mostly soft. This raises a possible unrecorded impairment, although the model treats the value as lowering risk.", "evidence_ids": ["Q3", "Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "A low share price and high book-to-market suggest there is no rich market valuation to defend, which lowers the incentive to inflate results in the model.", "evidence_ids": ["Q2", "Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "No long-term debt was issued in the year, so there is little sign of new debt raising that would motivate misstatement.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The reported interest expense level contributes downward to the model's risk estimate. On its own it says little about distress or covenant pressure.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "The cost of goods sold level lowers the model score. It is a scale-type feature and gives no direct sign of understated expenses.", "evidence_ids": ["Q6"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

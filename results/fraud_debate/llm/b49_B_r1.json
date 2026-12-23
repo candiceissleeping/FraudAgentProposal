@@ -1,0 +1,9 @@
+{"case": "b49", "executor": "B", "round": 1, "p_fraud": 0.018, "confidence": 0.3,
+ "claims": [
+  {"text": "Soft assets are about 89% of the asset base, which leaves wide room for judgment in carrying values and accruals; this is the only listed driver that raises the model score, and it is the largest contribution.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "A low year-end share price and book-to-market above 1 suggest the market carries no high growth expectations that management would be under pressure to sustain; the model treats both as lowering risk.", "evidence_ids": ["Q2", "Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "Book value above market value can also signal assets that have not been written down, so combined with the high soft-asset share there is some impairment risk; this is a weak inference and runs against the model's sign for book-to-market.", "evidence_ids": ["Q1", "Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "No long-term debt was issued in the year, so there is little sign of a need to present strong results to raise new debt.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The interest expense and cost of goods sold levels both lower the model score; they mainly describe scale and cost profile and are not direct evidence about reporting integrity.", "evidence_ids": ["Q4", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

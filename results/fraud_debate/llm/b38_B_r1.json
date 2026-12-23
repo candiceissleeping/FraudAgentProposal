@@ -1,0 +1,12 @@
+{"case": "b38", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.45,
+ "claims": [
+  {"text": "The gross margin increase is described as slight and attributed to a concrete driver, lower raw material costs from volume discounts. This is a plain operational explanation with no visible sign of revenue or margin inflation.", "evidence_ids": ["N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "The 2006 financing sentence says activities generated $503,000 of cash, but the only items it lists are debt repayments and a treasury stock purchase, which are outflows. The source of the inflow is not stated in the excerpt, suggesting a drafting gap or weak disclosure control, though it may be only an extraction or wording error.", "evidence_ids": ["N2", "N1"], "construct": "disclosure_tone", "direction": 1, "strength": 0.15},
+  {"text": "Financing flows shown are small, involving debt repayment, a line of credit and small treasury stock repurchases. Nothing in them points to pressure to raise external capital.", "evidence_ids": ["N1", "N2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "SG&A rose about 47% from 2004 to 2005, attributed to increased business scale. Rapid expansion can strain controls and create pressure to sustain growth, but this refers to the prior year and is weak evidence.", "evidence_ids": ["N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "EBIT to assets of about 0.21 indicates strong operating profitability, which the model treats as substantially lowering risk.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "The depreciation index of 1.38 indicates a slower depreciation rate than the prior year under the usual definition, which can flatter earnings. The model nevertheless assigns it a risk-lowering contribution, so it is only a mild flag.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The model's receivables and accounts payable contributions both lower the estimated risk.", "evidence_ids": ["Q4", "Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Retained earnings to assets of 0.17 raises the model's risk estimate, consistent with a relatively young or recently expanded firm.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

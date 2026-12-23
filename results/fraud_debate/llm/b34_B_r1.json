@@ -1,0 +1,12 @@
+{"case": "b34", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "R&D cost growth is explained concretely, with itemized compensation, headcount and prototype amounts. This is routine, specific disclosure rather than obfuscation.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The 2004 gross margin decline is openly attributed to $1.4 million of inventory purchase price adjustments and logistics start-up costs. Candid reporting of an unfavorable result slightly lowers concern.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Acquisition activity, including an acquired in-process R&D charge and purchase price adjustments to inventory, leaves judgment in purchase price allocation and asset valuation.", "evidence_ids": ["N2", "N4", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "A high soft assets share (0.79) gives more room for discretionary accounting in asset carrying values.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "A large improvement in ROA (0.231) may reflect genuine recovery or acquisitions, but it is also consistent with earnings management. The packet does not say which.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.3},
+  {"text": "A high share price and stock sales create some market-expectation and equity-issuance incentive to sustain reported performance.", "evidence_ids": ["Q1", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "No long-term debt was issued in the year, which weakens a debt-market financing motive. The amended credit facility cited dates to 2004 and was tied to an acquisition.", "evidence_ids": ["Q2", "N5"], "construct": "financing_need", "direction": -1, "strength": 0.25},
+  {"text": "The most-attributed narrative sentences are factual statements on R&D, acquisitions and credit arrangements. Together with the low narrative score (0.0173) and low negative and uncertainty tone shares, they show no notable disclosure red flags.", "evidence_ids": ["N1", "N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35}
+ ],
+ "recognized_company": false}

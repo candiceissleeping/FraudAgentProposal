@@ -1,0 +1,80 @@
+{
+ "case": "b43",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0221,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 25.773,
+    "shap_contribution_logodds": -0.517
+   },
+   {
+    "id": "Q2",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.8174,
+    "shap_contribution_logodds": 0.497
+   },
+   {
+    "id": "Q3",
+    "feature": "cogs",
+    "meaning": "cost of goods sold",
+    "value": 865.461,
+    "shap_contribution_logodds": -0.331
+   },
+   {
+    "id": "Q4",
+    "feature": "sale",
+    "meaning": "sales",
+    "value": 961.333,
+    "shap_contribution_logodds": -0.318
+   },
+   {
+    "id": "Q5",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 133.52,
+    "shap_contribution_logodds": -0.292
+   },
+   {
+    "id": "Q6",
+    "feature": "dch_wc",
+    "meaning": "change in working-capital accruals (WC accruals)",
+    "value": -0.0396,
+    "shap_contribution_logodds": -0.271
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0145,
+  "lm_negative": 0.018,
+  "lm_uncertainty": 0.0212,
+  "lm_positive": 0.0071,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Our financial results depend on timely billing of payor agencies, effectively managing collections, and efficiently utilizing our personnel to manage labor costs."
+   },
+   {
+    "id": "N2",
+    "sentence": "The contracts provide reimbursement for all facility and program costs related to operations, allowable indirect costs for general and administrative costs, plus a predetermined management fee, normally a fixed percentage of facility and program costs."
+   },
+   {
+    "id": "N3",
+    "sentence": "Any of these events could have a material adverse effect on our financial results and condition."
+   },
+   {
+    "id": "N4",
+    "sentence": "Any of these events could have a material adverse effect on our financial results and condition."
+   },
+   {
+    "id": "N5",
+    "sentence": "The preferred shares will be convertible into approximately 4.8 million shares of [NAME] common stock based upon a $10.50 value per common share."
+   }
+  ]
+ }
+}

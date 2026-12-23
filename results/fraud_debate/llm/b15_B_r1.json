@@ -1,0 +1,10 @@
+{"case": "b15", "executor": "B", "round": 1, "p_fraud": 0.007, "confidence": 0.55,
+ "claims": [
+  {"text": "The most-attributed MD&A sentences are routine, specific disclosures on past refinancing, debt rates and interest expense, with no evident evasive or promotional framing.", "evidence_ids": ["N1", "N2", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Tone shares are low and balanced (negative 0.0122, uncertainty 0.0161, positive 0.0143) and the narrative score of 0.0125 is modest, under twice the base rate.", "evidence_ids": ["N1", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "The below-statutory tax rate is explained with concrete drivers, including a settled audit, foreign earnings and R&D incentives; the audit settlement is a minor one-off benefit to earnings.", "evidence_ids": ["N4", "N5"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "Long-term debt issuance and reliance on revolving and short-term borrowings indicate some external financing need.", "evidence_ids": ["Q5", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "Reported cash and short-term investments of zero is the largest model factor lowering risk, but it may reflect cash sweeping or a data gap, so it is weak reassurance.", "evidence_ids": ["Q1"], "construct": "financing_need", "direction": -1, "strength": 0.15},
+  {"text": "Positive retained earnings relative to assets and an improved cash margin suggest an established firm whose cash-based performance supports its results.", "evidence_ids": ["Q6", "Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

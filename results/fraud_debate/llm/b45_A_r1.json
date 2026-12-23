@@ -1,0 +1,11 @@
+{"case": "b45", "executor": "A", "round": 1, "p_fraud": 0.028, "confidence": 0.4,
+ "claims": [
+  {"text": "Inventory fell relative to assets, which argues against inventory overstatement and is the largest downward driver in the model.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "No long-term debt was issued, which points to little debt-market incentive to manipulate.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "A moderate book-to-market ratio does not suggest a high growth valuation that would pressure management to sustain expectations.", "evidence_ids": ["Q3", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25},
+  {"text": "Cash sales declined markedly. The model treats this as lowering risk, but it could also reflect weaker cash collection behind reported revenue. The packet lacks receivables or revenue data to tell, so this is only a weak concern.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "An acquisition paid in cash and stock, together with stated plans to grow by further acquisitions, creates some purchase accounting and valuation judgment risk and an incentive to support the share price.", "evidence_ids": ["N1", "N4", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Credit facilities are secured by pledged bank deposits, which are disclosed as restricted cash. This shows some reliance on secured borrowing, but the disclosure is transparent and by itself only weakly informative.", "evidence_ids": ["N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "Sizable short-term investments indicate a liquidity cushion, which reduces pressure from financing need.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

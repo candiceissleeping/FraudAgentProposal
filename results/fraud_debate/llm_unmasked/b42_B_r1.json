@@ -1,0 +1,11 @@
+{"case": "b42", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.45,
+ "claims": [
+  {"text": "The attributed MD&A sentences are factual and specific. They cover a foreign currency loss with a license offset, a working-capital timing risk and a business mix change, with no evident promotional or evasive framing. The narrative score is low.", "evidence_ids": ["N1", "N2", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Management openly warns that launching large client contracts may produce short-term negative working capital, because costs precede collection. This is candid disclosure and offers a business explanation for accrual movement.", "evidence_ids": ["N2", "Q2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Long launch cycles, with costs incurred before receivables are collected, leave room for judgment in the timing of revenue and in cost deferral on client contracts. A positive working-capital accrual of 0.08 is consistent with some build-up, although the model treats this value as lowering risk.", "evidence_ids": ["N2", "Q2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Zero inventory removes a common channel for asset overstatement.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "The firm spent $47.0 million on buybacks in 2007 and $162.3 million since 2001, which suggests it is not dependent on external capital. The stock sales of 15.9 are small next to the buyback.", "evidence_ids": ["N3", "Q5"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "Stock issuance raises the model score, and the credit facility carries financial covenants. Together these give a mild incentive to manage reported results.", "evidence_ids": ["Q5", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Positive income taxes payable is consistent with taxable earnings backing reported profit, and the model treats it as lowering risk.", "evidence_ids": ["Q1"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

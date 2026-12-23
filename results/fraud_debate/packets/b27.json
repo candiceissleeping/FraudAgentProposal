@@ -1,0 +1,80 @@
+{
+ "case": "b27",
+ "fiscal_year": 2004,
+ "quant": {
+  "score": 0.016,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ivao",
+    "meaning": "other investments and advances",
+    "value": 305.0,
+    "shap_contribution_logodds": -1.092
+   },
+   {
+    "id": "Q2",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.0,
+    "shap_contribution_logodds": -1.022
+   },
+   {
+    "id": "Q3",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 4512.0,
+    "shap_contribution_logodds": -0.451
+   },
+   {
+    "id": "Q4",
+    "feature": "at",
+    "meaning": "total assets",
+    "value": 9019.0,
+    "shap_contribution_logodds": 0.34
+   },
+   {
+    "id": "Q5",
+    "feature": "txp",
+    "meaning": "income taxes payable",
+    "value": 199.0,
+    "shap_contribution_logodds": -0.33
+   },
+   {
+    "id": "Q6",
+    "feature": "csho",
+    "meaning": "shares outstanding",
+    "value": 149.881,
+    "shap_contribution_logodds": -0.297
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0116,
+  "lm_negative": 0.0227,
+  "lm_uncertainty": 0.0139,
+  "lm_positive": 0.0142,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Incremental start-up costs in our structures business in 2003 approximated $35; we also incurred other launch-related costs."
+   },
+   {
+    "id": "N2",
+    "sentence": "During 2004, we added approximately $700 in incremental new business - new business opportunities in excess of lost business - through 2007."
+   },
+   {
+    "id": "N3",
+    "sentence": "The lower gross margin in 2004 was partially due to higher steel costs which reduced gross margin by approximately $25 or 1.3%."
+   },
+   {
+    "id": "N4",
+    "sentence": "Other factors that reduced gross margins were higher steel costs, higher pension and healthcare costs and customer price reductions."
+   },
+   {
+    "id": "N5",
+    "sentence": "Gross and Operating Margin Analysis\nIn [NAME], 2003 gross margins have been significantly affected by start-up costs in our structures business."
+   }
+  ]
+ }
+}

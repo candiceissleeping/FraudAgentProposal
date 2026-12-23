@@ -1,0 +1,10 @@
+{"case": "b15", "executor": "A", "round": 1, "p_fraud": 0.016, "confidence": 0.55,
+ "claims": [
+  {"text": "The calibrated quant score (0.0238) is about 3.4 times the 0.7% base rate, a modest elevation and still low in absolute terms. The text score (0.0125) is lower.", "evidence_ids": ["Q1", "Q5", "Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Reported cash and short-term investments of zero is the largest model factor and pushes risk down. In the model it acts as strongly protective, though the zero could also reflect a revolver cash sweep or a data gap, so I discount it somewhat.", "evidence_ids": ["Q1", "N3"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "A sizeable gross PP&E base, a small share count and an improving change in cash margin all lower modelled risk. A rising cash margin does not suggest earnings running ahead of cash.", "evidence_ids": ["Q2", "Q3", "Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Long-term debt issuance, a credit facility with term and revolving debt, and higher short-term borrowing costs point to some reliance on lenders and possible covenant pressure. The packet shows no covenant breach or distress.", "evidence_ids": ["Q5", "N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "Retained earnings at about 36% of assets raises the model score slightly, but it also indicates a history of accumulated profits rather than acute distress.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "The disclosures are specific and routine: a debt cost write-off, debt rates and an explained reconciliation of the effective tax rate, including a settled tax audit. None shows evasive tone or an accounting irregularity.", "evidence_ids": ["N1", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

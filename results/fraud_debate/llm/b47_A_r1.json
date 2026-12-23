@@ -1,0 +1,13 @@
+{"case": "b47", "executor": "A", "round": 1, "p_fraud": 0.11, "confidence": 0.35,
+ "claims": [
+  {"text": "Large accounts payable is the strongest upward driver in the quant model. Without cost of sales or payable trends, it may reflect firm scale as much as any misstatement of liabilities.", "evidence_ids": ["Q1"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.35},
+  {"text": "A high soft-asset share leaves more balance sheet room for judgment-based valuation.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.45},
+  {"text": "The firm incurs pre-production engineering and tooling costs under long-term supply agreements. The accounting treatment of such costs can involve judgment about deferral and recovery, but the excerpt shows no irregularity.", "evidence_ids": ["N3", "Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "A high share price may add market pressure to sustain performance. This is a weak, size-dependent proxy.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "The filing flags that high raw material costs may continue to significantly hurt profitability, which implies margin pressure.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.35},
+  {"text": "Gross PP&E and inventory levels pull the model's risk estimate down.", "evidence_ids": ["Q2", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Book-to-market lowers the model's risk estimate, consistent with less growth-valuation pressure.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "Net debt repayments in both 2004 and 2003 suggest limited reliance on new debt financing.", "evidence_ids": ["N1"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The sampled narrative is routine disclosure on sales drivers, hedge accounting and risk factors, with no clear sign of obfuscation.", "evidence_ids": ["N4", "N5", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

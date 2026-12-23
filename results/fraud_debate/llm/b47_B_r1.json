@@ -1,0 +1,12 @@
+{"case": "b47", "executor": "B", "round": 1, "p_fraud": 0.07, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score of 0.049 is well above the roughly 0.7% base rate but far below the quantitative score, so the MD&A gives only moderate support for elevated risk.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": 1, "strength": 0.3},
+  {"text": "The attributed sentences are mostly routine descriptions of debt repayment, cross-references, hedge accounting and sales drivers, with no overt sign of evasive or promotional wording.", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Pre-production engineering and tooling costs under long-term supply agreements involve judgment over capitalization and recoverability, which could allow costs to be deferred that should be expensed.", "evidence_ids": ["N3", "Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "A high soft-asset share leaves more room for discretion in balance sheet valuation.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "Large accounts payable is the biggest upward driver of the quantitative score and may warrant checking how supplier obligations and related credits are recorded, though the level alone may mostly reflect firm size.", "evidence_ids": ["Q1"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.35},
+  {"text": "Disclosed pressure from high raw material costs on profitability, together with selling price reductions, creates an incentive to protect reported margins.", "evidence_ids": ["N2", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.4},
+  {"text": "Net debt repayment in both 2004 and 2003 suggests limited dependence on new external financing.", "evidence_ids": ["N1"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "A substantial gross PP&E base and moderate book-to-market lower the quantitative risk estimate and point away from an extreme growth-valuation profile.", "evidence_ids": ["Q2", "Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": true}

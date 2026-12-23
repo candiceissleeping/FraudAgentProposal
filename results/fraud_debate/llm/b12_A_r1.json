@@ -1,0 +1,9 @@
+{"case": "b12", "executor": "A", "round": 1, "p_fraud": 0.03, "confidence": 0.4,
+ "claims": [
+  {"text": "Soft assets are about 90% of the asset base, leaving wide room for judgment in carrying values. This is the only listed feature pushing the model score up, and it does so strongly.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.55},
+  {"text": "Retained earnings of about 0.78 of assets indicate a long record of accumulated profits, which suggests less pressure to manipulate results.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.45},
+  {"text": "Current debt of 51 is small next to sales of about 1224, pointing to limited short-term refinancing pressure.", "evidence_ids": ["Q3", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "The change in free cash flow is positive, which does not suggest a deteriorating cash position that would motivate misstatement.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Zero inventory removes inventory overstatement as a route for misstating assets.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

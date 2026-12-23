@@ -1,0 +1,11 @@
+{"case": "b32", "executor": "A", "round": 1, "p_fraud": 0.06, "confidence": 0.45,
+ "claims": [
+  {"text": "Calibrated quant score of 0.0665 is roughly 9 times the 0.7% base rate, although the absolute probability of misstatement remains low.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.5},
+  {"text": "Percentage-of-completion accounting on long-term fixed-price contracts makes revenue and profit depend on management estimates of total contract revenue and cost, a recognized channel for misstatement.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.55},
+  {"text": "Retained earnings to assets of 0.17 pushes the model toward higher risk, consistent with limited accumulated profitability.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "Stock sales and financing inflows from revolver borrowings and option exercises show some reliance on external funding, but the amounts (4.2 and 4.3 million) are small against sales of about 724 million.", "evidence_ids": ["Q6", "N4", "Q5"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "Book-to-market of 0.66 is a strong risk-lowering feature, suggesting no high market growth expectations to defend.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4},
+  {"text": "The scale of sales, cost of goods sold and gross PP&E each lower the model's risk estimate.", "evidence_ids": ["Q3", "Q4", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "The narrative score is low (0.0154) and the debt, pledge and issue-cost disclosures read as routine and specific, with no clear sign of distress or evasive tone.", "evidence_ids": ["N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

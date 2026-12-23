@@ -1,0 +1,10 @@
+{"case": "b02", "executor": "B", "round": 1, "p_fraud": 0.003, "confidence": 0.45,
+ "claims": [
+  {"text": "Soft assets are a modest share (0.30), leaving relatively little room for judgment-based asset overstatement.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "No common or preferred stock was sold, so there is no sign of an equity raise motivating inflated results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "Receivables fell sharply relative to assets (-0.30), the opposite of the build-up expected from premature or fictitious revenue.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.5},
+  {"text": "The change in cash margin is very large and positive (6.87). The model reads it as lowering risk, but a swing this size is unusual and may reflect a sharp change in the business, so it is only weak reassurance.", "evidence_ids": ["Q4", "Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "A low year-end share price (2.27) suggests possible distress, which can create pressure to manage results, although the model treats this value as lowering risk.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Other investments and advances (65.5) lower the model score; their valuation cannot be checked from the packet, so this is weak evidence.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

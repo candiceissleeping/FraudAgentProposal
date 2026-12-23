@@ -1,0 +1,11 @@
+{"case": "b22", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.6,
+ "claims": [
+  {"text": "Gross margin improvement is partly attributed to lower workers' compensation cost from better claims experience and regulation. This rests on estimated reserves, so there is some judgment risk, though the disclosure is specific and itemized.", "evidence_ids": ["N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "The margin explanation is quantified by driver (workers' compensation, payroll taxes, business mix), which reads as concrete rather than evasive.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Soft assets are a high share of total assets, leaving more room for discretion in asset valuation.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "No long-term debt was issued and stock sale proceeds are very small, indicating little pressure to raise external capital.", "evidence_ids": ["Q3", "Q2"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "Change in cash sales is close to flat and slightly negative, and the model treats it as lowering risk. It gives no clear sign of aggressive revenue recognition.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "The company bought shares from a former CEO's estate. It is a disclosed one-off transaction with a stated price and amount, so it is only a minor governance consideration.", "evidence_ids": ["N3"], "construct": "opportunity_governance", "direction": 1, "strength": 0.05},
+  {"text": "Tone shares for negative, uncertainty and positive words are all low, and the attributed sentences are routine (tax rate, stock split, bank syndicate).", "evidence_ids": ["N1", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

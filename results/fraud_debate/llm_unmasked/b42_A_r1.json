@@ -1,0 +1,12 @@
+{"case": "b42", "executor": "A", "round": 1, "p_fraud": 0.027, "confidence": 0.5,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0384 is well above the 0.7% base rate, so the prior is elevated, although the absolute probability remains low. The listed SHAP features are mostly negative and do not by themselves explain the elevation.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "Zero inventory removes inventory overstatement as a route for asset misstatement, consistent with a services business.", "evidence_ids": ["Q3", "N4"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "The model treats the working-capital accrual value of 0.0805 as risk-lowering for this firm (SHAP -0.311). The value is positive, however, so this is only mild comfort about accrual quality.", "evidence_ids": ["Q2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Large client launches incur costs before receivables collection begins. In a services model this leaves some room for judgment over deferral of launch costs and timing of revenue, though the sentence is an ordinary liquidity disclosure and alleges nothing irregular.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Stock sales of 15.9 push the model score up, but 47.0 of share repurchases in 2007 and about 20% of shares acquired since 2001 point to little dependence on external equity.", "evidence_ids": ["Q5", "N3"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "A credit facility with customary covenants available for working capital, buybacks and acquisitions is routine; the packet shows no covenant strain.", "evidence_ids": ["N5"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "Income taxes payable, gross PP&E and sales levels all lower the model's risk estimate, consistent with an established, sizeable operating company.", "evidence_ids": ["Q1", "Q4", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "The narrative score of 0.02 and the factual, specific explanation of other-net changes show no marked obfuscation or unusual tone.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": true}

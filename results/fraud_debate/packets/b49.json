@@ -1,0 +1,53 @@
+{
+ "case": "b49",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0203,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.8891,
+    "shap_contribution_logodds": 0.528
+   },
+   {
+    "id": "Q2",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 4.15,
+    "shap_contribution_logodds": -0.47
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 1.2098,
+    "shap_contribution_logodds": -0.464
+   },
+   {
+    "id": "Q4",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 19.202,
+    "shap_contribution_logodds": -0.377
+   },
+   {
+    "id": "Q5",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.368
+   },
+   {
+    "id": "Q6",
+    "feature": "cogs",
+    "meaning": "cost of goods sold",
+    "value": 779.882,
+    "shap_contribution_logodds": -0.29
+   }
+  ]
+ },
+ "narrative": null
+}

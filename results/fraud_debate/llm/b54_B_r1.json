@@ -1,0 +1,10 @@
+{"case": "b54", "executor": "B", "round": 1, "p_fraud": 0.008, "confidence": 0.6,
+ "claims": [
+  {"text": "Liquidity is strong: $50.8 million of cash and short-term investments and no long-term debt, so there is little visible pressure from lenders or a need to window-dress for financing.", "evidence_ids": ["N2", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.6},
+  {"text": "No current debt and no new long-term debt issued, which lowers debt-market incentives to misstate.", "evidence_ids": ["Q1", "Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "A working capital line of credit with covenants is mentioned, but with no debt in current liabilities and large cash holdings, covenant pressure appears weak.", "evidence_ids": ["N3", "Q1", "N2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Goodwill of about $22 million from two acquisitions involves impairment judgment; this is a modest valuation risk, and the sentence reports no problem.", "evidence_ids": ["N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Growth is attributed to shipment volume and market share in a market believed to grow about 20% a year, and spending is rising to support growth. This may create mild pressure to sustain revenue growth, but no specific revenue recognition anomaly is shown.", "evidence_ids": ["N5", "N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "The disclosure is concrete and factual, with low negative and positive tone shares and moderate uncertainty in the cited narrative; the narrative model score of 0.015 is only modestly above the base rate.", "evidence_ids": ["N1", "N2", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": true}

@@ -1,0 +1,10 @@
+{"case": "b12", "executor": "A", "round": 1, "p_fraud": 0.03, "confidence": 0.35,
+ "claims": [
+  {"text": "Soft assets are 0.896 of the asset base, leaving wide room for judgment in carrying values and accruals. This is the largest upward driver of the score (+0.96 log-odds), though a high share alone does not show misstatement.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.55},
+  {"text": "Retained earnings are 0.78 of assets, indicating a long record of accumulated profits and less pressure to manufacture earnings.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4},
+  {"text": "The model treats the level of debt in current liabilities (51.1) as lowering risk (-0.39 log-odds), suggesting limited short-term refinancing pressure.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The change in free cash flow is positive (0.098), which argues against deteriorating cash generation being masked by reported results.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "Inventory is zero, so inventory overstatement is not an available channel for misstatement.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.25},
+  {"text": "The model reads the sales level (1223.68) as modestly lowering risk. This is a scale effect and says little about how revenue is recognized.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

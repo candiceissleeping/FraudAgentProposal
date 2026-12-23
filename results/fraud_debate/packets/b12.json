@@ -1,0 +1,53 @@
+{
+ "case": "b12",
+ "fiscal_year": 2008,
+ "quant": {
+  "score": 0.0372,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.896,
+    "shap_contribution_logodds": 0.96
+   },
+   {
+    "id": "Q2",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.7846,
+    "shap_contribution_logodds": -0.51
+   },
+   {
+    "id": "Q3",
+    "feature": "dlc",
+    "meaning": "debt in current liabilities",
+    "value": 51.148,
+    "shap_contribution_logodds": -0.392
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_fcf",
+    "meaning": "change in free cash flow",
+    "value": 0.0978,
+    "shap_contribution_logodds": -0.39
+   },
+   {
+    "id": "Q5",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.279
+   },
+   {
+    "id": "Q6",
+    "feature": "sale",
+    "meaning": "sales",
+    "value": 1223.68,
+    "shap_contribution_logodds": -0.272
+   }
+  ]
+ },
+ "narrative": null
+}

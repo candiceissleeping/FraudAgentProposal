@@ -1,0 +1,11 @@
+{"case": "b02", "executor": "A", "round": 1, "p_fraud": 0.002, "confidence": 0.5,
+ "claims": [
+  {"text": "The calibrated score of 0.0012 is well below the roughly 0.7% base rate, and the six SHAP features listed all push risk down. This is the main anchor.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Soft assets are a low share (about 0.30), leaving relatively little room for judgmental balance-sheet manipulation.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "No common or preferred stock was sold, so there is no evident equity-issuance motive to inflate results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "Receivables fell sharply relative to assets (-0.30), which does not fit the usual pattern of receivable build-up from premature or fictitious revenue.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "The change in cash margin is very large (6.87). The model reads it as lowering risk, but the size is unusual and may reflect a small or shifting sales base, so it is only weak reassurance.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "The low year-end share price (2.27) could indicate distress and pressure to support results, although its model contribution lowers risk.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Sizable other investments and advances (65.5) are an area that needs valuation judgment, but the model associates this value with lower risk and there is no narrative evidence of a problem.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

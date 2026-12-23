@@ -1,0 +1,80 @@
+{
+ "case": "b42",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0384,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "txp",
+    "meaning": "income taxes payable",
+    "value": 18.552,
+    "shap_contribution_logodds": -0.451
+   },
+   {
+    "id": "Q2",
+    "feature": "dch_wc",
+    "meaning": "change in working-capital accruals (WC accruals)",
+    "value": 0.0805,
+    "shap_contribution_logodds": -0.311
+   },
+   {
+    "id": "Q3",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.291
+   },
+   {
+    "id": "Q4",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 524.683,
+    "shap_contribution_logodds": -0.285
+   },
+   {
+    "id": "Q5",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 15.949,
+    "shap_contribution_logodds": 0.263
+   },
+   {
+    "id": "Q6",
+    "feature": "sale",
+    "meaning": "sales",
+    "value": 1369.632,
+    "shap_contribution_logodds": -0.253
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.02,
+  "lm_negative": 0.016,
+  "lm_uncertainty": 0.0119,
+  "lm_positive": 0.0084,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Other, net, increased by $2.9 million primarily related to foreign currency transaction losses partially offset by a $2.2 million software license."
+   },
+   {
+    "id": "N2",
+    "sentence": "The launch of large client contracts may result in short-term negative working capital because of the time period between incurring the costs for training and launching the program and the beginning of the accounts receivable collection process."
+   },
+   {
+    "id": "N3",
+    "sentence": "During 2007, we repurchased $47.0 million of our common stock throughout the year and since inception of the share repurchase program in 2001 have invested $162.3 million to acquire approximately 20% of our outstanding stock."
+   },
+   {
+    "id": "N4",
+    "sentence": "As a result, in 2008, our [NAME] business will represent 100% of total annual revenue."
+   },
+   {
+    "id": "N5",
+    "sentence": "The Credit Facility, which includes customary financial covenants, may be used for general corporate purposes, including working capital, purchases of treasury stock and acquisition financing."
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{"case": "b46", "executor": "A", "round": 1, "p_fraud": 0.012, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0086 is only slightly above the 0.7% base rate, and each of the listed SHAP features lowers the log-odds.", "evidence_ids": ["Q1","Q2","Q3","Q4","Q5","Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "Income taxes payable, other investments and the change in free cash flow each pull the model toward lower risk.", "evidence_ids": ["Q1","Q4","Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "A large 2002 bad debt expense and higher professional fees to collect troubled accounts point to receivable quality problems, which leaves judgment in the allowance estimate for 2003.", "evidence_ids": ["N2","N3","N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.35},
+  {"text": "Negative retained earnings, proxy defense costs, debt agreement amendments and stock issuances suggest financial and control pressure, although the model treats the deficit itself as lowering risk.", "evidence_ids": ["Q3","N2","N3"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "The narrative openly discloses prior-year charges and explains the lower 2003 SG&A by headcount reductions and office closures, with no evident concealment.", "evidence_ids": ["N1","N2","N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "b23", "executor": "A", "round": 1, "p_fraud": 0.017, "confidence": 0.55,
+ "claims": [
+  {"text": "Cash sales rose sharply (ch_cs 1.30), the only listed feature pushing risk up. Rapid growth can add pressure and room for revenue misstatement, although growth in cash-based sales is weaker evidence than growth in accruals.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "Joint ventures with capital, subordinated debt and advances, fee revenue recorded by ownership share, and completion guarantees at budgeted costs involve judgment over revenue and cost estimates. This is a structural opportunity, not evidence of misstatement.", "evidence_ids": ["N2", "N3", "N5"], "construct": "opportunity_governance", "direction": 1, "strength": 0.25},
+  {"text": "Debt guarantees for business ventures create contingent exposure outside the recorded debt. The amount and maximum exposure are disclosed openly.", "evidence_ids": ["N1", "N4"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.15},
+  {"text": "Guarantee amounts and the revenue-share policy are stated specifically and plainly, which slightly lowers concern about concealment.", "evidence_ids": ["N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "The level of other investments and advances is the largest risk-lowering contribution in the model, despite the related joint-venture exposure.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "Interest expense and book-to-market both lower the model's risk, suggesting no acute financing strain or market-valuation pressure.", "evidence_ids": ["Q2", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "The scale of cost of goods sold and gross PP&E also lowers model risk. These are general firm-profile effects rather than direct accounting indicators.", "evidence_ids": ["Q5", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

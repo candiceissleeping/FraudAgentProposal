@@ -1,0 +1,53 @@
+{
+ "case": "b33",
+ "fiscal_year": 2006,
+ "quant": {
+  "score": 0.0539,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": 0.0135,
+    "shap_contribution_logodds": -0.527
+   },
+   {
+    "id": "Q2",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.8475,
+    "shap_contribution_logodds": 0.412
+   },
+   {
+    "id": "Q3",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 82.35,
+    "shap_contribution_logodds": 0.369
+   },
+   {
+    "id": "Q4",
+    "feature": "dch_wc",
+    "meaning": "change in working-capital accruals (WC accruals)",
+    "value": 0.172,
+    "shap_contribution_logodds": -0.307
+   },
+   {
+    "id": "Q5",
+    "feature": "EBIT",
+    "meaning": "EBIT / assets",
+    "value": 0.1286,
+    "shap_contribution_logodds": -0.274
+   },
+   {
+    "id": "Q6",
+    "feature": "che",
+    "meaning": "cash and short-term investments",
+    "value": 0.947,
+    "shap_contribution_logodds": -0.25
+   }
+  ]
+ },
+ "narrative": null
+}

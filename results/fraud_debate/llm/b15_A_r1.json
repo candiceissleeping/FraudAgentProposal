@@ -1,0 +1,10 @@
+{"case": "b15", "executor": "A", "round": 1, "p_fraud": 0.015, "confidence": 0.5,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0238 is above the roughly 0.7% base rate but below the 0.03 level, so it indicates only modestly elevated risk.", "evidence_ids": ["Q1", "Q5", "Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "Cash and short-term investments of 0.0 is the largest risk-lowering driver in the model. A zero value is unusual and may be a data artifact, so this mitigation should be discounted.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Gross PP&E, the low share count and the positive change in cash margin each pull the model score down.", "evidence_ids": ["Q2", "Q3", "Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "Long-term debt issuance, together with reliance on revolving and short-term borrowing, suggests some external financing need. The effect in the model is small.", "evidence_ids": ["Q5", "N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "The retained earnings to assets ratio slightly raises the model score.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "The narrative excerpts are routine and specific disclosures on debt refinancing, interest expense and effective tax rate reconciliation, with a low narrative score and no evident obfuscation.", "evidence_ids": ["N1", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "b42", "executor": "A", "round": 1, "p_fraud": 0.026, "confidence": 0.55,
+ "claims": [
+  {"text": "Income taxes payable of 18.552 is the largest downward driver in the model, consistent with taxable profits backing reported earnings.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "The change in working-capital accruals (0.0805) pushes the model score down, although a positive accrual of this size is not by itself clean, so it is only weak reassurance.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.15},
+  {"text": "Zero inventory removes a common channel for asset overstatement.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "Sales of 1369.6 and gross PP&E of 524.7 indicate an established firm of some scale, which the model treats as lower risk.", "evidence_ids": ["Q4", "Q6"], "construct": "opportunity_governance", "direction": -1, "strength": 0.3},
+  {"text": "Stock sales of 15.9 raise the model score, but concurrent repurchases of 47.0 million suggest little dependence on external equity.", "evidence_ids": ["Q5", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "A credit facility with financial covenants gives some incentive to manage results, though the language is customary.", "evidence_ids": ["N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Large client contract launches create timing gaps between costs incurred and receivable collection, leaving some room for judgment over cost deferral and revenue timing.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

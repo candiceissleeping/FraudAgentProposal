@@ -1,0 +1,80 @@
+{
+ "case": "b45",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0258,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "dch_inv",
+    "meaning": "change in inventory / assets",
+    "value": -0.0306,
+    "shap_contribution_logodds": -0.469
+   },
+   {
+    "id": "Q2",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.402
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.6194,
+    "shap_contribution_logodds": -0.368
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": -0.2155,
+    "shap_contribution_logodds": -0.293
+   },
+   {
+    "id": "Q5",
+    "feature": "ivst",
+    "meaning": "short-term investments",
+    "value": 28.045,
+    "shap_contribution_logodds": -0.27
+   },
+   {
+    "id": "Q6",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 6.68,
+    "shap_contribution_logodds": -0.262
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0455,
+  "lm_negative": 0.0201,
+  "lm_uncertainty": 0.0226,
+  "lm_positive": 0.0065,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "In connection with our acquisition of [NAME] Information Technology Holdings Limited, we paid the former shareholders of that company $32.76 million (net of acquisition costs) in cash and 1,031,686 shares of our common stock (which were valued at approximately $18 million at the time the acquisition was announced)."
+   },
+   {
+    "id": "N2",
+    "sentence": "As of December 31, 2003, we had short-term credit facilities for working capital purposes totaling $40.54 million, expiring in December 29, 2005, which were secured by bank deposits of $14 million."
+   },
+   {
+    "id": "N3",
+    "sentence": "Bank deposits pledged as security for our bank loans and short-term credit facilities totaled $14.83 million as of December 31, 2003, and are presented as restricted cash in our consolidated balance sheets."
+   },
+   {
+    "id": "N4",
+    "sentence": "We believe that there are opportunities for us to expand into new business areas and to continue to grow our business both organically and through acquisitions."
+   },
+   {
+    "id": "N5",
+    "sentence": "Business acquisitions we undertake may be challenging, and we may realize losses on our investments."
+   }
+  ]
+ }
+}

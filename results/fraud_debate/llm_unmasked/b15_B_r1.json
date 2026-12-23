@@ -1,0 +1,11 @@
+{"case": "b15", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.5,
+ "claims": [
+  {"text": "The interest expense discussion gives a plain, specific cause (higher short-term rates on revolving and short-term borrowings), with no evasive or promotional framing in the sentence.", "evidence_ids": ["N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The below-statutory effective tax rate is explained by itemized drivers, including a settled audit in fiscal 2007, and similar drivers were disclosed for fiscal 2006. This is transparent and does not suggest unexplained earnings support.", "evidence_ids": ["N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Tone shares are unremarkable, with negative, uncertainty and positive all low and similar in size, and the narrative score of 0.0125 is only modestly above the base rate. The attributed sentences are routine financing and tax boilerplate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The company relies on term debt and revolving credit, refinanced facilities in fiscal 2005 and issued long-term debt, which implies some financing need and possible covenant pressure. No sentence indicates distress or a covenant problem.", "evidence_ids": ["Q5", "N1", "N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "The change in cash margin is positive and the model reads it as lowering risk, which argues against earnings that are not backed by cash.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Positive retained earnings relative to assets adds slightly to the model's risk estimate, but on its own is weak evidence of misstatement incentive.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "Reported cash and short-term investments of zero is the largest risk-lowering driver of the quantitative score. A zero value may be a data or coding artifact, so the reduction it produces deserves limited trust.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

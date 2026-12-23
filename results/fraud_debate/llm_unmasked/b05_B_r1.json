@@ -1,0 +1,10 @@
+{"case": "b05", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.35,
+ "claims": [
+  {"text": "Preferred shares convertible into common stock and issuances of common stock, warrants and options point to reliance on equity financing, which can create pressure to show growth.", "evidence_ids": ["N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "Merger and acquisition activity, pro forma results and a new overseas joint venture indicate a growth story and more complex accounting, which may raise the incentive or opportunity to misstate.", "evidence_ids": ["N1", "N4", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "The most-attributed sentences are factual and specific (SG&A breakdown, pro forma gross margins, non-cash charges); the narrative score of 0.0079 is near the base rate.", "evidence_ids": ["N1", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Receivables relative to assets fell and the receivables level is small, giving no quantitative sign of premature or fictitious revenue.", "evidence_ids": ["Q4", "Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Very little current debt suggests limited near-term covenant or refinancing pressure.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.25},
+  {"text": "Low share price and the book-to-market level lower the quantitative model's risk estimate (score 0.0086, near the base rate).", "evidence_ids": ["Q1", "Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": true}

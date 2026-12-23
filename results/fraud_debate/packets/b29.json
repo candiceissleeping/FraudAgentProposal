@@ -1,0 +1,53 @@
+{
+ "case": "b29",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0345,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.7156,
+    "shap_contribution_logodds": -0.515
+   },
+   {
+    "id": "Q2",
+    "feature": "csho",
+    "meaning": "shares outstanding",
+    "value": 14.225,
+    "shap_contribution_logodds": -0.314
+   },
+   {
+    "id": "Q3",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 14.585,
+    "shap_contribution_logodds": -0.308
+   },
+   {
+    "id": "Q4",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 6.74,
+    "shap_contribution_logodds": -0.277
+   },
+   {
+    "id": "Q5",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.272
+   },
+   {
+    "id": "Q6",
+    "feature": "dch_wc",
+    "meaning": "change in working-capital accruals (WC accruals)",
+    "value": -0.1331,
+    "shap_contribution_logodds": 0.254
+   }
+  ]
+ },
+ "narrative": null
+}

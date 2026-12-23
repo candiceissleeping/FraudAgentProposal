@@ -1,0 +1,53 @@
+{
+ "case": "b02",
+ "fiscal_year": 2008,
+ "quant": {
+  "score": 0.0012,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.2983,
+    "shap_contribution_logodds": -1.016
+   },
+   {
+    "id": "Q2",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.987
+   },
+   {
+    "id": "Q3",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 2.27,
+    "shap_contribution_logodds": -0.783
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cm",
+    "meaning": "change in cash margin",
+    "value": 6.8664,
+    "shap_contribution_logodds": -0.736
+   },
+   {
+    "id": "Q5",
+    "feature": "ivao",
+    "meaning": "other investments and advances",
+    "value": 65.484,
+    "shap_contribution_logodds": -0.578
+   },
+   {
+    "id": "Q6",
+    "feature": "dch_rec",
+    "meaning": "change in receivables / assets",
+    "value": -0.3047,
+    "shap_contribution_logodds": -0.547
+   }
+  ]
+ },
+ "narrative": null
+}

@@ -1,0 +1,80 @@
+{
+ "case": "b46",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0086,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "txp",
+    "meaning": "income taxes payable",
+    "value": 18.052,
+    "shap_contribution_logodds": -0.677
+   },
+   {
+    "id": "Q2",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.7793,
+    "shap_contribution_logodds": -0.552
+   },
+   {
+    "id": "Q3",
+    "feature": "re",
+    "meaning": "retained earnings",
+    "value": -389.485,
+    "shap_contribution_logodds": -0.404
+   },
+   {
+    "id": "Q4",
+    "feature": "ivao",
+    "meaning": "other investments and advances",
+    "value": 34.327,
+    "shap_contribution_logodds": -0.382
+   },
+   {
+    "id": "Q5",
+    "feature": "xint",
+    "meaning": "interest expense",
+    "value": 31.822,
+    "shap_contribution_logodds": -0.38
+   },
+   {
+    "id": "Q6",
+    "feature": "ch_fcf",
+    "meaning": "change in free cash flow",
+    "value": 0.1677,
+    "shap_contribution_logodds": -0.316
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.033,
+  "lm_negative": 0.0175,
+  "lm_uncertainty": 0.0166,
+  "lm_positive": 0.0049,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Absent these items, selling, general and administrative expenses for the year ended December 31, 2003 decreased approximately $18.1 million primarily due to reductions in salary and benefit costs, facility related costs and travel and entertainment costs as a result of reductions in personnel and the closure of certain offices."
+   },
+   {
+    "id": "N2",
+    "sentence": "During the year ended December 31, 2002, we recorded $35.7 million in bad debt expense, $10.5 million in proxy costs and $4.5 million in expensed loan and equity transaction costs associated with amendments of our existing debt agreements and issuances of stock."
+   },
+   {
+    "id": "N3",
+    "sentence": "During the year ended December 31, 2002, we recorded $35.7 million in bad debt expense, $10.5 million in proxy defense costs and $4.5 million in expensed loan and equity costs associated with amendments of our then existing debt agreements and issuances of stock."
+   },
+   {
+    "id": "N4",
+    "sentence": "\u2022\nStockholders\u2019 equity increased $51.5 million primarily due to the reclassification of redeemable common stock of $72.9 million to stockholders\u2019 equity, the issuance of approximately $3.5 million of common stock pursuant to our Employee Stock Purchase Plan, the issuance of approximately $3.6 million of common stock pursuant to First Reserve\u2019s exercise of their preemptive rights and the net effect of amortization, grants and forfeitures of restricted stock in the amount of $2.8 million."
+   },
+   {
+    "id": "N5",
+    "sentence": "Excluding the impact of these items, selling, general and administrative expenses for the year ended December 31, 2002 increased approximately $1.8 million, primarily due to the inclusion of a full year of costs associated with companies acquired during 2001 and higher professional fees due to increased collection efforts on troubled accounts, partially offset by reductions in personnel and bonuses."
+   }
+  ]
+ }
+}

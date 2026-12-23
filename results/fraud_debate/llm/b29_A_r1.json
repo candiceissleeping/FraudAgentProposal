@@ -1,0 +1,10 @@
+{"case": "b29", "executor": "A", "round": 1, "p_fraud": 0.022, "confidence": 0.3,
+ "claims": [
+  {"text": "The calibrated score of 0.0345 is about 5 times the 0.7% base rate, a moderately elevated but still low absolute risk. The listed SHAP features mostly lower risk, so the elevation must come from features the packet does not show and cannot be checked.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "opportunity_governance", "direction": 1, "strength": 0.25},
+  {"text": "Working-capital accruals changed by -0.1331. The model treats this as raising risk (+0.254), but a large negative accrual change is not the usual sign of income-inflating accruals. It could reflect reversal of earlier accruals or write-downs, which the packet cannot distinguish.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Inventory is zero, which removes inventory overstatement as a route to misstatement, and the model also lowers risk for it.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Book-to-market of 0.72 indicates no high growth valuation that management would be under pressure to sustain, and the model lowers risk for it.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "The small share count and low share price are associated with lower risk in the model. These are size and market proxies, not direct evidence about the accounts.", "evidence_ids": ["Q2", "Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Interest expense of 14.585 lowers the model's risk estimate. It is only weak evidence about financing pressure, since the packet gives no scale for it.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

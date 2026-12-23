@@ -1,0 +1,53 @@
+{
+ "case": "b53",
+ "fiscal_year": 2006,
+ "quant": {
+  "score": 0.0195,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "dch_rec",
+    "meaning": "change in receivables / assets",
+    "value": -0.1222,
+    "shap_contribution_logodds": -0.889
+   },
+   {
+    "id": "Q2",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.005,
+    "shap_contribution_logodds": -0.452
+   },
+   {
+    "id": "Q3",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.4838,
+    "shap_contribution_logodds": -0.431
+   },
+   {
+    "id": "Q4",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.423
+   },
+   {
+    "id": "Q5",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.7493,
+    "shap_contribution_logodds": 0.387
+   },
+   {
+    "id": "Q6",
+    "feature": "ch_fcf",
+    "meaning": "change in free cash flow",
+    "value": 0.0369,
+    "shap_contribution_logodds": -0.332
+   }
+  ]
+ },
+ "narrative": null
+}

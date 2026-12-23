@@ -1,0 +1,10 @@
+{"case": "b22", "executor": "A", "round": 1, "p_fraud": 0.014, "confidence": 0.55,
+ "claims": [
+  {"text": "Soft assets are a high share of the balance sheet (0.826), which leaves more room for judgment in asset carrying values. This is the only listed quantitative feature that pushes risk up.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "Part of the gross margin improvement is attributed to lower workers' compensation costs from better claims experience and regulation. Claims cost is typically estimate-driven, so this is a possible but unproven area of management judgment; the filing gives a specific, quantified explanation.", "evidence_ids": ["N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "The change in cash sales is slightly negative and strongly lowers the model score; it gives no sign of the kind of pattern the model associates with inflated revenue.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "No long-term debt was issued, and the stock sale and current debt features also lower the model score, so the quantitative evidence shows little external financing pressure.", "evidence_ids": ["Q2", "Q3", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "The company bought 300,000 shares from a former CEO's estate for $7.95 million. It is a related-party type transaction, but it is openly disclosed with price and amount, so it adds little risk.", "evidence_ids": ["N3"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "The narrative sentences are factual and specific (tax rate driver, margin drivers, stock split, bank syndicate), and the narrative score is low, with no evident evasive or promotional tone.", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": true}

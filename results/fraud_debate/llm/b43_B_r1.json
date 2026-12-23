@@ -1,0 +1,11 @@
+{"case": "b43", "executor": "B", "round": 1, "p_fraud": 0.013, "confidence": 0.5,
+ "claims": [
+  {"text": "Results depend on timely billing of payor agencies and on managing collections, which points to receivables and billing judgment as a possible area of revenue or valuation risk. This is ordinary risk-factor wording and not evidence of misstatement.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Soft assets are a large share of assets (0.82), leaving more room for discretion in asset valuation.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "Some contracts reimburse facility and program costs and add a predetermined management fee, a formula-based revenue stream that appears to leave limited room for discretionary recognition.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Change in working-capital accruals is slightly negative (-0.04), showing no sign of income-increasing accrual build-up.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "Negative, uncertainty and positive tone shares are low and unremarkable on their face, and the adverse-effect sentences are repeated boilerplate. The narrative score (0.0145) is modest.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Preferred shares convertible into about 4.8 million common shares indicate a securities-based transaction that may create some incentive to support the share price; the excerpt gives no sign of financing distress.", "evidence_ids": ["N5"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "Interest expense, cost of goods sold, sales and gross PP&E all lower the quantitative model's estimate.", "evidence_ids": ["Q1", "Q3", "Q4", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

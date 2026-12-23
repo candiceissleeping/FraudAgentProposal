@@ -1,0 +1,80 @@
+{
+ "case": "b38",
+ "fiscal_year": 2006,
+ "quant": {
+  "score": 0.0134,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "EBIT",
+    "meaning": "EBIT / assets",
+    "value": 0.2135,
+    "shap_contribution_logodds": -0.641
+   },
+   {
+    "id": "Q2",
+    "feature": "dpi",
+    "meaning": "depreciation index",
+    "value": 1.3774,
+    "shap_contribution_logodds": -0.411
+   },
+   {
+    "id": "Q3",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.1722,
+    "shap_contribution_logodds": 0.38
+   },
+   {
+    "id": "Q4",
+    "feature": "rect",
+    "meaning": "receivables",
+    "value": 0.622,
+    "shap_contribution_logodds": -0.322
+   },
+   {
+    "id": "Q5",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 2.214,
+    "shap_contribution_logodds": -0.298
+   },
+   {
+    "id": "Q6",
+    "feature": "csho",
+    "meaning": "shares outstanding",
+    "value": 13.383,
+    "shap_contribution_logodds": -0.28
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0164,
+  "lm_negative": 0.0042,
+  "lm_uncertainty": 0.01,
+  "lm_positive": 0.0067,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "In the year ended December 31, 2005, net cash used in financing activities was $309,000, representing the principal repayments of long-term debt and purchase of treasury stock offset by an increase in the line of credit."
+   },
+   {
+    "id": "N2",
+    "sentence": "In the year ended December 31, 2006, financing activities generated $503,000 in cash flow, representing principal repayments of long-term debt, and the purchase of 25,000 shares of treasury stock."
+   },
+   {
+    "id": "N3",
+    "sentence": "The slight increase in gross margin is primarily due to decreased raw material costs as a result of increased volume discounts."
+   },
+   {
+    "id": "N4",
+    "sentence": "Selling, general and administrative (SG&[NAME]) expenses of $25,894,000 for 2005 were $8,304,000 more than the $17,590,000 in 2004, due to increased costs associated with the increased scale of the business."
+   },
+   {
+    "id": "N5",
+    "sentence": "Income taxes: In the third quarter of 2006, the Company had a $1 million federal tax refund receivable."
+   }
+  ]
+ }
+}

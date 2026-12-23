@@ -1,0 +1,10 @@
+{"case": "b02", "executor": "A", "round": 1, "p_fraud": 0.0018, "confidence": 0.5,
+ "claims": [
+  {"text": "Soft assets are a modest share (0.30), leaving limited room for judgment-based asset overstatement; this is the largest downward SHAP contribution.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "No common or preferred stock was sold, so there is no evident equity-issuance motive to inflate results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.5},
+  {"text": "Receivables fell sharply relative to assets (-0.30), which runs against the pattern of revenue inflated through receivables.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.45},
+  {"text": "The low year-end share price (2.27) could reflect distress and pressure to improve reported results, although the model scores it as lowering risk.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "The very large changes in cash margin (6.87) and receivables are unusual and may reflect a structural event such as a disposal or a collapse in sales; the packet does not say which, so this is a weak anomaly flag despite negative SHAP contributions.", "evidence_ids": ["Q4", "Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "The calibrated score of 0.0012 is well below the 0.7% base rate, with all listed features pushing risk down; no narrative evidence is available to offset this.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.6}
+ ],
+ "recognized_company": false}

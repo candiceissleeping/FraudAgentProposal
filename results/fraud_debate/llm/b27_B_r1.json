@@ -1,0 +1,11 @@
+{"case": "b27", "executor": "B", "round": 1, "p_fraud": 0.014, "confidence": 0.6,
+ "claims": [
+  {"text": "MD&A quantifies adverse drivers of gross margin (steel costs, pension and healthcare costs, customer price reductions, start-up costs). This specific, candid explanation of weaker results is less consistent with concealment.", "evidence_ids": ["N3", "N4", "N5", "N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "Margin compression from input costs, benefit costs, price reductions and structures start-up costs could create some incentive to manage earnings.", "evidence_ids": ["N3", "N4", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "A structures business with launch and start-up costs leaves some room for judgment over deferring or capitalizing costs, but the narrative only reports them as costs incurred and shows no sign of improper deferral.", "evidence_ids": ["N1", "N5"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.15},
+  {"text": "The reported net new business through 2007 is a forward-looking statement about future sales, a mildly promotional offset to margin weakness that does not by itself indicate current revenue misstatement.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.05},
+  {"text": "No sale of common or preferred stock is recorded, so there is little equity-issuance motive to inflate results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "The values for other investments and advances and for gross PP&E both lower the model's risk estimate.", "evidence_ids": ["Q1", "Q3"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Firm size in total assets modestly raises the model's risk estimate, a weak and nonspecific signal.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,10 @@
+{"case": "b05", "executor": "A", "round": 1, "p_fraud": 0.012, "confidence": 0.35,
+ "claims": [
+  {"text": "The calibrated quant score (0.0086) is only slightly above the 0.7% base rate, and the listed top SHAP features all push risk downward, notably the low share price and the book-to-market level.", "evidence_ids": ["Q1", "Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.45},
+  {"text": "Receivables are modest and fell relative to assets, which gives no quantitative sign of receivable-driven revenue inflation.", "evidence_ids": ["Q4", "Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.45},
+  {"text": "The change in cash margin is large and the model treats it as lowering risk, though a swing of this size in a company that is combining businesses is hard to interpret.", "evidence_ids": ["Q3", "N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Very little current debt points to limited near-term debt or covenant pressure.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Issuances of convertible preferred stock, common stock, warrants and options suggest reliance on equity financing, which can create an incentive to show growth.", "evidence_ids": ["N2", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.4},
+  {"text": "Merger and acquisition activity and a new foreign-region joint venture add accounting complexity and opportunity for misstatement, including in how the venture's transactions and acquired assets are recorded.", "evidence_ids": ["N1", "N4", "N5"], "construct": "opportunity_governance", "direction": 1, "strength": 0.4}
+ ],
+ "recognized_company": true}

@@ -1,0 +1,12 @@
+{"case": "b27", "executor": "A", "round": 1, "p_fraud": 0.018, "confidence": 0.5,
+ "claims": [
+  {"text": "The calibrated quant score of 0.016 is a little over twice the 0.7% base rate: modestly elevated, but below the 0.03 level (about 4 times base).", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "No common or preferred stock was sold (value 0), with a sizeable negative model contribution, so there is little sign of equity-issuance motive to inflate results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "The level of other investments and advances is the largest risk-lowering feature in the model.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Gross PP&E and income taxes payable both lower the model's risk estimate; taxes payable is loosely consistent with taxable earnings.", "evidence_ids": ["Q3", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.2},
+  {"text": "Large total assets raise the model's risk estimate somewhat, a size effect that is weak evidence on its own.", "evidence_ids": ["Q4"], "construct": "opportunity_governance", "direction": 1, "strength": 0.15},
+  {"text": "Gross margin fell in 2004 under higher steel, pension and healthcare costs and customer price reductions, which can create pressure to manage earnings.", "evidence_ids": ["N3", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.4},
+  {"text": "Start-up and launch-related costs affected the structures business; such costs involve judgment on timing and capitalization, though the packet shows no improper treatment.", "evidence_ids": ["N1", "N5"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.2},
+  {"text": "Management states adverse margin drivers plainly and quantifies some of them, which points to candid disclosure.", "evidence_ids": ["N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": true}

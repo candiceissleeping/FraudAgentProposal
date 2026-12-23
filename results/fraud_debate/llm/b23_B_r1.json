@@ -1,0 +1,11 @@
+{"case": "b23", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "Fee-development revenue is earned from joint ventures in which the firm invests and is recorded in proportion to the partner's ownership share. This related-entity structure makes the timing and amount of revenue depend on judgment.", "evidence_ids": ["N5", "N3", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.4},
+  {"text": "The firm typically guarantees completion at budgeted costs for joint-venture communities. Cost overruns would be an estimated exposure that could be under-accrued, although the packet shows no actual overrun.", "evidence_ids": ["N3"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.3},
+  {"text": "Capital, subordinated debt, advances and $106 million of debt guarantees tie the firm to its ventures. This is a complex partly off-balance-sheet structure that leaves room for discretion.", "evidence_ids": ["N2", "N4", "N1"], "construct": "opportunity_governance", "direction": 1, "strength": 0.3},
+  {"text": "The guarantee amount and maximum exposure are stated openly and fee recognition is explained with an example, which points to reasonably transparent disclosure. The narrative score is about at the base rate.", "evidence_ids": ["N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Change in cash sales is high and raises the model score, consistent with rapid growth and possible pressure to sustain it.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.3},
+  {"text": "Other investments and advances, the largest model contributor, lowers the score in this model, though the narrative shows that venture investments and advances are a judgment area.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Interest expense and book-to-market both lower the model score, suggesting no strong financing strain or extreme market-expectation pressure.", "evidence_ids": ["Q2", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": true}

@@ -1,0 +1,9 @@
+{"case": "b54", "executor": "A", "round": 1, "p_fraud": 0.009, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0153 is about twice the 0.7% base rate and below the 0.03 level (about 4x base rate), a modest elevation at most; the listed SHAP features all push risk down.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "No current debt, no long-term debt issued and a stated year-end position of no long-term debt, with $50.8 million in cash and short-term investments, indicate little external financing pressure to misstate.", "evidence_ids": ["Q1", "Q2", "Q6", "N2"], "construct": "financing_need", "direction": -1, "strength": 0.55},
+  {"text": "A book-to-market of 0.72 does not suggest a richly valued growth stock that must meet high market expectations.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25},
+  {"text": "Narrative attributes higher figures to shipment volume, market share and a growing market, and mentions spending to support growth. This implies some growth expectations around revenue, but the sentences show no specific recognition irregularity.", "evidence_ids": ["N1", "N5"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "About $22 million of acquisition goodwill is a judgment-based balance subject to impairment assessment, a minor valuation risk; the packet shows no sign of impairment or misvaluation.", "evidence_ids": ["N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15}
+ ],
+ "recognized_company": true}

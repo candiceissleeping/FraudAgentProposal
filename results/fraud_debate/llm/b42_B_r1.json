@@ -1,0 +1,12 @@
+{"case": "b42", "executor": "B", "round": 1, "p_fraud": 0.018, "confidence": 0.55,
+ "claims": [
+  {"text": "The narrative model score of 0.02 is well below the quantitative score, and tone shares for negative, uncertainty and positive words are all low, with no evident evasive or promotional tone in the attributed sentences.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "MD&A plainly explains a working-capital effect: large client program launches incur training and launch costs before receivables collection begins. This is a candid business reason that tempers concern about accruals.", "evidence_ids": ["N2", "Q2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Positive working-capital accruals (0.08) could reflect receivable build-up tied to program launches, where revenue or deferred-cost timing involves judgment, although the model treats this value as risk-lowering.", "evidence_ids": ["Q2", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Sizable buybacks (47.0 million in 2007, about 20% of shares since 2001) indicate capacity to return cash and little reliance on equity markets, despite some stock sales.", "evidence_ids": ["N3", "Q5"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Stock sales of 15.9 are a model risk-raiser, but they are small relative to sales of 1369.6 and to the repurchases.", "evidence_ids": ["Q5", "Q6", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.1},
+  {"text": "The credit facility with customary covenants, usable for buybacks and acquisitions, suggests ordinary access to financing, with only mild covenant pressure as a theoretical incentive.", "evidence_ids": ["N5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.15},
+  {"text": "Zero inventory removes a common channel for asset overstatement.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Positive income taxes payable is consistent with real taxable earnings and lowers concern that reported profit is fabricated.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

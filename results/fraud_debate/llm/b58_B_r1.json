@@ -1,0 +1,11 @@
+{"case": "b58", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.4,
+ "claims": [
+  {"text": "A net loss of about $2.4 million, or $(0.51) per share, puts pressure on management to show improvement.", "evidence_ids": ["N3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Very low cash, high long-term debt to total capitalization (69%, down from 74%) and ongoing interest expense point to tight liquidity and reliance on outside financing.", "evidence_ids": ["Q2", "N1", "Q4", "N5"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "A proposed share and warrant issuance to Bedford gives an incentive to present the company favourably around the transaction.", "evidence_ids": ["N2", "N4"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "Bedford would hold about 38% of the stock plus further warrants, a concentrated position that could shift control; the packet does not show whether this would strengthen or weaken oversight.", "evidence_ids": ["N4"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "A high soft-asset share leaves more room for judgement in asset valuation.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The loss is stated plainly with its per-share amount, and the selected sentences are factual with no evident promotional framing.", "evidence_ids": ["N3", "N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The very low share price lowers the model's risk estimate, consistent with little market-valuation pressure to sustain.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

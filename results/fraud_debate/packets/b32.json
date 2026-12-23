@@ -1,0 +1,80 @@
+{
+ "case": "b32",
+ "fiscal_year": 2003,
+ "quant": {
+  "score": 0.0665,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.6641,
+    "shap_contribution_logodds": -0.426
+   },
+   {
+    "id": "Q2",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.1689,
+    "shap_contribution_logodds": 0.341
+   },
+   {
+    "id": "Q3",
+    "feature": "cogs",
+    "meaning": "cost of goods sold",
+    "value": 573.114,
+    "shap_contribution_logodds": -0.288
+   },
+   {
+    "id": "Q4",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 317.594,
+    "shap_contribution_logodds": -0.281
+   },
+   {
+    "id": "Q5",
+    "feature": "sale",
+    "meaning": "sales",
+    "value": 723.681,
+    "shap_contribution_logodds": -0.273
+   },
+   {
+    "id": "Q6",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 4.177,
+    "shap_contribution_logodds": 0.259
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0154,
+  "lm_negative": 0.0141,
+  "lm_uncertainty": 0.0096,
+  "lm_positive": 0.0091,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "We recognize revenue and profit as work progresses on long-term, fixed price contracts using the percentage-of-completion method, which relies on estimates of total expected contract revenue and costs."
+   },
+   {
+    "id": "N2",
+    "sentence": "However, no more than 65% of the voting stock of any foreign subsidiary is required to be pledged if the pledge of any greater percentage would result in adverse tax consequences."
+   },
+   {
+    "id": "N3",
+    "sentence": "Additionally, a total of $0.8 million of unamortized debt issue costs were expensed in 2001 upon the execution of a new credit facility."
+   },
+   {
+    "id": "N4",
+    "sentence": "Net cash of $4.3 million was provided from financing activities during the year ended December 31, 2003, primarily as a result of revolving credit borrowings and proceeds from stock option exercises."
+   },
+   {
+    "id": "N5",
+    "sentence": "We had an aggregate of approximately $8.4 million of subordinated debt and capital leases outstanding at December 31, 2003."
+   }
+  ]
+ }
+}

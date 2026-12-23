@@ -1,0 +1,13 @@
+{"case": "b34", "executor": "A", "round": 1, "p_fraud": 0.045, "confidence": 0.4,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0588 is about 8 times the 0.7% base rate, although the absolute probability remains low.", "evidence_ids": ["Q1", "Q3", "Q4", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.5},
+  {"text": "A high share price (42.14) is the largest upward driver and may indicate market expectations that create pressure to sustain reported performance.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.35},
+  {"text": "A high soft-asset share (0.79) leaves more room for judgment in asset valuation and estimates.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "A large improvement in ROA (0.231) raises some risk of earnings inflation, though the packet does not show whether it comes from operations or other causes.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.25},
+  {"text": "Acquisition accounting, including in-process R&D charges and inventory purchase price adjustments, involves estimates that could be misapplied; the disclosures themselves are routine and quantified.", "evidence_ids": ["N2", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.25},
+  {"text": "Stock sales (17.75) suggest some reliance on or benefit from equity markets, which is a modest incentive to present favourable results.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "No long-term debt was issued in the year, which lowers debt-market pressure to manage the statements.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Gross PP&E of 83.1 pulls the model score down.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.15},
+  {"text": "The narrative is specific and factual about cost drivers, acquisition charges and research progress, and the narrative score (0.0173) is well below the quant score.", "evidence_ids": ["N1", "N2", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

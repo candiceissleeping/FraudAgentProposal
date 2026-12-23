@@ -1,0 +1,9 @@
+{"case": "b33", "executor": "B", "round": 1, "p_fraud": 0.05, "confidence": 0.3,
+ "claims": [
+  {"text": "Soft assets are about 85% of the asset base, leaving wide latitude for judgment in asset carrying values; the model treats this as raising risk.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "Working-capital accruals are large (0.172), suggesting earnings may run ahead of cash. The model's contribution is negative, but I read the level itself as an accrual-quality warning.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.4},
+  {"text": "Long-term debt was issued during the year (82.35), which can create an incentive to present stronger results to lenders.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": 1, "strength": 0.35},
+  {"text": "Cash sales rose slightly, which gives some support that sales activity is backed by cash; this is a modest mitigant.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Operating profitability is solid (EBIT about 13% of assets), pointing to limited pressure to manufacture earnings.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

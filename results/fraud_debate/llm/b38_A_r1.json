@@ -1,0 +1,12 @@
+{"case": "b38", "executor": "A", "round": 1, "p_fraud": 0.01, "confidence": 0.55,
+ "claims": [
+  {"text": "The calibrated quant score of 0.0134 is under 2 times the 0.7% base rate and well below the 0.03 level (about 4 times base), so the quantitative signal is only mildly elevated.", "evidence_ids": ["Q1", "Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4},
+  {"text": "High operating profitability (EBIT/assets 0.21) is the largest risk-lowering contributor in the model and points to limited performance pressure.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "The depreciation index of 1.38 implies the depreciation rate slowed versus the prior year, which can reflect longer useful lives or asset-base changes, although the model treats this value as lowering risk.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The receivables feature contributes negatively to the model score, giving no quantitative indication of receivable-driven revenue inflation.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "The retained earnings to assets ratio of 0.17 is the only listed feature raising the model's risk, consistent with a modest accumulated-earnings cushion.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Financing flows described are small and involve debt repayment and a treasury stock purchase, suggesting little dependence on external capital.", "evidence_ids": ["N1", "N2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The 2006 financing sentence reports cash generated while listing only outflows (repayments and stock purchase), an incomplete or garbled disclosure, possibly an excerpting artifact.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": 1, "strength": 0.15},
+  {"text": "Gross margin rose only slightly and is attributed to a concrete cause (volume discounts on raw materials), which is not an unusual or unexplained margin improvement.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

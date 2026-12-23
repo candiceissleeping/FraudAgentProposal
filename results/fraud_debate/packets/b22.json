@@ -1,0 +1,80 @@
+{
+ "case": "b22",
+ "fiscal_year": 2007,
+ "quant": {
+  "score": 0.0192,
+  "base_rate_note": "calibrated probability; sample base rate about 0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": -0.0088,
+    "shap_contribution_logodds": -0.562
+   },
+   {
+    "id": "Q2",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.344,
+    "shap_contribution_logodds": -0.527
+   },
+   {
+    "id": "Q3",
+    "feature": "dltis",
+    "meaning": "long-term debt issued",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.448
+   },
+   {
+    "id": "Q4",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.826,
+    "shap_contribution_logodds": 0.376
+   },
+   {
+    "id": "Q5",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 277.499,
+    "shap_contribution_logodds": -0.345
+   },
+   {
+    "id": "Q6",
+    "feature": "dlc",
+    "meaning": "debt in current liabilities",
+    "value": 84.621,
+    "shap_contribution_logodds": -0.318
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0174,
+  "lm_negative": 0.0079,
+  "lm_uncertainty": 0.0094,
+  "lm_positive": 0.0055,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increased effective tax rate in fiscal 2006 was due to lower general business credits."
+   },
+   {
+    "id": "N2",
+    "sentence": "The increase in gross margin percentage was primarily due to a 0.6 percentage point reduction in workers' compensation costs as a percentage of direct labor resulting from improvements in claims experience and the regulatory environment in several states, a 0.5 percentage point reduction in payroll taxes as a percentage of direct labor, together with an increase in higher margin permanent placement and [NAME] business."
+   },
+   {
+    "id": "N3",
+    "sentence": "In October 2006, the Company purchased 300,000 shares of common stock from the Estate of [NAME] [NAME], the former [NAME], at a price of $26.50 per share, for a total of $7,950,000."
+   },
+   {
+    "id": "N4",
+    "sentence": "The number of shares and price per share reflect the January 2007 three-for-two stock split of the Company's common stock."
+   },
+   {
+    "id": "N5",
+    "sentence": "The other banks participating in the Credit Facility are [NAME] Bank, [NAME].[NAME]., Wells [NAME] Bank, [NAME].[NAME]., [NAME] [NAME] Bank [NAME] and Bank of [NAME], [NAME].[NAME]."
+   }
+  ]
+ }
+}

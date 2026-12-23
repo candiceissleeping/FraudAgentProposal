@@ -1,0 +1,10 @@
+{"case": "b12", "executor": "B", "round": 1, "p_fraud": 0.022, "confidence": 0.35,
+ "claims": [
+  {"text": "The packet has no narrative part (no MD&A score, tone shares or attributed sentences), so this judgment rests only on quantitative evidence, starting from a model score of 0.0372, about 5 times the base rate.", "evidence_ids": ["Q1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.05},
+  {"text": "Soft assets are a very high share (0.896), which leaves wide room for judgment in asset carrying values. This is the only listed feature that raises risk, and it is the largest contribution (+0.96 log-odds). A high share can also simply reflect the business model.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": 1, "strength": 0.5},
+  {"text": "Retained earnings are large relative to assets (0.78), indicating a long record of accumulated profit and less pressure to manipulate results.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "Debt in current liabilities (51.1) is small next to sales (1223.7), suggesting limited near-term refinancing pressure.", "evidence_ids": ["Q3", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Change in free cash flow is positive (0.098), which gives no sign that cash generation is deteriorating while results are being propped up.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "Inventory is zero, so misstatement through inventory overvaluation is not a plausible channel.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

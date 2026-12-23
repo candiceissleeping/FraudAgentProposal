@@ -1,0 +1,9 @@
+{"case": "b53", "executor": "A", "round": 1, "p_fraud": 0.015, "confidence": 0.4,
+ "claims": [
+  {"text": "Receivables fell by about 12% of assets, which argues against inflating revenue through uncollected sales. This is the largest downward driver in the model, though a drop this large could also reflect a disposal, securitization or write-off that the packet does not explain.", "evidence_ids": ["Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.5},
+  {"text": "Soft assets are about 75% of total assets, leaving more room for judgment in asset carrying values.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "Stock sales are minimal and no long-term debt was issued, so there is little sign of a need to raise external capital that would motivate misstatement.", "evidence_ids": ["Q2", "Q4"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "A moderate book-to-market ratio is read by the model as lowering risk; it does not point to strong market-expectation pressure from a very high valuation.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Free cash flow change is positive, which lowers concern about pressure to mask deteriorating cash performance.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}
