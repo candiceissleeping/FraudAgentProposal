@@ -56,3 +56,26 @@ Firms 1-30 of `sample50_labeled.csv`. Both arms read the same pseudonymized stor
 - Masking still leaks: direct agents named 19 of 30 firms (headings, URLs, file names, product/subsidiary names, signature blocks). Fixed during the run: Reef (s05; agent arm saw it), volcanocorp (s29), ultralifecorp (s24), Planet (s28).
 - s22 10-Qs are the subsidiary's (Wendy's/Arby's Restaurants LLC). s13 10-K date was patched (EDGAR reportDate wrong). s01 tables/steps ran before the Bioflamex mask.
 - Several direct agents ran `wc -l` against the Read-only rule; one judge pair (s30) shared /tmp/j.py; outputs checked by `judge_simple check`.
+
+## 20-firm run: 5 AAER firms + 15 matched controls (2026-12-23)
+
+Same method as the 30-firm run (FY2010, Sonnet 5.6, agent and direct arms on the same pseudonymized store, 0-1 score per firm). Case ids f01-f20 in shuffled order (seed 202612231), so the label is not in the order.
+
+- Fraud firms (`data/f20/fraud5.csv`): 5 drawn at random (seed 20261223) from `data/fraud2010.csv`, excluding Orrstown, one per AAER group: SMF Energy, Subaye, Assisted Living Concepts, AgFeed, ICON Income Fund Ten.
+- Controls (`data/f20/controls15.csv`): for each fraud firm, 3 firms with the same 4-digit SIC that filed an FY2010 10-K in 2011, are not in the Bao et al. list or the SEC AAER respondent list (name match), nearest in log total assets (XBRL frame CY2010Q4I; SMF and Subaye assets read from 10-K text). AgFeed's SIC 0200 had only 2 candidates, so Asia Green Agriculture (SIC 0100) was added. Size gaps: SMF's controls are 3-5x smaller; Kindred is about 5x larger than Assisted Living Concepts.
+- Masking (`agent30/augment.py`, extended): cover-page street, URLs, web domains, .htm file names, and every 4+-letter word of the company's current and former names (plus `\w*word\w*` for rare words); f02 extra `zix`.
+- Results `data/f20/agent_vs_direct20.csv`; tokens per call `data/f20/tokens20.csv`; direct answers `data/f20/direct20.csv`.
+
+| Fraud firm | Agent P (rank /20) | Direct (rank /20) | Direct recognized? |
+|---|---|---|---|
+| Subaye | 0.75 (1) | 0.32 (1) | no |
+| AgFeed | 0.08 (7-8) | 0.10 (4) | yes, and remembered the SEC case |
+| ICON Income Fund Ten | 0.035 (18) | 0.02 (9-14) | yes (officer names) |
+| Assisted Living Concepts | 0.05 (12-14) | 0.02 (9-14) | yes, and remembered the SEC case |
+| SMF Energy | 0.05 (12-14) | 0.015 (15) | yes (business description) |
+
+- Fraud firm above its own 3 controls (ties = 0.5): agent 6 of 15, direct 9 of 15. Mean fraud rank: agent 10.5, direct 8.6 (random = 10.5).
+- Only Subaye stands out in both arms. The AgFeed group's controls (Chinese agriculture firms) score as high as or higher than AgFeed in the agent arm.
+- Direct arm: 15 of 20 runs named the firm despite the new masks (officer names, business descriptions, unmasked name variants and third-party names); 2 said they remembered the later SEC case (AgFeed, Assisted Living Concepts), so their direct scores are not blind.
+- Tokens: agent 12.4M in total (0.62M per firm, 6 calls), direct 3.9M (0.19M per firm), about 3.2x.
+- f17 has no 10-Q inside the fiscal year (direct read 10-Ks only); f05 and f19 had 2 10-Qs. Several direct agents ran `wc -l` or a no-op shell command against the Read-only rule; one step agent overwrote another's scratch file in /tmp (no output affected; outputs checked by `steps12 check` / `judge_simple check`).
