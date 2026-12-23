@@ -120,6 +120,8 @@ def para(doc, text="", size=12, bold=False, align=None, indent=True, spacing=1.4
         pf.first_line_indent = Pt(size * 2)
     if align is not None:
         p.alignment = align
+    elif indent:
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     if text:
         add_text(p, text, size, bold)
     return p
@@ -130,6 +132,8 @@ def add_text(p, text, size=12, bold=False):
     for i, part in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
         if not part:
             continue
+        # A zero-width space lets LibreOffice break between CJK punctuation and Latin text.
+        part = re.sub(r"(?<=[，。；：、）」])(?=[A-Za-z0-9\[（「])", "\u200b", part)
         r = p.add_run(part)
         set_run_font(r, size, bold or (i % 2 == 1))
 
