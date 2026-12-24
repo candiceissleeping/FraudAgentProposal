@@ -1,0 +1,10 @@
+{"case": "s15", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative score of about 0.0024 is below the roughly 0.7% base rate, so the MD&A language model signal does not flag elevated fraud risk.", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Charge-offs attributed to economic stress and falling real estate collateral values point to credit-loss and allowance estimates that involve heavy judgment and could be understated.", "evidence_ids": ["N1"], "construct": "reserves_estimates", "direction": 1, "strength": 0.35},
+  {"text": "Impairment assessment of debt and equity securities depends on judging the severity and duration of market value declines, which leaves discretion over when losses are recognized.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "A provision tied to a common stock offering by June 30, 2010 at a price below a stated level suggests capital-raising needs and contractual price terms that could create pressure to present stronger results.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": 1, "strength": 0.35},
+  {"text": "The company openly discloses charge-offs and their economic causes rather than presenting an unrealistically favorable picture.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Stated continual credit risk monitoring, portfolio diversification and fair value reporting through earnings are routine controls and policies that mildly lower concern, though they are boilerplate.", "evidence_ids": ["N3", "N5"], "construct": "opportunity_governance", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

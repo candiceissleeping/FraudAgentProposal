@@ -1,0 +1,10 @@
+{"case": "f20", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.5,
+ "claims": [
+  {"text": "Investments in joint ventures are carried under the equity method, so some activity sits in unconsolidated entities where carrying values and earnings shares involve judgment. This is described as routine accounting policy, so it is only a weak opportunity signal.", "evidence_ids": ["N1", "N3", "N4"], "construct": "opportunity_governance", "direction": 1, "strength": 0.2},
+  {"text": "Joint venture communities are still in lease up and one venture had exhausted its lease up reserve under the loan commitment, which points to possible stress on the value of the venture investment.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The company openly discloses the exhausted lease up reserve, an adverse fact, and the narrative score and tone shares give no clear sign of unusual disclosure.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Management fees are primarily a percentage of gross revenues, a formula-based revenue stream that appears to leave limited room for discretionary recognition.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "The soft asset share is low and inventory is zero, which limits the balance sheet room for manipulating asset values. These are the model's strong or moderate risk-lowering features.", "evidence_ids": ["Q1", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.45},
+  {"text": "The stock sale value is small and lowers the model score, giving little indication of pressure from equity financing.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "f16", "executor": "A", "round": 1, "p_fraud": 0.0025, "confidence": 0.65,
+ "claims": [
+  {"text": "The calibrated quant score (0.0011) is well below the 0.5-0.7% base rate, and the main listed SHAP contributions all push risk down.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Soft assets are only about 20% of assets, leaving comparatively little room for judgment-based balance sheet inflation.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "Stock sales are very small in the packet's units, giving little sign of a market-financing motive to misstate.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "A large accumulated deficit and low share price lower the model's score, although they also indicate a history of distress.", "evidence_ids": ["Q1", "Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "A return to a small profit ($1.0 million net income) despite an 8% revenue decline, after a history of losses, creates some incentive to manage results across the break-even line.", "evidence_ids": ["N3", "N4", "Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Higher gross margin and sharply lower operating expenses are explained by cost reductions and traffic quality; this is a plausible account but is not independently verified in the packet.", "evidence_ids": ["N3", "N4"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.15},
+  {"text": "Investment value changes are treated as temporary and kept in other comprehensive income; this reads as standard policy wording and is only a very weak judgment area.", "evidence_ids": ["N1", "N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.05}
+ ],
+ "recognized_company": false}

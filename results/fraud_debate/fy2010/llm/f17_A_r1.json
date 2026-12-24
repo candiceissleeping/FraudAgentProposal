@@ -1,0 +1,8 @@
+{"case": "f17", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part, so there is no calibrated score or SHAP feature to anchor on. The narrative score of about 0.0007 is well below the 0.7% base rate and lowers fraud risk, though it rests on limited text.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "An amendment removes unitholders' entitlement to common unit arrearages for quarters from September 2008 through September 2011. This suggests distribution or cash-flow strain and possible pressure, but it is openly disclosed.", "evidence_ids": ["N3", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Goodwill from acquisitions is tested annually for impairment, which involves judgmental fair value estimates. The sentences shown are standard policy wording and do not indicate any overstatement.", "evidence_ids": ["N2", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.1},
+  {"text": "A 7% increase in the final quarter is attributed to stated factors and new business. This is a modest, explained change with no sign of aggressive revenue recognition in the sentence shown.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,10 @@
+{"case": "f02", "executor": "A", "round": 1, "p_fraud": 0.005, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score (0.0021) is below the roughly 0.5-0.7% base rate, and all six listed features push risk down. The narrative score (0.0054) is around base rate.", "evidence_ids": ["Q1","Q2","Q3","Q4","Q5","Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "Current assets are small (28.1). The model treats this as lowering risk.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "A large accumulated deficit (retained earnings/assets -4.30) lowers the model's risk estimate, although it also indicates a history of losses that can create pressure to show a turnaround.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.25},
+  {"text": "Net income (41.2) is far above the 5.1 million operating income, alongside an income tax expense of -35.5. This suggests earnings and the ROA jump come largely from a non-operating tax benefit, possibly a deferred tax valuation allowance release, which depends on management estimates. The packet does not confirm the source of the benefit.", "evidence_ids": ["Q3","Q4","Q6","N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.3},
+  {"text": "Reported 25% revenue growth with 80% gross margin, set against a history of losses and a low share price (4.27), gives some motive and area to check in revenue recognition. The narrative cites strong cash collections, which argues against fictitious revenue.", "evidence_ids": ["N3","N5","Q5","Q2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "The goodwill, tax and share-value sentences read as routine boilerplate and show no specific disclosure red flag.", "evidence_ids": ["N1","N2","N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

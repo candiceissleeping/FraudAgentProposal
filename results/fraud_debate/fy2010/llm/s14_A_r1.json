@@ -1,0 +1,10 @@
+{"case": "s14", "executor": "A", "round": 1, "p_fraud": 0.009, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score (about 0.008) is only slightly above the stated 0.5-0.7% base rate, so the quantitative profile shows no material elevation in fraud risk.", "evidence_ids": ["Q1", "Q2", "Q4", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "Little stock issuance relative to what would signal capital-market pressure is read by the model as lowering risk (SHAP -0.36).", "evidence_ids": ["Q1"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Short-term investments, common equity, total assets and book-to-market all pull the model's log-odds down, consistent with limited balance-sheet pressure.", "evidence_ids": ["Q2", "Q4", "Q5", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "The change in cash sales raises the model's score (SHAP +0.30), a sign of a sharp revenue shift that merits some revenue recognition scrutiny, though the narrative attributes 2010 margin gains partly to higher revenues and software sales.", "evidence_ids": ["Q3", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.3},
+  {"text": "Large inventory write-downs in 2008-2009 were followed by lower reserves that helped 2010 gross margin, a judgmental estimate area that could be used to manage earnings; the filing does disclose it.", "evidence_ids": ["N1", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.3},
+  {"text": "Prior goodwill and long-lived asset impairments, inventory write-downs and tax valuation allowances indicate losses were recognized rather than deferred.", "evidence_ids": ["N1", "N2", "N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

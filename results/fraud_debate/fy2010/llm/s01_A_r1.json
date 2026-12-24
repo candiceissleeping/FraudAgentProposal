@@ -1,0 +1,7 @@
+{"case": "s01", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so there is no financial-statement anomaly to anchor on; judgment rests on limited narrative evidence. The narrative score of about 0.0036 is below the roughly 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The sentences on EPS attributable to the parent, equity method accounting changes and the fair value option read as routine accounting-policy boilerplate with no sign of aggressive recognition or valuation.", "evidence_ids": ["N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "The firm warns that further equity or debt issuance would dilute shareholders and contemplates assigning part of its interest to a joint venture participant, which suggests possible reliance on outside capital and a mild incentive to present results favorably.", "evidence_ids": ["N1", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.25}
+ ],
+ "recognized_company": false}

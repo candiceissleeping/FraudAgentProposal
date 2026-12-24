@@ -1,0 +1,9 @@
+{"case": "f06", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score is about 0.0034, roughly half the 0.7% base rate, so the MD&A text does not flag elevated misstatement risk.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.45},
+  {"text": "Negative (0.0209) and uncertainty (0.0112) tone shares alongside a low positive share (0.0031) show no promotional framing, and the sentence on a revenue decrease states its drivers directly.", "evidence_ids": ["N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Revenue changes are attributed to concrete items: new direct financing leases commencing, lower operating lease revenue and interest income, and securities disposition gains. This gives no sign of unexplained revenue growth.", "evidence_ids": ["N2", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Capitalized costs are amortized lease by lease or note by note over contract term using straight-line or effective interest methods, a routine stated policy.", "evidence_ids": ["N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.15},
+  {"text": "The business holds leased assets, direct financing leases, notes receivable and securities, whose carrying values depend on estimates such as recoverability and collectability. This is a generic exposure; the excerpts show no specific problem.", "evidence_ids": ["N1", "N3", "N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

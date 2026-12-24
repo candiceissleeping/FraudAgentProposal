@@ -1,0 +1,11 @@
+{"case": "s03", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.35,
+ "claims": [
+  {"text": "No quantitative part (no calibrated score or SHAP features) is in the packet, so this judgment rests on narrative only; the excerpts are factual explanations with no admitted error, restatement or control failure, consistent with a risk at or slightly below base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "A fair value that moves with risk-free rates, expected volatility and the company's own share value depends on model inputs that involve management judgment.", "evidence_ids": ["N1"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "Net interest income is affected by accretion of acquisition-date fair value adjustments and acquired-loan accounting, an estimate-heavy area that can influence reported income.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": 1, "strength": 0.3},
+  {"text": "A $69.4 million receivable set up at the Acquisition over a disputed securities valuation was written off, showing that acquisition-date asset values carried real uncertainty.", "evidence_ids": ["N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "The same write-off is openly disclosed with its amount and origin, which points to the loss being recognized rather than concealed.", "evidence_ids": ["N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Acquiring two leasing companies to build a national platform adds new accounting and integration scope, a weak opportunity factor given the plainly stated cash consideration.", "evidence_ids": ["N4"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "The interest income explanation gives both offsetting drivers (higher securities income, lower loan income) without promotional framing.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

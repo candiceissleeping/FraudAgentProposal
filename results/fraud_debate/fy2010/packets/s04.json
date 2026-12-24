@@ -1,0 +1,80 @@
+{
+ "case": "s04",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.010605731011215081,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 683.748,
+    "shap_contribution_logodds": 0.435
+   },
+   {
+    "id": "Q2",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 34.42,
+    "shap_contribution_logodds": 0.412
+   },
+   {
+    "id": "Q3",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 188.915,
+    "shap_contribution_logodds": -0.339
+   },
+   {
+    "id": "Q4",
+    "feature": "re",
+    "meaning": "retained earnings",
+    "value": 255.174,
+    "shap_contribution_logodds": -0.303
+   },
+   {
+    "id": "Q5",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.509,
+    "shap_contribution_logodds": -0.253
+   },
+   {
+    "id": "Q6",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.4153,
+    "shap_contribution_logodds": -0.248
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.006186409005006302,
+  "lm_negative": 0.0132,
+  "lm_uncertainty": 0.016,
+  "lm_positive": 0.0058,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increase is attributed to increased traffic, growth in the number of consumer electronic clients, growth in our [NAME] software business and expanded strategic marketing activities with a larger number of clients."
+   },
+   {
+    "id": "N2",
+    "sentence": "The increase in 2009 compared with 2008 was primarily driven by revenue growth and increased [NAME] supply."
+   },
+   {
+    "id": "N3",
+    "sentence": "If these earnings were to be distributed, the income tax liability would be approximately $28.3 million."
+   },
+   {
+    "id": "N4",
+    "sentence": "As we only have one business segment, goodwill is evaluated for impairment by comparing our carrying value to our market capitalization, which is determined to approximate fair value."
+   },
+   {
+    "id": "N5",
+    "sentence": "Additionally, we see opportunities to grow our share of business in adjacent and complementary markets such as business-to-business software and educational services."
+   }
+  ]
+ }
+}

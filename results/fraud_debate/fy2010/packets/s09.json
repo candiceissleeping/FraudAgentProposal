@@ -1,0 +1,80 @@
+{
+ "case": "s09",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.0021803444518852452,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ch_roa",
+    "meaning": "change in ROA",
+    "value": null,
+    "shap_contribution_logodds": -0.626
+   },
+   {
+    "id": "Q2",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.115,
+    "shap_contribution_logodds": -0.607
+   },
+   {
+    "id": "Q3",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": null,
+    "shap_contribution_logodds": -0.446
+   },
+   {
+    "id": "Q4",
+    "feature": "dch_rec",
+    "meaning": "change in receivables / assets",
+    "value": null,
+    "shap_contribution_logodds": -0.364
+   },
+   {
+    "id": "Q5",
+    "feature": "ch_fcf",
+    "meaning": "change in free cash flow",
+    "value": null,
+    "shap_contribution_logodds": -0.294
+   },
+   {
+    "id": "Q6",
+    "feature": "at",
+    "meaning": "total assets",
+    "value": 284.808,
+    "shap_contribution_logodds": -0.266
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.006103439088043762,
+  "lm_negative": 0.019,
+  "lm_uncertainty": 0.0142,
+  "lm_positive": 0.0058,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The improvement of $19.2 million or 25.6% was due primarily to an increase in gross profit caused by higher gross margins, which improved from 10.3% in fiscal 2008 to 13.7% in fiscal 2009."
+   },
+   {
+    "id": "N2",
+    "sentence": "Goodwill represents the excess of the purchase price of acquisitions over the acquisition date fair value of the net assets acquired."
+   },
+   {
+    "id": "N3",
+    "sentence": "The gross margin improvement was due to higher margins in the Construction Services segment, where the gross margin increased to 12.9% in fiscal 2009 versus 7.3% in the prior fiscal year."
+   },
+   {
+    "id": "N4",
+    "sentence": "Consolidated gross profit increased from $75.1 million in fiscal 2008 to $94.3 million in fiscal 2009."
+   },
+   {
+    "id": "N5",
+    "sentence": "Other income in fiscal 2010 was $0.3 million and related primarily to foreign currency transaction gains."
+   }
+  ]
+ }
+}

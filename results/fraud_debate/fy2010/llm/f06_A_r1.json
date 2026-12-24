@@ -1,0 +1,8 @@
+{"case": "f06", "executor": "A", "round": 1, "p_fraud": 0.005, "confidence": 0.25,
+ "claims": [
+  {"text": "No quantitative part: the packet has no calibrated score or SHAP features, so this judgment rests on narrative evidence only. The excerpts are boilerplate or routine descriptions and show no clear misstatement signal.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Revenue changes are explained with specific drivers, including declines in operating lease revenue and interest income alongside the gains, which reads as balanced disclosure rather than promotional.", "evidence_ids": ["N2", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Cost amortization follows a stated method by contract term (straight-line for operating leases, effective interest for direct financing leases and notes), suggesting no unusual deferral policy on the face of the text.", "evidence_ids": ["N5"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "A lessor with direct financing leases, notes receivable and gains on securities disposition carries some inherent judgment in asset carrying values and income recognition, but the excerpts report no problem.", "evidence_ids": ["N2", "N3", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

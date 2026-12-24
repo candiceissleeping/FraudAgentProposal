@@ -1,0 +1,8 @@
+{"case": "s24", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part; the narrative model score of about 0.005 is below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Margin increases are explained with specific operational drivers (a named May 2010 order, an acquisition, manufacturing efficiencies, selling prices and volumes), which is mildly reassuring, though these explanations are not verified.", "evidence_ids": ["N2", "N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Battery segment gross margin rose in both 2009 and 2010 and the combined segments show higher margins, which could in principle reflect inventory or cost misstatement, but the text gives no direct sign of it.", "evidence_ids": ["N3", "N4", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Share repurchases in late 2008 and early 2009 suggest no evident need for external equity financing at that time.", "evidence_ids": ["N1"], "construct": "financing_need", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

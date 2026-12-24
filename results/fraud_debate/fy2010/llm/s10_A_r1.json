@@ -1,0 +1,11 @@
+{"case": "s10", "executor": "A", "round": 1, "p_fraud": 0.012, "confidence": 0.55,
+ "claims": [
+  {"text": "The calibrated quant score of 0.014 is about 2-3 times the stated 0.5-0.7% base rate, a modest elevation that remains low in absolute terms.", "evidence_ids": ["Q1", "Q2", "Q4", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Negative retained earnings relative to assets (-0.142) signals accumulated deficits that could create pressure to improve reported results; the model counts it as raising risk.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "The levels of current assets and common equity push the model score up, though balance levels alone do not show any specific asset overstatement.", "evidence_ids": ["Q2", "Q4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The interest expense and long-term debt values lower the model score, suggesting debt-related pressure is not a strong driver here.", "evidence_ids": ["Q1", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The change in cash sales (+0.075) lowers the model score, consistent with sales growth supported by cash rather than aggressive revenue recognition.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Goodwill testing relies on judgmental income-approach inputs, with a discount rate moved from about 12% to 16% and a step-two comparison, so goodwill valuation is a judgment area; the higher rate is the more conservative direction and is openly disclosed.", "evidence_ids": ["N1", "N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1},
+  {"text": "Disclosure of specifics such as the debt repayment at maturity, a repatriation tax charge and segment sales drivers reads as ordinary transparent reporting, in line with the low narrative score of 0.004.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

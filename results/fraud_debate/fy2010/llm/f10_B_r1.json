@@ -1,0 +1,11 @@
+{"case": "f10", "executor": "B", "round": 1, "p_fraud": 0.003, "confidence": 0.6,
+ "claims": [
+  {"text": "Goodwill impairment is openly disclosed and attributed to the drop in market value of the company's stock and macro conditions. This is a recognized write-down, which gives little sign of concealed asset overstatement.", "evidence_ids": ["N1", "N3"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Other-than-temporary impairment on investment securities was recorded after a quarterly review, so losses were recognized rather than deferred. It is a routine judgment area.", "evidence_ids": ["N5"], "construct": "reserves_estimates", "direction": -1, "strength": 0.15},
+  {"text": "The impairment disclosures point to market stress and a depressed share price, which can add some pressure on reported results. The text does not link this to any reporting incentive.", "evidence_ids": ["N1", "N3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "The basis of presentation reflects an acquisition and changes affecting historical financial statements, which adds some complexity. The acquisition cited involves eight leased residences and dates to January 2008.", "evidence_ids": ["N4"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "The soft-asset share is very low, leaving little balance-sheet room for accrual-based manipulation. This is the largest downward driver in the quantitative model.", "evidence_ids": ["Q1", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Stock issuance is minimal, indicating little equity-financing motive to inflate results.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Both model scores (quantitative about 0.002, narrative about 0.003) are below the base rate, and the tone shares come with no misstatement-specific language in the attributed sentences.", "evidence_ids": ["Q1", "Q2", "N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35}
+ ],
+ "recognized_company": false}

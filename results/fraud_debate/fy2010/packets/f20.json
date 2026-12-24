@@ -1,0 +1,80 @@
+{
+ "case": "f20",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.0038068952448458543,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.1309,
+    "shap_contribution_logodds": -0.772
+   },
+   {
+    "id": "Q2",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 63.831,
+    "shap_contribution_logodds": -0.58
+   },
+   {
+    "id": "Q3",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.359,
+    "shap_contribution_logodds": -0.357
+   },
+   {
+    "id": "Q4",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 389.38,
+    "shap_contribution_logodds": -0.326
+   },
+   {
+    "id": "Q5",
+    "feature": "ivst",
+    "meaning": "short-term investments",
+    "value": 6.334,
+    "shap_contribution_logodds": -0.216
+   },
+   {
+    "id": "Q6",
+    "feature": "invt",
+    "meaning": "inventory",
+    "value": 0.0,
+    "shap_contribution_logodds": -0.21
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.003924946615840254,
+  "lm_negative": 0.0084,
+  "lm_uncertainty": 0.0138,
+  "lm_positive": 0.0069,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Under the equity method of accounting, the Company records its investments in joint ventures at cost and adjusts such investments for its share of earnings and losses of the joint venture."
+   },
+   {
+    "id": "N2",
+    "sentence": "These joint venture communities are\ncurrently in lease up and one of the joint ventures had exhausted its lease up reserve under the existing loan commitment."
+   },
+   {
+    "id": "N3",
+    "sentence": "Investments in Joint Ventures\nThe Company accounts for its investments in joint ventures under the equity method of accounting."
+   },
+   {
+    "id": "N4",
+    "sentence": "\u2022\nOther income (expense) in fiscal 2009 and 2008 relates to the Company\u2019s equity in the earnings/losses of unconsolidated affiliates, which represents the Company\u2019s share of the earnings or losses on its investments in joint ventures."
+   },
+   {
+    "id": "N5",
+    "sentence": "The Company\u2019s third-party and joint venture management fees are primarily based on a percentage of gross revenues."
+   }
+  ]
+ }
+}

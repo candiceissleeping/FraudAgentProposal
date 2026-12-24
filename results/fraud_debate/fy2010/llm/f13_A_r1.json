@@ -1,0 +1,8 @@
+{"case": "f13", "executor": "A", "round": 1, "p_fraud": 0.007, "confidence": 0.25,
+ "claims": [
+  {"text": "No quantitative evidence is in the packet, so the judgment rests on narrative only. The narrative sentences are routine accounting and acquisition disclosures with no explicit sign of misstatement, which leaves the risk near the base rate.", "evidence_ids": ["N1", "N2", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Finance lease accounting relies on an estimated unguaranteed residual value and unearned amounts set at lease inception. These are judgmental estimates that could be overstated.", "evidence_ids": ["N3", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "An acquisition made to protect an interest in a direct finance lease suggests the counterparty or lease asset may have been distressed, which raises some valuation risk for the related receivable and acquired assets.", "evidence_ids": ["N5", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "A former joint venture is now consolidated, and the change and its effective date are disclosed plainly. This is mild evidence of transparent reporting about the group structure.", "evidence_ids": ["N1"], "construct": "opportunity_governance", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

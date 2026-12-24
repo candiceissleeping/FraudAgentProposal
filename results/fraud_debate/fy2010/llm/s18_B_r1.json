@@ -1,0 +1,10 @@
+{"case": "s18", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.55,
+ "claims": [
+  {"text": "Revenue discussion discloses an adverse driver openly: the increase from acquired businesses is partly offset by a decline from reduced equipment usage as apartment vacancies rose. This candor does not suggest inflated revenue.", "evidence_ids": ["N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Revenue and rent changes are attributed to identifiable acquisitions with specific amounts and an operating cause, giving a concrete and internally consistent explanation.", "evidence_ids": ["N4", "N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Negative, uncertainty and positive tone shares are all low and the narrative score (0.0036) is below the base rate. The attributed sentences are routine year-over-year explanations without promotional or evasive language.", "evidence_ids": ["N1", "N2", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Long-term debt is large relative to common equity (221.4 vs 108.1) and the MD&A refers to acquisition-related interest, which could create some covenant or performance pressure.", "evidence_ids": ["Q6", "Q3", "N3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Sale of stock is minimal (0.443), so there is little sign of a need to support the share price for equity issuance.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Small current assets relative to the asset base leave limited room for receivable or inventory inflation, and the model treats this as lowering risk.", "evidence_ids": ["Q1", "Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": true}

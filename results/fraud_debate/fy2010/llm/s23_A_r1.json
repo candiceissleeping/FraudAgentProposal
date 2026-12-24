@@ -1,0 +1,10 @@
+{"case": "s23", "executor": "A", "round": 1, "p_fraud": 0.003, "confidence": 0.7,
+ "claims": [
+  {"text": "Soft assets are under half of total assets (0.469), leaving less room for discretionary asset valuation; the model treats this as lowering risk.", "evidence_ids": ["Q2", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.45},
+  {"text": "Receivables (1.092) are very small against total assets (148.371), limiting the scope for material revenue inflation through receivables, although the model gives this feature a modest positive contribution.", "evidence_ids": ["Q6", "Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "The receivables level carries a small upward SHAP contribution (+0.215), a weak counter-signal.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "Stock sales are minimal (0.056), indicating little equity-market pressure to inflate results in this year.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "Preferred stock and current assets levels both contribute strongly downward in the calibrated model; these are statistical associations with no direct accounting mechanism shown.", "evidence_ids": ["Q1", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The narrative excerpts are routine EPS, unrecognized tax benefit and debt fair value policy language with no evident obfuscation or red flags.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

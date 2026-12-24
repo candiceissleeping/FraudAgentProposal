@@ -1,0 +1,11 @@
+{"case": "s16", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.65,
+ "claims": [
+  {"text": "High EBIT relative to assets (0.244) is the largest downward driver of the model score, suggesting less pressure to manipulate earnings. High reported profit could in principle also reflect inflation, but nothing else in the packet points that way.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4},
+  {"text": "Stock sale measure of 0.213 lowers the score in this model. Raw equity issuance could also signal financing need, so this is read as only weakly reassuring.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "Share price of 39.96 modestly raises the score, a weak indication of market-value pressure to sustain performance.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Soft assets share is moderate to low (0.375), which the model treats as leaving less room for discretionary asset valuation.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "Change in working-capital accruals is near zero (0.0089), giving little sign of accrual-based earnings inflation.", "evidence_ids": ["Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "Goodwill is assessed with a market multiple approach, which involves judgment, but the excerpt shows no impairment issue or unusual assumption.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1},
+  {"text": "The disclosures on trading securities, the tax rate change, the acquisition and tax law risk read as routine and specific, with low negative (0.0081) and uncertainty (0.0105) tone and a low narrative score.", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

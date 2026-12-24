@@ -1,0 +1,11 @@
+{"case": "s09", "executor": "B", "round": 1, "p_fraud": 0.007, "confidence": 0.4,
+ "claims": [
+  {"text": "Construction Services gross margin rose sharply (7.3% to 12.9%, fiscal 2008 to 2009), lifting consolidated margin from 10.3% to 13.7%. A jump of this size in a construction business can reflect aggressive percentage-of-completion accounting, although the packet gives no direct evidence of that.", "evidence_ids": ["N1", "N3", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.3},
+  {"text": "Construction margins depend on contract cost estimates, so the large year-over-year improvement leaves some estimation risk. The sentences concern fiscal 2009 versus 2008, not the fiscal 2010 results themselves.", "evidence_ids": ["N3", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "The margin improvement is explained by a named segment with specific figures. The MD&A language is factual, and the narrative model score of 0.006 is at about the base rate.", "evidence_ids": ["N1", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Goodwill from acquisitions is present, but the sentence is a standard policy definition and shows no sign of impairment avoidance or misvaluation.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.05},
+  {"text": "Change in receivables has a negative model contribution, which does not support a concern about inflated revenue through receivables. Its value is missing, so the weight is limited.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Stock sales of 0.115 carry a negative model contribution, so the model does not read equity financing here as a sign of elevated risk.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "The calibrated quantitative score of 0.0022 is well below the base rate, with all listed drivers lowering risk. Several of those inputs are missing values, which reduces how much it can be relied on.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4}
+ ],
+ "recognized_company": false}

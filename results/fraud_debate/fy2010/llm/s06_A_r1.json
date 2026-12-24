@@ -1,0 +1,10 @@
+{"case": "s06", "executor": "A", "round": 1, "p_fraud": 0.015, "confidence": 0.35,
+ "claims": [
+  {"text": "The calibrated score of about 0.0148 is roughly two to three times the stated 0.5-0.7% sample base rate (about twice the 0.7% rate). This is a modest elevation, and the absolute fraud probability stays low.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "A high soft-asset share (0.86) leaves more room for judgment in asset carrying values and accruals, and the model counts it toward risk.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.35},
+  {"text": "The levels of current assets (4874) and common equity (2397.2) push the model score up. They mostly reflect firm size and balance-sheet scale and are not direct signs of misstatement.", "evidence_ids": ["Q1", "Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "A year-end share price of 62.76 raises the model score, which may indicate market expectations that management has an incentive to sustain. The packet gives no direct evidence of such pressure.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "A book-to-market of 0.47 lowers the model score.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "The receivables level (3844.1) lowers the model score. Receivables are large relative to current assets (3844.1 of 4874), but without trend or revenue data this cannot be read as a revenue recognition problem.", "evidence_ids": ["Q6", "Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

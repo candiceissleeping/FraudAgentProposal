@@ -1,0 +1,11 @@
+{"case": "s29", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.5,
+ "claims": [
+  {"text": "The most-attributed sentences read as routine critical-accounting boilerplate (inventory reserve sensitivity to market and demand, goodwill impairment test mechanics) with no visible evasive or promotional framing. The narrative score of 0.0044 is below the base rate.", "evidence_ids": ["N1", "N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "A period change is attributed to euro and yen movements, a concrete external explanation. The sentence does not say which line item rose, so it is only weakly reassuring.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.1},
+  {"text": "Inventory reserves are flagged as judgmental and sensitive to demand, leaving some room for estimate management of gross margin. This is standard disclosure and is not evidence of misstatement by itself.", "evidence_ids": ["N1", "N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "Goodwill impairment testing relies on an implied fair value judgment, a minor valuation risk. The packet shows no sign that an impairment was avoided.", "evidence_ids": ["N3", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.1},
+  {"text": "A low soft-asset share (0.36) limits the balance sheet room for manipulation, and the model weights it as the largest risk-lowering factor.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "Cash sales rose about 31%, which the model reads as raising risk. Growth collected in cash is weak evidence of fictitious revenue, and no narrative sentence points to a revenue recognition problem.", "evidence_ids": ["Q2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Negative retained earnings (-0.30 of assets) indicate accumulated losses that, together with a ROA improvement of 0.12, could create some pressure to sustain a turnaround.", "evidence_ids": ["Q6", "Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25}
+ ],
+ "recognized_company": false}

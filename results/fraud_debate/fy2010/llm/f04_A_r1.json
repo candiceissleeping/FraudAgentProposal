@@ -1,0 +1,10 @@
+{"case": "f04", "executor": "A", "round": 1, "p_fraud": 0.0030, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score (0.0024) is below the 0.5-0.7% base rate, and all six listed SHAP features push risk down.", "evidence_ids": ["Q1","Q2","Q3","Q4","Q5","Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.6},
+  {"text": "No stock was sold in the year, so there is little sign of an equity-market incentive to inflate results.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "Receivables fell relative to assets, which does not fit a pattern of premature or fictitious revenue booked through receivables.", "evidence_ids": ["Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "Positive retained earnings of about 41% of assets suggest accumulated profitability and less distress-driven pressure.", "evidence_ids": ["Q3","Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "A low share price may reflect market or performance pressure, although the model reads this value as risk-lowering; the effect is weak.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "The narrative excerpts are routine income tax, seasonality and foreign-earnings repatriation disclosures with no specific misstatement indicator, and the text score (0.0077) is near the base rate.", "evidence_ids": ["N1","N2","N3","N4","N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

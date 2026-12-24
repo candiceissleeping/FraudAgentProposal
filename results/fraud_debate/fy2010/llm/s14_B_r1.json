@@ -1,0 +1,12 @@
+{"case": "s14", "executor": "B", "round": 1, "p_fraud": 0.009, "confidence": 0.45,
+ "claims": [
+  {"text": "Gross margin improvement in 2010 is partly attributed to lower reserves from better inventory utilization, a judgmental estimate that can lift reported profit. The disclosure states the driver openly alongside higher revenue and prices.", "evidence_ids": ["N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.3},
+  {"text": "Large inventory write-downs in 2008 (14.1M) and 2009 (4.8M) preceded the 2010 margin recovery, leaving room for reserve-driven earnings benefit. The write-downs themselves are disclosed with amounts.", "evidence_ids": ["N1", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The MD&A discloses adverse items: inventory write-downs, goodwill and long-lived asset impairments, pre-tax losses and valuation allowances. This is consistent with losses being recognized rather than deferred, though the sentences span several years.", "evidence_ids": ["N1", "N2", "N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Goodwill testing relies on market capitalization plus an implied control premium, which involves judgment. This reads as a standard method description and adds little signal.", "evidence_ids": ["N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.05},
+  {"text": "Change in cash sales is large and pushes the quantitative score up, consistent with a sharp top-line rebound that the MD&A also reports.", "evidence_ids": ["Q3", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "The stock sale and short-term investment features both lower the model's fraud risk, giving little indication of pressure to raise external funds.", "evidence_ids": ["Q1", "Q2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Equity, total assets and book-to-market each pull the model score down.", "evidence_ids": ["Q4", "Q5", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Both the quantitative score (0.0082) and the narrative score (0.0100) are close to or only slightly above the base rate, and tone shares alone give no clear warning.", "evidence_ids": ["Q1", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

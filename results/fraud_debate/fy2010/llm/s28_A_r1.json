@@ -1,0 +1,8 @@
+{"case": "s28", "executor": "A", "round": 1, "p_fraud": 0.007, "confidence": 0.2,
+ "claims": [
+  {"text": "The packet has no quantitative part (quant is null). The narrative model score of about 0.0065 is at or slightly below the 0.7% base rate, so it gives no sign of elevated risk. N1-N5 are the only excerpts available to check it against.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Revenue growth is attributed to a full year of an acquired staffing business, alongside an openly stated decline in the additive business. This is a plain, verifiable explanation that discloses unfavourable news.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "Shares issued for acquisitions are recorded at model-based estimated fair values, which involves judgment in measuring acquisitions. This is a mild valuation risk, with no indication of misapplication.", "evidence_ids": ["N5", "N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The EPS two-class method and technical-amendment language is routine accounting policy boilerplate and shows no anomaly.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

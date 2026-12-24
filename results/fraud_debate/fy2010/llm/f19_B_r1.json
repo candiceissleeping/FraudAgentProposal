@@ -1,0 +1,10 @@
+{"case": "f19", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.35,
+ "claims": [
+  {"text": "Gross margin rose from 38% to 43% and net income rose 80%, attributed to more breeder hog sales and higher prices. This is a sharp improvement that depends on sales mix, which warrants revenue scrutiny.", "evidence_ids": ["N1", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.4},
+  {"text": "Breeder hogs are said to carry substantially higher margins than market hogs, so how sales are split between the two drives reported profit. This is a possible lever for overstatement, though the packet shows no direct sign of misclassification.", "evidence_ids": ["N4", "N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.25},
+  {"text": "The growth is explained with concrete operating drivers (volume, mix, price), and demand and cyclical volatility is acknowledged. The excerpts do not read as evasive or promotional.", "evidence_ids": ["N2", "N3", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Soft assets are a low share (0.34), leaving less room for judgment-based asset inflation, and the model credits this as lowering risk.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Retained earnings are a high share of assets (0.53) and common equity lowers the model score, suggesting accumulated profitability and limited pressure to misreport.", "evidence_ids": ["Q2", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "Very low accounts payable and the depreciation level push the model score up, a weak signal that expenses or liabilities could be understated.", "evidence_ids": ["Q6", "Q3"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.15}
+ ],
+ "recognized_company": false}

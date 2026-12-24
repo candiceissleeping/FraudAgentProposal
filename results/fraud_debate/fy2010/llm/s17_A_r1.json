@@ -1,0 +1,8 @@
+{"case": "s17", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part. The narrative model score (0.0029) is below the roughly 0.7% base rate; it is cited here through the narrative evidence it summarizes, which is routine boilerplate on interest rate risk and inflation.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "OTTI of investment securities is judgment-based, with only the credit-loss portion recognized in earnings, leaving some discretion over asset values. This reads as standard accounting policy language and shows no specific anomaly.", "evidence_ids": ["N3", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Estimating future taxable income relies on management budget assumptions and tax planning strategies, a discretionary estimate that typically bears on deferred tax asset realization. The sentence alone does not indicate misstatement.", "evidence_ids": ["N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "Quarterly impairment evaluation and a stated focus on managing interest rate exposure describe an ordinary control and risk process, with no sign of pressure or aggressive tone.", "evidence_ids": ["N1", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

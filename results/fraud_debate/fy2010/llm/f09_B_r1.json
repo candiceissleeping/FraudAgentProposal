@@ -1,0 +1,10 @@
+{"case": "f09", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.35,
+ "claims": [
+  {"text": "The MD&A model score is 0.0033, about half the 0.7% base rate, so the narrative shows no elevated signal.", "evidence_ids": ["N1", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Management reports a net decline in total revenues, driven by lower operating lease revenue and lower gains on asset sales and only partly offset by other lines. Openly disclosing the decline does not suggest inflated revenue.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Growth in direct financing lease revenue is given a concrete, checkable cause: new leases that commenced in the latter half of 2009.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Cost amortization follows contract terms using straight-line and effective interest methods, a conventional description that does not point to aggressive deferral.", "evidence_ids": ["N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "Lease accounting across operating leases, direct financing leases and notes involves classification and carrying-value judgments on leased assets acquired over about a decade. This is some inherent exposure, but the sentences show no specific problem.", "evidence_ids": ["N2", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The business depends on lease financing and is sensitive to interest rates. The sentence is routine risk discussion and indicates only mild financing exposure.", "evidence_ids": ["N5"], "construct": "financing_need", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,9 @@
+{"case": "s17", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score (about 0.003) is well below the 0.7% base rate, which lowers the estimated fraud risk. The packet has no quantitative part to corroborate or contradict it.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The most-attributed sentences on interest rate risk and inflation read as routine, standard disclosure with no promotional or evasive language.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Other-than-temporary impairment of investment securities requires judgment, so delayed or understated credit-loss recognition is a possible misstatement channel. The sentences describe the policy and give no sign that it was misapplied.", "evidence_ids": ["N3", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The reference to future taxable income, budget assumptions and tax planning strategies suggests a judgmental estimate, apparently for deferred tax asset realizability. This is a mild estimation risk, and the wording is generic.", "evidence_ids": ["N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "Quarterly impairment evaluation, with the credit-loss portion recognized in earnings, is described as a regular process, which slightly offsets the valuation-judgment concern.", "evidence_ids": ["N3", "N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

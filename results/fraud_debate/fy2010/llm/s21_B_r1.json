@@ -1,0 +1,9 @@
+{"case": "s21", "executor": "B", "round": 1, "p_fraud": 0.007, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score (about 0.0058) is slightly below the roughly 0.7% base rate, so the MD&A text gives no elevated fraud signal. No quantitative data is in the packet to add to or offset this.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The most-attributed tax sentences are factual and specific, giving provision or benefit amounts, pre-tax results and effective rates for fiscal 2010 and 2009, with no evasive or promotional language.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Investments in public and private companies, mainly through joint ventures and consortiums and including equity method holdings, carry valuation judgement, and their taxes sit inside carrying value rather than the consolidated provision. This adds some complexity but shows no sign of misstatement.", "evidence_ids": ["N1", "N2", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "A swing from a $2.0 billion pre-tax loss in fiscal 2009 to $742 million pre-tax income in fiscal 2010 (both before equity affiliates) suggests recent earnings stress that could create some pressure to show recovery. The text does not indicate that any manipulation occurred.", "evidence_ids": ["N3", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "The 12% effective rate on the fiscal 2009 loss against 35% in fiscal 2010 points to judgemental tax items in the loss year, but the sentences give no cause, so this is weak evidence about estimates.", "evidence_ids": ["N3", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

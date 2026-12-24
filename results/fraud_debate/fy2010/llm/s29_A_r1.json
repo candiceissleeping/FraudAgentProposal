@@ -1,0 +1,10 @@
+{"case": "s29", "executor": "A", "round": 1, "p_fraud": 0.013, "confidence": 0.5,
+ "claims": [
+  {"text": "Cash sales changed by about +31%. The model reads this as raising risk, and rapid growth can create pressure to sustain it. The packet does not show that the growth is improper, and growth in cash-based sales is weaker evidence of fictitious revenue than accrual-driven growth would be.", "evidence_ids": ["Q2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.25},
+  {"text": "The accumulated deficit (retained earnings/assets about -0.30) points to a history of losses, which may add pressure to show improved performance.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "The size of common equity and current assets adds modestly to the model score. These are scale features and are not by themselves signs of misstatement.", "evidence_ids": ["Q4", "Q5"], "construct": "asset_valuation", "direction": 1, "strength": 0.1},
+  {"text": "Soft assets are a low share of total assets (about 0.36), leaving less room for discretionary accrual and valuation manipulation. This is the largest SHAP contribution in the packet.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "ROA improved by about 0.12, which the model treats as lowering risk. The signal is ambiguous alongside the sales change, so it gets limited weight.", "evidence_ids": ["Q3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.15},
+  {"text": "The narrative excerpts on inventory reserves, goodwill impairment testing and currency effects read as standard disclosure, and the narrative score (about 0.004) is below the base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,10 @@
+{"case": "f05", "executor": "B", "round": 1, "p_fraud": 0.007, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score (about 0.0048) is below the roughly 0.7% base rate, so the MD&A text does not by itself flag elevated risk. The packet has no quantitative evidence to confirm or offset this.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "The most-attributed sentences are plain and mostly factual or boilerplate, including a routine income tax provision statement and a concrete explanation of a cost reduction. They show no evident obfuscation or aggressive promotional tone.", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Goodwill from acquired subsidiaries is justified only by their years of historical operations. This is a thin basis that could point to weak support for the carrying value or for impairment assessment.", "evidence_ids": ["N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "Management stresses raising the bottom line, targeting a third acquisition and further cutting debt. These goals can create some pressure to present stronger earnings.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Plans for another acquisition alongside further significant debt reduction imply a continuing need for capital or lender support, though no financing distress is stated.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.1},
+  {"text": "Expected sales growth is tied to identifiable operating drivers (a second retail store and propane demand from local economic activity) and is not an unexplained claim about reported revenue.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

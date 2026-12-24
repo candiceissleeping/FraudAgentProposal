@@ -1,0 +1,80 @@
+{
+ "case": "s14",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.008220476275664685,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.289,
+    "shap_contribution_logodds": -0.359
+   },
+   {
+    "id": "Q2",
+    "feature": "ivst",
+    "meaning": "short-term investments",
+    "value": 0.629,
+    "shap_contribution_logodds": -0.345
+   },
+   {
+    "id": "Q3",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": 1.6124,
+    "shap_contribution_logodds": 0.3
+   },
+   {
+    "id": "Q4",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 185.034,
+    "shap_contribution_logodds": -0.232
+   },
+   {
+    "id": "Q5",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.7156,
+    "shap_contribution_logodds": -0.226
+   },
+   {
+    "id": "Q6",
+    "feature": "at",
+    "meaning": "total assets",
+    "value": 219.053,
+    "shap_contribution_logodds": -0.222
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.009978993789204388,
+  "lm_negative": 0.0148,
+  "lm_uncertainty": 0.0144,
+  "lm_positive": 0.0063,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increase in gross profit as a percentage of revenue from 2008 to 2009 is primarily due to an inventory write down of $4.8 million in 2009 which had less of an impact on gross profit than the inventory write down of $14.1 million in 2008."
+   },
+   {
+    "id": "N2",
+    "sentence": "The income tax benefit differs from the amount that would result from applying the federal statutory income tax rate of 35% to our loss before benefit for income taxes, primarily due to valuation allowances in taxable jurisdictions."
+   },
+   {
+    "id": "N3",
+    "sentence": "The first step consists of estimating the fair value of our aggregated reporting unit using the market value of our common stock at October 31st, multiplied by the number of outstanding common shares (market capitalization) and an implied control premium as if it were to be acquired by a single stockholder."
+   },
+   {
+    "id": "N4",
+    "sentence": "The increase in gross profit as a percentage of revenue from 2009 to 2010 is primarily due to higher revenues, including an increase in software sales, higher average selling prices and lower reserves due to better inventory utilization."
+   },
+   {
+    "id": "N5",
+    "sentence": "The income tax benefit differs from the amount that would result from applying the federal statutory income tax rate of 35% to our loss before benefit for income taxes, primarily due to our inability to record a full income tax benefit for the impairments of the goodwill and long-lived assets and valuation allowances in taxable jurisdictions."
+   }
+  ]
+ }
+}

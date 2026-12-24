@@ -1,0 +1,80 @@
+{
+ "case": "f18",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.0034081284497605494,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "ch_roa",
+    "meaning": "change in ROA",
+    "value": null,
+    "shap_contribution_logodds": -0.804
+   },
+   {
+    "id": "Q2",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.5164,
+    "shap_contribution_logodds": -0.802
+   },
+   {
+    "id": "Q3",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": null,
+    "shap_contribution_logodds": -0.491
+   },
+   {
+    "id": "Q4",
+    "feature": "EBIT",
+    "meaning": "EBIT / assets",
+    "value": 0.2738,
+    "shap_contribution_logodds": -0.387
+   },
+   {
+    "id": "Q5",
+    "feature": "dp",
+    "meaning": "depreciation and amortization",
+    "value": 0.663,
+    "shap_contribution_logodds": 0.372
+   },
+   {
+    "id": "Q6",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 51.317,
+    "shap_contribution_logodds": -0.333
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.004806159358176797,
+  "lm_negative": 0.0099,
+  "lm_uncertainty": 0.0226,
+  "lm_positive": 0.0062,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "As a result, our fourth and first quarter revenues tend to be significantly higher than our second and third quarter revenues."
+   },
+   {
+    "id": "N2",
+    "sentence": "This was primarily attributable to an increase in our tax loss, which was due primarily to our tax exemption on profits from fresh produce."
+   },
+   {
+    "id": "N3",
+    "sentence": "Gross margin also improved to a lesser extent as a result of the increase in average sales prices in [NAME] domestic market."
+   },
+   {
+    "id": "N4",
+    "sentence": "Any translation adjustments resulting are not included in determining net income but are included in foreign exchange adjustment to other comprehensive income, a component of stockholders' equity."
+   },
+   {
+    "id": "N5",
+    "sentence": "Gross margins for 2010 increased to 36% as a result of product mix, including sales of our new high-[NAME] bamboo shoots and increased sales of bamboo wood."
+   }
+  ]
+ }
+}

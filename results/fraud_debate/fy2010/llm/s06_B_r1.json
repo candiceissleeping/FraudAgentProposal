@@ -1,0 +1,11 @@
+{"case": "s06", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no narrative part (no MD&A score, tone shares or attributed sentences), so there is no textual sign either way and the judgment rests on quantitative evidence only.", "evidence_ids": ["Q1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.05},
+  {"text": "Soft assets are about 86% of the asset base, which leaves wide room for judgment in carrying values and accrual-based estimates.", "evidence_ids": ["Q3"], "construct": "asset_valuation", "direction": 1, "strength": 0.4},
+  {"text": "Receivables (3844.1) make up most of current assets (4874.0), a concentration in an account exposed to revenue recognition; a level alone, with no growth or sales data, is weak evidence.", "evidence_ids": ["Q1", "Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "The model treats the receivables level as lowering risk, offsetting part of the upward contribution from current assets.", "evidence_ids": ["Q6", "Q1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "A share price of 62.76 and book-to-market of 0.47 imply market value above book, which can bring some pressure to sustain expectations.", "evidence_ids": ["Q4", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Book-to-market of 0.47 is not an extreme growth valuation, and the model counts it as lowering risk.", "evidence_ids": ["Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Sizeable current assets and common equity raise the model score, but these are mostly scale measures and not direct signs of misstatement.", "evidence_ids": ["Q1", "Q2"], "construct": "opportunity_governance", "direction": 1, "strength": 0.15}
+ ],
+ "recognized_company": false}

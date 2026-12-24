@@ -1,0 +1,12 @@
+{"case": "f16", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.5,
+ "claims": [
+  {"text": "The MD&A reports a return to profitability in 2010 with a small net income of $1.0 million despite an 8% revenue decline. A thin profit after a turnaround can give an incentive to manage results past breakeven.", "evidence_ids": ["N3", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "The profit improvement is explained by concrete operating drivers (higher gross margin, better traffic quality, cost reductions, operating expenses down 27% excluding impairment and restructuring), alongside an openly reported revenue decline. This is a coherent account, not an unexplained improvement.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Revenue fell 8% in the year, so the narrative shows no sign of revenue being inflated to present growth.", "evidence_ids": ["N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "The soft asset share is low (about 0.20), which leaves relatively little balance-sheet room for judgment-based overstatement.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "Investment value declines are described as rate-driven and temporary, with unrealized losses held in other comprehensive income. This involves an impairment judgment, but the wording reads as standard policy language.", "evidence_ids": ["N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.1},
+  {"text": "A large accumulated deficit and a low share price point to a history of losses and possible pressure to show recovery, although the quantitative model weighs both as lowering risk.", "evidence_ids": ["Q1", "Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Stock sales are very small, which suggests little reliance on new equity that would motivate misstatement.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Both the quantitative score (about 0.001) and the narrative score (about 0.002) are well below the base rate, and the tone shares show no notable positive or evasive slant.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.5}
+ ],
+ "recognized_company": false}

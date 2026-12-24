@@ -1,0 +1,10 @@
+{"case": "s04", "executor": "A", "round": 1, "p_fraud": 0.01, "confidence": 0.6,
+ "claims": [
+  {"text": "Common equity level and fiscal year-end share price are the only positive contributors shown, a mild scale and market-valuation signal that could reflect pressure to sustain the price.", "evidence_ids": ["Q1", "Q2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Positive retained earnings and a moderate book-to-market ratio lower the model's risk estimate, suggesting an accumulated profit history and no evident distress-driven pressure.", "evidence_ids": ["Q4", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "A moderate soft-assets share lowers risk, leaving less room for discretionary asset valuation.", "evidence_ids": ["Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "The accounts payable level contributes negatively in the model, giving no quantitative indication of liability understatement.", "evidence_ids": ["Q3"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.2},
+  {"text": "Goodwill is tested for impairment as a single segment against market capitalization, a coarse test that could mask impairment in an acquired line, though the excerpt shows no sign of a problem.", "evidence_ids": ["N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Growth is explained by concrete operating drivers such as traffic, client count and supply, in plain non-evasive language.", "evidence_ids": ["N1", "N2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

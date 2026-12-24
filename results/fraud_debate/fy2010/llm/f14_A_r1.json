@@ -1,0 +1,12 @@
+{"case": "f14", "executor": "A", "round": 1, "p_fraud": 0.008, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score (about 0.011) is only modestly above the stated 0.5-0.7% base rate, giving no strong signal of misstatement.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "reserves_estimates", "direction": -1, "strength": 0.5},
+  {"text": "Sale of stock is very small relative to the other balances shown and is the largest negative SHAP contributor, suggesting little equity-market financing motive to inflate results.", "evidence_ids": ["Q1"], "construct": "financing_need", "direction": -1, "strength": 0.45},
+  {"text": "Accounts payable and retained earnings levels both lower the model's estimate.", "evidence_ids": ["Q3", "Q4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.25},
+  {"text": "Common equity and current asset levels push the model score up, though these are scale measures and weak evidence of overstated assets.", "evidence_ids": ["Q2", "Q5"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Market value was below book equity (book-to-market 1.42), which creates some risk that asset carrying values such as acquired assets are overstated and not yet impaired.", "evidence_ids": ["Q6", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Income from continuing operations fell 10% while revenue rose 2%, a mild performance pressure; reporting the decline openly is not consistent with aggressive earnings inflation.", "evidence_ids": ["N3"], "construct": "pressure_incentive", "direction": -1, "strength": 0.15},
+  {"text": "Acquisition activity adds judgment in purchase accounting and consolidation of acquired results, a slight risk factor with no specific irregularity shown.", "evidence_ids": ["N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "VIE lease involvement is described as not significant, giving little indication of off-balance-sheet structuring.", "evidence_ids": ["N5"], "construct": "opportunity_governance", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": true}

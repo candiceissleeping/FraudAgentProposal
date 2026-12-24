@@ -1,0 +1,80 @@
+{
+ "case": "s18",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.005632088658466489,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 31.577,
+    "shap_contribution_logodds": -0.657
+   },
+   {
+    "id": "Q2",
+    "feature": "ppegt",
+    "meaning": "gross PP&E",
+    "value": 353.555,
+    "shap_contribution_logodds": -0.315
+   },
+   {
+    "id": "Q3",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 108.051,
+    "shap_contribution_logodds": -0.302
+   },
+   {
+    "id": "Q4",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.5153,
+    "shap_contribution_logodds": -0.295
+   },
+   {
+    "id": "Q5",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.443,
+    "shap_contribution_logodds": -0.206
+   },
+   {
+    "id": "Q6",
+    "feature": "dltt",
+    "meaning": "long-term debt",
+    "value": 221.425,
+    "shap_contribution_logodds": -0.157
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0035998333433913685,
+  "lm_negative": 0.012,
+  "lm_uncertainty": 0.0098,
+  "lm_positive": 0.0081,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increase is primarily the result of increased income before the provision for income taxes in 2010 compared to the income before provision for income taxes in 2009."
+   },
+   {
+    "id": "N2",
+    "sentence": "The increase is primarily the result of positive income before the provision for income taxes in 2009 compared to a loss before the provision for income taxes in 2008."
+   },
+   {
+    "id": "N3",
+    "sentence": "Included in the year ended December 31, 2009 is twelve months interest on our debt resulting from the [NAME] acquisition."
+   },
+   {
+    "id": "N4",
+    "sentence": "The increase is due primarily to the $803 increased rent associated with the increase in laundry facility management revenue resulting from the facilities management business we acquired from Automatic Laundry Company, [NAME]."
+   },
+   {
+    "id": "N5",
+    "sentence": "The increase in revenue is the net of an increase of $10,682 attributable to the laundry facilities management businesses acquired in 2008, offset by a decline of $7,743 resulting from reduced usage of the Company's equipment in apartment building laundry rooms as a result of increased apartment vacancy rates in some markets."
+   }
+  ]
+ }
+}

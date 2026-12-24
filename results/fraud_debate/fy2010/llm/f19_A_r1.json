@@ -1,0 +1,10 @@
+{"case": "f19", "executor": "A", "round": 1, "p_fraud": 0.012, "confidence": 0.4,
+ "claims": [
+  {"text": "The calibrated quant score of 0.006 sits at about the base rate, so the financial ratios give no material elevation of fraud risk.", "evidence_ids": ["Q1", "Q2", "Q4", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "Retained earnings are a large share of assets, which points to accumulated profitability and less pressure to manufacture results.", "evidence_ids": ["Q2"], "construct": "pressure_incentive", "direction": -1, "strength": 0.35},
+  {"text": "A low soft-asset share leaves less balance-sheet room for discretionary accrual manipulation.", "evidence_ids": ["Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "The model reads the depreciation level and the low accounts payable as mildly risk-raising. Small payables could reflect understated liabilities, but the packet gives no direct support for that.", "evidence_ids": ["Q3", "Q6"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.2},
+  {"text": "Gross margin rose from 38% to 43% and net income rose 80%. The filing attributes this to volume, mix and price, but a jump of this size in a small firm warrants scrutiny of reported sales and margins.", "evidence_ids": ["N1", "N2", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "The narrative gives specific operating drivers for the margin change and acknowledges demand-driven revenue volatility, which is ordinary disclosure.", "evidence_ids": ["N1", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

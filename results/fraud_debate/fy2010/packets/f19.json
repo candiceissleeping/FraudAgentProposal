@@ -1,0 +1,80 @@
+{
+ "case": "f19",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.006010977511045355,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 14.785,
+    "shap_contribution_logodds": -0.622
+   },
+   {
+    "id": "Q2",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": 0.5324,
+    "shap_contribution_logodds": -0.583
+   },
+   {
+    "id": "Q3",
+    "feature": "dp",
+    "meaning": "depreciation and amortization",
+    "value": 0.73,
+    "shap_contribution_logodds": 0.391
+   },
+   {
+    "id": "Q4",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.3371,
+    "shap_contribution_logodds": -0.36
+   },
+   {
+    "id": "Q5",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 30.81,
+    "shap_contribution_logodds": -0.337
+   },
+   {
+    "id": "Q6",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 0.137,
+    "shap_contribution_logodds": 0.321
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.0035310249226759784,
+  "lm_negative": 0.0059,
+  "lm_uncertainty": 0.0166,
+  "lm_positive": 0.0085,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Our gross profit margin increased to 43% in the year of 2010 from 38% in the year of 2009 primarily as a result of the increased percentage of sales of breeder hogs (which have a higher profit margin than market hogs), and the benefit of higher sales prices for market hogs."
+   },
+   {
+    "id": "N2",
+    "sentence": "This 80% increase in net income is primarily the result of the increased level of hogs sold, with a higher proportion of those sales coming from breeder hogs which favorably impacted the Company\u2019s gross margin, and favorable pricing for market hogs."
+   },
+   {
+    "id": "N3",
+    "sentence": "As a result, changes in consumer demand and general business cycles can subject our revenues to volatility."
+   },
+   {
+    "id": "N4",
+    "sentence": "Thus the gross margin for breeder hogs is substantially higher than that of a market hog."
+   },
+   {
+    "id": "N5",
+    "sentence": "For other factors affecting our revenues, see \u201cRisk Factors-Risks Related to Our Business,\u201d as included elsewhere in this Form 10-[NAME]\nConsumer demand for pork products."
+   }
+  ]
+ }
+}

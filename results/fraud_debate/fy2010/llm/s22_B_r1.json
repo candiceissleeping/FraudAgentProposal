@@ -1,0 +1,9 @@
+{"case": "s22", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score (about 0.0066) is at or slightly below the 0.7% base rate, so the MD&A language gives no elevated fraud signal. No quantitative evidence is in the packet, so the citation is the closest narrative item.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Reporting-unit fair values rest on many management assumptions (growth, margins, discount rate, market multiples), which leaves room for judgment in goodwill impairment testing. This is standard critical-accounting-estimate language and not evidence of misstatement.", "evidence_ids": ["N2", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "The filing openly discloses that reporting-unit fair values are sensitive to changes in business plans, economic conditions and competition. This is candid risk disclosure.", "evidence_ids": ["N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15},
+  {"text": "The company is included in another entity's consolidated federal and certain state tax returns, which suggests it belongs to a larger group with some parent-level oversight. This is an inference from a redacted sentence.", "evidence_ids": ["N1"], "construct": "opportunity_governance", "direction": -1, "strength": 0.1},
+  {"text": "A restaurant margin footnote shows that one operation is included for only the 2008 fourth quarter, which points to a recent acquisition. Acquisition goodwill can carry valuation judgment, but nothing shows an actual problem.", "evidence_ids": ["N4", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

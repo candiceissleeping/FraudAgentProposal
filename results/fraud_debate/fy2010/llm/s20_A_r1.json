@@ -1,0 +1,8 @@
+{"case": "s20", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no quantitative part, so this judgment rests on the narrative evidence only. The narrative score of 0.0027 is below the roughly 0.7% base rate, which mildly lowers risk.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Revenue appears to be very small and new: gross margin of $18,750 is 93.75% of total revenue, with $0 in 2009. A first-time, high-margin revenue stream in an early-stage firm is a weak revenue-recognition flag, but the amounts are tiny.", "evidence_ids": ["N1", "N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "A loan convertible at a 15% discount to the recent share price, together with a net loss per share, points to reliance on outside financing and some incentive to present progress to investors.", "evidence_ids": ["N3", "N5"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "The earnings-per-share and dilution passages are standard policy wording that reports a net loss and shows no sign of earnings being inflated to reach a profit.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

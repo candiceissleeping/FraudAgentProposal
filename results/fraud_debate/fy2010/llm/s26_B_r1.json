@@ -1,0 +1,10 @@
+{"case": "s26", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score (0.0033) is about half the 0.7% base rate. The packet has no quantitative part, so nothing numeric corroborates a misstatement; the score is cited here alongside the MD&A sentences it covers.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The attributed sentences give plain, concrete drivers for net interest income and securities growth (loan volume, a 7 basis point margin increase, deposit funding), with no evasive or promotional framing.", "evidence_ids": ["N1", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The provision rose and management openly ties it to higher net charge-offs and loan growth. This is consistent with losses being recognized, though the packet gives no allowance data to test whether the reserve is adequate.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": -1, "strength": 0.25},
+  {"text": "Higher net charge-offs in a growing loan book point to some credit deterioration, where allowance and loan valuation judgments leave room for understatement.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "About two-thirds of 2010 loan growth came in the second half, so much of the new book is unseasoned and its credit quality is harder to assess at year-end.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Growth was funded mainly by money market and time deposits, and the sentences show no reliance on new external capital or any stated financing strain.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

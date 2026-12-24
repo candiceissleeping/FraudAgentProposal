@@ -1,0 +1,9 @@
+{"case": "f05", "executor": "A", "round": 1, "p_fraud": 0.008, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated Quant score or SHAP features), so this judgment rests only on the narrative score and excerpts. The low narrative score of about 0.0048 is below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Management states an aim to increase the bottom line, make a third acquisition and further reduce debt, which suggests some earnings and financing pressure.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Goodwill from acquired subsidiaries is justified only by their years of historical operations, a thin valuation rationale that could mask overstated goodwill.", "evidence_ids": ["N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "An improvement is attributed to a concrete cost reduction (less use of consultants and lower acquisition prospecting costs), a plain and specific explanation.", "evidence_ids": ["N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15},
+  {"text": "Expected sales growth is tied to identifiable operating drivers (a second retail store and local economic activity in propane) and shows no aggressive revenue language.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

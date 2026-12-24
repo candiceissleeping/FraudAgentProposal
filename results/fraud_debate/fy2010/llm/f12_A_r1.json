@@ -1,0 +1,10 @@
+{"case": "f12", "executor": "A", "round": 1, "p_fraud": 0.009, "confidence": 0.45,
+ "claims": [
+  {"text": "The calibrated quant score (about 0.006) is at the base rate; the low share price, equity level and firm size are the model's largest or notable downward contributors.", "evidence_ids": ["Q1", "Q3", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "RSST accruals are near zero, giving no sign of broad accrual-driven earnings inflation.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "Inventory rose by about 27% of assets. The model treats this as lowering risk, but a build of this size warrants some caution on inventory existence and valuation; acquisitions may explain part of it.", "evidence_ids": ["Q2", "N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Cash sales grew strongly, which the model reads as raising risk; management attributes revenue growth of 40.6% to product mix, market share and an acquisition, a plausible non-fraud explanation.", "evidence_ids": ["Q4", "N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.25},
+  {"text": "Management openly reports reporting units with gross-profit losses and describes volatile market prices, which is candid disclosure.", "evidence_ids": ["N5", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Loss-making reporting units, following acquisitions, create some exposure to delayed impairment or inventory write-downs.", "evidence_ids": ["N5", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.25}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,7 @@
+{"case": "s08", "executor": "A", "round": 1, "p_fraud": 0.005, "confidence": 0.3,
+ "claims": [
+  {"text": "No quantitative part is available, so this judgment rests on the narrative evidence only. The excerpts are routine accounting-policy boilerplate on EPS and goodwill definitions and show no aggressive or unusual disclosure.", "evidence_ids": ["N1", "N2", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The company collects oil and gas revenue on behalf of joint interest owners and records it as payable. This is ordinary operator accounting and gives no specific sign of revenue manipulation.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "Goodwill from acquisitions is on the books and depends on valuation judgment, but the excerpt is only a definition and shows no impairment or valuation problem.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

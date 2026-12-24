@@ -1,0 +1,8 @@
+{"case": "f15", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.35,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so this judgment rests only on narrative evidence, whose model score (0.0025) is below the 0.7% base rate.", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Operating lease revenue is recognized straight-line over the lease term, a routine policy that leaves limited room for aggressive revenue timing.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Acquisition costs are capitalized and amortized over the actual lease or note term by standard straight-line or effective interest methods; this is conventional, though capitalization involves some discretion.", "evidence_ids": ["N1", "N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "Recession-related pressure on re-leasing, disposition and returns, with equipment to be re-leased or sold at lease expiry, creates some exposure to overstated equipment or residual values; this is disclosed as a risk and is not evidence of misstatement.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

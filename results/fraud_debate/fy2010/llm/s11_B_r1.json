@@ -1,0 +1,9 @@
+{"case": "s11", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.4,
+ "claims": [
+  {"text": "Revenue growth is attributed to concrete operational drivers (productivity, truck counts, load volume, load growth, rates and pricing) across segments, which gives a plausible and checkable explanation for the increase.", "evidence_ids": ["N1", "N3", "N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.35},
+  {"text": "Higher operating income is explained by higher revenue and operating leverage, consistent with the stated volume and pricing drivers, with no unusual cost or estimate effect mentioned in the excerpts.", "evidence_ids": ["N4", "N3"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.2},
+  {"text": "Debt-to-equity rose because of a current-year debt issuance and share repurchases, which may add some covenant or capital-market pressure.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.15},
+  {"text": "The leverage increase comes partly from share repurchases, which suggests capital being returned rather than an acute need for outside funds.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "The attributed sentences are factual and specific, without evasive or promotional language; the narrative model score (0.0029) is below the base rate and tone shares show no evident red flag.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

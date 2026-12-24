@@ -1,0 +1,10 @@
+{"case": "f02", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.5,
+ "claims": [
+  {"text": "The narrative attributes improvement to 25% revenue growth, 80% gross margin and strong cash collections. The cash collections remark, a company assertion, is modest evidence against fictitious revenue.", "evidence_ids": ["N3", "N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "Rapid revenue growth at high margin, alongside a large accumulated deficit and a low share price, may create some pressure to sustain the turnaround. This is weak and generic.", "evidence_ids": ["N3", "N5", "Q2", "Q5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Net income (41.2) far exceeds the stated operating income ($5.1 million) and coincides with income tax expense of -35.5. This suggests earnings are dominated by a large tax benefit, possibly a deferred tax valuation allowance release (an inference), which rests on management judgment.", "evidence_ids": ["Q6", "Q4", "N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.3},
+  {"text": "Goodwill is carried without amortization and tested for impairment annually, so its value depends on judgment. The sentence is standard boilerplate.", "evidence_ids": ["N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.05},
+  {"text": "Tone is balanced (positive equals negative, modest uncertainty) and the attributed sentences are factual or boilerplate, with no evident promotional or evasive language.", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The quantitative model score is about 0.002, well below base rate, with current assets, accumulated deficit, ROA change and tax expense all lowering the score. The narrative score of about 0.005 is at or slightly below base rate.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.4}
+ ],
+ "recognized_company": false}

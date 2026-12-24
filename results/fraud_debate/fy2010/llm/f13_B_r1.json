@@ -1,0 +1,9 @@
+{"case": "f13", "executor": "B", "round": 1, "p_fraud": 0.005, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score is about 0.0052, below the roughly 0.7% base rate, so the MD&A language as a whole does not flag elevated misstatement risk. The packet has no quantitative evidence to test this.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "Changes in reporting basis are explained plainly: a former joint venture is now consolidated with an effective date, and an acquisition is accounted for as a business combination from its acquisition date. This reads as routine, transparent disclosure.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Finance lease accounting depends on an estimated unguaranteed residual value recorded at lease inception. That is a judgmental estimate that could overstate lease assets and unearned income. The sentence states a standard policy and shows no sign of manipulation.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "An acquisition made to protect an interest in a direct finance lease suggests the lessee or underlying asset may have been in difficulty, which raises some risk around recoverability and acquisition-date valuation. The packet does not show any impairment or misvaluation.", "evidence_ids": ["N5", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The amortization methods described (straight-line for operating leases, effective interest for finance leases and notes receivable) are conventional and give no indication of aggressive income or cost timing.", "evidence_ids": ["N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

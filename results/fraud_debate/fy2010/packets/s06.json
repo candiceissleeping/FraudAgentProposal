@@ -1,0 +1,53 @@
+{
+ "case": "s06",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.014762581059852588,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 4874.0,
+    "shap_contribution_logodds": 0.527
+   },
+   {
+    "id": "Q2",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 2397.2,
+    "shap_contribution_logodds": 0.475
+   },
+   {
+    "id": "Q3",
+    "feature": "soft_assets",
+    "meaning": "soft assets share",
+    "value": 0.8599,
+    "shap_contribution_logodds": 0.388
+   },
+   {
+    "id": "Q4",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 62.76,
+    "shap_contribution_logodds": 0.369
+   },
+   {
+    "id": "Q5",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 0.4672,
+    "shap_contribution_logodds": -0.284
+   },
+   {
+    "id": "Q6",
+    "feature": "rect",
+    "meaning": "receivables",
+    "value": 3844.1,
+    "shap_contribution_logodds": -0.216
+   }
+  ]
+ },
+ "narrative": null
+}

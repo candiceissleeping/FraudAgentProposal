@@ -1,0 +1,8 @@
+{"case": "s05", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.2,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so this judgment rests on the narrative only. The narrative model score is very low (about 0.0005), well below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The excerpts are routine boilerplate and factual statements: a cross-reference to the audited statements, a regulatory definition update and a report of a successful exploratory well. None shows promotional or evasive language.", "evidence_ids": ["N1", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "All direct and certain indirect acquisition, exploration and development costs, including unsuccessful activity, are capitalized. This policy leaves room for judgment in asset carrying values and cost capitalization, though the sentence is a standard policy description and shows no misstatement.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Site restoration and abandonment obligations are measured as the present value of expected future cash expenditures. This is an estimate-dependent liability, but the disclosure is standard.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "f03", "executor": "B", "round": 1, "p_fraud": 0.005, "confidence": 0.4,
+ "claims": [
+  {"text": "Management says a significantly higher share price would help fund acquisitions with stock, which gives some incentive to present strong results.", "evidence_ids": ["N4", "Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Management says it will use stock for acquisitions only if the market price reflects the company's actual value. This is conditional, restrained language and weakens the reading of an aggressive push to inflate the price.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15},
+  {"text": "Cash and short-term investments are very low relative to current assets, which suggests tight liquidity and possible reliance on outside financing.", "evidence_ids": ["Q2", "Q3"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "A recapitalization that restructured all existing debt and equity was completed in fiscal 2009, and no stock was sold in the current year. Both point to limited immediate pressure to raise capital.", "evidence_ids": ["N2", "Q6"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Convertible preferred stock with a $1.80 conversion price, above the $1.22 year-end share price, may give holders and management an interest in the share price. This is a weak signal on its own.", "evidence_ids": ["N5", "Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.1},
+  {"text": "The improved quarter is attributed to a rebound in demand from existing customers, a plausible operating explanation with no sign of unusual revenue practices in the excerpts.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "The quantitative model (0.0027) and the narrative model (0.0058) are both at or below the base rate, with a low share price, small equity and no stock sales all contributing downward in the quantitative score.", "evidence_ids": ["Q1", "Q4", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.4}
+ ],
+ "recognized_company": false}

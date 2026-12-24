@@ -1,0 +1,12 @@
+{"case": "f10", "executor": "A", "round": 1, "p_fraud": 0.0028, "confidence": 0.6,
+ "claims": [
+  {"text": "Soft assets are a very small share of the balance sheet (about 0.06), leaving little room for judgment-based asset misvaluation. This is the largest downward SHAP driver.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Low current assets pull the model score down, suggesting limited working-capital balances through which revenue could be inflated.", "evidence_ids": ["Q2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Very little stock was sold and the share count is small, both lowering the model score. This points to limited equity-market financing incentive to inflate results.", "evidence_ids": ["Q3", "Q4"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Gross PP&E and book-to-market both contribute modestly downward in the model. The valuation does not indicate growth expectations that management would be under strong pressure to sustain.", "evidence_ids": ["Q5", "Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Goodwill impairment was openly recorded and attributed to the fall in market capitalization, including a $16.3 million charge in Q1 2009. This suggests losses in asset value were recognized rather than deferred.", "evidence_ids": ["N1", "N3"], "construct": "asset_valuation", "direction": -1, "strength": 0.25},
+  {"text": "Other-than-temporary impairment on investment securities was recognized in Q2 2010. It is a judgmental estimate, but booking it is a mildly reassuring sign.", "evidence_ids": ["N5"], "construct": "reserves_estimates", "direction": -1, "strength": 0.1},
+  {"text": "Market-value decline, capital-market constraints and goodwill write-downs indicate financial stress, which is a weak incentive to manage reported results.", "evidence_ids": ["N1", "N3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "The historical statements' basis of presentation was affected by acquisitions and other significant events since 2008, adding some complexity to purchase accounting and comparability.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

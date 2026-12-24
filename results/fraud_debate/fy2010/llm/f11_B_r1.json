@@ -1,0 +1,9 @@
+{"case": "f11", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score (about 0.0017) is well below the roughly 0.007 base rate, which points to lower than average fraud risk.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.45},
+  {"text": "Income tax expense for 2010 and 2009 is stated plainly, with amounts and a clear basis in state-level taxes, showing no evasive or promotional wording.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "A same-store change is openly attributed to a one-time 2009 debt extinguishment gain, which separates a non-recurring item from ongoing performance.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "A joint venture managed by another party adds some structural complexity, but the excerpt gives no sign of irregular accounting for it and it appears small.", "evidence_ids": ["N3"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "The income tax provision depends on management estimates of taxable income, which is standard boilerplate and only a minor source of judgment.", "evidence_ids": ["N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.05}
+ ],
+ "recognized_company": false}

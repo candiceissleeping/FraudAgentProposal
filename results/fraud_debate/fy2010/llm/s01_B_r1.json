@@ -1,0 +1,7 @@
+{"case": "s01", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score (0.0036) is about half the 0.7% base rate, so the MD&A language gives no elevated misstatement signal.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The most-attributed sentences read as routine accounting-standard and policy descriptions (EPS attribution to parent, equity-method guidance, fair value option), with no aggressive or evasive framing of results.", "evidence_ids": ["N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The mention of further equity or debt issuance and a possible joint venture that would assign away part of an interest points to possible reliance on external funding, a mild incentive factor, though the wording is standard risk language.", "evidence_ids": ["N3", "N1"], "construct": "financing_need", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

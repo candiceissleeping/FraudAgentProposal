@@ -1,0 +1,10 @@
+{"case": "s09", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.55,
+ "claims": [
+  {"text": "Total assets of 284.808 lower the model's log-odds (SHAP -0.266); this is a modest size effect in the score.", "evidence_ids": ["Q6"], "construct": "opportunity_governance", "direction": -1, "strength": 0.15},
+  {"text": "Stock sales of 0.115 contribute -0.607 log-odds, so the model reads this level of equity financing as lowering risk rather than as a financing-pressure signal.", "evidence_ids": ["Q2"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "The change in receivables over assets contributes -0.364 log-odds, giving no model support for receivable-based revenue inflation; the raw value is null, so the effect is weakly interpretable.", "evidence_ids": ["Q4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Changes in ROA, cash sales and free cash flow all lower log-odds (-0.626, -0.446, -0.294), but their values are null, so these reflect how the model treats missing data more than observed performance.", "evidence_ids": ["Q1", "Q3", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "Gross margin rose sharply in fiscal 2009, driven by Construction Services going from 7.3% to 12.9%. Construction margins can depend on management estimates, so this is a mild flag, though it concerns the year before the one judged and is openly disclosed.", "evidence_ids": ["N1", "N3", "N4"], "construct": "reserves_estimates", "direction": 1, "strength": 0.25},
+  {"text": "The goodwill and other-income sentences are routine accounting-policy and minor-item disclosure (other income of $0.3 million, mainly foreign currency gains) with no evident anomaly.", "evidence_ids": ["N2", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

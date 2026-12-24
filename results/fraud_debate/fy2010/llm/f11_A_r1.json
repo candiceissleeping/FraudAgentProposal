@@ -1,0 +1,9 @@
+{"case": "f11", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no quantitative part; the narrative model score of about 0.0017 is well below the 0.7% base rate. Lexicon rates for negative and uncertainty words are cited only as context, since no comparison benchmark is given.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Income tax expense is small, falls from $0.8 million in 2009 to $0.3 million in 2010, and is explained plainly as certain state taxes on gross margins or taxable income. The disclosure shows no apparent sign of obfuscation.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "A $5.2 million debt extinguishment gain in 2009 is openly identified as the main driver of a same-store comparison, which is transparent about a non-recurring item.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "A joint venture managed by another party adds some reliance on outside reporting, but it is described as only 51 beds in two locations and nothing indicates an accounting problem.", "evidence_ids": ["N3"], "construct": "opportunity_governance", "direction": 1, "strength": 0.1},
+  {"text": "The income tax provision rests on an estimate of taxable income; this reads as standard boilerplate and carries very little fraud signal.", "evidence_ids": ["N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.05}
+ ],
+ "recognized_company": false}

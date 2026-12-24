@@ -1,0 +1,11 @@
+{"case": "s02", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.7,
+ "claims": [
+  {"text": "Calibrated quant score of about 0.0042 is below the roughly 0.5-0.7% base rate, with the listed size and balance-sheet features mostly pushing risk down.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Very low cash and short-term investments is the largest downward SHAP contributor in the model.", "evidence_ids": ["Q1"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Soft assets are a high share of total assets (about 87%), which leaves more room for judgment in asset values and raises risk modestly.", "evidence_ids": ["Q5"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Book-to-market of about 0.38 slightly lowers model risk.", "evidence_ids": ["Q6"], "construct": "pressure_incentive", "direction": -1, "strength": 0.15},
+  {"text": "Performance-based awards tied to cumulative diluted EPS growth create some earnings incentive, although the modification raised the target and dates to fiscal 2009.", "evidence_ids": ["N1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Higher inventory is explained by an acquisition and a deliberate stocking decision to reduce backorders; it is a plausible explanation but inventory valuation remains a minor watch item.", "evidence_ids": ["N5", "N3"], "construct": "asset_valuation", "direction": -1, "strength": 0.2},
+  {"text": "Narrative gives specific, routine operating disclosure on shipments, segment trends and modest gross profit growth, with no sign of aggressive revenue reporting.", "evidence_ids": ["N2", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

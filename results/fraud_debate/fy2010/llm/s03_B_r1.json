@@ -1,0 +1,10 @@
+{"case": "s03", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative score (about 0.0047) is below the 0.7% base rate, so the MD&A model sees no elevated risk. The packet has no quantitative part to check this against.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The attributed sentences are specific and factual, giving drivers for a fair value change and for interest income, with no promotional or evasive wording. Tone shares (negative 0.029, uncertainty 0.0127, positive 0.0058) do not show an upbeat spin.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Net interest income depends partly on accretion of acquisition fair value adjustments and on acquisition-related loan accounting. These rest on management estimates and could be used to shape earnings, though the accretion is openly disclosed.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.25},
+  {"text": "A $69.4 million receivable set up at the Acquisition over a disputed securities valuation was written off. This shows acquisition-date values were judgmental and in one case not realized, but the write-off is disclosed openly.", "evidence_ids": ["N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "A fair value measure tied to risk-free rates, expected volatility and share value is model-based, so it carries some valuation judgment. The stated inputs and direction of change are transparent.", "evidence_ids": ["N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.1},
+  {"text": "Two leasing companies were bought for about $50.5 million in cash to build a national platform. This is a plainly described expansion funded with cash and by itself does not signal financing pressure.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

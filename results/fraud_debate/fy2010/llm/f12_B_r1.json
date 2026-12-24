@@ -1,0 +1,11 @@
+{"case": "f12", "executor": "B", "round": 1, "p_fraud": 0.008, "confidence": 0.5,
+ "claims": [
+  {"text": "Revenue growth of 40.6% is explained by concrete operating drivers (product mix shift to complete feeds, market share gains, an acquisition) and a partly offsetting decline in legacy hog production, which reads as a plain attribution rather than an unexplained surge.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Management openly discloses that certain reporting units lost money at the gross profit line and describes a second-quarter market price decline, which is candid about adverse results.", "evidence_ids": ["N5", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Reporting units with gross losses create some risk that goodwill or other assets of those units are carried above recoverable value; the packet shows no evidence that an impairment was mishandled.", "evidence_ids": ["N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "Inventory rose by about 27% of assets, a large build that could hide overstated inventory, although acquisitions are a plausible cause and the model treats the value as lowering risk.", "evidence_ids": ["Q2", "N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.3},
+  {"text": "Cash sales grew about 42%, which the model scores as raising risk, but the narrative links growth to an acquisition and business mix.", "evidence_ids": ["Q4", "N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "RSST accruals are near zero, giving little sign of accrual-based earnings inflation.", "evidence_ids": ["Q5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "Both the quantitative score (0.006) and the narrative score (0.0062) sit at about the base rate, with modest negative, uncertainty and positive tone shares.", "evidence_ids": ["Q1", "Q3", "Q6", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35}
+ ],
+ "recognized_company": false}

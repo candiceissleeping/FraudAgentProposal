@@ -1,0 +1,9 @@
+{"case": "s20", "executor": "B", "round": 1, "p_fraud": 0.005, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score (about 0.0027) is below the roughly 0.7% base rate. No quantitative evidence is in the packet, so the judgment rests on the narrative alone.", "evidence_ids": ["N1", "N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Revenue is very small (total gross margin of $18,750 at 93.75% of revenue, against $0 in 2009) and is disclosed plainly, which suggests an early-stage firm with little scope for material revenue inflation.", "evidence_ids": ["N1", "N2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "First revenue with a high margin after none the year before is a mild point to check for revenue recognition, though the amount is tiny and the packet shows no irregularity.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": 1, "strength": 0.15},
+  {"text": "A loan convertible at a 15% discount to the market price, together with a net loss per share presentation, points to dependence on outside financing and some incentive to present favorably.", "evidence_ids": ["N5", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "The most-attributed sentences on earnings per share are standard accounting policy wording with no unusual or promotional language.", "evidence_ids": ["N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

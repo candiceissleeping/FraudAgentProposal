@@ -1,0 +1,10 @@
+{"case": "f20", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.7,
+ "claims": [
+  {"text": "Soft assets are a small share (0.13), leaving little room for judgment-based asset balances; this is the largest downward driver.", "evidence_ids": ["Q1"], "construct": "asset_valuation", "direction": -1, "strength": 0.6},
+  {"text": "Current assets are modest and reported inventory is zero, limiting inventory or working-capital manipulation channels.", "evidence_ids": ["Q2", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "Stock sale proceeds enter the model as lowering risk, suggesting limited equity-financing pressure as scored.", "evidence_ids": ["Q3"], "construct": "financing_need", "direction": -1, "strength": 0.25},
+  {"text": "Gross PP&E and short-term investment levels also reduce the model's risk estimate, consistent with a tangible asset base.", "evidence_ids": ["Q4", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.25},
+  {"text": "Equity-method joint ventures in lease-up, one having exhausted its lease-up reserve, create some judgment over investment impairment and support obligations.", "evidence_ids": ["N1", "N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The JV accounting policy, earnings-share presentation and percentage-of-revenue management fees read as routine disclosure with no specific red flag.", "evidence_ids": ["N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

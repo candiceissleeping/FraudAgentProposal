@@ -1,0 +1,7 @@
+{"case": "s22", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no quantitative part, so the judgment rests on narrative only. There is no calibrated score or SHAP feature showing accounting anomalies. The narrative score of about 0.0066 is at or slightly below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Reporting-unit fair value depends on many management assumptions (sales growth, margins, terminal growth, discount rate) and can change with conditions. This leaves room for judgment in goodwill impairment testing, but the wording is standard critical-accounting-estimate disclosure.", "evidence_ids": ["N2", "N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "The valuation description explains the guideline company market approach in routine, transparent terms and shows no sign of evasive or unusual language.", "evidence_ids": ["N5", "N3"], "construct": "asset_valuation", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

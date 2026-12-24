@@ -1,0 +1,9 @@
+{"case": "s08", "executor": "B", "round": 1, "p_fraud": 0.005, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score of 0.0025 is below the roughly 0.7% base rate, so the MD&A text does not signal elevated misstatement risk. The evidence for this is the packet's score field, shown alongside the attributed sentences.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.45},
+  {"text": "The most-attributed sentences are routine accounting-policy definitions of EPS and goodwill. They contain no promotional, evasive or unusual explanatory language.", "evidence_ids": ["N1", "N2", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Goodwill from acquisitions is disclosed, which involves fair-value judgment. The sentence is a standard definition and gives no sign of impairment pressure or overvaluation.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.08},
+  {"text": "The company collects oil and natural gas revenue on behalf of joint interest owners, which requires allocating revenue between itself and others. This is ordinary for an operator and the sentence indicates no irregularity.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": 1, "strength": 0.05},
+  {"text": "References to potential dilutive securities and as-if-converted EPS suggest there may be convertible or other dilutive instruments, a weak hint of reliance on external capital.", "evidence_ids": ["N3"], "construct": "financing_need", "direction": 1, "strength": 0.08}
+ ],
+ "recognized_company": false}

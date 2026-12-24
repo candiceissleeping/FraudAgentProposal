@@ -1,0 +1,9 @@
+{"case": "s19", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The narrative model score of 0.0017 is well below the 0.7% base rate, so the MD&A language as a whole does not resemble that of misstating firm-years. No quantitative evidence is available to check this.", "evidence_ids": [], "construct": "disclosure_tone", "direction": -1, "strength": 0.5},
+  {"text": "Private placement sales of common stock at $1.10 per share anchor grant-date fair value, which suggests reliance on privately raised equity and some incentive to present performance favorably to investors.", "evidence_ids": ["N1"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "Hybrid debt instruments and warrants carried at fair value, with changes run through gains, losses and derivative income or expense, involve valuation judgment that could be misapplied. The sentence only describes the policy and shows no sign of manipulation.", "evidence_ids": ["N2"], "construct": "reserves_estimates", "direction": 1, "strength": 0.2},
+  {"text": "Basing share fair value on recent private placement transactions ties the estimate to observed prices rather than to a purely internal valuation, which somewhat limits discretion.", "evidence_ids": ["N1"], "construct": "asset_valuation", "direction": -1, "strength": 0.15},
+  {"text": "Billings in excess of recognized revenue are recorded as deferred income, a conventional and conservative policy statement that gives no indication of premature revenue recognition.", "evidence_ids": ["N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

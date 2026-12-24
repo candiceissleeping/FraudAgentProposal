@@ -1,0 +1,10 @@
+{"case": "s15", "executor": "A", "round": 1, "p_fraud": 0.011, "confidence": 0.25,
+ "claims": [
+  {"text": "No quantitative score or SHAP features are in the packet, so this judgment rests only on the narrative evidence. The narrative score is low (about 0.0024, below the 0.7% base rate if read as a probability, though its calibration is not stated).", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Charge-offs are openly reported and attributed to economic conditions and falling real estate collateral values, which suggests losses are being recognized rather than hidden.", "evidence_ids": ["N1"], "construct": "reserves_estimates", "direction": -1, "strength": 0.2},
+  {"text": "Credit deterioration and declining collateral make loss estimates highly judgmental, leaving room to understate reserves.", "evidence_ids": ["N1"], "construct": "reserves_estimates", "direction": 1, "strength": 0.3},
+  {"text": "Impairment of debt and equity securities is judged from the size, severity and duration of market value declines, a discretionary area that could delay write-downs. The sentence reads as standard policy.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "A provision tied to completing a common stock offering by June 30, 2010 below a specified price points to a need to raise equity, which can create pressure on reported results.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": 1, "strength": 0.35},
+  {"text": "Management states it continually monitors credit risk and diversifies the securities portfolios. This is boilerplate and carries little weight.", "evidence_ids": ["N5"], "construct": "opportunity_governance", "direction": -1, "strength": 0.05}
+ ],
+ "recognized_company": false}

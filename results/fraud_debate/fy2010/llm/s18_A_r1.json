@@ -1,0 +1,11 @@
+{"case": "s18", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.7,
+ "claims": [
+  {"text": "The calibrated quant score of about 0.0056 sits at the sample base rate of 0.5-0.7%, so the model finds no elevated misstatement risk.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "asset_valuation", "direction": -1, "strength": 0.5},
+  {"text": "The current asset level and gross PP&E both push the model's log-odds down, giving no sign of balance-sheet inflation in the features shown.", "evidence_ids": ["Q1", "Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.4},
+  {"text": "Very small stock sales lower the model's risk estimate, suggesting little equity-issuance motive to inflate results.", "evidence_ids": ["Q5"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Long-term debt is large relative to common equity, which could create some leverage or covenant pressure, although the model treats the debt level as risk-lowering.", "evidence_ids": ["Q6", "Q3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "A book-to-market of about 0.52 pushes the model's risk down and is not read by the model as a sign of market-expectation pressure.", "evidence_ids": ["Q4"], "construct": "pressure_incentive", "direction": -1, "strength": 0.2},
+  {"text": "The narrative gives concrete, quantified drivers for revenue and rent changes, including an unfavorable decline from reduced equipment usage due to apartment vacancies, which reads as candid disclosure.", "evidence_ids": ["N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Revenue changes are partly driven by acquired businesses, which adds some acquisition-accounting complexity, but the excerpts show no specific irregularity.", "evidence_ids": ["N3", "N4", "N5"], "construct": "revenue_recognition", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

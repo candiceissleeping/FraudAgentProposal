@@ -1,0 +1,9 @@
+{"case": "f09", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no quantitative part. The narrative model score (about 0.0033) is roughly half the 0.7% base rate.", "evidence_ids": [], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Revenue changes are explained with concrete drivers: newly commenced direct financing leases, and lower operating lease revenue and gains on asset sales. A net revenue decline is reported openly.", "evidence_ids": ["N1", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Cost amortization follows a stated, conventional policy (straight-line for operating leases, effective interest for financing leases and notes), with no sign of aggressive deferral.", "evidence_ids": ["N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.2},
+  {"text": "Declining revenue, and exposure of lease pricing to interest rates and funding cost, could create some performance and financing pressure. The evidence for this is generic.", "evidence_ids": ["N3", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "A lease-asset business depends on judgments about asset carrying values, and assets acquired over 2001-2010 may include older vintages. The packet shows no impairment or valuation irregularity.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,10 @@
+{"case": "f14", "executor": "B", "round": 1, "p_fraud": 0.008, "confidence": 0.5,
+ "claims": [
+  {"text": "MD&A tone is unremarkable, with low shares of negative, uncertain and positive words, and the narrative model score is near the base rate.", "evidence_ids": ["N1", "N2", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Management plainly reports a 10% decline in income from continuing operations and lower EPS despite revenue growth, which does not suggest an effort to portray favorable results.", "evidence_ids": ["N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "Market value below book equity, with a high book-to-market ratio, may create pressure around the carrying value of assets and possible impairment.", "evidence_ids": ["N4", "Q6", "Q2"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "An acquisition is in the picture, with acquired results included from acquisition dates and a sizeable target's figures disclosed. This brings judgment in purchase accounting, though nothing cited indicates misstatement.", "evidence_ids": ["N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Very little stock was sold, which the quantitative model treats as strongly lowering risk and which points to limited equity-market financing pressure.", "evidence_ids": ["Q1"], "construct": "financing_need", "direction": -1, "strength": 0.4},
+  {"text": "VIE lease investments and involvement are described as not significant, which limits concern about off-balance-sheet structures.", "evidence_ids": ["N5"], "construct": "opportunity_governance", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": true}

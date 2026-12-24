@@ -1,0 +1,9 @@
+{"case": "f15", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.4,
+ "claims": [
+  {"text": "Operating lease revenue is recognized straight-line over the lease term, a routine policy that leaves little room for accelerating revenue.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Lease acquisition costs are capitalized and amortized over the lease life by stated methods. This is a standard, disclosed policy, though capitalization carries some judgment.", "evidence_ids": ["N1", "N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "Equipment must be re-leased or sold when initial terms expire, and recession conditions may reduce returns. This implies judgment over residual values and impairment of leased assets.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "The text openly discloses recession-driven delays and reduced returns, and uncertainty and negative tone far exceed positive tone, with no sign of promotional framing.", "evidence_ids": ["N2"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The narrative model score of about 0.0025 is well below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4}
+ ],
+ "recognized_company": false}

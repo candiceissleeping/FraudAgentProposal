@@ -1,0 +1,8 @@
+{"case": "s19", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so this judgment rests only on a few narrative sentences and cannot test accruals, receivables, or other financial anomalies.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.1},
+  {"text": "Reliance on private placements (stock at $1.10 per share) together with hybrid debt instruments and warrants suggests dependence on external capital, a possible incentive to present results favorably.", "evidence_ids": ["N1", "N2"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "Stock fair value derived from private placements, and fair-value measurement of hybrid instruments and warrants, involve management judgment; the disclosures state the method openly and show no sign of manipulation.", "evidence_ids": ["N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Billings in excess of recognized revenue are recorded as deferred income, a conventional treatment that gives no indication of premature revenue recognition.", "evidence_ids": ["N4"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

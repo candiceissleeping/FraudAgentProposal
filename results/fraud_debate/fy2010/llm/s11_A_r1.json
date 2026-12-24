@@ -1,0 +1,9 @@
+{"case": "s11", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.3,
+ "claims": [
+  {"text": "Revenue growth is explained by concrete operating drivers (productivity, truck counts, load volume, pricing, rate improvements) and is described as occurring in all operating segments. This gives no sign of unexplained revenue, though the statements are management's own.", "evidence_ids": ["N1", "N3", "N5"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "Higher operating income is attributed to higher revenue and the resulting operating leverage, with no unusual accounting or one-off source mentioned in the sentence.", "evidence_ids": ["N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.15},
+  {"text": "Debt to equity rose because of a new debt issuance and share repurchases. This is openly disclosed; the added leverage is at most a weak incentive factor.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.1},
+  {"text": "Returning capital through share repurchases suggests limited pressure to raise equity.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": -1, "strength": 0.2},
+  {"text": "The disclosure sentences are plain and factual, with specific causes and no evasive or hedged wording.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

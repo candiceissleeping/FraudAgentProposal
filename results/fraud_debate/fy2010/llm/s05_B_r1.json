@@ -1,0 +1,8 @@
+{"case": "s05", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score is about 0.0005, well below the 0.007 base rate. This is the strongest packet signal against fraud risk, although it is a single model output.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.5},
+  {"text": "The most-attributed sentences are routine disclosures: a cross-reference to audited statements, a description of recognizing site restoration obligations at present value, a definitional rule amendment, and a factual well result. None shows promotional, evasive or pressure-driven language.", "evidence_ids": ["N1", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The company capitalizes direct and certain indirect costs, including those of unsuccessful exploration and development. Carrying values therefore depend on impairment judgments, which leaves inherent room for overstated assets. This is a disclosed accounting method and not evidence of misstatement by itself.", "evidence_ids": ["N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Site restoration and abandonment obligations are measured as the present value of expected future cash outflows, which depends on management estimates. The sentence is standard policy language and shows no specific sign of understatement.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

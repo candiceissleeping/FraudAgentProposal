@@ -1,0 +1,9 @@
+{"case": "s27", "executor": "A", "round": 1, "p_fraud": 0.008, "confidence": 0.2,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so this judgement rests on narrative evidence only. The narrative score of about 0.0018 is below the 0.7% base rate.", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Shares plus 5-year $0.25 warrants were issued in a share-for-share exchange. This points to equity-funded dealmaking by what appears to be a small, capital-constrained issuer.", "evidence_ids": ["N3"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "A newly acquired subsidiary paid for with stock and warrants raises some risk around the valuation of acquired assets. The packet gives no amounts or accounting detail.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.2},
+  {"text": "Management forecasts higher revenue from the new subsidiary over the next twelve months. This is mild promotional, forward-looking language and not evidence of improper revenue recognition.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "The accounting adoption statement reports no material effect, and the other excerpts are boilerplate. None of the excerpts shows a restatement, control weakness or aggressive accounting policy.", "evidence_ids": ["N1", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,9 @@
+{"case": "s30", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.4,
+ "claims": [
+  {"text": "The calibrated quant score (about 0.0012) is well below the 0.5-0.7% base rate. All six listed SHAP features push risk down, with share count the largest.", "evidence_ids": ["Q1", "Q2", "Q3", "Q5"], "construct": "pressure_incentive", "direction": -1, "strength": 0.5},
+  {"text": "Receivables fell relative to assets (-0.062). This does not fit the usual pattern of fictitious or premature revenue building up in receivables, even though revenue reportedly grew.", "evidence_ids": ["Q4", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "No common or preferred stock was sold in the year, so there is little sign of equity-raising pressure to inflate results.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Revenue rose 46.4%, with uneven quarterly growth peaking at 83% in the third quarter. Rapid growth raises the risk of revenue misstatement, although the falling receivables offset part of this.", "evidence_ids": ["N3", "Q4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.3},
+  {"text": "The filing points to a very small company with PRC-taxed operations and an equity-method investment. This may make outside verification and governance weaker. The text is heavily redacted and shows no specific irregularity.", "evidence_ids": ["N4", "N2", "Q1", "Q5"], "construct": "opportunity_governance", "direction": 1, "strength": 0.3}
+ ],
+ "recognized_company": false}

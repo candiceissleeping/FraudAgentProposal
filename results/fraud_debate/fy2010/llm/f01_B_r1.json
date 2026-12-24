@@ -1,0 +1,8 @@
+{"case": "f01", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.3,
+ "claims": [
+  {"text": "Gross margin rose from 15% to 22%, attributed mainly to a Feed Unit that had negligible external sales the year before. A sharp margin gain from a newly material revenue stream warrants scrutiny of revenue recognition, though the packet shows no direct irregularity.", "evidence_ids": ["N1", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "Management reports investment in breeding infrastructure for rapid growth and a cooked food business under construction, which may create pressure to show strong results and attract capital. The packet does not state any financing transaction.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "Increased cash generation is attributed to higher net income from improved sales and margins, which suggests earnings are backed by cash. This is management's own statement and no cash flow figures are available to verify it.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "The risk disclosure names a specific, concrete exposure (grain prices and inability to pass on costs), which is ordinary candid disclosure.", "evidence_ids": ["N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

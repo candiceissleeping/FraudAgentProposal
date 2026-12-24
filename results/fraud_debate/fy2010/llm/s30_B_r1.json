@@ -1,0 +1,10 @@
+{"case": "s30", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.4,
+ "claims": [
+  {"text": "Revenue rose 46.40% year on year, with quarterly growth swinging from 22% to 83%. Rapid and uneven growth is a mild revenue-recognition risk indicator, though the sentence alone shows nothing improper.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "The narrative indicates PRC operations (PRC enterprise income tax) alongside strong reported growth. For a very small US registrant, this suggests cross-border oversight may be harder. This is an inference, not evidence of misstatement.", "evidence_ids": ["N4", "N3", "Q3", "Q5"], "construct": "opportunity_governance", "direction": 1, "strength": 0.3},
+  {"text": "The change in receivables relative to assets is negative (-0.062), so the reported growth does not appear to come with a receivables build-up.", "evidence_ids": ["Q4", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.4},
+  {"text": "No common or preferred stock was sold in the year, which reduces the immediate incentive to inflate results to raise equity.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.3},
+  {"text": "Tone shares are low for negative (1.31%), uncertainty (1.06%) and positive (0.55%) words, and the most-attributed sentences are largely routine accounting-policy, tax and cost disclosures without promotional or evasive language. The narrative score is low (0.0043).", "evidence_ids": ["N1", "N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Equity-method investments are disclosed. Carrying value and share of income involve some judgment, but the packet gives no amounts or sign of a problem.", "evidence_ids": ["N1", "N2"], "construct": "asset_valuation", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

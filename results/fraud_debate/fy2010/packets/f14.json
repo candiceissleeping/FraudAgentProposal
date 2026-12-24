@@ -1,0 +1,80 @@
+{
+ "case": "f14",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.010552741772471086,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "sstk",
+    "meaning": "sale of common/preferred stock",
+    "value": 0.049,
+    "shap_contribution_logodds": -0.631
+   },
+   {
+    "id": "Q2",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 1031.759,
+    "shap_contribution_logodds": 0.366
+   },
+   {
+    "id": "Q3",
+    "feature": "ap",
+    "meaning": "accounts payable",
+    "value": 174.495,
+    "shap_contribution_logodds": -0.339
+   },
+   {
+    "id": "Q4",
+    "feature": "re",
+    "meaning": "retained earnings",
+    "value": 193.292,
+    "shap_contribution_logodds": -0.249
+   },
+   {
+    "id": "Q5",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 836.038,
+    "shap_contribution_logodds": 0.22
+   },
+   {
+    "id": "Q6",
+    "feature": "bm",
+    "meaning": "book-to-market",
+    "value": 1.4221,
+    "shap_contribution_logodds": 0.189
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.008020211493198898,
+  "lm_negative": 0.0171,
+  "lm_uncertainty": 0.0197,
+  "lm_positive": 0.008,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The operating results of acquired businesses have been included in our accompanying consolidated financial statements from the respective acquisition dates."
+   },
+   {
+    "id": "N2",
+    "sentence": "RehabCare reported consolidated revenues of approximately $1.3 billion and net income from continuing operations of approximately $65 million in fiscal 2010."
+   },
+   {
+    "id": "N3",
+    "sentence": "Revenues in 2010 increased 2% to $4.4 billion, while income from continuing operations declined 10% to $56 million, or $1.42 per diluted share, from $63 million or $1.60 per diluted share in 2009."
+   },
+   {
+    "id": "N4",
+    "sentence": "During 2010 and 2009, the market value of our common stock was below our book equity value."
+   },
+   {
+    "id": "N5",
+    "sentence": "In addition, our investments and involvement in lease arrangements related to these VIEs were not significant to our consolidated financial statements."
+   }
+  ]
+ }
+}

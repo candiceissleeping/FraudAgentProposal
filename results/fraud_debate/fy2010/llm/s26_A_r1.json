@@ -1,0 +1,8 @@
+{"case": "s26", "executor": "A", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The packet has no quantitative part (no calibrated score or SHAP features), so this judgment rests on narrative evidence only. The narrative text reads as routine bank MD&A explaining net interest income, volume and margin changes.", "evidence_ids": ["N1", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The higher 2010 provision is attributed to higher net charge-offs and loan growth. This suggests losses are being recognized, though the sentence alone cannot show the allowance is adequate.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": -1, "strength": 0.25},
+  {"text": "Loan growth concentrated in the second half of the year leaves new loans unseasoned, which adds some judgment risk to the allowance and loan valuation. This is a weak signal on its own.", "evidence_ids": ["N2", "N3"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "Securities growth was funded mainly by money market and time deposits, which is ordinary bank funding and shows no evident external financing strain.", "evidence_ids": ["N4"], "construct": "financing_need", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

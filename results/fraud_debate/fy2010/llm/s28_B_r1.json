@@ -1,0 +1,9 @@
+{"case": "s28", "executor": "B", "round": 1, "p_fraud": 0.01, "confidence": 0.25,
+ "claims": [
+  {"text": "The narrative model score of 0.0065 is near the 0.7% base rate, so the MD&A gives no notable fraud signal. The packet has no quantitative part to corroborate or contradict it.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "Revenue growth is attributed plainly to a full year of an acquired staffing business, and a decline in the other business line is openly acknowledged. This candor suggests no inflated organic growth story.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.2},
+  {"text": "Seasonality is stated in a routine, factual way, with no sign of unusual revenue timing.", "evidence_ids": ["N2"], "construct": "revenue_recognition", "direction": -1, "strength": 0.1},
+  {"text": "Shares issued for acquisitions are recorded at model-estimated fair values. This involves judgment that affects the purchase price and the acquired assets or goodwill.", "evidence_ids": ["N5", "N1"], "construct": "asset_valuation", "direction": 1, "strength": 0.25},
+  {"text": "Acquisitions paid with stock, together with a declining business line, could create some incentive to support reported performance and share value. This is an inference and the packet shows no direct pressure indicator.", "evidence_ids": ["N1", "N5"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2}
+ ],
+ "recognized_company": false}

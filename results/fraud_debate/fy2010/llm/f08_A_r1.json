@@ -1,0 +1,9 @@
+{"case": "f08", "executor": "A", "round": 1, "p_fraud": 0.007, "confidence": 0.2,
+ "claims": [
+  {"text": "The packet has no quantitative part, so there is no calibrated score or SHAP feature to anchor on. The narrative model score (about 0.0039) is below the roughly 0.7% base rate, which lowers risk, though the excerpts give limited information.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Margin growth is attributed to additional revenue from new customers at a higher effective gross margin. New-customer, high-margin revenue is a place where recognition should be checked, but the sentence alone shows no irregularity.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "Gross margin moved modestly, from 77.5% to 78.8%, which is not an abrupt or implausible shift on the information given.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Management says it will use all resources as needed to grow the business in China. This suggests growth emphasis and possible pressure to show expansion, and overseas operations can be harder to oversee.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Quarterly revenue is broken out by product, a level of disaggregation that mildly favours transparency.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.1}
+ ],
+ "recognized_company": false}

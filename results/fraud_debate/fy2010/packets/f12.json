@@ -1,0 +1,80 @@
+{
+ "case": "f12",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.005977252103461964,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 2.94,
+    "shap_contribution_logodds": -0.716
+   },
+   {
+    "id": "Q2",
+    "feature": "dch_inv",
+    "meaning": "change in inventory / assets",
+    "value": 0.2682,
+    "shap_contribution_logodds": -0.348
+   },
+   {
+    "id": "Q3",
+    "feature": "ceq",
+    "meaning": "common equity",
+    "value": 125.293,
+    "shap_contribution_logodds": -0.29
+   },
+   {
+    "id": "Q4",
+    "feature": "ch_cs",
+    "meaning": "change in cash sales",
+    "value": 0.4174,
+    "shap_contribution_logodds": 0.221
+   },
+   {
+    "id": "Q5",
+    "feature": "ch_rsst",
+    "meaning": "RSST accruals",
+    "value": 0.0114,
+    "shap_contribution_logodds": -0.203
+   },
+   {
+    "id": "Q6",
+    "feature": "at",
+    "meaning": "total assets",
+    "value": 223.495,
+    "shap_contribution_logodds": -0.193
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.00620085757818222,
+  "lm_negative": 0.0159,
+  "lm_uncertainty": 0.0092,
+  "lm_positive": 0.0074,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "The increase of 40.6% was the result of product mix shift to complete feeds and expanding market share in our feed business, the acquisition of [NAME] in September 2009 and a decline in revenue of our legacy [NAME] hog production system."
+   },
+   {
+    "id": "N2",
+    "sentence": "Hog production - [NAME] - Our [NAME] business contributed $2.7 million since we acquired [NAME] on September 13, 2010 of gross profit representing a gross margin of 4.2% and $6.52 per hog."
+   },
+   {
+    "id": "N3",
+    "sentence": "Viewing market prices over the last nine months of 2010, we see a steep decline in market prices in the second quarter, a rise to levels above the beginning of the year values in the third quarter and a continued rise in the fourth quarter."
+   },
+   {
+    "id": "N4",
+    "sentence": "We entered the hog farming business on November 9, 2007 as a result of our acquisition of ninety percent (90%) of the capital stock of [NAME]."
+   },
+   {
+    "id": "N5",
+    "sentence": "As previously discussed in the Gross Profit section, certain of our reporting units (specifically the [NAME] and [NAME] reporting units) reflected losses at the gross profit line."
+   }
+  ]
+ }
+}

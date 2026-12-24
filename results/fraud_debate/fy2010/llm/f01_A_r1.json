@@ -1,0 +1,8 @@
+{"case": "f01", "executor": "A", "round": 1, "p_fraud": 0.012, "confidence": 0.25,
+ "claims": [
+  {"text": "Gross margin rose from 15% to 22%, attributed mainly to a unit that had negligible external sales the prior year. A sharp margin gain from a newly external revenue stream is worth testing for revenue recognition, though it is disclosed with a business explanation.", "evidence_ids": ["N1", "N4"], "construct": "revenue_recognition", "direction": 1, "strength": 0.35},
+  {"text": "Investment in breeding infrastructure and a cooked food business under construction, aimed at rapid growth, suggests growth pressure and possible later need for capital.", "evidence_ids": ["N2"], "construct": "financing_need", "direction": 1, "strength": 0.25},
+  {"text": "Management reports higher cash generation driven by higher net income, which is consistent with earnings being backed by cash. This is an unverified narrative statement with no figures in the packet.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.25},
+  {"text": "The risk that grain price increases could compress margins is disclosed specifically and plainly. It reads as ordinary risk disclosure and is only weakly reassuring.", "evidence_ids": ["N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,9 @@
+{"case": "f17", "executor": "B", "round": 1, "p_fraud": 0.005, "confidence": 0.35,
+ "claims": [
+  {"text": "The narrative model score is about 0.0007, roughly a tenth of the 0.7% base rate, so the MD&A language model sees little fraud signal. The packet gives no evidence id for the score itself; N1 is cited as part of the scored narrative.", "evidence_ids": ["N1"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "Revenue commentary reports a modest 7% fourth-quarter increase, attributed to previously noted factors and new business. The explanation is plain and shows no obvious sign of aggressive recognition.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "Goodwill from acquisitions is carried and tested annually, which involves judgment in fair value estimates. The sentences are standard policy boilerplate and report no impairment trouble.", "evidence_ids": ["N2", "N4"], "construct": "asset_valuation", "direction": 1, "strength": 0.15},
+  {"text": "An amendment removes unitholders' entitlement to common unit arrearages for quarters from September 2008 through September 2011. This suggests distribution or cash flow strain that could create some reporting pressure, though the change is openly disclosed.", "evidence_ids": ["N3"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "A reference to Common Units priced at market in May 2008 points to a past unit issuance or transaction tied to equity markets. It is weak evidence of any ongoing financing need.", "evidence_ids": ["N5", "N3"], "construct": "financing_need", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

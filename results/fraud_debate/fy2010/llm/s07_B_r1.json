@@ -1,0 +1,9 @@
+{"case": "s07", "executor": "B", "round": 1, "p_fraud": 0.006, "confidence": 0.3,
+ "claims": [
+  {"text": "The MD&A score of 0.0022 is well below the roughly 0.7% base rate, which argues against elevated risk. The packet has no quantitative evidence to test this.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "Acquisition-driven growth is planned with working capital and financing proceeds, suggesting reliance on outside capital that could create pressure to show favorable results. The sentence is forward-looking and conditional.", "evidence_ids": ["N1"], "construct": "financing_need", "direction": 1, "strength": 0.3},
+  {"text": "Gross margin rose sharply from 21.4% to 37.0% in one year, a large change that would merit checking cost classification and completeness.", "evidence_ids": ["N4"], "construct": "expense_liability_understatement", "direction": 1, "strength": 0.3},
+  {"text": "The higher sales and margins are attributed to a specific acquisition that added capacity and higher-margin services, a concrete and plausible business explanation.", "evidence_ids": ["N2", "N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "The discussion of ASU 2009-14 on software and tangible-product arrangements indicates that revenue guidance for multi-element arrangements may be relevant, adding some judgment to revenue recognition. The sentence reads as standard disclosure of a new standard.", "evidence_ids": ["N5"], "construct": "revenue_recognition", "direction": 1, "strength": 0.1}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "s16", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.55,
+ "claims": [
+  {"text": "Narrative model score (0.0032) is below the base rate, and the negative, uncertainty and positive tone shares are all around 1% or less, with no visible sign of unusual disclosure tone.", "evidence_ids": ["N1", "N2", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.4},
+  {"text": "The most-attributed sentences are routine, plainly worded explanations of tax rate, tax law risk and an acquisition rationale, with no evasive or promotional language of concern.", "evidence_ids": ["N2", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "Trading securities are marked to market with unrealized gains and losses in Other revenues, so part of revenue can swing with market prices; the accounting is openly disclosed and the sentence does not indicate manipulation.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.1},
+  {"text": "Goodwill fair value is assessed with a market multiple approach, a judgmental estimate, though this is standard and no impairment concern is shown.", "evidence_ids": ["N3"], "construct": "reserves_estimates", "direction": 1, "strength": 0.1},
+  {"text": "High EBIT to assets (0.244) lowers modeled risk, suggesting little pressure to inflate results.", "evidence_ids": ["Q1"], "construct": "pressure_incentive", "direction": -1, "strength": 0.3},
+  {"text": "Low soft-asset share and near-zero working-capital accruals leave limited room for, and little sign of, balance-sheet manipulation.", "evidence_ids": ["Q4", "Q5"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "The quantitative model treats the stock sale figure as risk-lowering and only the share price as risk-raising; the combined score (0.0078) is close to the base rate.", "evidence_ids": ["Q2", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.2}
+ ],
+ "recognized_company": false}

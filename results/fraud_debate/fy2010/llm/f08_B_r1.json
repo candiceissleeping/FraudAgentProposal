@@ -1,0 +1,10 @@
+{"case": "f08", "executor": "B", "round": 1, "p_fraud": 0.012, "confidence": 0.25,
+ "claims": [
+  {"text": "Management highlights a China business and says it will use all of its resources as needed to keep it growing. A growth commitment in a foreign operation may make oversight harder, though the sentence alone shows no control weakness.", "evidence_ids": ["N2"], "construct": "opportunity_governance", "direction": 1, "strength": 0.25},
+  {"text": "The open-ended commitment of all resources to China growth hints at some pressure to deliver growth and possibly to fund it. No financing transaction or shortfall is disclosed in the packet.", "evidence_ids": ["N2"], "construct": "pressure_incentive", "direction": 1, "strength": 0.15},
+  {"text": "Gross margin improvement is attributed to revenue from new customers at a higher effective margin (about 81.5%). Growth driven by new customers with richer margins is a mild revenue recognition risk marker.", "evidence_ids": ["N1"], "construct": "revenue_recognition", "direction": 1, "strength": 0.2},
+  {"text": "The overall gross margin change is modest (77.5% to 78.8%) and is stated plainly, which does not point to an anomalous jump in profitability.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.2},
+  {"text": "The MD&A presents quarterly revenue by product, a level of disaggregation that is mildly inconsistent with concealing revenue patterns.", "evidence_ids": ["N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.15},
+  {"text": "The most-attributed sentences are factual operating results and standard accounting-guidance text, with no evident disclosure of restatement, estimate problems or evasive language.", "evidence_ids": ["N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,80 @@
+{
+ "case": "f02",
+ "fiscal_year": 2010,
+ "quant": {
+  "score": 0.002096230599792833,
+  "base_rate_note": "calibrated probability; sample base rate about 0.5-0.7%",
+  "evidence": [
+   {
+    "id": "Q1",
+    "feature": "act",
+    "meaning": "current assets",
+    "value": 28.134,
+    "shap_contribution_logodds": -0.631
+   },
+   {
+    "id": "Q2",
+    "feature": "reoa",
+    "meaning": "retained earnings / assets",
+    "value": -4.2973,
+    "shap_contribution_logodds": -0.618
+   },
+   {
+    "id": "Q3",
+    "feature": "ch_roa",
+    "meaning": "change in ROA",
+    "value": 1.1786,
+    "shap_contribution_logodds": -0.612
+   },
+   {
+    "id": "Q4",
+    "feature": "txt",
+    "meaning": "income tax expense",
+    "value": -35.5,
+    "shap_contribution_logodds": -0.409
+   },
+   {
+    "id": "Q5",
+    "feature": "prcc_f",
+    "meaning": "fiscal year-end share price",
+    "value": 4.27,
+    "shap_contribution_logodds": -0.264
+   },
+   {
+    "id": "Q6",
+    "feature": "ni",
+    "meaning": "net income",
+    "value": 41.213,
+    "shap_contribution_logodds": -0.201
+   }
+  ]
+ },
+ "narrative": {
+  "score": 0.005352092288539129,
+  "lm_negative": 0.0119,
+  "lm_uncertainty": 0.0154,
+  "lm_positive": 0.0119,
+  "evidence": [
+   {
+    "id": "N1",
+    "sentence": "Our goodwill is not being amortized, but we do evaluate the goodwill for impairment annually in the fourth quarter, or when there is reason to believe that the value has been diminished or impaired."
+   },
+   {
+    "id": "N2",
+    "sentence": "Income Taxes\nOur Company or one of our subsidiaries files income tax returns in the [NAME].[NAME]."
+   },
+   {
+    "id": "N3",
+    "sentence": "A 25% growth in revenue, 80% gross margin and strong cash collections led to improved financial performance."
+   },
+   {
+    "id": "N4",
+    "sentence": "The value of the shares is the number of shares multiplied by the exercise price for each share."
+   },
+   {
+    "id": "N5",
+    "sentence": "The Company\u2019s operating income for 2010 was $5.1 million, an increase of $2.9 million over prior year, driven by 25% growth in revenue."
+   }
+  ]
+ }
+}

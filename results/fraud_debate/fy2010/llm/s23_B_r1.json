@@ -1,0 +1,11 @@
+{"case": "s23", "executor": "B", "round": 1, "p_fraud": 0.004, "confidence": 0.55,
+ "claims": [
+  {"text": "The most-attributed sentences on per-share computation (dilution definition, basic EPS method, citation of the EPS standard) are standard accounting-policy boilerplate and show no aggressive, evasive or promotional disclosure.", "evidence_ids": ["N1", "N2", "N3"], "construct": "disclosure_tone", "direction": -1, "strength": 0.25},
+  {"text": "The filing states there are no unrecognized tax benefits to disclose. This is a plain statement that gives no sign of an understated or disputed tax liability, though it is weak evidence either way.", "evidence_ids": ["N4"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.1},
+  {"text": "The statement that debt carrying value approximates fair value because it bears market rates is routine and raises no specific valuation concern.", "evidence_ids": ["N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.1},
+  {"text": "The soft-assets share of about 0.47 is moderate and lowers the model's risk estimate, suggesting limited room for judgment-based balance-sheet manipulation.", "evidence_ids": ["Q2"], "construct": "asset_valuation", "direction": -1, "strength": 0.35},
+  {"text": "Receivables (1.09) are very small relative to total assets (148.4) and current assets (24.1), so there is little visible scope for receivable-based revenue inflation, even though the model gives the receivables level a small positive contribution.", "evidence_ids": ["Q6", "Q5", "Q3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.3},
+  {"text": "The receivables level makes a small positive contribution to the model score, a minor counter-signal that is outweighed by the negative contributions.", "evidence_ids": ["Q6"], "construct": "revenue_recognition", "direction": 1, "strength": 0.1},
+  {"text": "Sale of stock is minimal (0.056), indicating little reliance on new equity issuance and so little market-facing incentive to inflate results.", "evidence_ids": ["Q4"], "construct": "financing_need", "direction": -1, "strength": 0.35}
+ ],
+ "recognized_company": false}

@@ -1,0 +1,11 @@
+{"case": "s10", "executor": "B", "round": 1, "p_fraud": 0.008, "confidence": 0.5,
+ "claims": [
+  {"text": "The narrative model score (about 0.004) is below the base rate, and negative, uncertainty and positive tone shares are all low in absolute terms; the tone gives little sign of unusual obfuscation or promotion.", "evidence_ids": ["N1", "N3", "N4"], "construct": "disclosure_tone", "direction": -1, "strength": 0.35},
+  {"text": "The MD&A openly explains a sharp rise in the discount rate (about 12% to 16%) that affected reporting unit value and describes the step two goodwill test. This candid impairment-related disclosure points against concealment of overstated assets.", "evidence_ids": ["N1", "N2", "N5"], "construct": "asset_valuation", "direction": -1, "strength": 0.3},
+  {"text": "Goodwill fair value rests on income-approach judgments that are sensitive to discount rates and market capitalization, which leaves some estimation risk in asset carrying values.", "evidence_ids": ["N1", "N5"], "construct": "reserves_estimates", "direction": 1, "strength": 0.15},
+  {"text": "A previously recorded tax charge for anticipated repatriation and the repayment of senior notes at maturity are disclosed specifically, which suggests transparent reporting and met debt obligations.", "evidence_ids": ["N3"], "construct": "financing_need", "direction": -1, "strength": 0.15},
+  {"text": "Sales growth is attributed to identified markets and segments, including some very large percentage increases. This is a mild point to check for revenue recognition, but the explanation is specific.", "evidence_ids": ["N4", "Q6"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15},
+  {"text": "Negative retained earnings relative to assets and the equity level push the quantitative score up, consistent with some pressure from accumulated losses.", "evidence_ids": ["Q5", "Q4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "Interest expense and long-term debt levels lower the quantitative score, offsetting the upward contributions; the net quantitative score (about 0.014) is only modestly above the base rate.", "evidence_ids": ["Q1", "Q3"], "construct": "financing_need", "direction": -1, "strength": 0.25}
+ ],
+ "recognized_company": false}

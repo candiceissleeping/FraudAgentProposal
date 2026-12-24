@@ -1,0 +1,8 @@
+{"case": "s21", "executor": "A", "round": 1, "p_fraud": 0.007, "confidence": 0.25,
+ "claims": [
+  {"text": "The packet has no quantitative part, so there is no calibrated score or SHAP feature. The only score is the narrative one (about 0.0058), slightly below the 0.7% base rate.", "evidence_ids": ["N1", "N2", "N3", "N4", "N5"], "construct": "disclosure_tone", "direction": -1, "strength": 0.3},
+  {"text": "The tax disclosure states pre-tax income, provision and effective rate plainly. A $262M provision on $742M is about 35%, which is internally consistent.", "evidence_ids": ["N3"], "construct": "expense_liability_understatement", "direction": -1, "strength": 0.2},
+  {"text": "The swing from a $2.0B pre-tax loss in fiscal 2009 (12% benefit rate) to $742M pre-tax income in fiscal 2010 may create some pressure to sustain the recovery. The excerpts show no manipulation.", "evidence_ids": ["N3", "N4"], "construct": "pressure_incentive", "direction": 1, "strength": 0.2},
+  {"text": "Investments in public and private companies through joint ventures and consortiums, with related taxes netted into carrying value, add some valuation judgment and reduce visibility. This is a disclosed accounting policy, not evidence of misstatement.", "evidence_ids": ["N1", "N2", "N5"], "construct": "asset_valuation", "direction": 1, "strength": 0.15}
+ ],
+ "recognized_company": false}

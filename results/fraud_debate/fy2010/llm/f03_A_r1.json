@@ -1,0 +1,9 @@
+{"case": "f03", "executor": "A", "round": 1, "p_fraud": 0.004, "confidence": 0.6,
+ "claims": [
+  {"text": "The calibrated quant score (about 0.0027) is below the stated 0.5-0.7% base rate, and all six listed SHAP features push toward lower risk.", "evidence_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"], "construct": "reserves_estimates", "direction": -1, "strength": 0.6},
+  {"text": "No common or preferred stock was sold in the year, so there is little sign that reporting was shaped to support a current equity raise.", "evidence_ids": ["Q6"], "construct": "financing_need", "direction": -1, "strength": 0.35},
+  {"text": "Cash is very thin (0.115) against current assets of 20.0 and the firm went through a recapitalization in fiscal 2009, which points to some liquidity and financing pressure, although the model treats the low cash value as risk-lowering.", "evidence_ids": ["Q2", "Q3", "N2"], "construct": "financing_need", "direction": 1, "strength": 0.2},
+  {"text": "Management says a higher share price would help it fund acquisitions with stock, which with a low share price and convertible preferred gives a mild incentive to show strong results.", "evidence_ids": ["N4", "N1", "N5", "Q1"], "construct": "pressure_incentive", "direction": 1, "strength": 0.25},
+  {"text": "The strong, profitable quarter is attributed to a rebound in demand from existing customers, a plausible operating explanation with no specific sign of improper revenue recognition.", "evidence_ids": ["N3"], "construct": "revenue_recognition", "direction": -1, "strength": 0.15}
+ ],
+ "recognized_company": false}
