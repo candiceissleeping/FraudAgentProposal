@@ -4,7 +4,7 @@
 
 財務報表舞弊（financial statement fraud）會誤導投資人、債權人與監理機關對公司的判斷，也是審計與證券監理長期關注的問題。舞弊的實際規模遠大於被揭露的案件：Dyck、Morse 與 Zingales [@dyck2024] 估計，美國大型上市公司中每年約有一成涉及證券舞弊，而其中只有約三分之一最終被發現。美國證券交易委員會（Securities and Exchange Commission, SEC）發布的會計與審計執法公告（Accounting and Auditing Enforcement Releases, AAER）記錄了被查獲並處分的財報不實案件，因而成為會計研究最常使用的舞弊標籤 [@dechow1996; @dechow2011]。
 
-既有的舞弊偵測研究多以財務數字建立預測模型。Beneish [@beneish1999] 的 M-score 與 Dechow 等人 [@dechow2011] 的 F-score 以應計項目、應收帳款、存貨等財務比率估計錯報機率；Bao 等人 [@bao2020] 進一步以集成學習處理原始會計科目，並以依時間切分的樣本外測試評估模型。另一條研究路線分析年報與法說會的文字，例如以詞彙特徵或主題模型偵測錯報 [@purda2015; @brown2020; @larcker2012]。這些方法在 AUC（Area Under the ROC Curve）上大致落在 0.7 上下，仍有相當大的誤判空間。
+既有的舞弊偵測研究多以財務數字建立預測模型。Beneish [@beneish1999] 的 M-score 與 Dechow 等人 [@dechow2011] 的 F-score 以應計項目、應收帳款、存貨等財務比率估計錯報機率；Bao 等人 [@bao2020] 進一步以集成學習處理原始會計科目，並以依時間切分的樣本外測試評估模型。另一條研究路線分析年報與法說會的文字，例如以詞彙特徵或主題模型偵測錯報 [@purda2015; @brown2020; @larcker2012]。以財務數字建立的模型，在依時間切分的樣本外測試中，AUC（Area Under the ROC Curve）大致落在 0.7 上下 [@bao2020]，仍有相當大的誤判空間。
 
 大型語言模型（Large Language Model, LLM）能直接閱讀長篇文字並進行推理，也已被廣泛用於會計與財務分析 [@levy2026]，因此「把 10-K 年報交給 LLM 判斷是否舞弊」成為直觀的新作法。然而多數研究發現，直接提問 LLM 的 AUC 不如或僅接近傳統模型；能勝出的多是微調或結合數值模型的系統。在以美國 10-K 與 AAER 為對象的研究中，FraudDebate-Agent 的實驗顯示，零樣本 GPT-4 讀取 MD&A 與財務資料後的 AUC 為 0.681，低於 RUSBoost 的 0.725 [@frauddebate]；AuditFraudBench 以 84 個 AAER 案件的 10-K 與 10-Q 建立評測，也發現 LLM 難以同時推理數字與敘事 [@auditfraudbench]。在其他資料上也有類似的結果：日本有價證券報告書的 EDINET-Bench 中，表現最好的 LLM 的 AUC 為 0.73，仍低於只使用摘要財務數字的隨機森林（0.75）[@edinet]。
 
