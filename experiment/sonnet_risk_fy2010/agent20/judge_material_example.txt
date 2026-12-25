@@ -1,0 +1,18 @@
+Working directory: run every command as 'cd /root/w/repo && ...'.
+
+Your step: overall evaluation (PCAOB AS 2810) for ONE U.S.-listed company (industry: Services-Nursing & Personal Care Facilities), fiscal 2010. Question: how likely is it that the fiscal-2010 financial statements are materially misstated, by error or by fraud (intent does not matter), so that they would later need restatement or lead to an SEC accounting enforcement action?
+
+First read the file data/audit_v5/f10/runs/r50/tables/signals.md (with cat). It lists program-computed signals: quarterly expectation gaps (S-Q), figures printed differently in two documents (S-X), and revenue growth vs nonfinancial measures (S-B), followed by the two tables they come from. A signal is only a difference from an expectation; it is not evidence of fraud by itself.
+Then you may go back to the documents the tables came from, and only these: 10q_2010-05-06_2010-03-31, 10q_2010-08-09_2010-06-30, 10q_2010-11-04_2010-09-30, 10q_2010-11-12_2010-09-30_amended, 10K_FY2010, 10K_FY2009
+  `V5_AGENT=judge_simple python3 -m experiment.audit_v5.store f10 search "words" --docs 10q_2010-05-06_2010-03-31,10q_2010-08-09_2010-06-30,10q_2010-11-04_2010-09-30,10q_2010-11-12_2010-09-30_amended,10K_FY2010,10K_FY2009 [--max 20]`
+  `V5_AGENT=judge_simple python3 -m experiment.audit_v5.store f10 read <doc_id> [--start N] [--n 150]`
+Use them to look for the company's own explanation of the largest signals (MD&A, inventory and revenue notes) and to decide whether that explanation can be checked against other figures or is only management's word. Do not open any other file, do not use the web, and do not try to work out which real company this is.
+
+Most listed companies' statements are not materially misstated, and most signals have innocent causes (growth, seasonality, a new customer, an acquisition). Raise the probability only for a signal that is large relative to the company, whose innocent explanation is missing, contradicted by other figures, or only management's word.
+
+Write ONE JSON file data/audit_v5/f10/runs/r50/tables/judge_m_1.json (use python3) with keys:
+{"probability": 0.0, "summary": "two sentences", "issues": [{"rank": 1, "account": "", "signal_ids": ["SQ1"], "concern": "what might be misstated and in which direction", "innocent_explanation": {"found": true, "type": "verifiable|management_only|none", "text": ""}, "evidence": [{"doc_id": "", "line": 0, "quote": "exact text copied from read output"}]}], "signals_dismissed": [{"signal_ids": [], "why": ""}]}
+Give at most 3 issues, most suspicious first.
+
+Steps 1 and 2 have been done. Also read data/audit_v5/f10/runs/r50/tables/steps12.md (with cat): the risk profile (K1..), the fraud hypotheses (H1..) and the fraud-triangle table; 'counted' marks triangle items backed by a checked quote. Test EVERY hypothesis against the signals and the documents before you give the probability (Step 3, AS 1105 / AS 2305 / AS 2501): look for its footprint and for the evidence that would refute it. Pressure or opportunity alone is not evidence of misstatement; use the counted triangle items only to weigh how suspicious a supported hypothesis is. Add to your JSON the key "hypotheses": [{"id": "H1", "conclusion": "supported|refuted|uncertain", "why": "", "evidence": [{"doc_id": "", "line": 0, "quote": ""}]}], and in each issue the key "hypothesis_ids".
+Your final reply is one line: "done: output data/audit_v5/f10/runs/r50/tables/judge_m_1.json".

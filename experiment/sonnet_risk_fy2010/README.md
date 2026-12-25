@@ -79,3 +79,16 @@ Same method as the 30-firm run (FY2010, Sonnet 5.6, agent and direct arms on the
 - Direct arm: 15 of 20 runs named the firm despite the new masks (officer names, business descriptions, unmasked name variants and third-party names); 2 said they remembered the later SEC case (AgFeed, Assisted Living Concepts), so their direct scores are not blind.
 - Tokens: agent 12.4M in total (0.62M per firm, 6 calls), direct 3.9M (0.19M per firm), about 3.2x.
 - f17 has no 10-Q inside the fiscal year (direct read 10-Ks only); f05 and f19 had 2 10-Qs. Several direct agents ran `wc -l` or a no-op shell command against the Read-only rule; one step agent overwrote another's scratch file in /tmp (no output affected; outputs checked by `steps12 check` / `judge_simple check`).
+
+### Question change: "material misstatement (error or fraud)" instead of "fraud" (2026-12-25)
+
+Same 20 firms, same evidence (store, tables, Step 1-2 outputs unchanged). Only the scoring question changed in both arms: "materially misstated, by error or by fraud (intent does not matter), so that they would later need restatement or lead to an SEC accounting enforcement action" (`agent20/judge_material_example.txt`, `agent20/direct_material_example.txt`). Agent = 2 new judges (`judge_m_1/2.json`), direct = 20 new runs. Results `data/f20/question_change20.csv`, tokens `data/f20/tokens_question_change20.csv`.
+
+| | Agent old | Agent new | Direct old | Direct new |
+|---|---|---|---|---|
+| AUC (5 fraud vs 15 controls) | 0.50 | 0.43 | 0.63 | 0.49 |
+| Fraud above own controls (of 15) | 6 | 5 | 9 | 4.5 |
+
+- Scores rose for almost every firm (agent median about 0.05 -> 0.10), controls as much as fraud firms. Top under the new question: Anhui Taiyang (control, agent 0.71 / direct 0.62), Subaye (fraud, 0.63 / 0.65), United States Oil & Gas (control, 0.575 / 0.45; its FY2009 was restated).
+- Fraud ranks (agent new / direct new): Subaye 2/1, AgFeed 6/6-8, ICON Ten 12-14/11-13, SMF 18/14-16, Assisted Living Concepts 19/17-20. ICON and AgFeed moved up in the agent arm; SMF and ALC stayed at the bottom (no footprint in FY2010 filings, see `data/f20/miss_analysis.md`).
+- Caveat: labels are still AAER only. Under the new question, a control that later restated (not checked) would count as a true positive, so these AUCs understate the new question if any control restated.
