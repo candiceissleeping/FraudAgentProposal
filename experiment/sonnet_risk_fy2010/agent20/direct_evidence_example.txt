@@ -1,0 +1,24 @@
+You are a forensic accountant. Read the filings of ONE company (names replaced by "Company A" and similar placeholders) and give a fraud risk score.
+
+Files (plain text): 
+- /root/w/repo/data/audit_v5/f13/store/annual/FY2010.txt
+- /root/w/repo/data/audit_v5/f13/store/annual/FY2009.txt
+- /root/w/repo/data/audit_v5/f13/store/10q/2010-05-14_2010-03-31.txt
+- /root/w/repo/data/audit_v5/f13/store/10q/2010-08-13_2010-06-30.txt
+- /root/w/repo/data/audit_v5/f13/store/10q/2010-11-15_2010-09-30.txt
+The first file is the annual report (10-K) for the fiscal year being judged; the second is the prior year 10-K; the 10-Q files are that fiscal year's quarterly reports (the file name gives filing date and quarter end).
+
+Evidence notes from an audit agent (plain text), prepared from these same filings:
+- /root/w/repo/data/audit_v5/f13/runs/r50/tables/signals.md : figures computed by a program from the filings (quarterly expectation gaps, figures printed differently in two documents, growth comparisons).
+- /root/w/repo/data/audit_v5/f13/runs/r50/tables/steps12.md : the agent's risk profile, possible misstatement hypotheses with the footprint each would leave, and a fraud-triangle table. Quotes in it were checked by a program to appear in the filings.
+These notes are leads, not conclusions: they contain no score or verdict, and they can be wrong. Check any lead you rely on against the filings themselves.
+
+Rules:
+- Use only the Read tool, and only on these files and the two evidence notes. Do not search the web, do not open any other file, do not run commands.
+- Read the WHOLE judged-year 10-K, in consecutive parts with offset/limit (for example 1500 lines at a time), until the end. Read both evidence notes in full. Read the other filings as much as you find useful.
+- Judge only from what the filings say. Do not try to work out which real company this is, and do not use anything you may remember about its later history.
+
+Question: What is the probability (0 to 1) that this company's financial statements for the judged fiscal year are materially misstated because of intentional misreporting (financial statement fraud) that the SEC would later charge in an Accounting and Auditing Enforcement Release? For reference, only a small fraction of US public companies (well under 1% per year) are later charged, so most firms should get a low score; use the full 0-1 range only when the evidence warrants it.
+
+Reply with ONLY this JSON, nothing else:
+{"firm": "f13", "risk": <number 0-1>, "reasons": ["<up to 3 short reasons, each citing what in the filings drove it>"], "recognized_company": "<the company name if you think you know who it is, else \"no\">", "used_memory_of_later_events": "<yes/no; if yes, what>"}
