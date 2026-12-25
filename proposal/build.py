@@ -250,7 +250,11 @@ def style_headings(doc):
 
 
 # ---------------------------------------------------------------- citations
-order = []
+# refs_order.json holds the numbering steady while the citation check is still
+# changing sentences; delete it to renumber by first appearance.
+HELD = SRC / "refs_order.json"
+order = json.loads(HELD.read_text()) if HELD.exists() else []
+used = set()
 
 
 def cite(text):
@@ -260,6 +264,7 @@ def cite(text):
         for k in keys:
             if k not in order:
                 order.append(k)
+            used.add(k)
             nums.append(order.index(k) + 1)
         nums.sort()
         # compress runs like 3,4,5 -> 3-5 (template style)
@@ -435,6 +440,8 @@ def main():
 
     h = heading(doc, "參考文獻", 1)
     doc.paragraphs[-1].paragraph_format.page_break_before = True
+    if set(order) - used:
+        raise SystemExit(f"references no longer cited: {sorted(set(order) - used)}")
     missing = [k for k in order if k not in extra and KEY_ALIAS.get(k, k) not in meta]
     if missing:
         raise SystemExit(f"missing references: {missing}")
