@@ -1,0 +1,104 @@
+{
+ "firm": "m37",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m37/store/8k/2010-12-21_0001213900-10-005371.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-02-28_0001213900-11-001023.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-03-01_0001213900-11-001077.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-04-18_0001213900-11-002070.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-05-27_0001213900-11-002946.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-06-06_0001213900-11-003140.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-07-05_0001213900-11-003524.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-07-13_0001213900-11-003636.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-08-17_0001213900-11-004527.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-12-07_0001213900-11-006526.txt",
+  "/root/w/repo/data/audit_v5/m37/store/8k/2011-12-21_0001213900-11-006783.txt",
+  "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt",
+  "/root/w/repo/data/audit_v5/m37/store/10q/2011-05-16_2011-03-31.txt",
+  "/root/w/repo/data/audit_v5/m37/store/10q/2011-08-15_2011-06-30.txt",
+  "/root/w/repo/data/audit_v5/m37/store/10q/2011-11-14_2011-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "event",
+   "account": "note receivable; cash; interest income",
+   "direction": "unclear",
+   "what": "A loan to an unnamed 'non-related party' of RMB90 million in August 2011 was raised to RMB160 million ($25.2 million) in December, after its original November 28 expiry, and reported fully repaid by the day before the 10-K. No 8-K among those filed reports the loan or the increase, and the 10-K does not name the borrower or give a business purpose.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 4004, "quote": "which was increased to approximately $25,187,727 (RMB160,000,000) in December 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/10q/2011-11-14_2011-09-30.txt", "line": 1617, "quote": "This note expires on November 28, 2011"},
+   "amount": "$25,187,727, about 104% of 2011 pretax income ($24,162,140) and 34% of total assets; 2011 interest income on it about $425,000 (1.8% of pretax income)",
+   "innocent_explanation": "The 10-K says it bears 9% interest, is secured by land use right, assets and business operation rights, and was fully repaid as of March 28, 2012."
+  },
+  {
+   "type": "other",
+   "account": "advances to suppliers; cash; cost of revenue",
+   "direction": "unclear",
+   "what": "Advances to suppliers were absent at December 2010 and June 2011, appeared at about $3.8 million in Q3 and remained at year end, about four times inventory, although the company mines most of its raw material and says it keeps little inventory. The documents read give no purpose or counterparty.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/10q/2011-11-14_2011-09-30.txt", "line": 248, "quote": "3,803,692"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1923, "quote": "advances from suppliers of $3.76 million"},
+   "amount": "$3,825,386 at year end, about 16% of pretax income",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "contradiction",
+   "account": "dividends / retained earnings; due from shareholders",
+   "direction": "none",
+   "what": "The August 2011 amended 8-K says dividends of $1,375,829 were declared and paid to the founders in August 2010, while the 10-K gives total 2010 dividends to them of $653,028.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/8k/2011-08-17_0001213900-11-004527.txt", "line": 2664, "quote": "In August 2010, we declared and paid dividends to Signer 6 and Ms. Du in the amount of $1,375,829."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1619, "quote": "dividends to Signer 6 and Ms. Du in the amount of $653,028"},
+   "amount": "difference $722,801 (2010 period, about 4.5% of 2010 pretax income)",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "incentive",
+   "account": "net income / earnings per share",
+   "direction": "overstate_earnings",
+   "what": "Founder shares were escrowed against 2011 net income of $18.09 million, and reported net income of $18.01 million is just under the target but well above the 90% trigger ($16.28 million). The pressure to inflate is therefore limited; diluted EPS of $0.83 also clears the $0.66 threshold.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/8k/2010-12-21_0001213900-10-005371.txt", "line": 145, "quote": "$18.09 million for fiscal year 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 335, "quote": "the Company achieved the performance thresholds, and none was due to investors"},
+   "amount": "net income $18,013,507 is 99.6% of target and about $1.73 million above the 90% trigger (7% of pretax income)",
+   "innocent_explanation": "The agreement only requires 90% of the threshold."
+  },
+  {
+   "type": "other",
+   "account": "accounts receivable; allowance for doubtful accounts; revenue",
+   "direction": "unclear",
+   "what": "Receivables rose from $0.66 million to $5.4 million at September 30 and fell to $2.4 million at year end, with about $1.0 million past due at year end against none a year earlier and no allowance.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/10q/2011-11-14_2011-09-30.txt", "line": 224, "quote": "5,385,033"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1855, "quote": "primarily due to the subsequent collections made on our receivable balance"},
+   "amount": "past due about $1,016,995, 4.2% of pretax income",
+   "innocent_explanation": "The 10-K cites subsequent collections and no history of bad debts."
+  },
+  {
+   "type": "event",
+   "account": "none (financial reporting oversight)",
+   "direction": "unclear",
+   "what": "The interim CFO was dismissed in June 2011 and replaced by a CFO at a $60,000 salary whose hiring was tied to an investor escrow holdback. The 10-K still reports a material weakness for lack of US GAAP accounting staff.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/8k/2011-07-05_0001213900-11-003524.txt", "line": 49, "quote": "Patrick S.H. Chan was dismissed from the position of interim Chief Financial Officer"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1992, "quote": "a lack of accounting personnel with sufficient experience"},
+   "amount": "unknown",
+   "innocent_explanation": "The 8-K says the dismissal was not due to any disagreement."
+  },
+  {
+   "type": "contradiction",
+   "account": "research and development expense",
+   "direction": "unclear",
+   "what": "The 10-K reports $604,549 of 2011 R&D, paid to an unnamed external firm, but also states there were no R&D expenses in either of the last two years.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 403, "quote": "We have no expenses on research and development activities during each of the last two fiscal years."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1838, "quote": "we engaged an external firm to develop new products"},
+   "amount": "$604,549, 2.5% of pretax income",
+   "innocent_explanation": "The contrary sentence may be stale text carried over from an earlier filing."
+  },
+  {
+   "type": "correction",
+   "account": "preference shares",
+   "direction": "none",
+   "what": "The Q1 10-Q shows 634,338 preference shares outstanding at both March 31, 2011 and December 31, 2010, while later filings show 444,804; no correction notice was seen in the documents read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/10q/2011-05-16_2011-03-31.txt", "line": 277, "quote": "authorized, 634,338 shares"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 2790, "quote": "authorized, 444,804 shares issued and outstanding"},
+   "amount": "189,534 shares; no earnings effect",
+   "innocent_explanation": "none found"
+  }
+ ],
+ "overall_note": "The main concern is the large late-year loan to an unidentified party, together with unexplained supplier advances, in a company with a disclosed material weakness. No non-reliance filing or 2011 earnings release appears in what was read, and the make-good target gives only limited pressure because 90% of it was enough."
+}

@@ -1,0 +1,82 @@
+{
+ "firm": "m04",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m04/store/proxy/2010-04-22.txt",
+  "/root/w/repo/data/audit_v5/m04/store/proxy/2011-04-19.txt",
+  "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt"
+ ],
+ "findings": [
+  {
+   "type": "other",
+   "account": "revenue (emission control), deferred revenue",
+   "direction": "overstate_earnings",
+   "what": "The $2 million non-refundable fee from Arch Coal, a related party, was fully recognized by the end of 2011 ($0.7M in 2010, $1.3M in 2011), although the 10-K says further demonstrations were delayed to 2012 and the supply agreement is not final. The period over which up-front license fees are earned is a management estimate.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 1534, "quote": "we decided to delay additional demonstrations of our Enhanced Coal product"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 1528, "quote": "we recognized $1.3 million as revenue in 2011 and $.7 million in 2010"},
+   "amount": "$1.3M; 2.4% of revenue ($53.3M), 5.2% of the pretax loss ($25.2M)",
+   "innocent_explanation": "The fee is non-refundable and paid for license and development work; the demonstration services may have been substantially performed. The documents do not set out the earning pattern."
+  },
+  {
+   "type": "incentive",
+   "account": "refined coal revenue, cost of revenues",
+   "direction": "unclear",
+   "what": "Revenue is a named bonus metric, and 2011 revenue rose 139% partly because of $20 million of refined coal sales, made while demonstrating new facilities, at about cost. Gross presentation of these sales adds revenue but no margin.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/proxy/2011-04-19.txt", "line": 800, "quote": "such as revenue and working capital"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 1581, "quote": "the current year includes sales of RC totaling $20 million"},
+   "amount": "$20M; 37.5% of revenue; no material margin",
+   "innocent_explanation": "The 10-K discloses that the costs approximate the revenues (line 1585) and that title passes when production is complete. No 2011 revenue target is disclosed, so it cannot be tested whether one was just met."
+  },
+  {
+   "type": "incentive",
+   "account": "none",
+   "direction": "overstate_earnings",
+   "what": "Pressure to show progress was high: losses in each of 2009-2011, a $33M settlement payment, a $140M shelf registration and a $32.7M share sale in October-November 2011. GS can also require redemption if its investment plus a 15% return is not recovered.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 395, "quote": "selling 2 million shares of common stock for $15.25 per share"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 2726, "quote": "3,027"},
+   "amount": "net offering proceeds $32.7M; operating income $3.0M in 2011 against a $21.0M operating loss in 2010",
+   "innocent_explanation": "The swing is largely explained by $20.4M lower legal costs and a full year of refined coal facility rent."
+  },
+  {
+   "type": "other",
+   "account": "deferred tax assets, income tax benefit",
+   "direction": "overstate_earnings",
+   "what": "No valuation allowance is recorded on $18.6M of net deferred tax assets despite pretax losses in 2009, 2010 and 2011. This rests on management's judgment about future Section 45 and refined coal income, much of which was not yet under contract.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 4641, "quote": "No valuation allowance has been recorded"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 624, "quote": "but has not yet finalized any agreements with any third parties to do so"},
+   "amount": "$18.6M; 74% of the pretax loss; 2011 tax benefit $13.4M",
+   "innocent_explanation": "The losses are largely due to the Norit litigation and Carbon Solutions, both ended in 2011; leases on the first two facilities carry $160.5M of fixed payments; the loss carryforwards expire late."
+  },
+  {
+   "type": "other",
+   "account": "stockholders' equity, non-controlling interest or liabilities",
+   "direction": "none",
+   "what": "Proceeds from GS's Class B units were recorded in common stock, although GS has a liquidation preference and, in stated circumstances, can require Clean Coal to redeem the units for its unrecovered investment including a 15% return. This raises a question of debt or temporary-equity classification.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 1453, "quote": "GS may require its Class B Units to be redeemed by Clean Coal"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 3974, "quote": "the amount received from this transaction was recorded to common stock"},
+   "amount": "$19.6M net of tax recorded in equity (40% of total equity of $49.2M); $30M cash to the company",
+   "innocent_explanation": "There was no change of control, and redemption is conditional (uncured breach with at least $10M damage, or a shortfall after up to ten years)."
+  },
+  {
+   "type": "incentive",
+   "account": "compensation expense",
+   "direction": "unclear",
+   "what": "The annual plan pays up to 50% of salary (CEO) or 40% (others) with no disclosed thresholds, and the pool rose from $147,641 to $626,952 for 2010. The committee also extended and waived Crowfoot vesting conditions; the CFO sits on the board and recommends director pay.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/proxy/2011-04-19.txt", "line": 853, "quote": "$626,952, respectively, in the aggregate"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "$0.63M pool for 2010; 2.5% of the 2011 pretax loss",
+   "innocent_explanation": "The amounts are modest, all committees are stated to be independent, a financial expert chairs the audit committee, and overpayments may be reclaimed after a restatement. The 2011 award terms (2012 proxy) are not available."
+  },
+  {
+   "type": "incentive",
+   "account": "refined coal profit, deposits, compensation expense",
+   "direction": "unclear",
+   "what": "The CEO personally receives 3% of Refined Coal net profit and other participants 4%, measured on a cash-received basis. The plan was amended in November 2011, and the documents read do not describe the change.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m04/store/proxy/2011-04-19.txt", "line": 917, "quote": "Three percent of the net profit, if any, from Refined Coal activities"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m04/store/annual/FY2011.txt", "line": 2153, "quote": "Amended and Restated Refined Coal Activities Supplemental Compensation Plan dated November 9, 2011"},
+   "amount": "about $430,000 for 2010 (CEO $184,000); 2011 amount unknown (RC segment profit $18.0M)",
+   "innocent_explanation": "A cash-received basis limits the reward from accrual-based overstatement."
+  }
+ ],
+ "overall_note": "Nothing read shows a bonus threshold just met (none is disclosed), an auditor change, a material weakness or large non-audit fees (about $9,600 against $188,911 of audit fees in 2010), and no insider trading summary was provided, so insider selling could not be assessed. Concern rises modestly from financing pressure and judgment-heavy items (Arch fee timing, gross coal sales, no tax valuation allowance, GS unit classification), but none is shown here to be a misstatement."
+}

@@ -1,0 +1,79 @@
+{
+ "firm": "m22",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m22/store/8k/2011-02-23_0001185185-11-000220.txt",
+  "/root/w/repo/data/audit_v5/m22/store/8k/2011-03-09_0001185185-11-000264.txt",
+  "/root/w/repo/data/audit_v5/m22/store/8k/2011-05-19_0001185185-11-000761.txt",
+  "/root/w/repo/data/audit_v5/m22/store/8k/2011-05-26_0001185185-11-000806.txt",
+  "/root/w/repo/data/audit_v5/m22/store/8k/2011-09-14_0001185185-11-001533.txt",
+  "/root/w/repo/data/audit_v5/m22/store/8k/2012-01-25_0001185185-12-000125.txt",
+  "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt",
+  "/root/w/repo/data/audit_v5/m22/store/10q/2011-05-16_2011-03-31.txt",
+  "/root/w/repo/data/audit_v5/m22/store/10q/2011-08-12_2011-06-30.txt",
+  "/root/w/repo/data/audit_v5/m22/store/10q/2011-11-14_2011-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "contradiction",
+   "account": "property, plant and equipment; capital expenditures; cash",
+   "direction": "unclear",
+   "what": "The January 2012 release puts the two completed, self-funded projects at about $2.5M plus $3M ($5.5M, RMB 34.6M). The 10-K attributes all $6,663,431 of 2011 capex to these projects and also moves $838,936 of idle assets into them (about $7.5M), with no construction in progress left at year-end.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/8k/2012-01-25_0001185185-12-000125.txt", "line": 97, "quote": "Company A invested approximately $3 million (approximately 18.6 million RMB) in the facility"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1249, "quote": "The capital expenditures of $6,663,431 in 2011 was related to the Company’s natural gas and byproducts processing projects."},
+   "amount": "about $2.0M gap, about 20% of pretax income of $9,972,998 (about 6% of total assets)",
+   "innocent_explanation": "Release figures are approximate and may exclude reused idle equipment. The release also mentions a roughly $1M warehouse due for completion in Q1 2012, but the 10-K does not attribute any capex to it and shows no construction in progress."
+  },
+  {
+   "type": "correction",
+   "account": "accounts receivable; allowance for doubtful accounts",
+   "direction": "unclear",
+   "what": "The 10-K prints the December 31, 2010 aging as 88.00% current and 11.40% at 31-90 days, while all three 2011 10-Qs printed it as 96.40% and 3.03%, with no explanation. Aging also swings from 43.63% current at September 30, 2011 (16.44% at 91-120 days, 4.05% at 121-360) to 90.50% current and 0% in both buckets at year-end.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/10q/2011-11-14_2011-09-30.txt", "line": 1564, "quote": "96.40 |"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1237, "quote": "88.00 |"},
+   "amount": "8.4 points of the 2010 receivables, about $0.5M of $6.13M gross; September 30, 2011 balances over 90 days were about $0.97M (about 10% of annual pretax income)",
+   "innocent_explanation": "Q4 collections could have cleared the older balances (sales about $11.2M in Q4, gross receivables fell from $4.75M to $4.49M). No explanation is given for the changed 2010 comparative."
+  },
+  {
+   "type": "contradiction",
+   "account": "stock-based compensation; operating expenses; additional paid-in capital",
+   "direction": "overstate_earnings",
+   "what": "The 10-K says the $116,230 CFO and director option value was expensed evenly over Q3 and Q4 2011, but full-year option expense of $135,915 equals the nine-month figure and only $58,115 relates to these options. The Q4 half appears not to have been recorded.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/10q/2011-11-14_2011-09-30.txt", "line": 988, "quote": "The $116,230 estimated fair value of these stock options is being expensed evenly over the quarters ending September 30 and December 31, 2011."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1197, "quote": "options issued to chief financial officer and director were valued at $58,115."},
+   "amount": "$58,115, 0.6% of pretax income (2.6% of implied Q4 pretax income of $2,276,400); the $155,600 investor relations options also show only $77,800 expensed, with no vesting period disclosed",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "contradiction",
+   "account": "revenue (naphthalene oil)",
+   "direction": "unclear",
+   "what": "The January 2012 release says naphthalene oil sales began in July 2011. The 10-K and 10-Qs report naphthalene revenue from Q3 2010 ($869,040 in 2010) and $907,247 in the first half of 2011.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/8k/2012-01-25_0001185185-12-000125.txt", "line": 97, "quote": "Company A began selling Naphthalene oil, a by-product of the carbon black production process in July, 2011."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1178, "quote": "869,040 |"},
+   "amount": "$907,247 of first-half 2011 naphthalene revenue, 1.8% of annual revenue",
+   "innocent_explanation": "Probably a wrong year or date in the release: the February 2011 shareholder letter also says sales began in the third quarter of 2010."
+  },
+  {
+   "type": "event",
+   "account": "related party receivables; cash",
+   "direction": "none",
+   "what": "The company lent $2,615,993 interest-free to two significant shareholders in Q1 2010 (repaid June 2010). The 10-K shows this in MD&A and cash flows, but its Item 13 related-party section does not mention it.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/10q/2011-11-14_2011-09-30.txt", "line": 838, "quote": "Shareholder loans were interest free and due on demand."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1250, "quote": "the Company loaned $2,615,993 to two of the Company’s significant shareholders."},
+   "amount": "$2,615,993, 26% of 2011 pretax income (prior-year transaction)",
+   "innocent_explanation": "Fully repaid in June 2010, before the judged year."
+  },
+  {
+   "type": "contradiction",
+   "account": "none",
+   "direction": "none",
+   "what": "The 10-K gives production capacity of 35,000 tons at December 31, 2010 and 92% utilization for 2010, although the 25,000-ton wet line had started in October 2010 on top of 36,000 tons of dry capacity. The 10-Qs describe total capacity as 61,000 tons.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m22/store/10q/2011-08-12_2011-06-30.txt", "line": 1433, "quote": "Each production line has a capacity of 12,000 metric tons per annum. Total production capacity is 36,000 tons per annum."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m22/store/annual/FY2011.txt", "line": 1191, "quote": "61,000 and 35,000 tons per annum as of December 31, 2011 and 2010, respectively."},
+   "amount": "unknown",
+   "innocent_explanation": "Possibly a prorated or prior-year-period figure carried forward from the Q3 10-Q comparison."
+  }
+ ],
+ "overall_note": "The unexplained gap between the announced project cost and the capex in the 10-K, and the changed receivables aging, raise concern, and management itself reports ineffective internal control. Revenue and earnings tie to the quarterly reports, and no 8-K reports an auditor change, non-reliance, officer departure, new credit agreement or impairment; the May and September 2011 presentation exhibits contain no readable content, so any figures in them could not be checked."
+}

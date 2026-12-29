@@ -1,0 +1,101 @@
+{
+"firm": "m60",
+"reader": "r2",
+"documents_read": [
+"/root/w/repo/data/audit_v5/m60/store/nt/2008-03-18_NT_10-K.txt",
+"/root/w/repo/data/audit_v5/m60/store/nt/2009-08-11_NT_10-Q.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-09-15_UPLOAD_0000000000-09-051309.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-09-29_UPLOAD_0000000000-09-054535.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-10-05_CORRESP_0001193125-09-203713.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-10-21_UPLOAD_0000000000-09-059275.txt",
+"/root/w/repo/data/audit_v5/m60/store/nt/2009-11-10_NT_10-Q.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-11-18_CORRESP_0001193125-09-237824.txt",
+"/root/w/repo/data/audit_v5/m60/store/amend/2009-11-23_10-K-A_2008-12-31.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-12-07_UPLOAD_0000000000-09-068980.txt",
+"/root/w/repo/data/audit_v5/m60/store/amend/2009-12-21_10-K-A_2008-12-31.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-12-21_CORRESP_0001193125-09-257089.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2009-12-21_CORRESP_0001193125-09-257162.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-01-07_UPLOAD_0000000000-10-001160.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-01-08_CORRESP_0001193125-10-003474.txt",
+"/root/w/repo/data/audit_v5/m60/store/amend/2010-04-30_10-K-A_2009-12-31.txt",
+"/root/w/repo/data/audit_v5/m60/store/nt/2010-05-18_NT_10-Q.txt",
+"/root/w/repo/data/audit_v5/m60/store/10q/2010-05-21_2009-09-30_amended.txt",
+"/root/w/repo/data/audit_v5/m60/store/amend/2010-05-21_10-K-A_2009-12-31.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-05-25_UPLOAD_0000000000-10-029141.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-05-25_UPLOAD_0000000000-10-029142.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-05-26_UPLOAD_0000000000-10-029385.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-07_CORRESP_0001193125-10-134078.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-18_CORRESP_0001193125-10-142233.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-21_UPLOAD_0000000000-10-034848.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-23_CORRESP_0001193125-10-145115.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-28_UPLOAD_0000000000-10-036309.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-06-29_CORRESP_0001193125-10-149881.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-07-22_CORRESP_0001193125-10-163773.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-08-09_CORRESP_0001193125-10-183541.txt",
+"/root/w/repo/data/audit_v5/m60/store/letters/2010-08-11_CORRESP_0001193125-10-185801.txt",
+"/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt"
+],
+"findings": [
+{
+"type": "contradiction",
+"account": "warrant liability; change in fair value of warrant liability; additional paid-in capital; accumulated deficit",
+"direction": "overstate_earnings",
+"what": "About 3.96 million liability-classified warrants were exercised in 2011, but no fair value was moved from the warrant liability to equity (transfers nil, APIC credited only with the cash), so the carrying value of the exercised warrants appears to have been released into a 9.6 million non-cash gain. This is an inference from the roll-forward (26,193 - 9,571 = 16,622); 2010 exercises show the same pattern.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/letters/2010-06-07_CORRESP_0001193125-10-134078.txt", "line": 86, "quote": "should have been recorded as a warrant liability rather than equity when issued and should have been adjusted to estimated fair"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5313, "quote": "were exercised to purchase 3,960,000 shares and 4,626,650 shares, respectively"},
+"amount": "Estimated overstatement of 2011 pretax income of at least about 11.7 million (30% of 39.3 million): 3.96 million shares x (lowest 2011 close 4.16 - exercise price 1.21). At an assumed 8.00 average price it is about 26.9 million (68%). Non-cash and not tax-affected.",
+"innocent_explanation": "None found. The note also gives 2011/2010 exercise cash as 4.5/4.8 million while the cash flow statement shows 4,793/4,453 thousand, which looks swapped."
+},
+{
+"type": "correction",
+"account": "warrant liability; additional paid-in capital; non-operating gain or loss",
+"direction": "unclear",
+"what": "The 2009 10-K and Q3 2009 10-Q were restated because the warrants had been booked as equity. Management first judged restatement unnecessary and made it conditional on lender waivers because restating would likely have triggered a loan default; the SEC also reminded the company of the four-business-day Item 4.02 filing rule.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/letters/2010-06-07_CORRESP_0001193125-10-134078.txt", "line": 73, "quote": "such restatement would likely have triggered an event of default under the Company’s Amended and Restated Credit Agreement"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5308, "quote": "the warrants were considered a liability and were recorded at fair value upon issuance"},
+"amount": "2009 effect: net loss lower by 0.5 million, APIC lower by 5.2 million, warrant liability higher by 4.7 million. 2011 warrant gain is 9.6 million (24% of pretax income).",
+"innocent_explanation": "New guidance (ASC 815-40-15) applied late; non-cash and non-operating; lender waivers were obtained and the restatement was filed."
+},
+{
+"type": "event",
+"account": "account reconciliations; financial reporting controls generally",
+"direction": "unclear",
+"what": "The company filed late notices for the 2007 10-K, the Q2 and Q3 2009 10-Qs (Q3 citing changes in key accounting personnel) and the Q1 2010 10-Q (warrant and refinancing accounting), and reported a 2010 material weakness in monthly-close reconciliations. FY2011 says this was remediated in Q4 2011, while also saying a new ERP is needed to reduce current accounting constraints.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/nt/2009-11-10_NT_10-Q.txt", "line": 88, "quote": "recent changes in key accounting personnel"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5998, "quote": "In the Company’s 2010 Annual Report on Form 10-K, management reported a material weakness"},
+"amount": "unknown",
+"innocent_explanation": "Management and the new auditor both concluded controls were effective at December 31, 2011; late filings coincided with financing transactions and the industry downturn."
+},
+{
+"type": "sec_question",
+"account": "deferred tax assets valuation allowance; income tax provision",
+"direction": "unclear",
+"what": "The company promised to discuss uncertainties and material assumptions behind realization of deferred tax assets. FY2011 gives only a conclusory reason for the 19.5 million allowance and does not explain the evidence behind its 3.5 million decrease.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/letters/2009-10-05_CORRESP_0001193125-09-203713.txt", "line": 513, "quote": "the Company will provide additional disclosure that discusses the uncertainties surrounding the"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5262, "quote": "$19.5 million was recorded because the deferred tax assets may not be realized."},
+"amount": "Allowance fell 3.48 million (22.94 to 19.46), about 8.9% of pretax income.",
+"innocent_explanation": "The decrease is consistent with using net operating losses in a profitable year (NOL deferred tax asset fell from 14.2 to 12.2 million); the comment was made when no allowance had yet been recorded."
+},
+{
+"type": "sec_question",
+"account": "goodwill",
+"direction": "unclear",
+"what": "The SEC asked for valuation assumptions, sensitivity and headroom by reporting unit. FY2011 moved to a qualitative-only test with no 2011 assumptions or headroom; quantified headroom and sensitivity are given only for 2010.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/letters/2009-09-29_UPLOAD_0000000000-09-054535.txt", "line": 176, "quote": "Clarify whether the fair value of each of your reporting units is or is not"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 2102, "quote": "the Company concluded that there was no indication of the need for an"},
+"amount": "Goodwill 26.9 million (69% of pretax income)",
+"innocent_explanation": "ASU 2011-08 early adoption; 2010 headroom was large (81.3 million and 21.3 million) and 2011 results improved strongly."
+},
+{
+"type": "sec_question",
+"account": "revenue (percentage-of-completion, change orders)",
+"direction": "none",
+"what": "The company agreed to disclose revenue from claims and unapproved change orders if material. FY2011 describes percentage-of-completion accounting but gives no such amount and does not say whether it is immaterial.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m60/store/letters/2009-10-05_CORRESP_0001193125-09-203713.txt", "line": 137, "quote": "the Company will enhance its disclosure related to discussion of change orders, if material"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 2046, "quote": "oversight contracts using the percentage-of-completion method of accounting"},
+"amount": "unknown",
+"innocent_explanation": "Disclosure was promised only if material, so silence may mean the amounts are immaterial."
+}
+],
+"overall_note": "Concern is raised mainly by the 2011 warrant roll-forward, which shows no reclassification to equity for exercised warrants and so may overstate pretax income materially (non-cash), on top of an earlier warrant restatement and a 2010 material weakness. The SEC reviews closed without further comment, and the capital expenditure by segment, guarantor footnote and non-GAAP promises appear to have been kept, with nothing found in the letters pointing to misstated operating revenue or costs."
+}

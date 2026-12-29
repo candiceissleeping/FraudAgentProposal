@@ -1,0 +1,89 @@
+{
+ "firm": "m75",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m75/store/10q/2008-03-13_2007-06-30_amended.txt",
+  "/root/w/repo/data/audit_v5/m75/store/10q/2008-03-13_2007-09-30_amended.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2008-03-26_UPLOAD_0000000000-08-015877.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2008-04-28_CORRESP_0001104659-08-027411.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-03-17_UPLOAD_0000000000-09-013746.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-04-06_CORRESP_0001104659-09-022848.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-04-30_CORRESP_0001104659-09-027427.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-09-23_UPLOAD_0000000000-09-053321.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-09-28_CORRESP_0001104659-09-056568.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2009-10-09_CORRESP_0001104659-09-058521.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-01-12_UPLOAD_0000000000-10-001993.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-01-21_CORRESP_0001104659-10-002389.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-01-26_CORRESP_0001104659-10-002915.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-02-12_CORRESP_0001104659-10-006884.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-03-17_UPLOAD_0000000000-10-014823.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-04-06_CORRESP_0001104659-10-018564.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-04-23_UPLOAD_0000000000-10-022260.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-05-10_CORRESP_0001104659-10-027361.txt",
+  "/root/w/repo/data/audit_v5/m75/store/letters/2010-06-28_UPLOAD_0000000000-10-036233.txt",
+  "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "Policy benefit reserves (single premium immediate annuities); net income",
+   "direction": "unclear",
+   "what": "In Q4 2010 the company corrected an SPIA reserve error that had overstated net income for Q1-Q3 2010. The note calls it an 'overstatement' of reserves, which is inconsistent with overstated income, and Item 9A still reports effective controls.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 10273, "quote": "we adjusted for an overstatement of our single premium immediate annuity reserves that resulted in a cumulative overstatement of net income"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4781, "quote": "management has determined that we maintained effective internal control over financial reporting"},
+   "amount": "$1.2 million of net income, 2.8% of 2010 net income of $42.9 million (about 2.8% of pretax income of $65.3 million if grossed up at the 34.2% effective rate)",
+   "innocent_explanation": "Corrected within the fiscal year and small, so the full-year figures should reflect the correction."
+  },
+  {
+   "type": "correction",
+   "account": "Index annuity policy benefit reserves (embedded derivatives); amortization of DAC and deferred sales inducements",
+   "direction": "overstate_earnings",
+   "what": "The 10-Q/As for June and September 2007 restated for understated index annuity reserves ($14.6 million and $29.7 million) and reported a material weakness in data completeness, accuracy and monitoring. Restated Q3 2007 pretax income was $5.3 million against $11.3 million as first reported.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/10q/2008-03-13_2007-06-30_amended.txt", "line": 5690, "quote": "internal control over financial reporting existed at June 30, 2007 related to"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4775, "quote": "were effective as of December 31, 2010"},
+   "amount": "2007 net income reduced $4.0 million in Q2 and $3.9 million in Q3; the embedded derivative balance is $1,971 million at end-2010",
+   "innocent_explanation": "The error is three years before the judged year; management and the auditor report effective controls at December 31, 2010."
+  },
+  {
+   "type": "sec_question",
+   "account": "Fixed index annuity embedded derivative reserves; DAC and deferred sales inducement amortization",
+   "direction": "unclear",
+   "what": "After the SEC reissued its comment, the company proposed disclosing how it sets its own non-performance risk rate (yield curve of similarly rated U.S. financial companies), the rate range, and counterparty CDS rate ranges. The FY2010 MD&A policy and derivative sections and notes 2 and 5 give none of the method or ranges.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/letters/2010-01-26_CORRESP_0001104659-10-002915.txt", "line": 77, "quote": "by using the yield curve for similarly rated U.S. financial"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4718, "quote": "adjusted for our nonperformance risk related to those liabilities"},
+   "amount": "A 100 bp change in the discount rate moves pretax income by about $50.0-54.5 million net of DAC/DSI offset, roughly 77-83% of 2010 pretax income of $65.3 million",
+   "innocent_explanation": "The 100 bp sensitivity is still disclosed and the SEC closed its review in June 2010. No explanation for dropping the method and rate ranges was found."
+  },
+  {
+   "type": "sec_question",
+   "account": "Mortgage loans on real estate; loan loss allowance; realized losses",
+   "direction": "overstate_earnings",
+   "what": "The SEC challenged the usefulness of loan-to-value based on origination appraisals, and FY2010 still uses that basis. Of $113.0 million impaired loans, $82.0 million carry no specific allowance and share a $3.0 million general allowance; the rest of the $2.6 billion portfolio appears to have none.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/letters/2010-01-12_UPLOAD_0000000000-10-001993.txt", "line": 68, "quote": "disclose why you believe your loan to value ratio is meaningful to investors in the"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 3789, "quote": "may not be indicative of collateral values at the current reporting date"},
+   "amount": "2010 mortgage impairment provision $15.2 million (23% of pretax income); allowance $16.2 million on $2,615 million of loans (0.6%)",
+   "innocent_explanation": "The promised caveat language is included, appraisals are obtained when impairment indicators appear, and many loans have full or partial recourse."
+  },
+  {
+   "type": "sec_question",
+   "account": "Fixed maturity securities (mainly RMBS) and equity securities; OTTI losses",
+   "direction": "unclear",
+   "what": "The SEC questioned why long-duration losses were not impaired. The equity issue has largely gone, but below-investment-grade debt still has large losses older than 12 months, and most 2010 credit losses were additions on securities already impaired.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/letters/2009-09-23_UPLOAD_0000000000-09-053321.txt", "line": 69, "quote": "explain why losses of $11.6 million on equity"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 8281, "quote": "Additional credit losses on securities previously impaired"},
+   "amount": "Below-investment-grade losses of 12 months or more: $121.1 million (186% of pretax income); additional credit losses on previously impaired securities $19.3 million (30%); equity losses of 12 months or more only $0.7 million",
+   "innocent_explanation": "Company states it does not intend to sell, payments are current, RMBS are mostly senior tranches, cash-flow assumptions are disclosed, and unrealized losses fell substantially in 2010."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "Other promised disclosures appear in FY2010: DAC/DSI gross profit sensitivity, equity impairment policy with the 18-month limit, the LTV caveat, and named plaintiffs in legal proceedings. The compensation comments concerned the proxy, with drafts filed confidentially, and the S-3 comments concerned incorporation by reference and Part III.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/letters/2009-10-09_CORRESP_0001104659-09-058521.txt", "line": 1072, "quote": "incorporate the revised disclosures presented above in response to comment 2"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4728, "quote": "If estimated gross profits for all future years on business in force at December 31, 2010 were to increase by 10%"},
+   "amount": "A 10% change in estimated gross profits moves DAC/DSI by $61.4-69.2 million (94-106% of pretax income)",
+   "innocent_explanation": "The SEC stated in June 2010 that it had completed its review with no further comments."
+  }
+ ],
+ "overall_note": "The concern is raised somewhat by a 2010 in-year reserve error reported alongside effective controls, an earlier material weakness in index annuity reserves, the missing non-performance risk detail, and judgment-heavy mortgage and RMBS impairment estimates. It is lowered by the small size of the 2010 error, the SEC closing its review, and the absence of any 10-K/A or late-filing notice among these files; nothing read shows that the FY2010 annual figures are misstated."
+}

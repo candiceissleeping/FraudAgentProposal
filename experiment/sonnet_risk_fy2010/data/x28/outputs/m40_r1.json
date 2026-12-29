@@ -1,0 +1,73 @@
+{
+ "firm": "m40",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-01-13_0001299933-10-000138.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-02-01_0000950123-10-007079.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-02-02_0001299933-10-000405.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-04-26_0000950123-10-037971.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-05-13_0001299933-10-001953.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-07-26_0000950123-10-067893.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-08-13_0000950123-10-077266.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-10-06_0000950123-10-091588.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-11-01_0000950123-10-098538.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-11-03_0001299933-10-003912.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-11-12_0001299933-10-004056.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-11-17_0000950123-10-106598.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-12-03_0000950123-10-110612.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-12-15_0001299933-10-004450.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-12-17_0001299933-10-004479.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2010-12-23_0000950123-10-116323.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-01-03_0000950123-11-000029.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-01-27_0001299933-11-000283.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-01-31_0000950123-11-007016.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-02-01_0001299933-11-000342.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-02-01_0001299933-11-000355.txt",
+  "/root/w/repo/data/audit_v5/m40/store/8k/2011-02-14_0000950123-11-013195.txt",
+  "/root/w/repo/data/audit_v5/m40/store/annual/FY2010.txt",
+  "/root/w/repo/data/audit_v5/m40/store/10q/2010-11-05_2010-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "contradiction",
+   "account": "income taxes; unrecognized tax benefits",
+   "direction": "unclear",
+   "what": "The 10-K unrecognized-tax-benefit rollforward shows $3,440K of statute expirations and $4,313K of prior-year reductions for 2010, while the Q3 10-Q showed $601K of expirations and a $3,348K current-year net reduction through September. The year-end balance ($4,553K) is almost unchanged from September ($4,551K), and the 10-K narrative describes only a $0.65M reversal.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m40/store/10q/2010-11-05_2010-09-30.txt", "line": 3936, "quote": "(601"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m40/store/annual/FY2010.txt", "line": 9823, "quote": "(3,440"},
+   "amount": "Difference in statute-expiry line $2.84M (6.5% of 2010 pretax income of $43.5M); income statement effect in the rate reconciliation is only $652K (1.5%).",
+   "innocent_explanation": "Possibly a reclassification among rollforward lines with offsetting gross additions (10-K shows $3,806K additions); the documents do not explain it."
+  },
+  {
+   "type": "correction",
+   "account": "cash and cash equivalents; earning assets; net interest margin (2009 comparatives)",
+   "direction": "none",
+   "what": "December 31, 2009 balances and ratios are presented differently from the original release: earning assets went from $6.862B to $7.180B, $353M now shows as money market and interest-earning investments, and 4Q09 margin went from 3.33% to 3.28% (FY2009 3.52% to 3.50%). The 10-K calls its prior-year reclassifications insignificant.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m40/store/8k/2010-02-01_0000950123-10-007079.txt", "line": 694, "quote": "6,862,214"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m40/store/annual/FY2010.txt", "line": 6698, "quote": "Certain prior year amounts have been reclassified to conform to the 2010 presentation."},
+   "amount": "Earning assets differ by $317.5M (4.6%); no effect on net income.",
+   "innocent_explanation": "Apparently Federal Reserve balances are now included in interest-earning investments (10-K average balance footnote 7); net income is unchanged."
+  },
+  {
+   "type": "other",
+   "account": "securities gains; loss on extinguishment of debt",
+   "direction": "unclear",
+   "what": "Realized securities gains are a large part of 2010 earnings, especially in Q4, when net securities gains of $3.7M compare with GAAP pretax income of $5.8M. The same quarter absorbed $3.8M of debt extinguishment costs and a $3.3M discretionary bonus.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m40/store/8k/2011-01-31_0000950123-11-007016.txt", "line": 515, "quote": "3,713"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m40/store/annual/FY2010.txt", "line": 12625, "quote": "5,810"},
+   "amount": "Full-year net securities gains $13.2M = 30% of pretax income $43.5M; Q4 $3.7M = 64% of Q4 pretax income.",
+   "innocent_explanation": "Disclosed in the release and 10-K as portfolio and wholesale-funding deleveraging."
+  },
+  {
+   "type": "event",
+   "account": "business combination (subsequent event); goodwill",
+   "direction": "none",
+   "what": "The Monroe Bancorp acquisition (agreed October 2010, closed January 1, 2011, about $90.1M in stock) is disclosed in the 10-K as a subsequent event, with fair value accounting still incomplete. It does not enter the 2010 balances.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m40/store/8k/2011-01-03_0000950123-11-000029.txt", "line": 109, "quote": "$90.1 million."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m40/store/annual/FY2010.txt", "line": 6713, "quote": "On January 1, 2011, Company A acquired 100% of Monroe Bancorp in an all stock transaction."},
+   "amount": "$90.1M consideration; no effect on 2010 pretax income identified.",
+   "innocent_explanation": "Consistent between the 8-K and the 10-K."
+  }
+ ],
+ "overall_note": "The 2010 earnings, balance sheet and credit figures I compared agree between the releases and the 10-K, and the 8-Ks read show no auditor change, non-reliance or officer departure, which lowers concern; the unexplained tax-benefit rollforward difference is the main item to follow up. Coverage is partial: the long earnings releases, the 10-K and the Q3 10-Q were read only in selected parts, the Q1 and Q2 10-Qs were not opened, and Grep was unavailable."
+}

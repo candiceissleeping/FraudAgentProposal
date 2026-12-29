@@ -1,0 +1,71 @@
+{
+ "firm": "m64",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-01-23_0001354488-12-000253.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-02-02_0001354488-12-000408.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-04-13_0001354488-12-001825.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-04-30_0001354488-12-002075.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-09-28_0001354488-12-005096.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2012-12-31_0001354488-12-006636.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2013-01-07_0001354488-13-000036.txt",
+  "/root/w/repo/data/audit_v5/m64/store/8k/2013-01-11_0001354488-13-000149.txt",
+  "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt",
+  "/root/w/repo/data/audit_v5/m64/store/10q/2012-03-16_2012-01-31.txt",
+  "/root/w/repo/data/audit_v5/m64/store/10q/2012-06-14_2012-04-30.txt",
+  "/root/w/repo/data/audit_v5/m64/store/10q/2012-09-14_2012-07-31.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "accounts receivable; revenue",
+   "direction": "unclear",
+   "what": "Receivables from one global affiliated group rose from 37% to 51% of the total (about $1.80M to $3.87M, +115%) while its revenue rose about 52% (52% to 54% of total). No allowance is kept, and operating cash flow ($2.46M) was only 52% of net income.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 3216, "quote": "represented 51% and 37% of total accounts receivable balance"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 3213, "quote": "does not maintain any allowances for uncollectible receivables"},
+   "amount": "group receivables up about $2.07M, about 36% of pretax income of $5.76M; total receivables $7.58M, up 56% against revenue up 47%",
+   "innocent_explanation": "Strong revenue growth; total receivable days at Q4 (about 85) are close to Q3 (about 86), though above the prior-year Q4 (about 72). The documents give no specific reason for the group's build-up."
+  },
+  {
+   "type": "contradiction",
+   "account": "stock-based compensation expense (cost of services, SG&A); additional paid-in capital",
+   "direction": "overstate_earnings",
+   "what": "1,355,000 options were granted in FY2012 at a weighted fair value of $0.2227 (about $302K) and 1,310,000 are unvested at year end, yet expense was only $23,664 and unrecognized cost is stated as about $60,000. Quarterly expense was only $2,166 in Q3, after the large January 2012 grants.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 3151, "quote": "amounted to approximately $60,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 3201, "quote": "0.2227"},
+   "amount": "roughly $220K of grant value is in neither expense nor unrecognized cost (before forfeitures); the FY2012 expense shortfall is perhaps $50K-$100K under straight-line vesting (estimate), about 1-2% of pretax income",
+   "innocent_explanation": "none found; forfeitures of 69,585 shares are too small to explain the gap, and no forfeiture-rate assumption is disclosed"
+  },
+  {
+   "type": "event",
+   "account": "related-party disclosures; SG&A (rent, consulting fees)",
+   "direction": "none",
+   "what": "The CEO stepped down, her sister became Acting CEO, and the former CEO (still Chair) got a consulting agreement of up to $300,000 plus car and insurance; her affiliate is also the headquarters landlord. The 10-K notes say no subsequent events required disclosure and do not mention the consulting agreement or the sibling relationship.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m64/store/8k/2013-01-11_0001354488-13-000149.txt", "line": 47, "quote": "not to exceed $300,000 during the one year term"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 2592, "quote": "there are no events occurring in this period that required disclosure"},
+   "amount": "consulting up to $300K (5.2% of FY2012 pretax income, incurred in FY2013); affiliate rent $23,930-$29,087 per month",
+   "innocent_explanation": "The agreement is filed as a 10-K exhibit, the role change is described in Items 1, 1A and 7, the lease with the affiliate is noted in Note E, and Item 13 is deferred to the proxy statement. The sister relationship is in the December 31, 2012 8-K."
+  },
+  {
+   "type": "incentive",
+   "account": "SG&A (officer compensation)",
+   "direction": "none",
+   "what": "In January 2012 the company waived the CEO's bonus cap of 50% of salary on a one-time basis to pay a $175,000 discretionary bonus, raised her salary from $250,000 to $300,000 and granted 250,000 options.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m64/store/8k/2012-01-23_0001354488-12-000253.txt", "line": 43, "quote": "the Compensation Committee approved a discretionary bonus of $175,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 1456, "quote": "Seventh Employment Agreement Amendment, dated January 23, 2012"},
+   "amount": "$175,000, 3.0% of FY2012 pretax income",
+   "innocent_explanation": "Follows strong growth and is disclosed as approved by the Compensation Committee; the bonus is discretionary and no earnings target is stated."
+  },
+  {
+   "type": "contradiction",
+   "account": "revenue (MD&A narrative)",
+   "direction": "none",
+   "what": "MD&A states the revenue increase as about $9.3 million in one place and about $9.6 million in another, both as 46.6%. The statements support $9.3 million.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 851, "quote": "an increase of approximately $9.6 million, or 46.6%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m64/store/annual/FY2012.txt", "line": 651, "quote": "increased by approximately $9.3 million, or 46.6%"},
+   "amount": "$0.3M narrative difference, about 1% of revenue; face statements unaffected",
+   "innocent_explanation": "Drafting error; the income statement gives 29,227,167 less 19,933,182, or $9.29M."
+  }
+ ],
+ "overall_note": "The 8-Ks contain no earnings releases, guidance, auditor change, non-reliance, credit agreement, impairment or acquisition, and 10-K full-year revenue, pretax income and segment figures are consistent with the three 10-Qs (implied Q4 revenue $8.17M, pretax $1.39M, no unusual spike). Mild concern comes from the faster growth of receivables from one customer group with no allowance and the unreconciled stock option expense, which is small relative to pretax income."
+}

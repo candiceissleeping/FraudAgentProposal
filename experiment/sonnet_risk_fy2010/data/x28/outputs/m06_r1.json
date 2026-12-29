@@ -1,0 +1,105 @@
+{
+ "firm": "m06",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-01-31_0001193125-12-032346.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-02-07_0001193125-12-042706.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-03-22_0001193125-12-127282.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-03-27_0001193125-12-134642.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-04-30_0001193125-12-196376.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-05-08_0001193125-12-218575.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-05-21_0001193125-12-241867.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-06-01_0001193125-12-257323.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-07-31_0001193125-12-326001.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-10-25_0001193125-12-435582.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2012-10-30_0001193125-12-441647.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2013-02-01_0001193125-13-034825.txt",
+  "/root/w/repo/data/audit_v5/m06/store/8k/2013-02-07_0001193125-13-042475.txt",
+  "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt",
+  "/root/w/repo/data/audit_v5/m06/store/10q/2012-07-31_2012-06-30.txt",
+  "/root/w/repo/data/audit_v5/m06/store/10q/2012-10-30_2012-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "deferred taxes; accrued pension liabilities; assets and liabilities held-for-sale",
+   "direction": "unclear",
+   "what": "The 12/31/2011 balance sheet in the 10-K differs from the one in the interim 10-Qs: total liabilities 919.3 against 914.4, accrued pension 136.0 against 121.1, deferred tax liabilities 101.0 against 106.9. In the parts read, the only explanation is a generic reclassification note, while equity is unchanged.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/10q/2012-10-30_2012-09-30.txt", "line": 519, "quote": "914.4"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 2616, "quote": "919.3"},
+   "amount": "total liabilities and total assets +4.9; accrued pension +14.9 (about 51% of 2012 continuing pretax income of 29.3; balance sheet only)",
+   "innocent_explanation": "10-K line 3156: 'Certain balances in prior years have been reclassified to conform to current year presentation.' This may cover held-for-sale allocation and deferred tax netting, but it does not name these items."
+  },
+  {
+   "type": "other",
+   "account": "income taxes; unrecognized tax benefits; discontinued operations",
+   "direction": "unclear",
+   "what": "Releases of uncertain tax positions on previously divested businesses added a large benefit to discontinued operations and net income. The Q2 earnings release shows discontinued-operations income of 68.3 without mentioning this benefit, although the 10-Q and 10-K disclose it.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/8k/2012-07-31_0001193125-12-326001.txt", "line": 464, "quote": "68.3"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 1601, "quote": "tax benefits associated with changes in uncertain tax positions related to other previously divested businesses"},
+   "amount": "HR Management discontinued income 40.4 (net 32.5 as presented in MD&A), against net income of 100.6 and continuing pretax income of 29.3",
+   "innocent_explanation": "10-K attributes the fall in the unrecognized tax benefit liability largely to resolution of tax audits and lapse of statutes of limitations."
+  },
+  {
+   "type": "incentive",
+   "account": "operating expenses affecting EBITDA",
+   "direction": "overstate_earnings",
+   "what": "Guidance was raised during the year, and actual adjusted EBITDA of 239.5 finished just above the top of the final range (235 to 239). Performance restricted stock units granted in 2012 and 2011 pay out on EBITDA targets.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/8k/2012-10-30_0001193125-12-441647.txt", "line": 158, "quote": "Adjusted EBITDA of $235 to $239 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 4859, "quote": "payout based upon the extent to which the Company achieves certain EBITDA targets"},
+   "amount": "0.5 above the top of the range (about 1.7% of continuing pretax income)",
+   "innocent_explanation": "The beat is very small and adjusted EPS of 0.91 was inside its range of 0.89 to 0.92. The documents do not give the incentive EBITDA target."
+  },
+  {
+   "type": "contradiction",
+   "account": "none",
+   "direction": "none",
+   "what": "The 2011 adjusted EPS comparator moved from 0.92 (February 2012, including the later-sold business) to 0.77 (Q2) and then 0.75 (Q3 and 10-K). The last step followed a change in the Q4 2011 normalized tax rate to 24%, against an original 2011 normalized rate of 28%, which makes 2012 growth look larger.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/8k/2012-10-30_0001193125-12-441647.txt", "line": 1942, "quote": "We define a normalized tax rate for the 4th quarter of 2011 as 24%."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 1516, "quote": "0.75"},
+   "amount": "0.02 per share for the tax-rate step (0.77 to 0.75); non-GAAP only",
+   "innocent_explanation": "The step from 0.92 is mainly the discontinued-operations recast. Reported GAAP figures are not affected by the normalized rate."
+  },
+  {
+   "type": "other",
+   "account": "income tax expense",
+   "direction": "unclear",
+   "what": "The continuing-operations effective tax rate was 3.8% in 2012 against 27.4% in 2011, with a small tax benefit in Q4. The Q3 release had indicated a full-year adjusted rate of about 23%, and 2013 guidance is about 22%.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 1365, "quote": "3.8% in 2012 compared to 27.4% in 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 1741, "quote": "Effective tax rate to approximate 22%"},
+   "amount": "tax expense 1.1 on pretax 29.3; at 22% it would be about 6.4, a difference of about 5.3 (18% of pretax income)",
+   "innocent_explanation": "10-K cites geographic mix of income, partly offset by non-deductible goodwill impairment and internal restructurings. The adjusted rate excludes special items, so it is not directly comparable with the GAAP rate."
+  },
+  {
+   "type": "event",
+   "account": "goodwill; property held-for-sale; asset impairment",
+   "direction": "none",
+   "what": "Q2 2012 recorded a 46.0 goodwill impairment and a 42.6 headquarters held-for-sale impairment. No Item 2.06 8-K was among the filings, but the Q2 release, 10-Q and 10-K report the charges consistently.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/10q/2012-07-31_2012-06-30.txt", "line": 1850, "quote": "due to a $46.0 goodwill impairment charge"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 2208, "quote": "impairment of the entire $46.0 goodwill balance of this reporting unit"},
+   "amount": "88.6 (about 302% of continuing pretax income of 29.3)",
+   "innocent_explanation": "Triggered by the Information Management sale and the decision to sell the headquarters."
+  },
+  {
+   "type": "other",
+   "account": "postretirement benefit cost; allowance for doubtful accounts",
+   "direction": "overstate_earnings",
+   "what": "Two non-operating or estimate items are material to the small pretax base: a postretirement net benefit of 9.5 (including a 3.8 curtailment) and a fall in the doubtful-accounts allowance from 9.3 to 5.9. Neither is shown to be improper.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 4478, "quote": "postretirement benefit plan (benefit) cost was $(9.5) , $(3.4)"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 6124, "quote": "9.3"},
+   "amount": "postretirement benefit 9.5 (32% of pretax 29.3); allowance balance down 3.4 (12%)",
+   "innocent_explanation": "The benefit reflects a 2011 negative plan amendment and the disposal curtailment. The allowance schedule shows expense of 11.9 and deductions of 15.3, described mainly as write-offs."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "none",
+   "what": "The CEO and CFO changed in 2012 and the CIO resigned effective February 2013. No Item 4.01 or 4.02 was filed, and the 10-K reports an unqualified opinion and effective internal control.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/8k/2012-05-08_0001193125-12-218575.txt", "line": 58, "quote": "announced several planned management changes"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "unknown",
+   "innocent_explanation": "The changes were announced in advance alongside the sale of the Information Management business and the overhead realignment."
+  }
+ ],
+ "overall_note": "Headline revenue, EPS, cash and receivables in the year-end release agree with the 10-K, and there is no auditor change, non-reliance notice or restatement, which lowers concern. The points worth follow-up are the unexplained change in the 2011 year-end balance sheet, the large tax-reserve release, and a small beat of EBITDA guidance where incentives are EBITDA-based."
+}

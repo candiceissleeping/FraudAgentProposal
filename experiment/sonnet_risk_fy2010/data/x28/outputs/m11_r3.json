@@ -1,0 +1,88 @@
+{
+ "firm": "m11",
+ "reader": "r3",
+ "documents_read": ["/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt"],
+ "findings": [
+  {
+   "type": "other",
+   "account": "revenue; accounts receivable",
+   "direction": "overstate_earnings",
+   "what": "Type 1 contracts book the whole (typically 36-month) contract value times the compensation rate as a one-time fee once the customer releases the order, apparently before installation (Type 2 waits for acceptance). This gives management a direct lever to pull revenue forward in the first full year.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1657, "quote": "The amount is determined based on the agreed upon total contract value multiplied by the established compensation rates and revenue is recognized."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 829, "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866 compared to $1,018,566 for the quarter ended September 30, 2011."},
+   "amount": "Q4 gross revenue $7,652,866 = 41% of FY gross revenue $18,586,466; Type 1 share not disclosed",
+   "innocent_explanation": "The policy says the customer may not claw back or unreasonably withhold and must pay within 60-90 days; growth may reflect a start-up ramp."
+  },
+  {
+   "type": "contradiction",
+   "account": "accounts receivable; allowance for doubtful accounts; operating cash flow",
+   "direction": "overstate_earnings",
+   "what": "Receivables of $10.57M exceed the whole fourth quarter's gross revenue despite stated 60-90 day terms, with no bad debt expense or allowance, and operating cash flow is negative against $4.23M net income. This points to receivables that are aged, unbilled or not collectible.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1646, "quote": "No bad debt expense and no allowance for doubtful accounts have been recorded as of June 30, 2011 and 2012."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 844, "quote": "Net cash used by operations was $2,165,429"},
+   "amount": "Factored AR $10,567,669 = 60% of net revenue, 149% of pretax income; net income exceeds operating cash flow by $6,400,199 (90% of pretax income)",
+   "innocent_explanation": "Rapid growth and 60-90 day terms explain part of the balance; no aging or subsequent-collection data is given."
+  },
+  {
+   "type": "incentive",
+   "account": "selling and administrative expenses (commissions, bonus); revenue",
+   "direction": "overstate_earnings",
+   "what": "The CEO and former CFO received $1.41M of 'all other compensation' that includes commissions earned (mixed with tax reimbursements and allowances), far more than their bonuses, so those who control reporting were paid on booked sales. Bonuses (20-40% of base) depend on profitability and discretion, and base salary steps up 10% at a $200,000 trailing pretax profit.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 2058, "quote": "These amounts represent commissions earned, reimbursement of taxes, and automobile and office expense allowances."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 815, "quote": "7,089,856"},
+   "amount": "All other compensation $958,865 + $448,239 = $1,407,104 (19.8% of pretax income); bonuses $181,280 (2.6%). Pretax income is far above the $200,000 step-up trigger, so results did not just meet it.",
+   "innocent_explanation": "The commission portion is not separated from tax reimbursements and allowances; part of the pay was deferred or converted to stock."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The sole director is the CEO, who is also named Principal Financial Officer and signs as principal accounting officer: there is no independent director or audit committee. Management reports material weaknesses including segregation of duties and documentation.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1969, "quote": "is presently our sole director."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1959, "quote": "have limited segregation of duties"},
+   "amount": "unknown",
+   "innocent_explanation": "Small start-up smaller reporting company; a CFO with public company experience was hired."
+  },
+  {
+   "type": "event",
+   "account": "accrued compensation; selling and administrative expenses",
+   "direction": "unclear",
+   "what": "The CFO/director (13.2% holder) left 16 days before the 10-K was filed, with severance, and agreed to sell 7.0M of his shares. The part-time replacement, appointed in August 2012, is not among the 10-K signers.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1947, "quote": "Mr. Roth’s employment would terminate immediately."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 2255, "quote": "Principal Financial and Accounting Officer"},
+   "amount": "Deferred compensation $345,132 (4.9% of pretax income) plus salary $149,333, bonus $34,133; shares sold 2,614,300 and 4,385,700 to follow, price and buyer not disclosed",
+   "innocent_explanation": "A negotiated separation and mutual release; no disagreement is disclosed."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue; accounts receivable; debt",
+   "direction": "overstate_earnings",
+   "what": "The company depends on outside money: receivables are factored with recourse and it was selling convertible debentures and notes with warrants around and after year-end. Strong first-year profit and receivables support that financing.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 657, "quote": "we will need to raise capital to fund infrastructure needs"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1765, "quote": "an assigned account is not paid within 90 days of its invoice"},
+   "amount": "Factor balance $2,815,227; debentures $1,985,000 (June 2012) and $2,975,000 (Sept 2012); notes $1,825,000 (July-Aug 2012) plus a further $700,000 listed for Aug 24 that may duplicate the August notes",
+   "innocent_explanation": "Ordinary growth financing for a start-up."
+  },
+  {
+   "type": "other",
+   "account": "notes payable; related-party disclosures",
+   "direction": "none",
+   "what": "Item 13 omits the officer loans (interest forgiven), the employment of the CEO's wife, and the loan agreements with 14.8% holder Gary Elliston listed in the exhibits; it mentions only the factor principal's small shareholding and a former promoter.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 2183, "quote": "Loan Agreements (5), between Company A, Inc. and Gary Elliston*"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1764, "quote": "unpaid interest was forgiven and the remaining amounts due are non-interest bearing"},
+   "amount": "Notes to management employees $215,441 (3.0% of pretax income)",
+   "innocent_explanation": "The officer loans are disclosed in Note 6 and the wife's employment in Item 10."
+  },
+  {
+   "type": "sec_question",
+   "account": "security deposits (other assets)",
+   "direction": "unclear",
+   "what": "Security deposits rose to $2.14M, described as deposits 'assumed' from several customers to secure space on the customer's network. Their nature, counterparties and recoverability are unclear.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 1650, "quote": "The Company has assumed security deposits on systems and monthly recurring services from several customers."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m11/store/annual/FY2012.txt", "line": 974, "quote": "2,137,598"},
+   "amount": "$2,137,598 = 30% of pretax income; cash outflow $1,717,598",
+   "innocent_explanation": "The note says the deposits are necessary for the company's operations."
+  }
+ ],
+ "overall_note": "No proxy statement or insider trading summary was provided, so this rests on the 10-K alone; audit fees were $47,065 with $24,525 of audit-related and tax fees, and no auditor change is disclosed. Concern is raised substantially by up-front contract-value revenue, large unreserved receivables with negative operating cash flow, pay that includes commissions, one-person control with material weaknesses, and a CFO exit just before filing."
+}

@@ -1,0 +1,67 @@
+{
+"firm": "m21",
+"reader": "r2",
+"documents_read": [
+"/root/w/repo/data/audit_v5/m21/store/letters/2010-11-08_UPLOAD_0000000000-10-066398.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2010-11-18_CORRESP_0001193125-10-264027.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2010-11-29_UPLOAD_0000000000-10-071062.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2010-12-14_CORRESP_0001193125-10-280238.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2011-01-13_UPLOAD_0000000000-11-002804.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2012-02-15_UPLOAD_0000000000-12-008297.txt",
+"/root/w/repo/data/audit_v5/m21/store/letters/2012-02-16_CORRESP_0001193125-12-065170.txt",
+"/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt"
+],
+"findings": [
+{
+"type": "sec_question",
+"account": "segment disclosure (revenue, gross profit); goodwill reporting unit indirectly",
+"direction": "none",
+"what": "The SEC pressed twice on the single-segment conclusion, and the company argued it was one business (temporary contract staffing) with no manager responsible for a whole channel, without discussing healthcare (acquired January 2010, after the fiscal 2009 year under review). The FY2012 10-K shows separate IT and healthcare operating segments aggregated 'based on the nature of services', with no discussion of economic similarity or the other aggregation criteria, so the disclosure still looks thin.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m21/store/letters/2010-12-14_CORRESP_0001193125-10-280238.txt", "line": 22, "quote": "The Company is engaged in one primary business activity, “temporary contract staffing services”."},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 591, "quote": "The Company, which aggregates its IT and healthcare operating segments based on the nature of services"},
+"amount": "Healthcare revenue $11.0M of $101.8M (10.8%); no effect on pretax income",
+"innocent_explanation": "The SEC closed its review on 2011-01-13; the 10-K gives revenue and gross margin by channel, and healthcare margin (18.1%) is close to the IT channels (18.3%, 19.5%)."
+},
+{
+"type": "sec_question",
+"account": "related party transactions (cost of revenues / SG&A, accounts payable)",
+"direction": "none",
+"what": "The SEC challenged the 'arms-length' description of dealings with the former parent's affiliate; the company conceded it could not show market pricing for the New Delhi offshore contractor arrangement and promised to drop the wording. The promise was kept: the 10-K says 'negotiated agreements', and reports payments of $0 in 2012 against $882,000 in 2011.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m21/store/letters/2010-12-14_CORRESP_0001193125-10-280238.txt", "line": 159, "quote": "the Company will eliminate this characterization from future filings."},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3769, "quote": "These services were provided under negotiated agreements between the parties."},
+"amount": "2012: $0; 2011: $882,000 (49% of 2011 pretax income of $1,792,000)",
+"innocent_explanation": "The arrangements ended before 2012 (the note covers services 'Prior to January 1, 2012')."
+},
+{
+"type": "sec_question",
+"account": "equipment, software and leasehold improvements (capital expenditures)",
+"direction": "none",
+"what": "The SEC asked why 'maintenance-type' capital expenditures were capitalized; the company said they were new equipment and software, not repairs, and promised to reword. The FY2012 10-K no longer uses the label (though not the promised replacement sentence), and capitalized spending is small and below fixed-asset depreciation.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m21/store/letters/2010-11-18_CORRESP_0001193125-10-264027.txt", "line": 22, "quote": "These expenditures are not for repairs and maintenance of existing equipment."},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 1540, "quote": "capital expenditures and long-term facility lease deposits accounted for all uses of cash in"},
+"amount": "2012 capex $150,000 (4.3% of pretax income $3,484,000); depreciation $174,000",
+"innocent_explanation": "The policy note expenses repairs and maintenance that do not extend useful life."
+},
+{
+"type": "sec_question",
+"account": "discontinued operations (revenue, operating income)",
+"direction": "none",
+"what": "The SEC asked why the brokerage unit sold in January 2010 was not reported as discontinued operations; the company said its overhead and support costs could not be clearly distinguished. The 10-K still presents no discontinued operations, and this has no bearing on 2012 results.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m21/store/letters/2010-12-14_CORRESP_0001193125-10-280238.txt", "line": 169, "quote": "we are not able to distinguish all non-general corporate overhead."},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3927, "quote": "On January 11, 2010, the Company sold its brokerage operations service offerings"},
+"amount": "none for 2012; unit was under 8% of 2009 consolidated revenue",
+"innocent_explanation": "Sale occurred 11 days into 2010; the SEC completed its review without further comment."
+},
+{
+"type": "sec_question",
+"account": "treasury stock; short-term borrowings",
+"direction": "none",
+"what": "The 2012 tender offer review asked for 2011 repurchase detail and funding sources. The monthly figures supplied total 142,886 shares, matching the 10-K, and the 10-K shows the 2012 tender (429,886 shares) and year-end credit line borrowing consistently.",
+"source": {"doc": "/root/w/repo/data/audit_v5/m21/store/letters/2012-02-16_CORRESP_0001193125-12-065170.txt", "line": 168, "quote": "To the extent that available cash is not sufficient to fund the repurchase"},
+"compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3747, "quote": "During 2011 and 2010, the Company purchased 142,886 shares and nil shares"},
+"amount": "2012 repurchases $2.5M; borrowings $2.6M at year end",
+"innocent_explanation": "Year-end borrowing also funded the $6.7M special dividend, as disclosed."
+}
+],
+"overall_note": "No 10-K/A, 10-Q/A or NT filing was among the files provided, and the SEC comments concerned classification and disclosure, with the fiscal 2009 10-K review closed without any restatement; the only lingering weakness is the brief IT/healthcare segment aggregation disclosure. Nothing in these documents materially raises the concern that FY2012 earnings are misstated, and the certification wording fix promised in 2010 could not be checked because exhibit text is not in the 10-K file."
+}

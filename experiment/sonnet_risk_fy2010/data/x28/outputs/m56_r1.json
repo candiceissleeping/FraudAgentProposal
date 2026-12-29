@@ -1,0 +1,93 @@
+{
+ "firm": "m56",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-02-02_0001193125-12-036690.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-04-26_0001193125-12-186049.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-05-04_0001299933-12-001088.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-05-09_0001299933-12-001127.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-07-26_0001193125-12-316291.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-08-01_0001193125-12-328181.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-10-25_0001193125-12-435128.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2012-12-13_0001193125-12-500473.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2013-01-04_0001193125-13-003660.txt",
+  "/root/w/repo/data/audit_v5/m56/store/8k/2013-01-31_0001193125-13-031911.txt",
+  "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt",
+  "/root/w/repo/data/audit_v5/m56/store/10q/2012-05-08_2012-03-31.txt",
+  "/root/w/repo/data/audit_v5/m56/store/10q/2012-08-08_2012-06-30.txt",
+  "/root/w/repo/data/audit_v5/m56/store/10q/2012-11-05_2012-09-29.txt"
+ ],
+ "findings": [
+  {
+   "type": "other",
+   "account": "accrued warranty; cost of sales",
+   "direction": "overstate_earnings",
+   "what": "The implied fourth-quarter warranty accrual (full-year 4,214 less nine-month 3,819 = 395) is 0.8% of Q4 sales, against 1,006 (1.7%) in Q3 and 2.2% for the first nine months. The accrued balance fell from 5,600 to 4,692 while Q4 gross margin rose to 32.8% from 31.4%.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/10q/2012-11-05_2012-09-29.txt", "line": 1496, "quote": "Warranty expense accruals"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 4352, "quote": "4,214"},
+   "amount": "About $0.74 million below the nine-month accrual rate applied to Q4 sales; about 5.7% of the full-year pretax loss of $13.1 million (0.3% of annual revenue). This is an estimate derived from the two filings.",
+   "innocent_explanation": "The 10-K attributes lower accrued liabilities to lower volume and improved equipment reliability (line 1482). No Q4-specific explanation was found in the parts read."
+  },
+  {
+   "type": "sec_question",
+   "account": "goodwill; intangible assets",
+   "direction": "overstate_earnings",
+   "what": "Year-end equity of $280.9 million appears to exceed market capitalisation (about 24.6 million shares at a Q4 price range of $7.96-11.50, or about $196-283 million), with goodwill of $58.8 million and a semiconductor segment loss. The 10-K reports no impairment at October 1 and no trigger for an interim review.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/8k/2013-01-31_0001193125-13-031911.txt", "line": 440, "quote": "280,899"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1269, "quote": "there have been any events or circumstances that would require us to perform an interim goodwill impairment review"},
+   "amount": "Goodwill $58.8 million plus intangibles $19.0 million at risk; any impairment amount is unknown.",
+   "innocent_explanation": "The annual test at October 1, 2012 found no impairment. The 10-K describes a discounted cash flow method with market multiples as a check, in a cyclical industry."
+  },
+  {
+   "type": "other",
+   "account": "inventories; cost of sales",
+   "direction": "unclear",
+   "what": "Excess and obsolete inventory charges were $8.9 million for the year against $5.6 million for nine months, implying about $3.3 million in Q4, the largest quarter. The year-end reserve rose to $28.1 million while inventory fell to $62.3 million.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/10q/2012-11-05_2012-09-29.txt", "line": 1788, "quote": "approximately $5.6 million and $3.3 million for excess and obsolete inventory"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1355, "quote": "approximately $8.9 million and $5.8 million"},
+   "amount": "Q4 about $3.3 million, about 25% of the full-year pretax loss (1.5% of annual revenue).",
+   "innocent_explanation": "Industry downturn and lower demand forecasts; the reserve uses a one-year usage forecast."
+  },
+  {
+   "type": "other",
+   "account": "revenue; accrued liabilities (rebates, credits, penalties)",
+   "direction": "unclear",
+   "what": "The new purchase agreement with the largest customer (39% of sales) contains a lowest-price warranty with rebates, late-delivery price reductions, kit purchase credits, spare-part return rights and free field support under warranty. The 10-K says only that returns and allowances have historically been insignificant.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/8k/2012-08-01_0001193125-12-328181.txt", "line": 387, "quote": "prices set forth in this Agreement reflect the Seller"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 2696, "quote": "adjusted for estimated returns and allowances, which historically have been insignificant"},
+   "amount": "unknown (amounts in the agreement are redacted)",
+   "innocent_explanation": "The 8-K says it is a standard agreement replacing an expiring one, with no new business or orders."
+  },
+  {
+   "type": "correction",
+   "account": "purchase price (subsequent event; future goodwill)",
+   "direction": "none",
+   "what": "The Ismeca purchase price is given as about $57.4 million in the January 4 8-K and about $57.1 million in the 10-K. The Q4 release cites only the $54.5 million initial price.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/8k/2013-01-04_0001193125-13-003660.txt", "line": 49, "quote": "The aggregate purchase price was approximately $57.4 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 2763, "quote": "approximately $57.1 million"},
+   "amount": "$0.3 million difference; no effect on 2012 earnings",
+   "innocent_explanation": "The price is adjusted to actual net cash and net debt after closing; the acquisition closed after year-end."
+  },
+  {
+   "type": "correction",
+   "account": "none (non-GAAP measure)",
+   "direction": "none",
+   "what": "Q3 non-GAAP net loss was first reported as $0.7 million and later restated to $0.4 million to exclude acquisition costs. GAAP figures did not change.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/8k/2013-01-31_0001193125-13-031911.txt", "line": 175, "quote": "Non-GAAP results for the third quarter of 2012 were revised"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "$0.39 million of acquisition costs; non-GAAP only",
+   "innocent_explanation": "The release states the revision and its reason."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue",
+   "direction": "unclear",
+   "what": "Q4 sales of $50.7 million came in just above the top of the $45-50 million guidance after Q3 missed its roughly $60 million guidance. Q2 was near the top of its range.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/8k/2012-10-25_0001193125-12-435128.txt", "line": 162, "quote": "between $45 million and $50 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 4521, "quote": "50,714"},
+   "amount": "$0.7 million above the top of the range (1.4% of Q4 revenue)",
+   "innocent_explanation": "The Q4 release attributes it to recurring business in the semiconductor equipment group."
+  }
+ ],
+ "overall_note": "The GAAP sales, earnings, balance sheet, segment sales share and backlog figures compared between the releases, 10-Qs and 10-K agree, and no auditor change, non-reliance, impairment filing or new credit agreement appears in the 8-Ks. The main points to test are the low implied Q4 warranty accrual and the goodwill carrying value relative to market capitalisation, both of which are inferences from the filings rather than shown errors (the 10-K and 10-Qs were read selectively, not in full)."
+}

@@ -1,0 +1,82 @@
+{
+  "firm": "m75",
+  "reader": "r3",
+  "documents_read": [
+    "/root/w/repo/data/audit_v5/m75/store/proxy/2009-04-30.txt",
+    "/root/w/repo/data/audit_v5/m75/store/proxy/2010-04-28.txt",
+    "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt"
+  ],
+  "findings": [
+    {
+      "type": "incentive",
+      "account": "operating income (non-GAAP); DAC/DSI amortization; policy benefit reserves; invested assets",
+      "direction": "unclear",
+      "what": "New for 2010, named-executive bonuses depend on invested asset growth and ROAE based on management-defined operating income (plus gross production), and that measure excludes the 2010 litigation settlement ($27.3M net) and derivative effects ($38.2M). The numeric targets are not disclosed in these documents, so whether 2010 results just met them cannot be tested.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/proxy/2010-04-28.txt", "line": 886, "quote": "Invested Asset Growth and Return on Average Equity (\"ROAE\"), based on operating income"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 1224, "quote": "increased 7% to $108.9 million in 2010"},
+      "amount": "Operating income $108.9M vs net income $42.9M (pretax income $65.3M); computed operating ROAE about 12.9% on simple average equity including AOCI (the plan's own definition of average equity is not given)",
+      "innocent_explanation": "The 10-K says the excluded items are unrelated to core operations and reconciles operating income to net income; the 2010 proxy says targets were set as attainable with stretch."
+    },
+    {
+      "type": "contradiction",
+      "account": "policy benefit reserves (single premium immediate annuities); net income",
+      "direction": "unclear",
+      "what": "The quarterly note says an overstatement of SPIA reserves caused an overstatement of net income for Q1-Q3 2010, but overstated reserves would normally understate income. Either the wording or the direction of the Q4 correction is wrong, and it points to a reserve error in interim reporting.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 10273, "quote": "we adjusted for an overstatement of our single premium immediate annuity reserves that resulted in a cumulative overstatement of net income"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4787, "quote": "There were no changes in our internal control over financial reporting"},
+      "amount": "$1.2M of net income (2.8% of 2010 net income of $42.9M)",
+      "innocent_explanation": "Possibly a drafting error ('overstatement' for 'understatement' of reserves); the amount is small and was corrected within the year."
+    },
+    {
+      "type": "other",
+      "account": "deferred policy acquisition costs; deferred sales inducements; amortization",
+      "direction": "unclear",
+      "what": "Opportunity: DAC/DSI ($2.98B) is amortized on management's estimated future gross profits, and a 10% change in them moves the balance by more than a full year's pretax income. These estimates flow into the operating-income ROAE that now drives bonuses.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4728, "quote": "a 10% decrease in estimated gross profits for all future years would result in a $69.2 million decrease"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4727, "quote": "a $1.4 million increase in amortization of deferred policy acquisition costs"},
+      "amount": "+$61.4M / -$69.2M for a 10% change (94% to 106% of pretax income $65.3M); actual 2010 unlocking was a $1.7M expense",
+      "innocent_explanation": "2010 unlocking was small and reduced earnings, which does not suggest favorable manipulation."
+    },
+    {
+      "type": "event",
+      "account": "none",
+      "direction": "none",
+      "what": "In March 2010 the Company, the Executive Chairman and the CEO settled SEC allegations of inadequate 2006 proxy disclosure about buying a company wholly owned by the Chairman, accepting injunctions and penalties of $900,000 and $130,000. This bears on tone at the top and related-party disclosure.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/proxy/2010-04-28.txt", "line": 799, "quote": "March 3, 2010, the Company, Person 13 and Signer 14 entered into settlements with the SEC"},
+      "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+      "amount": "Penalties $1.03M to the individuals; no financial statement amount",
+      "innocent_explanation": "Proxy says the SEC made no fraud allegations and no allegations of misstated financial reporting."
+    },
+    {
+      "type": "other",
+      "account": "none",
+      "direction": "none",
+      "what": "Opportunity: only 7 of 12 directors are independent, the founder is Executive Chairman, and the CFO sits on the board. Audit Committee member A. J. Strickland (also Compensation Committee chair) is a director of Twenty Services, which the Chairman 52% owns; another member is of counsel to a law firm the company uses and the CEO's former firm.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/proxy/2010-04-28.txt", "line": 327, "quote": "Person 17 is a director of Twenty Services, Inc. and a former director of Statesman."},
+      "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+      "amount": "unknown",
+      "innocent_explanation": "Board determined these directors independent; the of-counsel member receives no compensation from the firm, a lead independent director was appointed in 2009, and one audit committee member is designated financial expert."
+    },
+    {
+      "type": "other",
+      "account": "other operating costs and expenses; property and lease costs",
+      "direction": "none",
+      "what": "Related-party payments in 2009: a construction firm owned by the spouse of an EVP/director ($332,665), aircraft and building leases from a company wholly owned by the Executive Chairman ($165,950), and travel services from a director's firm (about $2.1M).",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/proxy/2010-04-28.txt", "line": 1659, "quote": "The principal owner of Richardson Construction is Russell Richardson, the spouse of our Executive Vice President"},
+      "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+      "amount": "About $2.6M in total (about 3% of 2009 pretax income of $86.2M)",
+      "innocent_explanation": "Audit Committee ratified all; much of the travel firm payments are pass-through costs."
+    },
+    {
+      "type": "sec_question",
+      "account": "compensation expense; accrued liabilities",
+      "direction": "overstate_earnings",
+      "what": "The 10-K says expense under the new Short-Term Performance Incentive Plan is recognized only on compensation committee approval, which for 2010 performance would normally fall after year-end; this conflicts with accrual over the service period and with the MD&A saying 2010 incentive bonuses were incurred under the new plan. Ask when the 2010 cash and stock awards were expensed.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 9752, "quote": "Compensation expense under this plan is recognized upon approval of the incentive award by the compensation committee."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 1430, "quote": "including the implementation of a short-term incentive plan for senior management"},
+      "amount": "unknown; rough estimate from the proxy is about $0.75M at target and $1.5M at maximum for the five named executives (about 1-2% of pretax income), covering both 2010 plans",
+      "innocent_explanation": "The awards may have been approved or accrued before year-end (MD&A refers to bonuses incurred in 2010); the amount appears immaterial."
+    }
+  ],
+  "overall_note": "These documents raise opportunity and integrity considerations somewhat (new bonuses tied to management-defined operating-income ROAE, large judgmental DAC/reserve estimates, founder-linked governance, a 2010 SEC proxy settlement) but show no specific evidence that the FY2010 statements are materially misstated; bonus targets are undisclosed and no insider trading summary was among the files provided. KPMG was retained, 2009 non-audit fees were modest ($262K vs $1.41M audit fees), and the only error spotted is the small, oddly worded Q4 SPIA reserve adjustment."
+}

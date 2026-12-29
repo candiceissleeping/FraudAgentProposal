@@ -1,0 +1,80 @@
+{
+ "firm": "m55",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m55/store/proxy/2012-04-13.txt (lines 1-1943, 2900-3643)",
+  "/root/w/repo/data/audit_v5/m55/store/proxy/2011-04-15.txt (partial: lines 1560-2349, 6600-7098)",
+  "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt (partial: lines 1-250, 1500-3499, 7650-8699)",
+  "/root/w/repo/data/audit_v5/m55/store/tables/form4_quarterly.csv",
+  "/root/w/repo/data/audit_v5/m55/store/tables/form4.csv (lines 1-325, 600-832)",
+  "/root/w/repo/data/audit_v5/m55/store/tables/events.md",
+  "/root/w/repo/data/audit_v5/m55/store/8k/2012-05-16_0001193125-12-236820.txt",
+  "/root/w/repo/data/audit_v5/m55/store/8k/2012-12-12_0001193125-12-500071.txt",
+  "/root/w/repo/data/audit_v5/m55/store/8k/2013-02-06_0001193125-13-041188.txt",
+  "/root/w/repo/data/audit_v5/m55/store/8k/2013-03-19_0001193125-13-115353.txt",
+  "/root/w/repo/data/audit_v5/m55/store/8k/2013-04-03_0001193125-13-140604.txt"
+ ],
+ "findings": [
+  {
+   "type": "event",
+   "account": "none (opportunity/motive indicator; revenue and deferred revenues were later restated)",
+   "direction": "unclear",
+   "what": "Officer and director open-market sales jumped to 83 trades, 923,675 shares, $19.35M in 2013Q1, against about $1.1M-$1.4M in each of 2012Q3 and Q4. The sales ran from Feb 8 to Mar 11, 2013, between the Feb 6 earnings release and the Mar 19 late-filing notice; the General Counsel's holding fell to 200,000 shares by Mar 8, and the CEO and CFO also sold.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/tables/form4_quarterly.csv", "line": 20, "quote": "2013Q1,0,0,0,83,923675,19348175"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 64, "quote": "the Company decided that it needed to correct an error related to the manner in which it recognizes revenues"},
+   "amount": "$19.35M of sales; not a financial statement amount",
+   "innocent_explanation": "Sales followed the annual earnings release, many were option exercises, and the share price had risen to about $20-22. The documents do not say when the accounting error was identified or whether the sales were under trading plans."
+  },
+  {
+   "type": "correction",
+   "account": "service and product revenues, deferred revenues, income from operations",
+   "direction": "understate_earnings",
+   "what": "The 10-K restates 2010, 2011 and 2012 interim periods for warranty/maintenance revenue timing and reports material weaknesses. FY2012 revenue and operating income are above the Feb 6 release (411,657 and 22,704), and about $4.15M of revenue expected in 2013Q1 moved to prior years.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/8k/2013-02-06_0001193125-13-041188.txt", "line": 381, "quote": "22,704"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 2698, "quote": "24,327"},
+   "amount": "Operating income +$1.62M (8.4% of 2012 pretax income 19,367); revenue +$1.78M (0.4%) versus the release",
+   "innocent_explanation": "The company describes a timing correction with no change in lifetime contract revenue; Item 9A says the deficiencies resulted in audit adjustments."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue, operating expenses (adjusted operating income)",
+   "direction": "overstate_earnings",
+   "what": "2012 cash bonuses depend on revenue and adjusted operating income (CEO 100% of salary at target, up to 180%), and the integration bonus also requires a 2012 bonus factor of at least 100%. The 2012 targets are not disclosed in the documents read, so whether results just met them cannot be tested.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/8k/2012-12-12_0001193125-12-500071.txt", "line": 74, "quote": "of not less than 100%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 2646, "quote": "413,434"},
+   "amount": "Target/maximum CEO company bonus $450,000/$810,000; threshold distance unknown",
+   "innocent_explanation": "The plan has a restatement clawback for less favorable results. In 2011 the company missed target (66% bonus factor) and paid below target, which does not suggest results were pushed to the target that year."
+  },
+  {
+   "type": "incentive",
+   "account": "stock-based compensation; operating income",
+   "direction": "overstate_earnings",
+   "what": "2011-2012 performance options vest on combined non-GAAP operating profit per share (0% at or below 75% of an undisclosed target above $1.42). They were not expected to be earned in 2011 but were expensed in full in 2012, so 2012 results decided the outcome.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/proxy/2012-04-13.txt", "line": 1743, "quote": "Shares Outstanding (i.e., $1.42) actually achieved by the Company."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 1529, "quote": "these performance-based awards based on 2011 and 2012 performance were previously not expected to be earned"},
+   "amount": "My estimate of the combined measure is about $2.0 per basic share (2011 about 0.83, 2012 about 1.19); target and percentage earned unknown",
+   "innocent_explanation": "2012 acquisitions (amortization is excluded from the measure) and revenue growth could explain it; the committee may amend objectives for acquisitions."
+  },
+  {
+   "type": "contradiction",
+   "account": "stock-based compensation",
+   "direction": "unclear",
+   "what": "The proxy says in one place that any restatement of 2011-2012 'for any reason' cancels unearned or unvested performance options, and in another that only a less favorable restatement does. The April 2013 restatement raised 2011 results but lowered the 2012 nine-month results, so the wording matters to officers.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/proxy/2012-04-13.txt", "line": 1226, "quote": "restates its financial statements for any reason for the two fiscal years 2011-2012"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 3256, "quote": "The Company has restated herein its audited consolidated financial statements"},
+   "amount": "unknown (February 2011 grant to named officers: 406,000 performance options)",
+   "innocent_explanation": "The detailed grant terms (line 1775) use the 'less favorable' condition; the shorter sentence may be a loose summary."
+  },
+  {
+   "type": "event",
+   "account": "operating expenses (transition charge)",
+   "direction": "unclear",
+   "what": "The CEO left by mutual agreement at the May 2012 annual meeting and the COO succeeded him; a $1.7M transition charge was recorded in 2012Q1. The CFO signing the 10-K is in the same role as before.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m55/store/proxy/2012-04-13.txt", "line": 1044, "quote": "On March 19, 2012, the Company announced that Signer 1 would be leaving the Company"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m55/store/annual/FY2012.txt", "line": 2163, "quote": "Separation Agreement dated June 13, 2012 between the Company and Signer 1"},
+   "amount": "$1.7M (about 9% of 2012 pretax income)",
+   "innocent_explanation": "Announced, orderly succession; no accounting disagreement is mentioned."
+  }
+ ],
+ "overall_note": "Concern is raised by the revenue-recognition restatement with material weaknesses, revenue and operating-profit based incentives whose 2012 thresholds are undisclosed, and heavy officer selling just before the late-filing notice. It is lowered by no related-party transactions, an independent audit committee, the same auditor (PwC) with modest non-audit fees (2011: about $119K against $992K audit), a below-target 2011 bonus and an upward timing correction."
+}

@@ -1,0 +1,89 @@
+{
+ "firm": "m46",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m46/store/letters/2010-01-14_UPLOAD_0000000000-10-002501.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2010-01-20_CORRESP_0001193125-10-008967.txt",
+  "/root/w/repo/data/audit_v5/m46/store/amend/2010-03-24_10-K-A_2010-01-31.txt",
+  "/root/w/repo/data/audit_v5/m46/store/10q/2010-09-17_2010-07-31_amended.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-02-23_UPLOAD_0000000000-11-011756.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-03-22_UPLOAD_0000000000-11-017712.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-03-23_UPLOAD_0000000000-11-017990.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-03-29_CORRESP_0000930413-11-002350.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-04-04_UPLOAD_0000000000-11-020782.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-04-20_UPLOAD_0000000000-11-024556.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-04-27_CORRESP_0000930413-11-003186.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-04-28_UPLOAD_0000000000-11-026586.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-05-04_CORRESP_0000930413-11-003668.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-08-19_UPLOAD_0000000000-11-050323.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-08-25_CORRESP_0001193125-11-232379.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-09-12_CORRESP_0001193125-11-245465.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-10-05_UPLOAD_0000000000-11-058776.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-10-14_CORRESP_0001193125-11-271961.txt",
+  "/root/w/repo/data/audit_v5/m46/store/letters/2011-11-08_UPLOAD_0000000000-11-065021.txt",
+  "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "Trade accounts receivable; term receivables; allowance for doubtful accounts; system and software revenue",
+   "direction": "overstate_earnings",
+   "what": "The staff asked about the term receivable allowance, and the company called it immaterial (under 1% of receivables). In the judged year billed trade receivables rose 34% against 7% revenue growth, and long-term term receivables rated BB+ or lower roughly tripled (15,161 to 45,298), while the allowance is only 5,331 and still combined.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-09-12_CORRESP_0001193125-11-245465.txt", "line": 120, "quote": "The allowance associated with term receivables, long-term was less than one percent of trade receivables and term receivables, long-term."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 3542, "quote": "45,298"},
+   "amount": "Billed trade receivables up 44,857 (4.1% of revenue, 31.7% of pretax income); BB+ and lower long-term balance up 30,137 (21.3% of pretax income). These are balances, not a measured misstatement.",
+   "innocent_explanation": "The 10-K attributes higher term receivables to higher revenue, reports no net receivables over 60 days past due and no collection problems with the largest accounts; fourth-quarter revenue was also higher. No concession or write-off problem is disclosed."
+  },
+  {
+   "type": "contradiction",
+   "account": "Service and support revenue; system and software revenue (VSOE allocation under multiple-element arrangements)",
+   "direction": "unclear",
+   "what": "For term arrangements over $2 million, the first response said VSOE rested on a bell-curve study with over 80% of renewals within +/-15%, but the second said all stand-alone renewals were at one price point without exception. The second response also withdrew the stated-renewal-rate method described for some perpetual licenses, where only 70% of transactions fall within +/-20%.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-09-12_CORRESP_0001193125-11-245465.txt", "line": 163, "quote": "where over 80% of the population falls within +/- 15% of VSOE"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-10-14_CORRESP_0001193125-11-271961.txt", "line": 82, "quote": "subsequent stand-alone renewals were at this price point without exception."},
+   "amount": "unknown; the company says the perpetual minority with the weaker range is under 2% of total software product license revenue",
+   "innocent_explanation": "The company says stated renewal rates were planned for three countries but never used, and that out-of-range arrangements defer PCS at VSOE. No explanation found for the 80% versus 100% difference. The staff closed its review on 2011-11-08, and the FY2013 10-K still describes VSOE only generically (line 3126)."
+  },
+  {
+   "type": "sec_question",
+   "account": "Income tax expense; uncertain tax position liability",
+   "direction": "unclear",
+   "what": "The staff questioned the large international-operations line in the rate reconciliation, and the company promised to show Subpart F separately. The judged year still nets foreign rate benefit, withholding taxes and reserves in one line that offsets all statutory tax (2% effective rate), with no line labelled Subpart F.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-09-12_CORRESP_0001193125-11-245465.txt", "line": 190, "quote": "we will present the tax impact of Subpart F outside of this line item in subsequent filings."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 3963, "quote": "Impact of international operations including withholding taxes and other reserves"},
+   "amount": "International line (50,275) = 35.6% of pretax income 141,335; statute-lapse release of unrecognized tax benefits 7,553 = 5.3% of pretax income",
+   "innocent_explanation": "A separate 'Repatriation of foreign subsidiary earnings' line (12,661) probably carries the Subpart F effect, so the promise may be kept in substance. Lower foreign rates and Irish earnings are disclosed."
+  },
+  {
+   "type": "sec_question",
+   "account": "Goodwill",
+   "direction": "none",
+   "what": "The company promised to state in future 10-Ks whether its reporting unit was at risk of failing step one. The judged 10-K says only that the unit passed, with no at-risk or substantially-in-excess statement.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-09-12_CORRESP_0001193125-11-245465.txt", "line": 47, "quote": "In future Form 10-K filings, we will disclose whether or not our reporting unit was at risk of failing step-one."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 2975, "quote": "Our reporting unit passed this step of the goodwill analysis."},
+   "amount": "Goodwill 535,932; no impairment indicated",
+   "innocent_explanation": "Fair value is measured by market capitalization, which from the disclosed share count and price range is well above book equity of 1,033,479, so this is a disclosure omission and not a likely impairment."
+  },
+  {
+   "type": "other",
+   "account": "Revenue; accounts receivable (related parties)",
+   "direction": "unclear",
+   "what": "Not raised in any letter: revenue from customers that share directors with the company rose from 35,944 to 56,878 in the judged year.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 5275, "quote": "Certain members of our Board of Directors also serve on the board of directors for some of our customers."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 5284, "quote": "56,878"},
+   "amount": "Increase of 20,934 = 1.9% of revenue; total 5.2% of revenue",
+   "innocent_explanation": "Management says the transactions were at arm's length and related receivables were not significant."
+  },
+  {
+   "type": "incentive",
+   "account": "none",
+   "direction": "overstate_earnings",
+   "what": "In the 2011 proxy contest the company rejected an activist's $17 per share proposal as undervaluing its prospects, which creates pressure to show improving results afterwards. The staff's proxy comments concerned solicitation support, not accounting.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m46/store/letters/2011-03-29_CORRESP_0000930413-11-002350.txt", "line": 247, "quote": "Entities undervalues the Company and its future prospects."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m46/store/annual/FY2013.txt", "line": 440, "quote": "Responding to actions by activist shareholders can be costly and time-consuming"},
+   "amount": "unknown",
+   "innocent_explanation": "Judged-year growth is explained by verification product sales, contract renewal timing and acquisitions; an incentive alone is not evidence of misstatement."
+  }
+ ],
+ "overall_note": "The two amendments (an omitted shareholder vote result and missing XBRL files) and the tender offer and proxy letters point to no accounting errors or control weaknesses, and the 2011 accounting review closed without restatement, with the offshore cash and volatility disclosure promises kept, which lowers concern. What raises it modestly is receivables growing much faster than revenue with weaker credit mix in the judged year, and the inconsistent VSOE descriptions, neither of which shows a misstatement on its own."
+}

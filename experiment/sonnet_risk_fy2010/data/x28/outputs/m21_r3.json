@@ -1,0 +1,90 @@
+{
+ "firm": "m21",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m21/store/proxy/2011-04-11.txt",
+  "/root/w/repo/data/audit_v5/m21/store/proxy/2012-04-16.txt",
+  "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt (in part)",
+  "/root/w/repo/data/audit_v5/m21/store/annual/FY2011.txt (balance sheet only)",
+  "/root/w/repo/data/audit_v5/m21/store/tables/form4.csv",
+  "/root/w/repo/data/audit_v5/m21/store/tables/form4_quarterly.csv",
+  "/root/w/repo/data/audit_v5/m21/store/tables/events.md",
+  "/root/w/repo/data/audit_v5/m21/store/10q/2012-08-10_2012-06-30.txt (in part)",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-07-25_0001193125-12-313435.txt (in part)",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-08-23_0001193125-12-366871.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2013-01-29_0001193125-13-027218.txt"
+ ],
+ "findings": [
+  {
+   "type": "other",
+   "account": "unbilled receivables; revenues",
+   "direction": "unclear",
+   "what": "Year-end unbilled receivables rose from $1,495k to $2,927k (+96%) while revenue rose 14% and billed receivables about 4%; the 2010 balance was $1,664k. The text read gives no explanation, so this is the main balance to test (subsequent billing, client time approval, cutoff).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 1857, "quote": "2,927"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 2653, "quote": "Unbilled receivables represent amounts recognized as revenues based on services performed"},
+   "amount": "Increase of $1,432k: 41% of pretax income of $3,484k, 1.4% of revenue of $101,838k. This is a balance change, not a measured misstatement.",
+   "innocent_explanation": "Billing timing under client contract terms (the policy says these are invoiced later). DSO was reported flat at 47 days, and higher activity is cited for working capital growth."
+  },
+  {
+   "type": "incentive",
+   "account": "revenues; earnings per share",
+   "direction": "overstate_earnings",
+   "what": "2012 CEO and CFO cash bonuses depend on consolidated revenue and EPS targets (10% subjective), with generally no payout below 85% of target and a 150% cap reached above 120%; business leaders also had an EPS measure. The numeric targets and 2012 payouts are not disclosed in the documents, so whether results just met a threshold cannot be tested.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/proxy/2012-04-16.txt", "line": 603, "quote": "tied to the achievement of the Company’s consolidated revenue and earnings per share targets"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 2082, "quote": ".64"},
+   "amount": "At-goal bonuses: CEO $150k, CFO $120k. 2012 revenue was up 14% and diluted EPS was $0.64 against $0.30.",
+   "innocent_explanation": "Bonuses are small relative to the company and capped. EPS also benefited from fewer shares after the 2012 repurchases (diluted 3,361k against 3,756k)."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The CFO sold about 14,000 shares in December 2012 and 45,050 shares between January 31 and March 6, 2013, after the January 29 earnings release and before the March 22 10-K filing. The Form 4 summary shows no officer or director sales from 2009Q3 through 2012Q3.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/tables/form4.csv", "line": 75, "quote": "2013-01-31,S,17350,7.66,D,67700"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "About 59,000 shares, roughly $440k (my sum of the Form 4 rows). Directors sold another 22,500 shares over the same two quarters. The CFO still held over 54,000 shares after the last sale listed.",
+   "innocent_explanation": "The sales follow large exercises of low-priced options in December 2012, made around the $2.00 special dividend, and came at higher prices after the earnings release. No trading plan is mentioned."
+  },
+  {
+   "type": "incentive",
+   "account": "stock-based compensation expense",
+   "direction": "unclear",
+   "what": "155,000 performance shares were awarded in 2012 (the CFO received a 30,000-share award in July), 50,000 were forfeited and 105,000 remain outstanding. The performance conditions are not described in the passages read, so their triggers cannot be compared with the 10-K.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3302, "quote": "The grant date fair value of performance shares awarded in 2012 was $5.71."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3308, "quote": "performance shares amounted to $509,000"},
+   "amount": "Unrecognized expense of $509k; total 2012 stock compensation expense of $242k (6.9% of pretax income).",
+   "innocent_explanation": "Vesting is spread over an estimated 2.8 more years, which dilutes any pressure on a single year."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "Executive turnover was high: the CEO resigned in September 2011, other officers left in 2011, a business head left in March 2012 and the Chief Operating Officer resigned effective September 2012. The CFO stayed throughout.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/8k/2012-08-23_0001193125-12-366871.txt", "line": 48, "quote": "resignation as Chief Operating Officer of the registrant effective September 7, 2012"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 4048, "quote": "$120,000 of severance cost during 2012 related to a change in executive leadership"},
+   "amount": "Severance of $120k in 2012 (3.4% of pretax income) and $407k in 2011.",
+   "innocent_explanation": "Leadership restructuring after the CEO change; the 10-K cites elimination of several executive positions and a realigned sales leadership structure."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "Two founder Co-Chairmen each owned about 30.5% in March 2012, which concentrates control. The other non-executive directors are stated to be independent, though one audit committee member is a former iGATE executive; UHY remained auditor with no non-audit fees in 2010 or 2011.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/proxy/2012-04-16.txt", "line": 1353, "quote": "Signer 3 and Signer 1 each own approximately 32% of our outstanding common stock."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 4055, "quote": "None."},
+   "amount": "Audit fees $120,600 in 2011; other fees zero. Fees for 2012 are not in the documents read.",
+   "innocent_explanation": "The audit committee has a designated financial expert, met five times in 2011 with full attendance, and pre-approved all audit fees."
+  },
+  {
+   "type": "other",
+   "account": "accounts payable; cost of revenues; SG&A",
+   "direction": "none",
+   "what": "The only material related-party flow disclosed, outsourcing bought from the former parent iGATE ($882k in 2011, $914k in 2010), was nil in 2012. The 10-K is consistent with the 2012 proxy.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/proxy/2012-04-16.txt", "line": 1378, "quote": "aggregate amount paid for these services was $882,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3769, "quote": "the Company paid iGATE Global Solutions $0, $882,000 and $914,000"},
+   "amount": "$0 in 2012.",
+   "innocent_explanation": "Not a concern on the face of the documents."
+  }
+ ],
+ "overall_note": "The one item that raises concern is the near doubling of unbilled receivables at year end, in a year when officer bonuses depended on revenue and EPS; it is a reason to test revenue cutoff, not evidence of misstatement. Against that, results grew steadily by quarter, gross margin fell, the bad debt allowance rose, operating cash flow improved and no restatement, auditor change or control weakness is disclosed in what was read."
+}

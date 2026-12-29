@@ -1,0 +1,95 @@
+{
+ "firm": "m45",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m45/store/proxy/2011-04-29.txt",
+  "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt",
+  "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt",
+  "/root/w/repo/data/audit_v5/m45/store/8k/2013-03-19_0001144204-13-016210.txt",
+  "/root/w/repo/data/audit_v5/m45/store/8k/2012-09-28_0001144204-12-053562.txt",
+  "/root/w/repo/data/audit_v5/m45/store/manifest.csv"
+ ],
+ "findings": [
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "All three independent directors left the board on January 3, 2012, and at the April 2012 proxy date one director was the whole audit and compensation committees. That weakens oversight of 2012 reporting (opportunity).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 288, "quote": "Person 13 is the sole member of the Audit Committee and the Compensation Committee."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 3021, "quote": "/s/ Signer 2"},
+   "amount": "unknown",
+   "innocent_explanation": "Management and board turnover; the member is described as independent and an audit committee financial expert, and a further director signs the 10-K. The proxy also shows he had a prior business relationship with the new CEO (lines 591-592)."
+  },
+  {
+   "type": "incentive",
+   "account": "Goodwill; impairment loss",
+   "direction": "unclear",
+   "what": "The new CEO received 750,000 options on April 30, 2012, priced on post-grant trading and exercisable only at share-price hurdles of $1.50 to $4.00. This gives a possible motive to take charges early (big bath) in 2012, when a Q2 goodwill impairment was booked, and to show a recovery later.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 797, "quote": "The options granted to Person 1 become exercisable in installments"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 1927, "quote": "loss on goodwill in the amount of $2.1 million during the year ended December 31, 2012."},
+   "amount": "$2,071,000; 52% of the 2012 pretax loss, 4.3% of revenue",
+   "innocent_explanation": "Market capitalization declined, a third-party firm was used, and the year-end test showed no further impairment (10-K lines 1132-1136, 1921-1932)."
+  },
+  {
+   "type": "sec_question",
+   "account": "Revenue; costs and estimated earnings in excess of billings",
+   "direction": "overstate_earnings",
+   "what": "A 2012 percentage-of-completion estimate revision added about $0.6 million of gross profit in a loss year, and Adjusted EBITDA is a factor in management incentive pay. Ask which quarter it was booked, what supports the self-perform and scope assumptions, and whether the change in scope was customer-approved.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 1870, "quote": "resulting in approximately $0.6 million in additional gross profit."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 1262, "quote": "We also use Adjusted EBITDA as a"},
+   "amount": "about $0.6 million; 15% of the pretax loss, 1.3% of revenue",
+   "innocent_explanation": "The 10-K attributes it to self-performing certain work and scope changes. Adjusted EBITDA was negative in 2012, and no 2012 bonus threshold is disclosed."
+  },
+  {
+   "type": "event",
+   "account": "Revenue; related party disclosures",
+   "direction": "unclear",
+   "what": "The company received a contract of about $745,000 from a customer buying equipment from eSite, an entity the former CEO invested in, and the former CEO lent that customer up to $650,000 for the purchase. Revenue on this contract could depend on related-party financing and is not shown in the related-party revenue table.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 608, "quote": "our former Chief Executive Officer provided this customer with a loan in an amount up to $650,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 2451, "quote": "The Company received a contract for approximately $745,000"},
+   "amount": "contract about $745,000 (1.6% of 2012 revenue); portion recognized in 2012 unknown",
+   "innocent_explanation": "The customer is not itself described as a related party, the arrangement is disclosed, and no contract over $25,000 was signed with eSite."
+  },
+  {
+   "type": "incentive",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The CEO appointed in January 2012 had earlier consented to an SEC injunction for recklessly failing to prevent misleading statements about another company's prospects of meeting revenue and earnings targets. This is relevant to the attitude side of the fraud triangle.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 314, "quote": "regarding Zomax’s prospects of meeting quarterly revenue and earnings targets"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "unknown",
+   "innocent_explanation": "The matter dates from 2005, concerned another company, and was settled without admitting or denying the charges."
+  },
+  {
+   "type": "event",
+   "account": "Convertible notes payable",
+   "direction": "none",
+   "what": "The COO, a director, holds the company's $2.5 million note, cut his salary to $75,000 for April to December 2012, and extended the note's maturity two days before the 10-K was filed. This points to cash pressure and a personal creditor interest in reported condition.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 513, "quote": "Person 3’s current base compensation is $75,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 2057, "quote": "from April 1, 2014 to July 1, 2014."},
+   "amount": "$2,457,301 outstanding at December 31, 2012 (15% of total assets)",
+   "innocent_explanation": "Cost reduction under the restructuring; the note and its terms are fully disclosed."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The CFO resigned in September 2012 with $235,000 severance and accelerated vesting of 150,000 restricted shares, and a new CFO took over for the year-end close. The new CFO holds options with share-price hurdles.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/8k/2012-09-28_0001144204-12-053562.txt", "line": 72, "quote": "Person 2 is entitled to severance payments in the aggregate amount of $235,000"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 498, "quote": "60, became our Chief Financial Officer on September 26, 2012."},
+   "amount": "$235,000; 6% of the pretax loss",
+   "innocent_explanation": "The press release says he resigned to pursue other opportunities and would assist the transition; the 10-K reports no auditor disagreements."
+  },
+  {
+   "type": "contradiction",
+   "account": "Stock-based compensation",
+   "direction": "unclear",
+   "what": "The proxy sets the April 2012 option exercise price as the average over 30 trading days after April 30, but the 10-K says the average over 20 trading days after grant was used.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m45/store/proxy/2012-04-30.txt", "line": 797, "quote": "during the 30 trading days following April 30, 2012"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m45/store/annual/FY2012.txt", "line": 2143, "quote": "marketplace during the 20 trading days following the grant date"},
+   "amount": "unknown; total 2012 stock-based compensation was $500,440",
+   "innocent_explanation": "The terms may have been changed before stockholder approval or the 10-K may describe other grants; not confirmed in the documents read."
+  }
+ ],
+ "overall_note": "No 2012 bonus or equity threshold is shown to have been just met (the company lost $3.96 million, Adjusted EBITDA was negative, the written incentive plan dates from March 2013), Grant Thornton continued with audit fees and no tax fees through 2011, and the manifest lists no insider trading summary, so officer selling could not be assessed. Concern is raised mainly by weak oversight and management turnover (opportunity), with the $0.6 million estimate revision, the goodwill charge and the former CEO's customer financing as items to test, none of which is shown to be a misstatement."
+}

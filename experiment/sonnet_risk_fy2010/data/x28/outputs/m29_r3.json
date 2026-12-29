@@ -1,0 +1,92 @@
+{
+ "firm": "m29",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m29/store/proxy/2008-07-07.txt",
+  "/root/w/repo/data/audit_v5/m29/store/proxy/2010-04-09.txt",
+  "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "contradiction",
+   "account": "Inventory impairment expense; inventories; customer deposits; accounts payable; income tax",
+   "direction": "unclear",
+   "what": "Note 19 says Q2 customer deposits and accounts payable were adjusted by $1.9M and $1.7M and inventory by $3.7M, with a $1.8M tax benefit, but only $3,771,702 was expensed. The 10-K does not show where the other side of the liability adjustments went, and errors found at the year-end count were booked to Q2, the quarter of the $9.2M gain.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 4237, "quote": "the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2569, "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702"},
+   "amount": "$3,771,702 expense = 77% of pretax income $4,883,028 and 4.6% of sales; liability adjustments of about $3.6M are not reconciled",
+   "innocent_explanation": "System conversion in May 2010 caused process and reporting errors; a material weakness over inventory, depository and intercompany reconciliations is disclosed. The liability adjustments may be balance sheet reclassifications, but the documents do not say so."
+  },
+  {
+   "type": "other",
+   "account": "Deferred tax asset; income tax benefit; net earnings",
+   "direction": "overstate_earnings",
+   "what": "A tax benefit of $780,346 was recorded on positive pretax income, driven by releasing the valuation allowance and booking about $2.2M more benefit from acquired Superior NOLs. The deferred tax asset rose to $2.84M with no allowance although continuing operations had a $3.56M operating loss.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3643, "quote": "booked an additional approximately $2.2 million tax benefit from Superior net operating losses"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 1481, "quote": "(3,564,849"},
+   "amount": "about $2.4M valuation allowance line in the rate reconciliation ($2,460,858) = 50% of pretax income",
+   "innocent_explanation": "The NOLs became usable to offset the debt settlement income recognized in 2010; management says the remaining benefit is more likely than not realizable."
+  },
+  {
+   "type": "incentive",
+   "account": "Notes payable and line of credit; inventory; earnings",
+   "direction": "overstate_earnings",
+   "what": "Two bank covenants were failed at year-end 2010 (tangible net worth 15.2M vs 17.75M; liabilities to net worth .77 vs .75) and debt service coverage passed narrowly (1.47 vs 1.40), with the revolver fully drawn and maturing June 2011. This gives pressure to support inventory, receivables and earnings.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 472, "quote": "As of December 31, 2010 the Company was not in full compliance of the loan covenants"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2788, "quote": "available but unused borrowing capacity on the revolver was $0"},
+   "amount": "about $4.3M owed on the bank notes ($3,499,887 revolver plus $833,331 term note)",
+   "innocent_explanation": "Management believes the non-compliance was cured as of March 31, 2011; the bank renewed and increased the facility in May 2010."
+  },
+  {
+   "type": "event",
+   "account": "Sales; cost of goods sold; accounts payable",
+   "direction": "unclear",
+   "what": "NTR Metals became a major stockholder in 2010, gave the CEO a voting proxy on 3M shares and received an option on the CEO's shares, and in the same year accounted for 27% of sales and 11.6% of purchases. No customer or supplier exceeded 10% in 2009 or 2008, and pricing terms are not disclosed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3774, "quote": "During 2010, the Company sold approximately $22 million of precious metals and bullion to NTR Metals."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 170, "quote": "in 2010, 27.0% of our sales and 11.6% of our purchases were transactions with NTR Metals"},
+   "amount": "sales about $22M = 27% of revenue; purchases about $11M; payable $752,647",
+   "innocent_explanation": "Precious metals are priced at current market and actively traded; the relationship is disclosed."
+  },
+  {
+   "type": "incentive",
+   "account": "Gain on debt settlement; EBIT; officer bonus expense",
+   "direction": "unclear",
+   "what": "Half of the president's minimum bonus depends on EBIT growing at least 6%, and half of the CEO's on the stock rising at least 10%. 2010 EBIT (pretax plus interest) was about $5.27M vs $1.10M in 2009, met only because of the $9.2M gain; both hurdles were cleared by a wide margin, not just met.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/proxy/2010-04-09.txt", "line": 1592, "quote": "upon our EBIT (earnings before interest and taxes) having increased at least 6%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 1514, "quote": "(9,198,570"},
+   "amount": "contingent halves are about $62,500 (president) and $106,250 (CEO) at minimum salaries; gain = 188% of pretax income",
+   "innocent_explanation": "The gain comes from a court-approved settlement with a receiver and is shown separately on the income statement."
+  },
+  {
+   "type": "contradiction",
+   "account": "Stockholder transaction disclosure (NTR purchase price)",
+   "direction": "none",
+   "what": "The 10-K states NTR paid the receiver-controlled lender $3,600,000 for 3,000,000 shares in one place and $3,000,000 in others.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 171, "quote": "for a cash purchase price of $3,600,000 paid to SIBL by NTR"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3408, "quote": "to TICKA’s assignee, NTR Metals for $3,000,000"},
+   "amount": "$600,000 difference",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "sec_question",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The auditor billed for responding to SEC comment letters on the 2008 10-K and the 2009 10-Qs. The subjects of the comments are not described.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/proxy/2010-04-09.txt", "line": 583, "quote": "professional services in connection with responding to SEC comment letters"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 249, "quote": "ITEM 1B. UNRESOLVED STAFF COMMENTS."},
+   "amount": "unknown",
+   "innocent_explanation": "The 10-K reports no unresolved staff comments."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "unclear",
+   "what": "Opportunity: a controlled company with no compensation or nominating committee, where the CEO-chairman recommends executive pay and holds about 65% voting power including proxies and the lender agreement. Two lender-nominated independent directors resigned in March 2009 and were not replaced.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/proxy/2010-04-09.txt", "line": 1398, "quote": "recommendations of our Chief Executive Officer, Dr. L.S. Smith"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 242, "quote": "We do not have an internal audit group"},
+   "amount": "unknown",
+   "innocent_explanation": "A three-member independent audit committee remains, the auditor has served since 2004 with no change, no officer turnover appears, and the resignations followed the lender's receivership."
+  }
+ ],
+ "overall_note": "Concern is raised by the unreconciled $3.77M book-to-physical adjustment amid a material weakness, a large tax benefit from acquired NOLs, covenant pressure and a new major stockholder that is also the largest trading counterparty. No insider trading summary was among the files, the proxies predate 2010 pay decisions, and the bonus hurdles were not narrowly met."
+}

@@ -1,0 +1,92 @@
+{
+ "firm": "m18",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m18/store/proxy/2009-04-24.txt",
+  "/root/w/repo/data/audit_v5/m18/store/proxy/2010-04-21.txt",
+  "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "incentive",
+   "account": "deferred income tax asset; income tax benefit; net income",
+   "direction": "overstate_earnings",
+   "what": "A judgmental partial release of the valuation allowance, based on management's estimate of 2011 income, added $156,830 to a year with only $251,836 of pretax income. Without it, net income would be about $97,600 instead of $254,449.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1255, "quote": "The net deferred tax benefit of $156,830 resulted from the release of a portion of our deferred tax valuation reserves"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1418, "quote": "The positive evidence is strong enough for us to conclude that we will realize sufficient levels of taxable income in 2011"},
+   "amount": "$156,830; 62% of pretax income of $251,836; 0.2% of revenue",
+   "innocent_explanation": "Profitable in 2010, 2009, 2007 and 2006, NOL usage since 2002, and most of the allowance ($7.36M) is retained."
+  },
+  {
+   "type": "other",
+   "account": "inventories; cost of products sold; line of credit availability",
+   "direction": "overstate_earnings",
+   "what": "Inventory rose 14.6% while revenue rose 3.4%, in a year with slow-moving writedowns and lower vendor rebates. Pretax profit is thin and the credit line borrowing base depends on inventory, so a small valuation error would turn the year into a loss.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1188, "quote": "primarily attributable to writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1788, "quote": "13,048,104"},
+   "amount": "Inventory $14,950,933 vs $13,048,104 (+$1,902,829); a 1.7% overstatement of the balance (about $252,000) would eliminate pretax income",
+   "innocent_explanation": "Eleven temporary Halloween stores (four in 2009) and a new December store; writedowns were recorded; year-end physical counts produced only a small true-up."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue; EBITDA; accrued compensation",
+   "direction": "unclear",
+   "what": "The 2010 officer bonus (up to 20% of salary) depends 25% on comparable store sales growth, 25% on total sales and 50% on EBITDA, but the thresholds are not disclosed. Comparable sales were slightly positive (+0.7%) and revenue rose 3.4%, while computed EBITDA fell about 33%, so there is no visible sign that results just met a target.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/proxy/2010-04-21.txt", "line": 1933, "quote": "of total sales and 50% of the bonus upon the achievement of certain levels of"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1248, "quote": "primarily attributable to the decrease in incentive compensation expense in 2010 as compared to 2009"},
+   "amount": "EBITDA (operating income + depreciation + amortization) about $2.35M in 2010 vs $3.49M in 2009; maximum bonus is small (20% of roughly $335,000, $201,000 and the CFO's salary)",
+   "innocent_explanation": "Lower incentive compensation expense fits the weaker EBITDA; 2009 bonuses were discretionary and equal to 10% of salary."
+  },
+  {
+   "type": "correction",
+   "account": "warrant liability; additional paid-in capital; accumulated deficit; change in fair value of warrants",
+   "direction": "unclear",
+   "what": "A warrant wrongly carried in equity since fiscal 2009 was corrected in Q4 2010 as an immaterial error, without restating 2009. Management still concluded that internal control was effective, and the year-end value uses 40% implied volatility against about 108-109% used elsewhere.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 3962, "quote": "as an immaterial correction of an error"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 2990, "quote": "implied volatility of 40%"},
+   "amount": "APIC reduced $613,651, accumulated deficit reduced $592,818; 2010 gain $10,833 (4% of pretax income); liability $10,000",
+   "innocent_explanation": "Arises from applying ASC 815-40-15; the effect on operating results is small."
+  },
+  {
+   "type": "contradiction",
+   "account": "operating and financing cash flows (2009 comparative)",
+   "direction": "none",
+   "what": "The cash flow statement shows 2009 operating cash flow of $3,512,256, but selected data and MD&A show $3,256,482 and compute the 2010 decline from the latter. The $255,774 difference equals the 2009 payments for financing costs.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 2745, "quote": "3,512,256"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1460, "quote": "compared to $3,256,482 in 2009, a decrease of $2,699,155"},
+   "amount": "$255,774",
+   "innocent_explanation": "A prior-year reclassification (the notes mention reclassifications) that was not carried into MD&A and selected data."
+  },
+  {
+   "type": "contradiction",
+   "account": "non-cash financing disclosure (preferred stock conversions)",
+   "direction": "none",
+   "what": "The cash flow supplement reports $539,400 of Series B conversions in each of 2010, 2009 and 2008. The equity statement shows $74,400 for 2009 and $34,447 for 2008, which points to weak disclosure review.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 2925, "quote": "539,400"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 2308, "quote": "(74,400"},
+   "amount": "2009 overstated by $465,000; 2008 by $504,953 (non-cash, no earnings effect)",
+   "innocent_explanation": "None found; it looks like a carry-forward error."
+  },
+  {
+   "type": "incentive",
+   "account": "stock compensation expense; related-party payments",
+   "direction": "none",
+   "what": "The CEO/Chairman and his wife (SVP Merchandising) together hold 20.3% beneficially and got new April 2010 contracts with accelerated vesting and 675,000 new options. A director called independent is also paid about $60,000 a year as a consultant; he is not listed on the audit committee.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/proxy/2010-04-21.txt", "line": 849, "quote": "Person 4 is married to Ms. Person 2"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 3776, "quote": "payment of up to $61,800 to Signer 6, a Director of the Company, for services as a part-time consultant"},
+   "amount": "Acceleration expense $48,204 (19% of pretax income); consulting $60,000-61,800 a year",
+   "innocent_explanation": "Disclosed, board-approved contracts; all three audit committee members are stated to be independent."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "No auditor change (E&Y for over six years), modest non-audit fees, an independent audit committee that met five times in 2009, and no officer turnover seen in the proxies. No insider trading summary was among the files given, so officer selling was not assessed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/proxy/2010-04-21.txt", "line": 460, "quote": "E&Y has been our independent auditor for over six years."},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "FY2009 audit fees $319,500; tax and other $49,250 (13% of $368,750 total)",
+   "innocent_explanation": "Not applicable."
+  }
+ ],
+ "overall_note": "Concern is raised somewhat by the very thin pretax profit, which makes the judgmental tax allowance release and inventory valuation decisive, and by disclosure errors and an out-of-period warrant correction that suggest limited review. It is lowered by small bonus stakes, undisclosed but apparently missed EBITDA performance, an unchanged auditor with low non-audit fees, and no evidence in these documents of intentional misstatement."
+}

@@ -1,0 +1,115 @@
+{
+ "firm": "m29",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m29/store/letters/2007-04-12_UPLOAD_0000000000-07-018168.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2007-04-18_UPLOAD_0000000000-07-019098.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2007-04-23_CORRESP_0001144204-07-020178.txt",
+  "/root/w/repo/data/audit_v5/m29/store/amend/2007-04-26_10-K-A_2006-12-31.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-09-29_UPLOAD_0000000000-09-054688.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-10-13_CORRESP_0001144204-09-052626.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-11-02_UPLOAD_0000000000-09-061640.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-11-20_CORRESP_0001144204-09-061160.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-12-10_UPLOAD_0000000000-09-069782.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2009-12-23_CORRESP_0001144204-09-066103.txt",
+  "/root/w/repo/data/audit_v5/m29/store/amend/2010-01-29_10-K-A_2008-12-31.txt (partial)",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-01-29_2009-09-30_amended.txt (partial: lines 1-250)",
+  "/root/w/repo/data/audit_v5/m29/store/amend/2010-02-02_10-K-A_2008-12-31.txt (partial)",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-02-02_2009-09-30_amended.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-02-16_2009-03-31_amended.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-02-16_2009-06-30_amended.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2010-02-19_UPLOAD_0000000000-10-009396.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2010-03-03_CORRESP_0001144204-10-011305.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2010-03-12_UPLOAD_0000000000-10-013895.txt",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-03-19_2009-03-31_amended.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-03-19_2009-06-30_amended.txt (partial: lines 1-150)",
+  "/root/w/repo/data/audit_v5/m29/store/amend/2010-03-22_10-K-A_2008-12-31.txt (partial)",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2010-04-01_CORRESP_0001144204-10-018070.txt",
+  "/root/w/repo/data/audit_v5/m29/store/letters/2010-04-08_UPLOAD_0000000000-10-019319.txt",
+  "/root/w/repo/data/audit_v5/m29/store/nt/2011-03-31_NT_10-K.txt",
+  "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "inventories; inventory impairment expense; customer deposits; accounts payable",
+   "direction": "unclear",
+   "what": "Errors from a May 2010 system conversion and unreconciled count differences were booked as a $3.77M 'inventory impairment' and pushed back into a restated Q2. Note 19 cites adjustments of about $1.9M (deposits), $1.7M (payables) and $3.7M (inventory) with a $1.8M tax benefit, which the note does not reconcile to the $3.77M charge; whether part of the error belongs to 2009 or earlier is not addressed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 4237, "quote": "During the second quarter the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2569, "quote": "various unreconcilable errors identified when the Company performed its annual book to physical count adjustments at year end"},
+   "amount": "$3,771,702 = 77% of 2010 pretax income $4,883,028; 4.6% of revenue",
+   "innocent_explanation": "The 10-K attributes it to conversion errors, discloses a material weakness in inventory, depository and intercompany reconciliations, and restates Q2 and Q3."
+  },
+  {
+   "type": "sec_question",
+   "account": "deferred income taxes; income tax benefit",
+   "direction": "unclear",
+   "what": "The SEC asked for a proper tax component and rate reconciliation. In 2010 a $2.46M 'valuation allowance' reconciling item produces the tax benefit although the allowance on the books was only $182,498; the filing also says the NOL asset was recorded at net present value, and the effective-rate analysis the SEC asked for is absent (only the two rates are stated).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2009-09-29_UPLOAD_0000000000-09-054688.txt", "line": 254, "quote": "reconciliation of the reported amount of income tax expense attributable to"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3629, "quote": "(2,460,858"},
+   "amount": "$2,460,858 = 50% of 2010 pretax income (affects net earnings)",
+   "innocent_explanation": "Note 14 says the $182,498 allowance was reversed and about $2.2M more of Superior NOL benefit became usable against the 2010 debt settlement gain."
+  },
+  {
+   "type": "contradiction",
+   "account": "intangible assets (Superior trade name)",
+   "direction": "overstate_earnings",
+   "what": "The company told the SEC the trade name needed no write-down because of revenue from Superior Estate Buyers and Superior Precious Metals, and the 2010 10-K repeats this 2008 rationale although Superior Estate Buyers was discontinued in 2009. Superior goodwill was fully written off and rare coin sales fell 22% in 2010, with no current trade name test disclosed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2009-11-20_CORRESP_0001144204-09-061160.txt", "line": 255, "quote": "were not written off due to new business generated from the Superior Galleries,"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 426, "quote": "through the establishment of two new entities, Superior Estate Buyers and Superior Precious Metals"},
+   "amount": "$2,091,340 carrying value = 43% of 2010 pretax income",
+   "innocent_explanation": "The 10-K states no long-lived asset impairment was required at December 31, 2010."
+  },
+  {
+   "type": "contradiction",
+   "account": "none (results of operations)",
+   "direction": "none",
+   "what": "The NT 10-K said no significant change in results from the prior year was anticipated, but the 10-K filed about two weeks later shows net earnings of $5.66M against a 2009 loss of $0.31M. The stated reason for lateness is only that more time was needed to compile information.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/nt/2011-03-31_NT_10-K.txt", "line": 72, "quote": "o Yes x No"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 1584, "quote": "5,663,374"},
+   "amount": "swing of $5,977,068 = 122% of 2010 pretax income",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "sec_question",
+   "account": "goodwill; discontinued operations; segment information",
+   "direction": "unclear",
+   "what": "The SEC twice asked for consistent goodwill, discontinued operations and segment disclosures and for significant noncash items by segment. The 2010 10-K dates the $8.2M impairment to 2009 (it was 2008), gives 2009 auction losses as $795,328, $710,056 and $710,656 and 2008 as $2,379,151 and $3,227,151, and says there were no significant noncash items despite a $9.2M gain and a $3.8M inventory charge.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2009-09-29_UPLOAD_0000000000-09-054688.txt", "line": 172, "quote": "Please make sure that the information disclosed throughout the document is"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2773, "quote": "Based on the test results performed in fiscal year 2009, we fully impaired goodwill totaling $8.2 million"},
+   "amount": "unknown",
+   "innocent_explanation": "The $848,000 difference in the 2008 auction loss is the goodwill allocated to that segment; the other differences are not explained."
+  },
+  {
+   "type": "correction",
+   "account": "operating income; earnings per share; cash flows; prepaid federal income tax",
+   "direction": "none",
+   "what": "SEC review forced repeated 2008 amendments: operating-line misclassifications, stock-warrant and cash-flow errors, wrong share counts introduced in an amendment, undated signatures and a non-footing prepaid tax figure. The 2008 10-K/A still concluded that internal control was effective.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2010-02-19_UPLOAD_0000000000-10-009396.txt", "line": 74, "quote": "shares at the end the year rather than the weighted average number of shares"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 576, "quote": "lacked appropriate supporting documentation and were not reviewed in a satisfactory manner"},
+   "amount": "prepaid federal income tax misstated by $280,929 in Amendment 1; other items mainly classification or per-share",
+   "innocent_explanation": "The company said the reclassifications did not affect net income, assets or liabilities, and the SEC closed its review on 2010-04-08."
+  },
+  {
+   "type": "sec_question",
+   "account": "none (controls disclosure)",
+   "direction": "none",
+   "what": "The SEC twice asked for disclosure of fourth-quarter changes in internal control. The 2010 10-K says both that there were no material changes and that there were certain changes, while concluding controls were ineffective.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2009-11-02_UPLOAD_0000000000-09-061640.txt", "line": 97, "quote": "control over financial reporting that occurred during the last fiscal quarter that has"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 568, "quote": "There have been no material changes in internal control over financial reporting"},
+   "amount": "unknown",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "other",
+   "account": "long-term debt; line of credit",
+   "direction": "none",
+   "what": "The SEC had questioned the liquidity disclosures. At year-end 2010 the company missed bank covenants (tangible net worth $15.2M against $17.75M required) yet still shows part of the bank debt as long-term, and says only that management believes this was cured by March 31, 2011.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/letters/2009-09-29_UPLOAD_0000000000-09-054688.txt", "line": 125, "quote": "that you have no borrowing capacity under your bank credit facility"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 472, "quote": "As of December 31, 2010 the Company was not in full compliance of the loan covenants"},
+   "amount": "bank debt about $4.5M outstanding; long-term portion affected not separately stated",
+   "innocent_explanation": "Management believes the non-compliance was cured as of March 31, 2011; the facility was renewed in June 2010."
+  }
+ ],
+ "overall_note": "Concern is raised: the judged year has a late, loosely reconciled $3.8M inventory and liability correction, a self-reported material weakness, a large tax benefit that is thinly explained, and SEC-raised weaknesses in consistency and estimate disclosure that recur. Somewhat lowering it, the main conversion errors and weakness are openly disclosed and the SEC closed its 2008 review without further comment, so none of this by itself proves the 2010 totals are misstated."
+}

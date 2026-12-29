@@ -1,0 +1,93 @@
+{
+  "firm": "m34",
+  "reader": "r1",
+  "documents_read": [
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-02-11_0001116502-10-000140.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-02-11_0001116502-10-000142.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-02-17_0001354488-10-000466.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-02-17_0001354488-10-000479.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-05-04_0001354488-10-001362.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-05-04_0001354488-10-001381.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-05-10_0001354488-10-001467.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-05-13_0001354488-10-001501.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-08-05_0001354488-10-002349.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-08-05_0001354488-10-002351.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-08-06_0001354488-10-002402.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-02_0001354488-10-003293.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-02_0001354488-10-003295.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-05_0001354488-10-003363.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-05_0001354488-10-003391.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-24_0001354488-10-003708.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-10_0001354488-11-000390.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-10_0001354488-11-000404.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-16_0001354488-11-000519.txt",
+    "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-28_0001354488-11-000665.txt",
+    "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt",
+    "/root/w/repo/data/audit_v5/m34/store/10q/2010-05-10_2010-03-31.txt",
+    "/root/w/repo/data/audit_v5/m34/store/10q/2010-08-06_2010-06-30.txt",
+    "/root/w/repo/data/audit_v5/m34/store/10q/2010-11-05_2010-09-30.txt"
+  ],
+  "findings": [
+    {
+      "type": "correction",
+      "account": "deferred income taxes (valuation allowance), accumulated other comprehensive income, stockholders' equity, total assets",
+      "direction": "none",
+      "what": "The preliminary year-end balance sheet was revised because the valuation allowance was understated by $103.1M, with similar errors of $63M at June 30 and $166M at September 30 in the filed 10-Qs; the 10-K reports a material weakness. No Item 4.02 8-K appears among the filings, and the 10-K quarterly-data and tax notes read show no restated June or September balances although the 8-K said the adjustments would be reflected in the 10-K.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-28_0001354488-11-000665.txt", "line": 54, "quote": "Similar adjustments of $63 million and $166 million for the six month and nine month periods ending June 30, 2010 and September 30, 2010 have been made and will be reflected in our annual report on Form 10-K."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 4349, "quote": "the Company had a material weakness in the operating effectiveness in its internal control over financial reporting related to the proper accounting for deferred income taxes"},
+      "amount": "$103.1M at 12/31/10 (8.9% of corrected equity of $1,155.5M); $166M at 9/30/10 (12% of the reported equity of $1,360.0M); $63M at 6/30/10 (5% of $1,307.2M); no income effect stated",
+      "innocent_explanation": "Error found by the company while preparing the 10-K, corrected before filing, and confined to OCI and balance sheet accounts."
+    },
+    {
+      "type": "correction",
+      "account": "discontinued operations (loss on sale of subsidiary), net income",
+      "direction": "overstate_earnings",
+      "what": "An error in the loss recorded in Q4 2009 on the sale of Subsidiary 16/AC16 was corrected through Q2 2010 income instead of by restating 2009. Without the $15.6M credit, Q2 net income of $10.3M would be a loss and the FY2010 net loss would be more than twice as large.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/8k/2010-08-05_0001354488-10-002351.txt", "line": 463, "quote": "The company recorded an adjustment of $15.6 million to correct the estimated loss previously calculated on the announced sale of Subsidiary 16."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 5452, "quote": "This reflects the correction of an error of $15.6 million which decreased the estimated loss on the sale of AC16 initially recorded in 2009."},
+      "amount": "$15.6M = 45% of the FY2010 pretax loss of $34.7M; 0.7% of revenue $2,084.9M; net loss would be about $28.2M instead of $12.6M",
+      "innocent_explanation": "Disclosed in the Q2 release, 10-Qs and 10-K; management judged it not material to any year."
+    },
+    {
+      "type": "correction",
+      "account": "continuing operations loss (accounts not specified); discontinued operations in 2009",
+      "direction": "understate_earnings",
+      "what": "The 10-K discloses about $4.6M of further prior-year errors booked in 2010 continuing operations (increasing the loss), plus about $14.4M of errors dating back to 1999 booked in 2009. Together with the AC16 and deferred tax errors this points to weak accounting controls beyond one item; no mention of the $4.6M was seen in the earnings releases.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 5451, "quote": "This reflects approximately $4.6 million associated with the correction of errors related to various prior years, which increased the loss recognized in the current period."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 5453, "quote": "We have assessed the impact of these errors on all prior periods and have determined that the errors were not material to any individual year during the intervening period."},
+      "amount": "$4.6M = 13% of FY2010 pretax loss; $14.4M in 2009 discontinued operations",
+      "innocent_explanation": "Management assessed the errors as not material to any individual year."
+    },
+    {
+      "type": "sec_question",
+      "account": "deferred income taxes; income tax benefit",
+      "direction": "unclear",
+      "what": "Despite a three-year cumulative loss, no allowance is held on $116.4M of deferred tax assets on available-for-sale securities, relying on intent and ability to hold to recovery; this is the same model in which the year-end error occurred. The 2010 tax benefit also depends on the intraperiod allocation exception ($12.1M) despite a full-allowance position.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 8805, "quote": "We have concluded that a valuation allowance on the $116.4 million of deferred tax assets attributable to available-for-sale debt securities with gross unrealized losses was not required"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/10q/2010-11-05_2010-09-30.txt", "line": 4895, "quote": "As of September 30, 2010, we recorded net deferred tax assets of $266.9 million."},
+      "amount": "$116.4M = 10% of equity; $12.1M benefit = 35% of pretax loss",
+      "innocent_explanation": "10-K cites ability and intent to hold the securities until recovery; the benefit follows the ASC 740-20 exception."
+    },
+    {
+      "type": "other",
+      "account": "deferred policy acquisition costs; policy acquisition cost amortization; reserves",
+      "direction": "unclear",
+      "what": "The Q3 release headlines a $36.3M DAC unlocking charge, while the 10-K reports $46.4M of accelerated DAC amortization from the same review. DAC ($1,444.3M) rests heavily on lapse, premium funding and investment income assumptions that were worsened in Q3.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/8k/2010-11-02_0001354488-10-003295.txt", "line": 310, "quote": "resulted in a total charge of $36.3 million"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 11070, "quote": "the acceleration of deferred policy acquisition cost amortization due to the unlocking which resulted in the acceleration of amortization of $46.4 million"},
+      "amount": "$46.4M = 134% of FY2010 pretax loss; $10.1M difference from the release figure",
+      "innocent_explanation": "The release says the review covered DAC and certain reserves, so $36.3M is probably net of offsetting adjustments; no explicit reconciliation was seen."
+    },
+    {
+      "type": "incentive",
+      "account": "none",
+      "direction": "overstate_earnings",
+      "what": "Releases stress non-GAAP core operating income of $38.5M against a GAAP net loss and operating loss, and on March 2, 2011 the board raised the CEO's pay and granted extra units citing improved capital and earnings.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/8k/2011-02-28_0001354488-11-000665.txt", "line": 121, "quote": "Excluding a tax benefit and other unusual items detailed in the table below, full-year 2010 core operating income was $38.5 million"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 4360, "quote": "The Board recognized improvement in a number of key areas including capital, earnings"},
+      "amount": "core operating income $38.5M vs operating loss $9.6M and net loss $12.6M",
+      "innocent_explanation": "Unusual items are itemized and reconciled in the release; results did improve from the 2009 net loss of $319.0M."
+    }
+  ],
+  "overall_note": "Concern is raised by several error corrections (deferred tax allowance at three dates with a material weakness, the $15.6M sale-loss credit, and other prior-year errors), which matter because the pretax loss is small relative to them. Concern is lowered by their disclosure, the match between the revised February 28 figures and the 10-K statements checked, and no auditor change, non-reliance filing, or new credit agreement or impairment 8-K among those read."
+}

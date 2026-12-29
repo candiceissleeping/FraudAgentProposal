@@ -1,0 +1,103 @@
+{
+ "firm": "m09",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt",
+  "/root/w/repo/data/audit_v5/m09/store/10q/2010-11-05_2010-09-30.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-01-12_0001193125-10-005180.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-01-12_0001193125-10-005184.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-01-20_0001193125-10-008874.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-01-22_0000702325-10-000009.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-02-25_0000702325-10-000055.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-04-21_0001193125-10-088253.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-04-28_0000702325-10-000088.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-05-17_0001193125-10-121451.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-05-19_0000702325-10-000096.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-05-24_0000702325-10-000100.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-07-21_0001193125-10-162240.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-07-27_0000702325-10-000149.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-08-16_0001193125-10-189417.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-08-24_0000702325-10-000170.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-10-04_0000702325-10-000189.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-10-20_0001193125-10-232140.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-11-12_0000702325-10-000211.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-11-22_0000702325-10-000217.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2010-12-23_0000702325-10-000239.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2011-01-06_0000702325-11-000007.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2011-01-26_0001193125-11-014328.txt",
+  "/root/w/repo/data/audit_v5/m09/store/8k/2011-03-01_0000702325-11-000017.txt"
+ ],
+ "findings": [
+  {
+   "type": "event",
+   "account": "allowance and provision for loan losses; loan charge-offs; OREO write-downs",
+   "direction": "unclear",
+   "what": "In Q4 2010 management changed its disposition strategy for selected construction and development assets and took an extra $47.7 million of write-downs, after much smaller credit costs and small pretax results or profits in Q1-Q3. This raises the question whether some of the loss belonged to earlier periods.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2011-01-26_0001193125-11-014328.txt", "line": 127, "quote": "including $47.7 million attributed to shift in disposition"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 6471, "quote": "the lagging market recovery for real estate in the suburban City X market warranted a reassessment of the"},
+   "amount": "$47.7 million, about 125% of the FY2010 pretax loss of $38.2 million",
+   "innocent_explanation": "Year-end reassessment of market conditions and a decision to sell these assets faster; the 10-K describes the change."
+  },
+  {
+   "type": "incentive",
+   "account": "income tax benefit; net income applicable to common shares",
+   "direction": "overstate_earnings",
+   "what": "Q3 2010 had a pretax loss of $1.4 million, but a $4.0 million tax benefit (effective rate 286%) left income to common shareholders of just $11,000. The 10-Q explains the change from the prior year but not this rate.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2010-10-20_0001193125-10-232140.txt", "line": 141, "quote": "with net income of $11 thousand, or $0.00 per share, available to common shareholders"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 8690, "quote": "net income available to common shareholders of $11,000, or $0.00 per share, for third quarter 2010"},
+   "amount": "$4.0 million tax benefit against a $1.4 million pretax loss; margin above break-even to common $11,000",
+   "innocent_explanation": "Tax-exempt income is large relative to pretax income, which can distort interim effective rates."
+  },
+  {
+   "type": "other",
+   "account": "allowance for credit losses; provision for loan losses",
+   "direction": "unclear",
+   "what": "The allowance for credit losses stayed almost unchanged all year (144.8 to 145.1 million) because each quarter's provision closely matched net charge-offs, including the Q4 spike. The year-end loan-only allowance includes no specific reserve on non-performing construction loans.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2011-01-26_0001193125-11-014328.txt", "line": 124, "quote": "Allowance for credit losses of $145.1 million represented 2.84% of loans"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 6555, "quote": "The Company did not have a valuation allowance related to these loans as of December 31, 2010."},
+   "amount": "FY provision $147.3 million vs net charge-offs about $147.1 million",
+   "innocent_explanation": "Impaired collateral-dependent loans are charged down directly, and coverage of loans rose from 2.78% to 2.84%."
+  },
+  {
+   "type": "other",
+   "account": "deferred tax asset valuation allowance; income tax benefit",
+   "direction": "overstate_earnings",
+   "what": "The 10-Q reports a $3.7 million state valuation allowance at 9/30/10, but the 10-K shows only $30 thousand at year-end, implying a release in the Q4 loss quarter. The 10-K describes only a $2.5 million decrease from 2009.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/10q/2010-11-05_2010-09-30.txt", "line": 8776, "quote": "we established a valuation allowance of $3.7 million to offset certain state net operating loss carryforwards"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 14454, "quote": "The $2.5 million decrease in the valuation allowance from 2009"},
+   "amount": "$2.5 million year over year, about 6.5% of the pretax loss (up to $3.7 million against the 9/30 figure)",
+   "innocent_explanation": "Management now considers the state NOLs more likely than not to be realized; the 10-Q wording may also have carried forward an older balance."
+  },
+  {
+   "type": "correction",
+   "account": "none (regulatory capital ratios and risk-weighted assets)",
+   "direction": "none",
+   "what": "The 12/31/09 capital ratios in the January 2010 release (total 14.26%, Tier 1 12.19%, Tier 1 common 7.76%) were lowered in later documents, with risk-weighted assets up about $170 million. No explanation of the revision was seen.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2010-01-12_0001193125-10-005184.txt", "line": 237, "quote": "14.26"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 8223, "quote": "13.94%"},
+   "amount": "risk-weighted assets 6,262,883 to 6,433,094 thousand (2.7%) in the April 2010 release",
+   "innocent_explanation": "none found"
+  },
+  {
+   "type": "contradiction",
+   "account": "none (non-GAAP pre-tax, pre-provision core operating earnings)",
+   "direction": "none",
+   "what": "Q2 2010 pre-tax, pre-provision core operating earnings were announced as $33.0 million in July and shown as $34.7 million in October. The later table also adds back acquisition integration costs.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2010-07-21_0001193125-10-162240.txt", "line": 106, "quote": "Pre-tax, pre-provision core operating earnings of $33.0 million for second quarter 2010"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "$1.7 million (about 5% of the measure)",
+   "innocent_explanation": "A change in the non-GAAP definition to exclude integration costs ($1.8 million in Q2); no effect on GAAP earnings."
+  },
+  {
+   "type": "correction",
+   "account": "none (capital ratios; non-performing asset change)",
+   "direction": "none",
+   "what": "Some preliminary year-end figures differ slightly in the 10-K: leverage ratio 11.10% became 11.16%, Tier 1 14.12% became 14.11%, and the fall in non-performing assets went from 20.0% to 19.8%.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m09/store/8k/2011-01-26_0001193125-11-014328.txt", "line": 471, "quote": "11.10"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m09/store/annual/FY2010.txt", "line": 8238, "quote": "11.16"},
+   "amount": "up to 0.06 percentage point; no change seen in net loss, EPS or total assets",
+   "innocent_explanation": "Ordinary finalization of preliminary ratios."
+  }
+ ],
+ "overall_note": "The large Q4 2010 write-down tied to a changed disposition strategy, the $11,000 Q3 profit to common shareholders reached through a tax benefit, and the flat allowance raise some concern about the timing of credit losses and tax accounting. The headline year-end income statement and balance sheet figures checked match the 10-K, E&Y issued an unqualified opinion, and no auditor change, non-reliance notice or impairment 8-K was seen."
+}

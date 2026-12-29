@@ -1,0 +1,87 @@
+{
+ "firm": "m48",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m48/store/letters/2009-11-30_UPLOAD_0000000000-09-067317.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2009-12-02_CORRESP_0001193125-09-245738.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2010-01-08_CORRESP_0001193125-10-003244.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2010-02-02_UPLOAD_0000000000-10-006685.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2011-09-23_UPLOAD_0000000000-11-056779.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2011-10-07_CORRESP_0001193125-11-266633.txt",
+  "/root/w/repo/data/audit_v5/m48/store/letters/2011-10-18_UPLOAD_0000000000-11-061026.txt",
+  "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "Retirement plan liabilities; pension expense (cost of revenues and operating expenses)",
+   "direction": "none",
+   "what": "In 2010 the company promised pension-plan risk factor disclosure from the FY2009 10-K onward, but the FY2012 Item 1A risk factors contain no pension risk factor. This is so even though from 2012 actuarial gains and losses go straight to earnings.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/letters/2010-01-08_CORRESP_0001193125-10-003244.txt", "line": 84, "quote": "The Company will provide risk factor disclosure associated with the Company’s pension plan in future filings"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 429, "quote": "The risks described below are not the only risks that we face."},
+   "amount": "2012 pension actuarial loss $23.3M, 8.8% of pretax income $266.0M",
+   "innocent_explanation": "The risk may have been judged no longer material; MD&A and Note O still disclose the plans and a sensitivity table. No stated reason for dropping it was found."
+  },
+  {
+   "type": "sec_question",
+   "account": "Inventories; cost of revenues (excess and obsolete provision)",
+   "direction": "unclear",
+   "what": "The promised detail on obsolescence charges is given, but the issue persists: the 2012 provision more than doubled to $26.8M, including $12.0M on prior-generation Nextest Magnum testers. Reserves are $141.8M against $139.4M net inventory, and previously written-down inventory continues to be sold ($4.3M) with no stated margin effect.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/letters/2009-11-30_UPLOAD_0000000000-09-067317.txt", "line": 74, "quote": "nature of your inventory obsolescence charge(s)"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 1979, "quote": "inventory provision of $26.8 million included in cost of revenues"},
+   "amount": "$26.8M provision, 10.1% of pretax income (2011: $11.6M); written-down inventory sold $4.3M, 1.6% of pretax income",
+   "innocent_explanation": "The 10-K attributes the charges to product transitions and lower forecast demand."
+  },
+  {
+   "type": "sec_question",
+   "account": "Goodwill; acquired intangible assets",
+   "direction": "unclear",
+   "what": "The SEC had asked for fuller goodwill and long-lived asset impairment disclosure. FY2012 gives only generic policy and 'no impairment' for the $349.3M Wireless Test goodwill, with no assumptions or headroom, although the acquired business missed part of its earn-out on lower new-product revenue ($8.8M credit to earnings).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/letters/2010-01-08_CORRESP_0001193125-10-003244.txt", "line": 140, "quote": "The Company will provide disclosure associated with the Company’s evaluation of"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 6597, "quote": "Company A performed its 2012 and 2011 annual goodwill impairment test at the Wireless Test reporting unit level"},
+   "amount": "Goodwill $349.3M, 131% of pretax income; earn-out credit $8.8M, 3.3% of pretax income",
+   "innocent_explanation": "Wireless Test earned $83.1M pretax on $286.4M revenue in 2012, which suggests little impairment pressure. The 2009 promise was mainly about the 2008 write-off."
+  },
+  {
+   "type": "contradiction",
+   "account": "Deferred taxes; income tax provision; cash (liquidity disclosure)",
+   "direction": "unclear",
+   "what": "Answering the 2011 foreign-cash comment, MD&A says about $300M of cash outside the U.S. would incur additional taxes if repatriated. The tax note says no deferred tax liability is established on only about $10.6M of indefinitely reinvested undistributed earnings, despite non-U.S. pretax income of $145M-$276M a year in 2010-2012.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 2548, "quote": "million of cash outside the U.S. that if repatriated would incur additional taxes"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 9297, "quote": "$10.6 million of cumulative undistributed earnings of non-U.S. subsidiaries"},
+   "amount": "$300M cash vs $10.6M undistributed earnings; tax effect unknown",
+   "innocent_explanation": "The additional tax could arise from items other than untaxed undistributed earnings, such as withholding or distribution-related taxes, but the documents do not explain the gap."
+  },
+  {
+   "type": "sec_question",
+   "account": "Revenue; earnings (MD&A overview of trends)",
+   "direction": "none",
+   "what": "The promised MD&A overview exists, but it is largely business description and 2008 history. It does not discuss 2012 trends such as the fourth-quarter revenue fall from $463.4M to $248.4M and the $30.3M pretax loss, which the SEC's request for known trends would cover.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/letters/2009-11-30_UPLOAD_0000000000-09-067317.txt", "line": 58, "quote": "the most important themes or other significant matters with which management is"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 1381, "quote": "This was particularly relevant beginning in the fourth quarter of fiscal year 2008"},
+   "amount": "Q4 2012 revenue down 46% from Q3; Q4 pretax loss $30.3M",
+   "innocent_explanation": "The overview describes industry cyclicality, and the quarterly data disclose the Q4 figures."
+  },
+  {
+   "type": "other",
+   "account": "Pension expense; retained earnings; accumulated other comprehensive income",
+   "direction": "unclear",
+   "what": "In 2012 the company changed to immediate recognition of pension gains and losses, restating prior years and moving $134.6M of losses (at end-2011) from AOCI to retained earnings, so they are no longer amortized into earnings. The change raised 2012 net income by $10.0M.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 4249, "quote": "Had these changes not been made, net income for the year ended December 31, 2012 would have been $207.0 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 4303, "quote": "(134,621"},
+   "amount": "+$10.0M net income in 2012 (4.6% of net income of $217.0M)",
+   "innocent_explanation": "The change is described as preferable for transparency, applied retrospectively, quantified, and referred to in the auditor's report."
+  },
+  {
+   "type": "sec_question",
+   "account": "Deferred revenue and customer advances; revenue",
+   "direction": "unclear",
+   "what": "The promised breakdown of deferred revenue is provided, but the link to 'deferred profit' is still only a one-line policy sentence. Within the balance, new extended warranty deferrals jumped from $8.7M to $22.3M while recognition stayed flat at about $8M, and customer advances fell from $70.0M to $39.6M.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/letters/2009-11-30_UPLOAD_0000000000-09-067317.txt", "line": 98, "quote": "Clarify the relationship, if any, between the balances presented on the balance sheet and"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 3798, "quote": "which represents deferred profit"},
+   "amount": "Total balance $97.6M (2011: $112.2M); extended warranty balance up $14.3M, 5.4% of pretax income",
+   "innocent_explanation": "Higher warranty deferrals would defer revenue, not accelerate it, and the fall in advances is consistent with shipment of prepaid systems. The documents give no reason for the warranty increase."
+  }
+ ],
+ "overall_note": "No 10-K/A, 10-Q/A, NT 10-K or NT 10-Q files were provided; both SEC reviews closed without further comment, most promised disclosures appear in FY2012 (related-party procedures and non-GAAP items cannot be checked from the 10-K), and management and the auditor report effective controls, which lowers concern. The remaining points (the missing pension risk factor, the thin impairment and overview discussion, inventory reserve judgment and the unexplained foreign cash versus reinvested earnings gap) are mainly disclosure or estimate questions and do not by themselves show that the FY2012 statements are misstated."
+}

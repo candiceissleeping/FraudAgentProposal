@@ -1,0 +1,92 @@
+{
+ "firm": "m16",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt",
+  "/root/w/repo/data/audit_v5/m16/store/proxy/2009-03-11.txt",
+  "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "incentive",
+   "account": "Net gains on sales of securities; net income; incentive compensation accrual",
+   "direction": "unclear",
+   "what": "Officer incentive pay for 2010 requires net income to exceed common plus Series A preferred dividends by at least 10% (hurdle about $68.3M on $62.1M). Reported $74.2M clears it, but without the $11.9M securities gains (about $7.7M after tax at an assumed 35%) net income would be about $66.5M, below the hurdle.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 2431, "quote": "exceeds annual dividends declared and paid on common shares and Series A Preferred Shares by 10% or"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt", "line": 5653, "quote": "11,864"},
+   "amount": "Gains $11.9M = 11.9% of pretax income $99.5M; headroom over hurdle about $5.9M after tax (about $9.1M pretax, 9% of pretax)",
+   "innocent_explanation": "The gains come from disclosed sales of agency securities (mostly Q1 $8.3M and Q2 $3.5M), 2009 also had $7.3M of such gains, and named executive officers cannot receive bonuses under TARP. This is earnings management through real transactions, not by itself a misstatement."
+  },
+  {
+   "type": "other",
+   "account": "Allowance for loan losses; provision for loan losses",
+   "direction": "unclear",
+   "what": "The general reserve fell from 1.80% to 1.74% of non-impaired loans (2.10% in 2008), while net charge-offs rose to $60.2M from $52.2M. Holding the 2009 ratio would add about $2.7M of provision, which alone would not push net income below the incentive hurdle.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt", "line": 3324, "quote": "1.74"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt", "line": 3333, "quote": "management projected the provision for loan losses would be $45 million to $55 million in 2010"},
+   "amount": "About $2.7M = 2.7% of pretax income",
+   "innocent_explanation": "Specific reserves rose from $36.7M to $43.5M, the total allowance ratio rose from 2.52% to 2.57%, and the $64.9M provision was well above management's forecast."
+  },
+  {
+   "type": "incentive",
+   "account": "none",
+   "direction": "overstate_earnings",
+   "what": "The CEO (and spouse), President (and spouse) and CFO had pledged company shares as security for personal loans or a credit line, which gives them a personal interest in supporting the share price.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 1156, "quote": "48,240 common shares held by Mr. DeLawder and 38,165 common shares held by the wife of Mr."},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "CEO household 86,405 shares, President household 41,095, CFO 24,145 pledged",
+   "innocent_explanation": "The lenders are unaffiliated, and the documents report no margin call or forced sale."
+  },
+  {
+   "type": "incentive",
+   "account": "Stockholders' equity; net income",
+   "direction": "overstate_earnings",
+   "what": "The company was raising common equity in 2010 and aimed to redeem the TARP preferred shares, which also restrict executive pay. Both reward showing stable earnings and capital.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt", "line": 182, "quote": "help position Park to (i) redeem a portion or all of the Series A Preferred Shares"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 2714, "quote": "cash base salaries will return to levels more comparable to historic levels once the outstanding"},
+   "amount": "Treasury share reissuances added $33.3M to equity in 2010; TARP preferred $100M",
+   "innocent_explanation": "Redemption is stated to wait until property values and problem asset ratios stabilize, and capital ratios rose during the year."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "Named executive officers could not receive bonuses or incentive stock options under TARP; their 2010 base salaries were raised to replace prior cash pay, so their 2010 pay does not depend directly on 2010 results.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 2705, "quote": "agreed to increase the cash base salary of the Chief Executive Officer from $473,525 to $773,525"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "CEO salary +$300,000, President +$250,000, CFO +$200,000",
+   "innocent_explanation": "Documented response to ARRA limits; lowers the direct bonus incentive for the top three officers."
+  },
+  {
+   "type": "other",
+   "account": "Subordinated debentures and notes; loans to insiders",
+   "direction": "none",
+   "what": "Directors and related trusts bought about $13.05M of the $35.25M of 10% subordinated notes issued in December 2009, and loans to directors and executive officers and their associates were about $49.0M at year-end 2009.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 1532, "quote": "Subordinated Notes were purchased by Signer 10, C. Daniel DeLawder and his spouse,"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "Notes about $13.05M; insider loans about $49.0M (about 1% of loans)",
+   "innocent_explanation": "Reviewed under the related-person policy; loans are stated to be on market terms and performing."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "The compensation committee chair, treated as independent, has a son married to the CFO's daughter. The CEO is also board chair with no lead independent director, and the audit committee chair resigned effective December 31, 2009, replaced by a new chair with one other new member.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 849, "quote": "A son of Person 6 is married to a daughter of Signer 7, Chief Financial Officer of Park."},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "unknown",
+   "innocent_explanation": "The tie is disclosed, the audit committee has four independent members including financial experts and met 10 times; no reason for the resignation is given."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "No auditor change (same firm since 2006); 2009 audit fees were about $550,000 against about $214,000 of audit-related, tax and other fees. No insider trading summary was among the files provided, so officer selling could not be assessed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m16/store/proxy/2010-03-05.txt", "line": 4513, "quote": "The aggregate audit fees billed by Crowe Horwath for the 2009 fiscal year"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m16/store/annual/FY2010.txt", "line": 5338, "quote": "present fairly, in all material respects"},
+   "amount": "Non-audit and audit-related fees about 39% of audit fees",
+   "innocent_explanation": "Audit-related work was mainly benefit plan audits and securities offering comfort letters."
+  }
+ ],
+ "overall_note": "The main point of concern is that 2010 net income clears the new incentive hurdle only because of $11.9M of realized securities gains, with a slightly lower general reserve ratio and pledged officer shares as secondary pressures. Top officers were barred from bonuses, the provision exceeded guidance and the auditor was unchanged with a clean opinion, so these documents show incentive but no direct evidence of misstatement."
+}

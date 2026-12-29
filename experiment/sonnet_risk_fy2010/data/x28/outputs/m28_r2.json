@@ -1,0 +1,64 @@
+{
+ "firm": "m28",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m28/store/amend/2011-09-01_10-K-A_2011-06-30.txt",
+  "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-15_UPLOAD_0000000000-12-013438.txt",
+  "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-29_CORRESP_0000779152-12-000021.txt",
+  "/root/w/repo/data/audit_v5/m28/store/letters/2012-04-27_UPLOAD_0000000000-12-021821.txt",
+  "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "Hardware revenue; multiple-element software arrangement revenue",
+   "direction": "unclear",
+   "what": "The SEC asked how ASU 2009-13/14 affected hardware sold with software, and the company answered that hardware left ASC 985 with no change in timing or extent of revenue. In FY2012 the MD&A says arrangement hardware is recognized on VSOE of fair value while Note 1 says fair value, and neither passage describes the reseller-pricing or marketplace basis given to the SEC, so the policy wording remains loose.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-29_CORRESP_0000779152-12-000021.txt", "line": 44, "quote": "the amount of revenue allocated to these components has always been consistent with fair value either specifically, based upon pricing in our reseller agreements, or based on reference to the marketplace"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt", "line": 1691, "quote": "it is recognized based on VSOE of fair value at the time of delivery."},
+   "amount": "Total hardware revenue 63,122 thousand (6.1% of revenue, 27.2% of pretax income 231,668); hardware gross profit 17,139 thousand (7.4% of pretax). The portion inside multiple-element arrangements is unknown.",
+   "innocent_explanation": "Hardware is recognized on delivery under both old and new guidance, Note 1 (line 2560) uses the broader term fair value, and the SEC closed its review on 2012-04-27 without further comment."
+  },
+  {
+   "type": "sec_question",
+   "account": "none (hardware supplier dependence disclosure)",
+   "direction": "none",
+   "what": "The SEC questioned dependence on IBM, and the company answered that revenue from the IBM contract was under 3% of total and it was not substantially dependent, while the overall relationship remained important. The FY2012 risk factors no longer contain an IBM risk; Note 8 still says most hardware for resale comes from two unnamed suppliers. No promise was made either way.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-29_CORRESP_0000779152-12-000021.txt", "line": 29, "quote": "revenues resulting directly from the IBM Contract constituted less than 3% of the Company's total revenues in fiscal year 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt", "line": 3210, "quote": "the Company purchases most of its computer hardware and related maintenance for resale in relation to installation of ACA software systems from two suppliers."},
+   "amount": "Under 3% of FY2011 revenue (under about 29,000 thousand); FY2012 IBM figure not disclosed.",
+   "innocent_explanation": "Hardware is only 6% of revenue and declining in strategic weight, consistent with the company's answer that it is not substantially dependent on the IBM contract."
+  },
+  {
+   "type": "sec_question",
+   "account": "none (internal control disclosure)",
+   "direction": "none",
+   "what": "The SEC flagged inconsistent statements on whether the iPay integration changed internal control; the company called it unintentional and promised consistent presentation. The promise was kept: FY2012 reports no material change in the fourth quarter, with effective controls and an unqualified auditor opinion.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-29_CORRESP_0000779152-12-000021.txt", "line": 51, "quote": "we will present this consistently within future filings."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt", "line": 4474, "quote": "there has been no change in internal control over financial reporting that has materially affected"},
+   "amount": "unknown",
+   "innocent_explanation": "Drafting inconsistency only; the company stated the iPay integration was not a material change."
+  },
+  {
+   "type": "correction",
+   "account": "none",
+   "direction": "none",
+   "what": "The FY2011 10-K/A was filed three days after the original solely to furnish the XBRL exhibit, with no change to the financial statements. It does not point to an accounting error; no 10-Q/A or NT filings were among the files provided.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m28/store/amend/2011-09-01_10-K-A_2011-06-30.txt", "line": 52, "quote": "is being filed solely to amend the Form 10-K to furnish our XBRL interactive data files as Exhibit 101"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt", "line": 52, "quote": "Indicate by check mark whether the registrant has submitted electronically and posted on its corporate Website, if any, every Interactive Data File"},
+   "amount": "none",
+   "innocent_explanation": "Filing-mechanics omission of an exhibit."
+  },
+  {
+   "type": "sec_question",
+   "account": "none (performance graph)",
+   "direction": "none",
+   "what": "The company promised to show dollar values for the stock performance graph, and FY2012 includes the table. The advisory-vote proxy card wording promise cannot be checked in the 10-K.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m28/store/letters/2012-03-29_CORRESP_0000779152-12-000021.txt", "line": 36, "quote": "The Company intends to include a table including the dollar amount information in our future performance graph disclosures."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m28/store/annual/FY2012.txt", "line": 584, "quote": "The following information depicts a line graph with the following values:"},
+   "amount": "none",
+   "innocent_explanation": "Disclosure format matter only."
+  }
+ ],
+ "overall_note": "These documents mostly lower concern: the SEC raised no restatement or measurement issue, closed its review on 2012-04-27, the 10-K/A was XBRL-only, and the checkable promises were kept. The only residual point is imprecise hardware revenue policy wording, which by itself is not evidence that the FY2012 statements are misstated."
+}

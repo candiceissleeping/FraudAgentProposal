@@ -1,0 +1,85 @@
+{
+ "firm": "m21",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-02-01_0001193125-12-033489.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-03-28_0001193125-12-137367.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-04-25_0001193125-12-180326.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-05-17_0001193125-12-237777.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-05-21_0001193125-12-241779.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-07-25_0001193125-12-313435.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-08-23_0001193125-12-366871.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-08-30_0001193125-12-375803.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-10-24_0001193125-12-433497.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2012-11-30_0001193125-12-487089.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2013-01-10_0001193125-13-009533.txt",
+  "/root/w/repo/data/audit_v5/m21/store/8k/2013-01-29_0001193125-13-027218.txt",
+  "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt",
+  "/root/w/repo/data/audit_v5/m21/store/10q/2012-05-09_2012-03-31.txt",
+  "/root/w/repo/data/audit_v5/m21/store/10q/2012-08-10_2012-06-30.txt",
+  "/root/w/repo/data/audit_v5/m21/store/10q/2012-11-09_2012-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "other",
+   "account": "unbilled receivables, accounts receivable, revenue",
+   "direction": "unclear",
+   "what": "Year-end unbilled receivables nearly doubled (1,495 to 2,927) while revenue grew 14%, and swung widely in the year (4,783 Q1, 1,938 Q2, 5,090 Q3). The earnings releases show only one combined receivables line, so the unbilled share is visible only in the 10-Qs and 10-K.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/8k/2012-10-24_0001193125-12-433497.txt", "line": 149, "quote": "14,391"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 1857, "quote": "2,927"},
+   "amount": "Increase of $1,432K, about 41% of pretax income of $3,484K and 1.4% of revenue",
+   "innocent_explanation": "Billing-cycle timing is likely: billed plus unbilled moved smoothly (11,925; 13,454; 14,054; 14,391; 13,791), clients are invoiced weekly, bi-weekly or monthly, and the 10-K reports DSO of 47 days at both year-ends."
+  },
+  {
+   "type": "other",
+   "account": "selling, general and administrative expenses, accrued payroll and related costs",
+   "direction": "unclear",
+   "what": "Implied Q4 SG&A fell to $3,826K from $3,945K in Q3, although the Q3 10-Q called the Q3 decline temporary and Q4 apparently absorbed the full-year $125K bad debt charge. The deferred tax asset for accrued vacation, bonuses and severance also fell (286 to 188) in a year when profit nearly doubled.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/10q/2012-11-09_2012-09-30.txt", "line": 1449, "quote": "should be viewed as temporary"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 2028, "quote": "15,693"},
+   "amount": "Q4 SG&A excluding bad debt is about $244K below Q3, roughly 20% of Q4 pretax income of $1,198K and 7% of annual pretax income",
+   "innocent_explanation": "Severance accrued at the end of 2011 and since paid may explain part of the lower deferred tax asset; no explanation of the Q4 SG&A level was found."
+  },
+  {
+   "type": "incentive",
+   "account": "operating profit, stock-based compensation",
+   "direction": "overstate_earnings",
+   "what": "Performance shares that vest on operating profit targets were introduced in 2012 (155,000 awarded, 50,000 forfeited), and another 50,000 went to the new operating chief in January 2013. This gives management a reason to favor higher operating profit.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/8k/2013-01-10_0001193125-13-009533.txt", "line": 56, "quote": "vest upon the achievement of certain operating profit targets"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 3283, "quote": "155,000"},
+   "amount": "Unrecognized performance share expense of $509K; target levels unknown",
+   "innocent_explanation": "Ordinary long-term incentive with about 2.8 years of remaining service; no target was reported as met or narrowly met."
+  },
+  {
+   "type": "event",
+   "account": "cash, short-term borrowings, retained earnings",
+   "direction": "none",
+   "what": "A $6.7 million special dividend, paid partly with new borrowing, left year-end cash at $659K, debt at $2.6 million and retained earnings in deficit, under a facility that restricts distributions and has leverage covenants.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/8k/2012-11-30_0001193125-12-487089.txt", "line": 82, "quote": "payable on December 21, 2012"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 2961, "quote": "Company was in compliance with all provisions under the facility"},
+   "amount": "$6,682K dividend, 192% of pretax income",
+   "innocent_explanation": "The 10-K discloses the funding, reports covenant compliance and $12.5 million of unused availability; the co-founders own about 61% of the shares."
+  },
+  {
+   "type": "contradiction",
+   "account": "cash flow from operating activities (2011 comparative)",
+   "direction": "none",
+   "what": "MD&A gives 2011 operating cash flow as $0.4 million, but the cash flow statement shows $470K. This looks like MD&A was not updated for the reclassification of non-current deposits to investing activities.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 1532, "quote": "totaled $1.0 million, $0.4 million and $0.4 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 2499, "quote": "470"},
+   "amount": "About $0.1 million; no effect on income",
+   "innocent_explanation": "The 10-K discloses reclassification of 2011 and 2010 cash flow amounts (non-current deposits)."
+  },
+  {
+   "type": "event",
+   "account": "selling, general and administrative expenses (severance)",
+   "direction": "none",
+   "what": "A sales or integrator business vice president left in March 2012 and the COO resigned effective September 2012. An 8-K/A moved the date he first communicated his intent to August 10 and added that retention talks had failed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m21/store/8k/2012-08-30_0001193125-12-375803.txt", "line": 44, "quote": "On August 10, 2012, Person 7 communicated his intent to resign"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m21/store/annual/FY2012.txt", "line": 4048, "quote": "$120,000 of severance cost during 2012"},
+   "amount": "$120K severance, 3.4% of pretax income",
+   "innocent_explanation": "Voluntary resignation after a failed retention offer; no disagreement over accounting is mentioned."
+  }
+ ],
+ "overall_note": "Revenue, gross profit, net income, EPS, cash and debt in the releases and 10-Qs agree with the 10-K, and there is no auditor change, non-reliance, restatement or impairment, which lowers concern. The points worth testing are the year-end unbilled receivables and the low Q4 SG&A and accruals, though neither is evidence of misstatement on these documents."
+}

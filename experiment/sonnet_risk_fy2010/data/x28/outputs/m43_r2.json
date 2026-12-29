@@ -1,0 +1,44 @@
+{
+  "firm": "m43",
+  "reader": "r2",
+  "documents_read": [
+    "/root/w/repo/data/audit_v5/m43/store/letters/2009-09-25_UPLOAD_0000000000-09-054061.txt",
+    "/root/w/repo/data/audit_v5/m43/store/letters/2009-11-03_UPLOAD_0000000000-09-062054.txt",
+    "/root/w/repo/data/audit_v5/m43/store/letters/2009-11-04_CORRESP_0000950123-09-057691.txt",
+    "/root/w/repo/data/audit_v5/m43/store/letters/2009-11-06_CORRESP_0000950123-09-059397.txt",
+    "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt"
+  ],
+  "findings": [
+    {
+      "type": "sec_question",
+      "account": "Loans receivable; allowance for loan losses",
+      "direction": "none",
+      "what": "In the S-1 review the SEC asked the company to clarify whether certain loans were subprime. The FY2010 10-K discloses that part of the consumer finance subsidiary's $115.1 million portfolio (average FICO 621) would be considered subprime, with its delinquency, charge-off and allowance figures, so the issue looks addressed.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/letters/2009-09-25_UPLOAD_0000000000-09-054061.txt", "line": 57, "quote": "Clarify whether these are “subprime” loans."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 1219, "quote": "consists of loans to persons with credit scores that would cause such loans to be considered subprime"},
+      "amount": "Portfolio $115.1 million, about 2.1% of net loans of $5,458 million; allowance $5.3 million (4.6%); annual net charge-offs about $3.4 million, about 4.2% of FY2010 pretax income of $81.0 million",
+      "innocent_explanation": "The 10-K says higher yields (about 17.1%) compensate for the extra credit risk."
+    },
+    {
+      "type": "sec_question",
+      "account": "none",
+      "direction": "none",
+      "what": "The SEC said certain employment agreements incorporated by reference were filed on a Form 8-K of September 25, 2007, not October 25, 2007. The FY2010 exhibit index cites an 8-K filed September 19, 2007, which does not match the date the SEC gave.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/letters/2009-09-25_UPLOAD_0000000000-09-054061.txt", "line": 162, "quote": "agreements were actually filed with a Form 8-K filed on September 25, 2007."},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 11870, "quote": "filed with the SEC on September 19, 2007."},
+      "amount": "unknown",
+      "innocent_explanation": "None found in the documents; it may be a report date versus filing date difference. It is a clerical exhibit matter with no effect on the statements."
+    },
+    {
+      "type": "sec_question",
+      "account": "none",
+      "direction": "none",
+      "what": "The SEC questioned executive pay reporting, including discretionary bonuses shown as non-equity incentive pay, and asked for confirmation that future filings would be revised. No company answer is among the files, and the FY2010 10-K incorporates compensation by reference to the proxy, so follow-through cannot be checked.",
+      "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/letters/2009-09-25_UPLOAD_0000000000-09-054061.txt", "line": 119, "quote": "revise and confirm that where compensation information is required in future"},
+      "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 11550, "quote": "of the Company’s 2011 Proxy Statement is incorporated herein by reference."},
+      "amount": "unknown",
+      "innocent_explanation": "Part III incorporation by reference to the proxy statement; the proxy is not in the files."
+    }
+  ],
+  "overall_note": "The two SEC letters are S-1 disclosure comments with no accounting, recognition or measurement questions, the two company letters only request acceleration, and no 10-K/A, 10-Q/A or NT filings were among the files listed for review. Nothing here materially raises or lowers the concern that the FY2010 statements are misstated; the company's substantive answers are not in the files, and only selected parts of the 10-K were read (not the financial statement notes)."
+}

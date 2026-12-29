@@ -1,0 +1,88 @@
+{
+ "firm": "m06",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m06/store/letters/2009-09-30_UPLOAD_0000000000-09-055151.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2009-10-14_CORRESP_0001193125-09-207820.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2009-10-28_UPLOAD_0000000000-09-060922.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-03-24_UPLOAD_0000000000-10-016280.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-03-31_CORRESP_0000898822-10-000154.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-04-30_CORRESP_0000898822-10-000278.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-06-07_UPLOAD_0000000000-10-031688.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-06-09_CORRESP_0000898822-10-000392.txt",
+  "/root/w/repo/data/audit_v5/m06/store/amend/2010-08-06_10-K-A_2009-12-31.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-08-06_CORRESP_0001193125-10-181419.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2010-08-20_UPLOAD_0000000000-10-048175.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2012-08-07_UPLOAD_0000000000-12-042654.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2012-08-20_CORRESP_0001062047-12-000012.txt",
+  "/root/w/repo/data/audit_v5/m06/store/amend/2012-10-03_10-K-A_2011-12-31.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2012-10-05_UPLOAD_0000000000-12-055170.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2012-12-13_UPLOAD_0000000000-12-067261.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2012-12-20_CORRESP_0001062047-12-000020.txt",
+  "/root/w/repo/data/audit_v5/m06/store/letters/2013-01-02_UPLOAD_0000000000-13-000201.txt",
+  "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "goodwill; asset impairment",
+   "direction": "unclear",
+   "what": "In April 2010 the company told the SEC all reporting units had substantial headroom as of the 2009 test, with one recently acquired unit at only 11%; the filings then show $166.5 of CIT goodwill impaired in 2010 and the remaining $46.0 in Q2 2012 (that the 11% unit was CIT is an inference). CIT goodwill is now zero; the remaining $577.7 sits in Live Agents, described as substantially in excess without figures, which matches the promise made.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/letters/2010-04-30_CORRESP_0000898822-10-000278.txt", "line": 71, "quote": "for one of the reporting units related to a recent acquisition the fair value exceeded carrying value by 11%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 3678, "quote": "Accumulated goodwill impairment charges at December 31, 2012 and 2011 were $212.5 and $166.5 , respectively."},
+   "amount": "$46.0 charge in 2012: 157% of pretax income of $29.3, 2.3% of revenue of $2,005.0",
+   "innocent_explanation": "The 10-K attributes the 2012 charge to the sale of the Information Management business, which affected products co-marketed with CIT; the charge was recorded and disclosed."
+  },
+  {
+   "type": "sec_question",
+   "account": "none",
+   "direction": "none",
+   "what": "The company twice committed to the SEC (April 2010, August 2012) to state that it believes it has adequate liquidity for the next twelve months. The FY2012 10-K instead says it uses cash to fund operations for the next twelve months, without the promised statement of belief in adequacy.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/letters/2012-08-20_CORRESP_0001062047-12-000012.txt", "line": 42, "quote": "we will revert to the following language in the Liquidity and Cash Flow Section of our MD&A"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 1951, "quote": "We use existing cash and the net cash generated from ongoing operations to fund those operations, invest in the business, make required debt payments and pay dividends at the discretion of the Board of Directors for the next twelve months."},
+   "amount": "unknown (wording only); cash and equivalents were $554.7 against total debt of $60.6",
+   "innocent_explanation": "Likely a drafting slip: the large cash balance, undrawn $300 revolver and undrawn securitization facility show no liquidity strain."
+  },
+  {
+   "type": "sec_question",
+   "account": "deferred implementation costs; cost of services; loss contracts",
+   "direction": "unclear",
+   "what": "In 2010 the SEC pressed on capitalized implementation costs, their impairment and the company's refusal to accrue expected losses on service contracts. Note 2 of the FY2012 10-K no longer states a deferred-charges policy, though it still mentions loss contract evaluation as an estimate.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/letters/2010-04-30_CORRESP_0000898822-10-000278.txt", "line": 102, "quote": "The Company believes that it is not appropriate to accrue expected losses on executory contracts"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 3157, "quote": "future revenue, expense and cash flow estimates for purposes of impairment analysis and loss contract evaluation."},
+   "amount": "Net change in deferred charges $1.4 in 2012 (4.8% of pretax income); deferred implementation cost tax liability $1.4",
+   "innocent_explanation": "The problem contracts were in the HR Management business sold in 2010, and the remaining deferred-charge movements are small, so the policy may have been dropped as immaterial."
+  },
+  {
+   "type": "other",
+   "account": "revenue",
+   "direction": "none",
+   "what": "The promised revenue-recognition rewrite was carried into the FY2012 10-K (Note 2 revised, revenue dropped from critical accounting estimates). It does not describe the bundled license-and-maintenance sales the company told the SEC were under 1% of revenue.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/letters/2012-08-20_CORRESP_0001062047-12-000012.txt", "line": 160, "quote": "Revenue recognized from license sales bundled with support and maintenance is less than 1% of our total revenue"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 3161, "quote": "Revenues from the sale of these solutions and provision of services are typically recognized as services are provided over the duration of the contract using contractual rates."},
+   "amount": "less than 1% of revenue (under about $20 on $2,005.0), per the company",
+   "innocent_explanation": "Immaterial revenue stream; the SEC closed its review on October 4, 2012."
+  },
+  {
+   "type": "sec_question",
+   "account": "contingent liabilities",
+   "direction": "none",
+   "what": "The SEC asked for ASC 450 terminology on the Hyundai call-recording indemnity claim; the FY2012 10-K uses it. No reserve is recorded and no loss or range is estimated, after summary judgment for Hyundai was denied in February 2013.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/letters/2012-08-20_CORRESP_0001062047-12-000012.txt", "line": 145, "quote": "we will utilize the terms referenced above in discussion of this and any other contingencies"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 4966, "quote": "the amount of reasonably possible losses associated with such claims, and whether such losses may be material cannot be determined or estimated at this time."},
+   "amount": "unknown",
+   "innocent_explanation": "Early-stage case; the company's subsidiary is not a defendant, has not agreed to indemnify, and claims meritorious defenses."
+  },
+  {
+   "type": "correction",
+   "account": "none (equity-method investee financial statements)",
+   "direction": "none",
+   "what": "Both 10-K/As (FY2009 and FY2011) only add Cellular Partnership financial statements required or requested after SEC comments on Rule 3-09 (FY2009 audited, FY2011 unaudited); no restatement of the company's own accounts appears in their explanatory notes. The partnership interests were sold in July 2011.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m06/store/amend/2012-10-03_10-K-A_2011-12-31.txt", "line": 46, "quote": "to include unaudited financial statements of Cincinnati SMSA Limited Partnership"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m06/store/annual/FY2012.txt", "line": 3573, "quote": "the gain has been reported within income from continuing operations"},
+   "amount": "none for 2012",
+   "innocent_explanation": "Exhibit-only amendments arising from a significance-test interpretation."
+  }
+ ],
+ "overall_note": "Little here suggests the FY2012 statements are misstated: the SEC closed each review, the 10-K/As add only investee statements, no NT filings or restatements appear among the listed files, controls were reported effective, and most promises checked were kept. The weaker points are the history of CIT goodwill impairments after a 2010 assurance of substantial headroom (now written off to zero) and a promised liquidity statement that the 10-K does not reproduce, neither of which by itself indicates a 2012 misstatement."
+}

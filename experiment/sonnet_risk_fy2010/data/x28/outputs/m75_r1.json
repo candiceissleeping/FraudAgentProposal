@@ -1,0 +1,82 @@
+{
+ "firm": "m75",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-01-05_0001157523-10-000028.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-02-05_0001157523-10-000680.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-02-24_0001157523-10-001177.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-03-03_0001157523-10-001379.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-04-02_0001104659-10-018222.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-05-06_0001157523-10-002838.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-08-04_0001157523-10-004742.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-08-23_0001104659-10-045566.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-09-16_0001104659-10-048730.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-09-20_0001104659-10-049169.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-09-22_0001104659-10-049491.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-09-28_0001104659-10-050210.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2010-11-08_0001157523-10-006734.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-01-03_0001341004-11-000005.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-01-25_0001341004-11-000094.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-01_0001341004-11-000116.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-07_0001039828-11-000002.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-23_0001157523-11-001101.txt",
+  "/root/w/repo/data/audit_v5/m75/store/8k/2011-03-04_0001039828-11-000005.txt",
+  "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt",
+  "/root/w/repo/data/audit_v5/m75/store/10q/2010-05-10_2010-03-31.txt",
+  "/root/w/repo/data/audit_v5/m75/store/10q/2010-08-06_2010-06-30.txt",
+  "/root/w/repo/data/audit_v5/m75/store/10q/2010-11-09_2010-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "Single premium immediate annuity reserves (policy benefit reserves); net income of Q1-Q3 2010",
+   "direction": "overstate_earnings",
+   "what": "The 10-K's quarterly footnote discloses that Q4 2010 absorbed a correction of an overstatement of SPIA reserves, which had overstated cumulative net income for the first three quarters by $1.2 million. The Q4 earnings release shows Q4 and full-year results without mentioning it in the parts read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-23_0001157523-11-001101.txt", "line": 91, "quote": "2010 fourth quarter operating income was $26.4 million, or $0.41 per diluted common share"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 10273, "quote": "we adjusted for an overstatement of our single premium immediate annuity reserves that resulted in a cumulative overstatement of net income for the first three quarters of 2010 of $1.2 million"},
+   "amount": "$1.2 million of net income, 2.8% of 2010 net income of $42.9 million (pretax effect not stated)",
+   "innocent_explanation": "Corrected within the same fiscal year, so full-year figures include the fix; the amount is small."
+  },
+  {
+   "type": "event",
+   "account": "Other operating costs and expenses; other liabilities; DAC and deferred sales inducement amortization",
+   "direction": "unclear",
+   "what": "A January 2011 class action settlement was booked in 2010 as a $48.0 million accrual, $27.3 million net, and excluded from operating income. A second purported national class action remains, with no assessment of liability or damages.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-01_0001341004-11-000116.txt", "line": 45, "quote": "e settlement is currently estimated to be approximately $27.4 million."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 10001, "quote": "The net charge to operations of the settlement (after related reductions in amortization of deferred sales inducements and deferred policy acquisition costs and income taxes) was $27.3 million"},
+   "amount": "$48.0 million pretax accrual, 73.5% of pretax income of $65.3 million; net $27.3 million",
+   "innocent_explanation": "Recorded in the year the lawsuit was pending, consistent with the 8-K estimate, and disclosed in note 13 and MD&A."
+  },
+  {
+   "type": "correction",
+   "account": "none (statutory risk-based capital ratio; credit line covenant minimum 275%)",
+   "direction": "none",
+   "what": "The February 23, 2011 release reported a year-end 2010 RBC ratio of 350% and repeated it as a sign of capital strength. An 8-K/A on March 4 replaced it with 339%, without giving a reason.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/8k/2011-03-04_0001039828-11-000005.txt", "line": 36, "quote": "are hereby amended by replacing 350% with 339% as the RBC ratio at December 31, 2010."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 4429, "quote": "Subsidiary 2 Life's risk-based capital ratio was 339% at December 31, 2010 ."},
+   "amount": "11 percentage points of RBC; no GAAP income effect shown",
+   "innocent_explanation": "No reason found. The 10-K uses the corrected 339%, which is well above the 275% covenant."
+  },
+  {
+   "type": "incentive",
+   "account": "Net income / return on equity; invested assets",
+   "direction": "unclear",
+   "what": "The 2010 bonus plan pays executives on return on average equity (65% weight) and invested asset growth, plus a pool based on gross production and ROAE. The 8-K does not say whether ROAE uses GAAP or operating income.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/8k/2010-04-02_0001104659-10-018222.txt", "line": 67, "quote": "Return on Average Equity"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 1430, "quote": "an increase in incentive bonuses incurred for employees including the implementation of a short-term incentive plan for senior management"},
+   "amount": "unknown",
+   "innocent_explanation": "A customary performance plan approved by the Compensation Committee; no target or narrowly met result is reported in the passages read."
+  },
+  {
+   "type": "other",
+   "account": "Deferred income taxes; income taxes recoverable",
+   "direction": "none",
+   "what": "The year-end balance sheet in the Q4 release shows deferred tax assets of $143,259 thousand and taxes recoverable of $6,128 thousand; the 10-K shows $143,253 and $6,134 thousand.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m75/store/8k/2011-02-23_0001157523-11-001101.txt", "line": 761, "quote": "143,259"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m75/store/annual/FY2010.txt", "line": 5023, "quote": "143,253"},
+   "amount": "$6 thousand reclassification; total assets and net income unchanged",
+   "innocent_explanation": "None stated; it appears to be a trivial reclassification between two tax asset lines."
+  }
+ ],
+ "overall_note": "Headline revenue, pretax income, net income and total assets in the releases and quarterly filings agree with the 10-K where compared, the auditor's opinion is unqualified, and no auditor change or non-reliance filing appears among the 8-Ks. Concern is raised only modestly, by the small Q4 reserve correction and the post-release RBC restatement; the passages read do not show the annual statements to be misstated."
+}

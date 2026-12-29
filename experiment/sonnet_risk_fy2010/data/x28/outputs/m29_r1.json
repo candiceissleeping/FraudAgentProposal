@@ -1,0 +1,96 @@
+{
+ "firm": "m29",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m29/store/8k/2010-02-05_0001144204-10-005506.txt",
+  "/root/w/repo/data/audit_v5/m29/store/8k/2010-05-26_0001144204-10-030449.txt",
+  "/root/w/repo/data/audit_v5/m29/store/8k/2010-06-03_0001144204-10-031640.txt",
+  "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-05-17_2010-03-31.txt",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-08-16_2010-06-30.txt",
+  "/root/w/repo/data/audit_v5/m29/store/10q/2010-11-15_2010-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "contradiction",
+   "account": "inventory; accounts payable; customer deposits; inventory impairment expense",
+   "direction": "unclear",
+   "what": "The 3,771,702 charge is labelled 'inventory impairment' and Note 19 says inventory was adjusted by about 3.7M (plus 1.9M deposits and 1.7M payables). The restated June 30 balance sheet shows inventory only about 112K below the 10-Q (15,428K vs 15,540K), while payables and deposits are about 3.66M higher; at September 30 the split changes to inventory down about 1.45M and liabilities up 2.33M.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 4237, "quote": "adjusted inventory by approximately $3.7 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 4305, "quote": "15,428 |"},
+   "amount": "3,771,702 = 77% of pretax income 4,883,028 (4.6% of revenue)",
+   "innocent_explanation": "The 10-K attributes it to errors from the May 2010 system conversion (book-to-physical items, under-reported deposits, unreconcilable errors); this does not explain the inconsistent split or the impairment label."
+  },
+  {
+   "type": "correction",
+   "account": "cost of goods sold / inventory impairment; net earnings; equity",
+   "direction": "overstate_earnings",
+   "what": "Q2 net earnings were cut from 7,467K to 5,645K and equity from 19.8M to 18.0M, but none of the three 8-Ks in the judged year is an Item 4.02 non-reliance notice. The Q2 and Q3 10-Qs had reported disclosure controls effective with no control changes, although the system conversion happened in that period.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/10q/2010-08-16_2010-06-30.txt", "line": 2430, "quote": "disclosure controls and procedures were effective."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 4237, "quote": "it was necessary to restate our unaudited consolidated financial statements"},
+   "amount": "Q2 net earnings overstated by about 1.82M as first reported (37% of FY pretax income)",
+   "innocent_explanation": "The 10-K discloses the restatement in Note 19 and reports a material weakness in account reconciliations."
+  },
+  {
+   "type": "incentive",
+   "account": "debt classification; equity (tangible net worth covenant)",
+   "direction": "overstate_earnings",
+   "what": "The 10-Qs showed tangible net worth just above the 17,750,000 minimum (17,842,658 in Q2; 17,981,577 and coverage 1.43 vs 1.40 in Q3), with tables mislabelled '2009'. The later restatement lowered equity by about 1.82M, more than either cushion.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/10q/2010-11-15_2010-09-30.txt", "line": 2246, "quote": "17,981,577"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 485, "quote": "15,217,255"},
+   "amount": "Cushion 92,658 (0.5%) at Q2 and 231,577 (1.3%) at Q3 against a restatement of about 1.82M",
+   "innocent_explanation": "None found. The covenant figures exclude Superior Galleries, so the restated Q2 and Q3 ratios cannot be recomputed exactly; a breach at those dates is an inference."
+  },
+  {
+   "type": "event",
+   "account": "long-term debt classification; debt disclosures",
+   "direction": "unclear",
+   "what": "At December 31, 2010 the company breached the tangible net worth (15.2M vs 17.75M) and leverage (.77 vs .75) covenants. No lender waiver is mentioned, management only 'believes' it was cured at March 31, 2011, part of the term loan stays non-current, and the debt note does not mention the breach.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 472, "quote": "the Company was not in full compliance of the loan covenants"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2788, "quote": "requiring the Company to maintain certain financial ratios"},
+   "amount": "TNW shortfall 2,532,745; bank debt about 4.33M, of which the non-current term portion is at most about 0.63M",
+   "innocent_explanation": "The revolver (3.5M) is already current and matures June 2011; management states the non-compliance was cured by March 31, 2011."
+  },
+  {
+   "type": "other",
+   "account": "deferred tax asset; income tax benefit",
+   "direction": "overstate_earnings",
+   "what": "A tax benefit turns 4.88M pretax income into 5.66M net income, and the deferred tax asset rises to 2.84M with no allowance. The rate reconciliation shows a 2,460,858 valuation allowance effect although the allowance held at the start of the year was only 182,498, despite an operating loss of 3.56M.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3629, "quote": "(2,460,858"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3643, "quote": "booked an additional approximately $2.2 million tax benefit"},
+   "amount": "2,460,858 = 50% of pretax income",
+   "innocent_explanation": "The 10-K says additional Superior NOLs became usable against the debt cancellation income; the Q3 10-Q cites the Section 108 insolvency rules."
+  },
+  {
+   "type": "event",
+   "account": "revenue; cost of sales; accounts payable (related party)",
+   "direction": "unclear",
+   "what": "NTR Metals became a major shareholder in May 2010 (voting proxy and option with the CEO) and in 2010 took 27% of sales and supplied 11.6% of purchases. Q4 revenue (26.4M) was far above Q1-Q3 (17.3M to 20.7M) and Q4 2009 (22.1M).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3774, "quote": "the Company sold approximately $22 million of precious metals and bullion to NTR Metals"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/8k/2010-05-26_0001144204-10-030449.txt", "line": 113, "quote": "nor will NTR be otherwise involved in the management of the"},
+   "amount": "about 22M sales = 27% of revenue; about 11M purchases; 752,647 owed to NTR",
+   "innocent_explanation": "The 10-K discloses the relationship; higher gold prices and demand for precious metals are cited. The documents do not say how much of Q4 was NTR."
+  },
+  {
+   "type": "sec_question",
+   "account": "cost of goods sold; inventory; customer deposits (period attribution)",
+   "direction": "unclear",
+   "what": "The whole adjustment was booked in Q2, yet the 10-K says it includes errors identified at the year-end book-to-physical count. Q1, Q4 and prior-year balances are not shown to have been tested for the same errors, and Q4 still shows an operating loss.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 436, "quote": "errors identified when the Company performed its annual book to physical count adjustments at year end"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 2569, "quote": "reflected as an adjustment to inventory impairment expense in the second quarter"},
+   "amount": "up to 3,771,702 (77% of pretax income) may belong to other periods or lines",
+   "innocent_explanation": "The errors are attributed to the May 2010 system conversion, which would place most of them in Q2."
+  },
+  {
+   "type": "contradiction",
+   "account": "none",
+   "direction": "none",
+   "what": "The May 2010 8-K and 10-K Item 1 say NTR paid 3,600,000 for 3,000,000 shares, while the 10-K legal proceedings, MD&A and Note 13 say 3,000,000.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m29/store/8k/2010-05-26_0001144204-10-030449.txt", "line": 107, "quote": "for a cash purchase price of $3,600,000 paid to SIBL"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m29/store/annual/FY2010.txt", "line": 3408, "quote": "NTR Metals for $3,000,000 under a Partial Assignment"},
+   "amount": "600,000 difference; no effect on company earnings shown",
+   "innocent_explanation": "The Q3 10-Q says 3,600,000 was for 3,376,361 shares, so the extra 600,000 may relate to the other shares."
+  }
+ ],
+ "overall_note": "Concern is raised: a year-end correction equal to 77% of pretax income is described inconsistently with the restated balance sheets, follows a material weakness and earlier 'effective' control statements, and sits next to narrowly met and then breached covenants. No earnings releases or guidance were among the 8-Ks, there is no auditor change or officer departure in them, and the debt settlement gain agrees across the 10-Qs and 10-K."
+}

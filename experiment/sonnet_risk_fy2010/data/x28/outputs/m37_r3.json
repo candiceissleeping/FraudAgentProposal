@@ -1,0 +1,71 @@
+{
+ "firm": "m37",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m37/store/proxy/2011-11-22.txt",
+  "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "note receivable; cash; interest income",
+   "direction": "unclear",
+   "what": "The company lent RMB160 million to an unnamed 'non-related party' (first advance August 2011, increased in December), past its original November 2011 maturity, and reports full repayment by March 28, 2012, just before filing. The borrower and the business purpose are not disclosed in the passages read, so the existence, relationship and recoverability of the loan (and the cash behind it) need external verification.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 4004, "quote": "secured note receivable agreement with a non-related party"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 3661, "quote": "Addition to note receivable"},
+   "amount": "$25,187,727 balance = 34% of total assets of $74,194,777 and 104% of pretax income of $24,162,140; about $425,000 interest income = 1.8% of pretax",
+   "innocent_explanation": "Documents state it is secured by land use right, tangible assets and business operation rights, bears 9% interest and was fully repaid as of March 28, 2012."
+  },
+  {
+   "type": "incentive",
+   "account": "net income; diluted EPS",
+   "direction": "overstate_earnings",
+   "what": "Make-good escrow puts 4,500,000 of the CEO's shares (half of his 9,000,000) at risk if 2011 net income or EPS is below 90% of $18.09M / $0.66. Reported net income of $18.0M is just under the headline target (99.6%) but clears the 90% trigger ($16.28M) by $1.73M, and diluted EPS of $0.83 clears its floor easily.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 5238, "quote": "$18.09 million for fiscal year 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 2966, "quote": "18,013,507"},
+   "amount": "cushion over the 90% trigger $1.73M after tax (about $2.3M pretax at the 25% effective rate, about 10% of pretax income)",
+   "innocent_explanation": "The cushion is about 10% and does not depend on the note interest income; 42% revenue growth is attributed to price and volume increases."
+  },
+  {
+   "type": "other",
+   "account": "all accounts (control environment)",
+   "direction": "unclear",
+   "what": "Opportunity: one person is Chairman, President, CEO, Treasurer and Secretary with 41% voting power, his spouse is a director who also works as financial manager, and there is no audit committee or audit committee financial expert. Only 3 of 5 directors are independent.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 2120, "quote": "We have not formed an Audit Committee"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 2086, "quote": "are related by marriage"},
+   "amount": "unknown",
+   "innocent_explanation": "Company is small; says the cost of an audit committee financial expert outweighs the benefit, and the full board acts as audit committee."
+  },
+  {
+   "type": "event",
+   "account": "financial reporting generally",
+   "direction": "unclear",
+   "what": "Controls were ineffective due to a material weakness in U.S. GAAP accounting staff. The interim CFO was dismissed and replaced in June 2011, and the 10-K also refers to a previously reported auditor change.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1997, "quote": "constituted a material weakness"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1989, "quote": "changes in our independent auditors"},
+   "amount": "audit fees $218,869 (2011) vs $150,000 (2010); no non-audit fees",
+   "innocent_explanation": "CFO replacement was a condition of the investor holdback escrow and the dismissal was not over a disagreement; a U.S. GAAP consultant was hired."
+  },
+  {
+   "type": "other",
+   "account": "advances to suppliers; accounts receivable; operating cash flow",
+   "direction": "unclear",
+   "what": "Advances to suppliers went from zero to $3.8M at year-end and receivables rose from $0.66M to $2.37M, with no explanation of the advances found in the passages read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 2688, "quote": "Advances to suppliers"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 1923, "quote": "advances from suppliers of $3.76 million"},
+   "amount": "$3,825,386 = 16% of pretax income",
+   "innocent_explanation": "Receivables are described as subsequently collected; none found for the supplier advances."
+  },
+  {
+   "type": "other",
+   "account": "rent expense; dividends; due to officer",
+   "direction": "none",
+   "what": "Related-party items with the CEO are an office lease ($148,736 in 2011), a $294,373 payment to him described as a dividend to acquire his 38% of a subsidiary, and small advances. There is no written related-party approval policy yet.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 5260, "quote": "to acquire his remaining 38% equity interest"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m37/store/annual/FY2011.txt", "line": 5293, "quote": "$148,736 and $0, respectively, to Signer 6"},
+   "amount": "lease 0.6% and payment 1.2% of pretax income",
+   "innocent_explanation": "Disclosed; the company states terms were comparable to arm's length."
+  }
+ ],
+ "overall_note": "No salary bonus, equity award or insider selling creates an incentive (no insider trading summary was provided and there is no public market), and the proxy is only for a name change, reverse split and articles amendment; the make-good target is met with about a 10% cushion over its 90% trigger. Concern is raised mainly by the large short-term loan to an unnamed party, reported repaid just before filing, in a company with concentrated control, no audit committee and a material weakness."
+}

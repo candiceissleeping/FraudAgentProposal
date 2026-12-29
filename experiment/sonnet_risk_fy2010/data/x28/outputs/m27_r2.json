@@ -1,0 +1,61 @@
+{
+ "firm": "m27",
+ "reader": "r2",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m27/store/letters/2009-01-08_CORRESP_0000780571-09-000002.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2009-01-15_UPLOAD_0000000000-09-002464.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2009-01-26_CORRESP_0000780571-09-000006.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2009-02-05_UPLOAD_0000000000-09-006192.txt",
+  "/root/w/repo/data/audit_v5/m27/store/amend/2012-02-22_10-K-A_2011-12-31.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2012-11-02_UPLOAD_0000000000-12-060236.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2012-11-13_CORRESP_0000780571-12-000058.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2012-11-26_CORRESP_0000780571-12-000065.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2012-11-30_UPLOAD_0000000000-12-064668.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2012-12-12_CORRESP_0000780571-12-000068.txt",
+  "/root/w/repo/data/audit_v5/m27/store/letters/2013-01-08_UPLOAD_0000000000-13-001113.txt",
+  "/root/w/repo/data/audit_v5/m27/store/annual/FY2012.txt (partial: lines 1-1680, 2900-3299, 5780-6480)"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "restructuring expense; goodwill",
+   "direction": "overstate_earnings",
+   "what": "In Q3 2012 the company found that 2011 restructuring expense was overstated because too much goodwill had been allocated to a disposal group, and booked the $5.4 million reversal in 2012 earnings without restating 2011. This is not from an SEC letter or the 10-K/A; it raises 2012 pretax income and points to an error in 2011 goodwill allocation, while controls are still reported effective.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m27/store/annual/FY2012.txt", "line": 3296, "quote": "we recorded a non-cash adjustment during the third quarter of 2012 to reduce restructuring expense and increase goodwill by $5.4 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m27/store/annual/FY2012.txt", "line": 6168, "quote": "our management concluded that our internal control over financial reporting was effective as of December 31, 2012."},
+   "amount": "$5.4 million; about 4.0% of 2012 pretax income of $136.2 million and 0.25% of revenue of $2,178 million",
+   "innocent_explanation": "Disclosed openly; management judged it immaterial quantitatively and qualitatively; non-cash, one-off."
+  },
+  {
+   "type": "sec_question",
+   "account": "none (revenue and receivables from sanctioned countries)",
+   "direction": "none",
+   "what": "The 2012 staff letters asked about Iran, Syria and Sudan; the company answered that a January 2011 policy ended such sales, with Iran sales of $21.6M, $32.4M and $15.3M in 2008-2010 and zero in 2011 and 2012, and the staff closed the review. No disclosure change was promised, and the sections of the FY2012 10-K that were read show nothing contrary to the zero-sales answer.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m27/store/letters/2012-12-12_CORRESP_0000780571-12-000068.txt", "line": 29, "quote": "As of January 1, 2011, Subsidiary 118 ceased providing any materials or services to Gas Souzan under the 2005 license agreement."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m27/store/annual/FY2012.txt", "line": 467, "quote": "None."},
+   "amount": "2009 peak $32.4 million, 1.92% of revenue; zero in 2012",
+   "innocent_explanation": "Sales were small and had stopped before the judged year; staff completed its review (2013-01-08)."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "The first 2012 response said the company does not do business with any of the listed countries and did not give the requested history; after a follow-up it supplied the figures and clarified that there had been a roughly $1,500 shipment to South Sudan in late 2011. This is a minor incompleteness in correspondence with no accounting effect.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m27/store/letters/2012-12-12_CORRESP_0000780571-12-000068.txt", "line": 22, "quote": "We would like to clarify our November 21, 2012 letter."},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "about $1,500; negligible",
+   "innocent_explanation": "South Sudan is treated by the company as distinct from the sanctioned Republic of Sudan."
+  },
+  {
+   "type": "correction",
+   "account": "none",
+   "direction": "none",
+   "what": "The 10-K/A for FY2011 was filed only to fix the dates in the auditor's consent (2011 written instead of 2012); no financial statements or control conclusions changed.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m27/store/amend/2012-02-22_10-K-A_2011-12-31.txt", "line": 67, "quote": "solely to correct an administrative error in the content of Exhibit 23.1"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m27/store/annual/FY2012.txt", "line": 6164, "quote": "disclosure controls and procedures were effective"},
+   "amount": "none",
+   "innocent_explanation": "Clerical date error, corrected within days."
+  }
+ ],
+ "overall_note": "The SEC correspondence concerns only contacts with sanctioned countries and raises no accounting question, and the 10-K/A is clerical, so neither adds meaningful concern about misstatement in FY2012. The one item of modest note is the $5.4 million out-of-period goodwill/restructuring correction booked in 2012 (about 4% of pretax income), which is disclosed."
+}

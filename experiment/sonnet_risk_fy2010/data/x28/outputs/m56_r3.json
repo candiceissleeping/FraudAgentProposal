@@ -1,0 +1,52 @@
+{
+ "firm": "m56",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m56/store/proxy/2012-04-05.txt (partial: main sections)",
+  "/root/w/repo/data/audit_v5/m56/store/proxy/2011-04-05.txt (partial: lines 900-1499)",
+  "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt (partial: business, officers, MD&A, controls)"
+ ],
+ "findings": [
+  {
+   "type": "incentive",
+   "account": "net sales; operating income",
+   "direction": "none",
+   "what": "The 2012 PSUs depend equally on sales and non-GAAP operating income against plan, paying nothing below 85% and 50% of target respectively. Reported 2012 sales fell 28.4% and operations showed a loss, so nothing suggests a target was just met; the 2012 dollar targets are not disclosed in the pages read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/proxy/2012-04-05.txt", "line": 1680, "quote": "PSUs granted to the named executive officers on March 6, 2012 are earned according to the following performance criteria"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1397, "quote": "our net loss was $12.2 million in 2012"},
+   "amount": "Net sales $221.2M vs $309.0M in 2011 (-28.4%); operating margin -6.4% (about -$14.2M)",
+   "innocent_explanation": "Semiconductor equipment downturn from weak demand and excess customer capacity."
+  },
+  {
+   "type": "other",
+   "account": "inventory reserve; cost of sales",
+   "direction": "unclear",
+   "what": "Excess and obsolete inventory charges rose to $8.9M in the loss year from $5.8M in 2011 and $1.7M in 2010, while bonus thresholds were likely out of reach. This setting allows over-reserving that could benefit later years, although the documents show no direct evidence of it.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 621, "quote": "we recorded pre-tax inventory-related charges of approximately $8.9 million, $5.8 million, and $1.7 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1355, "quote": "approximately $8.9 million and $5.8 million, respectively, for excess and obsolete inventory"},
+   "amount": "$8.9M, 4.0% of net sales; about 68% of the approximately $13.1M pretax loss (derived from net loss and the 6.7% tax rate)",
+   "innocent_explanation": "Changes in customer forecasts and lower demand, as the 10-K states."
+  },
+  {
+   "type": "incentive",
+   "account": "net sales; operating income",
+   "direction": "none",
+   "what": "Cash bonuses for 2011, the latest disclosed formula, paid nothing on the financial portion below 90% of plan sales and 85% of plan non-GAAP operating income, and results fell short of plan with bonuses below target for most officers. The 2012 formula is said to differ and its thresholds are not given.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/proxy/2012-04-05.txt", "line": 1468, "quote": "at least 90% and 85% of fiscal 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1339, "quote": "a decrease of 28.4% from the prior year"},
+   "amount": "CEO 2011 formula bonus $294,526 vs $505,000 target (42% below)",
+   "innocent_explanation": "Macroeconomic weakness in the second half of 2011."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "Governance indicators are ordinary: all directors except the CEO are independent, EY continued as auditor with non-audit (tax) fees of $47K against $879K audit fees, and no related-party transaction is disclosed beyond indemnification agreements. The CEO is also Chairman, and two audit committee members are former partners of EY or its predecessor.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m56/store/proxy/2012-04-05.txt", "line": 650, "quote": "each member of the Board, other than Person 7, is an independent director"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m56/store/annual/FY2012.txt", "line": 1564, "quote": "None."},
+   "amount": "Non-audit fees 5.1% of total 2011 fees of $926K",
+   "innocent_explanation": "A lead independent director is in place; the documents raise no independence concern about the former partners."
+  }
+ ],
+ "overall_note": "Little here raises concern that 2012 is overstated: the year shows a large sales drop and a loss, no sign of a narrowly met threshold, and ordinary governance, with the inventory reserve build the one area worth testing for possible over-reserving. No insider trading summary was among the files provided, so officer selling was not assessed, and the documents were read only in their main sections."
+}

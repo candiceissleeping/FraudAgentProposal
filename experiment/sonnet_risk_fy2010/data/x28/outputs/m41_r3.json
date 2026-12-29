@@ -1,0 +1,81 @@
+{
+ "firm": "m41",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt",
+  "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "P&C loss and LAE reserves; policy benefits",
+   "direction": "overstate_earnings",
+   "what": "Favorable prior-year P&C reserve development rose to $79.9M in 2010 from about $49.3M in 2009. It is a judgmental source of a large share of earnings, in a year when the P&C segment still lost $42.4M and earnings measures drive bonuses; this is a question to test, not evidence of misstatement.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 1825, "quote": "reduced by 50% of the calculated amount if a certain threshold Return on Equity from Insurance"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 6001, "quote": "For 2010, the net favorable prior year loss and loss adjustment expense development was $79.9"},
+   "amount": "$79.9M = 39% of 2010 pretax income of $202.6M; the $30.6M increase over 2009 = 15% of pretax",
+   "innocent_explanation": "The 10-K attributes it to better than expected loss emergence with no explicit change in actuarial assumptions; the development tables show redundancies for several earlier years, and independent actuaries certify reserves as reasonable."
+  },
+  {
+   "type": "incentive",
+   "account": "insurance segment earnings (reserves, DAC, expense allocation)",
+   "direction": "overstate_earnings",
+   "what": "Insurance-lines ROE (weighted 12-22.5% per officer, and a gate that halves non-earnings awards) was 1.4% in 2009 against a 7.8% Level 1, giving pressure to lift insurance earnings in 2010. Insurance segments' after-tax earnings rose to $45.8M from $10.8M; 2010 targets and actual ROE are not in these documents, so a narrowly met threshold cannot be shown.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 1961, "quote": "1.4%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 13470, "quote": "59,042"},
+   "amount": "Insurance segments after tax $45.8M in 2010 vs $10.8M in 2009 (computed from segment tables)",
+   "innocent_explanation": "The 10-K cites lower policy benefits and operating costs, including the absence of 2009 SEC registration costs. P&C worsened on catastrophes, which argues against aggressive smoothing of that segment."
+  },
+  {
+   "type": "incentive",
+   "account": "net income; unrealized gains; operating revenues",
+   "direction": "unclear",
+   "what": "In 2009 the CEO's opportunity was moved into performance pay and he earned the 385% cap; measures are operating revenue, 5-year adjusted gain to dividends, two ROEs, weighted premium, costs and report timeliness. In 2010 operating revenue was $2,993M (2009 targets $2.75-2.95B), and no reported 2010 result can be shown to sit just above a 2010 threshold.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 1681, "quote": "correspondingly, his annual performance-based incentive opportunity was substantially increased."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 13397, "quote": "2,993,026"},
+   "amount": "CEO 2009 cash incentive $5.39M; 2009 actuals were mostly well above or well below targets (e.g. corporate ROE 15.4% vs 7.5% Level 3)",
+   "innocent_explanation": "Aggregate awards are capped at the Level 2 total, the committee may reduce them (it did for 2009), and part is deferred in RSUs for two years."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The CFO changed between the March 2010 proxy (Stephen E. Pavlicek, CFO since 2007) and the 10-K, which is signed by a different person as Corporate CFO. The documents read give no date or reason.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 1269, "quote": "Senior Vice President, Chief Financial Officer (2007); Senior Vice"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 15255, "quote": "Corporate Chief Financial Officer"},
+   "amount": "unknown",
+   "innocent_explanation": "None found. The auditor (KPMG) did not change, no disagreements are reported, and controls were reported effective with an unqualified opinion."
+  },
+  {
+   "type": "other",
+   "account": "realized investment gains; other-than-temporary impairments",
+   "direction": "unclear",
+   "what": "Investment gains swung from a $73.9M loss to a $74.1M gain, with OTTI falling from $79.1M to $5.7M; this is most of the Corporate segment's profit. Total Corporate ROE includes net income and unrealized gain changes, so impairment timing bears on pay.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 1795, "quote": "Adjusted gain is consolidated net income, adjusted for changes in unrealized capital"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 6124, "quote": "other-than-temporary impairments of $5.7 million in 2010, compared to $79.1 million in 2009."},
+   "amount": "Net gain $74.1M = 37% of pretax; OTTI decline $73.4M = 36% of pretax",
+   "innocent_explanation": "The 10-K attributes it to improved financial markets; realized gains are excluded from the operating revenue and 5-year adjusted gain measures."
+  },
+  {
+   "type": "other",
+   "account": "other operating costs; commissions; premiums; mortgage loans",
+   "direction": "none",
+   "what": "The CEO's family and affiliates have extensive related-party dealings (2009: $11.0M legal fees to a firm whose partner is an advisory director, over $3M to a son's agency, $1.3M to a CEO-controlled insurer, an $11.9M mortgage loan). The CEO is also chairman, there is no lead independent director and no formal written review procedure.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 4175, "quote": "fiscal year ending December 31, 2009, it received $10,966,802.84 in legal fees and reimbursements"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 6437, "quote": "approved by our Audit Committee. The total amount involved in these arrangements, both"},
+   "amount": "2009 legal fees $11.0M = about 0.4% of revenue (5% of 2010 pretax, for scale only)",
+   "innocent_explanation": "The Audit Committee reviews and approves them, and the 10-K says they are not material."
+  },
+  {
+   "type": "other",
+   "account": "none",
+   "direction": "none",
+   "what": "The Audit Committee is three independent directors with a designated financial expert, and met seven times. 2009 KPMG fees were $3.75M audit, $1.03M audit-related (SEC registration) and $0.91M tax, with no auditor change.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m41/store/proxy/2010-03-30.txt", "line": 4226, "quote": "control over financial reporting were $3,749,525 and $1,618,676, respectively."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m41/store/annual/FY2010.txt", "line": 14968, "quote": "Not Applicable."},
+   "amount": "Tax fees are about 16% of 2009 total fees of $5.69M",
+   "innocent_explanation": "The rise in audit fees coincides with the first year as an SEC registrant."
+  }
+ ],
+ "overall_note": "The main points of concern are the larger favorable reserve release, pressure from the badly missed 2009 insurance ROE threshold and an unexplained CFO change, but nothing shows a 2010 result just meeting a target or any misstatement. The only proxy covers 2009 pay (2010 targets unknown), no insider trading summary was provided, and the 10-K was read in selected parts only."
+}

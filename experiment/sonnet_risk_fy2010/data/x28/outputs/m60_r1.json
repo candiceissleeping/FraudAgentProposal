@@ -1,0 +1,119 @@
+{
+ "firm": "m60",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-02-04_0001193125-11-023555.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-03-02_0001193125-11-053249.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-03-17_0001193125-11-068919.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-03-28_0001193125-11-079342.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-04-11_0001193125-11-093680.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-04-14_0001193125-11-097976.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-05-12_0001193125-11-136181.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-05-12_0001193125-11-136789.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-05-17_0001193125-11-142252.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-05-20_0001193125-11-146688.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-05-25_0001193125-11-150444.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-06-08_0001193125-11-161275.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-06-09_0001193125-11-162059.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-06-20_0001193125-11-168870.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-08-08_0001193125-11-213255.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-08-11_0001193125-11-219592.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-09-26_0001193125-11-255757.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-09-27_0001193125-11-256516.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-10-26_0001193125-11-281247.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-11-09_0001193125-11-304862.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-12-16_0001193125-11-342598.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2011-12-28_0001193125-11-354059.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2012-01-09_0001193125-12-006706.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2012-01-31_0001193125-12-032238.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2012-02-02_0001193125-12-035620.txt",
+  "/root/w/repo/data/audit_v5/m60/store/8k/2012-03-07_0001193125-12-101477.txt",
+  "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt",
+  "/root/w/repo/data/audit_v5/m60/store/10q/2011-05-11_2011-03-31.txt",
+  "/root/w/repo/data/audit_v5/m60/store/10q/2011-08-10_2011-06-30.txt",
+  "/root/w/repo/data/audit_v5/m60/store/10q/2011-11-09_2011-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "incentive",
+   "account": "operating income, stock compensation expense, accrued incentive compensation",
+   "direction": "overstate_earnings",
+   "what": "2011 restricted stock and option grants to top officers, including restricted stock taken in place of cash bonuses (June), are forfeited if the minimum 2011 Adjusted EBITDA threshold is missed, which gives management a direct reason to reach the 2011 earnings level. The threshold amount is not disclosed in the documents read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/8k/2011-04-14_0001193125-11-097976.txt", "line": 55, "quote": "does not achieve the minimum Adjusted EBITDA threshold for 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5515, "quote": "Approximately 90% of these awards were time-vesting and the remainder were performance-based."},
+   "amount": "unknown (total 2011 stock compensation $7.4 million, 19% of pretax income of $39.3 million; the conditioned portion is not broken out)",
+   "innocent_explanation": "Ordinary management incentive plan; 2011 results improved far beyond 2010, so the threshold may not have been close."
+  },
+  {
+   "type": "other",
+   "account": "income tax expense, deferred tax valuation allowance",
+   "direction": "unclear",
+   "what": "Computed from the filings: the tax rate on pretax income excluding the warrant gain or loss was about 32% for the first nine months (5,672/17,480) but about 18% in Q4 (2,190/12,219). The year includes a $3.5 million reduction in the valuation allowance, a judgmental estimate that appears to weigh on Q4.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 1535, "quote": "decrease in valuation allowance of $3.5 million in 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/10q/2011-11-09_2011-09-30.txt", "line": 1760, "quote": "year to date effective income tax rates were 15.7%"},
+   "amount": "Q4 tax about $1.8 million below the nine-month underlying rate, about 4.5% of pretax income; valuation allowance change $3.5 million, 8.9% of pretax income",
+   "innocent_explanation": "Use of net operating losses as the loss-making tax group earned income; the 10-K attributes the rate to the non-taxable warrant gain and the allowance decrease."
+  },
+  {
+   "type": "contradiction",
+   "account": "loss on extinguishment of debt, interest and other expense",
+   "direction": "none",
+   "what": "The 10-K MD&A says early debt extinguishment losses in 2011 were $5.2 million, but the income statement shows $3.2 million, which matches the $1.1 million and $2.1 million in the notes and the Q2 release.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 1532, "quote": "resulting in $5.2 million of losses from the early extinguishment of debt during 2011"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 2593, "quote": "(3,225"},
+   "amount": "$2.0 million difference, 5.0% of pretax income",
+   "innocent_explanation": "Likely a drafting error: the MD&A adds $1.7 million and $1.9 million of write-offs that do not agree with the $2.1 million term loan loss in Note 9; the face statements are consistent with the 10-Qs."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue, gross margin, operating income",
+   "direction": "overstate_earnings",
+   "what": "On February 2, 2012, after year end, the company projected Q4 revenue above $74.5 million, Q4 operating margin above 20% and Q4 gross margin of about 42%. Actuals were $74.9 million, 20.8% (15,593/74,904, derived from full year less nine months) and 42.3%, so all were met with little room.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/8k/2012-02-02_0001193125-12-035620.txt", "line": 114, "quote": "For the fourth quarter, 2011 revenues should be greater than $74.5 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5886, "quote": "74,904"},
+   "amount": "revenue $0.4 million above the floor (0.2% of annual revenue); operating income about $0.6 million above the 20% level (1.6% of pretax income)",
+   "innocent_explanation": "The projection was made a month after the quarter closed, when preliminary figures would already be known."
+  },
+  {
+   "type": "other",
+   "account": "warrant liability, change in fair value of warrant liability",
+   "direction": "none",
+   "what": "The year-end release gives Q4 earnings only excluding the warrant charge ($10.0 million); GAAP Q4 net income in the 10-K is $1.0 million because of a derived Q4 warrant loss of about $9.0 million, a Black-Scholes estimate (73% volatility).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/8k/2012-03-07_0001193125-12-101477.txt", "line": 104, "quote": "net income for the three months ended December 31, 2011 of $10.0 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5902, "quote": "991"},
+   "amount": "about $9.0 million, 23% of pretax income",
+   "innocent_explanation": "Non-cash item driven by the share price; the release labels the figure as excluding the warrant effect and discloses the full-year warrant gain."
+  },
+  {
+   "type": "contradiction",
+   "account": "warrant exercise proceeds, additional paid-in capital",
+   "direction": "none",
+   "what": "Note 13 reports warrant exercise cash of $4.5 million for 2011 and $4.8 million for 2010, the reverse of the cash flow statement (4,793 in 2011, 4,453 in 2010); MD&A also says $4.8 million for 2011.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5313, "quote": "received cash proceeds of $4.5 million and $4.8 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 3633, "quote": "4,793"},
+   "amount": "$0.3 million, under 1% of pretax income",
+   "innocent_explanation": "Apparent transposition in the footnote; no effect on earnings."
+  },
+  {
+   "type": "event",
+   "account": "account reconciliations (all accounts), internal control",
+   "direction": "unclear",
+   "what": "A material weakness in account reconciliations persisted through each of the first three quarters of 2011 and was declared remediated at year end, while a new ERP implementation had begun in Q2. Narrative errors elsewhere in the 10-K (for example, payables described as reduced when they rose) suggest review was not tight.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 655, "quote": "a previously identified material weakness in internal control"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 6000, "quote": "the control enhancements sufficiently remediate the material weakness"},
+   "amount": "unknown",
+   "innocent_explanation": "The auditor gave an unqualified opinion on internal control at December 31, 2011."
+  },
+  {
+   "type": "event",
+   "account": "debt, loss on extinguishment, cash",
+   "direction": "none",
+   "what": "In 2011 the term loan was repaid, a PNC revolver with an EBITDA-to-debt covenant was signed (undrawn), and in December the company agreed to repurchase $36 million of secured notes, closed January 2012. The 10-K discloses these, including a $5.4 million loss to be booked in 2012; no auditor change, non-reliance or 2011 impairment was reported in the 8-Ks.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m60/store/8k/2011-12-28_0001193125-11-354059.txt", "line": 47, "quote": "for a purchase price equal to 104.95% of the original principal amount"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m60/store/annual/FY2011.txt", "line": 5972, "quote": "extinguishment of debt of $5.4 million"},
+   "amount": "$5.4 million 2012 loss, 14% of 2011 pretax income",
+   "innocent_explanation": "Balance sheet deleveraging funded by cash and a May 2011 private placement."
+  }
+ ],
+ "overall_note": "Reported revenue, quarterly results, cash and receivables agree across the 8-Ks, 10-Qs and 10-K apart from rounding, preliminary figures were confirmed, and no auditor change or restatement appears, which lowers concern. What remains is modest: EBITDA-conditioned awards, narrowly met post-year-end Q4 projections, a low underlying Q4 tax rate and a few internal inconsistencies in the 10-K narrative and footnotes."
+}

@@ -1,0 +1,52 @@
+{
+ "firm": "m48",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m48/store/proxy/2011-04-14.txt",
+  "/root/w/repo/data/audit_v5/m48/store/proxy/2012-04-12.txt",
+  "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt"
+ ],
+ "findings": [
+  {
+   "type": "incentive",
+   "account": "income from operations (non-GAAP PBIT)",
+   "direction": "none",
+   "what": "The 2012 bonus and performance-RSU formula uses a weighted-average PBIT target of 12.3% of revenue (payout capped at 200%). Approximate 2012 PBIT from the 10-K (operating income + amortization + restructuring and other) is $353.2M, or 21.3% of revenue, so reported results did not just meet the target.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/proxy/2012-04-12.txt", "line": 1469, "quote": "increased the weighted average PBIT percentage target from 11.1% to 12.3%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 3079, "quote": "287,368"},
+   "amount": "PBIT about $353.2M (21.3% of revenue of $1,656.8M) against a 12.3% target; the company-level figure is only a proxy for the division-weighted measure",
+   "innocent_explanation": "Targets are set as through-the-cycle margins and 2012 revenue rose with the LitePoint acquisition. The 2012 payout and division results are not in these documents."
+  },
+  {
+   "type": "incentive",
+   "account": "revenue; operating income",
+   "direction": "unclear",
+   "what": "Undisclosed 2012 business goals (including Wireless Test profitability, quarterly operating breakeven and growth targets) can move payouts by up to 60% and also determine performance RSUs. Whether any was only just met cannot be tested from these documents; 2011 payouts were already near the cap (198% cash, 200% RSUs).",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/proxy/2012-04-12.txt", "line": 1471, "quote": "The business and financial goals for 2012 include market share gains for the Semiconductor Test Division, profitability targets for the"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 1711, "quote": "added $286.4 million and $28.4 million of revenues in 2012 and"},
+   "amount": "unknown (thresholds not disclosed)",
+   "innocent_explanation": "The company says the targets are withheld for competitive reasons; the Compensation Committee is independent and uses an outside adviser."
+  },
+  {
+   "type": "other",
+   "account": "cost of revenues; inventories",
+   "direction": "unclear",
+   "what": "The excess and obsolete inventory provision rose to $26.8M in 2012 from $11.6M in 2011, in a year when approximate PBIT was far above target. This lowers earnings and is not a sign of target-driven overstatement, but the estimate merits testing for over-reserving.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 1979, "quote": "inventory provision of $26.8 million included in cost of revenues"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 1997, "quote": "we had inventory related reserves for amounts which had been written-down or written-off totaling $141.8 million"},
+   "amount": "$26.8M, 10.1% of pretax income of $266.0M (increase of $15.2M, 5.7%)",
+   "innocent_explanation": "The 10-K attributes it to lower demand for prior-generation testers and to product transitions."
+  },
+  {
+   "type": "event",
+   "account": "restructuring and other; contingent consideration liability",
+   "direction": "none",
+   "what": "An $8.8M gain from reducing the LitePoint earn-out liability is in 2012 operating income. It sits in restructuring and other, which the PBIT definition excludes, so it does not appear to raise incentive pay.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m48/store/annual/FY2012.txt", "line": 2109, "quote": "we recorded an $8.8 million fair value adjustment to decrease the LitePoint acquisition contingent consideration"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m48/store/proxy/2012-04-12.txt", "line": 1138, "quote": "PBIT is a non-GAAP financial measure equal to GAAP income from operations less restructuring and other, net"},
+   "amount": "$8.8M, 3.3% of pretax income",
+   "innocent_explanation": "New product revenue fell short of the earn-out measure by the December 31, 2012 end date."
+  }
+ ],
+ "overall_note": "Concern is low: the approximate PBIT margin is well above the disclosed target, the board chair and all committees are independent, PwC's non-audit fees were trivial in 2009-2011, the same named executives appear in both proxies, and no related-party transaction or auditor change is disclosed (director ties to customers and a supplier were judged not to affect independence). No insider trading summary was among the files given, and the 2012 payouts, undisclosed goal thresholds and FY2012 audit fees are not in these documents."
+}

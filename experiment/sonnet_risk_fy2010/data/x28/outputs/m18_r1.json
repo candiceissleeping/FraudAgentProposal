@@ -1,0 +1,85 @@
+{
+ "firm": "m18",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-02-24_0001157523-10-001155.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-03-17_0001157523-10-001620.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-04-02_0001157523-10-001897.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-04-21_0001157523-10-002159.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-06-04_0001157523-10-003560.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-07-21_0001157523-10-004124.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-10-20_0001157523-10-005904.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2010-11-03_0001157523-10-006480.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2011-01-05_0001157523-11-000073.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2011-02-23_0001157523-11-001077.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2011-03-08_0001157523-11-001450.txt",
+  "/root/w/repo/data/audit_v5/m18/store/8k/2011-03-17_0001157523-11-001632.txt",
+  "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt (lines 658-5093)",
+  "/root/w/repo/data/audit_v5/m18/store/10q/2010-11-08_2010-09-25.txt",
+  "/root/w/repo/data/audit_v5/m18/store/10q/2010-05-10_2010-03-27.txt (lines 420-669)",
+  "/root/w/repo/data/audit_v5/m18/store/10q/2010-08-09_2010-06-26.txt (lines 420-679)"
+ ],
+ "findings": [
+  {
+   "type": "correction",
+   "account": "Warrant liability, additional paid-in capital, accumulated deficit, change in fair value of warrant liability",
+   "direction": "unclear",
+   "what": "The Highbridge warrant should have been a liability from the start of fiscal 2009; the company booked the cumulative correction in Q4 2010 as an 'immaterial' out-of-period error without restating FY2009 or the 2009-2010 10-Qs. APIC fell by $613,651 and accumulated deficit improved by $592,818; the Feb 23 release reflects the balances without explaining them, and no Item 4.02 8-K appears among those read.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 3962, "quote": "recognized the cumulative effects of these adjustments in the Company’s fourth quarter of 2010 as an immaterial correction of an error"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/10q/2010-11-08_2010-09-25.txt", "line": 297, "quote": "(59,508,288"},
+   "amount": "$592,818 credit to accumulated deficit = 235% of FY2010 pretax income of $251,836; $10,833 gain in FY2010 income = 4.3% of pretax; FY2009 income effect not disclosed",
+   "innocent_explanation": "Company says the effect on adoption and on each period is not material; the adjustment is non-cash and disclosed in Note 11."
+  },
+  {
+   "type": "sec_question",
+   "account": "Inventories, cost of products sold",
+   "direction": "unclear",
+   "what": "All three FY2010 10-Qs disclosed an obsolete and excess inventory allowance with a rollforward ($893,687 at Sep 25), but the 10-K sections read give no allowance balance or activity, even though Q4 margin fell partly because of slow-moving writedowns and year-end inventory rose $1.9 million (14.6%) against 3.4% revenue growth.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/10q/2010-11-08_2010-09-25.txt", "line": 641, "quote": "893,687"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1188, "quote": "writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs"},
+   "amount": "Allowance at Sep 25 of $893,687 = 355% of FY2010 pretax income; Q4 writedown amount unknown",
+   "innocent_explanation": "Writedowns are mentioned in MD&A and the earnings release and they lowered earnings; no reason for dropping the rollforward is given."
+  },
+  {
+   "type": "contradiction",
+   "account": "Cash flow statement: operating and financing activities (FY2009 comparative)",
+   "direction": "none",
+   "what": "The 10-K cash flow statement shows FY2009 operating cash flow of $3,512,256 and financing of $(2,985,893), while MD&A and selected data show $3,256,482 and $(2,730,119). The $255,774 gap equals 'Payments for financing costs', and only a generic reclassification note is given.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 2745, "quote": "3,512,256"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1460, "quote": "$557,327 in 2010 compared to $3,256,482 in 2009"},
+   "amount": "$255,774 (7.8% of the FY2009 operating cash flow shown in MD&A)",
+   "innocent_explanation": "Line 3355 says certain prior-year amounts were reclassified; MD&A and selected data appear not to have been updated."
+  },
+  {
+   "type": "other",
+   "account": "Deferred tax asset valuation allowance, income tax benefit",
+   "direction": "unclear",
+   "what": "A Q4 valuation allowance release produced a $156,830 deferred tax benefit, most of FY2010 net income of $254,449, despite net income falling from $1.1 million and merchandise margins declining.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1255, "quote": "a deferred tax benefit of $156,830"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1418, "quote": "we will realize sufficient levels of taxable income in 2011 to support the release"},
+   "amount": "$156,830 = 62% of pretax income and of net income",
+   "innocent_explanation": "Profitable in 2010 and 2009, NOLs used each year since 2002, and a $7.36 million allowance is still kept."
+  },
+  {
+   "type": "incentive",
+   "account": "General and administrative expense, accrued expenses",
+   "direction": "unclear",
+   "what": "The 2010 bonus plan pays on comparable sales, total sales and EBITDA. The 10-Qs reported a higher incentive accrual through Q3, but the 10-K reports lower full-year incentive expense, which implies a Q4 reduction that is not quantified.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/10q/2010-11-08_2010-09-25.txt", "line": 1327, "quote": "increase in the accrual of incentive compensation in the first nine months of 2010"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 1248, "quote": "decrease in incentive compensation expense in 2010 as compared to 2009"},
+   "amount": "unknown; Q4 2010 G&A $1,604,661 vs $1,927,736 in Q4 2009",
+   "innocent_explanation": "FY2010 EBITDA fell to $2.3 million from $3.4 million, so bonus targets were likely missed and the accrual reversed (inference)."
+  },
+  {
+   "type": "event",
+   "account": "Intangible assets (non-compete), purchase commitment",
+   "direction": "none",
+   "what": "On Dec 30, 2010 (after the Dec 25 year end) the company extended the Amscan supply agreement to 2013 and, with Amscan affiliate Party City, took over a store and extended a non-compete. The 10-K discloses both as subsequent events.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m18/store/8k/2011-01-05_0001157523-11-000073.txt", "line": 73, "quote": "to take over one Party City leased"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m18/store/annual/FY2010.txt", "line": 4279, "quote": "extend the term of the non-compete provisions"},
+   "amount": "unknown; supply commitment shown at $28,080,000",
+   "innocent_explanation": "Ordinary renegotiation with the main supplier; 2010 purchases met the minimum including the 2009 shortfall."
+  }
+ ],
+ "overall_note": "Reported revenue, earnings and balance sheet figures in the Feb 23 release match the 10-K, and the 8-Ks read show no auditor change, non-reliance notice, officer departure or covenant breach. Concern is raised moderately by the Q4 out-of-period warrant correction booked without restatement, the missing inventory allowance disclosure in a quarter with writedowns, and an inconsistent FY2009 cash flow figure, against very thin pretax income."
+}

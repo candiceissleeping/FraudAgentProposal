@@ -1,0 +1,82 @@
+{
+ "firm": "m34",
+ "reader": "r3",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m34/store/proxy/2010-03-23.txt",
+  "/root/w/repo/data/audit_v5/m34/store/proxy/2009-03-16.txt",
+  "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt"
+ ],
+ "findings": [
+  {
+   "type": "event",
+   "account": "deferred income taxes, valuation allowance, income tax expense/benefit, accumulated other comprehensive income",
+   "direction": "unclear",
+   "what": "The auditor reports a material weakness at 12/31/2010 in income tax accounting, including the valuation allowance, and Q2 and Q3 2010 deferred taxes and AOCI were revised for a valuation allowance error without amending the 10-Qs. The revision did not affect net loss or EPS.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 4564, "quote": "a material weakness in internal control over financial reporting designed to ensure proper accounting for income taxes"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 11367, "quote": "adjusted for an error in the determination of the valuation allowance"},
+   "amount": "$63.3M (Q2) and $141.4M (Q3) overstatement of deferred tax assets and equity as first reported; Q3 amount is about 12% of revised equity of $1,218.6M",
+   "innocent_explanation": "The company says the errors affected only other comprehensive income, year-end figures carry no adjustment, and Q2/Q3 Form 10-Q/A filings were not required."
+  },
+  {
+   "type": "other",
+   "account": "discontinued operations (loss on sale of subsidiary), net loss",
+   "direction": "overstate_earnings",
+   "what": "Q2 2010 discontinued-operations income includes a $15.6M correction of an error in a loss on sale first booked in Q4 2009, so an out-of-period item reduced the 2010 net loss. Without it the net loss would be about $28.2M instead of $12.6M, and Q2 would show a loss rather than income of $10.3M.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 11072, "quote": "reflects the correction of an error of $15.6 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 4840, "quote": "(12.6)"},
+   "amount": "$15.6M; 45% of the absolute 2010 pretax loss from continuing operations ($34.7M), 0.7% of revenue",
+   "innocent_explanation": "Disclosed as an error correction; it sits in discontinued operations and does not change continuing-operations results."
+  },
+  {
+   "type": "contradiction",
+   "account": "income tax benefit, valuation allowance",
+   "direction": "unclear",
+   "what": "MD&A gives two different main causes for the 2010 effective tax rate: an IRS audit settlement adjustment partly offset by a lower valuation allowance, versus an intraperiod allocation exception under a full valuation allowance.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 1543, "quote": "was an adjustment to tax attribute carryovers as a result of the effective settlement of an IRS audit"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 1364, "quote": "a $12.1 million tax benefit was recorded to continuing operations"},
+   "amount": "$10.1M tax benefit, 29% of the $34.7M pretax loss",
+   "innocent_explanation": "None found; it may be stale or incomplete drafting, and the tax footnote was not checked."
+  },
+  {
+   "type": "incentive",
+   "account": "other operating expenses, policy surrenders, statutory capital, book value (excluding DAC unlocking)",
+   "direction": "unclear",
+   "what": "2009 annual and long-term cash incentives used four equally weighted measures (RBC ratio, adjusted book value per share, cash expenses, conservation). Cash expenses of $288M just passed the $290M maximum (150% payout), and conservation excluded three surrenders; 2010 targets are not disclosed, so FY2010 results cannot be tested.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/proxy/2010-03-23.txt", "line": 1726, "quote": "Cash-Based Expenses (6)"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 1234, "quote": "291.3"},
+   "amount": "2009 expense measure beat maximum by $2M; overall 2009 payout 53% of target. FY2010 GAAP other operating expenses $291.3M use a different definition and are not comparable",
+   "innocent_explanation": "Restructuring charges are excluded by the plan definition and the excluded surrenders were attributed to external events; RBC and book value missed threshold and paid nothing, and no NEO was paid under the 2007-2009 ROE cycle."
+  },
+  {
+   "type": "incentive",
+   "account": "none",
+   "direction": "unclear",
+   "what": "The CEO appointed in April 2009 received equity awards that vest only if the stock trades above $5.00 for 20 consecutive trading days within the vesting period, which gives an incentive to support the share price during the judged year.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/proxy/2010-03-23.txt", "line": 1454, "quote": "stock must trade above $5.00 for 20 consecutive trading days"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m34/store/annual/FY2010.txt", "line": 10192, "quote": "will be resolved no later than June 30, 2012"},
+   "amount": "grant date fair value $680,700",
+   "innocent_explanation": "Time vesting also applies and the amount is small relative to the company."
+  },
+  {
+   "type": "event",
+   "account": "none",
+   "direction": "unclear",
+   "what": "Opportunity context: the CEO (April 2009) and CIO (May 2009) changed, a chief accounting officer compensation arrangement was filed in 2009-2010, and PwC audit fees fell from $3.229M (2008) to $2.549M (2009). The auditor did not change, non-audit fees were small, all directors except the CEO were determined independent, and two were audit committee financial experts.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/proxy/2010-03-23.txt", "line": 1426, "quote": "upon the retirement of Person 27, the Board appointed Signer 7"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "audit fees down 21%; 2009 non-audit fees $145,000 of $2,694,000 total",
+   "innocent_explanation": "The company was smaller after the 2008 spin-off, and 2008 fees included spin-off and accounting-change work."
+  },
+  {
+   "type": "other",
+   "account": "commissions / distribution compensation",
+   "direction": "none",
+   "what": "Related-party transactions: a holder of more than 5% received, through affiliated entities, $29.3M of 2009 sales compensation, and a director chairs the general partner of a fund in which a subsidiary invests. Both were approved by the audit committee.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m34/store/proxy/2010-03-23.txt", "line": 889, "quote": "our subsidiaries incurred total compensation of $29.3 million"},
+   "compare_10k": {"doc": "none", "line": null, "quote": "none"},
+   "amount": "$29.3M, about 1.5% of 2009 revenue of $2,016.8M",
+   "innocent_explanation": "Ordinary-course compensation for selling insurance and annuity products; approved under the related person policy."
+  }
+ ],
+ "overall_note": "Concern is raised mainly by the disclosed income tax material weakness, the revised 2010 interim deferred tax balances and the $15.6M out-of-period correction, not by incentives: the company reported a loss and no FY2010 bonus thresholds are disclosed. No insider trading summary was provided or read and no proxy covering 2010 pay is in the file list, so insider selling and FY2010 threshold-meeting could not be assessed; the documents were read only in selected parts."
+}

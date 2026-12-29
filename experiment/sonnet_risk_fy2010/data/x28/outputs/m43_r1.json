@@ -1,0 +1,93 @@
+{
+ "firm": "m43",
+ "reader": "r1",
+ "documents_read": [
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-01-26_0000950123-10-005111.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-02-08_0000950123-10-009684.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-02-22_0000950123-10-014953.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-04-22_0000950123-10-037144.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-05-05_0000950123-10-044507.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-05-18_0000950123-10-050817.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-07-06_0000950123-10-063735.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-07-26_0001144204-10-039300.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-10-25_0001144204-10-055285.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2010-11-08_0000943374-10-001124.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2011-01-25_0001144204-11-003927.txt",
+  "/root/w/repo/data/audit_v5/m43/store/8k/2011-02-17_0001144204-11-009477.txt",
+  "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt",
+  "/root/w/repo/data/audit_v5/m43/store/10q/2010-11-09_2010-09-30.txt"
+ ],
+ "findings": [
+  {
+   "type": "sec_question",
+   "account": "none (contingent liabilities / regulatory disclosure)",
+   "direction": "unclear",
+   "what": "The 11/8/2010 8-K says the FDIC criticised the bank's consumer compliance program, a formal enforcement order is expected, and the NexTier merger was terminated as a result. In the 10-K sections read, neither the criticism nor the expected order appears; only the acquisition expense from the termination is mentioned, and management reports no regulatory recommendation with a material effect.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2010-11-08_0000943374-10-001124.txt", "line": 112, "quote": "expects to receive a formal enforcement order concerning its compliance program"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 4585, "quote": "management was not aware of any recommendation by a regulatory authority that, if it were implemented, would have a material effect"},
+   "amount": "unknown",
+   "innocent_explanation": "The matter concerns consumer compliance, not capital or accounting, and the bank says it is addressing it. The 10-K was read in parts, so a mention elsewhere cannot be ruled out."
+  },
+  {
+   "type": "other",
+   "account": "other assets; borrowed funds; interest expense; pretax income",
+   "direction": "overstate_earnings",
+   "what": "The Q3 release presents the $695.0m FHLB restructuring as saving about $1.0m a year and does not mention the $52.2m prepayment penalty, which the 10-Q and 10-K show capitalised and amortised as a debt modification. Earnings would be overstated only if the terms required extinguishment accounting, which these documents do not show.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2010-10-25_0001144204-10-055285.txt", "line": 202, "quote": "restructuring $695.0 million of FHLB borrowings"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 3102, "quote": "penalty of $52.2 million in conjunction with this restructuring, which will be amortized"},
+   "amount": "$52.2m, about 64% of 2010 pretax income of $81.0m",
+   "innocent_explanation": "The Q3 10-Q (line 1933) says the transaction was accounted for under ASC 470-50 and the penalty capitalised; the 10-K discloses it openly and the auditor gave an unqualified opinion."
+  },
+  {
+   "type": "other",
+   "account": "loans; allowance for loan losses; interest income",
+   "direction": "unclear",
+   "what": "The year-end release says nonperforming assets rose partly because the company was more aggressive in placing troubled but current loans on nonaccrual. The 10-K policy wording read does not describe this as a change; about $48m of the $148.4m nonaccrual balance exceeds the 90-days-delinquent figure of $100.4m.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2011-01-25_0001144204-11-003927.txt", "line": 204, "quote": "more aggressive in placing troubled, but current, loans on"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 3857, "quote": "placed on a nonaccrual status when, in the opinion of management"},
+   "amount": "about $48m of loans; earnings effect unknown",
+   "innocent_explanation": "The existing policy already allows nonaccrual when collection is doubtful, and moving current loans to nonaccrual is the more conservative treatment."
+  },
+  {
+   "type": "other",
+   "account": "allowance for loan losses; provision for loan losses",
+   "direction": "overstate_earnings",
+   "what": "Problem loans rose sharply (TDRs $13.5m to $52.6m, impaired loans $124.6m to $205.5m) while specific allowances rose only from $19.1m to $22.4m and the annual provision fell from $41.8m to $40.5m. This is a judgment area to test, not evidence of misstatement by itself.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 7842, "quote": "Impaired loans at December 31, 2010, 2009 and 2008 were $205.5 million, $124.6 million"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 4036, "quote": "52,605"},
+   "amount": "unknown",
+   "innocent_explanation": "The allowance still rose $6.0m to $76.4m, loans 90 days or more delinquent fell from $109.8m to $100.4m, and much of the rise in impaired loans appears to be restructured or individually reviewed loans."
+  },
+  {
+   "type": "correction",
+   "account": "noninterest income",
+   "direction": "none",
+   "what": "The year-end release says annual noninterest income rose $7.6m, or 14.2%; the 10-K says $7.1m, or 13.2%.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2011-01-25_0001144204-11-003927.txt", "line": 243, "quote": "increased by $7.6 million, or 14.2%"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 3812, "quote": "Noninterest income increased by $7.1 million, or 13.2%"},
+   "amount": "about $0.5m difference in the stated change; no effect on net income",
+   "innocent_explanation": "Apparent arithmetic error in the release; the 10-K figure agrees with the totals $60.4m and $53.3m."
+  },
+  {
+   "type": "correction",
+   "account": "treasury stock / share repurchases",
+   "direction": "none",
+   "what": "The year-end release gives an average repurchase price of $11.69 for 555,000 shares; the 10-K gives $11.58.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2011-01-25_0001144204-11-003927.txt", "line": 180, "quote": "at an average purchase price of $11.69."},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 678, "quote": "11.58"},
+   "amount": "about $61,000",
+   "innocent_explanation": "The 10-K price times the share count agrees with the cash paid of about $6.4m, so the release figure appears to be the wrong one."
+  },
+  {
+   "type": "event",
+   "account": "office operations expense",
+   "direction": "none",
+   "what": "The Q3 release and Q3 10-Q attribute a $1.2m quarterly rise in office operations expense to a large check kiting fraud. The 10-K's annual expense discussion does not mention it.",
+   "source": {"doc": "/root/w/repo/data/audit_v5/m43/store/8k/2010-10-25_0001144204-10-055285.txt", "line": 264, "quote": "entirely due to a large check kiting fraud"},
+   "compare_10k": {"doc": "/root/w/repo/data/audit_v5/m43/store/annual/FY2010.txt", "line": 3817, "quote": "Office operations expense increased by $917,000, or 7.1%"},
+   "amount": "about $1.2m, 1.5% of pretax income",
+   "innocent_explanation": "The loss was expensed in Q3 net of probable insurance recoveries and is small for the year."
+  }
+ ],
+ "overall_note": "No auditor change, non-reliance notice, officer departure or restatement appears, the release net income and balance sheet figures checked agree with the filings, and the audit and control opinions are unqualified. The points to follow up are the capitalised $52.2m FHLB penalty, the adequacy of the allowance as problem loans rose, and the absence (in the sections read) of the expected FDIC enforcement order from the 10-K; the Q1 and Q2 10-Qs were not read and the 10-K and Q3 10-Q were read only in part."
+}
