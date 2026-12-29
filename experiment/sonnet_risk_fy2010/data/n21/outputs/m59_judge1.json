@@ -1,0 +1,309 @@
+{
+ "probability": 0.07,
+ "summary": "The one large signal is the inventory build (+34.7% against cost of goods sold +10.5%), which is only partly corroborated (backlog +27%, manufacturing headcount +26%) and cannot be tested for obsolescence or costing from the filings. Revenue, receivables, margins and the other accounts show no pattern pointing to intentional misstatement, so the probability of fraud is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (raw materials, work-in-process) and cost of goods sold",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ6",
+    "SQ7",
+    "SQ16"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated and cost of goods sold understated through inadequate write-downs, excess capitalisation into work-in-process or incomplete intersegment profit elimination. Work-in-process rose 20% in Q4 while cost of goods sold rose 0.6% and Security revenue fell from Q3, and the tax-effected inventory reserve asset fell.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says the build supports anticipated shipment growth. Backlog ($240m to $304m) and manufacturing headcount (+26%) are consistent with this, but backlog is itself a company figure and nothing shows the ageing, quantities or valuation of the stock."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2158,
+     "quote": "$43.7 million increase in inventory, mainly in our Security and Optoelectronic and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3797,
+     "quote": "37,202"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4670,
+     "quote": "6,539"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 778,
+     "quote": "of June 30, 2011, our consolidated backlog totaled approximately $304 million, compared to approximately $240 million as of June 30, 2010 and approximately"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue, unbilled receivables and deferred revenue (Security)",
+   "signal_ids": [
+    "SQ10",
+    "SQ15"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Year-end timing: unbilled receivables roughly doubled (possible early recognition) and deferred revenue jumped in Q4 (9,760 to 15,956, possible holding back). Both are small, and total receivables grew more slowly than revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Policy defers installation, acceptance and unperformed services, and unbilled amounts are expected to be billed in fiscal 2012. Contract-level support is not in the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3766,
+     "quote": "2,552"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2906,
+     "quote": "15,956"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3783,
+     "quote": "unbilled costs and accrued profit at June 30, 2011, are expected to be entirely billed and collected during fiscal 2012."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued warranties and warranty expense",
+   "signal_ids": [
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ28"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The reserve grew faster than revenue (possible excess accrual, which lowers current earnings), and Note 1 and Schedule II show additions and deductions that both differ by 1,594 with the same ending balance.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the increase or of the difference was found. A gross versus net presentation would explain the difference but is not stated; the amounts are small."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3741,
+     "quote": "9,175"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5762,
+     "quote": "7,581"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2903,
+     "quote": "14,530"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ5",
+    "SQ8",
+    "SQ9",
+    "SQ11",
+    "SQ13",
+    "SQ14",
+    "SQ17",
+    "SQ18",
+    "SQ20",
+    "SQ27",
+    "SQ35",
+    "SQ12"
+   ],
+   "why": "Quarterly inventory gaps mostly offset each other and follow the revenue dip in Q1 and rebound in Q2; the cumulative build is covered in issue 1."
+  },
+  {
+   "signal_ids": [
+    "SQ19",
+    "SQ21",
+    "SQ22"
+   ],
+   "why": "Receivables move with quarterly revenue; the differences are small."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ29",
+    "SQ30",
+    "SQ32",
+    "SQ33",
+    "SQ31",
+    "SQ34"
+   ],
+   "why": "Immaterial differences in the allowance, finished goods and warranty; Schedule II shows normal charges and write-offs."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB21"
+   ],
+   "why": "Headcount and Hyderabad space grew as fast as or faster than revenue in manufacturing and Asia, which is consistent with real expansion; flat administration and sales staff is operating leverage."
+  },
+  {
+   "signal_ids": [
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB22",
+    "SB23",
+    "SB24",
+    "SB25"
+   ],
+   "why": "Unchanged floor space against 10% revenue growth is normal."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory and WIP build, lower inventory-reserve tax asset, lower operating cash flow). Against it: backlog and headcount growth, a flat annual gross margin, and a Q4 margin consistent with a higher Healthcare share (about 62m in Q4 against 51m in Q3) and with the prior year's Q4 of 38.7%. No count, ageing, reserve roll-forward or elimination data can settle it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3797,
+     "quote": "37,202"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4670,
+     "quote": "6,539"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 778,
+     "quote": "of June 30, 2011, our consolidated backlog totaled approximately $304 million, compared to approximately $240 million as of June 30, 2010 and approximately"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1942,
+     "quote": "Our gross margin percentage was flat in fiscal 2011 as compared to fiscal 2010, as improvements in gross margin"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1890,
+     "quote": "Manufacturing division recorded intersegment sales of $46.5 million, compared to $34.2 million in the"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "No footprint of substance: receivables rose 3.0% against revenue +10.2%, receivables to quarterly revenue fell to 0.75, unbilled is only 2.6m, and Security revenue was lower in Q4 than in Q3. This is refuted only at the level the filings allow; cut-off was not testable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2852,
+     "quote": "136,716"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3766,
+     "quote": "2,552"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue doubled, mostly in Q4, but the 8m rise is consistent with billed service and installation obligations as service revenue grows; no unwinding pattern is observable within the year.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2906,
+     "quote": "15,956"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3638,
+     "quote": "Deferred revenue for services arises from advance payments received from customers for services not yet performed."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Additions exceed repair costs by 3.6m and the two roll-forwards disagree gross, but net balances agree and no later release can be observed; the effect is about 8% of net income at most and understates earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3741,
+     "quote": "9,175"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5762,
+     "quote": "7,581"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Capitalised software fell (3.4m, 2.1m, 1.2m), the contingent consideration gain is about 1.2m and disclosed, and the second-quarter goodwill test recorded no impairment while profits rose. No footprint of material overstatement; forecasts themselves cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4054,
+     "quote": "fiscal 2009, 2010 and 2011, the Company capitalized software development costs in the amount of $3.4 million, $2.1 million and $1.2 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2103,
+     "quote": "reduction in the liability for contingent acquisition consideration that was recorded as other income during the year."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Joint-venture partner sales of 7.1m are about 1% of revenue and disclosed with the insiders' interests; receivables of 2.2m are small. Nothing indicates an unrecorded probable loss, although legal letters are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2377,
+     "quote": "Receivables from the joint venture were $0.9 million and $2.2 million as of June 30, 2010 and 2011, respectively."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "probability": 0.05,
+ "summary": "The main signals (receivables growing faster than revenue and a large non-cash earn-out credit) have innocent explanations that are partly checkable, and the earn-out credit is prominently disclosed and consistent with the acquired business missing its EBITDA base. I found no contradicted figure that points clearly to intentional misstatement, though the receivables build-up and the judgemental earn-out remain open items.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Trade accounts receivable / revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Receivables and revenue could be overstated (unbilled or unsupported period-end hours): receivables rose 17.9% against revenue 9.3%, with a build in Q3 when revenue was flat.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company attributes the higher receivables to rising revenue only. Other figures partly help: the cash-flow change (9,919) is below the balance change (13,226), consistent with currency translation (my inference); Asia Pacific revenue grew 41.9%; hours grew 9.7% and consultants 9.5%, in line with revenue; Q4 receivables grew less than revenue. No days-outstanding or ageing disclosure exists to close the gap."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7699,
+     "quote": "(9,919"
+    },
+    {
+     "doc_id": "10q_2011-04-07_2011-02-26",
+     "line": 2363,
+     "quote": "accounts receivable during fiscal 2011 because of increasing revenue in the current year. Non-cash"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5081,
+     "quote": "The number of hours worked in fiscal 2011 increased about 9.7%"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5168,
+     "quote": "41.9"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Contingent consideration liability and non-cash adjustment",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "The 25.9M non-cash credit (15.6M after tax, against net income of 24.9M), mostly in Q2, rests on management's probability-weighted EBITDA scenarios; the liability could be set to shape reported profit.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "First-year EBITDA of 8.9M was about 2.4M below the required base, which supports the direction of the cut; the size depends on undisclosed scenarios and weights. The 46.2M note figure differs from the 37,379 balance sheet amount, but 80% of 46.2M is about 37.0M, so it appears to be gross of the unaccrued employee share (my inference)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8663,
+     "quote": "for the first annual measurement period was $8.9 million,"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5313,
+     "quote": "assessment of various projected EBITDA scenarios for the two and"
+    },
+    {
+     "doc_id": "10q_2011-01-06_2010-11-27",
+     "line": 986,
+     "quote": "million (inclusive of the portion potentially payable to employees discussed below), representing a"
+    },
+    {
+     "doc_id": "10q_2011-01-06_2010-11-27",
+     "line": 216,
+     "quote": "Other long-term liabilities, including estimated contingent consideration of $37,379 and"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The allowance may be too low: no provision was charged in FY2010 or FY2011 and it fell to 4,860 while receivables rose. The effect is small (about 1.3M against expectation).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The roll-forward shows write-offs of only 447 in FY2011 and 286 in FY2010 against a balance of 4,860, so coverage of actual losses is ample."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8404,
+     "quote": "(447"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8410,
+     "quote": "4,860"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8392,
+     "quote": "5,193"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew less than revenue in these quarters."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Allowance movements are trivial in size."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Revenue growth is in line with consultants, hours and clients."
+  },
+  {
+   "signal_ids": [
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "Office count and building space do not drive revenue in an hourly consulting business; consultants do."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Actual EBITDA shortfall supports a reduction and the balance sheet ties to the credit (59.8M to 33.9M); scenarios and weights are not disclosed so the size cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8664,
+     "quote": "approximately $2.4 million below the required base. Based"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6753,
+     "quote": "consideration of $33,940 and $59,792 as of May 28, 2011 and"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables outgrew revenue, but hours and headcount corroborate revenue, Q4 reversed the pattern, and currency and geographic mix explain part; no time records or ageing are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5081,
+     "quote": "The number of hours worked in fiscal 2011 increased about 9.7%"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7699,
+     "quote": "(9,919"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Write-offs are very small relative to the allowance, so there is no sign of under-reserving.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8404,
+     "quote": "(447"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8410,
+     "quote": "4,860"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Bonus accrual rose 12.5% (13,275 to 14,932) on revenue up 9.3% and management says bonuses rose with revenue; no sign of an unusual cushion, but payments are not visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 9965,
+     "quote": "14,932"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5268,
+     "quote": "increases in bonuses due to the Company’s improved revenue"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The market-capitalization test on one reporting unit can mask Subsidiary 42 weakness, but that is a disclosed policy and nothing shows market value near book value.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2361,
+     "quote": "comparing our market capitalization to our net book value."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The company kept adding foreign valuation allowances (4.7M then 1.5M) and the effective rate was high at 52.2%, which is against tax expense being suppressed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5385,
+     "quote": "Company also recorded tax charges of $1.5 million and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5377,
+     "quote": "(effective rate of 52.2%) for the year ended May 28, 2011."
+    }
+   ]
+  }
+ ]
+}

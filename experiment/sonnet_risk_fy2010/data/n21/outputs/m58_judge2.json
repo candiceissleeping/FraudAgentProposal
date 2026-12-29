@@ -1,0 +1,262 @@
+{
+ "probability": 0.06,
+ "summary": "The documents show no supported fraud pattern: the large inventory and receivable gaps are consistent with operating cash flow, stable days sales outstanding, seasonality and a high opening inventory, and overstatement schemes would more usually inflate those balances than shrink them. The residual risk is mainly in vendor-incentive accounting, which is judgemental, large relative to a 5.26% gross margin and cannot be tested from the filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Vendor incentive receivables / cost of products sold / inventory",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Rebates, price-protection or co-op credits could be booked early or without a reserve, overstating earnings. No signal points to this directly; it is ranked first because of its inherent size against net income and because no vendor-receivable balance or reserve roll-forward was found in what was read.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the flat gross margin to product diversification and pricing discipline; this cannot be checked from the filings, although operating cash flow above net income does not suggest a build-up of uncollected credits."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1104,
+     "quote": "some of these incentives are negotiated on an ad-hoc basis to support specific programs mutually developed with the vendor."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Gross profit as a percentage of net sales (“gross margin”) during fiscal both 2012 and 2011 was 5.26%"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories (and related sales cut-off)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Inventory fell 18.2% while cost of sales rose 8.7%; possible causes to exclude are period-end shipments recorded early or cut-off errors (overstating sales). A delayed write-down would instead keep inventory high, which the decline does not suggest.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Opening days of supply were high (30 vs 26 a year earlier) and Q1 reached 35 with a stated European slowdown; days then ran 28, 29 and 24. The cash-flow statement shows a 370.9 million inventory release and operating cash flow of 503.4 million, well above net income. Accounts payable and days sales outstanding do not contradict it. Cut-off itself is not testable from filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-06-01_2011-04-30",
+     "line": 1600,
+     "quote": "While the slowdown in demand within certain markets in Europe, as discussed above, contributed to higher than expected days of supply in inventory"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1626,
+     "quote": "a significant reduction in our inventories levels, and ii) the timing of both cash receipts from our customers and payments to our vendors."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2710,
+     "quote": "370,858"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2770,
+     "quote": "delivery must occur, which generally happens at the point of shipment"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1807,
+     "quote": "Repurchases of inventory by us under these arrangements have been insignificant to date."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ3",
+    "SQ6",
+    "SQ7",
+    "SQ12",
+    "SQ15"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The allowance fell from 63.2 million at Q2 to 52.7 million at year end, which could include a release to support earnings; the effect is small (about 2% of net income).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Schedule II shows 10.5 million charged to expense (11.5 million prior year) and 30.8 million of deductions, partly offset by 16.1 million other. Year-end DSO was 37 days in both years, and AR to Q4 sales was 0.40 vs 0.41, so the receivable gaps reflect seasonal quarter-end timing."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4879,
+     "quote": "10,546"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4881,
+     "quote": "(30,772"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ10"
+   ],
+   "why": "Receivables grew more slowly than sales over the year with DSO flat at 37 days; quarterly gaps follow Q4 seasonality and do not indicate fictitious sales."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ11",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Small relative to net income."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "8.7% growth includes about 3 points of currency and prior-year acquisitions; the other measures are rounded, unchanged descriptive figures, and headcount fell with a European realignment and two country closures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Gross margin is flat (5.26% both years) and the estimate is judgemental, but no vendor-receivable balance or reserve was found and nothing contradicts the recorded amounts; prepaid and other assets rose moderately (181.1 to 202.5 million) with unknown composition.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1104,
+     "quote": "some of these incentives are negotiated on an ad-hoc basis to support specific programs mutually developed with the vendor."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Gross profit as a percentage of net sales (“gross margin”) during fiscal both 2012 and 2011 was 5.26%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1948,
+     "quote": "202,505"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No footprint in receivables: DSO is 37 days in both years and Q4 receivables fell while sales rose. Inventory fell and repurchases are stated as insignificant; shipping cut-off cannot be tested from filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2770,
+     "quote": "delivery must occur, which generally happens at the point of shipment"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1807,
+     "quote": "Repurchases of inventory by us under these arrangements have been insignificant to date."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1598,
+     "quote": "37"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Write-down reserve is not printed. The large inventory reduction and strong cash flow argue against retention of stale stock, but reserve adequacy cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1626,
+     "quote": "a significant reduction in our inventories levels, and ii) the timing of both cash receipts from our customers and payments to our vendors."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1603,
+     "quote": "24"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The year-end allowance movement is explained mainly by deductions and other items, the expense charge is close to the prior year, and any release is small relative to earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4879,
+     "quote": "10,546"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4881,
+     "quote": "(30,772"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The CIDE exposure of about 32.0 million is disclosed with a favourable outside-counsel opinion and no accrual is apparent; this is an accounting judgement, disclosed, and not evidence of intentional misstatement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 626,
+     "quote": "tax”. The Company estimates the total exposure where the CIDE tax, including interest, may be considered due, to be approximately $32.0 million as of January 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 628,
+     "quote": "Based on the legal opinion of outside counsel, the Company believes that the chances of success on appeal of this matter are favorable"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The Q4 loss of 28.3 million has itemised components and is consistent with, or below, the range given in the Q3 10-Q; no sign of a padded reserve (accrued liabilities fell slightly over the year).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1452,
+     "quote": "$15.3 million related to the write-off of certain value-added tax receivables"
+    },
+    {
+     "doc_id": "10q_2011-12-01_2011-10-31",
+     "line": 2193,
+     "quote": "we expect to incur operating losses and other charges in the fourth quarter of fiscal 2012 of approximately $22.0 million to $25.0 million."
+    }
+   ]
+  }
+ ]
+}

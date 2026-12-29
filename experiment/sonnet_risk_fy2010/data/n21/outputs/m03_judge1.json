@@ -1,0 +1,298 @@
+{
+ "probability": 0.11,
+ "summary": "The large signals (receivable collapse, year-end work-in-progress build, big scrap write-off and Q4 warranty charge) fit a company forced by an environmental policy to move and restart production, and the receivable fall is backed by cash collections in the cash flow statement. The main open points are unexplained work-in-progress and estimate-driven charges that rest largely on management's word, which gives a low-to-moderate, not high, likelihood of intentional material misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories - work-in-progress and semi-finished goods / cost of sales",
+   "signal_ids": [
+    "SQ4",
+    "SQ7",
+    "SQ5",
+    "SQ6",
+    "SQ12"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end WIP of 14,371 (about one quarter of Q4 cost of sales, 64% of inventory) could be overstated in quantity, stage of completion or cost, which would understate cost of sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "In-house lead plate production at Plant D (from August 2011) and the change to internal formation would plausibly lengthen the process and raise WIP, but the documents searched do not tie the WIP increase to this or quantify it. Q4 gross margin fell to 13.6% from 20.2%, which does not point to a Q4 margin boost."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3716,
+     "quote": "Work-in-progress and semi-finished goods | 14,371 | 7,473 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1421,
+     "quote": "from our vertical integration of producing lead plates at Plant D commencing in August 2011."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Loss on disposal of scrap inventories / obsolescence provision (and related impairments)",
+   "signal_ids": [
+    "SQ5",
+    "SQ16",
+    "SQ17"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "The write-off of 13,896 in an already loss-making year could be overstated (big bath) or absorb ordinary production costs, flattering gross margin and later periods.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The ban on external formation after October 2012 is an external event, but the quantity to scrap rests on management's forecast of return rates and repair capacity; no disposal quantities or proceeds are given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4019,
+     "quote": "a loss on disposal of scrap inventories amounting to US$13,896,000 for the year ended March 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1497,
+     "quote": "to repair all future returned batteries and existing inventories. Management decided to dispose of the obsolete inventories and"
+    },
+    {
+     "doc_id": "10q_2012-02-14_2011-12-31",
+     "line": 616,
+     "quote": "Provision for slow-moving and obsolete items | (5,486 | ) | - | 22,615 | 25,173 |"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Warranty provision",
+   "signal_ids": [
+    "SQ24",
+    "SQ25"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "About 2,636 of the 3,093 annual accrual falls in Q4; the closing 1,218 may be padded (or Q1-Q3 were under-accrued). The amount is small relative to the net loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "New batteries replaced unrepairable returns under the new technique. Settlements also rose sharply in Q4 (about 1,623 against 575 for nine months), which partly supports a real increase in claims."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3448,
+     "quote": "Accrual for warranties issued during the year | 3,093 | 948 |"
+    },
+    {
+     "doc_id": "10q_2012-02-14_2011-12-31",
+     "line": 889,
+     "quote": "Closing balance | 191 | 321 | 191 | 321 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1456,
+     "quote": "returned batteries could not be repaired. The Company temporarily used more new batteries for providing warranty services. As the"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "The year-end receivable fell through collection (cash flow 54,345; Q4 operating cash flow +31,160), consistent with lower sales; earlier quarter gaps reverse by year end."
+  },
+  {
+   "signal_ids": [
+    "SQ13"
+   ],
+   "why": "The allowance is unchanged at US$6,000 (printed in dollars, compared against thousands, so the computed gap is a unit artefact); receivables were largely collected."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ11",
+    "SQ14",
+    "SQ15",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ26",
+    "SQ27",
+    "SQ28"
+   ],
+   "why": "Quarter-to-quarter inventory movements during a plant relocation, small or reversing."
+  },
+  {
+   "signal_ids": [
+    "SQ29",
+    "SQ30",
+    "SQ31"
+   ],
+   "why": "Immaterial warranty movements."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18"
+   ],
+   "why": "Revenue fell far more than the operating base, the opposite of the inflation pattern; units manufactured fell 59.6% against revenue 51.0%, consistent with the reported price increase."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The WIP build is large and not explained in figures; the new in-house plate process is a plausible cause, and there is no independent count or roll-forward in these documents. Q4 margin did not rise.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3716,
+     "quote": "Work-in-progress and semi-finished goods | 14,371 | 7,473 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1421,
+     "quote": "from our vertical integration of producing lead plates at Plant D commencing in August 2011."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The charge follows a real policy change but its size depends on unverifiable return and repair forecasts. The Q3 provision (5,486) was absorbed into the full-year disposal loss; no later-period data to see reversal.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4019,
+     "quote": "a loss on disposal of scrap inventories amounting to US$13,896,000 for the year ended March 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1497,
+     "quote": "to repair all future returned batteries and existing inventories. Management decided to dispose of the obsolete inventories and"
+    },
+    {
+     "doc_id": "10q_2012-02-14_2011-12-31",
+     "line": 616,
+     "quote": "Provision for slow-moving and obsolete items | (5,486 | ) | - | 22,615 | 25,173 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "For the year-end balance, the fall in receivables is matched by cash collections and revenue fell, not rose. This does not test Q1-Q3 cut-off or the identity of payers. Pledging of 11,090 of receivables gives incentive only.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2964,
+     "quote": "Trade receivables, net | 12,705 | 65,233 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3113,
+     "quote": "Trade receivables, net | 54,345 | (12,745 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3820,
+     "quote": "Trade receivables | 11,090 | 5,038 | 15,232 | 5,038 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The Q4 charge is large for the quarter but claims paid also rose; the effect is about 1m on the balance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3448,
+     "quote": "Accrual for warranties issued during the year | 3,093 | 948 |"
+    },
+    {
+     "doc_id": "10q_2012-02-14_2011-12-31",
+     "line": 889,
+     "quote": "Closing balance | 191 | 321 | 191 | 321 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1456,
+     "quote": "returned batteries could not be repaired. The Company temporarily used more new batteries for providing warranty services. As the"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Relocation gain rests on a compensation agreement and all but 1,692 was received by year end, which argues against that part. Capitalisation of costs into Plant D cannot be tested from the filings; impairments (which lower earnings) were booked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3963,
+     "quote": "(US$13,117,000) was recognized as an extraordinary gain during the year. As of March 31, 2012, the compensation of US$1,692,000"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4005,
+     "quote": "near future. As of March 31, 2012, a full impairment of US$2,857,000 was made on these machineries as the management estimated"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Bills financing rose from 29,389 to 116,747 and 31,262 was paid as land deposits for land then slated for sale; a subsequent event reports land use rights obtained. These raise cash-use and disclosure questions, but no evidence of misstated amounts was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3805,
+     "quote": "Bills financing | (ii) | 116,747 | 29,389 | 168,837 | 65,159 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3700,
+     "quote": "the Company paid US$31,262,000 deposits to the government of Jiangsu Province, the PRC to tender for the auctions of two"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4027,
+     "quote": "assets held for sales and measured at lower of its carrying amount and fair value less costs to sell."
+    }
+   ]
+  }
+ ]
+}

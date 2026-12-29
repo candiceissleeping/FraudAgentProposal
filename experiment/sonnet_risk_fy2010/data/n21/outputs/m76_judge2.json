@@ -1,0 +1,260 @@
+{
+ "probability": 0.14,
+ "summary": "The main signals (inventory build, receivable swings tied to late-period sales) have plausible explanations that are partly supported by backlog, the Q3 and Q4 movements and the insurance receivable, and I found no contradiction indicating intentional misstatement. Some residual risk remains because revenue cut-off and finished-goods existence and valuation cannot be tested from the filings and net income of $849 thousand is very small.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (finished goods, obsolescence reserve) and cost of revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ6",
+    "SQ8",
+    "SQ10",
+    "SQ22"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Finished goods may be overstated (under-reserved slow stock, excess capitalised overhead or goods not owned or existing), which would overstate earnings; finished goods rose 104% against cost of revenue +27% and the reserve rate slipped from about 12.3% to 11.0% of gross.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Management cites expected growth, a new delivery-driven stocking strategy and more sea shipping. Backlog up 48% and total inventory flat to down in Q3-Q4 with a stable gross margin partly support this; the strategy and sea shipping themselves are only management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3716,
+     "quote": "14,301"
+    },
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in inventories was related to anticipated product demand and planned larger quantities shipped"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2027,
+     "quote": "inventories relates to anticipated sales growth, as well as a change in our inventory management strategy to ensure that we are able to meet our customers’ delivery requirements."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 763,
+     "quote": "Product backlog as of December 31, 2011 was approximately $31.5 million, compared with $21.3 million as of December 31, 2010."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Product revenue and trade receivables",
+   "signal_ids": [
+    "SQ3",
+    "SQ1",
+    "SQ5",
+    "SQ16"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Late-quarter shipments, notably in Q1 and Q2, may have been recorded before title passed, overstating revenue and earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Late-period sales explain the build. Receivables fell 11% in Q3 while revenue rose, consistent with collection. Excluding the $2.7 million insurance receivable, year-end receivables are about $33.4 million, or 0.79 of Q4 revenue, the same ratio as at the end of 2010. Cut-off terms themselves cannot be tested."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in accounts receivable was due to significant sales in the last two weeks of the quarter."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2026,
+     "quote": "The increase in accounts receivable is due to revenue growth as well as significant sales in the last month of 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3324,
+     "quote": "(2) title passes to the customer at either shipment from the Company’s facilities"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1131,
+     "quote": "and a receivable of $2.7 million, which is included in “trade and other accounts receivable”, for the amount payable by our insurance"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued warranty and litigation accruals",
+   "signal_ids": [
+    "SQ27",
+    "SQ33",
+    "SQ32",
+    "SQ35"
+   ],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "Warranty accrual fell 43% while revenue grew 29%, with a Q1 release of prior accrual, which may understate expense by a few hundred thousand, material relative to net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The roll-forward discloses a $144 thousand reversal of prior accrual and low settlements in Q1 (against $183 thousand in the prior-year period); the adequacy of the lower balance rests on management's estimate."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 890,
+     "quote": "Charge to prior warranty expense/accrual"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5700,
+     "quote": "At this time, the Company believes it is remote that it will incur any penalties, fines or other monetary settlements as a"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ16"
+   ],
+   "why": "Largely the $2.7 million insurance recovery recorded in receivables."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ11",
+    "SQ17"
+   ],
+   "why": "Mix and timing movements within an inventory build during growth; WIP and total inventory came down by year end."
+  },
+  {
+   "signal_ids": [
+    "SQ24",
+    "SQ29",
+    "SQ30",
+    "SQ36",
+    "SQ38"
+   ],
+   "why": "A higher allowance reduces earnings and is small (577 thousand on about 36 million)."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB5",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20"
+   ],
+   "why": "Gaps are explained by outsourced assembly in China, temporary staff growth and the new Peoria facility; patents and floor area are weak capacity proxies. Employees grew 18% against revenue 29%."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint exists (receivables outpacing revenue in Q1, repeated late-period sales), but Q3 reversal and the year-end ratio net of the insurance receivable argue against a sustained or year-end overstatement. Delivery terms and later collections cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in accounts receivable was due to significant sales in the last two weeks of the quarter."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2026,
+     "quote": "The increase in accounts receivable is due to revenue growth as well as significant sales in the last month of 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1131,
+     "quote": "and a receivable of $2.7 million, which is included in “trade and other accounts receivable”, for the amount payable by our insurance"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Finished goods doubled and reserve rate slipped, but backlog growth, levelling inventory in the second half and a steady margin give partial support to the explanation. Existence and net realisable value are not testable from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3716,
+     "quote": "14,301"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 763,
+     "quote": "Product backlog as of December 31, 2011 was approximately $31.5 million, compared with $21.3 million as of December 31, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2027,
+     "quote": "inventories relates to anticipated sales growth, as well as a change in our inventory management strategy to ensure that we are able to meet our customers’ delivery requirements."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Warranty balance did decline with a reversal of prior accrual; the bankruptcy claim is at the low end of the range and DCIS is unaccrued, but these are disclosed and amounts are modest or not estimable.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 890,
+     "quote": "Charge to prior warranty expense/accrual"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5700,
+     "quote": "At this time, the Company believes it is remote that it will incur any penalties, fines or other monetary settlements as a"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Allowance charge of 427 and the 2.6 million dispute accrual lower current earnings and could be released later; the dispute accrual follows a disclosed agreement in principle, and no release can be seen in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5862,
+     "quote": "427"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5802,
+     "quote": "Includes a non-cash expense for stock-based compensation of $789,000, and a $2.6 million charge for the accrual for anticipated settlement of a legal matter."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Q4 stock compensation of 142 thousand is far below Q1-Q3 and lifts Q4 profit; the documents reviewed give no specific reason, although performance-condition probability is a disclosed judgement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5807,
+     "quote": "Includes a non-cash expense for stock-based compensation of $142,000."
+    }
+   ]
+  }
+ ]
+}

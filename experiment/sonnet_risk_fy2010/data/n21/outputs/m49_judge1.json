@@ -1,0 +1,292 @@
+{
+ "probability": 0.06,
+ "summary": "The signals are small to moderate relative to a company with about 355 million of sales, and the year shows a large reported loss, a full goodwill write-off and a change of control rather than a pattern of hiding poor results. The one item worth noting is the unexplained fourth-quarter jump in gross margin alongside a finished-goods build, which is only partly accounted for by lead prices and China orders and does not by itself indicate intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (finished goods) and cost of sales",
+   "signal_ids": [
+    "SQ4",
+    "SQ7",
+    "SQ10",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory could be overstated and Q4 cost of sales understated: gross margin was 17.4% in Q4 against 12.3% in Q3 while finished goods rose 20.2% against COGS up 6.0%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lead prices rose into Q4 and year end (which raises FIFO carrying value and, with lagged price clauses, helps margin), and China had advance-funded orders; full-year margin gains are attributed to mix, cost reduction and pricing. No quarter-specific, quantified explanation of the Q4 margin or the finished-goods build was found. The excess over expectation is only 4.4 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7626,
+     "quote": "17,213"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2328,
+     "quote": "Lead traded at an average of $1.12 per pound in the fourth quarter of fiscal year 2011 as compared to an average of $1.06 per pound in"
+    },
+    {
+     "doc_id": "10q_2010-12-10_2010-10-31",
+     "line": 2421,
+     "quote": "prior year’s comparable quarter primarily due to lower sales volumes, higher lead costs which were not fully recovered due to pricing lags and a shift in product mix resulting in lower margin product sales."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5507,
+     "quote": "37,654"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net sales and accounts receivable (Q4, Asia)",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q4 sales, the highest of eight quarters, could include early recognition of shipments, overstating revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Year-end receivables fell 3.1% while Q4 revenue rose 12.6% (9.9 million below expectation), which is inconsistent with a large uncollected pull-forward; higher lead prices and Asian volume support sales. The longer-terms explanation for the annual increase is management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7620,
+     "quote": "98,670"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2327,
+     "quote": "increase in accounts receivable is principally the result of customer mix and growth in Asia where terms are often longer."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2323,
+     "quote": "have increased primarily due to receipt of an advance payment (deferred revenue) of approximately $3,600 for large customer orders in China."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Product warranty reserve",
+   "signal_ids": [
+    "SQ29",
+    "SQ20"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "A Q4 provision of about 2.5 million against about 1.5 million of expenditures could be a cushion (understating earnings).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The note says estimates rest mainly on claims history; full-year provisions (5,751) are close to prior years (5,129, 4,985) and the balance is below the FY2009 level. The amount is small."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7838,
+     "quote": "5,751"
+    },
+    {
+     "doc_id": "10q_2010-12-10_2010-10-31",
+     "line": 1990,
+     "quote": "3,259"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7857,
+     "quote": "7,576"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ6"
+   ],
+   "why": "Quarterly receivable swings that reverse within the following quarters; consistent with shipment timing and Asian terms."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ12",
+    "SQ14",
+    "SQ16",
+    "SQ21"
+   ],
+   "why": "WIP stepped up in Q1 and then stayed flat or fell; share of inventory fell back to 27.8% at year end."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ13",
+    "SQ15",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ31",
+    "SQ32"
+   ],
+   "why": "Small differences, many in the direction of lower balances."
+  },
+  {
+   "signal_ids": [
+    "SQ25",
+    "SQ28",
+    "SQ30",
+    "SQ33",
+    "SQ34"
+   ],
+   "why": "Allowance movements are under 0.5 million, immaterial relative to the loss."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ27",
+    "SQ35"
+   ],
+   "why": "Warranty reserve was essentially flat in Q1-Q3."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "A 1.3 million difference in the prior-year accrued liabilities comparative looks like a reclassification (not confirmed); it has no evident earnings effect."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17"
+   ],
+   "why": "Revenue growth of 5.7% is modest and explained largely by higher lead prices (0.83 to 0.98 average), so flat headcount and capacity are not anomalous."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint exists (Q4 margin, finished-goods build) but rising lead prices and China orders offer plausible causes; counts, NRV tests and FY2012 sell-through cannot be checked from these documents. The auditor and management report effective control.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7626,
+     "quote": "17,213"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2328,
+     "quote": "Lead traded at an average of $1.12 per pound in the fourth quarter of fiscal year 2011 as compared to an average of $1.06 per pound in"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Receivables fell in Q4 despite higher sales, and China advances were carried as deferred revenue; subsequent returns cannot be checked, so the refutation rests on the balance pattern.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2323,
+     "quote": "have increased primarily due to receipt of an advance payment (deferred revenue) of approximately $3,600 for large customer orders in China."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2327,
+     "quote": "increase in accounts receivable is principally the result of customer mix and growth in Asia where terms are often longer."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Q4 provision exceeds Q4 spending but full-year provision is in line with prior years; no claims support is disclosed and no later reversal can be observed. Environmental reserve additions are tied to site matters under EPA and state oversight.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7838,
+     "quote": "5,751"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6700,
+     "quote": "January 31, 2011, accrued environmental reserves totaled $2,431 consisting of $1,807 in other current liabilities and $624 in other liabilities."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Long-lived assets were assessed as not impaired on management's judgement; the life extension took effect in November 2009 and its effect is disclosed. This is a judgement risk without evidence of intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7538,
+     "quote": "2010. As a result, the Company first completed an assessment of its long-lived assets within the various asset groupings and determined there were no impairments."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4860,
+     "quote": "were changed to 3—15 years on November 1, 2009. As a result, for the fiscal year ended January 31, 2011 depreciation expense included as cost of sales was reduced by approximately $1,500."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The allowance changes are a few hundred thousand, immaterial against the loss, and it was rebuilt from 710 to 981 during the year.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3733,
+     "quote": "Accounts receivable, less allowance for doubtful accounts of $981 and $1,114"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The goodwill charge followed a market capitalisation decline and operating losses and is non-cash; the wording that implied fair value exceeded book value contradicts a full write-off and reads like a drafting error. Leola charges are small; no later reversals are visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7541,
+     "quote": "determined that the implied fair value of goodwill was in excess of the book value of goodwill, and in connection with this second step, the Company recorded a non-cash pre-tax impairment charge of $59,978 representing the full value of goodwill."
+    }
+   ]
+  }
+ ]
+}

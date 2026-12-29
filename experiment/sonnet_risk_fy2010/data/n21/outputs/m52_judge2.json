@@ -1,0 +1,297 @@
+{
+ "probability": 0.07,
+ "summary": "The main signal, receivables growing faster than revenue with a collapse in operating cash flow, is large but leaves collection days at roughly the 2008 and originally reported 2009 levels and is partly explained by Gilon, so it looks mainly like a reversal of unusually low 2009 balances. No hypothesis has a direct footprint of intentional misstatement; the remaining exposure lies in judgmental estimates (percentage of completion, goodwill, MOJ dispute) that these documents cannot fully verify.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Trade and unbilled receivables / fixed-price revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Possible overstatement of revenue and receivables through accelerated percentage of completion or slow-collecting billings. Net receivables rose 25.5% against revenue up 11.7%, unbilled balances built in Q3, and the allowance fell.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Partly verifiable. Gilon added up to 7.1 million of non-cash current assets. Total receivables including unbilled, in days of annual revenue, are about 129 for 2010, against about 117 for restated 2009, about 124 for 2009 as originally reported and about 131 for 2008. Unbilled balances fell from about 45.8 million at Q3 to 37.7 million at year end. The cash-flow note only states that receivables increased and gives no cause; no ageing or subsequent collections are available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2336,
+     "quote": "an increase in our trade receivables and unbilled receivables in 2010 compared to a decrease in 2009, together representing $82.8 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2725,
+     "quote": "164,950"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 2832,
+     "quote": "152,954"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3815,
+     "quote": "7,143"
+    },
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 311,
+     "quote": "42,307"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2728,
+     "quote": "34,850"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6005,
+     "quote": "(271"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Provision for contract losses and the MOJ disputed contract",
+   "signal_ids": [
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Possible understatement of losses: the loss provision fell from 4.6 to 3.3 million, and no separate provision or related asset is disclosed for the MOJ counterclaim of about 22.4 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says it has valid defenses and the case went to non-binding mediation; a normal use of the provision on completed contracts is possible but no roll-forward is shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4561,
+     "quote": "the Company’s provision for estimated losses on uncompleted contracts was $4,634 and $3,254, respectively"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 988,
+     "quote": "The MOJ’s claim is for damages in the amount of AC54 79.5 million, or approximately $22.4 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1488,
+     "quote": "there have been cases where we adjusted assumptions, primarily regarding work effort"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Goodwill (System Integration)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible overstatement: no 2010 impairment although small changes in discount rate or margin would push units below carrying value, and covenants require positive operating income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a discounted cash flow model corroborated by market capitalisation plus a control premium and a third-party valuation study; the forecasts and headroom are not disclosed. Continuing operating income did recover in 2010."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1515,
+     "quote": "would result in the estimated fair value of one or more of the reporting units within our System Integration segment falling below its carrying value"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4281,
+     "quote": "no impairment losses were recorded in connection with its continuing operations"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ7"
+   ],
+   "why": "Q1 fell and Q4 rose broadly with revenue; SQ7 is small."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ11",
+    "SQ13"
+   ],
+   "why": "Lower work in progress means less cost deferred on the balance sheet, which does not inflate earnings."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ12",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "The allowance change is about 1 million; the roll-forward shows a small net recovery, write-offs and translation."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "A 1 thousand rounding difference."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15"
+   ],
+   "why": "Revenue growth includes Gilon (16.2 million) and currency (7.8 million), and 2009 restructuring makes year-end headcount comparisons noisy."
+  },
+  {
+   "signal_ids": [
+    "SB7",
+    "SB11"
+   ],
+   "why": "Asia Pacific operations were reclassified as discontinued, which explains the drop in employees and countries."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The Q3 unbilled build and the high Q4 margin fit the footprint, but unbilled balances fell by year end and full-year unbilled is in line with earlier years. No contract-level data exists to test estimates.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 311,
+     "quote": "42,307"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2728,
+     "quote": "34,850"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1488,
+     "quote": "there have been cases where we adjusted assumptions, primarily regarding work effort"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables outran revenue, but days outstanding are within the 2008-2009 range and Gilon explains part. Subsequent cash receipts cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2336,
+     "quote": "an increase in our trade receivables and unbilled receivables in 2010 compared to a decrease in 2009, together representing $82.8 million"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 2832,
+     "quote": "152,954"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3815,
+     "quote": "7,143"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6005,
+     "quote": "(271"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Thin headroom is disclosed openly; there is no evidence the assumptions were manipulated, and they cannot be verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1515,
+     "quote": "would result in the estimated fair value of one or more of the reporting units within our System Integration segment falling below its carrying value"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4281,
+     "quote": "no impairment losses were recorded in connection with its continuing operations"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The provision fell with no roll-forward and the MOJ dispute is disclosed but unresolved; falling work in progress argues against costs being parked as assets.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4561,
+     "quote": "the Company’s provision for estimated losses on uncompleted contracts was $4,634 and $3,254, respectively"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 988,
+     "quote": "The MOJ’s claim is for damages in the amount of AC54 79.5 million, or approximately $22.4 million"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Accrued expenses rose by about 10.8 million without a specific explanation. This would lower 2010 earnings, and later releases cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4911,
+     "quote": "41,408"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The discontinued loss consists largely of identified goodwill, asset and tax write-offs and restructuring of the disposed units. The 12.0 million improvement in continuing gross profit is attributed to 2009 restructuring costs staying in continuing results. Allocation at ledger level cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1808,
+     "quote": "$10.7 million from de-recognition of goodwill, write off of long-lived assets and write off of deferred tax assets in 2010 of our NessPRO Europe operations"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1675,
+     "quote": "the restructuring, severance and related project costs we incurred in 2009, representing $12.0 million"
+    }
+   ]
+  }
+ ]
+}

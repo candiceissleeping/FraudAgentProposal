@@ -1,0 +1,270 @@
+{
+ "probability": 0.07,
+ "summary": "The signals are mostly seasonal movements or a units artifact, and earnings fell short of the prior year with operating cash flow (174.5M) well above net income (83.1M), which does not point to intentional misstatement. The main residual question is the judgmental markdown reserve, which fell while management reported weak demand, with a Q4 gross margin rebound that these documents cannot fully verify.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories: markdown reserve / cost of sales",
+   "signal_ids": [
+    "SQ9",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end markdown reserve may be too low, overstating inventory and Q4 gross margin (41.4% vs 40.2%, after the first nine months ran about 110 basis points below the prior year). The 2.0M reserve decline is about 2% of net income, so the effect of the reserve alone is small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Earlier, more aggressive summer markdowns cut carryover inventory per square foot by 33% going into Q3, consistent with a cleaner year-end position; inventory rose only 2.1% with 5% more stores. No year-end ageing data is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1969,
+     "quote": "difference in our markdown reserve as of January 29, 2011 would have impacted net income by approximately $0.7 million. Our markdown reserve balance at January 29, 2011 and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6175,
+     "quote": "1,942"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2229,
+     "quote": "approximately 10 basis points. Increased markdowns resulted from a lack of demand for the product assortment."
+    },
+    {
+     "doc_id": "10q_2010-12-02_2010-10-30",
+     "line": 3168,
+     "quote": "impacted net income by approximately $0.9 million. Our markdown reserve balance at October 30,"
+    },
+    {
+     "doc_id": "10q_2010-09-03_2010-07-31",
+     "line": 3128,
+     "quote": "entering the third quarter with 33% less carryover inventory per square foot."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5598,
+     "quote": "187,527"
+    },
+    {
+     "doc_id": "10q_2010-12-02_2010-10-30",
+     "line": 3765,
+     "quote": "higher markdowns of approximately 260 basis points, a de-leveraging of"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued expenses and other current liabilities",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Year-end accruals (salaries, store, real estate) may be understated, overstating earnings, during an interim finance leadership close.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The note itemizes the 10.2M decline: 2.9M is lower construction-in-progress (balance sheet only), about 1.8M salaries and 0.9M discontinued operations; insurance accrual is flat. Store and real estate declines (about 4.3M) are not specifically explained."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4841,
+     "quote": "78,523"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2504,
+     "quote": "\u2022 the timing of payments on accounts payable and other current liabilities, primarily in-transit inventory,"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Property and equipment: store asset impairment",
+   "signal_ids": [
+    "SB8"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Impairment of underperforming stores may be delayed, overstating assets and earnings, given negative comparable sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The charge (2.7M) exceeded the prior year's 2.2M, 19 stores closed, and average net book value per store is only about 0.2M; cash-flow projections are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4569,
+     "quote": "Fiscal 2010, the Company recorded $2.7 million of impairment charges related primarily to eight underperforming stores. In Fiscal 2009, the Company recorded"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2013,
+     "quote": "customers, control variable costs such as cost of sales and payroll, and in certain cases, our ability to renegotiate lease costs. Historically, less than 2% of our stores required impairment charges"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ10",
+    "SQ11"
+   ],
+   "why": "Seasonal build and release: the prior year's Q2 build was larger (+44.5%), and year-end inventory moved in line with cost of sales (+2.1% vs +2.7%)."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Units artifact: interim reserves are stated in millions and year-end in thousands."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ12",
+    "SQ13"
+   ],
+   "why": "Receivables are small relative to sales and fell year on year."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB4",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue grew only 1.9%, below store growth of 5.1%; the drop in part-time and seasonal headcount does not indicate inflated revenue."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB21"
+   ],
+   "why": "Small gaps consistent with a flat-to-modest growth year."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The reserve and charge fell despite higher full-year markdowns and Q4 margin rebounded; the lower-carryover explanation is management's statement and concerns Q2 end, not year end. The amount is small and earlier interim reserves of the prior year are not available for a seasonal comparison.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1969,
+     "quote": "difference in our markdown reserve as of January 29, 2011 would have impacted net income by approximately $0.7 million. Our markdown reserve balance at January 29, 2011 and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6175,
+     "quote": "1,942"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2229,
+     "quote": "approximately 10 basis points. Increased markdowns resulted from a lack of demand for the product assortment."
+    },
+    {
+     "doc_id": "10q_2010-09-03_2010-07-31",
+     "line": 3128,
+     "quote": "entering the third quarter with 33% less carryover inventory per square foot."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No footprint beyond seasonality; a physical count is taken in Q4 and inventory growth is in line with cost of sales. Count results and shrink rates are not disclosed, so it cannot be directly tested; accounts payable fell, which does not suggest double-counted in-transit goods.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1972,
+     "quote": "we adjust our inventory based upon an annual physical inventory, which is taken during the last quarter of the fiscal year. Based on the results of our historical physical"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Charge rose in dollars from 2.2M to 2.7M although fewer stores were involved; projections cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4569,
+     "quote": "Fiscal 2010, the Company recorded $2.7 million of impairment charges related primarily to eight underperforming stores. In Fiscal 2009, the Company recorded"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Accruals fell, but several components have visible causes (construction, salaries) and insurance accrual is flat; no subsequent-payment data.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4841,
+     "quote": "78,523"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Reserves and accruals declined rather than built up, which is the opposite of cookie-jar reserving.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4841,
+     "quote": "78,523"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1969,
+     "quote": "difference in our markdown reserve as of January 29, 2011 would have impacted net income by approximately $0.7 million. Our markdown reserve balance at January 29, 2011 and"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The returns allowance fall (1.0M) and dormancy income rise (0.7M) are immaterial to sales and net income; year-end internet deferral rose.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3741,
+     "quote": "for estimated sales returns was approximately $2.8 million and $3.8 million as of January 29, 2011 and January 30, 2010, respectively."
+    }
+   ]
+  }
+ ]
+}

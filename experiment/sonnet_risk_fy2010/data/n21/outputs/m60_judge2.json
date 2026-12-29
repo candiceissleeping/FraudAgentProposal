@@ -1,0 +1,266 @@
+{
+ "probability": 0.05,
+ "summary": "The signals are explained mostly by rapid, demand-driven growth: year-end receivables and inventory grew more slowly than revenue and cost of revenue, and operating cash flow (32.4 million) slightly exceeded net income (31.4 million), with a strong fourth quarter. No signal shows a clear footprint of intentional misstatement; the remaining open points (Q2 receivable build, lower inventory reserve ratio, lower accruals) are modest and not strongly contradicted by other figures.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ4",
+    "SQ6",
+    "SB1",
+    "SB2",
+    "SB5"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Possible early or unsupported revenue in Q2-Q3 (overstatement); receivables rose 23.6% in Q2 against 5.7% revenue growth, and revenue far outgrew employees and facilities.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Annual receivables grew 63% against 76% revenue growth, Q4 receivables fell on flat revenue and Q4 operating cash flow was 24.3 million; volume, price increases and higher rig count explain the growth. The Q2 build itself is explained only in general terms."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1619,
+     "quote": "Increased sales volumes of stimulation liquids contributed to $70.4 million of the 2011 increase."
+    },
+    {
+     "doc_id": "10q_2011-08-10_2011-06-30",
+     "line": 163,
+     "quote": "38,358"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2040,
+     "quote": "There is typically no right of return or any significant post delivery obligations."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and excess/obsolete reserve",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ16"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Reserve held flat while gross inventory rose 33% (8.6% to 6.6%), which could overstate inventory and earnings; the large quarterly gaps themselves are inventory below expectation, not above.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Faster turns (3.4 to 4.7) support a lower ratio and can be recomputed, but the refinement of the item age analysis rests on management's description. The reserve difference (about 0.9 million) is small."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2092,
+     "quote": "reserve for excess and obsolete inventory was $2.7 million or 6.6% of inventory. A year earlier the reserve was $2.6 million or 8.6% of inventory. Inventory turns increased to 4.7 times in 2011 compared to a year earlier when inventory turns"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2090,
+     "quote": "During 2011, the Company enhanced the usage of its item"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued liabilities and expenses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "Possible under-accrual (overstated earnings): accrued liabilities fell from 11,956 to 8,397 while activity and incentive pay rose, with a reconciliation weakness for most of the year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A 1,000 debt commitment fee accrued at 2010 year end was paid in 2011, which covers only part of the decline; the material weakness is reported remediated at year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2383,
+     "quote": "8,397"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4006,
+     "quote": "Debt related commitment fees included in accrued liabilities"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 656,
+     "quote": "efforts have resolved the identified material weakness as of December 31, 2011."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ7",
+    "SQ8"
+   ],
+   "why": "Inventory below the cost-of-revenue expectation is consistent with a demand surge and faster turns, not with inflated inventory."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ11"
+   ],
+   "why": "The Q2 inventory build was absorbed by the Q3 sales step-up, with inventory flat in Q3."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ14",
+    "SQ19"
+   ],
+   "why": "Receivables grew no faster than expected from revenue over the year, Q4 and Q1."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ25"
+   ],
+   "why": "Allowance increased, which is conservative in direction and very small."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ29",
+    "SQ31"
+   ],
+   "why": "Work-in-process is immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB6"
+   ],
+   "why": "A chemical and tool business can grow volume on existing facilities; 70.4 million of growth is from stimulation-liquid volumes."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "Q4 receivables fell, annual receivable growth was below revenue growth and Q4 cash flow was strong; no right of return is typical. Not proven without cut-off testing, but no footprint persists at year end.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1619,
+     "quote": "Increased sales volumes of stimulation liquids contributed to $70.4 million of the 2011 increase."
+    },
+    {
+     "doc_id": "10q_2011-08-10_2011-06-30",
+     "line": 163,
+     "quote": "38,358"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2040,
+     "quote": "There is typically no right of return or any significant post delivery obligations."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Allowance ratio rose from 1.0% to 1.3% and receivables were collected down in Q4.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2074,
+     "quote": "December 31, 2011, the allowance was 1.3% of accounts receivable, compared to an allowance of 1.0% a year earlier."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Inventory growth below cost of revenue growth argues against large overstatement; margin gains are concentrated in Drilling from prices while Chemicals margin fell. The reserve ratio decline cannot be fully verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2092,
+     "quote": "reserve for excess and obsolete inventory was $2.7 million or 6.6% of inventory. A year earlier the reserve was $2.6 million or 8.6% of inventory. Inventory turns increased to 4.7 times in 2011 compared to a year earlier when inventory turns"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2090,
+     "quote": "During 2011, the Company enhanced the usage of its item"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1627,
+     "quote": "Chemicals’ 2011 gross margin increased $26.9 million, or 91.5%; yet declined 4.4% as a"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Construction projects added only 4.3 million of incremental revenue, too small to move results materially.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1623,
+     "quote": "Additionally, a $4.3 million contribution to incremental year over year revenue"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Only a 3.5 million release in one jurisdiction with 19.5 million still reserved after recent losses; this would understate rather than inflate earnings and no timing pattern is shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2181,
+     "quote": "more-likely-than-not such assets will not be realized. At December 31, 2011, the Company recorded a deferred tax assets valuation allowance of $19.5 million."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The decline is only partly explained by the 1,000 commitment fee; no evidence of unrecorded expenses, and accounts payable rose from 13,520 to 18,562.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2383,
+     "quote": "8,397"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4006,
+     "quote": "Debt related commitment fees included in accrued liabilities"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 656,
+     "quote": "efforts have resolved the identified material weakness as of December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2378,
+     "quote": "18,562"
+    }
+   ]
+  }
+ ]
+}

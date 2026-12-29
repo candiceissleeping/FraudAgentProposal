@@ -1,0 +1,228 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are essentially one receivables movement that the company attributes to reinsurance recoverables on death claims, and the known deferred tax error affected only the Q2 and Q3 10-Qs, was disclosed and was corrected before the annual statements. The judgmental balances (DAC, valuation allowance, OTTI, reserves) carry ordinary estimation risk, and nothing found points to intentional misstatement of fiscal 2010.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Deferred tax asset valuation allowance and AOCI",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Deferred tax assets and equity could be overstated through a too-small allowance; interim statements were overstated by 63.3 (Q2) and 141.4 (Q3), and 116.4 at year end still carries no allowance on an intent-to-hold assertion.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The error is quantified by quarter, hit OCI only, and is reversed in the 10-K figures, with a material weakness reported. The remaining 116.4 rests partly on management's ability and intent assertion."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 453,
+     "quote": "review procedures failed to identify an error in the assumptions used in the model that assesses the level of the valuation allowance"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11367,
+     "quote": "there were no impacts to net loss or earnings per share"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1064,
+     "quote": "was not required due to our ability and intent to hold available-for-sale debt securities with gross unrealized losses until recovery"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deferred policy acquisition costs and amortization",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Amortization could be too low and DAC (1,444.3) overstated if gross profit assumptions are favourable or the unlocking was limited.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A Q3 2010 study booked 46.4 of accelerated amortization for lapses and low rates, and the roll-forward ties (300.4 recurring less 2.2 realized gain effect = 298.2). The adequacy of the assumptions rests on management's study."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5973,
+     "quote": "This impact was primarily driven by increased lapses in portions of our universal life business and the impact of the low interest rate environment."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 971,
+     "quote": "If the estimates of gross profits or margins cannot support the continued amortization or recovery of deferred policy acquisition costs, as was the case in 2010"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Receivables (reinsurance recoverables)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Recoverables could be overstated, reducing policy benefits: receivables rose 13.8% against revenue growth of 3.4%, including 59.3 due from an E-rated reinsurer.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Increases are attributed to recoverables on death claims in Q2 and Q3, and Scottish Re is stated to be current. Revenue is a weak driver for claim recoverables. No collection or ceded-claims detail checks this."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-08-06_2010-06-30",
+     "line": 7174,
+     "quote": "reinsurance recoverables on several large death claims on reinsured policies in the second quarter of 2010"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 7257,
+     "quote": "reinsurance recoverables on several death claims on reinsured policies in the third quarter of 2010"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4319,
+     "quote": "Scottish Re was current on all its obligations to the Company"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Quarterly revenue does not drive reinsurance recoverables, which move with large death claims; SQ4 and SQ5 are small or reverse in direction. The share-of-net-income ratios are inflated by a near-zero loss of 12.6."
+  },
+  {
+   "signal_ids": [
+    "SQ2"
+   ],
+   "why": "A 49 rise in receivables on a 21,000 balance sheet, with a stated cause (death claim recoverables)."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Headcount fell under a disclosed cost reduction; insurer revenue comes mainly from in-force business and investments, not current staff."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Unlocking was booked and charged against earnings and the roll-forward ties to MD&A, which argues against suppression; block-level recoverability margins and experience data are not available to refute it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5973,
+     "quote": "The greatest impact of the unlocking was on the universal life line of business"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5924,
+     "quote": "(300.4)"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "An actual interim overstatement occurred but was self-disclosed and corrected, with no earnings effect; the 12.1 benefit is explained by the ASC 740-20 intraperiod exception. Intent is not indicated, but the ability-and-intent assertion cannot be verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11367,
+     "quote": "We have evaluated the errors and determined that second and third quarter Form 10-Q/A filings were not required."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1364,
+     "quote": "as a result of an exception to the intraperiod allocation rules in accordance with ASC 740-20"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Credit OTTI fell sharply and 70.7 of deeply impaired positions were not written down, but this is disclosed judgment and no security-level data or later results show deferral.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1362,
+     "quote": "a significant decline in impairments of $58.8 million to $49.6 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2825,
+     "quote": "$70.7 million of gross unrealized losses of 50% or more for which no OTTI was ultimately indicated"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The own-credit spread is a chosen input, but its total effect (19.9 reserve reduction versus 18.5 a year earlier) and 50 bp sensitivity are small and disclosed; unlocking of 7.7 is below 2009's 18.7.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 980,
+     "quote": "The impact of the CSA at December 31, 2010 and 2009 was a reduction of $19.9 million and $18.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1363,
+     "quote": "Unlocking adjustments of $7.7 million and $18.7 million in 2010 and 2009"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The company explains the rise by death claim recoverables and states Scottish Re is current; no allowance detail or post-year-end collections are available to verify.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5750,
+     "quote": "As of December 31, 2010, we believe we have no material exposure to uncollected amounts from Scottish Re."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4319,
+     "quote": "Scottish Re was current on all its obligations to the Company"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "A 15.6 reversal of the 2009 loss estimate flatters 2010 discontinued results, but it is disclosed separately, and the 4.6 continuing correction goes the other way (increases the loss); no evidence shows the 2009 charge was deliberately overstated.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5452,
+     "quote": "This reflects the correction of an error of $15.6 million which decreased the estimated loss on the sale of AC16"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5451,
+     "quote": "which increased the loss recognized in the current period"
+    }
+   ]
+  }
+ ]
+}

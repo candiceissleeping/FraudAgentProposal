@@ -1,0 +1,283 @@
+{
+ "probability": 0.28,
+ "summary": "Revenue growth reconciles reasonably to disclosed tonnage and price and receivables are small and largely reversed in Q4, so the computed signals alone do not point to fabricated earnings. The residual risk comes from a $25.2M loan to an unnamed borrower reported repaid just before filing, an unexplained $3.8M supplier advance, and careless, partly inconsistent disclosures in a make-good setting, none of which can be verified from the filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Note receivable, interest income and cash",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The $25.2M note (about a third of total assets) may be a diversion or related-party transfer, or a device to account for cash that is overstated; the asset and its 9% interest income would be overstated or misdescribed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says idle cash was lent to a non-related party for higher interest, secured by land use right and assets, and fully repaid by March 28, 2012. The borrower is unnamed and the repayment cannot be checked against any later statement in the permitted documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4004,
+     "quote": "On August 29, 2011, the Company entered into a secured note receivable agreement with a non-related party in the amount of $14,087,748 (RMB90,000,000) which was increased to approximately $25,187,727 (RMB160,000,000) in December 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4004,
+     "quote": "As of March 28, 2012 , the note receivable was fully repaid."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2672,
+     "quote": "25,187,727"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 3381,
+     "quote": "Through this note, we are able to earn interest income with our cash at a much higher interest rate than what is being offered by our banks"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Advances to suppliers",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "A $3.8M balance that was nil at the prior year end appeared in Q3 and stayed at year end; it may be overstated (costs or diverted cash parked as an asset).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "The cash flow discussion reports the increase but gives no purpose, counterparty or expected delivery, although the company says its own mines supply most raw material and inventory is under $1.1M."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2690,
+     "quote": "3,825,386"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 3451,
+     "quote": "an increase of advances to suppliers of $3.7 million in 2011 as compared to $0 in 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1856,
+     "quote": "since we own the mines which supplies majority of our raw material"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SB2",
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Revenue could be overstated to secure the make-good net income threshold; receivables grew much faster than revenue in Q1-Q2.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Disclosed price per ton times tonnage approximately reproduces segment revenue, so about half of the growth is price and half volume. Receivables fell back to $2.4M at year end and operating cash flow (15.2M) is close to net income. Longer credit terms are management's word, and the tonnage and prices are also company-supplied."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1823,
+     "quote": "The increase in revenue was primarily due to the increased sales contributed by sale unit price increase, sales generated from new customers and distributers, and overall increase in volume from our existing customers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1575,
+     "quote": "For the year ended December 31, 2011, our average production cost and average sales price per ton for water purifying agent are respectively approximately $60.67 (RMB470.57) and approximately $129.35 (RMB834.86)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1577,
+     "quote": "For the year ended December 31, 2011, our average production cost and average sales price per ton for HAC powder are respectively approximately $85.21 (RMB550.01) and approximately $147.54 (RMB952.25)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1638,
+     "quote": "approximately 277,000 tons and 230,000 tons of HAC powder"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 3378,
+     "quote": "our accounts receivable increased substantially as some of our customers requested longer credit terms from us"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5238,
+     "quote": "$18.09 million for fiscal year 2011"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ16"
+   ],
+   "why": "Q4 receivables decline is consistent with collections shown by Q4 operating cash flow; Q3 moved with revenue."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "The gap to revenue growth is explained by disclosed per-ton price increases; price times tonnage is close to segment revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ25"
+   ],
+   "why": "Inventory is under $1.3M with a two-day production cycle; the differences are immaterial to net income."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Tonnage times price reconciles to segment revenue, and VAT billed (13.5M) is roughly 17% of pre-elimination sales (68.9M plus 8.1M intersegment, about 13.1M), so no internal contradiction. All inputs are company-supplied; no external confirmation is possible. Net income 18.0M is well above the 90% floor.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1823,
+     "quote": "The increase in revenue was primarily due to the increased sales contributed by sale unit price increase, sales generated from new customers and distributers, and overall increase in volume from our existing customers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4266,
+     "quote": "13,539,501"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5405,
+     "quote": "(8,087,220"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5238,
+     "quote": "$18.09 million for fiscal year 2011"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables rose sharply in Q1-Q3 but fell to 2.4M at year end; no allowance rests on cited subsequent collections. The footprint is small relative to earnings.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 3378,
+     "quote": "our accounts receivable increased substantially as some of our customers requested longer credit terms from us"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1855,
+     "quote": "primarily due to the subsequent collections made on our receivable balance and our historical ability to collect our accounts receivable"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Large unnamed-borrower loan, extended once and reported repaid the day before filing; nothing in the documents either confirms independence and cash flows or shows round-tripping.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4004,
+     "quote": "On August 29, 2011, the Company entered into a secured note receivable agreement with a non-related party in the amount of $14,087,748 (RMB90,000,000) which was increased to approximately $25,187,727 (RMB160,000,000) in December 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4004,
+     "quote": "As of March 28, 2012 , the note receivable was fully repaid."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2672,
+     "quote": "25,187,727"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Unexplained new balance with no policy or counterparty disclosed; no direct evidence that it is fictitious.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2690,
+     "quote": "3,825,386"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 3451,
+     "quote": "an increase of advances to suppliers of $3.7 million in 2011 as compared to $0 in 2010"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No impairment test and no proven reserves make the estimate unverifiable, but amortisation is small relative to net income and no contradiction was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4243,
+     "quote": "there were no events or circumstances that caused management to believe that impairment tests were necessary"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Accruals rose only about 0.8M in Q4 and remain small; Q4 2010 also dipped, and no 2012 threshold is disclosed, so a cushion-building scheme has little support.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2738,
+     "quote": "1,533,878"
+    }
+   ]
+  }
+ ]
+}

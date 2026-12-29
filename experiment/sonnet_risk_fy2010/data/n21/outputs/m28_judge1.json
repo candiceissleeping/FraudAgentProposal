@@ -1,0 +1,358 @@
+{
+ "probability": 0.04,
+ "summary": "The large quarterly receivable swings follow June advance billing of annual maintenance and repeat the prior year's pattern, operating cash flow (264,550) far exceeds net income (154,984), and no printed figures conflict. The main open points are higher software capitalisation, flat year-end deferred revenue and higher prepaid balances, all modest against earnings and none showing evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Computer software, net (capitalised development) / research and development expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Capitalised development rose 40% (26,954 to 37,873; about 12,018 in Q4 against about 7,675 in the prior Q4) while expensed R&D fell, so expense may be understated and earnings overstated; the 10,919 increase is under 5% of pre-tax income of 231,668.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A attributes the lower R&D expense to increased capitalisation on ongoing projects; no project, feasibility-date or release information is given to test it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1066,
+     "quote": "Research and development expenses decreased primarily due to increased capitalization of costs for ongoing software development projects, which has also driven the decreases in the percentage of total revenue."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1596,
+     "quote": "Other major uses of cash included $37,873 for the development of software"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 2031,
+     "quote": "Other major uses of cash included $25,855 for the development of software"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1599,
+     "quote": "$26,954 for the development of software."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deferred revenue and support, service and license revenue at year end (with receivables)",
+   "signal_ids": [
+    "SQ1",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Total deferred revenue was about flat (296,000 against 295,104) although revenue grew 6.2% and receivables rose, which could mean advance billings or undelivered items were taken to revenue early (overstatement).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the flat balance was found in the passages read. The receivable jump itself fits June billing in advance and the prior year's year-end level, and Q4 license revenue (13,986) was below Q3 and the prior Q4, which argues against license pull-forward."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2048,
+     "quote": "275,907"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2049,
+     "quote": "276,837"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2382,
+     "quote": "896"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2383,
+     "quote": "19,487"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4056,
+     "quote": "13,986"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2565,
+     "quote": "Deferred revenues consist primarily of prepaid annual software support fees and prepaid hardware maintenance fees."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Prepaid expenses and other; prepaid cost of product",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Prepaid expenses and other rose 15,323 (about 33%) against 6.2% revenue growth, which could reflect period costs being deferred (earnings overstated).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No breakdown or explanation was found. The note covers only remarketed maintenance contracts in prepaid cost of product; the cash outflow for prepaids and other was similar in the prior year (24,543)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1974,
+     "quote": "61,261"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1975,
+     "quote": "45,938"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2357,
+     "quote": "(22,962"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2359,
+     "quote": "(24,543"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2563,
+     "quote": "Costs for remarketed hardware and software maintenance contracts, which are prepaid, are recognized ratably over the life of the contract"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Seasonal: annual maintenance is billed around June and collected in the first quarter; receivables to quarterly revenue was 0.83 at June 2011 and 0.82 at June 2012, and the nine-month receivable collection was similar in both years (89,139 and 92,921)."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Small differences; annual receivables growth of 5.2% is in line with revenue growth of 6.2%."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3"
+   ],
+   "why": "Employees and total customers grew about in line with revenue."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB5",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Flat or slightly lower core customer counts fit bank consolidation and growth driven by transaction processing, outsourcing and maintenance fee increases; the gaps are small."
+  },
+  {
+   "signal_ids": [
+    "SB6"
+   ],
+   "why": "Customer count grew faster than revenue, which is not a fraud direction."
+  },
+  {
+   "signal_ids": [
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20"
+   ],
+   "why": "Facility, land and aircraft counts reflect consolidation of sites and an aircraft sale and do not drive revenue in this business."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Flat deferred revenue is unexplained, but Q4 license fell, the sequential Q4 support and service rise (10,227) is like the prior year's (9,117), year-end receivables to revenue is unchanged and cash flow is strong. Q1 FY2013 collections and credits are not available, so it is neither established nor fully excluded.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2048,
+     "quote": "275,907"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2049,
+     "quote": "276,837"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2382,
+     "quote": "896"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2383,
+     "quote": "19,487"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4064,
+     "quote": "236,762"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3150,
+     "quote": "219,191"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1118,
+     "quote": "The related deconversion revenue not previously recognized of $1,593 is included in support and services revenue in the current fiscal year."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (more capitalisation, less expensed R&D, a higher Q4 amount) but the only explanation is management's and nothing shows costs were capitalised before feasibility; amortisation continued to rise and no material impairment was reported.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1066,
+     "quote": "Research and development expenses decreased primarily due to increased capitalization of costs for ongoing software development projects, which has also driven the decreases in the percentage of total revenue."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1596,
+     "quote": "Other major uses of cash included $37,873 for the development of software"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 2031,
+     "quote": "Other major uses of cash included $25,855 for the development of software"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1599,
+     "quote": "$26,954 for the development of software."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2787,
+     "quote": "There were no material impairments in any of the fiscal years presented."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The balance grew much faster than revenue with no breakdown, but gross margin and cost trends are steady and the prior year had a similar outflow.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1974,
+     "quote": "61,261"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1975,
+     "quote": "45,938"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2357,
+     "quote": "(22,962"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2359,
+     "quote": "(24,543"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The lower Q4 rate is tied to completion of the IRS examination, and the note shows the reductions and settlements; the effect is small against earnings. The documents do not show the closing papers themselves.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1121,
+     "quote": "The decrease in the effective tax rate was primarily due to the completion of the Internal Revenue Service audit of the tax returns for the fiscal years June 30, 2008 and 2009"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4199,
+     "quote": "17,307"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3189,
+     "quote": "(2,904"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3193,
+     "quote": "(1,454"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "No footprint of avoided impairment: management reports no reporting unit at risk and the business is growing with rising operating income and strong cash flow. This rests partly on management's assessment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1703,
+     "quote": "The Company's most recent assessment indicates that no reporting units are currently at risk of impairment"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Current deferred revenue was slightly lower and the total about flat year on year, the opposite of a build-up of stored revenue.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2048,
+     "quote": "275,907"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2049,
+     "quote": "276,837"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2382,
+     "quote": "896"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2383,
+     "quote": "19,487"
+    }
+   ]
+  }
+ ]
+}

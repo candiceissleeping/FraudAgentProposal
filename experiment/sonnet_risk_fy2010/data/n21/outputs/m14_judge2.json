@@ -1,0 +1,294 @@
+{
+ "probability": 0.06,
+ "summary": "The large quarterly inventory gaps are mostly the normal seasonal build, and the other notable items (breakage gain, valuation allowance reversal) are openly disclosed and largely traceable to other figures. The main residual uncertainty is inventory valuation and existence, where the year-end increase is explained by distribution-center balances that are not quantified, so the likelihood of intentional misstatement is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Merchandise inventories / cost of merchandise sold",
+   "signal_ids": [
+    "SQ4",
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of inventory (and understatement of cost) through light markdown or shrink reserves or distribution-center cut-off: inventory rose 6.5% while cost of merchandise sold fell 2.2%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites higher warehouse and distribution-center balances. Accounts payable rose by a similar amount, which is consistent, but the year-end DC amount and store inventory are not given. The quarterly gaps follow the seasonal pattern also seen a year earlier."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1393,
+     "quote": "Inventories at January 29, 2011 were $14.2 million higher than at January 30, 2010 primarily due to higher inventory balances in our warehouse and distribution centers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1328,
+     "quote": "Gross profit as a percent of sales decreased during 2010 primarily due to a 0.6 percent of sales increase in markdowns and negative leverage on lower sales."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1484,
+     "quote": "We perform physical inventory counts at all stores annually. Included in the carrying value of merchandise inventories is a reserve for shrinkage. Shrinkage is estimated based on historical physical"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1791,
+     "quote": "95,545"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1793,
+     "quote": "80,318"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Other income / unredeemed gift and return card liability (breakage)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The 9.7 million cumulative breakage gain depends on management's chosen recognition date, breakage rate and 48-month period, and may overstate current earnings or reflect income held back earlier.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The change is disclosed and excluded from adjusted results, and the fall in card liability (20.8 to 11.5 million) is consistent with it. The escheat determination and breakage rate cannot be checked from the documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2508,
+     "quote": "During the second quarter of 2010, we recognized $9.7 million of other income related to cumulative breakage on unused gift and merchandise return cards since the inception of these"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2510,
+     "quote": "quarter of 2010, we had not recognized breakage on card balances pending our final determination of the escheat laws applicable to our operations and historical redemption patterns."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2732,
+     "quote": "11,507"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2733,
+     "quote": "20,780"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued liabilities (other accruals, insurance reserves)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "Unexplained fall in other accruals (29.3 to 23.1 million) and insurance reserves (16.3 to 14.9 million) could mean under-accrual or release of excess reserves that raises earnings.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No roll-forward or explanation of the fall in other accruals was found; compensation accruals rose at the same time, which argues against a general under-accrual."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2740,
+     "quote": "23,114"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2741,
+     "quote": "29,307"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1504,
+     "quote": "of January 29, 2011 and January 30, 2010, insurance reserves of $14.9 million and $16.3 million, respectively, were included in accrued liabilities."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "23,779"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2729,
+     "quote": "19,838"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5"
+   ],
+   "why": "Quarter-on-quarter gaps reflect the seasonal build and unwind (the same pattern as fiscal 2009 quarters) and the new supply chain's earlier receipts."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivables are about 10 million, under 1% of sales, and barely changed year over year."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB11"
+   ],
+   "why": "Sales fell 3.1%; headcount fell more, matching disclosed supply-chain personnel savings, and vendor count is not a capacity driver of retail sales."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Gaps are small and sales moved in line with the store base."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Inventory rose against falling cost and the DC balance is not quantified at year end. Against it: payables rose similarly, higher markdowns were recorded, Q4 gross margin was flat year on year (26.0% vs 25.9%), and DC-driven increases were quantified in earlier quarters. No direct evidence of overstatement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1393,
+     "quote": "Inventories at January 29, 2011 were $14.2 million higher than at January 30, 2010 primarily due to higher inventory balances in our warehouse and distribution centers."
+    },
+    {
+     "doc_id": "10q_2010-09-08_2010-07-31",
+     "line": 780,
+     "quote": "Inventories at the end of the second quarter of 2010 were $218.4 million including $30 million of merchandise in third-party distribution centers that"
+    },
+    {
+     "doc_id": "10q_2010-12-08_2010-10-30",
+     "line": 981,
+     "quote": "Inventories at October 30, 2010 were $27.3 million higher than at October 31, 2009 due to a planned"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1328,
+     "quote": "Gross profit as a percent of sales decreased during 2010 primarily due to a 0.6 percent of sales increase in markdowns and negative leverage on lower sales."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Allowance amounts are not disclosed. Receivables are flat year over year and gross margin fell, so there is no footprint of pulled-forward allowances.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1328,
+     "quote": "Gross profit as a percent of sales decreased during 2010 primarily due to a 0.6 percent of sales increase in markdowns and negative leverage on lower sales."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1752,
+     "quote": "10,360"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1753,
+     "quote": "10,178"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The gain is large relative to net income but transparently disclosed and consistent with the liability movement; the rate and timing rest on management's judgement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2508,
+     "quote": "During the second quarter of 2010, we recognized $9.7 million of other income related to cumulative breakage on unused gift and merchandise return cards since the inception of these"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2510,
+     "quote": "quarter of 2010, we had not recognized breakage on card balances pending our final determination of the escheat laws applicable to our operations and historical redemption patterns."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2732,
+     "quote": "11,507"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2733,
+     "quote": "20,780"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Other accruals and insurance reserves fell without a full explanation. SG&A reductions and lower impairment are explained by supply-chain savings, closed stores and prior write-downs; higher capital spend is attributed to the new merchandise system.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2740,
+     "quote": "23,114"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2741,
+     "quote": "29,307"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1504,
+     "quote": "of January 29, 2011 and January 30, 2010, insurance reserves of $14.9 million and $16.3 million, respectively, were included in accrued liabilities."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Reported earnings more than doubled with help from one-off gains, which does not fit deliberate deferral of income; the valuation allowance release follows the three-year cumulative loss test. Only the compensation accrual build is compatible, and it fits performance bonuses.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1346,
+     "quote": "In the fourth quarter of 2010, we were no longer in a cumulative three-year loss position because the Company’s income in the last two years exceeded the loss incurred in 2008."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "23,779"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2729,
+     "quote": "19,838"
+    }
+   ]
+  }
+ ]
+}

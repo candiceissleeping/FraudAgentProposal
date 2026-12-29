@@ -1,0 +1,252 @@
+{
+ "probability": 0.06,
+ "summary": "The largest signals (receivables and interim inventory) have mostly checkable or benign explanations, and the warranty releases are disclosed, quantified and small relative to the business. The remaining concerns are judgmental estimates (warranty, goodwill headroom, a disclosed out-of-period restructuring correction), with no contradicted explanation or other clear sign of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Warranty reserve / warranty expense (cost of revenues)",
+   "signal_ids": [
+    "SQ12",
+    "SQ14",
+    "SQ24"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "The 2011 accrual may have been set too high and released into 2012 (2012 earnings overstated relative to a fair estimate, 2011 understated), or 2012 accruals may be low as the reserve fell by a third.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower-than-estimated replacements; the roll-forward confirms high claims (38,979) consumed the 2011 charges, and the release (5.3M, about 5% of net income) is disclosed, but the replacement estimate itself cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5112,
+     "quote": "Warranty expense for the year ended December 31, 2012 reflects a $5.3 million adjustment, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10q_2012-08-06_2012-06-30",
+     "line": 3630,
+     "quote": "The lower warranty costs were primarily driven by a $4.3 million adjustment recorded in the second quarter of 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5072,
+     "quote": "(38,979"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5064,
+     "quote": "8,735"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill (Electricity reporting unit) and restructuring-related goodwill",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5",
+    "H6"
+   ],
+   "concern": "Electricity goodwill could be overstated if forecasts are optimistic; a 2011 restructuring overstatement was corrected through Q3 2012 earnings (5.4M credit) instead of restating.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "19% headroom at the October 2012 test; the correction is disclosed with amount and cause and judged immaterial. Forecast assumptions cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1577,
+     "quote": "Based on our most recent annual goodwill impairment test as of October 1, 2012, the percentage by which the estimated fair value of the reporting units exceeded their carrying value"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3296,
+     "quote": "we recorded a non-cash adjustment during the third quarter of 2012 to reduce restructuring expense and increase goodwill by $5.4 million"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable / revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Receivables held up while revenue fell, which could indicate early revenue recognition (revenue overstated).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "31.5M of long-term unbilled and retainage receivables at 2011 became current in 2012, covering over half of SQ1 and most of SQ3; billed retainage rose from 2.5M to about 19-20M. The residual is modest and Q4 receivables moved with revenue (SQ26)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2917,
+     "quote": "At December 31, 2012 and 2011 , $20.0 million and $2.5 million were recorded within trade receivables as billed but not yet paid by customers in accordance with contract retainage provisions."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2921,
+     "quote": "At December 31, 2011 , long-term unbilled receivables and long-term retainage contract receivables totaled $31.5 million ."
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 860,
+     "quote": "At March 31, 2012, we had no long-term unbilled receivables or long-term retainage contract receivables"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ6",
+    "SQ8",
+    "SQ22"
+   ],
+   "why": "Q4 inventory fell, which raises cost rather than inflating profit; year-end inventory moved with annual cost of revenues (SQ29, under 1% of net income)."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ10",
+    "SQ11",
+    "SQ13",
+    "SQ15"
+   ],
+   "why": "Interim builds reversed by year end; management attributes them to factory scheduling and contract timing, and they do not persist in the audited balance."
+  },
+  {
+   "signal_ids": [
+    "SQ25",
+    "SQ28"
+   ],
+   "why": "Allowance increased, a conservative direction, and it is immaterial."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "A one-thousand rounding difference."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB9",
+    "SB11"
+   ],
+   "why": "Revenue declined in line with workforce and meter shipments; facility gaps reflect restructuring closures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Releases of 2011 accruals are real and concentrated in Q2, but disclosed and small; nothing shows the 2011 estimate was deliberately inflated, and it cannot be refuted from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5112,
+     "quote": "Warranty expense for the year ended December 31, 2012 reflects a $5.3 million adjustment, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10q_2012-08-06_2012-06-30",
+     "line": 3630,
+     "quote": "The lower warranty costs were primarily driven by a $4.3 million adjustment recorded in the second quarter of 2012"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Claims far exceed new-product accruals, but this is consistent with running off specific 2011 campaigns already accrued; new-product accruals (8,735 vs 8,305) rose despite lower revenue, which argues against lowered rates.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5064,
+     "quote": "8,735"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5072,
+     "quote": "(38,979"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "The receivable gap is largely the reclassification of long-term unbilled and retainage amounts into current receivables; cash-receipt and contract evidence is not available, so this is refuted only as far as the signals go.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2921,
+     "quote": "At December 31, 2011 , long-term unbilled receivables and long-term retainage contract receivables totaled $31.5 million ."
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 860,
+     "quote": "At March 31, 2012, we had no long-term unbilled receivables or long-term retainage contract receivables"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2917,
+     "quote": "At December 31, 2012 and 2011 , $20.0 million and $2.5 million were recorded within trade receivables as billed but not yet paid by customers in accordance with contract retainage provisions."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Inventory fell 12.8% in line with cost of revenues (-13.3%) and finished goods ended below the prior year; interim builds reversed. No obsolescence reserve is printed, so valuation is not directly testable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2982,
+     "quote": "Our inventory levels may vary period to period as a result of our factory scheduling and the timing of contract fulfillments, which may include the buildup of finished goods for shipment."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Electricity headroom of 19% depends on forecasts that the filings do not allow one to verify; no contrary evidence found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1577,
+     "quote": "Based on our most recent annual goodwill impairment test as of October 1, 2012, the percentage by which the estimated fair value of the reporting units exceeded their carrying value"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The 2011 restructuring overstatement was identified and corrected openly, which looks like an error rather than a concealed reserve release; other reductions cannot be tested in detail.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3296,
+     "quote": "we recorded a non-cash adjustment during the third quarter of 2012 to reduce restructuring expense and increase goodwill by $5.4 million"
+    }
+   ]
+  }
+ ]
+}

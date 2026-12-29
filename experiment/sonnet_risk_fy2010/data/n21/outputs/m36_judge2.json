@@ -1,0 +1,283 @@
+{
+ "probability": 0.05,
+ "summary": "The signals are small in dollar terms (mostly under 0.5% of revenue; they look large only against thin net income) and most have ordinary explanations such as billing timing, the Shoreham acquisition, a prior-year reclassification/gross-up and non-recurring 2010 settlements. The main open points are judgemental goodwill headroom and an unexplained rise in wholesale and miscellaneous other receivables, and neither is evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Other accounts receivable (wholesale contracts, miscellaneous) and related revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible overstatement of revenue or receivables: wholesale contracts receivable rose from 809,035 to 1,880,608 and other miscellaneous from 190,618 to 901,920 while revenue fell 2.4%. These balances are outside the program's subscriber-receivable signals.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific explanation for the two lines was found in the searches. Part may be billing timing on the large wholesale contract or Shoreham (only 0.55M of acquired other current assets in total). The total rise is about 1.1% of revenue."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3192,
+     "quote": "Wholesale contracts receivable"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3195,
+     "quote": "1,880,608"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3199,
+     "quote": "901,920"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3187,
+     "quote": "682,016"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement: State S headroom is 8.7% and Missouri 11.0%, on management's valuation, with no impairment recorded.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "An annual test at October 1 found fair value above carrying value and no later triggering events. The assumptions are not disclosed in the passage read, so this rests on management's word; the headroom itself is disclosed openly."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2952,
+     "quote": "The fair value exceeds the carrying value of the net assets for State S, Missouri and New England by 8.7%, 11.0% and 41.3%, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2952,
+     "quote": "we determined that no events or circumstances from October 1, 2011 through December 31, 2011 indicated that a further assessment was necessary."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Depreciation expense / property and equipment",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Possible understatement of expense: depreciation fell from 13,837,560 to 11,891,474 although capital spending continued, which is large relative to net income of 2.2M.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A attributes 2.0M to lower depreciation on RLEC investment under regulator-approved lives. The net PP&E roll-forward (opening plus capex plus acquired assets less depreciation and plant adjustment amortisation) agrees to the closing balance within about 25K, and the decline shows through the interim periods, but asset-level lives cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3161,
+     "quote": "Depreciation expense for the years ended December 31, 2009, 2010 and 2011 was $14,444,714, $13,837,560 and $11,891,474, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1531,
+     "quote": "The balance consisted of decreased depreciation of $2.0 million associated with the investment in our RLECs."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ6",
+    "SQ8",
+    "SQ9"
+   ],
+   "why": "Subscriber receivables swing within 4.0-4.4M and end the year 1.1% below the prior year, consistent with billing and collection timing."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ11"
+   ],
+   "why": "Materials and supplies are about 1.8-2.0M with gaps under 0.3% of revenue; the balance is driven by construction and maintenance use more than by cost of services, and a year-end decrease does not inflate earnings."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Allowance movements are tens of thousands of dollars."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "The 2010 accrued expense difference of 1,041,206 equals the NECA receivable, and other receivables, printed 3,257,882 in the FY2010 10-K, were shown as 4,299,088 later, a balance-sheet gross-up with no income effect."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18"
+   ],
+   "why": "Revenue declined while most operating measures grew, which is the opposite of the revenue-inflation pattern; declining dial-up and internet counts fit the revenue decline."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Thin headroom is a real judgement risk, but it is disclosed and there is no document evidence that the forecasts were manipulated; the valuation inputs cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2952,
+     "quote": "The fair value exceeds the carrying value of the net assets for State S, Missouri and New England by 8.7%, 11.0% and 41.3%, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The wholesale and miscellaneous receivable increase is unexplained, but wholesale transport and total revenue fell, so there is no visible revenue boost; 2012 receipts and contracts would be needed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3192,
+     "quote": "Wholesale contracts receivable"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3195,
+     "quote": "1,880,608"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3199,
+     "quote": "901,920"
+    },
+    {
+     "doc_id": "10q_2011-08-05_2011-06-30",
+     "line": 2707,
+     "quote": "an increase in the change in accounts receivable of $0.8 million reflecting a non-recurring improvement in payments from carriers in Maine during 2010"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The year-on-year fall is from a grossed-up base that includes a NECA item (the NECA receivable fell 359K), explaining only part of the 1.9M decrease; accounts payable rose 0.7M, offsetting part. No roll-forward is available, and cost of services rose, which does not suggest broad accrual releases.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2129,
+     "quote": "7,926,954"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2130,
+     "quote": "6,034,104"
+    },
+    {
+     "doc_id": "10q_2011-05-06_2011-03-31",
+     "line": 254,
+     "quote": "6,885,748"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3187,
+     "quote": "682,016"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1529,
+     "quote": "Expense reductions during 2010 associated with the settlement of bankruptcy and toll claims accounted for an increase of $1.7 million as they did not recur in 2011."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The decline has a stated explanation and the PP&E roll-forward is consistent, but regulatory lives and capitalisation cannot be verified; nothing contradicts it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3161,
+     "quote": "Depreciation expense for the years ended December 31, 2009, 2010 and 2011 was $14,444,714, $13,837,560 and $11,891,474, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1531,
+     "quote": "The balance consisted of decreased depreciation of $2.0 million associated with the investment in our RLECs."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The low effective rate is explained by the excluded swap gain in the rate reconciliation, the rise in NOL deferred tax assets accompanies a larger depreciation deferred tax liability, and Shoreham brought net deferred tax liabilities; no footprint of earnings management beyond the normal judgement on NOL use.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1588,
+     "quote": "the change in fair value of the derivatives associated with our two interest rate swaps is excluded as a permanent difference."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3487,
+     "quote": "These net operating loss carryforwards are more likely than not to be used prior to their expiration."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The supplies decrease and allowance change are tiny, accrued expenses fell rather than being padded, and Q4 operating income is in line with other quarters, so there is no sign of meaningful cookie-jar charges.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2066,
+     "quote": "1,780,820"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2130,
+     "quote": "6,034,104"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "probability": 0.32,
+ "summary": "The main concern is about $2.05 million paid to an India supplier that carries the company's own short name (stated as not owned), held in other assets as software development and an advance, alongside an unexplained jump in derived Q4 gross margin from about 21% to 33%. The footprint is material but the payments are disclosed and no document proves them improper, while receivables, revenue and the allowance show no strong sign of manipulation.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Other assets (software development payments and advance to India supplier); cost of revenue",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Delivery or development costs may be capitalised or deferred instead of expensed, overstating assets and understating the loss. $1.6m development payments plus a $450k advance compare with a $5.7m net loss ($2.7m before impairment) and $2.99m EBITDA; other assets rose $1.5m, mostly in Q3-Q4, with no product, feasibility or completion support.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Note 12 says the payments help the India supplier develop software, to be moved to intangibles on completion, and the advance is repayable in 2013. A new healthcare platform is mentioned, but no filed figure supports feasibility, ownership or recoverability, and the policy expenses pre-feasibility costs."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Additionally, the Company paid Q4 India $1,600,000 to assist them with software development. These costs are shown in other assets but they will be transferred to intangible assets and amortized over five years upon completion."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "There was also an advance of $450,000 given to Q4 India during 2012 that will be repaid during 2013."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1466,
+     "quote": "2,566,470"
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 188,
+     "quote": "2,110,745"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2256,
+     "quote": "costs that are incurred to produce the finished product after technological feasibility has been established are capitalized as an intangible asset."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Cost of revenue and gross margin in Q4",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H5"
+   ],
+   "concern": "Derived Q4 gross margin is 33.1% against 21.0% for the first nine months, with cost of revenue down 12% on flat revenue; at the nine-month margin Q4 cost would be about $0.8m higher. This may reflect reclassification of India costs to other assets and other current assets (up $0.74m in Q4), or omitted accruals.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A cites higher margin on certain projects and reports the annual margin as unchanged at 24%, without discussing Q4; no project data allow a check."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1240,
+     "quote": "primarily relating to a higher gross margin on certain projects."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1174,
+     "quote": "however the Gross margin percentage remain unchanged at 24%."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1172,
+     "quote": "was due to the reduction in consultants’ consequent to the dip in the revenue."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 301,
+     "quote": "5,051,425"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Intangible assets (customer lists and acquired software); impairment and amortisation",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Remaining intangibles of $9.8m against equity of about $2.5m may be overstated: the only impairment is one $2.9m Solutions customer-list charge at year end, on management forecasts with no disclosed assumptions.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A key client's bankruptcy restructuring reduced revenue. The revenue decline is consistent with this, but the amount and timing of the charge cannot be recomputed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2253,
+     "quote": "Customer lists are valued based on management’s forecast of expected future net cash flows"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1170,
+     "quote": "primarily due to the restructuring of one of our key clients."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivables fell faster than revenue or moved in line with it, which is not the pattern of inflated sales; the Q4 drop is modest and could reflect collections or the lost client."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7"
+   ],
+   "why": "Allowance swings are under $0.21m each (under 4% of net loss); the year-end allowance rose relative to receivables, consistent with a distressed client and a $364k provision."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB5"
+   ],
+   "why": "Headcount and client counts are rounded and mix employees with offshore and contract resources; revenue fell, so they do not indicate revenue outrunning the operating base."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present: other assets up $1.5m, $1.6m capitalised development plus $450k advance, Q4 margin jump, and the recipient bears the company's short name. Not proven: the payments are disclosed in Note 12 and no contracts, deliverables or repayment evidence are in the documents either way.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Additionally, the Company paid Q4 India $1,600,000 to assist them with software development. These costs are shown in other assets but they will be transferred to intangible assets and amortized over five years upon completion."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "There was also an advance of $450,000 given to Q4 India during 2012 that will be repaid during 2013."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "The Company has no ownership, directly or indirectly, in these key suppliers and subcontractors."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 231,
+     "quote": "Company A (sometimes referred to herein as “Q4” or the “Company”)"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1466,
+     "quote": "2,566,470"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No impairment in Q1-Q3 and none for acquired software, but the filings give no bankruptcy date or forecasts to show the charge was late or too small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2253,
+     "quote": "Customer lists are valued based on management’s forecast of expected future net cash flows"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "A single Q4 charge lowers later amortisation, but it is tied to an identified client loss and worsens an already poor year while new financing was being sought, which argues against a big bath.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Receivables declined and the provision ($364k) exceeds the allowance increase, which weighs against under-reserving; offsets against the seller note exist, but the amounts disclosed relate to 2011.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Accounts and unbilled receivables (net of allowance for doubtful accounts of $603,442"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2619,
+     "quote": "The purchase agreement also provided for the Company to charge all uncollectable receivables and payments of pre-acquisition liabilities against the note payable to Stonegate Holdings."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Q4 revenue was nearly flat (+1.7%) and receivables fell 12.5%, so there is no footprint of unsupported or early revenue; the unitemised rise in other current assets leaves only a small residual doubt.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2263,
+     "quote": "Revenue is recognized in the period the services are provided."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1436,
+     "quote": "4,267,766"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1442,
+     "quote": "1,199,907"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Payables and accruals fell in Q4 and no accrual is disclosed for the $500k claim; related-party transactions are reported as none despite the India supplier sharing the company's name. No subsequent-payment evidence is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3507,
+     "quote": "None."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "The Company has no ownership, directly or indirectly, in these key suppliers and subcontractors."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 837,
+     "quote": "The Company believes that this particular claim is without merit"
+    }
+   ]
+  }
+ ]
+}

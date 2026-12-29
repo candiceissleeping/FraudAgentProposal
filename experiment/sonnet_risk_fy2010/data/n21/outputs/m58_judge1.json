@@ -1,0 +1,237 @@
+{
+ "probability": 0.06,
+ "summary": "The large signals are mainly an 18% fall in year-end inventory and receivables that did not grow with sales; these agree with operating cash flow of 503.4 million (well above net income), flat gross margin and receivable days, and do not show the usual build-up of assets seen with overstated earnings. Vendor incentives, cut-off and Brazilian tax contingencies cannot be fully tested from the filings, but no document contradicts the company's accounts, so the likelihood of intentional material misstatement is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Vendor incentive and price-protection receivables / cost of products sold",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Incentives, some negotiated ad hoc, could be recognised early or left unreserved, overstating earnings; on a 5.26% gross margin a small error is large. No signal points to it and no vendor-receivable balance was found in the sections read.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the unchanged 5.26% margin to product diversification and pricing discipline. Operating cash flow above net income argues against a large build of uncollected vendor claims, but the balance itself cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1104,
+     "quote": "some of these incentives are negotiated on an ad-hoc basis to support specific programs mutually developed with the vendor. Unrestricted"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "(“gross margin”) during fiscal both 2012 and 2011 was 5.26% and was 5.21% in"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and net sales (cut-off, valuation)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Inventory fell 18.2% while cost of sales rose 8.7%, which could reflect early relief of inventory through premature sales (overstated revenue). Delayed write-downs would push inventory up, against the observed direction.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Q1 days of supply were high (35) after a European slowdown and were then worked down (28, 29, 24). The cash flow statement shows a 370.9 million inventory inflow, operating cash flow rose to 503.4 million, and receivable days stayed at 37, so the sales did not pile up in receivables. The reason for the reduction is management's, but its effect is corroborated by cash."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-06-01_2011-04-30",
+     "line": 1600,
+     "quote": "quarter of fiscal 2011. While the slowdown in demand within certain markets in Europe, as discussed above, contributed to higher than expected days of supply in inventory"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1626,
+     "quote": "period of the prior year can be attributed to i) a significant reduction in our inventories levels, and ii) the timing of both cash receipts from our customers and payments to our vendors."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2710,
+     "quote": "370,858"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Brazil tax contingencies and Q4 loss on disposal of subsidiaries",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5",
+    "H6"
+   ],
+   "concern": "CIDE exposure of about 32.0 million rests on counsel's view that success on appeal is favourable (possible understatement of liabilities); the Q4 exit charge, including a 15.3 million VAT write-off, could be overstated. Both are modest against the balance sheet and are disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The exposure is disclosed and quantified, reliance is on outside counsel, and the exit charge is itemised and excludes the contingencies. Recoverability of the VAT cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 626,
+     "quote": "The Company estimates the total exposure where the CIDE tax, including interest, may be considered due, to be approximately $32.0 million as of January 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1452,
+     "quote": "$15.3 million related to the write-off of certain value-added tax receivables"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ10"
+   ],
+   "why": "Receivable days were 37 at both year ends; receivables grew less than sales, not more. The Q1 and Q4 gaps fit seasonality (quarter-to-quarter expectation), with currency and receivable sales as possible further causes."
+  },
+  {
+   "signal_ids": [
+    "SQ9"
+   ],
+   "why": "Small difference relative to inventory."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Each under 3% of net income; the annual roll-forward shows expense of 10.5 million (11.5 million prior year), deductions of 30.8 million and other additions of 16.1 million, so the lower balance is not a credit to expense."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Growth of 8.7% includes about 3 points of currency and prior-year European acquisitions; the other measures are rounded and unchanged, and a distributor can grow volume on a flat footprint."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint not observed: margin is level year on year and operating cash flow exceeds profit. The refuting evidence (vendor balances, confirmations, reserve roll-forward) is not in the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1109,
+     "quote": "We also provide reserves for receivables on vendor programs for estimated losses resulting from"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2743,
+     "quote": "503,412"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Weighs against: year-end receivables fell in Q4 while sales rose 7.9%, days of sales outstanding were flat at 37, and Q4 margin (5.27%) was in line. Shipping cut-off and post-period returns cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1598,
+     "quote": "37 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4133,
+     "quote": "arrangements have been insignificant to date."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Delayed write-downs would leave inventory high, but it fell to 24 days of supply, which reduces aged-stock exposure; the write-down reserve is not printed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1603,
+     "quote": "24 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 358,
+     "quote": "price reduction, we generally receive a credit for the impact on products in inventory"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Bad-debt expense was close to the prior year and the balance fell through deductions net of other additions, not through a release to income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4879,
+     "quote": "10,546"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4881,
+     "quote": "(30,772"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4884,
+     "quote": "16,128"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Exposure is disclosed with amount and counsel basis; whether loss is probable is a legal judgement that the filings cannot settle, and there is no sign of concealment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 628,
+     "quote": "Based on the legal opinion of outside counsel, the Company believes that the chances of success on appeal of this matter are favorable"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The charge is itemised, partly a non-cash currency loss, and tied to an announced closure; no later filings are available to show reversals.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1451,
+     "quote": "subsidiaries includes a $9.9 million impairment charge on the Company’s investments in Brazil and Colombia due to a foreign currency exchange loss"
+    }
+   ]
+  }
+ ]
+}

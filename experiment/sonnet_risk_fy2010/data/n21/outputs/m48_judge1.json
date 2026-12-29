@@ -1,0 +1,253 @@
+{
+ "probability": 0.05,
+ "summary": "The large quarterly gaps in receivables and inventory fit a sharply cyclical business with a late-2011 acquisition: the Q2 receivables build reversed in Q3 alongside strong operating cash flow, and year-end inventory is lower than a year earlier after larger, itemised write-downs. Judgement areas remain (inventory provision timing, LitePoint valuation, Q2 revenue cut-off), but no signal shows a footprint of intentional misstatement that the filings contradict.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and excess/obsolete provision",
+   "signal_ids": [
+    "SQ3",
+    "SQ9",
+    "SQ13",
+    "SQ17",
+    "SQ2",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Timing of write-downs is judgemental: the charge of 26.8 million (1.6, 9.4, 5.5 and about 10.3 in Q4) could be too small or late (inventory overstated) or excessive (a reserve for later margin). The FY2011 split between parts, assemblies and finished goods was also presented differently in later filings, with the same total.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the provisions to Magnum demand decline, FLEX and Wireless product transitions and forecast cuts. Scrap and sales of written-down stock are disclosed and sales fell, but item-level demand cannot be checked. The Q4 inventory to cost of revenues gap mainly reflects the fall in quarterly volume."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1982,
+     "quote": "A decline in demand compared to previously forecasted demand levels for prior generation Nextest Magnum testers resulted in an inventory provision of $12.0 million in"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1996,
+     "quote": "we scrapped $9.6 million, $9.2 million and $4.7 million of inventory, respectively, and sold $4.3 million, $8.1 million and $8.3 million"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ5",
+    "SQ7",
+    "SQ1",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Shipments pulled into the peak Q1-Q2 would overstate revenue and receivables; year-end receivables are also high relative to the much lower Q4 revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables fell from 346,124 to 205,464 in Q3 while discrete Q3 operating cash flow was about 249 million, consistent with collection. Year-on-year receivables growth (18.6%) is close to revenue growth (15.9%). The Q4 ratio follows a 46% sequential revenue drop."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 5327,
+     "quote": "The increase in operating assets was due to a $76.1 million increase in accounts receivable due to higher sales volume, partially offset"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 248,
+     "quote": "In 2012, revenues from Apple Inc. accounted for 10% of our consolidated net revenues. Apple Inc. is a customer of our Wireless Test segment."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Goodwill and acquired intangibles of Wireless Test; contingent consideration",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Goodwill and intangibles could be overstated if forecasts are optimistic, given that new product revenue fell short of the earn-out target.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "LitePoint added large revenue and margin in 2012 (a 10% customer, higher backlog), which argues against impairment, but the test headroom found no independent check. The earn-out credit is disclosed separately and is small relative to operating income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2109,
+     "quote": "specified new product revenue through the December 31, 2012 earn-out period end date, we recorded an $8.8 million fair value adjustment to decrease the LitePoint acquisition contingent consideration."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1475,
+     "quote": "No goodwill impairment was identified in 2012 or 2011."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ8",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ25",
+    "SQ29",
+    "SQ32",
+    "SQ34"
+   ],
+   "why": "Inventory fell or stayed flat while cost of revenues rose, which is not the direction of typical inventory inflation; manufacturing is largely subcontracted and write-downs were higher."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ24",
+    "SQ26",
+    "SQ28",
+    "SQ30",
+    "SQ33",
+    "SQ36",
+    "SQ37",
+    "SQ38"
+   ],
+   "why": "Annual receivables track revenue; allowance and reserve differences are very small relative to net income."
+  },
+  {
+   "signal_ids": [
+    "SQ22",
+    "SQ23",
+    "SQ27",
+    "SQ31",
+    "SQ35",
+    "SX7",
+    "SX8"
+   ],
+   "why": "Warranty differences are about 3 million or less, the year-end accrual tracks revenue growth, and the printed differences are trivial."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3"
+   ],
+   "why": "Small changes to 2011 quarters consistent with the disclosed retrospective change in pension accounting."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Revenue growth is largely explained by the LitePoint acquisition (282.4 million of product revenue); headcount and installed base also grew."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "The Q2 receivables rose with record revenue and reversed in Q3 with strong operating cash flow; deferral policy is unchanged. Shipping and acceptance records were not available, so this rests on the pattern of balances and cash.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 5327,
+     "quote": "The increase in operating assets was due to a $76.1 million increase in accounts receivable due to higher sales volume, partially offset"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The Q4 charge is larger than earlier quarters and work in process rose, but provisions more than doubled year on year and are itemised; 2013 usage cannot be seen.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1982,
+     "quote": "A decline in demand compared to previously forecasted demand levels for prior generation Nextest Magnum testers resulted in an inventory provision of $12.0 million in"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Write-downs are large, but sales of written-down stock fell from 8.1 to 4.3 million, so no release into earnings is visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1996,
+     "quote": "we scrapped $9.6 million, $9.2 million and $4.7 million of inventory, respectively, and sold $4.3 million, $8.1 million and $8.3 million"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Total deferred revenue and customer advances fell and warranty had a charge, not a release, for pre-existing warranties in 2012.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2503,
+     "quote": "The decrease in operating liabilities was due to a $15.7 million decrease in accrued"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3910,
+     "quote": "Accruals related to pre-existing warranties"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No impairment and a disclosed earn-out reduction; LitePoint was strong in 2012, but headroom cannot be tested from these filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2109,
+     "quote": "specified new product revenue through the December 31, 2012 earn-out period end date, we recorded an $8.8 million fair value adjustment to decrease the LitePoint acquisition contingent consideration."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1475,
+     "quote": "No goodwill impairment was identified in 2012 or 2011."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Receivables were substantially collected after the peak and the allowance showed little movement, with no sign of ageing problems.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 5327,
+     "quote": "The increase in operating assets was due to a $76.1 million increase in accounts receivable due to higher sales volume, partially offset"
+    }
+   ]
+  }
+ ]
+}

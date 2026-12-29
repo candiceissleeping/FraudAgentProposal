@@ -1,0 +1,251 @@
+{
+ "probability": 0.06,
+ "summary": "The largest signals (receivables and inventory gaps, falling warranty reserve) have plausible explanations, several of them checkable against other figures, and none points clearly to intentional misstatement. The main residual judgment area is the 2011 warranty build and its disclosed partial reversal in 2012, which is modest relative to the business.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Warranty reserve / warranty expense (cost of revenues)",
+   "signal_ids": [
+    "SQ12",
+    "SQ14",
+    "SQ24"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "The 2011 accrual may have been set too high in a loss year and released into 2012 (earnings shifted into 2012); the opposite risk is under-accrual in 2012.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "2012 claims of about 39.0M, well above 28.6M in 2011, show the reserve was largely consumed by real replacements. The 5.3M release is disclosed; the judgment that replacements were lower than estimated is management's."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5112,
+     "quote": "Warranty expense for the year ended December 31, 2012 reflects a $5.3 million adjustment, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10q_2012-08-06_2012-06-30",
+     "line": 3630,
+     "quote": "The lower warranty costs were primarily driven by a $4.3 million adjustment recorded in the second quarter of 2012, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5072,
+     "quote": "(38,979"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 920,
+     "quote": "The improvement was primarily the result of lower warranty costs in 2012 in both the Energy and Water segments, which positively impacted gross margin by 170 basis points."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable (trade, unbilled, retainage) and revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Receivables held up while revenue fell, which could mean revenue recognised ahead of billing or collection (overstatement).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "31.5M of long-term unbilled and retainage receivables at 2011 moved back to current in 2012, which covers much of the gap and ties to the prior-year note. Billed retainage of 20.0M still unpaid at year end needs a collection test."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2921,
+     "quote": "We had no long-term unbilled receivables or long-term retainage contracts at December 31, 2012 as we expect to bill and collect all contract retainage receivables within the following 12 months."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2878,
+     "quote": "$15.3 million of retainage contract receivables and $10.9 million of unbilled receivables, which were reclassified to long-term as of December 31, 2011 due to delays in reaching certain contract milestones required for payment."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2917,
+     "quote": "At December 31, 2012 and 2011 , $20.0 million and $2.5 million were recorded within trade receivables as billed but not yet paid by customers in accordance with contract retainage provisions."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories / cost of revenues",
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Interim inventory (Q1 and Q3) may have been overstated and corrected in Q4, or obsolete stock not written down.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites factory scheduling and timing of contract fulfilment, in generic wording. Year-end inventory fell 12.8% against COGS down 13.3%, so no annual build remains."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2982,
+     "quote": "Our inventory levels may vary period to period as a result of our factory scheduling and the timing of contract fulfillments, which may include the buildup of finished goods for shipment."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ10",
+    "SQ11",
+    "SQ13",
+    "SQ15"
+   ],
+   "why": "Intra-year inventory swings that net out by year end (SQ29 gap is under 1% of net income)."
+  },
+  {
+   "signal_ids": [
+    "SQ9"
+   ],
+   "why": "Smaller receivable gap, covered by the retainage and billing-timing analysis."
+  },
+  {
+   "signal_ids": [
+    "SQ25",
+    "SQ28"
+   ],
+   "why": "Allowance rose, which is conservative, and is small."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "A difference of one thousand, consistent with rounding."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB9",
+    "SB11"
+   ],
+   "why": "Revenue fell in line with workforce and meter shipments; facility gaps reflect restructuring closures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "A release of a 2011 accrual did occur (4.3M in Q2, 5.3M for the year), but it is disclosed, modest, and heavy claims indicate the 2011 charges related to real defects. Intent to over-accrue cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5112,
+     "quote": "Warranty expense for the year ended December 31, 2012 reflects a $5.3 million adjustment, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10q_2012-08-06_2012-06-30",
+     "line": 3630,
+     "quote": "The lower warranty costs were primarily driven by a $4.3 million adjustment recorded in the second quarter of 2012, which reduced a warranty accrual, originally recorded in 2011, as a result of lower than estimated replacements."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5072,
+     "quote": "(38,979"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The reserve fell mainly through claims paid; new product accruals rose slightly (8.7M v 8.3M) on lower revenue, which argues against lowered accrual rates. Post year-end claim run-off is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5072,
+     "quote": "(38,979"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5064,
+     "quote": "8,735"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "The receivable rise is largely explained by reclassification of long-term retainage and unbilled amounts, and year-end AR moved in line with Q4 revenue. Contract-level cut-off was not testable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2921,
+     "quote": "We had no long-term unbilled receivables or long-term retainage contracts at December 31, 2012 as we expect to bill and collect all contract retainage receivables within the following 12 months."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2878,
+     "quote": "$15.3 million of retainage contract receivables and $10.9 million of unbilled receivables, which were reclassified to long-term as of December 31, 2011 due to delays in reaching certain contract milestones required for payment."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Interim builds reversed by year end and annual inventory tracks COGS; no reserve balance or ageing is disclosed to test obsolescence.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2982,
+     "quote": "Our inventory levels may vary period to period as a result of our factory scheduling and the timing of contract fulfillments, which may include the buildup of finished goods for shipment."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Electricity headroom is 19% and rests on management forecasts; the filings give no sign the inputs were manipulated.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1577,
+     "quote": "Based on our most recent annual goodwill impairment test as of October 1, 2012, the percentage by which the estimated fair value of the reporting units exceeded their carrying value"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1588,
+     "quote": "19"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Reductions of 2011 restructuring estimates exist, including a disclosed 5.4M error correction, but the 2012 net amounts are small and attributed to identified events such as asset sales.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3296,
+     "quote": "During the third quarter of 2012, we identified an error in our consolidated financial statements for the year ended December 31, 2011, which resulted in an overstatement of restructuring expense"
+    }
+   ]
+  }
+ ]
+}

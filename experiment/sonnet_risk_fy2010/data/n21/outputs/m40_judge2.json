@@ -1,0 +1,260 @@
+{
+ "probability": 0.04,
+ "summary": "No program signal flags any quarterly gap or inconsistent figure, and the 2010 earnings recovery is explained mainly by a lower provision that tracks lower net charge-offs while the allowance rose in dollars and as a share of loans. The remaining concerns are ordinary bank judgement areas (loan allowance, trust preferred impairment, goodwill) with no document evidence pointing to intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Allowance and provision for loan losses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The allowance could be somewhat too small (earnings overstated) because classified loans rose $17.2M, the residential loss rate fell while that book grew, and grading and nonaccrual status involve judgement.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Net charge-offs fell from $60.8M to $28.0M; provision ($30.8M) still exceeded them and was above net charge-offs in each 2010 quarter; nonaccrual loans rose only $3.9M and criticized plus classified loans together fell $2.2M. Adequacy of the loss rates themselves remains management judgement."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3029,
+     "quote": "increased to 1.93% at December 31, 2010, from 1.81% at December 31, 2009. During 2010, the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3043,
+     "quote": "The reserve for residential real estate loans as a percentage of that portfolio decreased to 0.35%"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3894,
+     "quote": "were less than thirty days delinquent at December 31, 2010. We had $4.8 million of renegotiated"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3672,
+     "quote": "Classified loans, including nonaccrual, renegotiated, past due 90 days and other problem loans,"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Investment securities: pooled trust preferred OTTI",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Credit losses on C/D/CCC-rated trust preferred CDOs may be under-recognised, overstating earnings; the exposure is bounded by the $19.0M unrealized loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "An internal cash-flow model using trustee reports, no recoveries on defaults and limited recoveries on deferrals indicated only $0.9M of further loss; subordination data are disclosed but the model cannot be re-performed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7552,
+     "quote": "At December 31, 2010, the Company’s securities portfolio contained nine pooled trust preferred"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7553,
+     "quote": "securities with a fair value of $8.4 million and unrealized losses of $19.0 million. Seven of the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7568,
+     "quote": "include expected future default rates and prepayments. We assume no recoveries on defaults and a"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7579,
+     "quote": "Our analysis indicated no other-than-temporary-impairment on these"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Goodwill (Other segment, insurance)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Goodwill of $39.9M in the loss-making Other segment might be impaired and not written down.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The August 31, 2010 annual test found no impairment; no headroom or assumptions are disclosed. The Other segment pre-tax loss narrowed from $5.3M to $3.3M and may include non-insurance items."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9071,
+     "quote": "Goodwill is reviewed annually for impairment. Company A completed its most recent annual"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4464,
+     "quote": "Judgments and Uncertainties. The determination of fair values is based on internal"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12418,
+     "quote": "(3,318 | "
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4"
+   ],
+   "why": "No revenue growth figure exists for a bank here, so there is no revenue-versus-capacity gap; the lower headcount and branch count fit disclosed cost reductions and branch closings. There are no S-Q or S-X signals."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint is weak: residential and consumer rates fell and classified loans rose, but allowance/loans rose, provision exceeded net charge-offs, commercial specific allocations rose $3.6M and nonaccruals moved little by quarter (67.0, 68.1, 68.9, 69.8, 70.9). Later charge-offs cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3029,
+     "quote": "increased to 1.93% at December 31, 2010, from 1.81% at December 31, 2009. During 2010, the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3043,
+     "quote": "The reserve for residential real estate loans as a percentage of that portfolio decreased to 0.35%"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3894,
+     "quote": "were less than thirty days delinquent at December 31, 2010. We had $4.8 million of renegotiated"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3672,
+     "quote": "Classified loans, including nonaccrual, renegotiated, past due 90 days and other problem loans,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3882,
+     "quote": "allocation related to credit deterioration in the commercial portfolio combined with an increase in"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Low OTTI against larger unrealized losses is consistent with the hypothesis, but stated assumptions are unchanged and include no recoveries on defaults, and the amounts are modest relative to $38.2M net income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7552,
+     "quote": "At December 31, 2010, the Company’s securities portfolio contained nine pooled trust preferred"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7553,
+     "quote": "securities with a fair value of $8.4 million and unrealized losses of $19.0 million. Seven of the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7568,
+     "quote": "include expected future default rates and prepayments. We assume no recoveries on defaults and a"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7579,
+     "quote": "Our analysis indicated no other-than-temporary-impairment on these"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "No impairment and no disclosed headroom; no document evidence that the test assumptions were biased.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9071,
+     "quote": "Goodwill is reviewed annually for impairment. Company A completed its most recent annual"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4464,
+     "quote": "Judgments and Uncertainties. The determination of fair values is based on internal"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The reserve fell $1.7M on lower utilization estimates (commitments rose, letters of credit fell), which is small; the lawsuits are disclosed and no estimate of loss is made. The utilization data cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2539,
+     "quote": "decrease of $4.3 million, or 23.8%. The provision for unfunded commitments decreased $3.7 million"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 6433,
+     "quote": "of reduced line utilization estimates due to current economic conditions."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 991,
+     "quote": "lawsuit and has not recorded a liability in its accompanying Consolidated Balance Sheets."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The rate reconciliation shows the tax reserve affected expense by only $0.65M in 2010 (similar to $0.71M in 2009), so the $3.9M decline in the liability did not drive earnings; the low full-year rate is mainly tax-exempt income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9573,
+     "quote": "Reserve for unrecognized tax benefits"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9575,
+     "quote": "(652 | "
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9851,
+     "quote": "during 2010 or 2009. Approximately $0.76 million of unrecognized tax benefits, net of interest, if"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The commercial real estate reserve ratio rose to 3.47% and provision exceeded net charge-offs, but total allowance rose only $2.8M and commercial real estate nonaccruals rose, which gives a plausible basis.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3038,
+     "quote": "as a percentage of the commercial real estate loan portfolio increased to 3.47% at December 31,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3879,
+     "quote": "The allowance for loan losses increased $2.8 million from $69.5 million at December 31, 2009"
+    }
+   ]
+  }
+ ]
+}

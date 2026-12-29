@@ -1,0 +1,251 @@
+{
+ "probability": 0.05,
+ "summary": "Intentional material misstatement is unlikely: the company reported a swing to a $4.0 million loss, booked a $2.1 million goodwill impairment, kept a full deferred tax allowance, and the unbilled balance fell sharply, none of which points to inflating results. The main residual uncertainty is percentage-of-completion judgement behind the higher second-half margin, which rests largely on management's explanation and cannot be tested contract by contract from these filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Contract revenue and gross margin (percentage of completion)",
+   "signal_ids": [
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Second-half margin of about 28% against 14-15% in the first half could overstate Q3-Q4 earnings through lowered cost estimates, or reflect first-half conservatism; only about $0.6 million is disclosed as an estimate revision.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites the service mix, fewer large construction projects and a revision for self-performed work and scope changes. A large low-margin job winding down fits the second-half revenue drop, and unbilled amounts fell to 0.8 million, but contract-level estimates are not disclosed. The fall in employees against revenue growth is consistent with subcontracted construction (cost of revenue rose more than revenue)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-14_2012-09-30",
+     "line": 397,
+     "quote": "the Company revised estimates associated with a project based on self-performing certain work and changes in the scope of the"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1870,
+     "quote": "the project, resulting in approximately $0.6 million in additional gross profit."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1198,
+     "quote": "gross margin percentage is consistent with anticipated gross margin levels given the composition of work, and we anticipate it"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1450,
+     "quote": "Costs and estimated earnings in excess of billings on uncompleted contracts | 813,348 | 2,729,424 |"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Contract and other receivables and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Receivables fell less than revenue in Q3 and the allowance fell, which could overstate receivables if concentrated-customer balances are doubtful.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Full-year receivables grew much less than revenue, the opposite of a build-up; the Q3 gap reverses part of the Q2 shortfall and is consistent with billing timing and retainage (0.8 million at Q3, 0.2 million at year end). The extended-terms balance is only 0.04 million. Collection after year end is not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1449,
+     "quote": "Contract and other receivables, net | 7,525,340 | 7,147,714 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1866,
+     "quote": "31, 2011. Accounts receivable from these customers at December 31, 2012 and 2011 was $3.7"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1108,
+     "quote": "of $0.04 million are due from a customer to whom we have offered extended payment terms over the course of approximately one"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2830,
+     "quote": "$ | 80,163 | "
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Goodwill",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Remaining goodwill of $1.8 million may be overstated, with no year-end charge despite continued losses and halved backlog.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A third-party firm supported the Q2 impairment with significant weight on market value; the year-end step one passed, but headroom and forecasts are not disclosed. This is judgement risk more than a sign of intent."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1135,
+     "quote": "resulting in an aggregate impairment on goodwill of approximately $2.1 million during the year ended December 31, 2012. Additionally,"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1931,
+     "quote": "at December 31, 2012 and 2011, its annual testing date. Based on the results of step one of these tests, there was no"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 420,
+     "quote": "2012, our backlog was approximately $17.3 million, compared to approximately $35.3 million at December 31, 2011."
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Margin rose and one estimate revision added about $0.6 million, but unbilled amounts fell from 2.7 to 0.8 million and receivables did not build over the year, which argues against large premature revenue. Q4 margin has no separate explanation and no 2013 cost outcomes are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1870,
+     "quote": "the project, resulting in approximately $0.6 million in additional gross profit."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1450,
+     "quote": "Costs and estimated earnings in excess of billings on uncompleted contracts | 813,348 | 2,729,424 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1198,
+     "quote": "gross margin percentage is consistent with anticipated gross margin levels given the composition of work, and we anticipate it"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The H1 loss includes the 2.1 million impairment in Q2, so the operating big-bath pattern is weaker than net loss suggests; low H1 margin fits a large pass-through construction job and management had guided to 15-20%. No accrual reversal is visible; billings in excess rose only 0.2 million over the year.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1466,
+     "quote": "Billings in excess of costs and estimated earnings on uncompleted contracts | 3,028,627 | 2,819,368 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1135,
+     "quote": "resulting in an aggregate impairment on goodwill of approximately $2.1 million during the year ended December 31, 2012. Additionally,"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Accounts payable fell from 3.9 to 2.0 million, but cost activity fell in the second half and accrued project costs and payable retainage rose. The purchase commitments are described as subcontracts and orders for work to be performed; no subsequent disbursement data exist to test completeness.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1952,
+     "quote": "$ | 2,022,893 | "
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1955,
+     "quote": "Accrued project costs | 2,386,713 | 1,927,439 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2531,
+     "quote": "Contractual purchase commitments | 6,940,543 | 6,940,543 | - | - | - |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Full-year receivables rose 5% on 29% revenue growth, the extended-terms balance is tiny, and Schedule II shows write-offs or deductions exceeding the year's provision, so no material footprint of retained bad receivables is evident.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1449,
+     "quote": "Contract and other receivables, net | 7,525,340 | 7,147,714 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1108,
+     "quote": "of $0.04 million are due from a customer to whom we have offered extended payment terms over the course of approximately one"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "An interim impairment with third-party help and market-value weighting was booked, which argues against avoidance; the year-end headroom is not disclosed against halved backlog.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1135,
+     "quote": "resulting in an aggregate impairment on goodwill of approximately $2.1 million during the year ended December 31, 2012. Additionally,"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1931,
+     "quote": "at December 31, 2012 and 2011, its annual testing date. Based on the results of step one of these tests, there was no"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 420,
+     "quote": "2012, our backlog was approximately $17.3 million, compared to approximately $35.3 million at December 31, 2011."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew with or less than revenue; these gaps reflect billing and collection timing and do not indicate inflated balances."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Artifacts of the allowance being printed in rounded millions in the 10-Qs versus dollars in Schedule II."
+  },
+  {
+   "signal_ids": [
+    "SQ8"
+   ],
+   "why": "A 39 thousand dollar difference is about 1% of the net loss."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Revenue growth came mainly from a large construction project, largely subcontracted (cost of revenue rose 57%), and headcount is a year-end figure after an 18-person restructuring."
+  }
+ ]
+}

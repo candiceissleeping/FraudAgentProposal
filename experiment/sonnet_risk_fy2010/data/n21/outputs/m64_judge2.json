@@ -1,0 +1,282 @@
+{
+ "probability": 0.05,
+ "summary": "Intentional material misstatement looks unlikely: receivables outran revenue in Q1-Q2, but the gap narrowed in Q3-Q4, second-half operating cash flow was strong and revenue growth (46.6%) was below headcount growth (76%). The remaining concerns (no allowance with concentrated receivables, unexplained year-end accrual rise, judgemental tax allocation) rest on management judgement but show no direct footprint of manipulation.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accounts receivable and revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Revenue and receivables could be overstated through unapproved or unbillable hours, or receivables overvalued because no allowance is kept and half is due from one group.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific explanation of the receivable growth was found in the documents searched. Counter-evidence is checkable: receivables to quarterly revenue fell from 0.99 (Q2) to 0.93 (Q4), operating cash flow was 1.14m and 1.52m in Q3 and Q4, and the FY2010 base implied by the cash flow statement (about 2.59m) suggests collection days are not unusual."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 128,
+     "quote": "5,746,945"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 132,
+     "quote": "6,944,808"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1736,
+     "quote": "7,580,167"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3213,
+     "quote": "Management deems all its accounts receivable to be fully collectible, and, as such, does not maintain any allowances for uncollectible receivables."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3216,
+     "quote": "At October 31, 2012 and 2011 amounts due from this global group of affiliated companies represented 51% and 37% of total accounts receivable balance, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 888,
+     "quote": "revenue is recognized as performance occurs"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts payable and accrued expenses / cost of services",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "The accrual line rose from 1.81m to 2.56m in Q4; an over-accrual (understating earnings) or interim under-accrual is possible.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No breakdown or explanation found. Year-end bonuses or timing of contractor payments would explain it; Q4 gross margin of 32.2% is within a plausible range."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-09-14_2012-07-31",
+     "line": 185,
+     "quote": "1,814,172"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1790,
+     "quote": "2,562,462"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1792,
+     "quote": "1,941,658"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Income taxes",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Allocation of profit to low-rate grant activities could understate tax expense or liability.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The effective rate rose from 8.8% to 18.6%, partly because FY2011 held a one-time backdated grant benefit; the grant terms and rate reconciliation are disclosed and a 2008 federal return exam closed with no deficiencies."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2693,
+     "quote": "net aggregate effective income tax rate of 5.4% and 5.5%, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2759,
+     "quote": "the Company has not recognized deferred income taxes on $10.5 million and $7.1 million of undistributed earnings"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2761,
+     "quote": "was examined by the United States Internal Revenue Company A, no deficiencies were assessed."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew more slowly than or in line with revenue in Q3 and Q4."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "why": "Headcount and professional staff grew faster than revenue, which supports revenue occurrence (management's counts)."
+  },
+  {
+   "signal_ids": [
+    "SB3"
+   ],
+   "why": "The 'approximately 25' large-client figure is a rounded descriptive statement, not a capacity measure for time-and-materials revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Receivables ran ahead of revenue in Q1-Q2 with slightly negative operating cash flow, but this reversed in Q3-Q4 and staff growth supports billed hours. Timesheets and later collections cannot be checked from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 128,
+     "quote": "5,746,945"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 132,
+     "quote": "6,944,808"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1736,
+     "quote": "7,580,167"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2393,
+     "quote": "2,459,066"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 302,
+     "quote": "We employ approximately 220 employees"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No allowance and concentration rose to 51% from one group; no aging or subsequent collection data, but no sign of disputes or losses in the documents read for this group.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3213,
+     "quote": "Management deems all its accounts receivable to be fully collectible, and, as such, does not maintain any allowances for uncollectible receivables."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3216,
+     "quote": "At October 31, 2012 and 2011 amounts due from this global group of affiliated companies represented 51% and 37% of total accounts receivable balance, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Year-end accrual jump has no breakdown; a single year-end rise is consistent with ordinary bonus or contractor timing.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-09-14_2012-07-31",
+     "line": 185,
+     "quote": "1,814,172"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1790,
+     "quote": "2,562,462"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1792,
+     "quote": "1,941,658"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Interim accruals stayed slightly below the prior year end while revenue rose, but interim gross margins (33.9%-35.3%) are close to the annual 33.8% and the Q4 dip is small.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 164,
+     "quote": "1,704,509"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 168,
+     "quote": "1,849,681"
+    },
+    {
+     "doc_id": "10q_2012-09-14_2012-07-31",
+     "line": 185,
+     "quote": "1,814,172"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Rate and allocation are disclosed and the effective rate went up rather than down; the fall in taxes payable may reflect payments, which were not verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2693,
+     "quote": "net aggregate effective income tax rate of 5.4% and 5.5%, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2751,
+     "quote": "18.6"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1796,
+     "quote": "173,620"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Lab losses widened and no impairment was taken on management estimates only, but total property and equipment is 1.11m, so the possible effect is limited.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3306,
+     "quote": "(381,406"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 896,
+     "quote": "Based on management estimates, no impairment of the operating properties was present."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1754,
+     "quote": "1,113,371"
+    }
+   ]
+  }
+ ]
+}

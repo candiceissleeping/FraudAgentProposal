@@ -1,0 +1,280 @@
+{
+ "probability": 0.05,
+ "summary": "The large signals are mostly explained by fresh-start accounting (a disclosed $22.6 million inventory step-up and netting of allowances), printed-unit artifacts, or restructuring, and revenue, receivables and headcount show no pattern consistent with inflated results. The remaining concerns are judgemental estimates (goodwill headroom, a low rebuilt inventory reserve, a small bad-debt allowance) with no direct evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Goodwill and intangible assets",
+   "signal_ids": [
+    "SB3",
+    "SB7",
+    "SB10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Goodwill of $123.2 million may be overstated if management's 9-year DCF is optimistic; headroom is disclosed only as at least 15% while royalties are falling and programmes were terminated. This is estimate risk more than shown intent.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "All goodwill sits in the Medical Device Technologies unit, which does not include the declining royalty stream and whose product sales were roughly stable; the forecast and headroom cannot be recomputed from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "determined using a DCF model based on a 9 year projection, a 12.5% discount rate and a 9 times EBITDA multiple used to calculate the terminal value"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "exceeded its carrying value by at least 15%, goodwill was not determined to be impaired as at December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2904,
+     "quote": "Royalty revenue derived from sales of TAXUS by BSC for the year ended December 31, 2011 decreased by 34%"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory valuation allowance and cost of products sold",
+   "signal_ids": [
+    "SQ6",
+    "SQ2",
+    "SQ1",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The allowance reset to nil at fresh start and was rebuilt to only about $1.0 million against $3.4 million, so inventory could be overstated and Successor cost of sales understated. The amount at stake (about $2.4 million) is small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Fresh start set a new cost basis, removing the old $2.9 million allowance, and $1.0 million of write-downs was booked in eight months; the FY2011 versus cost-of-sales gap comes from the non-cash step-up in cost of sales. Adequacy of the new allowance itself rests on management."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "As at December 31, 2011, the inventory allowance was $0.9 million (December 31, 2010 - $3.4 million)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "During the eight months ended December 31, 2011, the Successor Company recorded $1.0 million of inventory write-downs and obsolescence charges."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1434,
+     "quote": "inventory was revalued from $37.5 million to its fair value of $60.1 million. This resulted in a $22.6 million non-cash increase to cost of products sold during May to August 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2294,
+     "quote": "The $3.0 million adjustment was fully expensed to cost of products sold during the three months ended September 30, 2011"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts and bad-debt expense",
+   "signal_ids": [
+    "SQ9",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "An allowance of $233 thousand against $2.4 million a year earlier, plus a $0.5 million recovery, could slightly overstate Successor receivables and earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Netting into fair value at fresh start and collection of previously written-off accounts, with better collections outside the U.S.; receivables fell faster than revenue, which argues against uncollectible build-up."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2633,
+     "quote": "allowance for uncollectible accounts was $0.1 million (December 31, 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3105,
+     "quote": "a recovery of $0.5 million recorded in the same period of 2011 primarily related to the subsequent collection of a number of accounts previously written off as uncollectible"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ15",
+    "SQ16",
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "Values printed in millions were not converted to thousands; the Q1 text shows an allowance of $2.0 million, and the nil-to-$0.1 million path follows fresh start."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ8",
+    "SQ11",
+    "SQ13"
+   ],
+   "why": "Cost of sales rose because of the disclosed $22.6 million step-up; excluding it, cost of sales fell to $100.0 million, consistent with flat inventory."
+  },
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ5",
+    "SQ10",
+    "SQ12"
+   ],
+   "why": "Q1 inventory build of about $3 million is small, precedes emergence, and reversed to near the prior year-end level by December; no specific company explanation was found."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ14"
+   ],
+   "why": "Receivables declined relative to revenue, the opposite of the pattern expected from premature revenue."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Total and manufacturing headcount moved with revenue; facility and R&D cuts follow disclosed restructuring and programme termination."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The allowance is lower than before but fresh start reset the basis and write-downs were recorded; year-end inventory is flat and SKU ageing is unavailable. The note ($0.9 million) and schedule (1,022) differ only slightly.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "As at December 31, 2011, the inventory allowance was $0.9 million (December 31, 2010 - $3.4 million)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "During the eight months ended December 31, 2011, the Successor Company recorded $1.0 million of inventory write-downs and obsolescence charges."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Headroom depends on unverifiable management forecasts; no contradicting actuals are available, and impairments of terminated assets were booked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "determined using a DCF model based on a 9 year projection, a 12.5% discount rate and a 9 times EBITDA multiple used to calculate the terminal value"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "exceeded its carrying value by at least 15%, goodwill was not determined to be impaired as at December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3124,
+     "quote": "we recorded intangible asset impairment write-downs of $10.9 million related to the termination of our anti-infective research and development programs"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Product revenue slightly declined, the decline is explained by lost product lines, quarterly product sales show no year-end spike, and receivables fell.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2901,
+     "quote": "was $208.5 million, compared to $211.5 million for the year ended December 31, 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2479,
+     "quote": "Revenue from product sales, including shipments to distributors, is recognized when the product is shipped"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The small allowance and recovery are disclosed and the amounts are immaterial relative to the company; subsequent receipts cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3105,
+     "quote": "a recovery of $0.5 million recorded in the same period of 2011 primarily related to the subsequent collection of a number of accounts previously written off as uncollectible"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2633,
+     "quote": "allowance for uncollectible accounts was $0.1 million (December 31, 2010"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Higher employee accruals coincide with disclosed executive terminations and December headcount cuts with severance; releases could only be seen in 2012.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3107,
+     "quote": "$3.9 million of severance costs and $7.4 million of additional stock based compensation expense"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The inventory charge reconciles to the step-up (including the $3.0 million revision) and is disclosed separately, and the write-downs are tied to named terminated programmes.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1434,
+     "quote": "inventory was revalued from $37.5 million to its fair value of $60.1 million. This resulted in a $22.6 million non-cash increase to cost of products sold during May to August 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2294,
+     "quote": "The $3.0 million adjustment was fully expensed to cost of products sold during the three months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3124,
+     "quote": "we recorded intangible asset impairment write-downs of $10.9 million related to the termination of our anti-infective research and development programs"
+    }
+   ]
+  }
+ ]
+}

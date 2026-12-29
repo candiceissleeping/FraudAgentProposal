@@ -1,0 +1,308 @@
+{
+ "probability": 0.08,
+ "summary": "Intentional misstatement is unlikely: the large receivable gaps come mainly from comparing balances that include the sold PGiSend business with continuing-operations figures, the tax reserve rolls forward exactly, and results show a sharp decline with large charges rather than a target being met. The main open points are judgemental (a second-half jump in capitalised software, an untested-by-disclosure goodwill balance, and restructuring estimates), none of which is shown to be wrong.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Property and equipment: capitalised developed software",
+   "signal_ids": [
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible over-capitalisation, overstating earnings: the continuing-basis full-year figure of $16.4M compares with only $5.4M in the first half as reported in the Q2 10-Q (which still included PGiSend), implying about $11M in the second half while R&D headcount fell. The full-year amount exceeds R&D expense of $14.1M and is large against $4.8M net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites new product development, mainly iMeet and GlobalMeet, and capital expenditures rose. No disclosure explains the second-half step-up, and the Q3 10-Q software note text read does not give the capitalised amount; the difference could also reflect the recast basis or reclassification."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2836,
+     "quote": "We capitalize certain costs incurred to develop software features sold as part of our service offering as part of \u201cProperty and Equipment, Net\u201d on our consolidated balance sheets. For the years ended December 31, 2010, 2009 and 2008, we capitalized approximately $16.4 million, $15.3 million and $10.7 million, respectively, of these costs. We amortize these capitalized costs on a straight-line basis over the estimated life of the related software, not to exceed five years. Depreciation expense recorded for developed software for the years ended December 31, 2010, 2009, and 2008 was approximately $6.1 million, $4.2 million and $2.0 million, respectively."
+    },
+    {
+     "doc_id": "10q_2010-05-10_2010-03-31",
+     "line": 751,
+     "quote": "We capitalize certain costs incurred to develop software features sold as part of our service offerings, as part of \u201cProperty and Equipment, Net\u201d on our condensed consolidated balance sheets. For the three months ended March 31, 2010 and 2009, we capitalized approximately $2.5 million and $5.9 million, respectively, of these costs. We amortize these capitalized costs on a straight-line basis over the estimated life of the related software, not to exceed five years. Depreciation expense recorded for developed software for the three months ended March 31, 2010 and 2009 was approximately $2.8 million and $2.0 million, respectively."
+    },
+    {
+     "doc_id": "10q_2010-08-09_2010-06-30",
+     "line": 905,
+     "quote": "We capitalize certain costs incurred to develop software features sold as part of our service offerings as part of \u201cProperty and Equipment, Net\u201d on our condensed consolidated balance sheets. We capitalized $2.9 million and $5.0 million of these costs for the three months ended June 30, 2010 and 2009, respectively, and $5.4 million and $10.3 million of these costs for the six months ended June 30, 2010 and 2009, respectively. We amortize these capitalized costs on a straight-line basis over the estimated life of the related software, not to exceed five years. Depreciation expense recorded for developed software was $3.0 million and $2.2 million for the three months ended June 30, 2010 and 2009, respectively, and was $5.8 million and $4.2 million for the six months ended June 30, 2010 and 2009, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1348,
+     "quote": "Consolidated research and development expenses from continuing operations increased 25.0% to $14.1 million in 2010 from $11.3 million in 2009 and increased 2.2% in 2009 from $11.1 million in 2008. We incurred the majority of research and development expenses in North America to develop new services, features and enhancements to existing services. The increase in consolidated research and development expenses is primarily associated with additional resources invested in the maintenance and support of our various solutions and new product development relating primarily to our iMeet and our Global Meet services."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill (chiefly North America)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible avoided impairment, overstating earnings and assets: $296.7M goodwill is carried with no impairment although operating income more than halved and Q4 operating income was near zero. No headroom or valuation assumptions were found in the passages searched.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company states annual tests at 31 December found no impairment; continuing operating cash flow of $47.9M remains positive and well above earnings, but the test itself cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2838,
+     "quote": "Goodwill is subject to a periodic impairment assessment by applying a fair value-based test using a two-step method. The first step is to identify potential goodwill impairment by comparing the estimated fair value of the reporting unit to their carrying amounts. The second step measures the amount of the impairment based upon a comparison of \u201cimplied fair value\u201d of goodwill with its carrying amount. We have adopted December 31 of a given calendar year as our valuation date and have evaluated goodwill as of December 31, 2010, 2009 and 2008 with no impairments identified. We disposed of $59.1 million of goodwill as part of our PGiSend sale."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1841,
+     "quote": "Goodwill is not subject to amortization but is subject to an annual impairment review. We completed these reviews as of December 31, 2010, 2009 and 2008. We did not recognize an impairment of our goodwill during 2010 with our PGiSend sale, but we did dispose of goodwill associated with that business in connection with the sale. We recognized an impairment of our goodwill in 2009 associated with the sale of our PGiMarket business. See \u201cDiscontinued Operations.\u201d"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4601,
+     "quote": "67 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1674,
+     "quote": "Consolidated operating cash flows were $47.9 million, $76.1 million and $91.1 million for the years ended December 31, 2010, 2009 and 2008, respectively. The decreases in net cash provided by operating activities in each of 2010 and 2009 from the prior years were primarily due to lower net income."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Restructuring costs and accrual",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Possible over-accrual or broad labelling of operating costs as restructuring (abandoned marketing efforts, reorganisation after the sale), which would flatter underlying results or leave a cushion for later release.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Charges are tied to about 165 eliminated positions with segment amounts and a $6.0M remaining 2010-plan reserve payable over stated periods; prior-plan adjustments are small and in both directions. Later cash payments would test it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3149,
+     "quote": "During 2010, we recorded $10.2 million of severance costs and $0.6 million of lease termination cost associated with efforts to consolidate and streamline various functions of our work force. We also recorded $1.8 million of asset impairments in connection with these restructuring efforts. In addition, we recorded $0.9 million of exit costs related to marketing efforts abandoned during the year and $0.5 million of exit costs related to the reorganization of our operating structure subsequent to our PGiSend sale as restructuring costs. As part of these consolidations, we eliminated approximately 165 positions. On a segment basis, these restructuring costs totaled $8.5 million in North America, which included the acceleration of vesting of restricted stock with a fair market value of $0.2 million, $2.5 million in Europe and $1.2 million in Asia Pacific. Our reserve for the 2010 restructuring costs was"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3150,
+     "quote": "$6.0 million at December 31, 2010. We anticipate these severance-related costs will be paid over the next year and these lease terminations cost will be paid over the next 27 months."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1576,
+     "quote": "During 2010, we recorded $10.2 million of severance costs and $0.6 million of lease termination costs associated with efforts to consolidate and streamline various functions of our work force. We also recorded $1.8 million of asset impairments in connection with these restructuring efforts. In addition, we recorded $0.9 million of exit costs related to marketing efforts abandoned during the year and $0.5 million of exit costs related to the reorganization of our operating structure subsequent to our PGiSend sale as restructuring costs. On a segment basis, these restructuring costs totaled $8.5 million in North America, which included the acceleration of vesting of restricted stock with a fair market value of $0.2 million, $2.5 million in Europe and $1.2 million in Asia Pacific."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Balances through Q3 include PGiSend while year-end excludes it and also removes $4.3M held for sale; continuing-basis cash flow shows only a small receivable decrease of $1.5M, and unbilled revenue fell from $8.5M to $6.5M."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Small in amount (under $0.3M); provisions and write-offs are disclosed and the year-end fall reflects the disposal and held-for-sale reclassification."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12",
+    "SX13",
+    "SX14",
+    "SX15",
+    "SX16",
+    "SX17",
+    "SX18",
+    "SX21",
+    "SX22",
+    "SX23",
+    "SX24",
+    "SX25",
+    "SX26"
+   ],
+   "why": "The 10-K recasts quarters for discontinued operations; the sum checks mix originally reported Q1-Q3 with a continuing full year."
+  },
+  {
+   "signal_ids": [
+    "SX19",
+    "SX20"
+   ],
+   "why": "The 31 December 2009 tax reserve is $5.8M in the FY2010 10-K against $4.4M earlier, unexplained, but the later figure is higher and rolls to $1.3M using disclosed expense, interest and payments."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15"
+   ],
+   "why": "Headcount and customer declines largely reflect the sale of PGiSend, while revenue growth compares continuing operations only, so the gaps are not like-for-like."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "No impairment despite weaker results, but no fair value, headroom or assumption disclosure was found to support or refute it; positive cash flow argues against an obvious impairment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2838,
+     "quote": "Goodwill is subject to a periodic impairment assessment by applying a fair value-based test using a two-step method. The first step is to identify potential goodwill impairment by comparing the estimated fair value of the reporting unit to their carrying amounts. The second step measures the amount of the impairment based upon a comparison of \u201cimplied fair value\u201d of goodwill with its carrying amount. We have adopted December 31 of a given calendar year as our valuation date and have evaluated goodwill as of December 31, 2010, 2009 and 2008 with no impairments identified. We disposed of $59.1 million of goodwill as part of our PGiSend sale."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1674,
+     "quote": "Consolidated operating cash flows were $47.9 million, $76.1 million and $91.1 million for the years ended December 31, 2010, 2009 and 2008, respectively. The decreases in net cash provided by operating activities in each of 2010 and 2009 from the prior years were primarily due to lower net income."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The implied second-half rise in capitalisation is a real footprint, but the first-half and full-year figures are on different bases and no project-level evidence exists either way.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2836,
+     "quote": "We capitalize certain costs incurred to develop software features sold as part of our service offering as part of \u201cProperty and Equipment, Net\u201d on our consolidated balance sheets. For the years ended December 31, 2010, 2009 and 2008, we capitalized approximately $16.4 million, $15.3 million and $10.7 million, respectively, of these costs. We amortize these capitalized costs on a straight-line basis over the estimated life of the related software, not to exceed five years. Depreciation expense recorded for developed software for the years ended December 31, 2010, 2009, and 2008 was approximately $6.1 million, $4.2 million and $2.0 million, respectively."
+    },
+    {
+     "doc_id": "10q_2010-08-09_2010-06-30",
+     "line": 905,
+     "quote": "We capitalize certain costs incurred to develop software features sold as part of our service offerings as part of \u201cProperty and Equipment, Net\u201d on our condensed consolidated balance sheets. We capitalized $2.9 million and $5.0 million of these costs for the three months ended June 30, 2010 and 2009, respectively, and $5.4 million and $10.3 million of these costs for the six months ended June 30, 2010 and 2009, respectively. We amortize these capitalized costs on a straight-line basis over the estimated life of the related software, not to exceed five years. Depreciation expense recorded for developed software was $3.0 million and $2.2 million for the three months ended June 30, 2010 and 2009, respectively, and was $5.8 million and $4.2 million for the six months ended June 30, 2010 and 2009, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Unbilled revenue fell, continuing receivables declined slightly, cash flow far exceeds earnings, and the large receivable gaps are explained by the disposal.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2825,
+     "quote": "Included in accounts receivable at December 31, 2010 and 2009 was earned but unbilled revenue of approximately $6.5 million and $8.5 million, respectively, which results from non-calendar month billing cycles and the one-month lag in billing of certain of our services. Earned but unbilled revenue is billed within 30 days. Provision (recovery) for doubtful accounts was approximately $0.9 million, $0.2 million and ($0.4) million in 2010, 2009 and 2008, respectively. Write-offs against the allowance for doubtful accounts were $1.0 million, $0.5 million and $0.7 million in 2010, 2009 and 2008, respectively. Our allowance for doubtful accounts represents reserves for receivables that reduce accounts receivable to amounts expected to be collected."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1613,
+     "quote": "During the year ended December 31, 2010, we classified our Maritime Notification and Reminder solutions operations as a disposal group held-for-sale. This disposal group consists of all customers using these non-conferencing, ship-to-shore communication services targeted specifically towards shipping vessels that we resell through our Japanese subsidiary. All assets and liabilities of this disposal group have been classified separately as of December 31, 2010. All assets of the disposal group held for sale consist of accounts receivable of $4.3 million, net of allowances of $0.3 million. Liabilities of the disposal group held for sale consist of $3.1 million of accounts payable. We expect this disposal to be completed prior to December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1611,
+     "quote": "On October 21, 2010, we completed the sale of our PGiSend messaging business through the sale of all of the issed and outstanding equity interest in our wholly-owned subsidiaries, Subsidiary 32 and Company A (UK) Limited, and the sale of certain assets of Subsidiary 13 (Canada) Limited to EasyLink Services International Corporation for an aggregate purchase price of $105.0 million. Prior period operating results have been reclassified to present this business as discontinued operations."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Charges are sizeable and include some broad exit-cost items, but positions, segments and reserves are disclosed and no material reversals appear.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3149,
+     "quote": "During 2010, we recorded $10.2 million of severance costs and $0.6 million of lease termination cost associated with efforts to consolidate and streamline various functions of our work force. We also recorded $1.8 million of asset impairments in connection with these restructuring efforts. In addition, we recorded $0.9 million of exit costs related to marketing efforts abandoned during the year and $0.5 million of exit costs related to the reorganization of our operating structure subsequent to our PGiSend sale as restructuring costs. As part of these consolidations, we eliminated approximately 165 positions. On a segment basis, these restructuring costs totaled $8.5 million in North America, which included the acceleration of vesting of restricted stock with a fair market value of $0.2 million, $2.5 million in Europe and $1.2 million in Asia Pacific. Our reserve for the 2010 restructuring costs was"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3156,
+     "quote": "locations in North America and Europe. On a segment basis, these restructuring costs totaled $12.0 million in North America, $6.6 million in Europe and $0.6 million in Asia Pacific. During 2010, we adjusted our initially recorded severance and exit costs by $0.5 million in North America and ($0.6) million in Europe. Also during 2010, we adjusted our initially recorded lease termination costs by $1.0 million in North America and recorded $0.1 million of accretion due to the passage of time. Our reserve for the 2009 restructuring costs was $3.6 million at December 31, 2010. We anticipate these restructuring costs will be paid over the next eight years."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The excise tax reserve movement reconciles (5.8 + 0.4 expense + 0.7 interest - 5.6 paid = 1.3), and the settlement is disclosed; the valuation allowance charge to continuing operations is small in the rate reconciliation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1350,
+     "quote": "During 2008, we recorded $2.9 million as excise and sales tax expense and $1.1 million as interest expense related to a certain state\u2019s telecommunications excise tax statute. We finalized our agreement with that state during 2010 for tax years 2001 \u2013 2006 with a payment of $4.7 million, and recorded an additional $0.7 million as interest. In order to ensure that we are appropriately reserved for future settlements of such taxes, we also recorded an additional $0.4 million as excise and sales tax expense during 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1785,
+     "quote": "In certain jurisdictions, we have not collected and remitted state sales tax from our customers. In addition, some of our solutions may be subject to telecommunications excise tax statutes in certain states. During the years ended December 31, 2010 and 2009, we paid $5.6 million and $0.1 million, respectively, of tax and interest related to the settlement of these state excise and sales tax contingencies."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1786,
+     "quote": "We have reserves for certain state excise and sales tax contingencies based on the likelihood of obligation. At December 31, 2010 and 2009, we had reserved $1.3 million and $5.8 million, respectively, for certain state excise and sales tax contingencies and interest. These reserved amounts are included in \u201cAccrued taxes, other than income taxes\u201d in our consolidated balance sheets. We believe we have appropriately accrued for these contingencies. In the event that actual results differ from these reserves, we may need to make adjustments, which could materially impact our financial condition and results of operations. In addition, states may disagree with our method of assessing and remitting such taxes or additional states may subject us to inquiries regarding such taxes."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Prepaid and other assets nearly doubled, but $3.6M is due from the buyer with an offsetting $2.6M payable, and deferred revenue rose from $0.8M to $4.9M, consistent with deferred direct costs; rebate and other receivables are not independently checkable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "19,941 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3749,
+     "quote": "Due from EasyLink |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2853,
+     "quote": "are rendered. Incremental direct costs incurred related to deferred revenue are"
+    }
+   ]
+  }
+ ]
+}

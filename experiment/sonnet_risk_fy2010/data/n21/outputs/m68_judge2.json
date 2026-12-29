@@ -1,0 +1,291 @@
+{
+ "probability": 0.08,
+ "summary": "Most large signals (receivables swings, revenue growth versus operating measures) are consistent with the i2 acquisition and seasonal maintenance billing, and receivables days improved by year end. The remaining concerns are judgmental timing matters (a $7.6M deferred revenue release, litigation accrual, lower bad-debt allowance) that are disclosed and give little evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Consulting and software license revenue (with deferred revenue and deferred costs)",
+   "signal_ids": [
+    "SQ1",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Timing of revenue could be managed, mainly the Q3 release of about $7.6M of previously deferred consulting revenue on one project (Q3 revenue was otherwise below Q2) and quarter-end license bookings; direction would be overstatement of the period's earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Completion of contractual and administrative requirements; related deferred costs were released too. No dated acceptance evidence is in the filings. Receivables days fell to 54 at year end and deferred software revenue rose, which argues against broad premature recognition."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 5307,
+     "quote": "The increase includes the recognition of approximately $7.6 million of previously"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 5308,
+     "quote": "deferred consulting revenue upon the completion of certain contractual and administrative"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 5330,
+     "quote": "deferred costs related to the completion of certain contractual and administrative"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1323,
+     "quote": "recognize the substantial majority of our software license"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9795,
+     "quote": "10,238"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Litigation provision / accrued liabilities (Dillard's)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "Liability and expense possibly understated or late: $5M, placed in the i2 opening balance sheet, was held through Q3 despite a $237M judgment, and $19M at year end is the bottom of the stated range.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Best estimate based on counsel and trial consultants; raised after December 2010 settlement offers. The verdict, range and accrual history are fully disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 1597,
+     "quote": "potential outcome of this matter is $5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9994,
+     "quote": "range between $19 million (the highest settlement offer"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10002,
+     "quote": "potential outcome of this matter is $19.0 million, of which"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10005,
+     "quote": "$14.0 million was recorded in December 2010 in the"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Allowance may be too low (assets and earnings overstated): it fell from $6.8M to $4.2M while gross receivables rose to $106.4M, with a smaller provision.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No direct MD&A explanation found. The rollforward shows $3.5M net deductions, consistent with writing off old reserved balances (2009 provision related mainly to two accounts), and acquired i2 receivables are recorded at fair value without a separate allowance (an inference)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8457,
+     "quote": "6,778"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8494,
+     "quote": "Provision for doubtful accounts"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8504,
+     "quote": "(3,538"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8520,
+     "quote": "4,240"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8445,
+     "quote": "106,358"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3861,
+     "quote": "$1.2 million increase in the provision for doubtful"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ6"
+   ],
+   "why": "Q1 includes acquired i2 receivables and annual maintenance billings; later quarters show collection. Year-end receivables grew less than revenue."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Employees grew in line with revenue."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Facility measures do not drive a software company's revenue; growth came from the acquisition, and more sublet space reflects post-merger consolidation."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The Q1 receivables jump is explained by maintenance billing seasonality and acquired i2 balances, and DSO ended below the prior year, which can be checked against the figures. The Q3 $7.6M release rests on management's word; no reversals or bad-debt spike appear.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 5308,
+     "quote": "deferred consulting revenue upon the completion of certain contractual and administrative"
+    },
+    {
+     "doc_id": "10q_2010-05-10_2010-03-31",
+     "line": 3126,
+     "quote": "receivables assumed in the i2 acquisition and the DSO result is higher as the calculation only"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3041,
+     "quote": "Net accounts receivable were $102.1 million or 54 days"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5144,
+     "quote": "license agreements call for payment terms of twelve months or"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The allowance ratio dropped, but deductions of $3.5M and fair-value recording of acquired receivables can account for much of it; no ageing or subsequent receipts are available. The effect is modest.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8504,
+     "quote": "(3,538"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8520,
+     "quote": "4,240"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8445,
+     "quote": "106,358"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Judgment-heavy and at the low end of the range, but fully disclosed and increased in Q4 when settlement offers gave a floor. This is weak evidence of intent.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 1597,
+     "quote": "potential outcome of this matter is $5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9994,
+     "quote": "range between $19 million (the highest settlement offer"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10005,
+     "quote": "$14.0 million was recorded in December 2010 in the"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Restructuring charges are largely paid in the year (about $4.3M left on $21.0M), tied to about 200 terminations and office closures, with no material 2010 reversal of the new reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3971,
+     "quote": "charges include $14.1 million for termination benefits"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Year-end allocation moved value from deferred tax assets and other assets to goodwill and raised valuation allowances; no releases of acquired accruals into income were seen. The $5M Dillard's opening accrual is covered under H3.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 936,
+     "quote": "221,060"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8203,
+     "quote": "204,939"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8211,
+     "quote": "91,588"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Software deferred revenue rose from $1.2M to about $13.2M, but the i2 acquisition and unmet criteria can explain it; total deferred revenue declined through the year from its Q1 level, so no clear hoarding pattern.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9795,
+     "quote": "10,238"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 5307,
+     "quote": "The increase includes the recognition of approximately $7.6 million of previously"
+    }
+   ]
+  }
+ ]
+}

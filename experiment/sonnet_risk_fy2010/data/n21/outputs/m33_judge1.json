@@ -1,0 +1,299 @@
+{
+ "probability": 0.48,
+ "summary": "The main concern is about 18.5M of sales to a related, financially dependent customer (Think Global), with about 10.8M in Q4 by subtraction, a 13.6M receivable left unreserved although largely past due, and a 58.6M investment and 14.0M of loans in its parent carried with no impairment. The facts are largely disclosed, which tempers the inference of intent, but the judgments are large, favourable to the company and rest mainly on management's word.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Think Global revenue and accounts receivable",
+   "signal_ids": [
+    "SQ2",
+    "SQ12"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue, receivables and earnings overstated: packs shipped to an investee's subsidiary that was not paying (collectability not reasonably assured, possibly ahead of demand), with no allowance.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management believes the balance collectible and expects to take Think Holdings equity for part of it; receipt of equity in an entity that needs loans does not verify collectability. Later figures (all past due, shipments stopped to rebalance inventory) contradict it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1452,
+     "quote": "an increase in EV battery pack commercial sales to Think Global of approximately $18.5 million"
+    },
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 5718,
+     "quote": "to Think Global of approximately $7.7 million as shipments to Think Global under"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6110,
+     "quote": "As of December 31, 2010 and February 28, 2011, we have not established an allowance for doubtful accounts as management believes the accounts receivable balance is collectible."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6110,
+     "quote": "As of February 28, 2011, the accounts receivable balance is approximately $14.3 million, all of which is past due."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1247,
+     "quote": "we currently expect to accept additional equity in Think Holdings for at least a portion of these receivables."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1246,
+     "quote": "In January 2011, we temporarily stopped shipping battery packs to Think Global at their direction until the company rebalances its overall inventory levels"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1239,
+     "quote": "In October 2010, we made short-term working capital loans to Think Holdings totaling $6.4 million"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Investment in Think Holdings and loans to it",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Assets and earnings overstated by not impairing a 58.6M cost-method investment and 14.0M of loans to an entity depending on bridge financing whose subsidiary stopped buying and was not paying.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management states no impairment indicators were present and so did not estimate fair value; the loans and past-due receivable contradict this."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6099,
+     "quote": "we determined no impairment indicators were present and as a result we are not estimating the fair value of the investment at December 31, 2010"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1239,
+     "quote": "In October 2010, we made short-term working capital loans to Think Holdings totaling $6.4 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1246,
+     "quote": "In January 2011, we temporarily stopped shipping battery packs to Think Global at their direction until the company rebalances its overall inventory levels"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6110,
+     "quote": "As of February 28, 2011, the accounts receivable balance is approximately $14.3 million, all of which is past due."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "MGTES percentage-of-completion revenue and contracts in process",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Q4 revenue and margin possibly overstated: 11.3M recognised on a contract signed in October, apparently unbilled, with payment conditional on production, inspection and performance.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Percentage-of-completion accounting; no progress measure, cost estimate, billing or acceptance is disclosed in the passages read. The bonus computation removed this revenue, so it did not drive the revenue target."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1209,
+     "quote": "each installment payment will be subject to the satisfaction of specified production, inspection and performance conditions. In 2010, we recognized approximately $11.3 million in revenue"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1975,
+     "quote": "and the increase in contracts in process of $11.3 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7265,
+     "quote": "which was adjusted downward by approximately $11.3 million for unanticipated revenue not considered when the performance goals were defined, yielding approximately $66.1 million of gross revenue applicable"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ9",
+    "SQ10",
+    "SQ13",
+    "SQ15",
+    "SQ16",
+    "SQ19",
+    "SQ20",
+    "SQ21"
+   ],
+   "why": "Inventory moved with the May 2010 start of commercial EV pack production; year-over-year inventory growth is close to cost of sales growth, and below-expectation Q4 balances do not suggest overstatement."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ14",
+    "SQ17",
+    "SQ23"
+   ],
+   "why": "Work in process rise and lower obsolescence provision are unexplained but small (provision change under 1M); kept as uncertain under H4."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB16",
+    "SB18"
+   ],
+   "why": "Revenue growth is explained by identified customers (Think, MGTES, small cell demand); capacity and patent counts are not expected to track first commercial production."
+  },
+  {
+   "signal_ids": [
+    "SQ32",
+    "SQ34"
+   ],
+   "why": "Warranty amounts are immaterial relative to the loss."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "All 11.3M arose after an October signing and matches the rise in contracts in process; nothing read either verifies or disproves the progress measure.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1209,
+     "quote": "each installment payment will be subject to the satisfaction of specified production, inspection and performance conditions. In 2010, we recognized approximately $11.3 million in revenue"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1975,
+     "quote": "and the increase in contracts in process of $11.3 million."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "supported",
+   "why": "About 10.8M of Think sales in Q4 by subtraction, large past-due balance, no allowance, loans to the parent and a shipment stop; no cash evidence refutes it. Intent is not proven and the facts are disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1452,
+     "quote": "an increase in EV battery pack commercial sales to Think Global of approximately $18.5 million"
+    },
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 5718,
+     "quote": "to Think Global of approximately $7.7 million as shipments to Think Global under"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6110,
+     "quote": "As of December 31, 2010 and February 28, 2011, we have not established an allowance for doubtful accounts as management believes the accounts receivable balance is collectible."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6110,
+     "quote": "As of February 28, 2011, the accounts receivable balance is approximately $14.3 million, all of which is past due."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1239,
+     "quote": "In October 2010, we made short-term working capital loans to Think Holdings totaling $6.4 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1246,
+     "quote": "In January 2011, we temporarily stopped shipping battery packs to Think Global at their direction until the company rebalances its overall inventory levels"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "supported",
+   "why": "No fair value was estimated despite clear signs of distress at the investee group. Goodwill passed an October 1 test that predates the shipment stop, which is less conclusive.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6099,
+     "quote": "we determined no impairment indicators were present and as a result we are not estimating the fair value of the investment at December 31, 2010"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1247,
+     "quote": "we currently expect to accept additional equity in Think Holdings for at least a portion of these receivables."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1246,
+     "quote": "In January 2011, we temporarily stopped shipping battery packs to Think Global at their direction until the company rebalances its overall inventory levels"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Work in process jumped to 7,085 and the provision fell, but no cost build-up or write-off records are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3590,
+     "quote": "7,085 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The 240 current reserve is based on testing and industry data with no claims history; effect appears small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3733,
+     "quote": "We use internal durability testing data, comparative industry information and industry sources to develop the warranty reserve."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The large rise in accrued financing fees is described as contractual minimum fees on newly issued notes and advisory services; no footprint of excess reserving was found, though later reversals cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4229,
+     "quote": "The accrued financing fees represent minimum fees for premiums payable under senior unsecured notes and advisory services payable by Company A."
+    }
+   ]
+  }
+ ]
+}

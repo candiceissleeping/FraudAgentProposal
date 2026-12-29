@@ -1,0 +1,274 @@
+{
+ "probability": 0.04,
+ "summary": "The large quarterly inventory gaps are the normal seasonal build and sell-down, and year-end inventory, margin and store-count figures move within ordinary bounds, with no contradiction found that points to intentional misstatement. The residual risk lies in judgemental inventory valuation and vendor allowances, where the explanations are partly management's word only.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Merchandise inventories, net / cost of sales",
+   "signal_ids": [
+    "SQ4",
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of inventory (delayed markdowns or excess capitalised cost), overstating earnings; year-end inventory +6.2% against cost of sales +1.3%, a difference of about $15 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Store count +3.7% leaves inventory per store up about 2.4%. Year-on-year quarter-end growth derived from cash flow statements was about +3% (Q1), +9% (Q2), +11% (Q3) and +6% (year end), so the excess narrowed in Q4. The quarterly gaps are seasonal. 'More aggressive stocking', lower freight and strong inventory controls are management's word; aging and markdown amounts are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2207,
+     "quote": "a $19.1 million increase in merchandise inventories due to a net increase of 28 stores and a more aggressive approach in stocking inventory in 2010 as compared to 2009"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1946,
+     "quote": "The improvement in merchandise cost of sales is attributable to the Company’s strong inventory controls and lower freight costs."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1890,
+     "quote": "offset by decreases in average unit retail and units per transaction of 4.2% and 2.3%, respectively."
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 1508,
+     "quote": "higher sales of clearance merchandise in the current year third quarter and a more promotional environment"
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 1589,
+     "quote": "a $113.7 million increase in merchandise inventories due to the seasonal build in inventories"
+    },
+    {
+     "doc_id": "10q_2010-09-08_2010-07-31",
+     "line": 1598,
+     "quote": "primarily due to the planned acceleration of back-to-school receipts into July"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Vendor allowances (other assets, SG&A, cost of sales)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Allowances recognised early or unsupported receivables, overstating earnings; other assets rose $8.2 million and advertising allowances rose $3.3 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management calls it a seasonal increase, although a year-on-year rise is not explained by seasonality; the receivable is not separately disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2207,
+     "quote": "an increase in other assets of $8.2 million mainly due to a seasonal increase in vendor allowances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4074,
+     "quote": "net of advertising allowances received from vendors of $16.3 million, $13.0 million and $13.1 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4033,
+     "quote": "Vendor allowances related to the purchase of inventory are recorded as a reduction to the cost of inventory until sold."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued expenses (self-insurance, occupancy)",
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Trimmed accruals could raise earnings; self-insurance fell $0.8 million and occupancy $0.5 million despite more stores. The amounts are small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Self-insurance is estimated from development factors and claim history. Total accruals rose from 56,936 to 61,661. SX1/SX2 is income taxes payable (12,752) shown separately in the 10-K."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4373,
+     "quote": "6,913"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2416,
+     "quote": "The Company estimates the accruals for the liabilities based on industry development factors and historical claim trend experience."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5"
+   ],
+   "why": "Seasonal retail build into Q3 and sell-down in Q4; the expectation from quarterly cost of sales ignores seasonality."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "The difference of 12,752 equals income taxes payable presented separately; reclassification."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Revenue growth of 2.7% is slightly below growth in stores, space and employees."
+  },
+  {
+   "signal_ids": [
+    "SB20",
+    "SB21"
+   ],
+   "why": "Goody's store counts reflect openings and rebranding, not a change in operating base."
+  },
+  {
+   "signal_ids": [
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Static facilities or small divisional differences with no bearing on reported revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Inventory grew somewhat faster than sales and margin improved while average unit retail fell, but per-store growth is modest, Q3 disclosed higher clearance, and accounts payable gives no sign of inflated stock. Aging and post-year-end markdowns cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2207,
+     "quote": "a $19.1 million increase in merchandise inventories due to a net increase of 28 stores and a more aggressive approach in stocking inventory in 2010 as compared to 2009"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1946,
+     "quote": "The improvement in merchandise cost of sales is attributable to the Company’s strong inventory controls and lower freight costs."
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 1508,
+     "quote": "higher sales of clearance merchandise in the current year third quarter and a more promotional environment"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The rise in other assets and advertising allowances is real but explained only briefly by management; no contrary figure and no subsequent collection data.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2207,
+     "quote": "an increase in other assets of $8.2 million mainly due to a seasonal increase in vendor allowances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4074,
+     "quote": "net of advertising allowances received from vendors of $16.3 million, $13.0 million and $13.1 million"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Two accrual lines fell, but by small amounts, while total accruals rose; no footprint of material under-accrual.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4373,
+     "quote": "6,913"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2416,
+     "quote": "The Company estimates the accruals for the liabilities based on industry development factors and historical claim trend experience."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Compensation, advertising and tax accruals rose in a better year, consistent with higher bonuses and activity; subsequent payments are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4364,
+     "quote": "14,390"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4382,
+     "quote": "4,000"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Impairment was about flat with the prior year while large-market comparable sales fell 4.8%; no store-level forecasts to test. Depreciation was stable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4349,
+     "quote": "Impairment charges for these stores of $4.1 million, $4.3 million and $2.7 million were recorded in 2010, 2009 and 2008, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Q4 sales growth of about 5% follows comparable sales of +2.5% and new stores, the gift card liability is flat, breakage is small, and revenue growth does not outrun nonfinancial measures. Daily cut-off data are not available, so this rests on analytics.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1890,
+     "quote": "comparable stores sales of $2.5 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2415,
+     "quote": "The Company recognized approximately $0.8 million, $0.9 million and $1.6 million of breakage income in 2010, 2009 and 2008, respectively."
+    }
+   ]
+  }
+ ]
+}

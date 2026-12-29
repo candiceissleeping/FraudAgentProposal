@@ -1,0 +1,312 @@
+{
+ "probability": 0.05,
+ "summary": "The largest signal, receivables growing well ahead of revenue, is mostly accounted for by the Torex acquisition and a January-March billing build that shows up in deferred revenue, leaving a moderate unexplained slowing of international collections. No signal is both large and contradicted by other figures, so intentional material misstatement is unlikely, although collectability, cut-off and the provisional Torex allocation cannot be verified from the documents.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accounts receivable and hardware/software revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of receivables and revenue through early or extended-term hardware/OEM sales. The cash flow increase of 40.1 million net of acquisitions compares with 15.1 million a year earlier.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a longer collection period and international receivables. Partly checkable: deferred revenue rose 32.9 million in Q3 against a 29.3 million receivable rise, consistent with advance billing. Torex receivables (inside 48.7 million of acquired current assets, not shown separately) account for much of the Q4 rise. The slower-collection explanation itself is only management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3286,
+     "quote": "accounts of $31,753 at June 30, 2012 and $32,282 at June 30, 2011 | 235,433 | 181,833 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3440,
+     "quote": "Increase in accounts receivable | (40,095 | ) | (15,104 | ) | (4,099 | ) |"
+    },
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 1474,
+     "quote": "a longer collection period for our receivables."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2790,
+     "quote": "the international accounts receivable in comparison to fiscal year 2011"
+    },
+    {
+     "doc_id": "10q_2012-02-03_2011-12-31",
+     "line": 92,
+     "quote": "Deferred revenue | 137,569 | 143,238 |"
+    },
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 113,
+     "quote": "revenue | 170,513 | 143,238 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4413,
+     "quote": "$ | 48,658 |"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ3",
+    "SQ8",
+    "SQ12"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible under-reserving (overstated earnings): the allowance fell from about 15.1% to 11.9% of gross receivables while collection slowed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Expense of 7.1 million exceeded charge-offs of 5.3 million, and the 2.4 million 'other' reduction is primarily currency translation. Acquired receivables are recorded net at fair value, which lowers the ratio. Aging is not disclosed, so adequacy is not fully testable."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5337,
+     "quote": "$ | (2,381 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5355,
+     "quote": "(2) | Primarily related to foreign currency translation, except"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2141,
+     "quote": "million, respectively. Additionally, bad debt expense for fiscal years 2012, 2011 and 2010 was approximately $7.1 million, $6.2"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3286,
+     "quote": "accounts of $31,753 at June 30, 2012 and $32,282 at June 30, 2011 | 235,433 | 181,833 |"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Torex opening balance sheet (accrued liabilities, deferred tax asset, goodwill)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5",
+    "H6"
+   ],
+   "concern": "Provisional allocation could overstate liabilities for later release, or overstate the deferred tax asset and goodwill. The effect on fiscal 2012 earnings is small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Fair values and the recoverability of U.K. losses rest on management forecasts. Organic accrued liabilities rose only 2.6 million, so the balance increase is largely acquired or other non-cash, with no sign of release to income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4419,
+     "quote": "Current liabilities | (72,984 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4423,
+     "quote": "Goodwill | 203,170 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2284,
+     "quote": "U.K.’s net operating loss carryforwards. The future realization of the deferred tax asset is based on recent profitability"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3444,
+     "quote": "Increase (decrease) in accrued expenses and other current liabilities | 2,551 | (2,230 | ) | 19,620 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ23",
+    "SQ24",
+    "SQ25"
+   ],
+   "why": "Small relative to earnings; full-year inventory increase net of acquisitions is only 1.8 million, so the Q4 rise is mainly Torex."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ20",
+    "SQ22"
+   ],
+   "why": "Small and in ordinary quarterly range."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB3",
+    "SB17"
+   ],
+   "why": "Operating measures grew faster than revenue (Torex added staff with only one month of revenue), the opposite of the fraud pattern."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB6",
+    "SB7",
+    "SB12",
+    "SB16",
+    "SB34"
+   ],
+   "why": "Modest positive gaps in product-specific, dealer or facility counts that do not drive total revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The balance-sheet footprint exists, but Q3 coincides with a deferred revenue build and Q4 with acquired receivables; estimated organic receivables were roughly flat in Q4. Operating cash flow of 179.9 million still exceeds net income. Contracts and subsequent receipts are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3440,
+     "quote": "Increase in accounts receivable | (40,095 | ) | (15,104 | ) | (4,099 | ) |"
+    },
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 113,
+     "quote": "revenue | 170,513 | 143,238 |"
+    },
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 1474,
+     "quote": "a longer collection period for our receivables."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2420,
+     "quote": "sales including several large OEM and computer equipment hardware sales in fiscal year 2012 that had lower than average margin."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The ratio fell, but currency and fair-value acquired receivables explain part of it, expense exceeded write-offs, and the residual shortfall is small relative to earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5337,
+     "quote": "$ | (2,381 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5355,
+     "quote": "(2) | Primarily related to foreign currency translation, except"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2141,
+     "quote": "million, respectively. Additionally, bad debt expense for fiscal years 2012, 2011 and 2010 was approximately $7.1 million, $6.2"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Inventory increase net of acquisitions is only 1.8 million and the write-down is similar to the prior year.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4491,
+     "quote": "Finished goods | 42,851 | 36,515 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3441,
+     "quote": "(Increase) decrease in inventory | (1,751 | ) | 369 | 3,905 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2150,
+     "quote": "wrote down our inventory by approximately $12.6 million and $13.1 million as of June 30, 2012 and 2011, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The net liability rose 3.3 million while 5.0 million of benefit was released and more is forecast; position-level support is not disclosed and there is no sign of excess accrual.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2520,
+     "quote": "tax rate of 2.1% and income tax expense by approximately $5.0 million, primarily due to the expiration of statutes of limitations."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4981,
+     "quote": "12 months, it will decrease unrecognized income tax benefits, including interest and penalties by approximately $9.5 million to"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "One month of post-acquisition activity and a provisional allocation give no release footprint to test.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4419,
+     "quote": "Current liabilities | (72,984 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3444,
+     "quote": "Increase (decrease) in accrued expenses and other current liabilities | 2,551 | (2,230 | ) | 19,620 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Recoverability depends on forecasts; disclosed openly and with little fiscal 2012 earnings effect.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2284,
+     "quote": "U.K.’s net operating loss carryforwards. The future realization of the deferred tax asset is based on recent profitability"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4423,
+     "quote": "Goodwill | 203,170 |"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "probability": 0.06,
+ "summary": "Intentional material misstatement in fiscal 2010 looks unlikely: results fell well short (operating loss, Q3-Q4 losses, falling quarterly gross margin), operating cash flow of 41.1 million exceeds the net loss, and the large signals are mostly explained by seasonality, the TFL acquisition and a low prior-year base. The residual concerns are a partly unexplained year-end inventory build and unquantified or thinly supported liability releases and allowance movements, none shown to be contradicted by other figures.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory could be overstated (cost of revenue understated): it rose 11.1 million (17.6%) while cost of revenue fell 8.9%, with raw materials up 8.3 million in Q4 and no inventory reserve disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "TFL acquisition added 5.2 million of inventory (purchase price table), leaving about 5.9 million; the cash flow statement shows inventories using 7.6 million, and the fiscal 2009 decrease of 18.7 million shows the comparison base was depressed. No explicit MD&A explanation of the Q4 build was found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4070,
+     "quote": "49,591"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4375,
+     "quote": "5,164"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3798,
+     "quote": "(7,604"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3800,
+     "quote": "18,737"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued restructuring and other liabilities (releases into income)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Releases could flatter results (expenses understated): a net restructuring benefit of about 1.4 million from a lapse of time, and an unquantified liability reversal supporting Europe gross margin.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company attributes these to a statutory lapse of time and satisfaction of conditions under a prior agreement; the agreements cannot be checked and the Europe reversal amount is not given. Europe margin still declined."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1888,
+     "quote": "of approximately $1.4 million primarily due to the statutory lapse of time under a prior agreement"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1448,
+     "quote": "the reversal of a liability due to satisfaction"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5383,
+     "quote": "(1,709"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts / bad debt expense",
+   "signal_ids": [
+    "SQ12",
+    "SQ17"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The allowance could be too thin or a prior excess released (receivables and earnings overstated): it fell from 3,767 to 919 with additions of only 141.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The rollforward shows deductions of 2,989 against the balance, consistent with writing off accounts reserved in fiscal 2009 (additions 1,699); the nature of the deductions is not stated. The whole balance movement is small against revenue and receivables."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6960,
+     "quote": "3,767"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6972,
+     "quote": "141"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6977,
+     "quote": "(2,989"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1570,
+     "quote": "in bad debt expense"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ6",
+    "SQ9",
+    "SQ13"
+   ],
+   "why": "Receivable swings follow the stated seasonal peak in the October/January quarters and order volumes; full-year receivables fell 6.6% against revenue down 8.4% (difference 3.0 million) and receivables/quarterly revenue ended below the prior year end."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ10",
+    "SQ11",
+    "SQ15",
+    "SQ16",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ29"
+   ],
+   "why": "Small quarterly inventory deviations relative to the balance; the year-end build is covered in issue 1."
+  },
+  {
+   "signal_ids": [
+    "SQ14",
+    "SQ20",
+    "SQ24",
+    "SQ25",
+    "SQ26"
+   ],
+   "why": "Work-in-process is small and fell, which does not inflate assets."
+  },
+  {
+   "signal_ids": [
+    "SQ27",
+    "SQ28",
+    "SQ30"
+   ],
+   "why": "Allowance changes of a few hundred thousand are immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Revenue declined while headcount and facilities were flat or up (TFL acquired), which is the opposite of the inflated-revenue pattern."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Part of the build (about 5.9 million excluding TFL) has no explanation and client protection cannot be tested, but TFL, the cash flow figure and a low base account for much of it, and Q4 gross margin fell to the year's low rather than being held up.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4375,
+     "quote": "5,164"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3798,
+     "quote": "(7,604"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 470,
+     "quote": "The majority of our clients offer protection from t"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "No footprint of material early revenue: revenue fell, full-year receivables fell broadly with it, Q3-Q4 deviations are under 10 million and operating cash flow is positive. Cut-off itself cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1338,
+     "quote": "Net revenue decreased by approximately $84.6 million for the fiscal year ended July 31, 2010,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3831,
+     "quote": "41,148"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4006,
+     "quote": "The Company’s standard sales terms are FOB shipping point"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Releases exist and are disclosed, but their triggers rest on management's word; the accrual decline is mostly cash paid (12.3 million) and the amounts do not change the loss picture.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5383,
+     "quote": "(1,709"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5392,
+     "quote": "(12,324"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1888,
+     "quote": "of approximately $1.4 million primarily due to the statutory lapse of time under a prior agreement"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Low additions and a much smaller year-end allowance are consistent with either write-offs of reserved accounts or a thin reserve; the effect is at most a few million and no aging is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6972,
+     "quote": "141"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6977,
+     "quote": "(2,989"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6986,
+     "quote": "919"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The 25.8 million charge was taken at the scheduled annual test, attributed to recession-hit forecasts, with TFL losing 12.2 million since acquisition and third-party valuation experts used; nothing suggests a deliberately excessive write-down, though the assumptions are judgemental.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1675,
+     "quote": "The United States recession had a significant negative impact on the aftermarket supply business in fiscal 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4401,
+     "quote": "approximately $23.7 million in net revenue from TFL and approximately $12.2 million in net losses from TFL"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2808,
+     "quote": "Management uses third party valuation experts"
+    }
+   ]
+  }
+ ]
+}

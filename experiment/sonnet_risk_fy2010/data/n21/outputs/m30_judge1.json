@@ -1,0 +1,268 @@
+{
+ "probability": 0.16,
+ "summary": "Most signals are a units artefact or have innocent causes, but an unexplained net inventory reserve release (concentrated in Q2 of the IPO year), a mid-year lengthening of machinery lives and receivables running ahead of flat sales all favour earnings in a year of falling margins. The documents do not show that any of these is intentionally false, so the likelihood of fraud is modest, somewhat above a typical base rate.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory reserve / inventories, net / cost of sales",
+   "signal_ids": [
+    "SQ19",
+    "SQ20",
+    "SQ25"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventories and earnings may be overstated: the reserve fell from 7,041 to 2,045 by June while inventory rose, and the 2011 roll-forward shows a 2,997 net release against a 5,936 charge in 2010.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the fall was found in the MD&A passages or searches; the policy text reads the same. Sale of reserved units or an excess 2010 charge are possible but not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8053,
+     "quote": "2,997 |"
+    },
+    {
+     "doc_id": "10q_2011-08-05_2011-06-30",
+     "line": 1267,
+     "quote": "(2,045 |"
+    },
+    {
+     "doc_id": "10q_2011-05-03_2011-03-31",
+     "line": 929,
+     "quote": "(5,740 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5692,
+     "quote": "element of the reserve is subject to significant judgments made by us about future demand for our inventory."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net sales / accounts receivable",
+   "signal_ids": [
+    "SQ11",
+    "SQ9",
+    "SQ17"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Sales may be pulled forward around the IPO quarter and year end, overstating revenue and receivables.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The Q1 10-Q attributes the receivable increase to higher net sales, but sales rose only 0.6% on the prior quarter (4.7% on Q1 2010). Intra-quarter timing and a larger distributor share are possible causes that these documents cannot test; the Q2 receivables fell back."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-03_2011-03-31",
+     "line": 4395,
+     "quote": "a $12.0 million increase in accounts receivable due to increase in net sales"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 951,
+     "quote": "29% and 24% of net sales through our network of authorized agents and distributors, respectively."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Property, plant and equipment / depreciation in cost of sales",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Lengthening machinery lives from 5-10 to 10-12 years lowered cost of sales by 4.8 million and raised net income by 5.2 million (about a quarter of the year's), possibly without adequate support.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Disclosed as a change in estimate based on historical usage; the other stated reason differs (expansion of Power Solutions vs a change in strategic business plan) and no study can be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3007,
+     "quote": "of the change in the estimated life of machinery and measurement equipment, cost of sales was $4.8 million lower, net income was $5.2 million higher"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3004,
+     "quote": "review of historical usage and an expansion of our Power Solutions business"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7431,
+     "quote": "review of historical usage and a change in its strategic business plan"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ12",
+    "SQ14",
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4"
+   ],
+   "why": "Artefact of Q4 cost of sales and operating income being printed in millions."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ10",
+    "SQ13",
+    "SQ15",
+    "SQ16",
+    "SQ18",
+    "SQ21",
+    "SQ22"
+   ],
+   "why": "Inventory built in the first half and unwound in the second, consistent with seasonality and lower utilisation; year-end inventory is below the prior year."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ23"
+   ],
+   "why": "Receivables at or below expectation."
+  },
+  {
+   "signal_ids": [
+    "SQ29",
+    "SQ30",
+    "SQ27",
+    "SQ28",
+    "SQ31",
+    "SQ32",
+    "SQ24",
+    "SQ26"
+   ],
+   "why": "Small relative to the company."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB6",
+    "SB11",
+    "SB12",
+    "SB16",
+    "SB18",
+    "SB20",
+    "SB21"
+   ],
+   "why": "Revenue was flat, in line with headcount and capacity; patent and product counts are not revenue drivers."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (net release of 2,997, mostly by Q2, not explained); write-offs of 1,709 show some real utilisation and nothing shows the release was unjustified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8053,
+     "quote": "2,997 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8058,
+     "quote": "1,709 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "MD&A says lower utilisation raised unit cost of sales and inventory fell in the second half, which argues against large capitalisation of idle cost; normal capacity itself cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3737,
+     "quote": "gross margin was primarily attributable to an increase in unit cost of sales resulting from lower utilization of manufacturing facilities"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The effect is material to net income and fully disclosed; support rests on management's word, with differing wording of the reason.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3005,
+     "quote": "machinery and measurement equipment to 10 to 12 years."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Receivables rose more than sales in Q1 and stayed high relative to sales in Q4; Q2 reversal and operating cash flow of 104.5 million close to 2010 weaken it, and no cut-off evidence is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5532,
+     "quote": "Cash inflows generated by operating activities totaled $104.5 million"
+    },
+    {
+     "doc_id": "10q_2011-05-03_2011-03-31",
+     "line": 4395,
+     "quote": "a $12.0 million increase in accounts receivable due to increase in net sales"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Low-yield additions fell (861 vs 2,168) and the doubtful allowance fell, but cash return additions rose to 2,750; amounts are small and mixed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7974,
+     "quote": "(861 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7930,
+     "quote": "(2,750 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The warranty addition of 1,172 is largely matched by 879 of payments, and the year's other estimate changes (reserve release, longer lives) raise 2011 earnings rather than defer them.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8490,
+     "quote": "1,172 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8495,
+     "quote": "(879 |"
+    }
+   ]
+  }
+ ]
+}

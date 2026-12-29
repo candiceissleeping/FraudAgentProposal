@@ -1,0 +1,292 @@
+{
+ "probability": 0.08,
+ "summary": "The signals are mostly explained by the Rhapsody deconsolidation on March 31, 2010, and nothing read shows a contradiction that points to intentional misstatement. The main open items are the unexplained growth in deferred project costs, the royalty accrual decline that is not broken down, and a small allowance release, which are estimate risks more than evidence of fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Deferred project costs (current and non-current) / cost of revenue",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Deferred costs rose by about 12.2 million in a year of falling revenue and current deferred revenue. If some are not recoverable or are period costs, assets and earnings are overstated by an amount that is large against net income of 5.0 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Policy says these are direct incremental costs of customer installation projects, released as revenue is recognized, and reviewed for recoverability. No project-level explanation of the increase was found in the searches and passages read, and contracted revenue cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5303,
+     "quote": "27,574"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5305,
+     "quote": "15,374"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5331,
+     "quote": "No such charges existed in 2010 or 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 521,
+     "quote": "most of these contracts do not provide for guaranteed minimum payments or usage levels."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3247,
+     "quote": "19,036"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued royalties and fulfillment costs / cost of revenue",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The accrual fell from 53.7 million to 30.2 million and rests partly on estimated rates. Under-accrual or unsupported releases would overstate earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A attributes the use of cash to reductions in royalty accruals and other payments, and the Rhapsody deconsolidation removes music royalty obligations. The read passages give no roll-forward separating payments, deconsolidation and estimate changes."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5529,
+     "quote": "30,190"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5531,
+     "quote": "53,693"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2667,
+     "quote": "reductions in accrued royalties and other fulfillment costs, payment of the legal settlement and related legal expenses attributable to the RealDVD litigation"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2850,
+     "quote": "Our estimates are based on contracted or statutory rates, when established, or management’s best estimates based on facts and"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Bad-debt expense fell to 0.1 million and the allowance fell to 1.5 million, partly through reduced additions in Q3 and an implied net reversal in Q4, which would raise earnings. The amount is about 1 to 1.4 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The Q3 note cites recoveries and changes in estimates. Write-offs of 1.4 million also used up the balance, but recoveries are not quantified."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5224,
+     "quote": "114"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5225,
+     "quote": "1,523"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5229,
+     "quote": "(1,364"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 1591,
+     "quote": "the quarter ended September 30, 2010, recoveries of accounts previously charged to expenses and changes in estimates resulted in a reduction to the additions charged to expenses"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Receivables fell less than revenue because the revenue drop is mainly the removal of Rhapsody. Full-year receivables fell 12.6 million and the cash flow statement shows a 4.9 million operating decrease."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivables moved closely with revenue; the Q4 rise fits the disclosed concentration of system sales and advertising in the fourth quarter."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6"
+   ],
+   "why": "Allowance increases in early 2010 are small and in the conservative direction."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16"
+   ],
+   "why": "All gaps are negative: revenue fell more than the operating base, which does not suggest inflated revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (deferred costs up, deferred revenue down, no impairment, cash used in operations), but nothing read shows a project loss or improper capitalisation, and Core Products gross margin fell rather than rose (65% to 61%), though that does not rule out deferral.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5303,
+     "quote": "27,574"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5305,
+     "quote": "15,374"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5331,
+     "quote": "No such charges existed in 2010 or 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1536,
+     "quote": "Gross margin decreased primarily due to lower SaaS contract prices mentioned above, which had no corresponding"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "The Q4 increase matches the disclosed seasonal concentration and receivables rose roughly in line with revenue (SQ8). This is weighed on filing data only; contracts and subsequent receipts were not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 352,
+     "quote": "concentration of system sales, deployment, and professional services revenue in the fourth quarter."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7098,
+     "quote": "97,817"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The decline is large, with deconsolidation and payments as plausible causes, but no roll-forward was found to verify the split or exclude releases.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5529,
+     "quote": "30,190"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5531,
+     "quote": "53,693"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2667,
+     "quote": "reductions in accrued royalties and other fulfillment costs, payment of the legal settlement and related legal expenses attributable to the RealDVD litigation"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "A reduction in estimate is disclosed and visible, but it is small and could reflect real recoveries.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5224,
+     "quote": "114"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 1591,
+     "quote": "the quarter ended September 30, 2010, recoveries of accounts previously charged to expenses and changes in estimates resulted in a reduction to the additions charged to expenses"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Rhapsody lost 31.0 million in nine months and the carrying value is 15.5 million with no impairment seen; the valuation assumptions behind the 10.9 million gain cannot be tested from the passages read. The losses flow through equity accounting, which lowers the carrying value.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4802,
+     "quote": "(31,007"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1906,
+     "quote": "share of Rhapsody’s losses for the nine-month period from April 1, 2010, to December 31, 2010, was $14.2 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3200,
+     "quote": "15,486"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The facility loss follows a June 2010 reorganisation with described lease components, and the new tax reserve has a stated reason; no later reversals can be observed within these documents. Direction is conservative.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5564,
+     "quote": "These losses represented approximately $5.5"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2332,
+     "quote": "The decrease in unrecognized tax benefits resulted from a release of $57.2 million due to the closure of the IRS examination described above"
+    }
+   ]
+  }
+ ]
+}

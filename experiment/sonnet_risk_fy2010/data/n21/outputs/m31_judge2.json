@@ -1,0 +1,287 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are explained by the October 2010 and June 2011 acquisitions, rate increases, or a disclosed swap-error restatement, and receivables that are flat against growing revenue do not suggest fictitious revenue. The main judgment area is installation-cost capitalization (higher rate from Q4 2010 and a sharp rise in customer premise equipment capex), which cannot be fully verified from these filings but is disclosed and shows no clear sign of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Property, plant and equipment (capitalized installation labor and overhead) / operating expense",
+   "signal_ids": [
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Expense may be shifted into PP&E, overstating earnings: customer premise equipment and installation capex rose from 26.9M to 47.8M while total connections grew 3.8% and employees 0.8%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The rate change is disclosed and attributed to industry alignment. Digital video connections grew 15.3%, acquisitions added operations, SG&A includes higher installation costs, and Q4 capex fell while operating income rose; the split between equipment and capitalized labor is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2717,
+     "quote": "We spent approximately $98.1 million in capital expenditures during 2011, of which approximately $47.8 million related to the purchase and installation of customer premise equipment, $29.3 million related to plant extensions"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2754,
+     "quote": "We spent approximately $76.1 million in capital expenditures during 2010, of which approximately $26.9 million related to the"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1888,
+     "quote": "a capitalization methodology and rate based on the conditions existing at the time and implemented those changes in the fourth quarter of 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1827,
+     "quote": "year of 2010, it would have resulted in an additional $8.9 million being capitalized over the old rate."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2538,
+     "quote": "December 31, 2011. The increase in our operating costs, included in selling, general and administrative included increases in personnel costs, repairs and maintenance, installation costs, fuel expense, taxes and licenses, professional services,"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1743,
+     "quote": "We spent approximately $80.5 million in capital expenditures during the nine months ended September 30, 2011, of which $39.2 million related to"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued liabilities (compensation, property and other taxes)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Accrued compensation and taxes fell in a year of growth, which could overstate earnings through under-accrual or release; the combined decrease of about 1.7M is small against net income of 48.3M.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation for the decreases was found; timing of bonus and tax payments is a plausible cause."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4927,
+     "quote": "1,904 | "
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4931,
+     "quote": "6,430 | "
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4932,
+     "quote": "5,428 | "
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Deferred tax valuation allowance",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "A full allowance despite 2011 profit could defer a tax benefit to a later period (understatement of earnings).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Cumulative history of losses, large NOLs (federal NOL rose from about 215,000 to 247,000, indicating no taxable income in 2011) and ownership-change limits support the allowance; its decline is disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5510,
+     "quote": "For 2011, management has recorded a total valuation allowance of $28,562 against its deferred tax assets including the operating loss carryforwards."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5506,
+     "quote": "At December 31, 2011, the Company had available federal net operating loss"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2568,
+     "quote": "We expect to continue having net income as our business matures."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ7"
+   ],
+   "why": "Gaps are small relative to revenue, AR/quarterly revenue stays at 0.28-0.30, and FY2011 vs FY2010 revenue growth is inflated by acquisitions. Slower AR growth is not the pattern of fictitious revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Amounts are a few hundred thousand. The year-end roll-forward adds up, and bad debt expense rose 6,917 to 8,191, roughly in line with revenue."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX5",
+    "SX6",
+    "SX7"
+   ],
+   "why": "Explained by the disclosed restatement of 4,307 for the swap valuation error; restated quarters reconcile to the full year."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX4"
+   ],
+   "why": "Differences of 1 thousand from rounding of derived quarters."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue growth above connection growth is explained by a partial prior year of Sunflower (acquired October 2010), CoBridge, 2011 rate increases and data and business mix; network miles grew faster than revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint partly present (higher rate, CPE capex up much more than connections), but the policy change is disclosed, total capex matches the prior-year plan of about 102.9M, and Q4 results do not depend on higher capitalization. No quarterly roll-forward of capitalized labor exists to test it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2717,
+     "quote": "We spent approximately $98.1 million in capital expenditures during 2011, of which approximately $47.8 million related to the purchase and installation of customer premise equipment, $29.3 million related to plant extensions"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2754,
+     "quote": "We spent approximately $76.1 million in capital expenditures during 2010, of which approximately $26.9 million related to the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1827,
+     "quote": "year of 2010, it would have resulted in an additional $8.9 million being capitalized over the old rate."
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1743,
+     "quote": "We spent approximately $80.5 million in capital expenditures during the nine months ended September 30, 2011, of which $39.2 million related to"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Write-off policy is stated, the roll-forward adds up (1,439 + 8,191 - 9,285 + 1,578 = 1,923), the year-end allowance rose and bad debt expense rose. Ageing and subsequent collections are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4437,
+     "quote": "The allowance is based on known troubled accounts, historical experience and other currently available evidence. The Company writes off and sends to collections any accounts receivable approximately 110 days past due. Activity in"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4486,
+     "quote": "9,285 | "
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "The NOL balance grew and ownership-change limits are disclosed, so keeping the allowance is defensible and no release is being hidden.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5510,
+     "quote": "For 2011, management has recorded a total valuation allowance of $28,562 against its deferred tax assets including the operating loss carryforwards."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5506,
+     "quote": "At December 31, 2011, the Company had available federal net operating loss"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Compensation and tax accruals fell without explanation, but the amounts are small and early-2012 payments cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4927,
+     "quote": "1,904 | "
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4931,
+     "quote": "6,430 | "
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4932,
+     "quote": "5,428 | "
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Testing was qualitative and Tower Cloud was not valued, but results improved across the business and there is no sign of an impairment trigger.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1936,
+     "quote": "have performed a qualitative analysis as of January 1, 2012, and no impairment was identified."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4912,
+     "quote": "investment in Tower Cloud is accounted for under the cost method of accounting adjusted for impairment write downs. The Company did not estimate the fair value of the investment in Tower Cloud since there are no identified events or changes in"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The prior error was found, restated and disclosed; the liability is a Level 2 model value and the restated figures reconcile. Hedge documentation itself cannot be checked here.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-10-26_2011-03-31_amended",
+     "line": 61,
+     "quote": "accruing interest payable. The error resulted in recording other income in the amount of $4,307,000 in 2010. The correction of this error removes the amount from 2010 other income and records the amount as other income in 2009, the year the"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1956,
+     "quote": "inputs are observable, they are not all quoted market prices, so the fair values of our financial instruments fall in Level 2. As of December 31, 2011, the carrying value of our interest swap liabilities was $22.3 million."
+    }
+   ]
+  }
+ ]
+}

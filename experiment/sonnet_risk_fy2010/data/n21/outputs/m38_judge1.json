@@ -1,0 +1,280 @@
+{
+ "probability": 0.02,
+ "summary": "The signals are small in dollars and mostly explained by checkable figures: the Q3 inventory jump is a shift from non-current to current inventory with owned inventory flat, year-end owned inventory actually fell, and receivables fell faster than revenue. A large and unhidden loss, falling revenue, effective-control opinions and an unchanged auditor give little sign of intentional misstatement, leaving only ordinary estimate judgement on inventory reserves and a partly unexplained drop in unearned income.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory, Plexus deposit and excess-inventory reserve",
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ6",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible under-reserving of aged legacy stock or Plexus material (overstating earnings): the fiscal 2011 charge of 550 is well below 1.9 million and the gross deposit rose from 3.6 to 4.2 million in Q4 with the reserve flat.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Current plus non-current owned inventory was about 6.2 million at March 2010, 5.5 million at September and December 2010 and 5.5 million at March 2011, so the Q3 current-balance jump is reclassification and the year shows a decline. The lower charge (prior years tied to NX5010 demand) and the adequacy of the deposit reserve rest on management's judgement."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-03_2010-09-24",
+     "line": 736,
+     "quote": "These inventories were $1.6 million and $1.8 million, respectively, at September 24,"
+    },
+    {
+     "doc_id": "10q_2011-02-02_2010-12-24",
+     "line": 1321,
+     "quote": "These inventories were $737,000 and $1.8 million, respectively, at December 24, 2010 and March 26, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4128,
+     "quote": "These inventories consist of both raw materials and finished goods, and were $805,000 and $1.8 million, respectively, at March 25, 2011 and March 26, 2010."
+    },
+    {
+     "doc_id": "10q_2011-02-02_2010-12-24",
+     "line": 1325,
+     "quote": "the Company’s deposit on inventory held by Plexus was $3.6 million, of which $1.3 million had been charged to a reserve for excess inventory."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4135,
+     "quote": "the Company’s deposit on inventory held by Plexus was $4.2 million, of which $1.3 million had been charged to a reserve for excess inventory."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4136,
+     "quote": "the Company recorded charges of $550,000, $1.9 million and $5.2 million, respectively, to cost of revenue in fiscal 2011, 2010 and 2009."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Unearned income and service revenue",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "Unearned income fell about 40% (4,823 to 2,894), far more than service revenue, so early release of deferred revenue cannot be excluded (overstating earnings).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the balance decline was found. Service revenue fell 12.9%, explained by a one-off deferred revenue release in the prior year, which gives no sign that revenue was inflated; the CACI change raised service margin through ending remittances."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4186,
+     "quote": "2,894 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 920,
+     "quote": "This arrangement expired December 1, 2010, and since then, we have performed these services ourselves and retained all the revenue associated with these services."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1357,
+     "quote": "principally due to the effect of $1.3 million of previously deferred service and other revenue that we recognized in the second quarter of fiscal 2010 with no similar deferred revenue in fiscal 2011."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Export-violation penalty accrual and disclosure",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "A penalty could be probable and estimable but not accrued (overstating earnings, understating liabilities).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The investigation is still under way, one portion closed with a warning letter, and management says no amount or range can be estimated."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1882,
+     "quote": "We believe it is reasonably possible that we could incur a loss as a result of penalties relating to these events."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1882,
+     "quote": "the U.S. government has closed a limited portion of the matter with the issuance of a warning letter."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ9",
+    "SQ10",
+    "SQ17",
+    "SQ25"
+   ],
+   "why": "Current-inventory movements are offset by changes in disclosed non-current inventory (1.6 million at September, 0.7 million at December); owned total was flat from Q2 to Q4."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ8",
+    "SQ12",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ18"
+   ],
+   "why": "Including non-current inventory the year-end total fell about 11% against a 15.5% fall in cost of revenue; finished goods barely moved."
+  },
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ11",
+    "SQ13",
+    "SQ19"
+   ],
+   "why": "Receivables fell more than or grew less than revenue, the opposite of the footprint of premature revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ30"
+   ],
+   "why": "Allowance and warranty differences are tens of thousands, immaterial against a 26 million loss."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4"
+   ],
+   "why": "Revenue fell while operating measures held up, which does not suggest inflated revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The inventory build footprint is refuted by the non-current reclassification, but reserve adequacy on the deposit and aged stock cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-02-02_2010-12-24",
+     "line": 1321,
+     "quote": "These inventories were $737,000 and $1.8 million, respectively, at December 24, 2010 and March 26, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4128,
+     "quote": "These inventories consist of both raw materials and finished goods, and were $805,000 and $1.8 million, respectively, at March 25, 2011 and March 26, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4135,
+     "quote": "the Company’s deposit on inventory held by Plexus was $4.2 million, of which $1.3 million had been charged to a reserve for excess inventory."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4136,
+     "quote": "the Company recorded charges of $550,000, $1.9 million and $5.2 million, respectively, to cost of revenue in fiscal 2011, 2010 and 2009."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Year-end receivables fell 35% against revenue down 19%, Q2 receivables grew less than revenue, and Q3 receivables fell in line with revenue; delayed Q1 orders explain the Q2 rise. Cut-off itself cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 536,
+     "quote": "Typically, the majority of our revenue in each quarter has resulted from orders received and shipped in that quarter."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The unearned income decline is unexplained, but service revenue fell and no other footprint of early release was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4186,
+     "quote": "2,894 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1357,
+     "quote": "principally due to the effect of $1.3 million of previously deferred service and other revenue that we recognized in the second quarter of fiscal 2010 with no similar deferred revenue in fiscal 2011."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "No footprint: unearned income fell rather than rose and Q4 weakness fits the government-order pattern; holding back revenue cannot be tested further from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4186,
+     "quote": "2,894 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 536,
+     "quote": "Typically, the majority of our revenue in each quarter has resulted from orders received and shipped in that quarter."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Non-accrual rests on management's statement that no estimate is possible; this is a disclosed judgement with no contrary evidence.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1882,
+     "quote": "We believe it is reasonably possible that we could incur a loss as a result of penalties relating to these events."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1882,
+     "quote": "the U.S. government has closed a limited portion of the matter with the issuance of a warning letter."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The allowance moved only 31 thousand, warranty rose, and restructuring liability runs off on a lease ending December 2011, so no material release is visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 933,
+     "quote": "We will adjust the liability over the remaining term of the lease, which expires in December 2011"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "probability": 0.04,
+ "summary": "Intentional material misstatement looks unlikely: the largest gaps (receivables, at most about 9 on a balance of 320) are small and partly reverse, and the accrual differences and cash-flow drop are largely explained by reclassification, tax and long-term liability payments. The residual concerns are judgmental and mostly management's word (year-end receivables and allowance, Q4 payroll accrual, the tax and impairment estimates), and none shows a clear footprint of deliberate manipulation.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue and accounts receivable (including allowance for doubtful accounts)",
+   "hypothesis_ids": [
+    "H1",
+    "H4"
+   ],
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4",
+    "SQ7"
+   ],
+   "concern": "Possible overstatement of year-end revenue or receivables: Q4 receivables grew faster than revenue while the allowance fell from 9.3 to 5.9. The excess is about 8, under 2% of revenue, and Q3 ran the other way.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The valuation schedule shows 15.3 of deductions against 11.9 charged to expense, consistent with write-offs of reserved balances, but the documents give no aging or subsequent collections and no specific explanation of Q4 receivables. Receivables from the largest client fell from 82.0 to 73.0, so the build is not there."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2519,
+     "quote": "319.8"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5775,
+     "quote": "508.8"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6130,
+     "quote": "15.3"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5753,
+     "quote": "Related accounts receivable from AT&T totaled $73.0 and $82.0 at December 31, 2012 and 2011 , respectively."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued payroll and related expenses",
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "concern": "Possible under-accrual of incentive or payroll costs in Q4 to support adjusted EBITDA: the balance fell from 124.5 at Q3 to 85.6 at year end.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The December 2011 difference (102.0 vs 87.1) matches the 14.9 by which accrued pension liabilities rise in the restated balance sheet (121.1 in the Q1 10-Q, 136.0 in the 10-K), which points to a reclassification (inference; the 10-K only says certain balances were reclassified). On that basis year end is flat with the prior year (85.6 vs 87.1), but Q3 is on the old basis and the Q4 movement is not explained."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-10-30_2012-09-30",
+     "line": 1974,
+     "quote": "124.5"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "85.6"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "87.1"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3156,
+     "quote": "Certain balances in prior years have been reclassified to conform to current year presentation."
+    },
+    {
+     "doc_id": "10q_2012-05-08_2012-03-31",
+     "line": 378,
+     "quote": "121.1"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2603,
+     "quote": "136.0"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Income taxes (uncertain tax positions, continuing vs discontinued allocation)",
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "signal_ids": [],
+   "concern": "Net income could be overstated through releases of uncertain-tax-position liabilities (112.3 to 54.0) or favourable allocation; the continuing effective rate was 3.8%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The rate is attributed to geographic mix; the large benefit (32.5) sits in discontinued operations and adjusted results apply a tax normalisation that reduces adjusted income, which weakens a motive to inflate headline performance measures. Settlement support is not in what was read."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5545,
+     "quote": "the liability for unrecognized tax benefits was $54.0 and $112.3 , respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1365,
+     "quote": "Our effective tax rate on net income from continuing operations was 3.8% in 2012 compared to 27.4% in 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1601,
+     "quote": "net tax benefits from operations of divested benefits of $32.5"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "There is a small Q4 receivables excess and weak Q4 cash flow, but annual receivable growth (4.5%) is close to revenue growth (3.7%), Q3 reversed, deferred revenue fell mostly before Q4, and policy recognises supplemental revenue only after targets are met. No confirmations or subsequent receipts are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3164,
+     "quote": "The supplemental revenues are recognized only after required measurement targets are met."
+    },
+    {
+     "doc_id": "10q_2012-10-30_2012-09-30",
+     "line": 1986,
+     "quote": "27.4"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The year-on-year comparison is flat after the apparent reclassification; the Q3 to Q4 fall has no explanation in the documents but no roll-forward or payment data exists to show under-accrual.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "85.6"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2603,
+     "quote": "136.0"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Accrued expenses stepped up in Q2 around the sale and stayed there at year end with no visible release in 2012; restructuring liability is small (severance 5.2) and expected to be paid by March 2013. Releases would only show in 2013.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-07-31_2012-06-30",
+     "line": 1944,
+     "quote": "88.0"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1718,
+     "quote": "These severance-related charges are expected to be substantially paid in cash by March 31, 2013"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The allowance fell 37% but the effect is about 3.8 against net income of 101, and deductions of 15.3 are consistent with write-offs including earlier reserved balances.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6130,
+     "quote": "15.3"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6133,
+     "quote": "5.9"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The 88.6 impairment rests on Level 3 cash flows. It is excluded from adjusted measures and tied to specific events (sale, facilities held for sale); no appraisal or later sale price is available to test a big bath.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-07-31_2012-06-30",
+     "line": 1918,
+     "quote": "Fair value was determined based on discounted cash flow analysis which contains significant unobservable inputs"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The liability reduction is large, but the documents show settlements as the larger part and the benefits are mainly in discontinued operations, outside adjusted continuing results.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5545,
+     "quote": "recorded within the other long-term liabilities"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5571,
+     "quote": "(40.0"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ6",
+    "SQ8",
+    "SQ10"
+   ],
+   "why": "Small, negative or in line with revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ9"
+   ],
+   "why": "Quarterly allowance movements of about 3 or less, immaterial."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX4"
+   ],
+   "why": "1.4 difference in accrued expenses from a prior-year reclassification."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6"
+   ],
+   "why": "Revenue growth of 3.7% is consistent with agent headcount (+4.1%) and workstations (+4.7%)."
+  },
+  {
+   "signal_ids": [
+    "SB7"
+   ],
+   "why": "Patent count does not drive revenue in a contact-center services business."
+  }
+ ]
+}

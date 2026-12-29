@@ -1,0 +1,274 @@
+{
+ "probability": 0.04,
+ "summary": "The large signals are mainly explained by figures that can be checked: the Aurora purchase of advances reconciles the receivables jump to the cash flow statement, the revenue differences equal a disclosed reclassification, and the fourth-quarter fall in payables matches an MSR purchase payable outstanding at September 30. The remaining exposure lies in Level 3 MSR and rate lock estimates that rest largely on management judgment, but nothing found indicates intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Mortgage servicing rights at fair value and MSR fair value changes in servicing fee income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "MSR asset and earnings might be overstated through lower discount rate and credit loss inputs for credit sensitive MSRs. The credit sensitive discount rate fell from 25.71% to 18.11% while prepayment speeds rose.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says inputs match market participants and third-party valuations cover a large portion, but no ranges are given. The net input effect was only +5.5 million against net income of 205.3 million, with a total MSR fair value charge of 68.2 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5076,
+     "quote": "18.11"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5078,
+     "quote": "25.71"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5152,
+     "quote": "5,500"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5067,
+     "quote": "Company A obtains third-party valuations for a large portion of its MSRs to assess the reasonableness of the fair value calculated by the cash flow model."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Gain on mortgage loans held for sale: IRLC derivative assets",
+   "signal_ids": [
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Gain on sale might be overstated by optimistic pull-through or margin assumptions on rate locks. IRLC fair value is 150.0 million on 4.9 billion notional against 11.3 million on 0.7 billion a year earlier, about double the rate per dollar.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Originations rose from 3.4 to 7.9 billion and management cites higher margins, which supports the volume part (verifiable); the valuation rate per dollar of locks rests on management's model. Revenue growth above origination headcount growth is consistent with volume and margin."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "4,921,963"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "150,048"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2331,
+     "quote": "Increase of $220.2 million from larger volume of originations, which increased from $3.4 billion in 2011 to $7.9 billion in 2012, and higher margins earned on the sale of residential mortgage loans during the period."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2334,
+     "quote": "Increase of $135.7 million from change in unrealized gains/losses on derivative financial instruments. These include IRLCs, LPCs, and forward sales of MBS."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Servicer advances in accounts receivable and purchase discount accretion",
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Acquired advances might be carried above recoverable amount, or the purchase discount accreted too quickly. No allowance on advances is printed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "About 1.7 billion of advances came with the June 2012 Aurora purchase. The balance sheet increase of 2,481 million less the operating cash flow change of 753 million agrees with that acquired amount; recoverability itself still needs testing."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4667,
+     "quote": "the Company acquired approximately $1.7 billion of servicer advances"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4073,
+     "quote": "(752,507"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2774,
+     "quote": "primarily due to our significantly larger outstanding servicing portfolio, which resulted in a $2,289.0 million increase in net servicer advances."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Aurora acquisition of about 1.7 billion of advances in Q2; the non-acquired increase (about 753 million) appears in operating cash flow."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew more slowly than revenue (or fell in Q1) after a step acquisition; the driver model does not fit acquired advance balances."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "The 10-K discloses reclassification of other income/(expense) into fee income for Q1-Q3 2012 with no net income effect; the 2012 quarterly differences add to the 12,780 sum gap. The small 2011 differences have no specific explanation but are immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6"
+   ],
+   "why": "Average servicing UPB rose from 81.5 to 136.4 billion and originations from 3.4 to 7.9 billion, and the new reverse servicing line adds revenue; headcount naturally lags."
+  },
+  {
+   "signal_ids": [
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "No prior-year figures, so no growth comparison is possible."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Assumption changes are large and third-party coverage is partial with no ranges disclosed, but the net input effect is small (+5.5 million) and interest sensitive inputs barely moved. A change in portfolio mix from purchases could explain the weighted averages.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5152,
+     "quote": "5,500"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5103,
+     "quote": "%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5101,
+     "quote": "Discount rate"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Rate lock value rose far more than notional, which is the footprint, but volume and margins rose and forward trades and LPCs are small offsets. Subsequent funding data that could refute it is not in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "4,921,963"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "150,048"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The existence of the jump is explained and reconciles to cash flow; recoverability of advances cannot be tested from the filings. Accretion of 11.3 million is modest against net income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4667,
+     "quote": "During 2012, the Company accreted $11.3 million of initial purchase discount from recovered servicer advances."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The Q4 fall in payables is explained by MSR purchases payable including advances dropping from 310.6 million at September 30 to 14.2 million at year end, more than the whole 130.8 million decline. Repurchase reserves and legal and professional fee accruals rose; completeness of legal accruals remains judgmental.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 2192,
+     "quote": "MSR purchases payable including advances"
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 2194,
+     "quote": "310,609"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5500,
+     "quote": "Legal and professional fees"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5513,
+     "quote": "14,243"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Accretion depends on the management relative fair value allocation, but net accretion of 5.1 million is small against net income of 205.3 million.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1882,
+     "quote": "Increase of $5.1 million from the net impact of accretion/amortization"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The reserve rise of 8.5 million follows originations more than doubling and more repurchase requests; it is small relative to earnings, with no sign of excess reserves or releases.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2805,
+     "quote": "13,121"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2939,
+     "quote": "We have observed an increase in repurchase requests in the last several years."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "probability": 0.06,
+ "summary": "No signal or hypothesis shows a clear footprint of intentional misstatement: receivables are tiny, printed figures agree, and the company booked a $10.5 million valuation allowance and large losses despite thin covenant headroom. The residual risk lies in judgemental areas (no real estate impairment, the Q4 $4.1 million MUD credit to cost of sales, capitalisation of all interest) that rest partly on management's word.",
+ "issues": [
+  {
+   "account": "Real estate carrying values (developed lots, under development, W Hotel & Residences) and impairment",
+   "signal_ids": [
+    "SB6",
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Assets may be overstated because no impairment was taken while lots sold fell from 59 to 23, Amarra Phase II had no sales, and equity was only $8.6 million above the $120.0 million covenant.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lot prices unchanged and undiscounted cash flows cover carrying values. The 2010 average sale price (about $118,000, from $2,725,000 over 23 lots) exceeds average lot cost of $70,000, which partly supports this for developed lots; no appraisals or forecasts for the hotel/condo project can be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3499,
+     "quote": "Company A recorded no impairment charges for the years ended December 31, 2010 and 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 594,
+     "quote": "Development was substantially completed in October 2008, but no sales have occurred."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1770,
+     "quote": "we have not made and currently do not intend to make significant changes to our lot prices."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1925,
+     "quote": "As of December 31, 2010, our total stockholders’ equity was $128.6 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1773,
+     "quote": "we sold 22 lots in 2010 at an average cost of $70,000 per lot"
+    }
+   ],
+   "rank": 1
+  },
+  {
+   "account": "Cost of sales: MUD reimbursements (versus real estate carrying amount)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Part of the $4.1 million Q4 credit to cost of sales may belong against capitalised real estate, understating the loss and overstating assets. The unrecorded pre-1995 pool implied by the disclosures fell only about $1.9 million (8.2-1.2=7.0 to 7.1-2.0=5.1) against $4.1 million credited.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Stated policy credits only pre-1996 costs (already expensed) to cost of sales, and the credit is disclosed openly. The pool difference could be a re-estimate of potential reimbursements, but no roll-forward is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1773,
+     "quote": "These recurring costs were partly offset by Barton Creek Municipal Utility District (MUD) reimbursements totaling $4.1 million in 2010 and less than $0.1 million in 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 617,
+     "quote": "At December 31, 2010, we had approximately $2.0 million of expected future reimbursements of previously incurred costs recorded as a component of real estate on our balance sheet."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 615,
+     "quote": "we have the potential right to receive approximately $7.1 million of future reimbursements"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 622,
+     "quote": "we have the potential right to receive approximately $8.2 million of future reimbursements"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 624,
+     "quote": "At December 31, 2009, we had approximately $1.2 million of expected future reimbursements"
+    }
+   ],
+   "rank": 2
+  },
+  {
+   "account": "Capitalised interest and overhead (real estate assets)",
+   "signal_ids": [
+    "SB7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Capitalising all $13.3 million of interest, including in the quarter the hotel opened, may defer expense on completed or inactive assets and overstate assets and earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Large projects, including the hotel and condominiums, were under construction for most of 2010, so qualifying assets plausibly exceed debt; the company says it expects to capitalise less than half in 2011. No capitalisation schedule by project is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1926,
+     "quote": "During 2010, we incurred total interest costs of $13.3 million, all of which was capitalized. In 2011, we expect to capitalize less than half of our interest costs because most of our capital projects are nearing completion."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3494,
+     "quote": "Company A capitalizes interest on funds used in developing properties from the date of initiation of development activities through the date the property is substantially complete and ready for sale or lease."
+    }
+   ],
+   "rank": 3
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables are $0.3-1.7 million against $400 million of real estate; they mostly fell, and the Q4 rise of about $0.3 million is immaterial with a new hotel open."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "why": "Headcount rose while revenue fell, the opposite of revenue inflation; hotel and project opening is a likely cause."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18"
+   ],
+   "why": "Land and development capacity measures do not drive annual revenue for a developer; gaps are small or reflect static entitlements."
+  },
+  {
+   "signal_ids": [
+    "SB6"
+   ],
+   "why": "Lots sold fell 61% against a 15% revenue fall because rental revenue rose and hotel revenue began; property sales revenue itself fell 49%. Retained only as an impairment indicator."
+  },
+  {
+   "signal_ids": [
+    "SB7"
+   ],
+   "why": "Acreage under development fell 17% with no revenue footprint; relevant only to capitalisation, covered in H2."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Indicators exist and no appraisals are disclosed, but developed lots still sell above average cost and no evidence shows carrying values exceed recoverable amounts.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3499,
+     "quote": "Company A recorded no impairment charges for the years ended December 31, 2010 and 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1773,
+     "quote": "we sold 22 lots in 2010 at an average cost of $70,000 per lot"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1770,
+     "quote": "we have not made and currently do not intend to make significant changes to our lot prices."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 594,
+     "quote": "Development was substantially completed in October 2008, but no sales have occurred."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Full capitalisation is aggressive-looking but consistent with heavy construction; the hotel opened only in December, limiting any Q4 effect. Cannot test by project.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1926,
+     "quote": "During 2010, we incurred total interest costs of $13.3 million, all of which was capitalized. In 2011, we expect to capitalize less than half of our interest costs because most of our capital projects are nearing completion."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3494,
+     "quote": "Company A capitalizes interest on funds used in developing properties from the date of initiation of development activities through the date the property is substantially complete and ready for sale or lease."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Cash of $5.1 million was received and the split is disclosed; the classification follows stated policy, but the change in the unrecorded pool does not reconcile to the amount credited without an unexplained re-estimate.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1773,
+     "quote": "These recurring costs were partly offset by Barton Creek Municipal Utility District (MUD) reimbursements totaling $4.1 million in 2010 and less than $0.1 million in 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 615,
+     "quote": "we have the potential right to receive approximately $7.1 million of future reimbursements"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 622,
+     "quote": "we have the potential right to receive approximately $8.2 million of future reimbursements"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Recent losses and no carryback support the allowance; it was booked openly, reduced equity toward the covenant and left only $0.2 million, which is not an obvious cookie jar. No later reversal can be seen in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4303,
+     "quote": "Company A recorded charges totaling $10.5 million to provision for income taxes in 2010 to provide additional valuation allowances."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The 43/57 split is stated with its method but cannot be recalculated; $2.4 million attributed to the partner is modest and no contradiction was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3655,
+     "quote": "At December 31, 2010, the cumulative losses for the W City X Hotel & Residences project were allocated based on 43 percent for Company A and 57 percent for Canyon-Johnson."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1884,
+     "quote": "Net loss attributable to noncontrolling interest in subsidiary totaled $2.4 million in 2010 and $0.3 million in 2009"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Condominium delivery and closings began in 2011, the year-end receivable is only $0.8 million, and property sales fell sharply.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1150,
+     "quote": "Delivery of the first condominium units began in January 2011."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1150,
+     "quote": "As of March 15, 2011, we had 58 of the 159 condominium units under contract and 25 condominium units had closed."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 596,
+     "quote": "the final Wimberly Lane lot was sold in December 2010."
+    }
+   ]
+  }
+ ]
+}

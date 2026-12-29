@@ -1,0 +1,245 @@
+{
+ "probability": 0.04,
+ "summary": "The main signal (receivables up 17.9% against revenue up 9.3%) is moderate in size, partly consistent with a stronger fourth quarter and currency translation, and not accompanied by weak cash flow or other corroboration of fabricated revenue. The largest judgemental item, a $25.9 million earn-out credit, is prominently disclosed and supported in part by a first-year EBITDA shortfall, so intentional misstatement appears unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Contingent consideration liability / contingent consideration adjustment",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "The liability may be understated and the non-cash credit (mainly Q2) overstated, since it rests on undisclosed scenarios and weights; a Q2 note figure of $46.2M also does not agree with the $37,379 on the balance sheet.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "First-year EBITDA of $8.9M was about $2.4M below the required base and management updated probability-weighted scenarios. The shortfall is a stated actual result; the forward projections are only management's word. The balance sheet roll (59.8M plus 1.3M less 23.7M) agrees with 37,379, so the 46.2M looks like a different measure or a disclosure error."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5308,
+     "quote": "Subsidiary 42’s EBITDA for the first annual measurement period was"
+    },
+    {
+     "doc_id": "10q_2011-01-06_2010-11-27",
+     "line": 216,
+     "quote": "Other long-term liabilities, including estimated contingent consideration of $37,379 and"
+    },
+    {
+     "doc_id": "10q_2011-04-07_2011-02-26",
+     "line": 1002,
+     "quote": "payable to Sitrick and Brincko was $46.2 million (inclusive of the portion potentially payable to"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Trade accounts receivable and revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue and receivables may be overstated by period-end billing of unworked or unapproved hours; receivables exceed the driver-based expectation by $6.3M for the year and $5.5M in Q3.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company attributes the increase to rising revenue. Q4 revenue was 8.8% above the prior-year Q4, currency translation improved (accumulated other comprehensive result moved from a $4.6M loss to a $3.4M gain), and the cash-flow receivables change (9.9M) is smaller than the balance change (13.2M). Q4 receivables grew less than revenue."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6652,
+     "quote": "87,162"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7699,
+     "quote": "(9,919"
+    },
+    {
+     "doc_id": "10q_2011-04-07_2011-02-26",
+     "line": 2363,
+     "quote": "accounts receivable during fiscal 2011 because of increasing revenue in the current year. Non-cash"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The allowance could be too low (or a carried excess) because nothing was provided in FY2010 or FY2011 while receivables rose; the effect is about $1.3M, small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Write-offs were only $447 against an ending allowance of $4,860, which was built by a $1,824 charge in FY2009; coverage is still about 5% of gross receivables."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5640,
+     "quote": "provision nor did it add to its allowance for doubtful accounts"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8404,
+     "quote": "(447"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8410,
+     "quote": "4,860"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint of a large subjective credit exists, and scenarios and weights are not disclosed. The credit follows an actual first-year shortfall, is shown separately and ties to the balance sheet roll; no in-scope evidence shows the projections were biased. The 46.2M figure is unreconciled.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5314,
+     "quote": "estimated the current fair value of the contingent consideration"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8663,
+     "quote": "for the first annual measurement period was $8.9 million,"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables outgrew revenue, but revenue growth matches average consultants (+9.5%), full-year operating cash flow is $26.1M and Q4 reversed part of the gap. Time records and subsequent receipts are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6325,
+     "quote": "Operating activities provided $26.1 million in cash in"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5246,
+     "quote": "primarily because of a 9.7% increase in hours worked compared to"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "No provision was charged, but write-offs are low and the allowance is still material relative to them; ageing is not provided.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8410,
+     "quote": "4,860"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Accrued bonuses rose by $1.7M (about 12%), in line with the stated improved revenue results, and vacation rose about 7%; no sign of an unusual cushion. Later payments cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 9965,
+     "quote": "14,932"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5268,
+     "quote": "increases in bonuses due to the Company’s improved revenue"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Single reporting unit testing by market capitalization could mask weakness in the acquired business, but this is a disclosed policy and the acquired business still earned $2.9M pre-tax after amortization; no market capitalization shortfall is shown in the documents reviewed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2361,
+     "quote": "comparing our market capitalization to our net book value."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8728,
+     "quote": "approximately $2.9 million and $3.1 million to pre-tax"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Allowances were charged in both years including newly in FY2011 quarters, and the effective tax rate of 52.2% does not suggest tax expense was suppressed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5387,
+     "quote": "May 29, 2010, respectively, to establish valuation"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5377,
+     "quote": "(effective rate of 52.2%) for the year ended May 28, 2011."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew less than revenue in these quarters."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Quarterly allowance movements are each about $0.5M or less."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Revenue growth is consistent with consultants, hours and clients."
+  },
+  {
+   "signal_ids": [
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "Office count and building space do not drive revenue in an hourly consulting business."
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "probability": 0.06,
+ "summary": "No program signal points to manipulation: a bank has no receivable or inventory gaps, revenue grew only 1.7% in line with its operating base, and the two 2009 quarterly interest income differences are trivial. The judgmental areas (loan allowance, problem-loan disclosure, deferred FHLB penalty) warrant audit attention but show no concrete evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Allowance for loan losses / provision for loan losses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Provision may be understated (earnings overstated): classified assets and net charge-offs rose while provision fell slightly and coverage of nonperforming loans dropped, with the largest provision and charge-offs concentrated in Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a consistent method, loan-specific reserves and economic conditions. Partly checkable: the allowance still rose in dollars (70.4m to 76.4m) and as a share of loans (1.35% to 1.40%), provision exceeded net charge-offs, and 90+ day loans fell; adequacy of specific reserves cannot be checked from the documents. Q4 2009 also had the highest provision of its year."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3808,
+     "quote": "The provision for loan losses decreased by $1.3 million, or 3.3%, to $40.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3810,
+     "quote": "Net loan charge-offs increased by $8.1 million, or 30.7%, to $34.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4400,
+     "quote": "51.49"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4214,
+     "quote": "268,017"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11299,
+     "quote": "13,918"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Impaired loans, troubled debt restructurings and specific reserves (loan carrying value and disclosure)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Late identification of problem loans could defer losses; the 31 December 2009 impaired-loan balance is printed as $75.9m in the Q3 10-Q but $124.6m in the 10-Ks, and impaired loans jump from $126.6m at Q3 to $205.5m at year end while specific reserves fall.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the differing comparative or of the Q4 jump was found in the lines searched; a change in what is counted as impaired (new TDR and individual-evaluation disclosures) is plausible but not stated."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 6046,
+     "quote": "2009 were $126.6 million and $75.9 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7842,
+     "quote": "Impaired loans at December 31, 2010, 2009 and 2008 were $205.5 million, $124.6 million and $99.2 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4036,
+     "quote": "52,605"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "FHLB borrowings: deferred prepayment penalty / interest expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "The $52.2m penalty, large against 2010 net income of $57.5m, would overstate earnings if the restructuring should have been treated as an extinguishment.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Deferral is the normal treatment for a modification with the same lender that passes the 10% cash-flow test, and it is openly disclosed in the cash flow statement and notes; the test itself is not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8674,
+     "quote": "We incurred a penalty of $52.2 million in conjunction with this restructuring, which will be amortized over the life of the borrowings into interest expense."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5970,
+     "quote": "(52,016"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Coverage of nonperforming loans fell and classified assets rose, but the allowance grew in dollars and relative to loans, provision (40.5m) exceeded net charge-offs (34.5m), and Q4 charge-offs (about 14.8m) match the higher Q4 provision; loan files are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4400,
+     "quote": "51.49"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 6535,
+     "quote": "September 30, 2010 were $19.7 million"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Q4 charge-offs exceeded the Q4 provision, the allowance fell from 77.2m at Q3 to 76.4m, coverage fell and the unallocated element is stable (4.6m, 4.2m, 4.5m).",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 3712,
+     "quote": "77,245"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4488,
+     "quote": "4,471"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "TDRs and 60-89 day delinquencies rose sharply and impaired-loan figures are inconsistent across filings, but the increases are disclosed openly, which points away from concealment; redefault and appraisal support cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4036,
+     "quote": "52,605"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3945,
+     "quote": "30,471"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 6046,
+     "quote": "2009 were $126.6 million and $75.9 million, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Unrealised losses are small (about 7.4m on nine issues) and management states no cash-flow disruption; the assumptions cannot be re-performed, but the possible effect is modest.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2607,
+     "quote": "None of these investments have experienced a disruption in cash flows"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A third-party-assisted June 2010 test found no impairment; no headroom figures were seen, and no contrary evidence was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6360,
+     "quote": "At June 30, 2010, we did not identify any individual reporting unit where the fair value was less than the carrying value"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The accounting is transparent and customary for FHLB advance restructurings; the present-value test is not disclosed in the lines read.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8674,
+     "quote": "we restructured $695.0 million of FHLB of Pittsburgh borrowings"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "FY2009 Q1 and Q2 interest income differ by under 0.5% between the 10-Q and the 10-K quarterly note, looks like reclassification, and the affected year is the comparative."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Gaps are within a few points on small growth (1.7%) with a flat office and employee base; no unexplained revenue growth."
+  }
+ ]
+}

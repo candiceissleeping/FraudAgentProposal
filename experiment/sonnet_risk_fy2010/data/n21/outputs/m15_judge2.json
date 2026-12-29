@@ -1,0 +1,285 @@
+{
+ "probability": 0.11,
+ "summary": "No signal shows a clear footprint of intentional misstatement: the largest items (the revenue drop against operating measures and the fourth-quarter narrowing of the loss) are explained by the downturn and by a government land conveyance that can be checked against title records. The main residual risk is delayed real estate impairment, which rests on management's long-horizon cash-flow assumptions and is under an informal SEC inquiry, but the documents do not show that carrying values are wrong or were set in bad faith.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Investment in real estate and impairment expense",
+   "signal_ids": [
+    "SB7",
+    "SB16",
+    "SB18"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Write-downs may be delayed or too small, overstating assets and earnings: the test uses undiscounted cash flows over holding periods of up to 35 years, one property of about $23 million has only about 10% headroom, and 2010 charges were small against 2009.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The very low historical cost basis of most land and the intent to hold support recoverability, and the 2009 charges came mainly from actual sales under a tax-loss strategy; the cash-flow models and hold intent cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4642,
+     "quote": "current undiscounted cash flows is approximately 110% of its"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4629,
+     "quote": "and selling period for each asset group, which can be up to"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2667,
+     "quote": "In January 2011, the SEC commenced an informal inquiry into our"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 2891,
+     "quote": "September 30, 2010, we recorded impairment charges on homes and homesites of $0.1 million, in the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 13278,
+     "quote": "approximately $4.3 million in impairment charges on homes and"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Real estate sales revenue and deferred revenue (FDOT, Q4)",
+   "signal_ids": [
+    "SB14",
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "About $17.1 million of the $20.6 million FDOT release fell in Q4 (computed as full year less Q3), which largely explains the Q4 operating loss narrowing to $1.3 million; early conveyance would overstate 2010 earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The 2006 sale was already deferred and disclosed, revenue follows legal title transfer to a government buyer, 2,148 acres are stated as conveyed, and the deferred balance falls by the matching amount; deeds would confirm the dates."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7725,
+     "quote": "we recognized $20.6 million of previously deferred revenue"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 3932,
+     "quote": "(“FDOT”) as part of our 4,000 acre sale to FDOT in 2006. As a result, we recognized $3.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14684,
+     "quote": "Revenue is recognized when title to a specific parcel is legally"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14681,
+     "quote": "$23.5 million and $44.2 million, respectively, related"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Builder notes receivable and retained interest",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Allowances may be too low or the retained interest too high in a stressed builder market, since 2010 note impairment was only $0.5 million and valuation relies on management's assumptions.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Large problem notes were already written off or settled in 2009, so smaller 2010 charges are plausible; current collectibility cannot be tested from the pages read."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5604,
+     "quote": "additional impairment charges of $0.5 million,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4752,
+     "quote": "effective yield method with discount rates ranging from 2%-7%."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB21",
+    "SB22",
+    "SB23",
+    "SB10",
+    "SB15"
+   ],
+   "why": "Revenue fell more than these stock-type or slow-moving measures, or only slightly less; negative gaps do not suggest inflated revenue in a land company during a downturn."
+  },
+  {
+   "signal_ids": [
+    "SB11",
+    "SB12",
+    "SB14"
+   ],
+   "why": "Positive gaps arise because unit and acre volumes mix homes with homesites and FDOT revenue is recognised on a 2006 sale outside the 2010 acres sold; FDOT is addressed in issue 2."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3"
+   ],
+   "why": "Differences of 1 to 6 thousand, consistent with rounding or minor reclassification."
+  },
+  {
+   "signal_ids": [
+    "SX4"
+   ],
+   "why": "The FY2009 accrued balance was restated from 91,250 to 92,548, consistent with the disclosed prior-period CDD debt correction and not material."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint partly present (thin headroom, judgmental long-horizon assumptions, charges concentrated in Q4, SEC inquiry); no FY2009-to-FY2010 loosening of assumptions was established, and the inquiry notice alleges no wrongdoing. Neither appraisals nor property models are available to refute it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4642,
+     "quote": "current undiscounted cash flows is approximately 110% of its"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4629,
+     "quote": "and selling period for each asset group, which can be up to"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2667,
+     "quote": "In January 2011, the SEC commenced an informal inquiry into our"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16938,
+     "quote": "with the informal inquiry. The notification from the SEC does"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "The Q4 release is large but follows a disclosed title-transfer policy on a 2006 government sale and reconciles with the deferred balance (44.2 to 23.5 million). No side terms or early recognition indicators were seen, though deeds were not examined.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7725,
+     "quote": "we recognized $20.6 million of previously deferred revenue"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 3932,
+     "quote": "(“FDOT”) as part of our 4,000 acre sale to FDOT in 2006. As a result, we recognized $3.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14684,
+     "quote": "Revenue is recognized when title to a specific parcel is legally"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14681,
+     "quote": "$23.5 million and $44.2 million, respectively, related"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Cost allocation depends on estimated project sales values and costs to complete, but no gross margin series or project budgets were available and no footprint was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4522,
+     "quote": "relative sales value of each unit as compared to the estimated"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4526,
+     "quote": "being allocated prospectively to the remaining units available"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Lower 2010 note charges follow large 2009 write-offs; no evidence of unrecorded losses or of its refutation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5604,
+     "quote": "additional impairment charges of $0.5 million,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4752,
+     "quote": "effective yield method with discount rates ranging from 2%-7%."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The legal accrual rose from 11 to 10,021 thousand after an adverse ruling on appeal; no sign of excess over the judgment, and any later reversal is not observable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14654,
+     "quote": "10,021"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 2942,
+     "quote": "ended September 30, 2010 compared to 2009 primarily due to interest recorded on a reserve for"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Liability judgments for CDD debt and the airline guarantee cannot be verified, but the CDD under-accrual was corrected and disclosed, and the SEC inquiry and class action are disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14721,
+     "quote": "29,370"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16935,
+     "quote": "informal inquiry into the Company’s policies and practices"
+    }
+   ]
+  }
+ ]
+}

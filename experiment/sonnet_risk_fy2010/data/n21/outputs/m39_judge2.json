@@ -1,0 +1,276 @@
+{
+ "probability": 0.27,
+ "summary": "The main concern is that year-end payments to an India supplier were carried in other assets ($1.6m of development payments and a $450k advance) while derived Q4 gross margin jumped to 33% from 19-23%, explained only by management. The amounts are large for a company with $2.5m equity, but the capitalisation is openly disclosed and receivables and revenue show no inflation pattern, so intentional misstatement is possible rather than likely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Other assets and other current assets (capitalised development, advances); cost of revenue",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Delivery or operating costs may be carried as assets, overstating assets and understating Q4 cost of revenue and the loss. Other assets plus other current assets rose from about $2.6m at Q3 to $3.8m at year end; derived Q4 gross margin was 33.1% while derived Q4 India payments were about $1.49m.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The 10-K says $1.6m was paid for software development, to be moved to intangibles on completion, and the advance will be repaid in 2013; cash flow commentary cites higher margin on certain projects. No product, feasibility, completion date or project margin is given, and the 10-Q India notes mention neither item."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Additionally, the Company paid Q4 India $1,600,000 to assist them with software development. These costs are shown in other assets but they will be transferred to intangible assets and amortized over five years upon completion."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "There was also an advance of $450,000 given to Q4 India during 2012 that will be repaid during 2013."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Payments made to India suppliers and subcontractors were $4,070,000 and $3,352,000 for the years ended December 31, 2012 and December 31, 2011, respectively."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 840,
+     "quote": "$ 2,580,000 and $ 2,495,010 for the nine months ending September 30, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1466,
+     "quote": "2,566,470"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2013,
+     "quote": "(1,526,838"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1240,
+     "quote": "primarily relating to a higher gross margin on certain projects."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 1062,
+     "quote": "Cost of revenue for the nine months ending September 30, 2012 totaled $15,737,113"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Intangible assets (Solutions customer list and software); impairment and amortisation",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "The $2.9m impairment appears only at year end and covers only the customer list; timing or amount may be wrong, most plausibly leaving intangibles of $9.8m (about four times equity) overstated.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A key client's bankruptcy restructuring reduced revenue. No filing date, forecast or discount rate is disclosed; the Q3 10-Q describes moving resources off a large account, which is consistent with a problem known before year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 1054,
+     "quote": "in order to mitigate risks and exposure, company began reducing resource allocation and projects on a large customer account and moving the resources to new clients."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts and unbilled receivables; allowance for doubtful accounts; seller note",
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Uncollectible balances may be under-reserved or moved against the seller note instead of expensed, overstating receivables. The effect looks small: allowance swings are under 4% of the net loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The acquisition agreements permit offsetting uncollectible receivables against the seller note; no allowance roll-forward or aging is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Accounts and unbilled receivables (net of allowance for doubtful accounts of $603,442"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1975,
+     "quote": "363,672"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2619,
+     "quote": "The purchase agreement also provided for the Company to charge all uncollectable receivables and payments of pre-acquisition liabilities against the note payable to Stonegate Holdings."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2336,
+     "quote": "In January 2012, the seller agreed to exchange a customer account receivable for a reduction of the note payable to the Seller."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivables fell faster than revenue, and the cash flow statement shows a matching reduction after the $363,672 provision; this is not the pattern of fictitious revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7"
+   ],
+   "why": "Allowance movements are $0.1-0.2m and ordinary for judgemental reserves with write-offs; retained only as a minor issue."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6"
+   ],
+   "why": "Headcount and client figures are rounded and inconsistent in definition (employees versus contractors and offshore resources), so the gaps do not show revenue outrunning capacity."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (asset build-up, Q4 margin jump, higher India payments, no 10-Q mention of the development payments). Disclosure of the capitalisation and an unrelatedness statement weigh against concealment, but nothing verifies the asset's existence or recoverability.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Additionally, the Company paid Q4 India $1,600,000 to assist them with software development. These costs are shown in other assets but they will be transferred to intangible assets and amortized over five years upon completion."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Payments made to India suppliers and subcontractors were $4,070,000 and $3,352,000 for the years ended December 31, 2012 and December 31, 2011, respectively."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 840,
+     "quote": "$ 2,580,000 and $ 2,495,010 for the nine months ending September 30, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2013,
+     "quote": "(1,526,838"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No interim impairment despite falling revenue and resource moves off a large account; the year-end charge was recorded, but its adequacy cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    },
+    {
+     "doc_id": "10q_2012-11-13_2012-09-30",
+     "line": 1054,
+     "quote": "in order to mitigate risks and exposure, company began reducing resource allocation and projects on a large customer account and moving the resources to new clients."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The charge is linked to a specific client bankruptcy and FY revenue fell by $2.6m, which makes a deliberate big bath less likely, but no calculation is given.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2445,
+     "quote": "The impairment of customer list -solutions of $2,939,000 in 2012 was due to one of our key clients filing for bankruptcy restructuring that resulted in a reduction of revenues."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Offsets against the seller note are contractual and disclosed, and receivables fell with cash collection; no aging or roll-forward allows a test of the allowance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2619,
+     "quote": "The purchase agreement also provided for the Company to charge all uncollectable receivables and payments of pre-acquisition liabilities against the note payable to Stonegate Holdings."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2336,
+     "quote": "In January 2012, the seller agreed to exchange a customer account receivable for a reduction of the note payable to the Seller."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Accounts and unbilled receivables (net of allowance for doubtful accounts of $603,442"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Q4 revenue was nearly flat (+1.7%) and receivables fell 12.5%, so no sign of unsupported revenue; other current assets are not itemised, which is a residual uncertainty.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2263,
+     "quote": "Revenue is recognized in the period the services are provided."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1433,
+     "quote": "Accounts and unbilled receivables (net of allowance for doubtful accounts of $603,442"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Year-end payables and accruals fell to $2.96m from $3.98m at Q3, possibly from payment or omission; the claim is disclosed and the India non-ownership is stated. No direct evidence of unrecorded liabilities.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2788,
+     "quote": "a claim was made against the Company seeking payment of an \"exclusivity fee\""
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3051,
+     "quote": "Payments made to India suppliers and subcontractors were $4,070,000 and $3,352,000 for the years ended December 31, 2012 and December 31, 2011, respectively."
+    }
+   ]
+  }
+ ]
+}

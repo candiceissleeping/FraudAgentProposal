@@ -1,0 +1,256 @@
+{
+ "probability": 0.09,
+ "summary": "The clearest anomaly is year-end inventory up 17.6% while cost of revenue fell 8.9%, only partly explained by the TFL acquisition (5.2 million of an 11.1 million increase) and with no explanation from management. Results show falling quarterly margins, Q3-Q4 losses and a large goodwill write-off with no target narrowly met, so deliberate misstatement appears unlikely, although inventory, liability reversals and the allowance could not be verified from these documents.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated (cost of revenue understated) through unrecorded write-downs, cut-off or cost capitalisation. Raw materials rose 8.3 million in Q4 and finished goods rose every quarter.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "TFL acquisition brought in 5.2 million of inventory (checkable in the acquisition note), leaving about 5.9 million unexplained, roughly 8% of the balance. The cash flow statement shows a 7.6 million inventory use of cash excluding the acquisition. Client loss protection is only management's statement, and no MD&A explanation of the increase was found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4070,
+     "quote": "49,591"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4072,
+     "quote": "42,349"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4375,
+     "quote": "5,164"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 471,
+     "quote": "our clients may become unable or unwilling to fulfill their protection obligations."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued liabilities and restructuring accrual (releases into income)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Reversals of liabilities could support earnings (expense understated). The amount of the Europe reversal was not found in the passages read.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the reversals to satisfaction of conditions and statutory lapse of time under prior agreements and discloses them. Net restructuring benefit is about 1.4 million against a 17.8 million net loss."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1448,
+     "quote": "changes in product mix, the reversal of a liability due to satisfaction"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1888,
+     "quote": "of approximately $1.4 million primarily due to the statutory lapse of time under a prior agreement"
+    },
+    {
+     "doc_id": "10q_2010-03-12_2010-01-31",
+     "line": 2317,
+     "quote": "which was partially offset by the reversal of a liability due to satisfaction of conditions under a prior agreement"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts / accounts receivable",
+   "signal_ids": [
+    "SQ12",
+    "SQ17",
+    "SQ1",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H4",
+    "H2"
+   ],
+   "concern": "The allowance fell from 3,767 to 919 and may be thin, or an earlier excess may have been released, understating expense and overstating receivables.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The valuation schedule shows deductions of 2,989, consistent with write-offs of amounts reserved in fiscal 2009, and year-end receivables fell 6.6% against revenue down 8.4%. The nature of the deductions (write-off or reversal) is not stated."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6972,
+     "quote": "141"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6977,
+     "quote": "(2,989"
+    },
+    {
+     "doc_id": "10q_2010-06-09_2010-04-30",
+     "line": 3164,
+     "quote": "a $1.9 million decline in bad debt expense"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ6",
+    "SQ9",
+    "SQ13"
+   ],
+   "why": "Quarterly receivable swings largely offset; the full-year change is close to the revenue change, and the Q2 fall follows a high Q1 balance."
+  },
+  {
+   "signal_ids": [
+    "SQ14",
+    "SQ20",
+    "SQ24",
+    "SQ25",
+    "SQ26"
+   ],
+   "why": "Work-in-process is small and mostly falling, which does not inflate assets."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Revenue declined while the operating base was flat or grew, which is not the pattern of inflated revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory up, Q4 margin at the year low), but TFL explains about half and no counts, aging or write-down data are available. The low reported Q4 margin and Q4 loss do not suggest effort to protect results.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4070,
+     "quote": "49,591"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4072,
+     "quote": "42,349"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4375,
+     "quote": "5,164"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Revenue fell 8.4% and receivables fell 6.6% over the year; quarterly flux is moderate and no quarter shows a narrow beat or an evident reversal. Shipping cut-off itself cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1339,
+     "quote": "$84.6 million decrease was the result of a decline in volumes from certain client programs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4006,
+     "quote": "The Company’s standard sales terms are FOB shipping point"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Releases exist and are disclosed, but their support rests on management's description. The restructuring balance fell mainly through 12.3 million of cash payments; the adjustment was only 1.7 million.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1448,
+     "quote": "changes in product mix, the reversal of a liability due to satisfaction"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1888,
+     "quote": "of approximately $1.4 million primarily due to the statutory lapse of time under a prior agreement"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5387,
+     "quote": "(6,103"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Deductions far exceed additions, which fits write-offs of previously reserved accounts, but aging and subsequent collection are not available. The amount is small relative to receivables.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6972,
+     "quote": "141"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6977,
+     "quote": "(2,989"
+    },
+    {
+     "doc_id": "10q_2010-06-09_2010-04-30",
+     "line": 3164,
+     "quote": "a $1.9 million decline in bad debt expense"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Writing off 10.2 million of TFL goodwill within eight months is judgmental, but TFL reported a 12.2 million net loss including that charge, and the company cites a recession-affected forecast and third-party valuation experts. No evidence that forecasts were deliberately pessimistic.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1671,
+     "quote": "impaired and recorded a $25.8 million non-cash goodwill impairment charge, consisting of $2.8 million for Company A AC45, $12.8 million for Subsidiary 49 and $10.2 million for TFL."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4401,
+     "quote": "approximately $23.7 million in net revenue from TFL and approximately $12.2 million in net losses from TFL were included in the"
+    }
+   ]
+  }
+ ]
+}

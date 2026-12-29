@@ -1,0 +1,266 @@
+{
+ "probability": 0.06,
+ "summary": "The large signals (receivables, revenue versus headcount and loan count, negative operating cash flow) are mostly explained by acquired servicer advances and much higher origination volume and margins, and those explanations reconcile to figures elsewhere in the filings. What remains is ordinary estimate risk in rate lock, MSR and acquisition-allocation values, with no contradiction that points to intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "IRLC derivative assets and gain on mortgage loans held for sale",
+   "signal_ids": [
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible overstatement: IRLC value rose to 150.0m on 4.92bn notional (about 3.05%) from 112.6m on 4.35bn at Q3 (about 2.59%) and 11.3m on 0.74bn a year earlier, recognising income before loans fund.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites much higher origination volume (7.9bn vs 3.4bn) and higher margins. Volume is checkable; the pull-through and margin inputs behind the year-end mark cannot be tested from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "4,921,963"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "150,048"
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 2392,
+     "quote": "4,353,327"
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 2393,
+     "quote": "112,628"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2331,
+     "quote": "higher margins earned on the sale of residential mortgage loans during the period"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Forward MSRs at fair value and MSR fair value changes in servicing fee income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of earnings through Level 3 inputs: the credit sensitive discount rate and credit loss assumptions fell sharply while prepayment speeds rose, and third-party values cover only a large portion of the MSRs.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Portfolio mix changed with large acquisitions (credit sensitive UPB 32.4bn to 114.6bn). The net input effect is only +5.5m against -73.7m other changes, and carrying value per UPB fell (about 57bp to 48bp), which argues against inflation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5076,
+     "quote": "18.11"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5078,
+     "quote": "25.71"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5152,
+     "quote": "5,500"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5067,
+     "quote": "Company A obtains third-party valuations for a large portion of its MSRs to assess the reasonableness of the fair value calculated by the cash flow model."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Servicer advances (accounts receivable), purchase discount accretion",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Recoverability of acquired advances: receivables rose from 562.3m to 3,043.6m with no printed allowance, and 11.3m of an 81.8m purchase discount was accreted into income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "About 1.7bn of advances came with the Aurora purchase. Together with the 752.5m operating cash outflow for receivables and the 562.3m opening balance, this roughly reconciles to the year-end balance. Recoverability itself rests on collections not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4667,
+     "quote": "the Company acquired approximately $1.7 billion of servicer advances"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4073,
+     "quote": "(752,507"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2774,
+     "quote": "which resulted in a $2,289.0 million increase in net servicer advances"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Acquired advances in June 2012 explain the Q2 and annual jump; cash flow and investing outflows are consistent with it."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew more slowly than revenue (or fell slightly in Q1); advance balances are not driven by quarterly revenue."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX4",
+    "SX6"
+   ],
+   "why": "The 10-K discloses reclassification of other income into fee income for Q1-Q3 2012 with no effect on net income."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX5"
+   ],
+   "why": "Small (under 1%) differences in 2011 comparative quarterly revenue, consistent with minor reclassification; immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB4"
+   ],
+   "why": "Revenue growth above headcount and loan count is consistent with origination volume up about 130%, much higher gain-on-sale margins and higher average servicing UPB (136.4bn vs 81.5bn)."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Assumption changes are large, but the net input effect is small (+5.5m), total MSR marks were -68.2m and value per UPB fell. Third-party results are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5152,
+     "quote": "5,500"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2779,
+     "quote": "partially offset by a $68.2 million decrease in the fair value of our MSRs"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "IRLC value per notional rose in Q4 and drives a sizeable part of earnings; the volume and margin explanation is plausible but pull-through and margin inputs cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "150,048"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2318,
+     "quote": "134,522"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Existence and size of the increase are explained by the acquisition and reconcile; recoverability cannot be tested. No sign of accretion outrunning collections (11.3m of 81.8m).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4667,
+     "quote": "During 2012, the Company accreted $11.3 million of initial purchase discount from recovered servicer advances."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The Q4 fall in payables is mainly settlement of MSR purchases payable (310.6m at Q3 to 14.2m at year end); legal and professional and other accruals are much higher than a year earlier.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 2194,
+     "quote": "310,609"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5513,
+     "quote": "14,243"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5501,
+     "quote": "27,860"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Allocation rests on management relative fair values, but the net income effect (about 5.1m) is small against net income of 205.3m.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5284,
+     "quote": "(6,562"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1882,
+     "quote": "Increase of $5.1 million from the net impact of accretion/amortization"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Additions of 13.1m exceed charge-offs of 4.6m, but loan sales and repurchase claims rose sharply and the reserve (18.5m) is small relative to earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2805,
+     "quote": "13,121"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2810,
+     "quote": "(4,636"
+    }
+   ]
+  }
+ ]
+}

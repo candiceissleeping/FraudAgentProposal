@@ -1,0 +1,277 @@
+{
+ "probability": 0.04,
+ "summary": "The large movements are explained mainly by fresh-start accounting (inventory step-up, allowance and reserve reset to nil) and restructuring, and the figures largely reconcile; receivables fell faster than revenue and the post-step-up gross margin is in line with earlier quarters. The residual risk lies in judgemental estimates (goodwill headroom, small rebuilt reserves), with no specific evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Goodwill (and fresh-start intangibles)",
+   "signal_ids": [
+    "SB3",
+    "SB7",
+    "SB10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Goodwill of about $123 million may be overstated if the management DCF is optimistic; research, staff and facilities were cut and headroom is disclosed only as at least 15%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A DCF test shows headroom of at least 15%; goodwill all sits in the device unit, whereas the terminated programme was written off separately. The forecasts cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "given that the estimated fair value of the Medical Device Technologies reporting unit exceeded its carrying value by at least 15%, goodwill was not determined to be impaired as at December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "was determined using a DCF model based on a 9 year projection, a 12.5% discount rate and a 9 times EBITDA multiple used to calculate the terminal value."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10873,
+     "quote": "During December 2011, the Medical Device Technologies segment of the Successor Company recorded impairment write-downs of $10.9 million related to the termination"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory valuation allowance and cost of products sold",
+   "signal_ids": [
+    "SQ6",
+    "SQ2",
+    "SQ1",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The allowance rebuilt from nil to about $1 million (from $3.4 million) could leave obsolete stock unreserved; cost could also be shifted through the fresh-start step-up.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Fresh start reset inventory to fair value and the allowance to nil, and $1.0 million was charged in eight months. The $22.6 million step-up matches 60.1 less 37.5 and the quarterly charges, and margin excluding it (52.4%) is near 2010 (49.7%). Adequacy of the allowance itself cannot be verified."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "As at December 31, 2011, the inventory allowance was $0.9 million (December 31, 2010 - $3.4 million)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "During the eight months ended December 31, 2011, the Successor Company recorded $1.0 million of inventory write-downs and obsolescence charges."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1434,
+     "quote": "inventory was revalued from $37.5 million to its fair value of $60.1 million."
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2294,
+     "quote": "change in estimate resulted in a corresponding decrease to goodwill. The $3.0 million adjustment was fully expensed to cost of products sold during the three months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3091,
+     "quote": "Excluding the impact of this fresh start accounting adjustment, cost of products sold would have been $100.0 million and our gross margin would have been 52.4%"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts and SG&A",
+   "signal_ids": [
+    "SQ9",
+    "SQ7",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "A small allowance ($233 thousand) and recoveries of previously written-off accounts could modestly overstate earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The valuation schedule shows the allowance netted into fair value at fresh start; receivables fell, and the recovery of about $0.5 million is small against a $49 million operating loss."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3105,
+     "quote": "as compared to a recovery of $0.5 million recorded in the same period of 2011 primarily related to the subsequent collection of a number of accounts previously written off as uncollectible."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3411,
+     "quote": "a reduction in outstanding accounts receivable balances achieved by increasing collections efforts."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ5",
+    "SQ10",
+    "SQ12"
+   ],
+   "why": "Q1 inventory rise of about $3 million predates fresh start, is modest, and had reversed by year end; raw materials and finished goods ended below 2010."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ8",
+    "SQ11",
+    "SQ13"
+   ],
+   "why": "The cost growth driving the expectation is the non-cash step-up; excluding it cost fell 6%, so flat or lower inventory is consistent."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ14"
+   ],
+   "why": "Receivables fell faster than revenue, the opposite of a fictitious or pulled-forward sales pattern."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ15",
+    "SQ16",
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "Fresh-start reset and amounts printed in millions versus thousands; not real conflicts."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Revenue declined, and staff and facility reductions follow the disclosed restructuring; no sign of revenue outgrowing capacity."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The allowance is lower, but this follows the fresh-start reset and a $1.0 million charge was recorded; there is no ageing data to test adequacy, and no build-up in year-end inventory.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "As at December 31, 2011, the inventory allowance was $0.9 million (December 31, 2010 - $3.4 million)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10568,
+     "quote": "During the eight months ended December 31, 2011, the Successor Company recorded $1.0 million of inventory write-downs and obsolescence charges."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Headroom rests on management forecasts that cannot be checked here; no contradiction found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "given that the estimated fair value of the Medical Device Technologies reporting unit exceeded its carrying value by at least 15%, goodwill was not determined to be impaired as at December 31, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10924,
+     "quote": "was determined using a DCF model based on a 9 year projection, a 12.5% discount rate and a 9 times EBITDA multiple used to calculate the terminal value."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Q4 revenue is only 2% above Q3 and below the FY2010 quarterly levels, receivables fell, and the sales target was reported as missed, so no footprint of early shipment appears (cut-off itself cannot be tested).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2479,
+     "quote": "Revenue from product sales, including shipments to distributors, is recognized when the product is shipped"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4195,
+     "quote": "Results related to the commercial objective, which consisted of internal sales goals, were slightly underachieved."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The low allowance is explained by the reset and the effect is small; ageing is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3105,
+     "quote": "as compared to a recovery of $0.5 million recorded in the same period of 2011 primarily related to the subsequent collection of a number of accounts previously written off as uncollectible."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Higher employee accruals are consistent with disclosed severance and December 2011 executive terminations; later releases cannot be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3107,
+     "quote": "These cost reductions were partly offset by $3.9 million of severance costs"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The step-up charge reconciles to the revaluation and quarterly charges, and the write-downs are tied to a named programme termination; the effects are disclosed openly.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1434,
+     "quote": "inventory was revalued from $37.5 million to its fair value of $60.1 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 10873,
+     "quote": "During December 2011, the Medical Device Technologies segment of the Successor Company recorded impairment write-downs of $10.9 million related to the termination"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3091,
+     "quote": "Excluding the impact of this fresh start accounting adjustment, cost of products sold would have been $100.0 million and our gross margin would have been 52.4%"
+    }
+   ]
+  }
+ ]
+}

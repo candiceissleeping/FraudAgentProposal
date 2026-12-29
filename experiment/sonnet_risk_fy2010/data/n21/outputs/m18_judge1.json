@@ -1,0 +1,276 @@
+{
+ "probability": 0.09,
+ "summary": "The signals mostly reflect a seasonal retailer that went from 4 to 11 temporary Halloween stores, and the adverse items management reports (slow-moving writedowns, lower rebates, falling margin and profit) do not suggest a concerted effort to inflate results. The main open point is year-end inventory valuation, where the obsolete/excess allowance is no longer disclosed and profit is so small that a modest overstatement would matter.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of products sold",
+   "signal_ids": [
+    "SQ5",
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (obsolete or leftover seasonal stock not written down), understating cost of sales. It grew 14.6% against 5.3% growth in cost of sales, about 1.2 million above expectation versus net income of 254 thousand, and the FY2010 10-K gives no allowance balance.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "More temporary stores and a new permanent store, plus Amscan purchases above the commitment including the 2009 shortfall; accounts payable rose 687 thousand. The store count and payables can be checked, but they do not prove the stock is saleable. Quarterly swings follow the Halloween build and sell-through."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1786,
+     "quote": "14,950,933"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1122,
+     "quote": "We also operated eleven temporary Halloween stores in 2010, more than twice as many as in 2009, and opened another store in the South Bay Center, Boston, State S at the end of the year."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1460,
+     "quote": "The increase in accounts payable at the end of 2010 was the result of increased inventory purchases."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1458,
+     "quote": "Our purchases for 2010 exceeded the minimum purchase amount commitments plus the 2009 short fall of $368,000."
+    },
+    {
+     "doc_id": "10q_2010-11-08_2010-09-25",
+     "line": 641,
+     "quote": "893,687"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1449,
+     "quote": "are reduced or increased by adjustments including vendor rebates and discounts and freight costs."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Vendor rebates, discounts and capitalised freight (inventory, cost of sales)",
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Capitalised freight may be too high or rebates deferred too little, overstating inventory and earnings. Neither amount is disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management reports lower rebates and higher freight raising cost of sales, which is the opposite of inflation; year-end receivables (including rebates) fell. The amounts cannot be recomputed from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1398,
+     "quote": "We record vendor rebates, discounts and certain other adjustments to inventory, including freight costs, and we recognize these amounts in the income statement as the related goods are sold."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1188,
+     "quote": "the increase in cost of products sold was primarily attributable to writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Deferred tax asset valuation allowance",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "The 156,830 allowance release is large relative to net income of 254,449 and rests on a management forecast of 2011 income, so earnings could be slightly propped up.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The release is disclosed, smaller than the 2009 release of 414,687, and most of the allowance is kept; the company stays profitable without it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1255,
+     "quote": "The net deferred tax benefit of $156,830 resulted from the release of a portion of our deferred tax valuation reserves, which was based on our estimates of fiscal 2011 book and tax income."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1418,
+     "quote": "we believe that it is prudent for us to maintain a valuation allowance against our remaining deferred tax assets"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "why": "The expectation that inventory follows same-quarter cost of sales does not fit a retailer that builds Halloween stock in Q3 and sells it in Q4."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11"
+   ],
+   "why": "Receivables are under 1 million, mainly card and rebate balances driven by timing; year-end receivables fell."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ12",
+    "SQ13"
+   ],
+   "why": "The allowance moves by level accruals less write-offs (225,000 added, 232,230 written off through Q3), not with the inventory balance."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Revenue growth of 3.4% is modest and consistent with store and employee measures, with 11 temporary stores against 4."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Inventory outgrew cost of sales and the year-end allowance is absent, but store expansion and higher payables give a plausible source, the Q4 shrink true-up was small, and management disclosed slow-moving writedowns. Counts and net realisable value cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1786,
+     "quote": "14,950,933"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1399,
+     "quote": "The adjustment in the fourth quarter of 2010 included an estimated reduction of $20,226 to the cost of products sold during the previous three quarters."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 2473,
+     "quote": "inventory, we take immediate measures to reduce our inventory risk on these"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Amounts are not disclosed; the disclosed direction (lower rebates, higher freight cost) reduces earnings and receivables fell at year end, so no footprint of inflation is seen.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1188,
+     "quote": "the increase in cost of products sold was primarily attributable to writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1398,
+     "quote": "We record vendor rebates, discounts and certain other adjustments to inventory, including freight costs, and we recognize these amounts in the income statement as the related goods are sold."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Lower accrued expenses and G&A are consistent with lower incentive compensation in a year when profit fell sharply, and accounts payable rose rather than being suppressed. This is not a search for unrecorded liabilities.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1248,
+     "quote": "the decrease in general and administrative expense was primarily attributable to the decrease in incentive compensation expense in 2010 as compared to 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1460,
+     "quote": "The increase in accounts payable at the end of 2010 was the result of increased inventory purchases."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The release is small and disclosed; the no-impairment assertion rests on management judgement and cannot be tested at store level.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1255,
+     "quote": "The net deferred tax benefit of $156,830 resulted from the release of a portion of our deferred tax valuation reserves, which was based on our estimates of fiscal 2011 book and tax income."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1413,
+     "quote": "We are not aware of any impairment indicators for any of our remaining stores at December 25, 2010."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Profit is barely above zero and well below 2009, so building reserves to smooth is implausible; the allowance retention is explained by limited profit history and there is no year-end reserve build shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1418,
+     "quote": "we believe that it is prudent for us to maintain a valuation allowance against our remaining deferred tax assets"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Point-of-sale revenue grew 3.4% in line with the store base, comparable sales fell in Q4 and were reported as such, and receivables did not build up.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "Total sales increased 5.1% in the fourth quarter as compared to the fourth quarter of 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1401,
+     "quote": "Revenues include the selling price of party goods sold, net of returns and discounts, and are recognized at the point of sale."
+    }
+   ]
+  }
+ ]
+}

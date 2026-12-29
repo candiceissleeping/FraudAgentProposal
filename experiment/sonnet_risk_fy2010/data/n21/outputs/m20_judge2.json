@@ -1,0 +1,350 @@
+{
+ "probability": 0.08,
+ "summary": "The main anomalies are a finished-goods build (especially in Q4) and receivables growing about twice as fast as sales, both explained largely by management's word and therefore open to misstatement or estimation error. Intentional material misstatement is nonetheless unlikely: earnings fell year on year, there is no borrowing or financing pressure, and no hypothesis has direct evidence of manipulation.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (finished goods, incl. demonstration equipment) and cost of sales",
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated and cost of sales understated through insufficient obsolescence write-downs or excess overhead capitalisation; finished goods rose 33.7% (16.2% in Q4) against cost of sales up 13.2%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Build ahead of a QuickLabel product launch; the product, its quantity and timing are not quantified in the documents read. Demonstration equipment explains only about 164,000 of the 1,253,000 finished-goods increase."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "Inventory balances increased to $14,405,000 at January 31, 2011, compared to $12,039,000 at the end of the previous year due to the build up of inventory in"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 970,
+     "quote": "anticipation of QuickLabel’s new product launch. Inventory days on hand also increased to 124 days on hand"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2560,
+     "quote": "4,971,837"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2566,
+     "quote": "Included within finished goods inventory is $1,413,198 and $1,248,784 of demonstration equipment at"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2955,
+     "quote": "1,507,591"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2957,
+     "quote": "1,458,849"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 820,
+     "quote": "higher manufacturing costs and lower factory absorption at our City X and Asheboro facilities."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ4",
+    "SQ20",
+    "SQ8",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Receivables may be overstated net of too small an allowance: receivables rose 21.1% against revenue up 10.9% and management cites slower payers, while the allowance rose only 5.4%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Slower-paying customers explain the DSO rise but not why the reserve is adequate; write-offs (53,900) below the provision and lower than the prior year's 127,946 give some, limited, support."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "days outstanding at prior year end due to the increase in slower paying customers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1604,
+     "quote": "Accounts Receivable, net of reserves of $546,870 in 2011 and $518,789 in 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3574,
+     "quote": "81,981"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3576,
+     "quote": "(53,900"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and trade receivables near year end",
+   "signal_ids": [
+    "SQ4",
+    "SB1",
+    "SB2"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Revenue could be recognised early (year-end shipments, bill-and-hold, extended terms): receivables rose in Q4 while quarterly sales fell and operating cash flow dropped sharply.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Working-capital needs, slower payers and growth in consumables and the acquired label business; Q4 sales (17,857 thousand) were not a spike and were below Q3, which argues against material pull-forward."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 967,
+     "quote": "The declining cash flows are primarily related to higher working capital requirements."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 994,
+     "quote": "recorded at the time of shipment, when legal title has transferred and risk of loss passes to the customer"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1007,
+     "quote": "the Company receives requests from customers to hold product being purchased from us for the customers’ convenience."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Unit artefact: Q4 revenue is in thousands from the 10-K quarterly table while balances and other quarters are in dollars."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "Same unit mismatch (Q4 in thousands), not a real footing difference."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "10.9% growth with flat headcount, dealers and space is modest and consistent with consumables growth and the December 2009 acquisition."
+  },
+  {
+   "signal_ids": [
+    "SB3"
+   ],
+   "why": "The change from 80 to 50 countries is a descriptive disclosure change with unchanged dealer numbers and higher international sales; weak indicator."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ26",
+    "SQ27"
+   ],
+   "why": "Small relative to the balances; raw materials and WIP move broadly with cost of sales."
+  },
+  {
+   "signal_ids": [
+    "SQ25"
+   ],
+   "why": "Warranty reserve flat; issued 499,906 and settled 502,059, consistent with claims experience."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (finished-goods build, flat inventory-reserve deferred tax asset, demonstration stock up). Against: the increase was flagged from Q1-Q3 with the same explanation, gross margin fell for the year and absorption costs are disclosed; Q4 margin 41.3% is only modestly above earlier quarters. No ageing or reserve balance is printed to confirm or refute.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 970,
+     "quote": "anticipation of QuickLabel’s new product launch. Inventory days on hand also increased to 124 days on hand"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2560,
+     "quote": "4,971,837"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2955,
+     "quote": "1,507,591"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2957,
+     "quote": "1,458,849"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 820,
+     "quote": "higher manufacturing costs and lower factory absorption at our City X and Asheboro facilities."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Allowance lags receivables, but the possible shortfall (roughly 80,000 at a constant ratio) is small against earnings and write-offs were low; collection of year-end balances cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1604,
+     "quote": "Accounts Receivable, net of reserves of $546,870 in 2011 and $518,789 in 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3574,
+     "quote": "81,981"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3576,
+     "quote": "(53,900"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "days outstanding at prior year end due to the increase in slower paying customers."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "DSO and cash flow fit a cut-off problem, but Q4 sales show no spike, receivables rose steadily through the year and no side terms, returns or policy change are visible. Shipping evidence is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 994,
+     "quote": "recorded at the time of shipment, when legal title has transferred and risk of loss passes to the customer"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1007,
+     "quote": "the Company receives requests from customers to hold product being purchased from us for the customers’ convenience."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Only the unexplained 'Other' accrual fell (804,841 to 625,260); total other accrued expenses, compensation and accounts payable rose and warranty tracks claims. The disclosed AP error was an overstatement, the opposite of unrecorded liabilities.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2602,
+     "quote": "625,260"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2603,
+     "quote": "804,841"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3542,
+     "quote": "our accounts payable balance was overstated due to clerical errors in processing which had accumulated over a period of years."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The Q3 release is tied to a statute expiry and disclosed; the AP and tax-payable corrections went to opening retained earnings, not income. The Q3 10-Q prints 251,000 and 150,000 against 241,000 and 143,000 in the 10-K for the same releases, unexplained but too small to indicate cookie-jar intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3060,
+     "quote": "statute of limitations expired related to a foreign tax return position. As a result, we recorded a benefit of $241,000"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3542,
+     "quote": "our accounts payable balance was overstated due to clerical errors in processing which had accumulated over a period of years."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3546,
+     "quote": "has increased beginning balance retained earnings as"
+    },
+    {
+     "doc_id": "10q_2010-12-13_2010-10-30",
+     "line": 916,
+     "quote": "we recognized $251,000 of a previously unrecognized tax benefit as a result of the expiration of statutes of limitations."
+    }
+   ]
+  }
+ ]
+}

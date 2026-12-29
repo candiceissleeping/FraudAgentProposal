@@ -1,0 +1,279 @@
+{
+ "probability": 0.04,
+ "summary": "The one large signal is the 38.8% inventory build against 11.5% COGS growth; its explanation (plasma growth, Cell Saver Elite launch, OrthoPAT replacement) is plausible but largely management's word, and no reserve balance is disclosed to test obsolescence. Earnings fell, gross margin fell, operating cash flow (115.3 million) well exceeds net income (66.9 million) and the other signals are small or explained, so intentional material misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of goods sold",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory and earnings may be overstated if excess or obsolete stock is under-reserved or costs that should be expensed are capitalised. The excess over COGS-driven expectation is about 23 million (34% of net income).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Build for plasma growth, the Cell Saver Elite launch and OrthoPAT recall replacement. Each event is documented and plasma demand and disposable sales grew, but no document quantifies how much of the build each accounts for. The build is spread over all four quarters and was disclosed from the interim filings on."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1708,
+     "quote": "higher inventory levels to support plasma growth, the launch of our next generation surgical device, the Cell Saver Elite, the replacement of OrthoPAT devices"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1543,
+     "quote": "an analysis of the provision for excess and obsolete inventory is performed based primarily on our estimates of product demand and production requirements for the next twenty-four months"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3610,
+     "quote": "41,219"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3619,
+     "quote": "71,304"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and accounts receivable (year-end cut-off, Japanese Red Cross)",
+   "signal_ids": [
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue may be overstated or pulled forward through March 2012 shipments.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company discloses customer purchases ahead of a system conversion and warns of the effect on Q1 fiscal 2013. Full-year receivables grew 6.5% against revenue 7.6% and receivables/quarterly revenue (0.73) is within its range, which can be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1036,
+     "quote": "Fiscal 2012 revenue growth also benefited from purchases by the Japanese Red Cross in March 2012 to avoid future supply disruptions"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1265,
+     "quote": "We expect the platelet disposable revenue growth rate for the first quarter of fiscal 2013 to be negatively impacted by these Japanese Red Cross purchases."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "HS Core claims liability and insurance receivable",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Judgmental liability and recovery estimates could shift expense between interim periods or into later years, in either direction.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Estimate rose as claims and legal analysis developed; claims totalled about 10.1 million, part has been paid and reimbursed (3.7 million), and net expense is only 3.1 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-02-06_2011-12-31",
+     "line": 1140,
+     "quote": "We believe our ultimate liability will be less than the total claims submitted to date."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4403,
+     "quote": "our current best estimate of the liability associated with this matter is $10.0 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1497,
+     "quote": "We are also continuing to determine the extent to which the remaining $3.1 million may be recoverable under our insurance policies"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ24",
+    "SQ25",
+    "SQ30",
+    "SQ31"
+   ],
+   "why": "Warranty provision rose (1,823 to 2,430) and spending doubled (1,453 to 2,907), so the lower year-end accrual reflects usage; amount is under 1% of net income."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ33"
+   ],
+   "why": "Allowance movements are a few hundred thousand, immaterial."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ16",
+    "SQ20"
+   ],
+   "why": "Receivables track revenue over the year."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "One or two thousand rounding differences."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Revenue growth of 7.6% is close to headcount growth of 6.2% (manufacturing 8.2%); unchanged floor space is normal."
+  },
+  {
+   "signal_ids": [
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ32"
+   ],
+   "why": "Work-in-process is small and flat over the year."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (inventory well ahead of COGS) is present and no reserve roll-forward allows refutation. Against it: gross margin fell 180 bp with quality costs expensed, the build is in raw materials and finished goods during a launch and recall, operating cash flow stays well above net income, and earnings fell, so there is no evidence of deliberate deferral.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1708,
+     "quote": "higher inventory levels to support plasma growth, the launch of our next generation surgical device, the Cell Saver Elite, the replacement of OrthoPAT devices"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1543,
+     "quote": "an analysis of the provision for excess and obsolete inventory is performed based primarily on our estimates of product demand and production requirements for the next twenty-four months"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1371,
+     "quote": "Our gross profit margin percentage decreased by 180 basis points for fiscal 2012"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "A March pull-in is disclosed and attributed to the customer; receivables are in line with revenue for the year. Shipping terms and subsequent receipts cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1036,
+     "quote": "Fiscal 2012 revenue growth also benefited from purchases by the Japanese Red Cross in March 2012 to avoid future supply disruptions"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1265,
+     "quote": "We expect the platelet disposable revenue growth rate for the first quarter of fiscal 2013 to be negatively impacted by these Japanese Red Cross purchases."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Warranty provision and spending both rose; the allowance fall is small (39 credit to expense and 280 write-offs or other) and immaterial.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3584,
+     "quote": "2,430"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3587,
+     "quote": "Warranty spending"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6142,
+     "quote": "1,799"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The estimate reached nearly the claimed total although management had expected less, and 3.1 million remains possibly recoverable; but this is disclosed, small on a net basis, and later periods are not available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-02-06_2011-12-31",
+     "line": 1140,
+     "quote": "We believe our ultimate liability will be less than the total claims submitted to date."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4403,
+     "quote": "our current best estimate of the liability associated with this matter is $10.0 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1497,
+     "quote": "We are also continuing to determine the extent to which the remaining $3.1 million may be recoverable under our insurance policies"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "In-process capitalised software grew, but annual additions fell (6.9 to 6.1 million), one project was placed in service and feasibility evidence is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "of which $15.4 million and $13.4 million , respectively, related to in process software development initiatives"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "In the first quarter of fiscal 2012, $4.1 million of costs capitalized related to one in-process project were placed into service."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Percentage of completion is judgmental, but no signal points to it; software revenue growth is modest and receivables are in line.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1541,
+     "quote": "We generally recognize revenue from the sale of perpetual licenses on a percentage-of-completion basis"
+    }
+   ]
+  }
+ ]
+}

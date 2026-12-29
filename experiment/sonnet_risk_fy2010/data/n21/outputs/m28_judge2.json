@@ -1,0 +1,269 @@
+{
+ "probability": 0.04,
+ "summary": "The large receivable swings are the June annual-maintenance billing cycle, seen in both years, and operating cash flow (264,550) well exceeds net income (154,984), so there is little sign of intentional misstatement. The points left open are judgemental: faster software capitalisation, an unexplained rise in prepaids, and deferred revenue that did not grow with revenue, none of which is contradicted by other figures.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Computer software, net (capitalised development) and R&D expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Development cost may be over-capitalised, overstating assets and earnings. Capitalisation rose about 10.9 million (27.0 to 37.9) while expensed R&D fell, and Q4 (about 12.0 million, year less nine months) was above the Q1-Q3 average of about 8.6 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A says more cost was capitalised on ongoing projects. No project, feasibility-date or release data is given, so it cannot be checked; total development spend (expensed plus capitalised) rose about 9%, and the increment is under 5% of pre-tax income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1066,
+     "quote": "Research and development expenses decreased primarily due to increased capitalization of costs for ongoing software development projects"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 420,
+     "quote": "Capitalized software for fiscal years 2012 , 2011 , and 2010 was $37.9 million , $27.0 million"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 580,
+     "quote": "(25,855"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Prepaid expenses and other; prepaid cost of product",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Period costs may be deferred in prepaid balances, overstating assets and earnings. Prepaid expenses and other rose 45,938 to 61,261 (about 33%) against revenue growth of 6.2%.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No breakdown or explanation of prepaid expenses and other was found. The balance also rose strongly in fiscal 2011 (31,762 to 45,938), and gross margin is flat at 41%, so this is a continuing trend rather than a new fiscal-2012 break."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1974,
+     "quote": "61,261"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1975,
+     "quote": "45,938"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1386,
+     "quote": "31,762"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue (support, service, license), receivables and deferred revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Revenue could be recognised early at year end, overstating revenue: total deferred revenue was almost unchanged year on year (295,104 to 296,000) although revenue grew 6.2%, after a 19,487 increase the year before.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables rise every June with annual maintenance billing: June 2012 is 218,305 against 207,510 a year earlier (+5.2%). Deferred revenue was also flat at March year on year (138,267 vs about 137,607) and rose by a similar amount in Q4 in both years (about 157,700 vs 157,500), so no year-end release stands out. The reason for the flat level itself is not explained."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2382,
+     "quote": "896"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2383,
+     "quote": "19,487"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 202,
+     "quote": "118,039"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 1989,
+     "quote": "The increase from June 30, 2011 is primarily due to continued receipts from our annual maintenance billings."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "why": "Quarter-to-quarter receivable swings follow June advance billing of annual maintenance and its collection; receivables/quarterly revenue is similar year on year (June 0.83 vs 0.82; March about 0.48 in 2011 vs 0.46 in 2012)."
+  },
+  {
+   "signal_ids": [
+    "SQ5"
+   ],
+   "why": "Annual receivables growth of 5.2% is slightly below revenue growth of 6.2%."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Employee and customer growth is close to revenue growth."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue is mostly recurring and growth is led by electronic payment transaction volume and price increases tied to customer assets, so flat or falling institution counts (industry consolidation is a plausible reason, not tested) do not contradict it."
+  },
+  {
+   "signal_ids": [
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20"
+   ],
+   "why": "Facility and aircraft measures reflect consolidation and asset sales and are weak drivers of software and processing revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "On the available figures there is no footprint: Q4 license (13,986) is below Q3, receivables grew less than revenue, the Q4 deferred revenue build matches the prior year and Q4 operating cash flow was 146,533. Contract-level testing and post-year-end collections are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4056,
+     "quote": "13,986"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4054,
+     "quote": "15,009"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2387,
+     "quote": "264,550"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (capitalisation up about 40%, expensed R&D down), but only management's statement explains it and nothing refutes or confirms feasibility.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1066,
+     "quote": "increased capitalization of costs for ongoing software development projects"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2787,
+     "quote": "There were no material impairments in any of the fiscal years presented."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Prepaids grew much faster than revenue with no breakdown; similar growth in the prior year and steady margins weigh against a new manipulation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2357,
+     "quote": "(22,962"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2359,
+     "quote": "(24,543"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The lower Q4 rate and the reserve reductions coincide with completion of the IRS examination of fiscal 2008-2009, an external event that the company discloses with a roll-forward; the measurement of the release itself was not tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1121,
+     "quote": "The decrease in the effective tax rate was primarily due to the completion of the Internal Revenue Service audit"
+    },
+    {
+     "doc_id": "10q_2012-05-04_2012-03-31",
+     "line": 816,
+     "quote": "Audit field work for these periods is complete"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Goodwill is unchanged and no material impairment was recorded; the passages read give no headroom figures, so it cannot be tested, but no sign of an underperforming unit large enough to matter was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2012,
+     "quote": "533,520"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 805,
+     "quote": "reduced revenue from our Alogent® products"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Deferred revenue did not build up: current deferred revenue fell slightly and total was nearly flat, the opposite of hidden deferral. Q1 fiscal 2013 is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2048,
+     "quote": "275,907"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2049,
+     "quote": "276,837"
+    }
+   ]
+  }
+ ]
+}

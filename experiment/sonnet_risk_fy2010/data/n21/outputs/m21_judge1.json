@@ -1,0 +1,257 @@
+{
+ "probability": 0.04,
+ "summary": "The large quarterly receivable swings (SQ1-SQ4) offset swings in unbilled receivables, so the two together track revenue, and no hypothesis of intentional misstatement has clear support in the filings. The remaining open points (a rise in year-end unbilled, payroll accrual completeness and a Q4 allowance increase) are modest and have ordinary explanations, though the unbilled one cannot be verified from these documents.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Unbilled receivables and revenue (year-end accrual)",
+   "signal_ids": [
+    "SQ4",
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overaccrual of revenue at year-end: unbilled rose from 1,495 to 2,927 (+96%) against revenue +14%. Billed plus unbilled rose 15.6% (11,925 to 13,791) against Q4 revenue +10.8%, roughly two days or about 0.6 million above the prior-year ratio.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company bills weekly, bi-weekly or monthly, so billing-cycle timing moves amounts between billed and unbilled; the combined balance is broadly stable across 2012 quarters. It reports 47 DSO at both year-ends. No filing explains the year-end unbilled rise specifically, and January 2013 billings and receipts are not available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1856,
+     "quote": "2,927"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1857,
+     "quote": "1,495"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 258,
+     "quote": "We invoice our clients on a weekly, bi-weekly or monthly basis"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1496,
+     "quote": "measurement was 47 days at December 31, 2012 and 2011"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued payroll and related costs; cost of revenues and S,G&A",
+   "signal_ids": [
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible under-accrual of year-end pay, which would overstate earnings: accrued payroll rose about 11% against revenue +14% and U.S. employees +27%, the deferred tax asset on accrued vacation, bonuses and severance fell from 286 to 188, and computed Q4 S,G&A (3,826) was the lowest of the year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Severance of 225 was accrued at end-2011 and all severance was paid by end-2012, which accounts for most of the fall in the deferred tax asset. The accrual also depends on pay-date timing, which the filings do not show."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1937,
+     "quote": "4,424"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3480,
+     "quote": "188"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3596,
+     "quote": "At December 31, 2011, severance of $225,000 remains to be paid"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4050,
+     "quote": "December 31, 2012, all severance costs have been paid."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for uncollectible accounts and bad debt expense",
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "The allowance stayed at 305 for three quarters and then rose to 438 in Q4. This could be a late charge (interim earnings overstated) or a cushion built in a strong year (earnings understated); either way it is about 0.1 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The stated policy is loss history and client-specific collection issues; no specific client or event is identified for the Q4 increase."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2657,
+     "quote": "The Allowance for Uncollectible Accounts was $438,000 and $305,000 at December 31, 2012 and 2011, respectively."
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 336,
+     "quote": "Accounts receivable, net of allowance for uncollectible accounts of $305 in 2012 and 2011"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "why": "Billed swings mirror unbilled (4,783, 1,938, 5,090); combined balances of 13,454, 14,054 and 14,391 move smoothly, and interim DSO of 50-51 days matches the prior-year quarters as reported."
+  },
+  {
+   "signal_ids": [
+    "SQ5"
+   ],
+   "why": "Billed receivables grew less than revenue; including unbilled the growth is in line with revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "A flat allowance in interim quarters with small amounts is immaterial on its own."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB9",
+    "SB11"
+   ],
+   "why": "Operating measures grew as fast as or faster than revenue (billable consultants +13.9% vs revenue +14.0%), which supports the revenue growth."
+  },
+  {
+   "signal_ids": [
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10"
+   ],
+   "why": "Flat office space is normal for a staffing firm whose consultants work at client sites."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint partly present (year-end unbilled up 96%, operating cash flow 997 below net income 2,139). Against it: interim billed plus unbilled is stable, DSO is flat year on year, Q4 gross margin of 19.0% is in line with prior quarters and consultant headcount growth matches revenue. Timesheet and January 2013 billing evidence is unavailable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1856,
+     "quote": "2,927"
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 342,
+     "quote": "5,090"
+    },
+    {
+     "doc_id": "10q_2012-08-10_2012-06-30",
+     "line": 321,
+     "quote": "1,938"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1496,
+     "quote": "measurement was 47 days at December 31, 2012 and 2011"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Leans refuted: the fall in the accrued-pay tax asset is largely explained by severance paid in 2012. Q4 S,G&A is somewhat low, but 2013 payroll disbursements are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3596,
+     "quote": "At December 31, 2011, severance of $225,000 remains to be paid"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4050,
+     "quote": "December 31, 2012, all severance costs have been paid."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The Q4 increase is present, but the bad debt expense of 125 follows a 125 credit in 2011, the amount is small and no later release can be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1425,
+     "quote": "Bad debt expense in 2012 of $0.1 million, compared to a $0.1 million credit expense in 2011"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "No footprint of carrying bad receivables: combined balances track revenue, reported DSO is in line with a year earlier, and the Q4 charge is small. Individual balances cannot be confirmed from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-08-10_2012-06-30",
+     "line": 1487,
+     "quote": "measurement was 50-days, which was"
+    },
+    {
+     "doc_id": "10q_2012-05-09_2012-03-31",
+     "line": 959,
+     "quote": "measurement was 51-days, compared to"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1496,
+     "quote": "measurement was 47 days at December 31, 2012 and 2011"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Goodwill of 405 is under 3% of total assets, and healthcare revenue grew 25%, so there is little reason for an impairment and limited effect if there were one.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1393,
+     "quote": "Healthcare staffing revenues totaled $11.0 million in 2012, and represented a 25% increase over the previous year."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1910,
+     "quote": "405"
+    }
+   ]
+  }
+ ]
+}

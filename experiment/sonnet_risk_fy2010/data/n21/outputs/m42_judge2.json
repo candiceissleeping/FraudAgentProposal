@@ -1,0 +1,332 @@
+{
+ "probability": 0.1,
+ "summary": "The main concern is a Q4 receivable build tied to first-time alert shipments and MEA sales that rests largely on management's account, with a thin allowance. Costs, margins and payables are consistent with real business, earnings beat the prior year by a wide margin, and no signal is contradicted strongly enough to indicate intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue and accounts receivable, Q4 2012 (first security alert shipments, MEA)",
+   "signal_ids": [
+    "SQ3",
+    "SQ2",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement: all $3.56M of new alert-product revenue and about $5.4M of MEA revenue fall in Q4, while receivables rose 29.8% on 3.4% lower revenue. Early booking under FCA/DDU terms or side terms on first shipments cannot be excluded.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "New product launch in MEA and large-order timing, with a Sprint decline offset by other sales. Accounts payable to outsourced manufacturers and a normal gross margin are consistent with real shipments, but no shipping evidence or later cash receipts are disclosed, and the filing says both one customer and two new customers received alert shipments."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 380,
+     "quote": "3,562"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1489,
+     "quote": "9,641"
+    },
+    {
+     "doc_id": "10q_2012-12-21_2012-09-30_amended",
+     "line": 1443,
+     "quote": "4,226,330"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1571,
+     "quote": "freight forwarder. When we ship DDU, title and risk of loss pass when product is received at the customer’s warehouse. Because our sales are characterized by large orders, the timing of when"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1460,
+     "quote": "Home Alert products to a customer in our MEA region."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 302,
+     "quote": "We have already made our first shipments of the basic alert product to two new customers in Africa."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2293,
+     "quote": "15,198,752"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ2",
+    "SQ18",
+    "SQ21"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible under-reserving: computed receivables outside the three largest customers are about $7.7M (about $3.3M at September 30), more than their computed Q4 revenue of about $5.7M, so some older balances appear unpaid. The allowance is $620,000 on a $180,000 provision.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Foreign receivables are said to be typically secured by letters of credit or credit insurance and Q4 had large late shipments; coverage of the year-end balance is not quantified and no aging is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2293,
+     "quote": "15,198,752"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3307,
+     "quote": "the amounts due from those customers were $6.4 million, $30,000 and $1.1 million, respectively, which were included in accounts receivable."
+    },
+    {
+     "doc_id": "10q_2012-12-21_2012-09-30_amended",
+     "line": 955,
+     "quote": "At September 30, 2012, the amounts due from such customers were $3.0 million, $2.5 million and $2.9"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3005,
+     "quote": "At December 31, 2012 and 2011, the allowance for doubtful accounts was $620,000 and $520,000, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2099,
+     "quote": "180"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3003,
+     "quote": "Obligations from our foreign customers are typically secured either by letters of credit or credit"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Warranty reserve",
+   "signal_ids": [
+    "SQ13",
+    "SQ27",
+    "SQ31"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible under-accrual: the reserve fell from $636,000 to $350,000 while revenue grew and new products launched; the effect is under 10% of net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Charges of $1,014,000 exceeded a $728,000 provision, so claims on an earlier specific exposure may have been used up; $350,000 is also the 2010 year-end level. No claims data support the ending estimate."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2143,
+     "quote": "1,014"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3058,
+     "quote": "At December 31, 2012 and 2011, we established a warranty reserve of $350,000 and $636,000, respectively, to cover service costs over the remaining lives of the warranties."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1581,
+     "quote": "As a result, we may have limited experience from which to establish an estimate for an applicable warranty reserve for a specific product."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ19",
+    "SQ20",
+    "SQ22",
+    "SQ23",
+    "SQ29",
+    "SQ32",
+    "SQ33",
+    "SQ34"
+   ],
+   "why": "Inventory balances are tiny relative to revenue because manufacturers ship directly to customers, so percentage swings are timing; reserve gaps arise mechanically from a flat reserve against volatile stock."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ28",
+    "SQ30",
+    "SQ35"
+   ],
+   "why": "Small gaps or movements in line with sales timing."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18"
+   ],
+   "why": "Revenue grew only 10.2% with outsourced manufacturing; engineers, consultants and space grew as fast or faster, so no capacity mismatch."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (Q4 new-product and MEA revenue, receivable jump) is present, but cost, payables and margin move consistently and the Sprint and Orange balances are in line with their sales. Nothing shows side terms or cut-off errors, and nothing disclosed proves receipt or collection.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 380,
+     "quote": "3,562"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1489,
+     "quote": "9,641"
+    },
+    {
+     "doc_id": "10q_2012-12-21_2012-09-30_amended",
+     "line": 1443,
+     "quote": "4,226,330"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1571,
+     "quote": "freight forwarder. When we ship DDU, title and risk of loss pass when product is received at the customer’s warehouse. Because our sales are characterized by large orders, the timing of when"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Balances outside the top three grew faster than their sales with little allowance build; no aging, subsequent receipts or insured amounts are given to settle it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3307,
+     "quote": "the amounts due from those customers were $6.4 million, $30,000 and $1.1 million, respectively, which were included in accounts receivable."
+    },
+    {
+     "doc_id": "10q_2012-12-21_2012-09-30_amended",
+     "line": 955,
+     "quote": "At September 30, 2012, the amounts due from such customers were $3.0 million, $2.5 million and $2.9"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3005,
+     "quote": "At December 31, 2012 and 2011, the allowance for doubtful accounts was $620,000 and $520,000, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Reserve fell while sales grew, but actual charges were high and the amount is small; royalties are roughly flat, which alone shows no under-accrual.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2143,
+     "quote": "1,014"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3058,
+     "quote": "At December 31, 2012 and 2011, we established a warranty reserve of $350,000 and $636,000, respectively, to cover service costs over the remaining lives of the warranties."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The reserve decline is deductions with no new provision, consistent with disposing of old reserved stock, and net inventory is only $330,000; the large percentage swings are on tiny balances under a ship-direct model. Unrecorded manufacturer claims are a disclosed risk with no footprint.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2123,
+     "quote": "618"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3302,
+     "quote": "We typically order product only when we have received a binding purchase order from a customer."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2297,
+     "quote": "330,000"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The 10-Q says about four years and the 10-K about three years with the same $791,000, a disclosure inconsistency. A three-year term roughly reproduces the discount, the gain is separately disclosed, and maturities tie to the $6,946,000 net balance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3476,
+     "quote": "an estimated repayment term of approximately three years and recorded a corresponding discount of $791,000."
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1797,
+     "quote": "discounted the Note based on an imputed interest rate of 6.25% over an estimated repayment term of approximately four years resulting in a note payable discount of $791,000."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Q4 operating income fell and some accruals rose, but the movements are small and have ordinary explanations such as higher bonus expense; warranty fell, which runs the opposite way.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1763,
+     "quote": "attributable to increased wage and bonus expense in the comparative periods."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4159,
+     "quote": "913,521"
+    }
+   ]
+  }
+ ]
+}

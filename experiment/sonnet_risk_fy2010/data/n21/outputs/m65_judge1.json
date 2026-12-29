@@ -1,0 +1,284 @@
+{
+ "probability": 0.06,
+ "summary": "The large year-over-year balance gaps are explained by the Infotec Japan acquisition, which agrees with the purchase price allocation and the cash flow statement, and operating cash flow turned positive (219 million) with no restated or inconsistent figures. The main open point is the Q4 gross margin step-up with higher vendor receivables, whose explanation (rebates, supply constraints, fee-for-service) is unquantified management commentary, which is not enough to indicate intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Receivables from vendors / cost of revenue (OEM rebates, price protection)",
+   "signal_ids": [
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Q4 rebate or price-protection credits may be accrued early or overstated, understating cost of revenue: gross margin rose to 6.6% from about 6.0% and net vendor receivables rose from about 126.7 million to 150.1 million in the quarter.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "MD&A cites higher vendor rebates, mix, supply-demand constraints and the Q4 fee-for-service transition, none quantified. Full-year vendor receivable growth is modest (132.4 to 150.1 million, including 8.5 million acquired) against 20.8% revenue growth, and full-year operating cash flow is strong."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1320,
+     "quote": "The increase is primarily attributable to the favorable changes in our product and service mix, higher vendor rebates in our distribution segment and growth in our GBS segment."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1424,
+     "quote": "The improvement in our margins was driven in large part by the unexpected supply-demand constraints of certain products and by the impact of transitioning certain customer revenue to a fee-for-service basis in the fourth quarter of fiscal year 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4415,
+     "quote": "154,911"
+    },
+    {
+     "doc_id": "10q_2011-10-07_2011-08-31",
+     "line": 1090,
+     "quote": "131,335"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and cost of revenue",
+   "signal_ids": [
+    "SQ4",
+    "SQ1",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Year-end inventory valuation and relief cannot be tested from the filings because no write-down reserve is disclosed; the Q4 gap (inventory +2.0% against cost of revenue +9.7%) runs in the direction of less, not more, inventory.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The year-over-year gap reconciles to 84.6 million of acquired inventory and a 28.2 million cash-flow decrease; low Q4 inventory is consistent with supply constraints, the fee-for-service change and seasonal shipments."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1587,
+     "quote": "benefited from improvements in our cash conversion cycle resulting in $38.9 million lower accounts receivable and $28.2 million lower inventory balances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5655,
+     "quote": "84,553"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1283,
+     "quote": "by transitioning of certain customer contracts from the traditional full service distribution relationship that had existed, to a fee-for-service basis starting in the fourth quarter of fiscal year 2011"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ12",
+    "SQ13",
+    "SQ15"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The allowance fell while receivables rose, which could add a few million to earnings if under-provided.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "A 7.4 million provision was still charged in the year, so the decline reflects write-offs or other deductions exceeding it; acquired Japan receivables are recorded at fair value without a carried-over allowance. The amount is small against net income of 150 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4396,
+     "quote": "(17,977"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2880,
+     "quote": "7,422"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5649,
+     "quote": "178,384"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ5"
+   ],
+   "why": "Balance growth includes Japan acquired receivables (178.4 million) and inventory (84.6 million); excluding them both balances fell, matching the cash flow statement."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ10",
+    "SQ8"
+   ],
+   "why": "Q2 decline and Q3 rebound largely offset, year-end receivables to quarterly revenue is 0.40 as in other quarters, and Q4 operating cash flow was positive."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ9",
+    "SQ11",
+    "SQ17"
+   ],
+   "why": "Small quarterly movements, including a Q1 build in the first quarter of the Japan consolidation."
+  },
+  {
+   "signal_ids": [
+    "SQ14",
+    "SQ16",
+    "SQ18"
+   ],
+   "why": "Immaterial amounts."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14"
+   ],
+   "why": "Operating measures mostly grew faster than revenue, partly through acquisitions; the measures are heavily rounded and give no sign of revenue outrunning capacity."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q4 margin and vendor receivables both rose and the explanation is unquantified; no FY2012 collections are available, and nothing contradicts the explanation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1320,
+     "quote": "The increase is primarily attributable to the favorable changes in our product and service mix, higher vendor rebates in our distribution segment and growth in our GBS segment."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4415,
+     "quote": "154,911"
+    },
+    {
+     "doc_id": "10q_2011-10-07_2011-08-31",
+     "line": 1090,
+     "quote": "131,335"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No unexplained inventory build (year-end fell ex-acquisition), but write-down adequacy cannot be checked from the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1587,
+     "quote": "benefited from improvements in our cash conversion cycle resulting in $38.9 million lower accounts receivable and $28.2 million lower inventory balances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5655,
+     "quote": "84,553"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Receivables ex-acquisition fell for the year, the returns allowance rose, and Q4 operating cash flow was positive; shipment-level cut-off cannot be tested, but no footprint of pull-forward is visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1587,
+     "quote": "benefited from improvements in our cash conversion cycle resulting in $38.9 million lower accounts receivable and $28.2 million lower inventory balances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6374,
+     "quote": "10,410"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The allowance did fall, but provision expense of 7.4 million continued and the effect is immaterial.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4396,
+     "quote": "(17,977"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2880,
+     "quote": "7,422"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Customer rebate accrual rose, but accrued liabilities grew only slightly despite an acquisition that added 15.2 million, which does not suggest large excess reserves.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4724,
+     "quote": "15,958"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4743,
+     "quote": "172,226"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5681,
+     "quote": "(15,151"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The earn-out cut signals weaker performance than forecast at Aspire/Encover and no impairment was recorded; headroom is not disclosed. The 5.4 million benefit is openly disclosed and was booked by Q3.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-10-07_2011-08-31",
+     "line": 2229,
+     "quote": "the resulting decreases of $4,052 and $5,385, respectively, were recorded as a benefit"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1090,
+     "quote": "No impairment loss was recorded for the periods presented."
+    }
+   ]
+  }
+ ]
+}

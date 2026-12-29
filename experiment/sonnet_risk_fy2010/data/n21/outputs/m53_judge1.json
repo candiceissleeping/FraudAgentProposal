@@ -1,0 +1,265 @@
+{
+ "probability": 0.05,
+ "summary": "The largest signals are a year-end rise in receivables and a Q4 fall in inventory, in a company that stayed loss-making, missed its officers' pretax-loss bonus target and shows no borrowing or new financing need. Neither pattern is explained item by item in the filings, but the cash-flow statement, order and backlog arithmetic, steady gross margin and a lower inventory deferred tax asset do not point to deliberate misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Net sales and accounts receivable (year-end cut-off)",
+   "signal_ids": [
+    "SQ4",
+    "SQ8",
+    "SB1",
+    "SB3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of Q4 sales and receivables from early or pull-in shipments: receivables rose 44% on 11.8% revenue growth, roughly $1.1-2.1M above expectation, and the SVP Sales bonus depended on sales targets.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites better North American sales and orders, and sales are project based, so late-quarter shipments are plausible. Backlog fell from $5.1M to $3.1M, consistent with shipping it, but no filing explains the receivable rise or gives post-year-end collections."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1171,
+     "quote": "9,553,385"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 429,
+     "quote": "6,633,042"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 77,
+     "quote": "The backlog of orders believed to be firm as of September 30, 2012 and 2011 was approximately $3.1 million and $4.7 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 77,
+     "quote": "Orders are generally cancelable without penalty at the option of the customer."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 256,
+     "quote": "In the current year, the Company experienced a significant improvement in its North American sales and order rates compared with the prior year"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and cost of sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Inventory fell 22% in Q4 with no printed reserve or write-down figure, so either earlier quarters carried excess stock or year-end balances were reduced by an undisclosed adjustment.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The full-year cash-flow statement shows a $2.2M inventory reduction, Q4 gross margin (38.8%) is close to the year, and the inventory deferred tax asset fell from $118,000 to $41,000, which argues against a large new reserve. This partly verifies the fall but not the physical count or valuation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 275,
+     "quote": "offset in part by $2.2 million of cash provided by a reduction in inventories."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2175,
+     "quote": "41,000"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2177,
+     "quote": "118,000"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 286,
+     "quote": "The Company writes down its inventory for estimated obsolescence and slow moving inventory equal to the difference between the carrying cost of inventory and the estimated net realizable market value"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ15",
+    "SQ20"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The allowance fell to $1,030,000 while receivables rose, which could understate bad-debt expense; the amount at stake is a few hundred thousand dollars.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No allowance roll-forward or write-off detail was found; a write-off of reserved accounts is possible but unverified."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1170,
+     "quote": "Accounts receivable (less allowance of $1,030,000 in 2012 and $1,089,000 in 2011)"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ11",
+    "SQ12",
+    "SQ14",
+    "SQ17",
+    "SQ18"
+   ],
+   "why": "Q1 build is described as stock for new product lines, reversed later in the year, and is moderate."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ13",
+    "SQ16",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ30",
+    "SQ10",
+    "SQ19"
+   ],
+   "why": "Small or ordinary quarterly movements, mostly downward balance changes."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "5% revenue growth against a 7% headcount cut follows a disclosed cost reduction programme and severance charge; the gap is small."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The receivable rise is a real footprint, but sales also reconcile with orders less backlog change (management's figures), the company still reported a loss, and no subsequent returns or collections data are available to test it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1171,
+     "quote": "9,553,385"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 429,
+     "quote": "6,633,042"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 77,
+     "quote": "The backlog of orders believed to be firm as of September 30, 2012 and 2011 was approximately $3.1 million and $4.7 million, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q1-Q3 inventory was elevated while margins were steady; the Q4 fall without a margin drop suggests shipments rather than a catch-up write-down, but item ageing is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 275,
+     "quote": "offset in part by $2.2 million of cash provided by a reduction in inventories."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 286,
+     "quote": "The Company writes down its inventory for estimated obsolescence and slow moving inventory equal to the difference between the carrying cost of inventory and the estimated net realizable market value"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Q4 gross margin stayed near the year's level and the inventory deferred tax asset fell rather than rose, so there is no sign of a large excess year-end write-down.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2175,
+     "quote": "41,000"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2177,
+     "quote": "118,000"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Coverage fell, but the change is small against results and a write-off would explain it; no roll-forward was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1170,
+     "quote": "Accounts receivable (less allowance of $1,030,000 in 2012 and $1,089,000 in 2011)"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The year-end accrued compensation rise is consistent with the disclosed $300,000 severance charge and normal timing; year-on-year changes are small and the warranty deferred tax asset is flat.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 258,
+     "quote": "In the current year, the Company recognized $300,000 of severance charges on certain staff reductions"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2184,
+     "quote": "148,000"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "No impairment despite losses, but property is largely owned land and buildings, losses narrowed sharply and nothing contradicts the carrying amounts.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1221,
+     "quote": "4,042,175"
+    }
+   ]
+  }
+ ]
+}

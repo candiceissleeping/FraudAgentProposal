@@ -1,0 +1,313 @@
+{
+ "probability": 0.06,
+ "summary": "The main signals (finished goods up 34% and receivables up 21% on 11% sales growth) are moderate in size, and while their explanations rest largely on management's word, they do not show a coherent pattern of earnings inflation in a year when earnings fell and no debt, financing or target pressure is evident. The large S-Q/S-X items are unit artifacts (Q4 printed in thousands), so intentional material misstatement is unlikely, with inventory valuation the main area of residual doubt.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (finished goods, demonstration equipment) and cost of sales",
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated and cost of sales understated if excess or obsolete write-downs (older models before the launch, demonstration units) lagged the build-up.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a build ahead of a QuickLabel product launch, stated already in the Q3 10-Q; the documents give no quantity, launch date or post-year-end sales to test it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "Inventory balances increased to $14,405,000 at January 31, 2011, compared to $12,039,000 at the end of the previous year due to the build up of inventory in"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 970,
+     "quote": "anticipation of QuickLabel’s new product launch."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2566,
+     "quote": "Included within finished goods inventory is $1,413,198 and $1,248,784 of demonstration equipment at"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2955,
+     "quote": "1,507,591"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 951,
+     "quote": "higher manufacturing costs and lower factory utilization"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable, allowance and Q4 revenue",
+   "signal_ids": [
+    "SQ4",
+    "SQ8",
+    "SQ9",
+    "SQ20"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Receivables may be overstated through a thin allowance on slower payers or, less likely, shipments recognised early near year end.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites slower-paying customers (DSO 49 to 54). Q4 sales were below Q3, which argues against a year-end sales push, and the whole allowance is small relative to the excess receivables."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "days outstanding at prior year end due to the increase in slower paying customers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3574,
+     "quote": "81,981"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1070,
+     "quote": "17,857"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Income tax reserves, payables and accrued expenses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "Timing of tax reserve releases or accrual levels could shift earnings; the components of the Q3 benefit differ between the 10-Q (251,000 and 150,000) and the 10-K (241,000 and 143,000).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The release is attributed to statute expiry and is separately disclosed; the component difference is only 17,000 and Q3 net income is unchanged. The payable errors were corrected through opening equity, not income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1180,
+     "quote": "Third quarter fiscal year 2011 net income includes a tax benefit of $241,000 related to the resolution of a previously uncertain tax position and a benefit of $143,000"
+    },
+    {
+     "doc_id": "10q_2010-12-13_2010-10-30",
+     "line": 908,
+     "quote": "a benefit of $251,000 related to the favorable resolution of a previously uncertain tax position and a benefit"
+    },
+    {
+     "doc_id": "10q_2010-12-13_2010-10-30",
+     "line": 916,
+     "quote": "of a previously unrecognized tax benefit as a result of the expiration of statutes of limitations."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3542,
+     "quote": "our accounts payable balance was overstated due to clerical errors in processing which had accumulated over a period of years."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "Artifacts of mixing Q4 figures in thousands with dollar figures; in thousands the FY2011 quarters add to the full-year revenue, gross profit and net income."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "Gap of about 11% is modest; consumables grew 20% and include a full year of the December 2009 label business acquisition."
+  },
+  {
+   "signal_ids": [
+    "SB3"
+   ],
+   "why": "A change from 80 to 50 countries in a descriptive count, with the dealer number unchanged at 60; it does not point to fabricated sales."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ26",
+    "SQ27"
+   ],
+   "why": "Small gaps, each under about 16% of net income, consistent with normal quarterly inventory movement."
+  },
+  {
+   "signal_ids": [
+    "SQ25"
+   ],
+   "why": "Warranty reserve flat and immaterial (about 30,000 below expectation)."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (finished goods +16% in Q4 while cost of sales fell, inventory reserve deferred tax asset nearly flat), but demonstration equipment rose only 164,000 and the Q4 margin uptick is about one point. No ageing, reserve balance or post-year-end sales exist to confirm or refute.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "Inventory balances increased to $14,405,000 at January 31, 2011, compared to $12,039,000 at the end of the previous year due to the build up of inventory in"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 970,
+     "quote": "anticipation of QuickLabel’s new product launch."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2566,
+     "quote": "Included within finished goods inventory is $1,413,198 and $1,248,784 of demonstration equipment at"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2955,
+     "quote": "1,507,591"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Allowance rose 5% against receivables up 21% with more slow payers, but provision exceeded write-offs and exceeded the prior year provision; any shortfall would be small (about 82,000 against a proportional allowance).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 969,
+     "quote": "days outstanding at prior year end due to the increase in slower paying customers."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3574,
+     "quote": "81,981"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Receivables rose while Q4 sales fell and cash flow was weak, but Q4 revenue was below Q3 and no side terms, returns or reversals are visible; cut-off cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 968,
+     "quote": "The accounts receivable collection cycle increased to 54 days sales outstanding at January 31, 2011 as compared to 49"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1070,
+     "quote": "17,857"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1007,
+     "quote": "the Company receives requests from customers to hold product being purchased from us for the customers’ convenience."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The Other accrual fell by about 180,000 but total other accrued expenses rose year on year and warranty, commissions and in-transit balances are stable or higher; no sign of deliberate omission.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2602,
+     "quote": "625,260"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3542,
+     "quote": "our accounts payable balance was overstated due to clerical errors in processing which had accumulated over a period of years."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Releases are disclosed separately and tied to statute expiry, and the payable corrections went to opening equity rather than being released into income; the small 10-Q/10-K component difference leaves Q3 net income unchanged.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-12-13_2010-10-30",
+     "line": 916,
+     "quote": "of a previously unrecognized tax benefit as a result of the expiration of statutes of limitations."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1180,
+     "quote": "Third quarter fiscal year 2011 net income includes a tax benefit of $241,000 related to the resolution of a previously uncertain tax position and a benefit of $143,000"
+    },
+    {
+     "doc_id": "10q_2010-12-13_2010-10-30",
+     "line": 908,
+     "quote": "a benefit of $251,000 related to the favorable resolution of a previously uncertain tax position and a benefit"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3542,
+     "quote": "our accounts payable balance was overstated due to clerical errors in processing which had accumulated over a period of years."
+    }
+   ]
+  }
+ ]
+}

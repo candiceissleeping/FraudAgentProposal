@@ -1,0 +1,244 @@
+{
+ "probability": 0.08,
+ "summary": "The filings show no strong footprint of intentional misstatement: full-year receivables grew more slowly than revenue, unbilled receivables fell, internal control was reported effective and earnings and margins declined openly. The main open items are a fourth-quarter fall in the circuit cost accrual and network expense (partly offset by higher operations expense, suggesting a possible unexplained reclassification) and a tripled doubtful-account allowance with no specific explanation found.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accrued circuit cost / network and facilities expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Possible under-accrual or release of accrual at year end (earnings overstated in Q4): accrual fell 12,303 to 8,743 while revenue rose, and computed Q4 network expense fell to about 27.5 million from 28.7 million. The annual text also implies Tinet Q4 network cost of about 6.0 million against 8.2-8.9 million in Q1-Q3.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the accrual fall or the Q4 cost drop was found. By computation, Q4 operations expense rose about 2.6 million against Q3, so a classification shift between network and operations is plausible; total Q4 operating expense rose, and low Q4 operating cash flow is consistent with invoices being paid, but neither is confirmed by management or detail."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743 |"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 180,
+     "quote": "12,303 |"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1531,
+     "quote": "Network and Facilities Expenses. Network and facilities expenses increased to $28.7 million in the three months ended September 30, 2011, or 42.7% of revenue"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2665,
+     "quote": "Network and Facilities Expenses. Network and facilities expenses of $108.3 million for the year ended"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts / bad debt expense",
+   "signal_ids": [
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Allowance rose from 644 to 1,929 with 1,320 charged and only 35 of deductions; it could be an excess reserve (earnings understated) or a sign of collection problems (receivables still overstated).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific customer or aging explanation was found. A growing, newly acquired international customer base is plausible, and the amount is about 4% of net income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5346,
+     "quote": "1,320 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4129,
+     "quote": "46,325 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4151,
+     "quote": "46,991 |"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and receivables",
+   "signal_ids": [
+    "SQ2",
+    "SB7",
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible overstatement of revenue or receivables: receivables rose 7.1% in Q2 while revenue fell 2.0%, and revenue grew faster than several operating measures.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Most growth is Tinet, owned for one quarter in 2010 and a full year in 2011 (49.1 of 68.5 million); the rest matches billed minutes up 20.2% at a slightly lower rate. Full-year receivables grew less than revenue and unbilled receivables fell."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2656,
+     "quote": "This increase accounts for $49.1 million or 71.8% of the annual increase."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4134,
+     "quote": "2,037 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1"
+   ],
+   "why": "Receivables grew more slowly than revenue because the FY2010 revenue base held only one quarter of Tinet while the year-end balance already included it."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ6"
+   ],
+   "why": "Small differences (about 4-5% of net income) within normal collection timing."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB5",
+    "SB6",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20"
+   ],
+   "why": "The positive gaps follow mainly from the acquisition timing; excluding it, growth of about 10% on the combined base is at or below most operating measures."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB21",
+    "SB22"
+   ],
+   "why": "Small headcount or patent counts with no bearing on revenue reality."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The accrual and Q4 expense fall is present, but Q4 operations expense rose by a similar or larger amount, total operating expense rose, and Q4 operating cash flow was low, consistent with payment or reclassification. No carrier roll-forward is available. Q4 net income was also not unusually high (tax rate about 49%).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743 |"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 180,
+     "quote": "12,303 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The allowance build is real and unexplained, but it is small and no later release can be observed in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5346,
+     "quote": "1,320 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "On the filed figures, receivables grew less than revenue for the year, unbilled receivables fell, and growth is explained by Tinet and billed minutes. Call records and subsequent cash were not tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4134,
+     "quote": "2,037 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2656,
+     "quote": "This increase accounts for $49.1 million or 71.8% of the annual increase."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Projections and headroom are management's word beyond a 10% sensitivity, and units were created just before the test. By computation, about 31.5 million shares at the 10.69 price cited in the risk hypothesis exceeds book equity of 259.7 million, which weighs against a required impairment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2498,
+     "quote": "a quantitative assessment of the reporting units. Based on the analyses, the Company determined it was that the fair value of each reporting unit exceeded the respective carrying value"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Capital expenditures of 22.0 million are below depreciation and net property fell from 77,683 to 75,045, so there is no sign of cost capitalisation; no impairment trigger is evident in a profitable, cash-generating business.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2759,
+     "quote": "Our capital expenditures of $22.0 million, $18.4 million and $18.1 million in the years ended December 31, 2011, 2010 and 2009,"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The mid-year build and Q4 fall fit a reserve pattern, but the accrual also tracked higher Q2-Q3 cost levels and Q4 cash outflow suggests settlement; either way the year-end balance is lower, not held for later.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 180,
+     "quote": "12,303 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743 |"
+    }
+   ]
+  }
+ ]
+}

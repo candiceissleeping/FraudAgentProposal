@@ -1,0 +1,261 @@
+{
+ "probability": 0.08,
+ "summary": "The main unexplained item is the Q4 jump in gross margin (17.4% against 12.3%) alongside a finished-goods build, but it is modest, rests on an unaudited quarter, and does not turn the year from a large loss. Receivable and inventory gaps are small or have plausible causes, the auditor reported effective controls, and the biggest charges and estimate movements lower earnings, so intentional misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (finished goods, WIP) and cost of sales",
+   "signal_ids": [
+    "SQ4",
+    "SQ7",
+    "SQ10",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated and Q4 cost of sales understated: finished goods rose 20.2% against COGS up 6.0%, and Q4 gross profit was 17,213 against 10,795 in Q3 despite rising lead prices.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The 10-K explains only the full-year margin gain (mix, cost reductions, pricing, steadier lead). It gives no Q4 or finished-goods build explanation. Higher lead cost, FIFO timing and Asian growth are plausible but cannot be confirmed from the documents, and the stated pricing lag would predict pressure on margin, not a jump."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7626,
+     "quote": "17,213"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7625,
+     "quote": "10,795"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5507,
+     "quote": "37,654"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1575,
+     "quote": "practices, we currently estimate that there is a lag of up to six months before we fully recover pricing / lower direct material costs from these activities. Accordingly, in a period of rising lead costs we would expect our gross margins and results"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net sales and accounts receivable (Q4, Asia)",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ8",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q4 sales, the highest of eight quarters, could include shipments pulled forward or recorded before title passed, particularly in Asia.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites Asian growth and longer terms. Partly checkable: year-end receivables are below the level Q4 revenue would predict and the China advance fell from about 4,500 to 3,600, consistent with shipments, though neither proves cut-off."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2327,
+     "quote": "increase in accounts receivable is principally the result of customer mix and growth in Asia where terms are often longer."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3733,
+     "quote": "Accounts receivable, less allowance for doubtful accounts of $981 and $1,114"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Property, plant and equipment (impairment, useful lives)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Long-lived assets may be overstated: goodwill was written off in full amid losses, yet asset groupings showed no impairment apart from Leola, and longer machinery lives cut depreciation by about 1,500.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management states an assessment of asset groupings found no impairment; the life change is disclosed, predates the year (November 2009) and was audited. Cash-flow forecasts are not available to check."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1820,
+     "quote": "unit. Given the recent decrease in market capitalization and continuing operating losses, we tested for impairment on July 31, 2010. As a result, we first completed an assessment of our long-lived assets within the various asset groupings and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4860,
+     "quote": "were changed to 3—15 years on November 1, 2009. As a result, for the fiscal year ended January 31, 2011 depreciation expense included as cost of sales was reduced by approximately $1,500. This change in the fourth quarter of fiscal"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ9",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ31",
+    "SQ32"
+   ],
+   "why": "Small quarterly or annual movements relative to balances, consistent with lead price changes and ordinary timing."
+  },
+  {
+   "signal_ids": [
+    "SQ20",
+    "SQ25",
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ30",
+    "SQ33",
+    "SQ34",
+    "SQ35"
+   ],
+   "why": "Warranty and allowance differences are small (about 1% of the net loss or less); the Q4 warranty build lowers earnings."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "Accrued liabilities at FY2010 year end differ between the first 10-Q and the 10-K, which looks like a later reclassification of presentation; it has no shown earnings effect, though the reason was not verified."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17"
+   ],
+   "why": "Revenue growth of 5.7% is modest and explained by lead-linked pricing (LME 0.83 to 0.98), so flat capacity and headcount are unsurprising; the headquarters square footage change is not an operating capacity measure."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "A footprint exists (Q4 margin jump, finished-goods build) without a Q4-specific explanation, but annual inventory growth is only 6.2%, no evidence of overstatement was found, and the year-end balance was audited.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7626,
+     "quote": "17,213"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1861,
+     "quote": "$11,485 or 30.6% to $49,019 from $37,534. Margins increased to 13.8% from 11.2% in fiscal year 2010. Gross margin has improved over the prior year primarily due to product and customer mix improvements, cost reductions initiatives and increased"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q4 sales are high and attributed to Asia, but receivables fell below expectation in Q4, which weighs against a large uncollected pull-forward; cut-off cannot be tested from the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2320,
+     "quote": "decrease in accounts payable partially offset by improved credit terms on lead purchases in Asia, an increase in accounts receivable driven by strong fourth quarter fiscal year 2011 sales of $98,670 up from $88,400 in the fourth quarter of fiscal"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Q4 warranty provision is about 2,492 (5,751 less 3,259) against about 1,473 of spending, a possible cushion of about 1,000, but small, and the reserve had been falling for two years.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7838,
+     "quote": "5,751"
+    },
+    {
+     "doc_id": "10q_2010-12-10_2010-10-31",
+     "line": 1990,
+     "quote": "3,259"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "No impairment beyond Leola is management's judgement and cannot be recomputed; the useful-life change is disclosed and predates the year.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4860,
+     "quote": "were changed to 3—15 years on November 1, 2009. As a result, for the fiscal year ended January 31, 2011 depreciation expense included as cost of sales was reduced by approximately $1,500. This change in the fourth quarter of fiscal"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The allowance moved by at most a few hundred against a 56,146 loss, with write-offs of 729 explaining the reduction; it cannot be material.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4842,
+     "quote": "(729"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4851,
+     "quote": "981"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The full goodwill write-off follows a collapse in market capitalisation and is disclosed; the odd wording on implied fair value looks like a drafting error. Restructuring charges are small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1877,
+     "quote": "of $59,978 representing the full value of goodwill in the second quarter of fiscal year 2011. Also, as discussed below, as a result of the impairment charge the Company no longer has a deferred tax liability related to an indefinite lived"
+    }
+   ]
+  }
+ ]
+}

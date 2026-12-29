@@ -1,0 +1,292 @@
+{
+ "probability": 0.4,
+ "summary": "Receivables fell while revenue rose 53%, vehicle margins and segment profits look unusually high and rest largely on management's word, and large cash went into asset purchases. The documents do not contradict the recorded sales or cash, and the Q4 tax, inventory and allowance patterns look more like weak accounting than proven intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue, accounts receivable and reported cash collections (electric vehicle distributor/export and battery sales)",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SB1",
+    "SB3",
+    "SB9"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and profit may be overstated, with fictitious or recycled collections keeping receivables low. Vehicle gross margin is said to have risen from 33% to over 40%, and segment pre-tax margins are about 46% for batteries and 32% for vehicles.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a full year of Wuxi ZQ, distributor responsiveness, medium-capacity battery demand and cost control. No explanation for the fall in receivables was found, and no units or prices are reported to test growth or margin."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 645,
+     "quote": "efforts by our management to make Wuxi ZQ more responsive to the requirements of its distributors."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 717,
+     "quote": "the gross margin on our sales of electric vehicles was over 40%, compared to 33% in 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1195,
+     "quote": "16,084,366"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2007,
+     "quote": "7,813,327"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3562,
+     "quote": "the total receivable balance due from these customers was $2,338,250 representing 14.5% of total accounts receivable."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deposits for investment, construction in progress and property purchases",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Assets may be overstated, or cash may be leaving to nominee or related counterparties. About $10.0M more was paid toward the Shenzhen asset purchase, mostly to satisfy the seller's liabilities, for a business with about $11M revenue whose name shares 'Zhongqiang' with the company's subsidiaries. A $26.6M property contract followed and construction in progress rose from $4.9M to $13.2M.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Capacity expansion, with the acquisition completed in January 2011. No appraisal or related-party statement about the seller was found; title and site evidence could verify it but is not in the documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 70,
+     "quote": "of which $13.5 million was applied to satisfy liabilities of Shenzhen Zhongqiang."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2610,
+     "quote": "The Company made an initial payment plus deposit of $11,721,468"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2585,
+     "quote": "13,152,110"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4747,
+     "quote": "The purchase price will be approximately $26,619,000, or 176 million Renminbi."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Income tax expense and tax payable, interim quarters (Q1-Q3)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Interim net income was probably overstated by under-accrued tax: current tax was $0.7-0.9M in each of Q1-Q3 and $5.2M in Q4. The year-end rate reconciliation shows only a -0.5% benefit from Wuxi loss carryforwards, although the note says they were fully realised. The full-year figures absorb the charge.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Interim quarters sheltered Wuxi income with loss carryforwards and a valuation allowance release (shown in the Q3 note), but the year-end reconciliation does not bear out a benefit of that size. This looks like weak tax accounting rather than a year-end fraud."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3912,
+     "quote": "5.190.276"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3911,
+     "quote": "902,558"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3179,
+     "quote": "The entire benefits from the net operating loss carry-forwards are realized during the year ended December 31, 2010"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3155,
+     "quote": "-0.5%"
+    },
+    {
+     "doc_id": "10q_2010-11-15_2010-09-30",
+     "line": 1324,
+     "quote": "the valuation allowances were $10,249 and $3,074,202 as of September 30, 2010 and December 31, 2009"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ11"
+   ],
+   "why": "Inventory is small (about $5M against $51M COGS), and the year-on-year balance moves with COGS (SQ22 -0.4% of net income). The Q4 drawdown and margin dip are weak evidence only."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10"
+   ],
+   "why": "Rounding differences of $1-2."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX11",
+    "SX12"
+   ],
+   "why": "2009 comparatives changed, apparently by the disclosed restatement; not fiscal 2010 figures."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16"
+   ],
+   "why": "Flat patents, areas and types are weak capacity measures (stated vehicle capacity 500,000 a year), and headcount rose 38%."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (receivables down, very high margins). Refutation needs confirmations, bank statements and PRC filings not in the documents. Interest income looks roughly consistent with low deposit rates and part of the cash increase is the US equity raise.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 224,
+     "quote": "During 2010, Wuxi ZQ recorded $22 million in sales abroad, to complement $27 million within China."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2054,
+     "quote": "51,595,366"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q3 margin 53.1% then Q4 39.8%, with raw materials down and WIP up, but year-end inventory is small. No count or costing data.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2508,
+     "quote": "1,443,188"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2514,
+     "quote": "514,905"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The advance allowance rose to $1.17M in Q4 with no explanation found. MD&A speaks of a $296k reversal while the cash flow statement adds back the same amount as a provision. The sums are small against net income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2541,
+     "quote": "The allowance for these advances was $1,171,083 and $275,379"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 731,
+     "quote": "in 2010 we reversed $296,241 of allowance items"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1975,
+     "quote": "296,241"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "supported",
+   "why": "Nine-month China tax was $2.46M on $31.8M China pre-tax income, against $7.65M on $43.1M for the year. This supports interim under-accrual; intent is not shown.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-15_2010-09-30",
+     "line": 1260,
+     "quote": "2,460,585"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3049,
+     "quote": "7,650,861"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Large deposits and construction spending with unverified counterparties and pricing; nothing directly shows inflation or related-party flows.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2089,
+     "quote": "(9,957,588"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 354,
+     "quote": "The Shenzhen Zhongqiang facility is lease by Harbin ZQ from an unaffiliated party."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Accruals fell from $1.39M to $0.44M and the receivable allowance from $570k to $67k. Management attributes the reversal to collecting written-off accounts; amounts are small relative to earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2391,
+     "quote": "The allowance for accounts receivable is $67,392 and $570,182"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1283,
+     "quote": "441,220"
+    }
+   ]
+  }
+ ]
+}

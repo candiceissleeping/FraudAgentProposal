@@ -1,0 +1,246 @@
+{
+ "probability": 0.22,
+ "summary": "The main concern is revenue cut-off: receivables jumped in Q1 and Q2 and management repeatedly cites heavy sales late in the period, while operating cash flow was negative and the year ended in only a small profit. Year-end receivables (net of the insurance recovery) and gross margin look ordinary and no document contradicts the company, so the evidence raises risk above the base rate without showing intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Product revenue and trade receivables",
+   "signal_ids": [
+    "SQ3",
+    "SQ1",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue possibly recorded early (before title passed or with side terms) near quarter ends, especially Q1 2011; overstatement of revenue and receivables.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites growth and significant late-period sales. Q3 receivables fell 11% and year-end receivables less the $2.7 million insurance receivable are about 0.79 of Q4 revenue, the same as FY2010Q4, which partly supports collection; shipment timing and terms cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in accounts receivable was due to significant sales in the last two weeks of the quarter."
+    },
+    {
+     "doc_id": "10q_2011-11-07_2011-09-30",
+     "line": 2222,
+     "quote": "an increase in accounts receivable balances of $4.4 million. The increase in accounts receivable was due to revenue growth as well as significant sales in the"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2026,
+     "quote": "The increase in accounts receivable is due to revenue growth as well as significant sales in the last month of 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2197,
+     "quote": "title passes to the customer at either shipment from our facilities or"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories (finished goods, obsolescence reserve) and cost of revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ6",
+    "SQ8",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Finished goods doubled against cost of revenue up 27%; excess stock may be under-reserved or overstated, which would overstate earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Anticipated growth, a new inventory strategy and more sea shipping. Inventory levelled off in Q3 and Q4 and gross margin was stable, but the reasons for the build are only management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in inventories was related to anticipated product demand and planned larger quantities shipped"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2027,
+     "quote": "inventories relates to anticipated sales growth, as well as a change in our inventory management strategy"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Stock-based compensation on performance restricted stock and other judgemental accruals",
+   "signal_ids": [
+    "SQ27",
+    "SQ33"
+   ],
+   "hypothesis_ids": [
+    "H5",
+    "H3"
+   ],
+   "concern": "Q4 stock compensation fell to $142,000 from $734,000-$917,000 in earlier quarters, and warranty accrual was released or run down; these lift a small profit of $849,000.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The accounting policy provides for true-ups when performance conditions are not expected to be met, and forfeitures can also reduce expense; the documents reviewed do not quantify which caused the Q4 drop."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5807,
+     "quote": "Includes a non-cash expense for stock-based compensation of $142,000."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4519,
+     "quote": "the Company grants restricted stock awards to senior management with vesting contingent upon specified Company performance conditions."
+    },
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 890,
+     "quote": "Charge to prior warranty expense/accrual"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ16",
+    "SQ5"
+   ],
+   "why": "Year-end receivables include a $2.7 million insurance recovery; without it growth is close to revenue growth."
+  },
+  {
+   "signal_ids": [
+    "SQ24",
+    "SQ29",
+    "SQ30"
+   ],
+   "why": "Allowance is small in amount (577) and its rise lowers earnings."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ12"
+   ],
+   "why": "Year-end fall in WIP and slower raw material growth are consistent with completion into finished goods and are not an overstatement footprint on their own."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB11",
+    "SB12",
+    "SB17",
+    "SB20"
+   ],
+   "why": "Employees grew 18% against revenue 29% with outsourced assembly doubling capacity; patents and square footage do not drive revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Late-period sales, the Q1 receivable jump and negative cash flow fit the footprint, but Q3 receivables fell and adjusted year-end receivables are in line; no cut-off, side-term or later-reversal evidence is available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 1712,
+     "quote": "The increase in accounts receivable was due to significant sales in the last two weeks of the quarter."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2026,
+     "quote": "The increase in accounts receivable is due to revenue growth as well as significant sales in the last month of 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1131,
+     "quote": "and a receivable of $2.7 million, which is included in “trade and other accounts receivable”, for the amount payable by our insurance"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Finished goods doubled and the explanation is management's only; the reserve ratio slipped but the charge rose to 866 and margin was stable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2027,
+     "quote": "inventories relates to anticipated sales growth, as well as a change in our inventory management strategy"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5889,
+     "quote": "866"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Warranty balance is low (258) and a prior accrual was reversed in Q1, but amounts are small; the bankruptcy claim is accrued at the disclosed offer and DCIS non-accrual is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-05_2011-03-31",
+     "line": 890,
+     "quote": "Charge to prior warranty expense/accrual"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5690,
+     "quote": "current estimate of the range of loss on this matter is $500,000 to $1,000,000"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5700,
+     "quote": "At this time, the Company believes it is remote that it will incur any penalties, fines or other monetary settlements as a"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The customer settlement accrual follows an agreement in principle and the allowance is tied to a modest amount with a 12% customer concentration; no sign of an excessive cookie-jar reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5802,
+     "quote": "and a $2.6 million charge for the accrual for anticipated settlement of a legal matter."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3387,
+     "quote": "one customer accounted for 12% of total accounts receivable as of December 31, 2011."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The Q4 expense drop is large relative to net income, but the policy allows true-ups and the reason is not shown in what was read.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5807,
+     "quote": "Includes a non-cash expense for stock-based compensation of $142,000."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4519,
+     "quote": "the Company grants restricted stock awards to senior management with vesting contingent upon specified Company performance conditions."
+    }
+   ]
+  }
+ ]
+}

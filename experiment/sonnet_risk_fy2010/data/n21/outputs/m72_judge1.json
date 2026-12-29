@@ -1,0 +1,248 @@
+{
+ "probability": 0.06,
+ "summary": "The signals are mostly explained by a year-end receivables pattern that also appears at 2011 year end, strong full-year operating cash flow (37,137 against net income of 19,433) and disclosed restructuring payments. The unexplained fall in accrued customer rebates and the lower doubtful-accounts allowance are judgemental items worth follow-up, but neither shows evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accrued customer rebates and other accrued expenses",
+   "signal_ids": [
+    "SX1"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Rebate liability may be understated, or an earlier balance released, overstating 2012 revenue or earnings by up to about 3.9 million (roughly 20% of net income).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No rebate policy, roll-forward or explanation of the fall was found in the passages read or searched. The cash flow statement's accrual outflow (8,762) roughly agrees to the balance changes, which fits settlement but does not rule out a non-cash release. The SX1 difference of 6,042 equals the rebate balance, so it is a presentation change. The fall in other accruals is largely restructuring payments."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2124,
+     "quote": "Accrued customer rebates"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2125,
+     "quote": "| 2,145"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2126,
+     "quote": "| 6,042"
+    },
+    {
+     "doc_id": "10q_2012-05-08_2012-03-31",
+     "line": 224,
+     "quote": "| 25,278"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Net receivables and earnings may be overstated by an allowance that is too low (about 1.1 million, roughly 6% of net income).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The valuation schedule shows write-offs of 1,772 used the reserve while the charge to earnings rose to 637 from 428, so the fall is not from a lower charge than the prior year. The decline has run since 2010. No aging is given to test adequacy."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2899,
+     "quote": "| 637"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2901,
+     "quote": "| (1,772"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2908,
+     "quote": "| 428"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2920,
+     "quote": "One client accounted for approximately 22% and 26% of total accounts receivable as of December 31, 2012 and 2011 , respectively."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SB1",
+    "SB2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Period-end unbilled or early-recorded revenue could overstate revenue and receivables, most visibly in the Q1 build.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables end at 223.6 million against 222.9 million, with AR/quarterly revenue of 0.83 at both year ends, and Q4 operating cash flow is strong. The Q1-Q3 build and Q4 fall fit billing and collection timing. Headcount-based gaps are small for billable personnel (+5.3%) and fit the growth in pipeline work and the 200-position restructuring; bill rates themselves are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1666,
+     "quote": "The Company's accounts receivable balances were $223.6 million and $222.9 million as of December 31, 2012 and 2011 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1067,
+     "quote": "OGC revenue growth was primarily due to increased demand for pipeline-related inspection activities."
+    },
+    {
+     "doc_id": "10q_2012-05-08_2012-03-31",
+     "line": 2046,
+     "quote": "The increase in working capital requirements is primarily due to the timing of customer payments"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ10"
+   ],
+   "why": "Year-end receivables and DSO match the prior year end; full-year cash flow exceeds net income; a year-end overstatement footprint is absent."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Staff headcount fell because of the disclosed restructuring, which eliminated about 200 positions; revenue is driven by billable personnel."
+  },
+  {
+   "signal_ids": [
+    "SB2"
+   ],
+   "why": "Small gap, consistent with revenue mix toward lower-margin pipeline work; gross margin fell rather than rose."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "As a printing difference it equals the rebate balance being shown separately in the 10-K; the economic question is kept in issue 1."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "No year-end receivable build, strong Q4 cash, and lower gross margin. Unbilled balances and subsequent receipts cannot be checked from these documents, so this rests on the aggregate figures.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1666,
+     "quote": "The Company's accounts receivable balances were $223.6 million and $222.9 million as of December 31, 2012 and 2011 , respectively."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The rebate balance fell by about two thirds with no explanation found; no evidence shows whether it was paid, contractually changed or released.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2125,
+     "quote": "| 2,145"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2126,
+     "quote": "| 6,042"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Allowance fell, but through write-offs, with a higher charge than 2011; adequacy cannot be tested without aging, and the effect is small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2899,
+     "quote": "| 637"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2901,
+     "quote": "| (1,772"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Headroom of 6% and 5% makes the no-impairment result dependent on management assumptions, but it is disclosed openly and no contrary figures were found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1836,
+     "quote": "The PSS EMEA reporting unit had a fair value in excess of its carrying value of 6% and goodwill of $10.8 million ."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "No material reserve build: workers' compensation fell, the health accrual rose 0.9 million in a program begun in 2011, and the restructuring accrual was mostly paid in cash with a small disclosed adjustment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4529,
+     "quote": "The accrual for workers’ compensation estimated claims exposure was $2.0 million and $2.3 million as of December 31, 2012 and 2011 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3584,
+     "quote": "| (4,358"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The valuation allowance rose, UK benefits are fully reserved for cumulative losses, and net deferred tax assets fell to 9.0 million.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4435,
+     "quote": "This valuation allowance is primarily due to cumulative losses in the UK operations of the Subsidiary 2 business over the past 6 years."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4423,
+     "quote": "| 9,036"
+    }
+   ]
+  }
+ ]
+}

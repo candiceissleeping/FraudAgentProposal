@@ -1,0 +1,296 @@
+{
+ "probability": 0.05,
+ "summary": "The signals mostly reflect a cyclical downturn: sales fell 28%, the company reported a loss, inventory was run down with operating cash flow support, and inventory charges rose, none of which points to deliberately inflated results. The remaining judgement areas (reserve size, Q4 margin, warranty accrual, goodwill, tax allowance) rest partly on management's word but show no contradiction strong enough to indicate fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and excess/obsolete reserve (cost of sales)",
+   "signal_ids": [
+    "SQ3",
+    "SQ1",
+    "SQ2",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Charges of $8.9M (about $3.3M in Q4) lift the reserve to $28.1M while net inventory falls, which could be over-reserving (understated earnings); the reverse risk of unreserved slow stock is less supported. Q4 gross margin of 32.8% is the year's highest despite the lowest sales and that charge, and no Q4 explanation was found.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Changes in customer forecasts drove the charges and a one-year usage forecast is applied; the inventory decline agrees with the cash flow statement, and write-offs of $7.0M show disposals, but item-level usage cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 621,
+     "quote": "In 2012, 2011 and 2010, we recorded pre-tax inventory-related charges of approximately $8.9 million, $5.8 million, and $1.7 million,"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1354,
+     "quote": "We compute the majority of our excess and obsolete inventory reserve requirements using a one-year inventory usage forecast."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1480,
+     "quote": "inventory of $19.9 million; accounts payable of $5.5 million"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net sales, receivables and deferred revenue",
+   "signal_ids": [
+    "SQ5",
+    "SQ16",
+    "SQ21"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible early recognition (overstated revenue): receivables fell less than annual revenue and one customer was about 41% of nine-month sales; deferred revenue ended below the prior year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The annual gap compares with full-year revenue, whereas receivables to quarterly revenue only moved from 0.63 to 0.73; deferred revenue rose in Q4 (2.4M to 3.6M), so there was no year-end release, and operating cash flow was positive."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2702,
+     "quote": "In cases where a prior history of customer acceptance cannot be demonstrated or from sales where customer payment dates are not determinable and in the case of new products, revenue is deferred"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2716,
+     "quote": "At December 29, 2012, we had total deferred revenue of approximately $3.6 million and deferred profit of $2.1 million."
+    },
+    {
+     "doc_id": "10q_2012-11-05_2012-09-29",
+     "line": 1983,
+     "quote": "accounted for 41% of our total consolidated net sales"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued warranty (cost of sales)",
+   "signal_ids": [
+    "SQ24",
+    "SQ26",
+    "SQ30",
+    "SQ32"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Provisions of $4.2M below payments of $6.3M could understate the liability and the 2012 loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The ending balance fell 31% against revenue down 28%, and 2012 provisions (about 1.9% of sales) match the 2010 rate (6.1M), 2011 being the elevated year; the reliability claim itself is management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4352,
+     "quote": "4,214"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4353,
+     "quote": "10,987"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4354,
+     "quote": "6,071"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1482,
+     "quote": "liabilities was due to decreased business volume and improvements in equipment reliability primarily within our semiconductor equipment segment."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ22",
+    "SQ23",
+    "SQ27",
+    "SQ28"
+   ],
+   "why": "Quarter-to-quarter inventory timing against cost of sales; annual net inventory fell in line with cost of sales (-24.6% vs -26.6%)."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ25"
+   ],
+   "why": "Small receivable differences consistent with shipment timing."
+  },
+  {
+   "signal_ids": [
+    "SQ29",
+    "SQ31",
+    "SQ35",
+    "SQ36"
+   ],
+   "why": "Artefacts of mixing $ millions text figures with thousands."
+  },
+  {
+   "signal_ids": [
+    "SQ33",
+    "SQ34"
+   ],
+   "why": "Immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB7",
+    "SB9"
+   ],
+   "why": "Revenue fell while headcount and space held or grew, the opposite of the fraud pattern; year-end headcount and new sites plausibly include Ismeca, acquired just after year end (inference, not verified)."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Charges rose and inventory fell with cash flow support, which argues against avoidance of write-downs; the high Q4 margin is unexplained and item ageing is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 621,
+     "quote": "In 2012, 2011 and 2010, we recorded pre-tax inventory-related charges of approximately $8.9 million, $5.8 million, and $1.7 million,"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1354,
+     "quote": "We compute the majority of our excess and obsolete inventory reserve requirements using a one-year inventory usage forecast."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1480,
+     "quote": "inventory of $19.9 million; accounts payable of $5.5 million"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Reserve rose while inventory fell and charges increased in H2, but write-offs of $7.0M, a stated forecast method and a comparable 2011 charge ($5.8M) give no clear sign of a big bath; the $611K addition is footnoted as currency and reclass.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4950,
+     "quote": "8,884"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4952,
+     "quote": "7,008"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4958,
+     "quote": "Changes in reserve balances resulting from foreign currency impact and reclass from other reserves."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "No footprint of year-end pull-in: Q4 sales and receivables fell and deferred revenue rose in Q4; the Q3 drop in deferrals cannot be tested against acceptances.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2702,
+     "quote": "In cases where a prior history of customer acceptance cannot be demonstrated or from sales where customer payment dates are not determinable and in the case of new products, revenue is deferred"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2716,
+     "quote": "At December 29, 2012, we had total deferred revenue of approximately $3.6 million and deferred profit of $2.1 million."
+    },
+    {
+     "doc_id": "10q_2012-11-05_2012-09-29",
+     "line": 1983,
+     "quote": "accounted for 41% of our total consolidated net sales"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The provision rate is in line with 2010 and the balance moved with revenue.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4352,
+     "quote": "4,214"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4353,
+     "quote": "10,987"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4354,
+     "quote": "6,071"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1482,
+     "quote": "liabilities was due to decreased business volume and improvements in equipment reliability primarily within our semiconductor equipment segment."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No impairment despite an operating loss; management reports the October 1 test passed but gives no headroom, so it cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1261,
+     "quote": "and have determined there is no impairment as of October 1, 2012."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The allowance follows from the 2009 cumulative-loss position, a 2012 operating loss and weak conditions, and the possible 2013 reversal is disclosed openly.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1383,
+     "quote": "Notwithstanding our 36-month domestic, cumulative GAAP pretax income of approximately $5.0 million at the end of 2012, with (i) our operating loss in"
+    }
+   ]
+  }
+ ]
+}

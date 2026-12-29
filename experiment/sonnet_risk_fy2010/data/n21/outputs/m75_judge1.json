@@ -1,0 +1,235 @@
+{
+ "probability": 0.05,
+ "summary": "The program signals show no quarterly gaps or cross-document differences, and the revenue versus nonfinancial gaps are expected for a life insurer whose revenue is driven by investment income and derivative fair values. The main risks are judgmental estimates (DAC/DSI, mortgage allowance, impairments), where the documents show no clear footprint of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Deferred policy acquisition costs and deferred sales inducements (amortization)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "The asset (about $2.98 billion) could be overstated and expense understated if long-horizon gross profit assumptions are optimistic or a needed unlocking is withheld; a 10% change in gross profits moves it by $61-69 million, above 2010 net income of $42.9 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management reports a small 2010 unlocking. Amortization excluding derivative, gain/OTTI and settlement effects rose about 22% (236.9 to 289.0 million), against 18% growth in average account values, which argues against slowed amortization. The underlying assumptions cannot be independently checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4727,
+     "quote": "The impact of unlocking during 2010 was a $0.3 million increase in the amortization of deferred sales inducements and a $1.4 million increase in amortization of deferred policy acquisition costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4728,
+     "quote": "a 10% decrease in estimated gross profits for all future years would result in a $69.2 million decrease in the combined December 31, 2010 balances"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1429,
+     "quote": "amortization would have been $189.1 million, $160.9 million and $144.2 million for 2010, 2009 and 2008 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1420,
+     "quote": "amortization would have been $99.9 million, $76.0 million and $52.4 million for 2010, 2009 and 2008 , respectively."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Commercial mortgage loan loss allowance",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "The allowance could be too low, or losses recognized late: most of the 2010 provision of $15.2 million beyond the $6.2 million booked through September fell in Q4, and the general factor applies only to workout and delinquent loans.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Year-end rise is tied to seven loans in foreclosure ($11.1 million specific allowance) and the general allowance; Q2 to Q3 fall is consistent with charge-offs on foreclosure. Collateral values are not checkable. The amounts are small relative to the $2.6 billion portfolio, and the direction of the Q4 entry is conservative for the annual figures."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8634,
+     "quote": "(15,225"
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 3612,
+     "quote": "he three and nine months ended September 30, 2010 , respectively, and $5.5 million and $6.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8616,
+     "quote": "Beginning in 2010, we have calculated a general loan loss allowance on the cumulative outstanding principal on loans making up the group of loans currently in workout terms and loans currently more than 60 days past due."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Other than temporary impairment on fixed maturity securities (mainly RMBS)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Credit losses could be understated through modelled default and severity assumptions; charges were low in Q1-Q3, including around the September note issue, and concentrated in Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower 2010 impairments are attributed to security-level cash flow modelling of RMBS; ranges of assumptions are disclosed but the cash flows cannot be reproduced. The audited Q4 charge of $15.8 million shows losses were not being suppressed at year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1385,
+     "quote": "Net OTTI losses recognized in operations decreased to $23.9 million in 2010 and decreased to $86.8 million in 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10160,
+     "quote": "(15,836"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3576,
+     "quote": "In the case of residential mortgage backed securities, we considered the ratings downgrades, increased default and loss severity projections, actual defaults, and expected cash flow projections"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB5"
+   ],
+   "why": "Revenue growth of 8.1% comes from net investment income (+11%) on a larger invested asset base funded by 27% higher annuity deposits, partly offset by derivative changes; headcount, agent and state counts do not drive it."
+  },
+  {
+   "signal_ids": [
+    "SB4"
+   ],
+   "why": "Negative gap: this agent measure grew faster than revenue, which does not indicate inflated revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Amortization before market adjustments grew faster than average account values and unlocking is disclosed, so there is no footprint of slowed amortization; the assumptions themselves cannot be verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4727,
+     "quote": "The impact of unlocking during 2010 was a $0.3 million increase in the amortization of deferred sales inducements and a $1.4 million increase in amortization of deferred policy acquisition costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1429,
+     "quote": "amortization would have been $189.1 million, $160.9 million and $144.2 million for 2010, 2009 and 2008 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1420,
+     "quote": "amortization would have been $99.9 million, $76.0 million and $52.4 million for 2010, 2009 and 2008 , respectively."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Deferred commissions were about 8.4% of gross deposits in 2010 vs 8.1% in 2009 (9.3% vs 10.2% of net deposits); sales inducements were about 7.9% vs 8.0% of gross deposits. Policy issue costs rose faster (12.0 vs 8.1 million) but are immaterial.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9116,
+     "quote": "390,631"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1202,
+     "quote": "3,677,558"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The change is explained by lower discount rates and index-driven expected credits, in directions consistent with the derivative gains, and it is excluded from non-GAAP operating income; the model value cannot be independently reproduced, but no contradiction was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1421,
+     "quote": "The primary reason for the increase in the change in fair value of fixed index annuity embedded derivatives in 2010 was decreases in the discount rates used in estimating our liability for policy growth"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4722,
+     "quote": "were to increase by100 basis points, our reserves for fixed index annuities would decrease by $131.6 million"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Impairments fell sharply and were back-loaded to Q4, but the fall follows a very heavy 2008-2009 and the watch list at year end is small; RMBS cash flow assumptions are not checkable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1385,
+     "quote": "Net OTTI losses recognized in operations decreased to $23.9 million in 2010 and decreased to $86.8 million in 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10160,
+     "quote": "(15,836"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3576,
+     "quote": "In the case of residential mortgage backed securities, we considered the ratings downgrades, increased default and loss severity projections, actual defaults, and expected cash flow projections"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Q1-Q3 and year-end figures reconcile on one basis (5.3 + 6.2 provision - charge-offs = 7.2 at Q3), so the Q3 fall has an arithmetic explanation; the large Q4 provision and collateral values rest on management. Effect is modest.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 3612,
+     "quote": "he three and nine months ended September 30, 2010 , respectively, and $5.5 million and $6.5 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8634,
+     "quote": "(15,225"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8616,
+     "quote": "Beginning in 2010, we have calculated a general loan loss allowance on the cumulative outstanding principal on loans making up the group of loans currently in workout terms and loans currently more than 60 days past due."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The $48.0 million accrual matches the settlement terms (36 + 11 + 0.95 + 0.05) reached in January 2011 and preliminarily approved in March 2011; no release or padding is visible. The second case remains disclosed without accrual, a legal judgement with no contrary evidence.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10001,
+     "quote": "These amounts have been recorded as an other liability in the consolidated balance sheet at December 31, 2010."
+    }
+   ]
+  }
+ ]
+}

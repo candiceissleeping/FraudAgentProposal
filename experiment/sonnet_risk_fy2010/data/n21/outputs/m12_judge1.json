@@ -1,0 +1,318 @@
+{
+ "probability": 0.04,
+ "summary": "The large quarterly receivable and inventory gaps are explained by checkable figures (acquisitions such as Provet, the 53rd week, year-end seasonality, and cash-flow changes net of acquisitions), and annual operating cash flow (554.6 million) well exceeds net income (404.7 million). No hypothesis has a supported footprint of intentional overstatement; rebate accruals and the inventory reserve remain only untestable from the filings, which by itself is not evidence of fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Supplier rebate accruals / cost of sales",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Forecast-based tiered rebates could be over-accrued, understating cost of sales; the rebate receivable is not separately disclosed, so it cannot be tested from the documents.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "No footprint: year-end prepaid and other rose about 9% (214,013 to 234,157) against 14% growth in cost of sales, distribution margin fell rather than rose, and Q4 margin shows no lift over Q4 2010. This is indirect; the accrual itself is not verifiable."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2982,
+     "quote": "The factors we consider in estimating supplier rebate accruals include forecasted inventory purchases and sales in conjunction with supplier rebate contract terms which generally provide for increasing rebates based on either increased purchase or sales volume."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3114,
+     "quote": "234,157"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "Healthcare distribution gross profit margin decreased to 27.2% for the year ended December 31, 2011 from 27.8% for the comparable prior year period."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Reserve for doubtful accounts and sales returns",
+   "signal_ids": [
+    "SQ10",
+    "SQ11"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The reserve rose 17% with flat net receivables, possibly over-reserving (earnings understated) or reflecting higher returns exposure; the gap is about 9.4 million, roughly 2% of net income.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific reason for the increase was found. Schedule II shows it came mainly through charges to net sales for returns (9,665), while bad-debt expense (6,156) was about equal to write-offs (6,235)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7604,
+     "quote": "9,665"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7648,
+     "quote": "Amounts charged to net sales primarily relate to increases in allowances for sales returns."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7602,
+     "quote": "6,156"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7606,
+     "quote": "(6,235"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable and net sales (cut-off)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ5",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Swings against revenue, including higher Q1 days sales outstanding (42.7 vs 39.6), could point to timing of revenue; the year-end pattern does not.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Q1 cash flow shows receivables falling net of acquisitions (10,990 inflow), so the balance increase comes from acquired businesses and currency. Q4 implies an inflow of about 87 million (36,204 full year less -50,785 nine months), i.e. cash collection, and year-end days sales outstanding is nearly flat. The extra week inflates the Q4 driver."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-03_2011-03-26",
+     "line": 2396,
+     "quote": "Our accounts receivable days sales outstanding from operations increased to 42.7 days as of March 26, 2011 from 39.6 days as of March 27, 2010."
+    },
+    {
+     "doc_id": "10q_2011-05-03_2011-03-26",
+     "line": 733,
+     "quote": "10,990"
+    },
+    {
+     "doc_id": "10q_2011-11-01_2011-09-24",
+     "line": 828,
+     "quote": "(50,785"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4153,
+     "quote": "36,204"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our accounts receivable days sales outstanding from operations increased to 40.6 days as of December 31, 2011 from 40.4 days as of December 25, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2187,
+     "quote": "4.5% increase in internally generated revenue, 1.5% impact from extra week and 4.9% growth from acquisitions"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ5",
+    "SQ7",
+    "SQ9"
+   ],
+   "why": "Cash-flow receivable changes net of acquisitions corroborate collection; Provet and other acquisitions, currency, the 53rd week and seasonality explain the gaps; days sales outstanding 40.6 vs 40.4."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ6",
+    "SQ8",
+    "SQ12"
+   ],
+   "why": "Q1 inventory cash outflow was only 6,944 against a 60 million balance rise, so most came from acquisitions and currency; later quarters are flat or below the cost-of-sales driver and year-end turns improved to 6.6."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ11",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Small relative to earnings (about 2% of net income) and in the direction of lowering income."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB21",
+    "SB22",
+    "SB23",
+    "SB24",
+    "SB25",
+    "SB26",
+    "SB27",
+    "SB28",
+    "SB29",
+    "SB30",
+    "SB31",
+    "SB32"
+   ],
+   "why": "Reported growth of 13.3% includes only 4.5% internal growth; with acquisitions, extra week and currency, growth is in line with employees (+11.1%) and customers (+10.7%). Flat SKU and square-footage figures are rounded or capacity measures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "No footprint in year-end prepaid and other, margins or cash flow (interim prepaid rose then reversed at year end); rebate receivable and accrual lookback are not disclosed, so it cannot be affirmatively refuted.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2982,
+     "quote": "The factors we consider in estimating supplier rebate accruals include forecasted inventory purchases and sales in conjunction with supplier rebate contract terms which generally provide for increasing rebates based on either increased purchase or sales volume."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3114,
+     "quote": "234,157"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "Healthcare distribution gross profit margin decreased to 27.2% for the year ended December 31, 2011 from 27.8% for the comparable prior year period."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2671,
+     "quote": "Net cash flow provided by operating activities was $554.6 million for the year ended December 31, 2011, compared to $395.5 million for the comparable prior year period."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Year-end receivables fell with a matching cash inflow and flat days sales outstanding; no year-end receivable build. Post-year-end returns cannot be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4153,
+     "quote": "36,204"
+    },
+    {
+     "doc_id": "10q_2011-11-01_2011-09-24",
+     "line": 828,
+     "quote": "(50,785"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our accounts receivable days sales outstanding from operations increased to 40.6 days as of December 31, 2011 from 40.4 days as of December 25, 2010."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Q1 increase is mostly acquired inventory and currency (small cash outflow), consistent with Provet on the first day of the year; annual inventory grew less than cost of sales and margin decline is consistent with animal health mix. The reserve itself is undisclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-03_2011-03-26",
+     "line": 1435,
+     "quote": "On December 31, 2010, we acquired 100% of the outstanding shares of Provet Holdings Limited (ASX: PVT)"
+    },
+    {
+     "doc_id": "10q_2011-05-03_2011-03-26",
+     "line": 738,
+     "quote": "(6,944"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4159,
+     "quote": "(44,155"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "Healthcare distribution gross profit margin decreased to 27.2% for the year ended December 31, 2011 from 27.8% for the comparable prior year period."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The reserve build is present, mainly through sales-return charges, but small (about 2% of net income) and without evidence of intent; its release can only be seen in later periods.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7604,
+     "quote": "9,665"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7648,
+     "quote": "Amounts charged to net sales primarily relate to increases in allowances for sales returns."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7606,
+     "quote": "(6,235"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "No footprint found: distribution and technology margins fell rather than showing an unexplained acquired-unit lift, goodwill growth is consistent with acquisitions (Provet 27.0 and others 38.8 million), and no impairment indicators were seen. Valuation reports were not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5395,
+     "quote": "As a result of the acquisition, we recorded $27.0 million of goodwill."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2978,
+     "quote": "the results of our goodwill impairment analysis did not result in any impairments."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "Healthcare distribution gross profit margin decreased to 27.2% for the year ended December 31, 2011 from 27.8% for the comparable prior year period."
+    }
+   ]
+  }
+ ]
+}

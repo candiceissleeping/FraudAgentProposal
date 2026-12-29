@@ -1,0 +1,282 @@
+{
+ "probability": 0.08,
+ "summary": "The main anomaly is receivables and unbilled revenue growing about 37.6% against 8.4% revenue growth, partly explained by the Pinnacle acquisition and otherwise mostly by management's word on project timing and slower wireless collection. Positive full-year and Q4 operating cash flow, continued net loss and no evident target being met point to a low likelihood of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "E&C revenue / unbilled revenue and accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and unbilled receivables may be overstated through percentage-of-completion, milestone or unit judgements, including at Pinnacle. By subtraction, Pinnacle's Q4 operating income was about 2.8 million on about 12.3 million of revenue, against 0.2 million on 16.2 million before Q4, while its earnout depends on EBITDA.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Pinnacle acquisition (4,313 receivables acquired, verifiable but covers only part of the 25,008 increase), wireline project receivables, Fulfillment timing and longer wireless collection (management's word). No aging or subsequent-billing data is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3880,
+     "quote": "Unbilled revenue | 34,280 | 24,837 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2330,
+     "quote": "and the longer collection period in the wireless business combined with the overall"
+    },
+    {
+     "doc_id": "10q_2011-11-15_2011-10-01",
+     "line": 2798,
+     "quote": "which is the result of higher project-based receivables within the wireline business, the addition of Pinnacle and timing within the Fulfillment segment"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3579,
+     "quote": "31, 2011, the acquisition of Pinnacle contributed revenue of approximately $28.5 million and operating income of"
+    },
+    {
+     "doc_id": "10q_2011-11-15_2011-10-01",
+     "line": 1040,
+     "quote": "the acquisition of Pinnacle contributed revenue of approximately $9.9 million and $16.2 million and operating income of $0.3 million and $0.2 million, respectively."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill (reporting unit with under 5% headroom)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Goodwill may be overstated if growth forecasts were set high enough to avoid an impairment of up to about 25.5 million, which exceeds the year's net loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Headroom is attributed to a short-term revenue decline, with projected growth from existing customers. The forecasts and valuation inputs cannot be checked, although the thin headroom is openly disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 945,
+     "quote": "carrying value by less than 5%. The reporting unit’s goodwill at December 31, 2011 is approximately $25.5 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 942,
+     "quote": "of the reporting unit is supported by projected growth in revenue from existing customers and overall predicted market"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Cost of revenues and accrued costs (Fulfillment gross margin)",
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "Fulfillment margin rose from 19.3% to 23.2%, which could reflect costs omitted or deferred. The increases in accrued subcontractor and insurance costs argue against this.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Operational improvements, field technology and dispatch cost reductions; no unit-level productivity data to verify it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1755,
+     "quote": "This increase is primarily related to the operational improvements in various fulfillment markets and profitability improvements"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4119,
+     "quote": "Accrued subcontractor costs | 3,071 | 1,441 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4121,
+     "quote": "Accrued insurance reserves | 13,659 | 11,073 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1494,
+     "quote": "in periods subsequent to those being reported, are recorded in the subsequent reporting period."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Q2 and Q3 receivable differences are small (under 2% of the balance) and Q2 includes the Pinnacle acquisition."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ11",
+    "SQ12"
+   ],
+   "why": "Allowance differences are under 1 million, small relative to the company, and provision roughly tracks write-offs."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ10",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Inventory moves closely with cost of revenues."
+  },
+  {
+   "signal_ids": [
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12",
+    "SX13",
+    "SX14",
+    "SX15"
+   ],
+   "why": "The revenue and gross profit differences follow the disclosed Q4 discontinued-operations reclassification; the FY2010 sum differences appear to come from the same mix of presentations."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "A 160 thousand change in prior-year accrued liabilities, immaterial and probably a purchase-price or presentation adjustment (not confirmed)."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Revenue did not outgrow the workforce; flat offices and space are weak capacity measures for 8.4% growth."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Receivable and unbilled growth and the strong Pinnacle Q4 are consistent with it. Partial acquisition effect, 8.6 million operating cash inflow and Q4 receivables up only 3% weigh against, but no aging, subsequent billing or cost-to-complete look-back is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3880,
+     "quote": "Unbilled revenue | 34,280 | 24,837 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3579,
+     "quote": "31, 2011, the acquisition of Pinnacle contributed revenue of approximately $28.5 million and operating income of"
+    },
+    {
+     "doc_id": "10q_2011-11-15_2011-10-01",
+     "line": 1040,
+     "quote": "the acquisition of Pinnacle contributed revenue of approximately $9.9 million and $16.2 million and operating income of $0.3 million and $0.2 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3886,
+     "quote": "the value of services rendered to customers not billed as of the balance sheet date. Unbilled revenue is generally billed within"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Allowance grew more slowly than receivables and provision fell, but the dollar gap is under 1 million and write-offs were below provision; aging is not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3897,
+     "quote": "Provision | 1,678 | 1,895 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Headroom under 5% rests on forecasts that cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 945,
+     "quote": "carrying value by less than 5%. The reporting unit’s goodwill at December 31, 2011 is approximately $25.5 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 942,
+     "quote": "of the reporting unit is supported by projected growth in revenue from existing customers and overall predicted market"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The margin step-up has only management's explanation, but accrued subcontractor costs more than doubled, against under-accrual.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1755,
+     "quote": "This increase is primarily related to the operational improvements in various fulfillment markets and profitability improvements"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4119,
+     "quote": "Accrued subcontractor costs | 3,071 | 1,441 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Insurance reserves rose 23% against 8.4% revenue growth, but total workforce rose 28% and no claims or actuarial data is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4121,
+     "quote": "Accrued insurance reserves | 13,659 | 11,073 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Acquisition-date contingent consideration was revised from 23.9 to 25.8 million into goodwill, which the company attributes to finalizing fair value; 3.6 million was also expensed. The split cannot be tested but is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3555,
+     "quote": "Adjustments to the preliminary purchase price were attributable primarily to the finalization of the"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "probability": 0.05,
+ "summary": "Intentional material misstatement looks unlikely: the main signal (receivables outgrowing revenue in Q1-Q2) levelled off in Q3-Q4, second-half operating cash flow was strong, year-end cash rose by 2.2 million and revenue growth is well below headcount growth. The residual doubt is the year-end receivable concentration on one customer group with no allowance and no company explanation of why it grew faster than that group's revenue.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accounts receivable and time-and-materials revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of revenue and receivables, e.g. unapproved or not-yet-worked hours. Receivables rose 18.1% and 20.8% in Q1 and Q2 against revenue up 2.0% and 10.7%, and the global group's share of receivables went from 37% to 51% while its share of revenue moved only from 52% to 54% (implied receivables about 1.8m to 3.9m).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The company gives no explanation of the collection period. Figures partly support a benign one: growth in volume (employees 125 to 220), receivables growing no faster than revenue in Q3-Q4 overall, operating cash flow of 1.14m and 1.52m in Q3 and Q4, and slower payment by a large customer group. Collections after year end and timesheet support cannot be checked from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 128,
+     "quote": "5,746,945"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 132,
+     "quote": "6,944,808"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1736,
+     "quote": "7,580,167"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3216,
+     "quote": "At October 31, 2012 and 2011 amounts due from this global group of affiliated companies represented 51% and 37% of total accounts receivable balance, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 851,
+     "quote": "Revenues for the year ended October 31, 2012 were $29.2 million, an increase of approximately $9.6 million, or 46.6%, when compared to last year."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 302,
+     "quote": "We employ approximately 220 employees, all of whom are full time employees."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2368,
+     "quote": "(2,735,046"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable valuation (no allowance, direct write-off)",
+   "signal_ids": [
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible overstatement of receivables and earnings if disputed or aged balances are carried at face value; 7.6m is about half of total assets and no allowance is kept.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says all receivables are fully collectible and customers are high quality large manufacturers. No aging or later collection data is given, although cash generation in the second half is consistent with collection."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3213,
+     "quote": "Management deems all its accounts receivable to be fully collectible, and, as such, does not maintain any allowances for uncollectible receivables."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3216,
+     "quote": "At October 31, 2012 and 2011 amounts due from this global group of affiliated companies represented 51% and 37% of total accounts receivable balance, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1736,
+     "quote": "7,580,167"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts payable and accrued expenses / cost of services",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "The combined accrual line jumped from 1.81m at 31 July to 2.56m at year end, which could be a year-end cushion or a catch-up of costs under-accrued in the interim quarters; direction is uncertain and the amount is moderate.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No breakdown or explanation of the accrual line is given. Year-end bonuses and higher activity are plausible, and the line also rose strongly in fiscal 2011 (1.21m to 1.94m)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-09-14_2012-07-31",
+     "line": 185,
+     "quote": "1,814,172"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1790,
+     "quote": "2,562,462"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1792,
+     "quote": "1,941,658"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew more slowly than revenue in Q3 and roughly in line in Q4; these run against inflation of receivables late in the year."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "why": "Headcount and professional team grew faster than revenue, which supports the revenue growth."
+  },
+  {
+   "signal_ids": [
+    "SB3"
+   ],
+   "why": "The count of about 25 large clients is a rounded descriptive figure; a time-and-materials firm can grow by billing more professionals to the same clients."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The Q1-Q2 receivable build and the higher group concentration are a possible footprint, but the gap stopped widening, second-half cash flow was strong and headcount supports the revenue. Customer confirmations and subsequent receipts are not available, so it leans toward refuted without being proven.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 128,
+     "quote": "5,746,945"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 132,
+     "quote": "6,944,808"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3216,
+     "quote": "At October 31, 2012 and 2011 amounts due from this global group of affiliated companies represented 51% and 37% of total accounts receivable balance, respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 302,
+     "quote": "We employ approximately 220 employees, all of whom are full time employees."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No allowance and no aging, so collectibility rests on management; no write-offs or disputes are disclosed, and the Ireland rate pressure relates to a small segment whose revenue was flat.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3213,
+     "quote": "Management deems all its accounts receivable to be fully collectible, and, as such, does not maintain any allowances for uncollectible receivables."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2644,
+     "quote": "the administrator requested the decrease of billable margins to an already reduced billing structure"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The year-end rise in the accrual line is a footprint, but Q4 gross margin of 32.2% is only modestly below earlier quarters and no later release can be observed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-09-14_2012-07-31",
+     "line": 185,
+     "quote": "1,814,172"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1790,
+     "quote": "2,562,462"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Interim accruals were flat while revenue rose, with a Q4 increase, but gross margins were stable (about 34-35%) in Q1-Q3 and annual results are unaffected by interim timing.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-03-16_2012-01-31",
+     "line": 164,
+     "quote": "1,704,509"
+    },
+    {
+     "doc_id": "10q_2012-06-14_2012-04-30",
+     "line": 168,
+     "quote": "1,849,681"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1790,
+     "quote": "2,562,462"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The effective rate rose from 8.8% to 18.6% and is consistent with U.S. pretax income of 2.4m taxed at federal rates plus low-rate grant income; 1.54m of taxes paid in cash explains the lower payable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2751,
+     "quote": "18.6"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2485,
+     "quote": "1,543,021"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3290,
+     "quote": "2,407,190"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The Lab lost money in both years with no impairment and no cash-flow analysis shown, but Lab revenue grew and the carrying amount at stake is small against net income of 4.7m.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3306,
+     "quote": "(381,406"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2579,
+     "quote": "Based on management estimates, no impairment of the operating properties was present."
+    }
+   ]
+  }
+ ]
+}

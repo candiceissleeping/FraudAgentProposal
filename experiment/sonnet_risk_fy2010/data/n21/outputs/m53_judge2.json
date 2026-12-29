@@ -1,0 +1,298 @@
+{
+ "probability": 0.07,
+ "summary": "The main signals are a Q4 jump in receivables and a fall in inventory, both consistent with shipments from backlog, in a loss year with no borrowing, no new financing and no earnings target close to being met. There is no restatement-type inconsistency or contradicted explanation (the 10-Q/A only fixed the interactive data file), though Q4 cut-off and inventory valuation cannot be verified from the filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Net sales and accounts receivable (Q4 cut-off)",
+   "signal_ids": [
+    "SQ4",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Q4 sales and year-end receivables could be overstated by early or unsupported late-September shipments: receivables rose 44% on 11.8% revenue growth, and a sales officer earned the maximum sales-target bonus.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Project shipments out of backlog late in the quarter. Backlog fell from $5.1M to $3.1M, and derived Q4 order intake (about $11.2M) plus that drawdown roughly equals Q4 sales of $13.1M. Backlog and intake are unaudited management figures, and no later cash collections are available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1171,
+     "quote": "9,553,385"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 429,
+     "quote": "6,633,042"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 912,
+     "quote": "The backlog of unfilled orders increased $369,000 to $5.1 million at June 30, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 256,
+     "quote": "The backlog of unfilled orders was $3.1 million at September 30, 2012 compared with $4.7 million at September 30, 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 405,
+     "quote": "Mr. McGowan earned his maximum bonus under such plan for fiscal 2012."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and cost of sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ6",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "The 22% Q4 inventory drop could hide either stock carried too high in Q1-Q3 or a year-end write-down; no reserve balance or write-down charge is disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The new-product-line build reported in Q1 was followed by high Q4 shipments from backlog. The cash flow statement shows the inventory reduction, and Q4 gross margin (38.8% against 39.7-39.9%) leaves room for only a small write-down. The margin check does not show how the remaining stock is valued."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1187,
+     "quote": "9,303,273"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 445,
+     "quote": "11,933,667"
+    },
+    {
+     "doc_id": "10q_2012-02-13_2011-12-31",
+     "line": 736,
+     "quote": "Inventory increases for the period included additional stocks held for the introduction of certain new product lines."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 275,
+     "quote": "$2.2 million of cash provided by a reduction in inventories"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 286,
+     "quote": "The Company writes down its inventory for estimated obsolescence and slow moving inventory equal to the difference between the carrying cost of inventory and the estimated net realizable market value"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 257,
+     "quote": "Gross profit margins for 2012 increased to 39.5% compared with 38.6% in 2011."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ15",
+    "SQ20"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The allowance fell while receivables rose, so bad-debt expense could be slightly understated; the amounts are small (about $0.3-0.56M against a proportional expectation).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No roll-forward or write-off figure was found. The allowance is still about 10% of gross receivables, so write-offs or new receivables that are current could explain the change."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1170,
+     "quote": "Accounts receivable (less allowance of $1,030,000 in 2012 and $1,089,000 in 2011)"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 727,
+     "quote": "Accounts receivable is stated net of an allowance for uncollectible accounts of $1,105,000 and $1,089,000 as of June 30, 2012 and September 30, 2011 , respectively."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue grew only 5% while headcount fell under an announced cost reduction programme; facilities are unchanged owned space."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ12",
+    "SQ14",
+    "SQ17"
+   ],
+   "why": "The Q1 inventory build is explained by stock for new product lines and is consistent with operating cash outflow; it later reversed."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ11",
+    "SQ21"
+   ],
+   "why": "Ordinary quarter-to-quarter timing of project shipments; the Q3 fall in receivables shows collections."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ10",
+    "SQ16",
+    "SQ18",
+    "SQ19",
+    "SQ22",
+    "SQ23",
+    "SQ25",
+    "SQ27",
+    "SQ28",
+    "SQ30"
+   ],
+   "why": "Small, or components of the total inventory movement already covered in issue 2."
+  },
+  {
+   "signal_ids": [
+    "SQ24",
+    "SQ26",
+    "SQ29"
+   ],
+   "why": "Allowance nearly flat in interim quarters; amounts immaterial."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The receivables footprint is present, but the backlog drawdown, order intake, lower inventory and higher domestic sales are consistent with real late-quarter shipments. No subsequent-period returns or collections are in the permitted documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1171,
+     "quote": "9,553,385"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 912,
+     "quote": "The backlog of unfilled orders increased $369,000 to $5.1 million at June 30, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 256,
+     "quote": "The backlog of unfilled orders was $3.1 million at September 30, 2012 compared with $4.7 million at September 30, 2011."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The Q4 decline comes with high shipments and only a slightly lower margin, which argues against a large hidden overstatement. Item ageing and net realizable value cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-02-13_2011-12-31",
+     "line": 736,
+     "quote": "Inventory increases for the period included additional stocks held for the introduction of certain new product lines."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1187,
+     "quote": "9,303,273"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 257,
+     "quote": "Gross profit margins for 2012 increased to 39.5% compared with 38.6% in 2011."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Q4 gross margin of 38.8% is within about one point of earlier quarters, so no large excess write-down hit cost of sales. The inventory fall appears as operating cash provided.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 275,
+     "quote": "$2.2 million of cash provided by a reduction in inventories"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 257,
+     "quote": "Gross profit margins for 2012 increased to 39.5% compared with 38.6% in 2011."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Coverage fell, but the amount is small and coverage remains high; no write-off detail is printed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1170,
+     "quote": "Accounts receivable (less allowance of $1,030,000 in 2012 and $1,089,000 in 2011)"
+    },
+    {
+     "doc_id": "10q_2012-08-07_2012-06-30",
+     "line": 727,
+     "quote": "Accounts receivable is stated net of an allowance for uncollectible accounts of $1,105,000 and $1,089,000 as of June 30, 2012 and September 30, 2011 , respectively."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Accrued compensation rose about $0.5M in Q4; the $0.3M fiscal 2012 severance charge may account for part of it, though its timing and unpaid balance are not shown. Accrued expenses moved little.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1245,
+     "quote": "2,505,744"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 258,
+     "quote": "the Company recognized $300,000 of severance charges on certain staff reductions"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Operating losses are an indicator, but the loss narrowed sharply, the main assets are owned property and no signal or document figure shows impairment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 259,
+     "quote": "The Company incurred an operating loss of $1.4 million for fiscal 2012 compared with an operating loss of $9.5 million for fiscal 2011."
+    }
+   ]
+  }
+ ]
+}

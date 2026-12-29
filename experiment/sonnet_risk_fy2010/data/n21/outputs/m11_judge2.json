@@ -1,0 +1,260 @@
+{
+ "probability": 0.45,
+ "summary": "Revenue booked as up-front fees on multi-year contracts has largely turned into uncollected receivables (10.6 million, more than the last quarter's gross billing, with no allowance) while operating cash flow was negative, in a start-up with a sole director, ineffective controls and active fund-raising. This makes overstatement of revenue and receivables a serious possibility, but no filing figure directly shows that orders are fictitious, and the accounting policy and factoring are openly disclosed.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Factored accounts receivable and net service revenue (existence, collectibility)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H3"
+   ],
+   "concern": "Receivables and revenue may be overstated. 10.57 million exceeds Q4 gross revenue of 7.65 million by 2.9 million, so at least that much was billed before April despite 60-90 day terms and 90-day factor recourse. The non-largest provider holds about 34% of receivables (about 3.6 million), close to the roughly 20% of annual gross revenue (about 3.7 million) not from AT&T, assuming AT&T is the 66% provider; this suggests little of it was collected. No allowance is recorded. The SQ drops in the 'other' receivable line are only reclassification to the factored line.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "Fast growth and Q4 weighting explain most of the balance but not the excess over a full quarter's billing; the filing gives no aging or post-year-end collections. The statement that customers may not claw back orders is management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1648,
+     "quote": "Factored accounts receivable on the accompanying balance sheets in the amount of $10,567,669 as of June 30, 2012 represents the gross accounts receivable"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866 compared to $1,018,566 for the quarter ended September 30, 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1641,
+     "quote": "requiring payment within 60 - 90 days from the invoice date"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1688,
+     "quote": "accounts receivable and factored accounts receivable were derived from two service providers, with 66% from one service provider"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1646,
+     "quote": "No bad debt expense and no allowance for doubtful accounts have been recorded as of June 30, 2011 and 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1765,
+     "quote": "an assigned account is not paid within 90 days of its invoice"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net service revenue - Type 1 one-time fees (timing, amount)",
+   "signal_ids": [
+    "SB1",
+    "SQ1"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H1"
+   ],
+   "concern": "Revenue and profit may be overstated or recognised early: the whole fee on contracts typically spanning 36 months is booked at order release, before installation, using total contract value and a rate. Operating cash flow was -2.17 million against net income of 4.23 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes growth to more marketing, sales staff, shared customers and resellers, and says Type 1 fees cannot be clawed back. Data center count (30, against 23 in the March 10-Q) has no prior-year base and does not test commission revenue."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 856,
+     "quote": "The amount is determined based on the agreed upon total contract value multiplied by the established compensation rates and revenue is recognized. These sales result in a one-time incentive compensation fee."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 857,
+     "quote": "the customer may not claw back"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 844,
+     "quote": "Net cash used by operations was $2,165,429 and $12,716"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Security deposits",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Assets and profit may be overstated if payments carried as deposits (up from 0.24 to 2.14 million, 1.72 million paid in cash) are expenses, advances or unrecoverable.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Described as deposits assumed from customers to secure space on their networks; no holders, terms or refund conditions are given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1650,
+     "quote": "The Company has assumed security deposits on systems and monthly recurring services from several customers."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1456,
+     "quote": "(1,717,598"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3"
+   ],
+   "why": "The falls in the unfactored receivable line reflect receivables moving to the separate factored line; combined receivables rose sharply."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "The first 10-Q holds the pre-reverse-acquisition shell's statements, while the later filing shows the operating company's Q1; the difference is one of entity basis."
+  },
+  {
+   "signal_ids": [
+    "SX3"
+   ],
+   "why": "The 91,439 prior-year commission was moved into accounts payable (49,410 + 91,439 = 140,849 in the 10-K), a reclassification."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "No prior-year nonfinancial figure, and the prior period covers only about three months."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present: receivables above a quarter's billing, negative operating cash flow, heavy concentration. No direct evidence of fictitious orders; refutation would need provider confirmations and later cash receipts, which the filings lack. Partial counter-evidence: a factor advanced cash on the receivables and about 8 million of billings appear to have been collected.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1648,
+     "quote": "Factored accounts receivable on the accompanying balance sheets in the amount of $10,567,669 as of June 30, 2012 represents the gross accounts receivable"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866 compared to $1,018,566 for the quarter ended September 30, 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1688,
+     "quote": "accounts receivable and factored accounts receivable were derived from two service providers, with 66% from one service provider"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Up-front recognition on 36-month contracts is disclosed and aggressive; receivables older than terms fit early booking. The 10-Qs and 10-K give no Type 1/Type 2 split or cancellation data to test cut-off.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 856,
+     "quote": "The amount is determined based on the agreed upon total contract value multiplied by the established compensation rates and revenue is recognized. These sales result in a one-time incentive compensation fee."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1641,
+     "quote": "requiring payment within 60 - 90 days from the invoice date"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "supported",
+   "why": "No allowance although at least about 2.9 million was apparently billed before April 1, against 60-90 day terms and 90-day recourse. Recourse terms and factor dependence are disclosed, so the weakness is mainly valuation; intent is not shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1646,
+     "quote": "No bad debt expense and no allowance for doubtful accounts have been recorded as of June 30, 2011 and 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1765,
+     "quote": "an assigned account is not paid within 90 days of its invoice"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1648,
+     "quote": "Factored accounts receivable on the accompanying balance sheets in the amount of $10,567,669 as of June 30, 2012 represents the gross accounts receivable"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866 compared to $1,018,566 for the quarter ended September 30, 2011."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Large unexplained rise in deposits relative to the company, with only management's description and no matching support.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1650,
+     "quote": "The Company has assumed security deposits on systems and monthly recurring services from several customers."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1456,
+     "quote": "(1,717,598"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Reseller commissions and accrued outside commissions are recorded; the Q4 margin fall argues against gross cost suppression, but completeness cannot be recalculated from the filings. The SX3 difference is a reclassification.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "$1,031,691 of reseller commissions were recognized resulting in $17,554,775 of net service revenue."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Rising quarters coincide with growing receivables and negative cash flow, which points toward early rather than deferred recognition; no sign of revenue held back.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866 compared to $1,018,566 for the quarter ended September 30, 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 844,
+     "quote": "Net cash used by operations was $2,165,429 and $12,716"
+    }
+   ]
+  }
+ ]
+}

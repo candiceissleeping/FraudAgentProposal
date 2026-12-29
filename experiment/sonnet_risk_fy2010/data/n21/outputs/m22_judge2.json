@@ -1,0 +1,300 @@
+{
+ "probability": 0.15,
+ "summary": "No signal is strong evidence of intentional misstatement: revenue growth tracks disclosed tonnage and the new line, receivables fell and reported operating cash flow exceeds net income, though these rest on company figures. The open points are an unexplained finished-goods build and a large self-built project spend with thin detail, under weak controls and concentrated customers.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory (finished products) and cost of sales",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Finished goods may be overstated in quantity or unit cost, or not written down, which would understate cost of sales. The increase of about 1.64m is 22% of net income.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the build was found in the documents searched. A stock build after adding capacity, with Q3-Q4 sales below Q1-Q2, is plausible, and the year-end balance is still only about a quarter of one quarter's cost of sales or less, but no tonnage is disclosed to check it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2172,
+     "quote": "288,983 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 284,
+     "quote": "At the end of 2011, the market price of dry N220 hard carbon black was $1,008 per ton, of wet N220 hard carbon black was $1,090 per ton, of N330 hard carbon black was $952 per ton, and of N660 soft carbon black was $934 per ton."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1191,
+     "quote": "The production/total capacity utilization rate was 78% and 92% during 2011 and 2010, respectively."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Property, plant and equipment (natural gas and by-product projects)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "Capital spending may be overstated or may absorb operating costs or diverted cash, overstating assets and earnings. Capex plus idle assets moved in (about 7.5m) exceeds the stated budgets of about 5.3m.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says the spending is for natural gas and by-product projects completed in December 2011. No roll-forward or contractor detail is given, and MD&A still describes natural gas use as planned."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The capital expenditures of $6,663,431 in 2011 was related to the Company’s natural gas and byproducts processing projects. The Company is planning to use natural gas as fuel in the production instead of coal tars currently used."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "The projects were completed in December 2011."
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 831,
+     "quote": "Estimated budgets for natural gas and by-products processing projects was RMB16 million ($2.5 million) and RMB 18 million ($2.8 million), respectively."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and accounts receivable (with cash)",
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ10",
+    "SB1",
+    "SB6",
+    "SB7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Sales to a few customers, mainly N220, could be inflated, with collections simulated. This would overstate revenue and cash.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The new wet line explains volume growth and is consistent with sales tonnage (+50%) and coal tar use (+44%), but all of these are company figures. No specific explanation for the lower receivables was found; the aging is mostly current."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1190,
+     "quote": "Increase in sales quantities accounted for approximately 86% of increase in sales in 2011, which was attributable mainly to our new wet production line starting production on October 26, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1193,
+     "quote": "Production used 86,814 metric tons of coal tar oil in 2011, an increase of 26,685 tons, or 44%, compared to 60,129 tons in 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1202,
+     "quote": "Our accounts receivable has been a significant portion of our current assets, being $4,404,319 and $6,034,573 , or 28% and 46%, of current assets, as of December 31, 2011 and 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2413,
+     "quote": "During 2011, five customers accounted for 85% of total sales. During 2010, three customers accounted for 66% of total sales."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Flat headcount and space fit a capital-intensive process whose new line started in late 2010; total capacity rose 74%, more than revenue."
+  },
+  {
+   "signal_ids": [
+    "SB8",
+    "SB9",
+    "SB7",
+    "SB10"
+   ],
+   "why": "A mix shift to N220, the product management describes as most profitable when made wet; total tonnage grew 49.6% and price 11%."
+  },
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ12",
+    "SQ15"
+   ],
+   "why": "Receivables falling is not the usual footprint of fictitious credit sales; the 2010 year-end balance was high after a 73% rise in Q4 2010 sales. Cash existence still needs confirmation."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ11",
+    "SQ13",
+    "SQ16",
+    "SQ19"
+   ],
+   "why": "Raw material stock is stable and small relative to consumption."
+  },
+  {
+   "signal_ids": [
+    "SQ18",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23"
+   ],
+   "why": "Allowance movements are immaterial."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint exists (finished goods up 6.7 times, no explanation, lower year-end prices). Coal tar used per ton sold (86,814 / 47,653 = 1.82) sits within the stated 1.7-1.9, so it neither confirms nor excludes a build. The utilization rate appears to be computed from sales tonnage (2010: 32,156/35,000 = 92%), so it is not independent evidence about production. Average cost per ton sold (about 761) is below selling prices, which argues against a large market write-down.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 284,
+     "quote": "At the end of 2011, the market price of dry N220 hard carbon black was $1,008 per ton, of wet N220 hard carbon black was $1,090 per ton, of N330 hard carbon black was $952 per ton, and of N660 soft carbon black was $934 per ton."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1191,
+     "quote": "The production/total capacity utilization rate was 78% and 92% during 2011 and 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1193,
+     "quote": "Production used 86,814 metric tons of coal tar oil in 2011, an increase of 26,685 tons, or 44%, compared to 60,129 tons in 2010."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Refuting indications are falling receivables, a mostly current aging, a moderate gross margin of 23%, volume consistent with the new capacity, and a cash roll that agrees with the balance. None is external corroboration, and concentration is high. N220 above wet-line capacity can be met by dry lines.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1190,
+     "quote": "Increase in sales quantities accounted for approximately 86% of increase in sales in 2011, which was attributable mainly to our new wet production line starting production on October 26, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1202,
+     "quote": "Our accounts receivable has been a significant portion of our current assets, being $4,404,319 and $6,034,573 , or 28% and 46%, of current assets, as of December 31, 2011 and 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2413,
+     "quote": "During 2011, five customers accounted for 85% of total sales. During 2010, three customers accounted for 66% of total sales."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Spend plus transferred idle assets exceeds the Q3 budgets, and the completion statement sits beside MD&A wording about planned use. Overruns and currency translation could explain part of this; the documents cannot verify it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The capital expenditures of $6,663,431 in 2011 was related to the Company’s natural gas and byproducts processing projects. The Company is planning to use natural gas as fuel in the production instead of coal tars currently used."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "The projects were completed in December 2011."
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 831,
+     "quote": "Estimated budgets for natural gas and by-products processing projects was RMB16 million ($2.5 million) and RMB 18 million ($2.8 million), respectively."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The implied Q4 coal tar price (about 347, computed from rounded-price disclosures) is below Q3 while margin did not rise, but other cost items and inventory movements can explain it. Flat payables with stable vendor balances show no clear omission.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1193,
+     "quote": "Production used 86,814 metric tons of coal tar oil in 2011, an increase of 26,685 tons, or 44%, compared to 60,129 tons in 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1435,
+     "quote": "4,009,531 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No undisclosed dealing was found. The 2010 shareholder loans were repaid and 2011 shareholder flows are tiny, but cash and counterparties cannot be verified from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1250,
+     "quote": "During the first quarter of 2010, the Company loaned $2,615,993 to two of the Company’s significant shareholders. On June 23, 2010, the Company received repayment of $2,615,993 from aforementioned shareholders."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Lower second-half sales with rising finished goods would fit deferral, but tonnage and price changes are also consistent with ordinary demand; no footprint distinguishes it and there is no clear support.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 1455,
+     "quote": "We sold 11,498 metric tons of carbon black and naphthalene oil, an increase of 3,792 metric tons, or 49%, compared to 7,706 metric tons in the comparable period of 2010."
+    }
+   ]
+  }
+ ]
+}

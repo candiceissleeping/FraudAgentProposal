@@ -1,0 +1,303 @@
+{
+ "probability": 0.06,
+ "summary": "Most large signals are artifacts of comparing 10-Q figures that include the discontinued Armor Division with restated 10-K figures, and continuing balances move sensibly with the business. The company reported a much larger loss and lower margins, leaving only ordinary judgement risks (contract estimates, goodwill) despite covenant pressure.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Percentage-of-completion revenue, unbilled receivables and deferred revenue (VCTS and other customised simulators)",
+   "signal_ids": [
+    "SB1",
+    "SQ4",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and margin could be overstated if total contract effort on VCTS is underestimated: unbilled receivables rose from 3.3M to 5.7M and deferred revenue fell from 5.8M to 4.0M in a loss year with covenant breaches.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "A major new contract (VCTS) drove second-half revenue, and the lower margin shows in the division cost figures (Training and Simulation cost of revenues +39.1% on revenue of about +21%), which is the opposite of an inflated result. The contract estimates themselves cannot be checked from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1046,
+     "quote": "due primarily to revenue in the second half of 2011 related to a major new contract (VCTS)."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2958,
+     "quote": "5,722,781 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2959,
+     "quote": "3,280,821 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1087,
+     "quote": "due primarily to the lower margin of the new VCTS contract"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill of continuing operations",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Goodwill of 30.4M may be overstated: book value of continuing reporting units exceeded market value and no impairment was taken, relying on management's cash-flow valuation.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites at least 20% headroom per segment, a long-term horizon and a thinly traded stock; the forecasts and discount rates are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 717,
+     "quote": "Although the cumulative book value of our reporting units included in continuing operations exceeded our market value as of the impairment review"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 728,
+     "quote": "The valuations for each of the continuing operating segments exceeded the carrying value by a minimum of 20%"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories and cost of revenues",
+   "signal_ids": [
+    "SQ2",
+    "SQ5",
+    "SQ8",
+    "SQ13"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Inventory could be overstated if obsolete stock or production cost overruns are kept on the balance sheet.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "On the continuing basis inventory rose from 7.8M to 9.5M (+22%), in line with cost of revenues (+23.2%). The large quarterly gaps come from mixing 10-Q figures that include Armor with 10-K figures that exclude it (Armor inventory is 3.5M in discontinued operations)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4472,
+     "quote": "9,503,171 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4474,
+     "quote": "7,768,149 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3954,
+     "quote": "3,499,444 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1086,
+     "quote": "an increase of $8.7 million, or 23.2%"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ17",
+    "SQ18"
+   ],
+   "why": "Built on a negative derived Q4 2010 flow (10-K continuing less 10-Q nine months including Armor), so the driver change is meaningless."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ12",
+    "SQ10",
+    "SQ14",
+    "SQ16",
+    "SQ19"
+   ],
+   "why": "Contract timing and build for VCTS; Q3 revenue was 26.2M with receivables collected, and inventory moved modestly."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ20",
+    "SQ22"
+   ],
+   "why": "Q4 flows are derived by mixing bases; rebased continuing Q4 revenue is about 18M, not 8.3M."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ13",
+    "SQ15",
+    "SQ21",
+    "SQ26",
+    "SQ27",
+    "SQ25",
+    "SQ28",
+    "SQ29",
+    "SQ30"
+   ],
+   "why": "Small, or explained by the Armor restatement; allowance amounts are immaterial."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12",
+    "SX13",
+    "SX14"
+   ],
+   "why": "The 10-K restates 2010 for Armor as discontinued operations."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Headcount fall probably reflects excluding Armor employees in 2011; facilities are stable or expanding, and growth is tied to one disclosed contract."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Unbilled receivables up and deferred revenue down fit the footprint, but margins fell on VCTS rather than rose and rebased Q4 margins (about 28% overall) are not anomalous. No estimate-at-completion data is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4236,
+     "quote": "Provisions for estimated losses on uncompleted contracts are made in the period in which such losses are first determined"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3057,
+     "quote": "4,019,425 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3058,
+     "quote": "5,768,525 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Year-end continuing inventory grew in step with cost of revenues, and the quarterly gaps are a discontinued-operations basis artifact. Ageing and obsolescence cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4472,
+     "quote": "9,503,171 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4474,
+     "quote": "7,768,149 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The market-value shortfall is a real impairment indicator answered only by management's valuation; this is a judgement risk with no evidence of intentional bias.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 717,
+     "quote": "management nevertheless determined that the fair value of the respective reporting units exceeded their respective carrying values"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "A Q4 charge of about 3.9M accompanies the planned Armor sale, which is a normal event for a disposal; goodwill removed agrees with the Armor balance and no later reversal can be seen.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 681,
+     "quote": "resulted in a one-time, pre-tax charge during the fourth quarter of 2011 of approximately $3.9 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3981,
+     "quote": "1,900,521 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The fall in accruals matches payment of the NAVAIR judgment (the 1.553M settlement allowance was fully used) and reclassification of Armor balances to discontinued operations, whose accruals rose.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6162,
+     "quote": "1,553,000 |"
+    },
+    {
+     "doc_id": "10q_2011-11-18_2011-09-30",
+     "line": 1517,
+     "quote": "our having transferred sufficient cash to pay the NAVAIR judgment"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4004,
+     "quote": "2,250,584 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Continuing receivables were flat (12.1M to 11.9M) while revenue grew 14.6%, and against rebased Q4 revenue of about 18M the balance is ordinary. The zero allowance is small in size and subsequent collections cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2954,
+     "quote": "11,883,779 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2955,
+     "quote": "12,070,326 |"
+    }
+   ]
+  }
+ ]
+}

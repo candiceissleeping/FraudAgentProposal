@@ -1,0 +1,258 @@
+{
+ "probability": 0.03,
+ "summary": "No signal points to a sizeable intentional misstatement: receivables fell while revenue rose, operating cash flow (93.6 million) well exceeds net income, finished goods are below expectation and margin and earnings fell into the fourth quarter. The main residual judgement area is inventory costing and reserves, because reported gross margin (48.1%) sits barely above the guided floor and the work-in-process build is not specifically explained.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (work in process) and cost of goods sold",
+   "signal_ids": [
+    "SQ13",
+    "SQ15",
+    "SQ17"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Low-yield costs or production variances might be capitalised, or write-downs held back, overstating inventory and gross margin. The excess over expectation is small (about 1.4 million, 2.6% of net income), but margin headroom above 48% is only about 0.3 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A general inventory build to meet higher demand; no specific reason for the work-in-process rise. Variances are reported as charged to cost of goods sold, and work in process fell in the fourth quarter."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The increase in inventories was primarily due to a general inventory build to meet the increased customer demand we experienced in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1270,
+     "quote": "a $1.3 million increase due to certain production variances"
+    },
+    {
+     "doc_id": "10q_2011-08-08_2011-06-30",
+     "line": 1438,
+     "quote": "was primarily due to lower yields in our manufacturing operations and increased fixed manufacturing costs"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and trade receivables (interim, first quarter)",
+   "signal_ids": [
+    "SQ5",
+    "SQ1",
+    "SQ2",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Pull-forward or early recognition could have inflated first-quarter revenue, when receivables rose faster than revenue. Receivables then fell every quarter, so a year-end overstatement is unlikely.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Improved collections; receivables declined to 52,747 by year end and operating cash flow rose, which is consistent with cash being collected."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The decrease in accounts receivable was primarily due to improved cash collections in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2360,
+     "quote": "We recognize revenue upon shipment and when title is transferred to the distributor."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued expenses (incentive bonus, other accruals)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Year-end accruals could be low, overstating earnings; fiscal 2011 already corrected an under-accrual and unaccrued benefit contributions from fiscal 2010.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Accrued compensation fell because the fiscal 2010 bonus was paid and the fiscal 2011 bonus accrued; the corrections were disclosed and reduced fiscal 2011 income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2830,
+     "quote": "The decrease in accrued compensation was primarily due to the payment of our AIP earned in fiscal 2010, partially offset by the accrual of our AIP related to fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1144,
+     "quote": "Collectively, prior period adjustments reduced net income in fiscal 2011 by $2.3 million"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ6",
+    "SQ22"
+   ],
+   "why": "Receivables below expectation, the opposite of the usual revenue-overstatement footprint."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ7",
+    "SQ8",
+    "SQ18"
+   ],
+   "why": "Finished goods and total inventory grew less than cost of goods sold; not an overstatement footprint, and too small to indicate deliberate over-reserving."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ14",
+    "SQ16",
+    "SQ19",
+    "SQ20",
+    "SQ21",
+    "SQ23",
+    "SQ24",
+    "SQ27"
+   ],
+   "why": "Small relative to net income and consistent with normal build."
+  },
+  {
+   "signal_ids": [
+    "SQ25",
+    "SQ26",
+    "SQ28",
+    "SQ29",
+    "SQ30",
+    "SQ31",
+    "SQ32",
+    "SQ33",
+    "SQ34",
+    "SQ35"
+   ],
+   "why": "Immaterial reserve movements."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Headcount grew in line with or faster than revenue; flat floor space and patent counts are unremarkable for 9% growth."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Work-in-process build and thin margin headroom fit, but the excess is small, finished goods are lower, variances and yield losses are reported as expensed, and fourth-quarter margin fell to 46.4%. The reserve balance is not disclosed, so it cannot be refuted.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2315,
+     "quote": "Finished goods and work in process inventories include material, labor and manufacturing overhead costs."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1141,
+     "quote": "but was within our full year guidance range of 48% to 50% of revenue"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Receivables fell 8.2% against revenue up 9.1% with strong cash flow; only a modest first-quarter rise that reversed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The decrease in accounts receivable was primarily due to improved cash collections in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2359,
+     "quote": "We have consignment agreements with a number of our customers that require, at a minimum, monthly consumption reports"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Lower accruals are explained only by management and payment in fiscal 2012 is not observable; past errors were corrected against current income, with no sign of intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "partially offset by the accrual of our fiscal 2011 annual incentive cash bonus, which we expect will be paid in the first quarter of fiscal 2012."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue rose by about 2.1 million, explained as advances and unearned equipment revenue; no evidence of deliberate deferral.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2830,
+     "quote": "The increase in deferred revenue and customer advances was due to the timing of customer advances and revenue not yet earned in our Engineered Surface Finishes business."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Prior-year discounted cash flow test showed significant headroom and the filing states each unit beat expectations; equipment revenue grew strongly. The cash flow claim is management's own.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1171,
+     "quote": "indicated the fair value of our reporting units was significantly higher than the carrying value"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The fourth-quarter tax rate was higher (about 42%), with only a general share-based compensation explanation for the year; the amount is modest and no later release is observable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1309,
+     "quote": "The increase in the effective tax rate was primarily due a number of factors related to share-based compensation expense"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "probability": 0.03,
+ "summary": "No signal points to intentional misstatement: the large quarterly gaps are unit artifacts or seasonal inventory movements, the receivables jump reconciles to an income tax receivable implied by the cash flow statement, and growth is in line with stores and space. The remaining exposure is ordinary estimate judgement (markdown reserve, bonus accrual, fourth-quarter sales), each small or only weakly indicated.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory markdown/obsolescence reserve and cost of goods sold",
+   "signal_ids": [
+    "SQ13",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end reserve could be set low, overstating inventory and Q4 gross margin; the disclosed effect is small (0.7 million for the year, about 1.4 million from Q3) against net income of 134.7 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites reduced markdowns from strong sell-through. Flat year-end inventory despite more stores, and shrinkage of 0.4% against 0.5%, are consistent with clean stock, but aging and markdown-level data are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2465,
+     "quote": "reduced the Company’s inventory valuation by $5,087 and $5,832 as of January 29, 2011 and January 30, 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2465,
+     "quote": "The amount charged (credited) to cost of goods sold, resulting from changes in the markdown reserve balance, was $(745), $(396), and $439"
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 2192,
+     "quote": "reserve for markdowns and/or obsolescence was $6.5 million and $5.8 million as of October 30, 2010 and January 30, 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1384,
+     "quote": "The improvement in merchandise margins was primarily attributable to reduced markdowns, as a result of strong sell-through on new product"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued employee compensation (incentive bonus) and operating expenses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "A low bonus accrual would overstate earnings in a year with only a modest increase over the prior year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower bonus expense is disclosed consistently in the 10-Qs and 10-K and fits slower earnings growth; the plan formula is not in these documents, so it cannot be recalculated."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1386,
+     "quote": "The reduction was primarily attributable to a 0.50% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1689,
+     "quote": "36,018"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1690,
+     "quote": "41,463"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Fourth-quarter net sales (online delivery cut-off, returns reserve)",
+   "signal_ids": [
+    "SB5",
+    "SB7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Online sales recorded on estimated delivery dates could be pulled into the year after a weak first three quarters.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Annual growth of 5.7% matches store count (+4.7%) and square footage (+4.2%), online growth for the year is in line with the year-to-date rate, and sales are mostly point-of-sale."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1382,
+     "quote": "Online sales for the year (which are not included in comparable store sales) increased 19.3% to $62.4 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1418,
+     "quote": "Online sales are recorded when merchandise is delivered to the customer, with the time of delivery being based on estimated shipping time"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ9",
+    "SQ11",
+    "SQ15",
+    "SQ16",
+    "SQ17"
+   ],
+   "why": "Unit artifacts (Schedule II in dollars; interim reserves in millions) or trivial amounts."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ10"
+   ],
+   "why": "Seasonal inventory build and sell-down; year-end inventory is flat (88,593 vs 88,187) and agrees to the cash flow change of 406."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ12",
+    "SQ14"
+   ],
+   "why": "The year-end increase of 7,452 plus the 544 cash flow source gives 7,996, exactly the amount needed to reconcile the income taxes line (-10,578) with the payable change (-3,830), option tax benefit (10,703) and excess benefit (9,455): an income tax receivable."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Revenue growth is modest and close to growth in stores, space and employees; SB11 is a small-count effect."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Reserve fell, but by an immaterial amount, the prior year also released reserve, and inventory did not grow. Existence and cut-off cannot be tested from the filings, and nothing indicates a problem.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2465,
+     "quote": "The amount charged (credited) to cost of goods sold, resulting from changes in the markdown reserve balance, was $(745), $(396), and $439"
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 2192,
+     "quote": "reserve for markdowns and/or obsolescence was $6.5 million and $5.8 million as of October 30, 2010 and January 30, 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1384,
+     "quote": "The improvement in merchandise margins was primarily attributable to reduced markdowns, as a result of strong sell-through on new product"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q4 was stronger than Q1-Q3, but growth fits the store base and online trend and receivables growth is tax-related. Delivery and layaway cut-off cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1382,
+     "quote": "Online sales for the year (which are not included in comparable store sales) increased 19.3% to $62.4 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1418,
+     "quote": "Online sales are recorded when merchandise is delivered to the customer, with the time of delivery being based on estimated shipping time"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The accrual and expense are lower, consistently disclosed, and plausible given slower earnings growth; only subsequent payment would verify it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1386,
+     "quote": "The reduction was primarily attributable to a 0.50% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1689,
+     "quote": "36,018"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1690,
+     "quote": "41,463"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Gift certificate liability rose 3.7 million, after a 3.4 million rise the year before, and breakage was stable; no sign of deliberate deferral and the effect would be small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1418,
+     "quote": "The liability recorded for unredeemed gift certificates and gift cards was $17.2 million and $13.5 million"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Exposure is small, a 2.7 million OTTI is already reflected, the temporary impairment is only 1.1 million, and 3.1 million was liquidated at par.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1412,
+     "quote": "the reported investment amount is net of a $1.1 million temporary impairment and a $2.7 million other-than-temporary impairment"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1412,
+     "quote": "the Company was able to successfully liquidate $3.1 million of its investments in ARS at par value"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The receivables increase reconciles arithmetically to an income tax receivable in the cash flow statement; other receivables fell by 544.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1639,
+     "quote": "14,363"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2289,
+     "quote": "544"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2334,
+     "quote": "(10,578"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2401,
+     "quote": "9,455"
+    }
+   ]
+  }
+ ]
+}

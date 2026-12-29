@@ -1,0 +1,270 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are small and mostly point away from earnings inflation: receivables fell while revenue rose, finished goods were flat, operating cash flow (93.6 million) well exceeded net income (51.7 million), and gross margin was allowed to decline each quarter. The main residual judgement is the 1.8 million work-in-process build and an undisclosed inventory reserve, which is too limited and too weakly indicated to suggest intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (work in process) and cost of goods sold",
+   "signal_ids": [
+    "SQ13",
+    "SQ15",
+    "SQ17"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Abnormal low-yield or variance costs could be capitalised, or write-downs held back, overstating inventory and gross margin. The excess over expectation is about 1.4 million (2.6% of net income), and gross margin sits just inside the guided range.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a general inventory build for demand; it does not specifically explain work in process. Partly corroborating: WIP fell 8.4% in Q4, total inventory grew less than COGS, the yield and variance costs are reported as expensed, and a new South Korea facility was completed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-08-08_2011-06-30",
+     "line": 1438,
+     "quote": "The decrease in gross profit percentage from the prior fiscal quarter was primarily due to lower yields in our manufacturing operations and increased fixed manufacturing costs"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1270,
+     "quote": "a $1.3 million increase due to certain production variances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The increase in inventories was primarily due to a general inventory build to meet the increased customer demand we experienced in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1154,
+     "quote": "If we had increased our reserve for obsolete inventory at September 30, 2011 by 10%, our cost of goods sold would have increased by $0.2 million."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and trade receivables",
+   "signal_ids": [
+    "SQ5",
+    "SQ1",
+    "SQ2",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Pull-forward could overstate revenue within an interim quarter, chiefly Q1 when receivables rose 9.2% against revenue 3.5%. The gap is only 3.3 million and it reverses over the following quarters.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables fell in each later quarter to 52.7 million at year end while the allowance stayed stable, and operating cash flow was strong. This is checkable against the balance sheet and cash flow, though 'improved collections' itself is management's wording."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The decrease in accounts receivable was primarily due to improved cash collections in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1268,
+     "quote": "we saw some softening of demand in the semiconductor industry in the second half of fiscal 2011"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued expenses (incentive bonus, related benefits, unbilled goods) and operating expenses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Year-end accruals could be low, overstating earnings; fiscal 2011 corrected fiscal 2010 under-accruals, and accrued compensation fell despite higher headcount.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The decrease is attributed to paying the fiscal 2010 bonus and accruing fiscal 2011's, probably at lower attainment; the accrual cannot be tested against a subsequent payment in these documents. The prior errors were disclosed and their correction lowered fiscal 2011 income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2830,
+     "quote": "The decrease in accrued compensation was primarily due to the payment of our AIP earned in fiscal 2010, partially offset by the accrual of our AIP related to fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1144,
+     "quote": "our under accrual of $0.3 million ($0.2 million, net of tax) for payments made pursuant to the AIP as a result of the calculation of results against goals under the AIP"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ10",
+    "SQ12",
+    "SQ18"
+   ],
+   "why": "Finished goods below expectation is the opposite of overstatement and is small (under 4 million); no sign of an excessive write-down."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ11",
+    "SQ14",
+    "SQ16",
+    "SQ19",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24"
+   ],
+   "why": "Small inventory or receivable differences; total inventory grew more slowly than cost of goods sold over the year."
+  },
+  {
+   "signal_ids": [
+    "SQ25",
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ30",
+    "SQ31",
+    "SQ32",
+    "SQ33",
+    "SQ34",
+    "SQ35"
+   ],
+   "why": "Immaterial amounts, each under 0.2% of net income."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Headcount grew about as fast as or faster than revenue; flat floor space and patent counts are normal for a consumables maker with spare capacity."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The WIP rise is real and not specifically explained, but it is small, partly reversed in Q4, and margin fell openly with yield and variance costs disclosed. The reserve balance is not disclosed, so under-reserving cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-08-08_2011-06-30",
+     "line": 1438,
+     "quote": "The decrease in gross profit percentage from the prior fiscal quarter was primarily due to lower yields in our manufacturing operations and increased fixed manufacturing costs"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1270,
+     "quote": "a $1.3 million increase due to certain production variances"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The increase in inventories was primarily due to a general inventory build to meet the increased customer demand we experienced in fiscal 2011."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Year-end receivables fell 8.2% on 9.1% revenue growth with stable allowance and strong cash flow. The Q1 rise is modest and unwinds; shipping documents are not available, so this rests on the financial footprint.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1338,
+     "quote": "The decrease in accounts receivable was primarily due to improved cash collections in fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1268,
+     "quote": "we saw some softening of demand in the semiconductor industry in the second half of fiscal 2011"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Lower accruals and a prior under-accrual fit the footprint, but payment of the fiscal 2010 bonus and plan attainment are plausible causes and no subsequent data are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2830,
+     "quote": "The decrease in accrued compensation was primarily due to the payment of our AIP earned in fiscal 2010, partially offset by the accrual of our AIP related to fiscal 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1144,
+     "quote": "our under accrual of $0.3 million ($0.2 million, net of tax) for payments made pursuant to the AIP as a result of the calculation of results against goals under the AIP"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue rose about 2.1 million, explained as ESF customer advances and unearned revenue. The amount is small relative to revenue and there is no contrary evidence, nor documents to verify it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2830,
+     "quote": "The increase in deferred revenue and customer advances was due to the timing of customer advances and revenue not yet earned in our Engineered Surface Finishes business."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The fiscal 2010 step-one test showed significant headroom and the company states each unit's cash flows beat expectations; no adverse indicator of consequence was found. These are company assertions covered by the audit.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1171,
+     "quote": "In fiscal 2011, we used this new guidance in our annual impairment analysis for goodwill because our cash flows for all of our reporting units exceeded the expectations we had as of September 30, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1171,
+     "quote": "The step one analysis we performed in the fourth quarter of fiscal 2010 indicated the fair value of our reporting units was significantly higher than the carrying value."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The implied Q4 tax rate is high, but the year's disclosed corrections were booked in the first two quarters and the documents read do not isolate the Q4 drivers. No evidence of a deliberate cushion was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1144,
+     "quote": "Adjustments in fiscal 2011 listed below, the first four of which were made in the first two quarters"
+    }
+   ]
+  }
+ ]
+}

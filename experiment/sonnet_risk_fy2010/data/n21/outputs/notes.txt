@@ -1,0 +1,13 @@
+m10,step1: ran another agent's /tmp scratch w.py by mistake (ls -t glob); printed hits from non-allowed docs, says not used
+m19,step1: ps listing showed another process cmdline (m26 step1 content); says not used
+m44,step1 and m41,step1: located scratch via /tmp glob, ran m39's own w.py (rewrote m39 step1.json with m39's script; content unchanged). m41 listed other /tmp scratch dirs. m48 scratch in /tmp not mktemp.
+m02,judge1: said company looked recognisable
+m13,judge1: said fact pattern looked familiar
+m30,judge1+judge2: said company looked recognisable
+m33,judge1+judge2: said company looked recognisable
+m58 j2: says partner/software-vendor names unmasked, may be recognisable
+rate limit 429 killed m66j2 m67j1 m68j1 m68j2 m69j1 m69j2 m70j1 m71j1; rerun
+m66j2 m67j1 m68j1 m68j2 m69j2 m71j1: valid JSON written before 429, kept; tokens NA
+m28 edirect: one empty Bash call (true), rule break, harmless
+edirect harmless Bash: m39 wc -l on its own FY2011.txt; m37 bare echo
+m74 edirect: 2 Bash grep/sed on allowed files only

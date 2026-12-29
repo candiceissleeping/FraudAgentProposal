@@ -1,0 +1,197 @@
+{
+ "probability": 0.03,
+ "summary": "No program signal fired, and the main figures tie together: the note reduction is in proportion to UPB run-off, and fees, advances and cash flows reconcile across the filings. The remaining exposure is the structural one of a Level 3 valuation and related-party servicer data that cannot be independently verified from the filings, with no observed footprint of deliberate misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Notes receivable-Rights to MSRs and the reduction netted in interest income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Level 3 inputs could be steered so the reduction is too small or too large, moving interest income. No footprint was found: the computed quarterly reductions broadly track the balance held, and the full-year 12,917 on 316,622 acquired (about 4.1%) is in line with run-off of 3,366,500 on 82,727,374 of UPB added (about 4.1%); this is a rough check that is not time-weighted.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The reduction is attributed to UPB run-off; the run-off table and CPR allow an approximate check. The appraisal inputs and independent-firm involvement remain management's description."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "receivable—Rights to MSRs had reductions of $12,917 which is attributable to UPB run-off."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1653,
+     "quote": "(3,366,500"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1649,
+     "quote": "82,727,374"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Interest income (servicing fees less subservicing fee) and receivables from Ocwen",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Fees rest on related-party servicer data and could be overstated or recorded early. The Q4 subservicing fee share of fees (computed about 45% against 38% in Q3) runs against overstatement, and the uncollected fee receivable is small (4,966).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Q4 growth follows the September purchases; the year-end receivable is described as month-end fees not yet remitted, due within two business days. Loan-level collection data are not in the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4706,
+     "quote": "servicing fees collected but not remitted at the end of the month."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1314,
+     "quote": "with a UPB of approximately $21.2 billion for a purchase price of $788,239"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Match funded advances (recoverability), no allowance",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4",
+    "H6"
+   ],
+   "concern": "Advances bought from the related party at book value could include unrecoverable amounts carried without allowance, overstating assets. The balance rolls from the amounts acquired less net remittances of 142,403, and no losses or contrary data appear.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Advances are described as first-priority, recoverable from loan and pool proceeds, with a post-closing price adjustment for declines in advances on the first purchase."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 329,
+     "quote": "Servicing advances are our largest asset class and comprise 86.4% of our total assets as of December 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1305,
+     "quote": "and other assets was equal to the net consolidated book value which approximated fair value,"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5"
+   ],
+   "why": "No prior-year revenue exists (operations began March 2012), so no growth gap can be computed; the 2011 portfolio data are the seller's, shown for comparison only."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "The reduction is in proportion to UPB run-off and continues each quarter at a plausible rate; no sign it was suppressed. The appraisal itself was not re-performed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "receivable—Rights to MSRs had reductions of $12,917 which is attributable to UPB run-off."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1614,
+     "quote": "14.2"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Q4 reduction of 6,362 on an opening balance of 177,730 (about 3.6%) is consistent with CPR near 14% and earlier quarters; the larger amount reflects the larger portfolio. 2013 reversal cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-10-18_2012-09-30",
+     "line": 2935,
+     "quote": "which had a balance of $177,730 representing 10.4% of total assets at September 30, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1677,
+     "quote": "had a balance of $303,705 representing 8.5% of total assets at December 31, 2012. Notes receivable—Rights to MSRs are carried at fair value which is determined based on an appraisal prepared with the assistance of an independent valuation"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Fee totals agree across the MD&A and notes and no cut-off anomaly appears, but the underlying data come from the related-party servicer and cannot be verified from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4621,
+     "quote": "At December 31, 2012, Ocwen owed us $4,966 for servicing fees collected but not remitted to us, and"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The advance roll-forward ties and remittances were received, but there is no aging or post-year-end evidence to test recoverability.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1673,
+     "quote": "Advance facility activity: we received $142,403 in Match funded advance remittances and paid down $61,841 of outstanding Match funded liability"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Amortization rose in Q4 (computed 2,980) alongside the repayment of 600,000 of term notes, and the stated policy amortizes to the earliest of amortization, maturity or prepayment; no stretching is visible. Invoice-level detail is unavailable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3922,
+     "quote": "Costs at December 31, 2012 relate to Match funded liabilities. We amortize these costs to the earlier of the scheduled amortization date, contractual maturity date"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4414,
+     "quote": "6,960"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Prices are set between related parties and no independent purchase valuation is shown in what was read, but the relationship and adjustments are disclosed and the price allocation reconciles to cash paid.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1307,
+     "quote": "purchase price of $138,792 for the assets purchased (net of assumed liabilities of $359,176), reflecting post-closing adjustments of $11,006 that principally resulted from declines in match funded advances."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1935,
+     "quote": "Under both agreements noted above, we use actual costs incurred plus a 15% mark-up as a proxy for market rates."
+    }
+   ]
+  }
+ ]
+}

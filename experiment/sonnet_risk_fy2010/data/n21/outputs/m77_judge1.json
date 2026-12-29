@@ -1,0 +1,295 @@
+{
+ "probability": 0.09,
+ "summary": "The company reported a sharp margin decline and a net loss, booked a $1.5M litigation charge and disclosed corrections of prior errors, which does not fit earnings inflation well. The unexplained Q4 margin recovery, the unreconciled interim figures and the Q3 receivable rise point to weak accounting more than to demonstrated intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and cost of sales (Q4 / year end)",
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ7",
+    "SQ16"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Year-end finished goods and raw materials may be overstated, or the write-down too small, which would understate Q4 cost of sales and the annual loss. Implied Q4 gross margin is 19.7% against 13.8-16.0% in Q1-Q3.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "No Q4 explanation is printed. Less low-margin material resale in Q4 (about $0.9M vs $3.8M in Q3) explains only part of the margin rise. A build ahead of the Chinese New Year shutdown is plausible but not stated. Year-end inventory is below the corrected FY2010 balance, turnover is flat (6.8 vs 6.9) and the write-down rose to $228,843, which all weigh against inflation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2061,
+     "quote": "the year ended December 30, 2011 is primarily due to a 13.5% increase in the average unit cost of our Ni-MH batteries sold and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3968,
+     "quote": "Finished goods | 7,923,101 | 7,797,916 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3972,
+     "quote": "$228,843 and $26,241, respectively, for the year ended December 31, 2011 and 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2063,
+     "quote": "which has lower gross profit margins than our other business operations decreased to $0.3 million for the year ended December 31,"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Interim interest capitalisation, derivative losses and quarterly results",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "H1 net loss (386,286) plus Q3 loss (665,635) does not equal the nine-month loss (414,960), so earlier quarters were changed inside year-to-date figures, including capitalised interest with prior-period amounts that raised 2011 income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The Q3 10-Q discloses a proposed capitalised-interest adjustment including $181,806 for prior periods and a derivative reclassification. This does not fully reconcile the quarters. The effect is mainly interim and small against total assets."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-08-15_2011-06-30",
+     "line": 2405,
+     "quote": "Net loss for the six months ended June 30, 2011 was $386000"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2063,
+     "quote": "Net loss for the nine months ended September 30, 2011 was $414,960"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2059,
+     "quote": "of which $241,947 was occurred for the nine months ended September 30, 2011, and $181,806 was for the prior periods."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable and net sales cut-off",
+   "signal_ids": [
+    "SQ1",
+    "SX1",
+    "SX2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Q3 receivables rose 9.9% while sales fell 5.4%, which could reflect sales booked early, in a company that had just corrected FY2010 cut-off errors and double entries.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables fell back to 21.1M at year end, in line with lower Q4 sales, and Q3 days outstanding (72) were close to the prior-year Q3 (70). The FY2010 differences are disclosed corrections."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 186,
+     "quote": "23,611,268 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3513,
+     "quote": "errors and double entries."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4158,
+     "quote": "Difference for sales cut-off | 65,434 | 30,770 |"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q3 receivables outran sales and cut-off was a known weakness, but the balance normalised in Q4, full-year receivables grew less than sales (on corrected balances about in line) and days at Q3 resemble the prior year.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 186,
+     "quote": "23,611,268 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4158,
+     "quote": "Difference for sales cut-off | 65,434 | 30,770 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3513,
+     "quote": "errors and double entries."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q4 margin recovery and inventory rise are not explained by the filings and cannot be fully tested; annual margin still fell sharply, inventory is below the corrected prior year and write-downs increased.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2061,
+     "quote": "the year ended December 30, 2011 is primarily due to a 13.5% increase in the average unit cost of our Ni-MH batteries sold and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3968,
+     "quote": "Finished goods | 7,923,101 | 7,797,916 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3972,
+     "quote": "$228,843 and $26,241, respectively, for the year ended December 31, 2011 and 2010."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Interim figures do not reconcile, partly explained by disclosed capitalised-interest and derivative adjustments; this looks more like weak accounting than concealment in the annual statements.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2059,
+     "quote": "of which $241,947 was occurred for the nine months ended September 30, 2011, and $181,806 was for the prior periods."
+    },
+    {
+     "doc_id": "10q_2011-08-15_2011-06-30",
+     "line": 2405,
+     "quote": "Net loss for the six months ended June 30, 2011 was $386000"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2063,
+     "quote": "Net loss for the nine months ended September 30, 2011 was $414,960"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The 10-K dates the mediation and tentative agreement to September 2010 in one place and 2011 in another, so the $1.5M may belong to FY2010; the charge lowers 2011 earnings and is openly disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1783,
+     "quote": "In September 2010, all parties in the case attended in a mediation meeting in New York City, and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2083,
+     "quote": "After a mediation meeting held in New York City in 2011, the Company evaluated the lawsuit and its financial impact on fiscal 2011"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The allowance is under 2% of receivables and the $149,830 of write-offs in 2011 support a real collection problem; the amount is too small to be a meaningful reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3931,
+     "quote": "Less: allowance for doubtful debts | 391,345 | 99,110 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3934,
+     "quote": "The Company wrote off $149,830"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Material resale adds revenue at almost no margin and purchase deposits rose, but nothing shows round-tripping; the low margin is disclosed and Q4 resale shrank sharply.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2063,
+     "quote": "which has lower gross profit margins than our other business operations decreased to $0.3 million for the year ended December 31,"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3943,
+     "quote": "Purchase deposits | 2,718,685 | 688,041 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ11",
+    "SQ12",
+    "SQ15",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10"
+   ],
+   "why": "These compare with the uncorrected or reclassified FY2010 balances, which the 10-K restates; Q1 is also the Chinese New Year slow season."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ14",
+    "SQ18"
+   ],
+   "why": "Receivables are lower than or in line with what sales would predict."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ22"
+   ],
+   "why": "Small in size and works against earnings."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB5",
+    "SB6",
+    "SB8",
+    "SB15"
+   ],
+   "why": "The operating base grew faster than revenue, consistent with the Huizhou and ICON expansion rather than inflated sales."
+  },
+  {
+   "signal_ids": [
+    "SQ13",
+    "SQ17",
+    "SQ19",
+    "SQ20",
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ27"
+   ],
+   "why": "Small relative to the company."
+  }
+ ]
+}

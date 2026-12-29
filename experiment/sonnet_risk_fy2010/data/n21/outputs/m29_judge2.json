@@ -1,0 +1,294 @@
+{
+ "probability": 0.17,
+ "summary": "The main weakness is inventory: an unitemised $3.77M book-to-physical and unreconcilable-error charge, a material weakness over reconciliations, and a year-end balance that rebounds from the restated Q3 figure without a checkable explanation. These point more to a failed system conversion and weak controls than to deliberate misstatement, since the company itself booked and disclosed an earnings-reducing correction and no document contradicts its account outright.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and cost of goods sold (year-end balance)",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SX5",
+    "SX6"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (cost of goods sold understated): it rose from a restated 14,583K at Q3 to 17,047K, jewelry is barely down although rare coin and jewelry sales fell 22%, and inventory reconciliations lacked support.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes errors to the May 2010 system conversion and says a year-end book-to-physical adjustment was made; no count results, rollforward or specific explanation of the Q4 build is given. Seasonal buying and higher gold prices are plausible but not quantified for inventory."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4308,
+     "quote": "14,583"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1222,
+     "quote": "17,046,716"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2535,
+     "quote": "12,568,505"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 434,
+     "quote": "$3,082,000, or 22.0% decrease in rare coin and jewelry sales"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 576,
+     "quote": "account reconciliations associated with inventory, depository accounts and intercompany accounts lacked appropriate supporting documentation and were not reviewed in a satisfactory manner."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory impairment charge and the restated liabilities (period and classification)",
+   "signal_ids": [
+    "SQ3",
+    "SX3",
+    "SX4",
+    "SX5"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "The 3,771,702 charge labelled impairment mixes several account errors, is placed wholly in Q2 although part was found at year end, and may include pre-2010 errors; this would overstate the 2010 operating loss. The note says inventory was adjusted by about 3.7M, yet restated Q2 inventory differs from the original by only about 0.1M, and the offsetting entries are not shown.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Conversion errors, probably with liability corrections debited to inventory before the write-off; this reconciliation is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702 which was reflected as an adjustment to inventory impairment expense in the second quarter."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "various unreconcilable errors identified when the Company performed its annual book to physical count adjustments at year end"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "Furthermore, the Company adjusted inventory by approximately $3.7 million in order to reflect multiple book to physical and other inventory reconciling items."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "During the second quarter the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million, respectively"
+    },
+    {
+     "doc_id": "10q_2010-08-16_2010-06-30",
+     "line": 241,
+     "quote": "15,539,723"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4306,
+     "quote": "15,428"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and cost of sales with NTR Metals (related party)",
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "About 22M of sales to and 11M of purchases from a new major shareholder could inflate revenue through low-substance two-way trading.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Ordinary bullion trading and purchases to fill customer orders. Total revenue fell 3.3% and precious metal sales were about flat, so there is no visible inflation of the total."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "During 2010, the Company sold approximately $22 million of precious metals and bullion to NTR Metals."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "As of December 31, 2010, the Company’s was obligated to pay $752,647 to NTR Metals."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ6",
+    "SX1",
+    "SX2",
+    "SX7",
+    "SX8"
+   ],
+   "why": "Artifacts of mixing the thousands-denominated quarterly note with dollar figures."
+  },
+  {
+   "signal_ids": [
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12"
+   ],
+   "why": "Also units and original-versus-restated mixing; the restated 2010 quarterly operating results in Note 19 add to the full-year loss."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Small in size; year-over-year inventory and receivables move in line with their drivers."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue declined 3.3% and facilities are unchanged; fewer employees with slightly lower sales is not a revenue-inflation pattern."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q4 build and reconciliation weakness fit, but Q1-Q4 gross margins (about 14-15%) are steady and the year-over-year balance fell 4%; no count or valuation evidence either way.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 576,
+     "quote": "account reconciliations associated with inventory, depository accounts and intercompany accounts lacked appropriate supporting documentation and were not reviewed in a satisfactory manner."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4308,
+     "quote": "14,583"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1222,
+     "quote": "17,046,716"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The charge is not itemised or dated, but no later margin lift or reversal is visible (Q3 restated profit is modest), so a deliberate cushion is not shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702 which was reflected as an adjustment to inventory impairment expense in the second quarter."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "various unreconcilable errors identified when the Company performed its annual book to physical count adjustments at year end"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Original Q2 and Q3 liabilities were materially understated, flattering covenant measures, but the company corrected them at year end and disclosed covenant non-compliance; intent and year-end incompleteness are not shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "During the second quarter the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million, respectively"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 472,
+     "quote": "As of December 31, 2010 the Company was not in full compliance of the loan covenants"
+    },
+    {
+     "doc_id": "10q_2010-11-15_2010-09-30",
+     "line": 325,
+     "quote": "1,187,580"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4332,
+     "quote": "2,393"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The related-party volume is large and terms and margins are undisclosed, but total and precious metal revenue show no growth that would indicate round-tripping.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "During 2010, the Company sold approximately $22 million of precious metals and bullion to NTR Metals."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 434,
+     "quote": "$3,082,000, or 22.0% decrease in rare coin and jewelry sales"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The benefit follows from the 9.2M debt-settlement income that could use Superior losses; the remaining asset is modest against that, though future realisation is a judgement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3643,
+     "quote": "reversed the valuation allowance of $182,498 and booked an additional approximately $2.2 million tax benefit from Superior net operating losses"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "No impairment rests on management projections; intangibles barely changed and no documents test the forecasts.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 407,
+     "quote": "Based on our evaluations no impairment was required as of December 31, 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 427,
+     "quote": "resulted in no impairment as its estimated future discounted cash flows significantly exceeded the net assets and related goodwill."
+    }
+   ]
+  }
+ ]
+}

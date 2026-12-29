@@ -1,0 +1,292 @@
+{
+ "probability": 0.22,
+ "summary": "The largest signal is that receivables fell 28% while revenue rose 53%, and the filings give no real explanation; the matching operating cash flow and cash build are either genuine strong collection or would require fabricated cash, which these documents cannot test. Weak controls, a fourth-quarter tax charge that does not fit the earlier quarters and large payments for assets raise concern above a typical company, but no document contradicts the annual figures outright.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue, accounts receivable and cash",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SB1",
+    "SB9"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue (and with it cash) may be overstated, with fictitious or early sales shown as collected so receivables do not build up.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the receivable decline was found by search or in the MD&A sections read. Possible causes (tighter credit, a shift to vehicle distributors paying quickly, less concentration) can be partly seen in the concentration note but not confirmed. Cash interest income is of a size consistent with low-rate bank deposits, which is weak comfort."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1195,
+     "quote": "16,084,366"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2054,
+     "quote": "51,595,366"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3562,
+     "quote": "At December 31, 2010, the total receivable balance due from these customers was $2,338,250 representing 14.5% of total accounts receivable."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1038,
+     "quote": "We had $111,128,070 cash, an increase of $58,204,712 from our cash balance of $52,923,358 at December 31, 2009."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deposits for investment and long-term assets, construction in progress",
+   "signal_ids": [
+    "SB14",
+    "SB15"
+   ],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Assets may be overstated if cash paid for acquisitions, property and construction went at inflated prices or to undisclosed related parties.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company describes a Shenzhen asset purchase completed in January 2011 and equipment deposits; completion after year end is stated by management and counterparties, price and title cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2610,
+     "quote": "The Company made an initial payment plus deposit of $11,721,468 (equivalent to RMB 77,500,000)"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2585,
+     "quote": "13,152,110"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4747,
+     "quote": "The purchase price will be approximately $26,619,000, or 176 million Renminbi."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Income tax expense (quarterly), inventories and gross margin",
+   "signal_ids": [
+    "SQ2",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H4",
+    "H2"
+   ],
+   "concern": "Interim earnings for Q1-Q3 may be overstated through low tax accruals and costs held in inventory, both caught up in Q4; year-end figures are less affected.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Low early tax could reflect use of Wuxi ZQ loss carryforwards, but the annual rate reconciliation shows only -0.5% for that realization although the note says the whole 3,074,202 benefit was realized, and Q4 current tax is far above the statutory rate on Q4 profit. No explanation of the Q4 margin fall or inventory drop was found in the sections read."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3912,
+     "quote": "5.190.276"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3911,
+     "quote": "902,558"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3179,
+     "quote": "The entire benefits from the net operating loss carry-forwards are realized during the year ended December 31, 2010 since Wuxi ZQ has taxable income for the year."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3155,
+     "quote": "-0.5%"
+    },
+    {
+     "doc_id": "10q_2010-11-15_2010-09-30",
+     "line": 1314,
+     "quote": "7.5 % |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10"
+   ],
+   "why": "Rounding differences of one or two dollars."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX11",
+    "SX12"
+   ],
+   "why": "Prior-year (2009) figures, consistent with the disclosed restatement of 2008 and 2009; they show weak controls rather than a 2010 misstatement."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10",
+    "SB12",
+    "SB13",
+    "SB16"
+   ],
+   "why": "Small or fixed nonfinancial counts that need not move with revenue; total headcount grew 37.9% against 52.8% revenue growth."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ9",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ30"
+   ],
+   "why": "Small relative to the company, or an inventory build during growth; the obsolescence allowance is immaterial."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (falling receivables, high cash flow) is present, but collections, rising cash and a lower customer concentration are also consistent with genuine sales; refuting it needs bank and customer confirmations not available here.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1195,
+     "quote": "16,084,366"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2007,
+     "quote": "7,813,327"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Q3 margin of 53.1% followed by 39.8% and a Q4 inventory drop fits, but the year-end balance is low relative to sales, which argues against overstated year-end inventory, and annual margin moved modestly (44.7% to 47.3%).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 717,
+     "quote": "The overall result was an increase in our gross margin from 44.7% in 2009 to 47.3% in 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1199,
+     "quote": "5,224,553"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The supplier advance allowance jumped in Q4 to 1,171,083 with no specific explanation, and MD&A describes a reversal while the cash flow adds back a provision of 296,241; the amount is about 2% of net income and lowers earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2541,
+     "quote": "The allowance for these advances was $1,171,083 and $275,379 as of December 31, 2010 and 2009, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 731,
+     "quote": "in 2010 we reversed $296,241 of allowance items"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "supported",
+   "why": "Q4 current tax of about 5.19M against 0.7-0.9M in each earlier quarter, with a rate reconciliation that does not match the stated loss carryforward use, indicates interim tax was under-accrued; the annual expense appears to include the charge, and intent is not shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3912,
+     "quote": "5.190.276"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3909,
+     "quote": "747,152"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3155,
+     "quote": "-0.5%"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Large payments and construction balances exist; the Shenzhen purchase is reported completed, which is partial refutation, but pricing and counterparties are unverified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4745,
+     "quote": "The remaining balance has been paid subsequent to year end."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2585,
+     "quote": "13,152,110"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Accruals fell from 1.39M to 0.44M despite growth and no warranty reserve is kept, but the amounts are small relative to net income of 36.7M.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1283,
+     "quote": "441,220"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2446,
+     "quote": "no product warranty reserve was considered necessary."
+    }
+   ]
+  }
+ ]
+}

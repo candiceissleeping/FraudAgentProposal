@@ -1,0 +1,279 @@
+{
+ "probability": 0.06,
+ "summary": "The largest signals are a year-end build in raw materials and a Q3 rise in receivables that the company does not explain specifically, but the absolute amounts are small against a 153 million loss and Q4 gross margin worsened sharply, which runs against earnings inflation. No document-based evidence of intentional misstatement was found; the material weakness and judgemental estimates leave some residual risk of error more than fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory and cost of product revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ3",
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated (write-downs delayed or overhead capitalised) and cost of revenue understated.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Capacity expansion and the transition to prismatic cells in anticipation of 2011 transportation demand; no specific explanation of the raw material jump was found. A June 2010 supply agreement with minimum purchases is a possible partial cause, but only 4.8 million was bought under it in 2010. Unabsorbed cost was expensed at a similar level to 2009 and Q4 gross loss was the worst of the year."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5807,
+     "quote": "18,929"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4072,
+     "quote": "48,787"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3126,
+     "quote": "$21.7 million for the year ended December 31, 2009, compared to $20.6 million for the year ended December 31, 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2793,
+     "quote": "first-in, first-out basis. We recognize inventory losses based on obsolescence and levels in excess of forecasted demand."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7061,
+     "quote": "(9,374"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3960,
+     "quote": "In June 2010, we entered into a supply agreement under which we committed to minimum purchase volumes for each of the years ending"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable and revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ7",
+    "SQ26"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue and receivables may be overstated through early recognition in Q3 and Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "No specific explanation of the receivable rise was found. Deferred revenue also rose, consistent with billing ahead of recognition, and related-party balances are small; the acceptance policy is stated only by management and cannot be tested here. Annual revenue grew only 6.9%, below headcount and capacity growth."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4069,
+     "quote": "28,106"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5151,
+     "quote": "one customer who accounted for 32% of total accounts receivable, individually."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2756,
+     "quote": "of the product is specified by the customer, revenue is deferred until all acceptance criteria have been met."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Product warranty liability",
+   "signal_ids": [
+    "SQ25"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Warranty accrual on new prismatic and grid products may be too low.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "New accruals were nearly flat while payments rose, but the reserve still grew 34.7% against revenue growth of 6.9%; the accrual basis is historical experience and testing as described by management."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6245,
+     "quote": "1,924 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6249,
+     "quote": "(764 |"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Raw materials more than doubled in Q4 while shipments fell, without a specific explanation; against this, Q4 margin collapsed, finished goods and WIP did not build in Q4, and raw materials are purchased goods that are relatively easy for auditors to count. No write-down rollforward is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5807,
+     "quote": "18,929"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3126,
+     "quote": "$21.7 million for the year ended December 31, 2009, compared to $20.6 million for the year ended December 31, 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7061,
+     "quote": "(9,374"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables grew much faster than revenue and concentration rose, but year-end balance was flat on Q3, amounts from the automaker and joint venture are small, deferred revenue rose, and no side terms or reversals are visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4069,
+     "quote": "28,106"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5151,
+     "quote": "one customer who accounted for 32% of total accounts receivable, individually."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2756,
+     "quote": "of the product is specified by the customer, revenue is deferred until all acceptance criteria have been met."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Flat new accruals against rising claims is a weak footprint; the total reserve rose faster than revenue. Claims data by cohort are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6245,
+     "quote": "1,924 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6249,
+     "quote": "(764 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Recognising an undiscounted 75.8 million receivable in Q4 is a judgemental accounting choice, but it is fully disclosed, offsets fixed asset basis and does not inflate 2010 earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2599,
+     "quote": "$25.0 million per year over a four year period. We have recorded a receivable of $75.8 million, as it is reasonably assured that we will comply with the conditions of the tax credit and"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Impairment rests on management judgement despite gross losses; the automaker investment was made during 2010 and no contrary evidence appears in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6015,
+     "quote": "there have been no changes in circumstances that may have a significant adverse effect on the fair value of the investment."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Q4 gross loss tripled from earlier quarters and accrued expenses rose, but the latter also reflects year-end capital accruals and there is no evidence of excessive write-downs or later reversals in these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7061,
+     "quote": "(9,374"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7281,
+     "quote": "have not designed or maintained effective internal controls and information technology controls over the financial statement close and reporting process."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ9",
+    "SQ12",
+    "SQ21"
+   ],
+   "why": "Work-in-process swings reverse within the year and WIP grew only 8% for the year against cost of revenue growth of 22%."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ13",
+    "SQ16",
+    "SQ18",
+    "SQ24"
+   ],
+   "why": "Finished goods are small and ended the year lower."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ10",
+    "SQ17",
+    "SQ27",
+    "SQ14",
+    "SQ20",
+    "SQ22"
+   ],
+   "why": "Offsetting or moderate inventory movements; annual and Q4 totals are close to expectation."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ19",
+    "SQ23"
+   ],
+   "why": "Small receivable differences."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB10",
+    "SB13",
+    "SB24"
+   ],
+   "why": "Operating base grew faster than revenue, which reflects build-out ahead of demand rather than inflated revenue."
+  }
+ ]
+}

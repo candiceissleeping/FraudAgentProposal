@@ -1,0 +1,316 @@
+{
+ "probability": 0.05,
+ "summary": "The largest signal, inventory growing 61% against cost of sales up 42% with gross margin up to 54.2%, is large enough to matter but has a plausible and only partly checkable explanation (vertical integration, long lead times, deliberate build in a growth year), and the build stopped by Q4. Receivables, cash flow, quarterly sums and cross-document figures show no contradiction, so intentional material misstatement appears unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and cost of sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory and earnings could be overstated through fixed overhead capitalised into a large production build or through insufficient excess and obsolete reserves. The year-end excess over the cost-of-sales expectation is 13,950, about 11.5% of net income; this is the gap in the balance, not an estimate of misstatement.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Vertical integration, long component lead times and stocking for growth; absorption of fixed cost openly disclosed as raising margin. Partly checkable: raw materials grew as much as WIP and finished goods (not only the overhead-bearing layers), provisions rose from 2,745 to 6,139, inventory was flat in Q4 (117,276 to 116,978), and the cash-flow inventory outflow less provisions and demonstration-unit transfers is close to the balance-sheet change. Demand support and overhead rates cannot be verified from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2112,
+     "quote": "addition, absorption of fixed costs can benefit gross margins due to an increase in production that is not sold and placed into inventory."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2562,
+     "quote": "The increase in gross margin was the result of an increase in net sales and more favorable absorption of our fixed manufacturing costs due to an increase in production volume."
+    },
+    {
+     "doc_id": "10q_2011-11-08_2011-09-30",
+     "line": 2024,
+     "quote": "which was sold and part of which was placed in inventory. In addition, cost of sales"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2798,
+     "quote": "components and the lead time required to manufacture components used in our finished products, the rate at which we turn inventory historically has been low when compared to our cost of sales."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5015,
+     "quote": "We recorded inventory provisions totaling $6,139, $2,745 and $5,259 in 2011, 2010 and 2009, respectively."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Product warranty accrual and warranty expense",
+   "signal_ids": [
+    "SQ16",
+    "SQ18",
+    "SQ19"
+   ],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "Warranty expense may be under-accrued in 2011 (provision flat while sales rose 58.6%), overstating earnings; at the 2010 rate to sales the provision would be roughly 3,900 higher, about 3% of net income.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation for the lower provision rate was found in the passages read. It is mitigated because provision (6,701) still exceeded claims (4,692), the balance rose to 8,631, and the 2010 provision was unusually high compared with 2009 (2,962)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4339,
+     "quote": "6,701"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4344,
+     "quote": "(4,692"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Net sales, customer deposits and deferred revenue, receivables",
+   "signal_ids": [
+    "SQ13",
+    "SQ15",
+    "SB1",
+    "SB10",
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H4"
+   ],
+   "concern": "Revenue could be accelerated through shipment timing, acceptance judgements or release of deposits (deposits and deferred revenue fell from 20,685 to 15,317), possibly helped at the Russian subsidiary by investor sales targets; the allowance also fell while receivables rose.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Annual receivables grew 36.7% against revenue up 58.6%, Q4 revenue and receivables both fell (no year-end push), and the lower allowance follows write-offs of 3,033 against a 2,505 provision. Headcount growth below revenue growth is consistent with fixed-cost leverage. The reason for the deposit decline is not verifiable here."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5084,
+     "quote": "15,317"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4269,
+     "quote": "Generally, we receive a customer purchase order as evidence of an arrangement and product shipment terms are free on board (F.O.B.) shipping point."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4270,
+     "quote": "Periodically, our revenue arrangements include customer acceptance clauses."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4296,
+     "quote": "(3,033"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4291,
+     "quote": "2,505"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ11",
+    "SQ13",
+    "SQ15",
+    "SQ22"
+   ],
+   "why": "Quarterly receivable gaps are small (at most 2.6% of net income) and the annual gap is in the direction of slower receivable growth than sales."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ14",
+    "SQ17",
+    "SQ20",
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ27",
+    "SQ29",
+    "SQ31"
+   ],
+   "why": "Small gaps after Q1; inventory tracked cost of sales in Q3 and was flat in Q4."
+  },
+  {
+   "signal_ids": [
+    "SQ28",
+    "SQ30"
+   ],
+   "why": "Immaterial warranty balance movements."
+  },
+  {
+   "signal_ids": [
+    "SQ21"
+   ],
+   "why": "About 1% of net income and explained by write-offs in the roll-forward."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB19"
+   ],
+   "why": "Capital-intensive, vertically integrated manufacturer with a high fixed-cost base; headcount up 21% to 34% and capital expenditure of 53.0 million, so revenue outpacing headcount and floor area is not unusual after a recovery."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (inventory outrunning cost of sales, absorption-driven margin) is present. Against it: provisions more than doubled, the build halted in Q4, raw materials rose in step with other layers, and the cash-flow and balance-sheet movements are broadly consistent. Counts, overhead capacity basis, ageing and the gross reserve cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2112,
+     "quote": "addition, absorption of fixed costs can benefit gross margins due to an increase in production that is not sold and placed into inventory."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2562,
+     "quote": "The increase in gross margin was the result of an increase in net sales and more favorable absorption of our fixed manufacturing costs due to an increase in production volume."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5015,
+     "quote": "We recorded inventory provisions totaling $6,139, $2,745 and $5,259 in 2011, 2010 and 2009, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3835,
+     "quote": "(56,139"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4020,
+     "quote": "Demonstration units transferred from inventory to other assets"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Deposits fell, but receivables grew more slowly than revenue for the year and both declined in Q4; no side terms or acceleration are visible. Shipping documents and contracts would be needed; the investor warrants for two tranches were exercised in June and the remaining incentive is small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5084,
+     "quote": "15,317"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5234,
+     "quote": "to purchase an additional 10% of NTO, as sales targets had been achieved related to the first two tranches."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4269,
+     "quote": "Generally, we receive a customer purchase order as evidence of an arrangement and product shipment terms are free on board (F.O.B.) shipping point."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The provision rate to sales fell without an explanation found, but provisions still exceeded claims and the accrual balance grew 24.8%; no failure-rate data is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4339,
+     "quote": "6,701"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4344,
+     "quote": "(4,692"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Receivables grew more slowly than sales, the allowance fall is accounted for by write-offs exceeding the provision, and the allowance is small relative to earnings. Ageing and subsequent cash are not available, but no footprint of unsupported balances appears.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4291,
+     "quote": "2,505"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4296,
+     "quote": "(3,033"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2795,
+     "quote": "An increase in accounts receivable of $23.7 million in 2011 compared to an increase of $27.3 million in 2010."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Higher inventory provisions fit both a cushion and genuine excess stock from the build; they are only 1.3% of sales and below what a growing inventory might require, and the warranty provision did not rise, which points away from deliberate cushioning.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5015,
+     "quote": "We recorded inventory provisions totaling $6,139, $2,745 and $5,259 in 2011, 2010 and 2009, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2563,
+     "quote": "Expenses related to inventory reserves and other valuation adjustments increased by"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4339,
+     "quote": "6,701"
+    }
+   ]
+  }
+ ]
+}

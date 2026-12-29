@@ -1,0 +1,279 @@
+{
+ "probability": 0.45,
+ "summary": "Up-front lump-sum commission revenue is largely uncollected: receivables reached 10.6 million against 7.7 million of fourth-quarter gross revenue, implying that well under half of the March 31 balance was collected in the following quarter despite stated 60-90 day terms, with no allowance. This raises a substantial but unproven risk that revenue and receivables are intentionally overstated (premature or unsupported Type 1 fees); no document-level evidence shows any order to be fictitious.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Net service revenue (Type 1 one-time fees) and factored accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Overstatement: whole fees on roughly 36-month contracts booked at order release, possibly for orders not yet earned, inflated or not real. Receivables rose from 4.96 million (March 31) to 10.57 million (June 30) while Q4 net revenue was about 7.56 million, so only about 2.0 million was collected in Q4; operating cash flow was negative. The SQ gaps themselves mainly reflect the factored line being excluded.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The policy says fees are fixed, cannot be clawed back and are payable in 60-90 days, and growth is attributed to marketing and more shared customers. No aging, subsequent collections or provider confirmation is disclosed, and the collection pattern does not fit the stated terms."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1657,
+     "quote": "The amount is determined based on the agreed upon total contract value multiplied by the established compensation rates and revenue is recognized."
+    },
+    {
+     "doc_id": "10q_2012-05-15_2012-03-31",
+     "line": 130,
+     "quote": "Factored accounts receivable | 4,933,195 | - |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 948,
+     "quote": "10,567,669"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 844,
+     "quote": "Net cash used by operations was $2,165,429 and $12,716"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1688,
+     "quote": "with 80% from one service provider"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable valuation (no allowance) and factoring recourse disclosure",
+   "signal_ids": [
+    "SQ1"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Overstatement of receivables and earnings: at least about 3 million of the March 31 balance appears still unpaid at June 30, at or beyond the 90-day recourse trigger, yet no allowance or bad debt expense is recorded. Stated payment terms also lengthened from 30-60 days (March 10-Q) to 60-90 days (10-K).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management states receivables are carried at the amount expected to be collected; concentration in a large carrier (AT&T) would lower credit risk, but no collections after year end are shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1646,
+     "quote": "No bad debt expense and no allowance for doubtful accounts have been recorded as of June 30, 2011 and 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1765,
+     "quote": "an assigned account is not paid within 90 days of its invoice"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1658,
+     "quote": "must pay the Company per agreement within 60-90 days"
+    },
+    {
+     "doc_id": "10q_2012-05-15_2012-03-31",
+     "line": 513,
+     "quote": "per agreement within 30-60 days depending on the type and timing of the contract."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 948,
+     "quote": "10,567,669"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Security deposits (other assets)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Assets overstated or expenses deferred: deposits rose from 240,000 to 2,137,598 (about half of net income in increase), mostly paid in cash, described only as deposits assumed from unnamed customers.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Deposits are said to secure space on customer networks; no counterparty, refund terms or confirmation is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1650,
+     "quote": "The Company has assumed security deposits on systems and monthly recurring services from several customers."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 974,
+     "quote": "2,137,598"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1456,
+     "quote": "(1,717,598 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "why": "As computed they exclude the factored receivables line; the apparent fall in receivables is classification. The combined balance rose sharply, which is what issue 1 rests on."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "The first 10-Q holds the pre-reverse-acquisition shell's statements; later figures are the operating company's."
+  },
+  {
+   "signal_ids": [
+    "SX3"
+   ],
+   "why": "The 91,439 commission payable appears to be grouped within salaries, wages and commissions in the 10-K; small presentation change."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Only a current-year facility count is available, so no growth comparison is possible."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (receivables growth far above collections, negative operating cash flow, one provider). Nothing shows orders are fictitious, and nothing independent refutes it; factor advances do not verify the gross balance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 948,
+     "quote": "10,567,669"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "Our gross revenue for the quarter ended June 30, 2012 amounted to $7,652,866"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 844,
+     "quote": "Net cash used by operations was $2,165,429 and $12,716"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Up-front recognition with no Type 1/Type 2 split and collections slower than stated terms fits premature recognition; contracts and release dates are not available to test it. The policy itself is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1657,
+     "quote": "The amount is determined based on the agreed upon total contract value multiplied by the established compensation rates and revenue is recognized."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1658,
+     "quote": "must pay the Company per agreement within 60-90 days"
+    },
+    {
+     "doc_id": "10q_2012-05-15_2012-03-31",
+     "line": 513,
+     "quote": "per agreement within 30-60 days depending on the type and timing of the contract."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "supported",
+   "why": "Arithmetic shows March balances largely uncollected a quarter later with no allowance. This supports a valuation or collectibility problem, though not by itself intent; the recourse terms are disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-05-15_2012-03-31",
+     "line": 130,
+     "quote": "Factored accounts receivable | 4,933,195 | - |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 948,
+     "quote": "10,567,669"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1646,
+     "quote": "No bad debt expense and no allowance for doubtful accounts have been recorded as of June 30, 2011 and 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1765,
+     "quote": "an assigned account is not paid within 90 days of its invoice"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Large unusual increase explained only in one general sentence; no contrary figure.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1650,
+     "quote": "The Company has assumed security deposits on systems and monthly recurring services from several customers."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Gross margin fell in Q4 and commissions are accrued (516,307), which gives no clear sign of under-accrual; completeness cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1062,
+     "quote": "516,307"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 831,
+     "quote": "Gross profit was $13,546,932 which resulted in a gross profit percentage of approximately 73%"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Receivables and cash flow point to early rather than delayed recognition, and fundraising pressure favours reporting revenue sooner.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 829,
+     "quote": "our gross service revenue has increased each quarter"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 844,
+     "quote": "Net cash used by operations was $2,165,429 and $12,716"
+    }
+   ]
+  }
+ ]
+}

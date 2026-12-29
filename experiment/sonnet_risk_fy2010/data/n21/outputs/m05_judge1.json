@@ -1,0 +1,222 @@
+{
+ "probability": 0.04,
+ "summary": "The largest signals are a fall in receivables while revenue grew, which is mostly explained by the $13.7 million of sold-subsidiary receivables and comes with higher operating cash flow, the opposite of the usual footprint of inflated revenue. The judgmental areas (receivable reserve, Government Solutions goodwill, second-half accruals) show no contradiction that points to intentional misstatement, although parts rest on management's word.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Goodwill, Government Solutions reporting unit",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "The remaining $33.5 million could be overstated: year-end headroom of 18.0% follows a lower discount rate than in Q2 and drops the guideline company method. This is an estimate risk not tied to any program signal.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a shift to higher quality revenue and more comparable recent transactions; GS revenue rose sequentially in Q3 and Q4. Forecasts and the discount rate cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4536,
+     "quote": "December 31, 2012, we compared the carrying value of our GS reporting unit to its estimated fair value based on a weighting of both the income approach and the guideline transaction method. The guideline company method was not considered in the"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4545,
+     "quote": "operating environment as well as GS’s forecasted risk. The decrease in the weighted average cost of capital from that used in the second quarter impairment test is attributable to a continued shift to a higher quality revenue stream within the"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Trade receivables and allowance for doubtful accounts, fallouts and revenue adjustments",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ6",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The allowance fell from 3,573 at Q2 to 2,153 at year end, which could overstate second-half earnings by about 1.4 million at most (a small effect).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Schedule II shows a 1,249 charge against 1,483 of deductions, the year-end ratio is 1.4% in both years, and MD&A reports heavier write-offs in the first half. Lower receivables are largely the 13,692 of sold-subsidiary balances in the 2011 comparative, and operating cash flow rose."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4060,
+     "quote": "stock-based compensation expense related to certain equity awards, legal fees and transaction bonuses totaling $2,151. As of December 31, 2011, accounts receivable pertaining to discontinued operations of $13,692 were outstanding, accounts"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1280,
+     "quote": "other accounts receivable reserves. As of December 31, 2012 and 2011, the allowance was 1.4% as a percentage of gross accounts receivable."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2349,
+     "quote": "first half of 2012 as compared to 2011 and (ii) a reduction in the allowance for doubtful accounts during 2011 due to positive collection trends."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued payroll costs (commissions, bonuses)",
+   "signal_ids": [
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Commission or bonus accruals could be trimmed after the Q1-Q2 losses, overstating second-half profit.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The lower commission rate is attributed to compensation plan changes; accrued payroll is roughly flat after removing 4,698 of discontinued balances. The plan terms and later payments are not available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2344,
+     "quote": "Decrease in commission expense of 0.2% of net service revenues, which was primarily attributable to a decrease in the estimated annual effective"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2345,
+     "quote": "commission rate due to certain changes made to our compensation plans. This decrease was partially offset by the increase in the average revenue responsible headcount during 2012 as compared to 2011."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ4"
+   ],
+   "why": "Year and Q1 comparisons include 13,692 of discontinued-operation receivables in the 2011 base; the direction (receivables below expectation) is not the footprint of inflated revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5"
+   ],
+   "why": "Q3-Q4 collections exceeded expectation with higher operating cash flow and flat revenue; nine-month cash use for receivables of 13,396 turned into a full-year inflow of 4,298."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Allowance movements are under 1 million per quarter, match the described write-offs, and the year ratio is unchanged."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Hours billed grew 6.7% against revenue growth of 7.7%, consistent with higher bill rates; headcount comparisons include the sold subsidiary in 2011 and offices are a fixed base."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The reserve did fall in Q3-Q4, but write-offs, a stable 1.4% ratio and Schedule II give a consistent explanation; aging and later collections are unavailable and the amount is small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6353,
+     "quote": "1,249 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6355,
+     "quote": "(1,483) |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Receivables fell while revenue was flat in Q3-Q4 and cash from operations rose, which is inconsistent with material pulled-forward or unbilled revenue. GS sequential growth alone is small; cut-off itself cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1455,
+     "quote": "of December 31, 2012. Net service revenues for our GS segment increased sequentially in the three months ended September 30, 2012 and December 31, 2012 by 5.4% and 6.6%, respectively, and are anticipated to increase in 2013. However,"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Method and discount-rate changes are disclosed and favour passing, but no independent evidence shows the forecasts are wrong.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1320,
+     "quote": "invested capital by $11.7 million, or 18.0%. Increasing risk surrounding federal deficits and sequestration, in addition to those considered in our 2012 assumptions, may indicate future impairment in the GS reporting unit, which could be"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The charge coincides with other one-off items, but it has a stated external cause (federal contract delays, funding uncertainty) and a step-two completion; continued year-end pressure makes a big bath unlikely.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1451,
+     "quote": "charge in the aggregate amount of $69.2 million in our GS reporting unit related to an interim goodwill impairment test performed as of June 30, 2012. The goodwill impairment charge was the result of the adverse effect of the unexpected"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A lower commission rate is disclosed with a plan-change reason; flat like-for-like accrued payroll is weak evidence and cannot be recalculated.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2344,
+     "quote": "Decrease in commission expense of 0.2% of net service revenues, which was primarily attributable to a decrease in the estimated annual effective"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The rise in accrued liabilities is accounted for largely by 2,658 due to the purchaser of the sold business, the tax audit item was a settlement, and the allowance build was used by write-offs.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4064,
+     "quote": "the servicing of the TSA, as of December 31, 2012 approximately $2,658 is due to the Purchaser, net of amounts due to Company A from the Purchaser, and is classified within accounts payable and other accrued liabilities in the consolidated balance"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2275,
+     "quote": "are payable, have risen in recent years and may continue to rise and negatively impact Flex gross profit. In addition during 2012, we recorded the settlement of a sales, income and gross receipts tax audit by a state taxing authority in the amount"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "probability": 0.08,
+ "summary": "The program signals show nothing anomalous; the main judgmental area is the general loan loss allowance, whose loss window, loss definition and coverage multipliers changed during 2010, with effects that largely offset and were not quantified. Disclosed evidence (provision well above guidance, rising specific reserves and write-downs, flat reserve rates) does not support intentional misstatement, although collateral-based estimates cannot be verified from these filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Allowance for loan losses, general (pooled) component, and provision",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Allowance may be understated (earnings overstated): coverage multipliers were cut in Q3 and the window moved to 36 months at year end while nonperforming loans rose; general reserve fell to 1.74% from 1.80% of non-impaired loans.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Loss rates rose (CL&D 12.16% v 8.83%) and now include specific reserve changes, so lower multipliers leave reserve rates near the prior level (CL&D 14.92% v 15.45%, other accruing commercial 1.77% v 1.72%). The appropriateness of the window and multipliers is management's judgment, with no quantified effect found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-08-03_2010-06-30",
+     "line": 4297,
+     "quote": "last 24 months. Management continues to believe the 24-month historical loss"
+    },
+    {
+     "doc_id": "10q_2010-08-03_2010-06-30",
+     "line": 4304,
+     "quote": "to cover approximately two years of historical losses in the commercial loan"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 4454,
+     "quote": "judgmentally increased to cover approximately 1.5 years of historical losses,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6627,
+     "quote": "Management believes the 36-month historical loss experience methodology is appropriate in the current economic environment"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4205,
+     "quote": "judgmentally increased to cover approximately 1.25 years of probable incurred losses, for a total reserve of $12.6 million or 14.92%."
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 6457,
+     "quote": "increased to cover 1.75 years of expected losses, for a total reserve of $23.8 million or 15.45%."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Specific reserves and partial charge-offs on impaired commercial loans",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Collateral values may be too high, delaying charge-offs or specific reserves (earnings overstated), especially for illiquid Gulf Coast land loans.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Charge-offs of $53.6 million already taken, specific reserves up to $43.5 million and a third-party workout specialist are disclosed; the appraisals themselves cannot be checked, and the Q4 provision and new nonperforming loans are consistent with either late or timely recognition."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4126,
+     "quote": "The specific reserves discussed above are typically based on management’s best estimate of the fair value of collateral securing these loans"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1907,
+     "quote": "there were $96.2 million of loans that were impaired and carried at cost, as fair value exceeded book value for each individual credit."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4203,
+     "quote": "uncertainty when valuing collateral or projecting cash flows in Subsidiary 24’s Florida and Alabama markets due to the illiquid nature of the collateral."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1880,
+     "quote": "The actual provision for loan losses in 2010 of $64.9 million exceeded the top of the estimated range by $9.9 million."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Loan risk grades, nonaccrual status and related interest income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Downgrades may be delayed, overstating interest income and understating pooled reserves; the watch list fell while nonperforming loans jumped in Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The watch-list decline is consistent with migration into impaired status (impaired loans up about $50 million); restructured loans, including current ones, are kept on nonaccrual, which is conservative. Grade accuracy cannot be tested from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4029,
+     "quote": "Park had $238.7 million of commercial loans included on the watch list of potential problem commercial loans at December 31, 2010 compared to $277.7 million at year-end 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3725,
+     "quote": "Management’s policy is to place all renegotiated loans (troubled debt restructurings) on nonaccrual status."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8046,
+     "quote": "At December 31, 2010, of the $80.7 million in troubled debt restructurings, $50.3 million were included within current loans presented above."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10",
+    "SB12"
+   ],
+   "why": "Revenue (interest income) fell 6% while the operating base was flat or slightly smaller; gaps are negative, the opposite of the revenue-inflation pattern, and bank interest income follows rates and balances."
+  },
+  {
+   "signal_ids": [
+    "SB9",
+    "SB11"
+   ],
+   "why": "Small positive gaps arise from closures of a few leased offices and are immaterial."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Multipliers were cut and the method changed, but the loss rates rose so resulting reserve percentages changed little; the provision also exceeded guidance by $9.9 million. A consistent-method recomputation is not possible from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-08-03_2010-06-30",
+     "line": 4304,
+     "quote": "to cover approximately two years of historical losses in the commercial loan"
+    },
+    {
+     "doc_id": "10q_2010-11-02_2010-09-30",
+     "line": 4454,
+     "quote": "judgmentally increased to cover approximately 1.5 years of historical losses,"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6627,
+     "quote": "Management believes the 36-month historical loss experience methodology is appropriate in the current economic environment"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4205,
+     "quote": "judgmentally increased to cover approximately 1.25 years of probable incurred losses, for a total reserve of $12.6 million or 14.92%."
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 6457,
+     "quote": "increased to cover 1.75 years of expected losses, for a total reserve of $23.8 million or 15.45%."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1880,
+     "quote": "The actual provision for loan losses in 2010 of $64.9 million exceeded the top of the estimated range by $9.9 million."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Estimates depend on appraisals and internal projections that are not verifiable; specific reserves and charge-offs increased, so no clear footprint of suppression.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4126,
+     "quote": "The specific reserves discussed above are typically based on management’s best estimate of the fair value of collateral securing these loans"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1907,
+     "quote": "there were $96.2 million of loans that were impaired and carried at cost, as fair value exceeded book value for each individual credit."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4203,
+     "quote": "uncertainty when valuing collateral or projecting cash flows in Subsidiary 24’s Florida and Alabama markets due to the illiquid nature of the collateral."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The restoring-to-accrual leg is refuted by the policy of keeping restructured loans on nonaccrual; timeliness of grading cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3725,
+     "quote": "Management’s policy is to place all renegotiated loans (troubled debt restructurings) on nonaccrual status."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8046,
+     "quote": "At December 31, 2010, of the $80.7 million in troubled debt restructurings, $50.3 million were included within current loans presented above."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4029,
+     "quote": "Park had $238.7 million of commercial loans included on the watch list of potential problem commercial loans at December 31, 2010 compared to $277.7 million at year-end 2009"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Devaluations rose 55% and were expensed, which argues against postponement; year-end values and 2011 sale results are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3146,
+     "quote": "OREO devaluations, which result from declines in the fair value (less anticipated selling costs) of property acquired through foreclosure, increased $3.8 million or 55.3% to $10.6 million in 2010."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Goodwill sits at the main state bank, which was tested as of April 1, 2010, and results excluding the Gulf Coast bank were stable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6744,
+     "quote": "Based on the analysis performed as of April 1, 2010, the Company determined that goodwill for Park’s State S-based bank (The Subsidiary 1) was not impaired."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1876,
+     "quote": "Net income for Park excluding Subsidiary 24 decreased by $788,000 or .8% to $103.5 million in 2010 compared to 2009"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "General reserve dollars and ratio fell and the provision overshot the forecast because of new nonaccruals and devaluations; the higher allowance ratio is from specific reserves, not a visible surplus.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1880,
+     "quote": "The actual provision for loan losses in 2010 of $64.9 million exceeded the top of the estimated range by $9.9 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3258,
+     "quote": "The increase in the allowance for loan losses as a percentage of total loans outstanding over the past three years is primarily due to an increase in specific reserves"
+    }
+   ]
+  }
+ ]
+}

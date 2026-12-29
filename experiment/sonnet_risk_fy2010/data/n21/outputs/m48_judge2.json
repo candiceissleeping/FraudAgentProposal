@@ -1,0 +1,327 @@
+{
+ "probability": 0.03,
+ "summary": "The large quarterly gaps in receivables and inventory fit a sharply cyclical revenue pattern and the acquired wireless business; receivables were largely collected by Q3, year-end receivables grew about in line with revenue (+18.6% vs +15.9%), and operating cash flow (404.5 million) far exceeded net income (217.0 million). The remaining concerns are judgmental estimates (inventory provisions, Wireless Test goodwill, revenue timing) with no document evidence of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ5",
+    "SQ7",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Possible overstatement from pull-in of shipments around the Q2 peak or at year end (receivables rose faster than revenue in Q1-Q2 and ran above expectation in Q4).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Higher sales volume and late-quarter timing; Q3 receivables fell to 205,464 with Q3 operating cash flow of about 249 million, and annual receivable growth is close to revenue growth. The Q4 quarterly gap reflects a 46% quarterly revenue drop; shipment timing itself is not verifiable from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-08-10_2012-07-01",
+     "line": 147,
+     "quote": "346,124 |"
+    },
+    {
+     "doc_id": "10q_2012-08-10_2012-07-01",
+     "line": 5096,
+     "quote": "The increase in operating assets was due to a $216.8 million increase in accounts receivable due to higher sales volume"
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 147,
+     "quote": "205,464 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2501,
+     "quote": "The increase in operating assets was due to a $24.1 million increase in accounts receivable"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3811,
+     "quote": "Company A generally does not provide its customers with contractual rights of return for any of its products."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and excess/obsolete provision",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ13",
+    "SQ8",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Timing of write-downs is judgmental (about 10.4 million of the 26.8 million annual provision in Q4; work in process up as cost of revenues fell), and the FY2011 component split was changed without a specific explanation; direction could be overstated inventory or a low cost basis.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Provisions are attributed to Magnum demand decline and FLEX and Wireless product transitions; scrap and sales of written-down stock are disclosed, and the latter fell. Inventory fell for the year while revenue rose, and totals are unchanged by the reclassification."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1982,
+     "quote": "A decline in demand compared to previously forecasted demand levels for prior generation Nextest Magnum testers resulted in an inventory provision of $12.0 million in"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1996,
+     "quote": "During the years ended December 31, 2012, 2011 and 2010, we scrapped $9.6 million, $9.2 million and $4.7 million of inventory, respectively, and sold $4.3 million, $8.1 million and $8.3 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1997,
+     "quote": "we had inventory related reserves for amounts which had been written-down or written-off totaling $141.8 million."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Goodwill and acquired intangibles (Wireless Test)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Possible overstatement if LitePoint forecasts are optimistic: new product revenue fell short of the earn-out target and revenue depends on a 10% customer, yet no impairment was recorded.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Wireless Test added 286.4 million of 2012 revenue and the annual discounted cash flow test showed no impairment; headroom and assumptions were not seen in the lines read."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2109,
+     "quote": "we recorded an $8.8 million fair value adjustment to decrease the LitePoint acquisition contingent consideration."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6598,
+     "quote": "There was no impairment."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 248,
+     "quote": "In 2012, revenues from Apple Inc. accounted for 10% of our consolidated net revenues. Apple Inc. is a customer of our Wireless Test segment."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ25",
+    "SQ29",
+    "SQ32",
+    "SQ34"
+   ],
+   "why": "Inventory is held against outsourced production and does not scale with quarterly cost of revenues; year-on-year inventory fell while sales rose."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ24",
+    "SQ26",
+    "SQ28",
+    "SQ30",
+    "SQ33"
+   ],
+   "why": "Annual receivable gap is small and the allowance is stable and immaterial."
+  },
+  {
+   "signal_ids": [
+    "SQ22",
+    "SQ23",
+    "SQ27",
+    "SQ31",
+    "SQ35",
+    "SQ36",
+    "SQ37",
+    "SQ38"
+   ],
+   "why": "Amounts are very small relative to net income; the warranty rollforward shows ordinary accruals and settlements."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX7",
+    "SX8"
+   ],
+   "why": "Tiny differences consistent with the retrospective pension accounting change, reclassification or rounding."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Revenue growth of 15.9% is explained by the LitePoint acquisition (286.4 million in 2012 vs 28.4 million in 2011); headcount grew 12.5% and floor space is a weak measure with outsourced manufacturing."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "Q2 receivables unwound in Q3 with strong operating cash flow, year-end receivables grew close to revenue, and the policy states no general right of return; document-level cut-off cannot be tested, so this rests on the filings only.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-08-10_2012-07-01",
+     "line": 147,
+     "quote": "346,124 |"
+    },
+    {
+     "doc_id": "10q_2012-08-10_2012-07-01",
+     "line": 5096,
+     "quote": "The increase in operating assets was due to a $216.8 million increase in accounts receivable due to higher sales volume"
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 147,
+     "quote": "205,464 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2501,
+     "quote": "The increase in operating assets was due to a $24.1 million increase in accounts receivable"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3811,
+     "quote": "Company A generally does not provide its customers with contractual rights of return for any of its products."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Larger Q4 provision and higher work in process fit either delayed write-down or ordinary demand decline and transitions; 2013 usage is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1982,
+     "quote": "A decline in demand compared to previously forecasted demand levels for prior generation Nextest Magnum testers resulted in an inventory provision of $12.0 million in"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1996,
+     "quote": "During the years ended December 31, 2012, 2011 and 2010, we scrapped $9.6 million, $9.2 million and $4.7 million of inventory, respectively, and sold $4.3 million, $8.1 million and $8.3 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1997,
+     "quote": "we had inventory related reserves for amounts which had been written-down or written-off totaling $141.8 million."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Provision rose to 26.8 million, but sales of written-down stock fell from 8.1 to 4.3 million, so no sign of release into earnings in 2012.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1996,
+     "quote": "During the years ended December 31, 2012, 2011 and 2010, we scrapped $9.6 million, $9.2 million and $4.7 million of inventory, respectively, and sold $4.3 million, $8.1 million and $8.3 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1997,
+     "quote": "we had inventory related reserves for amounts which had been written-down or written-off totaling $141.8 million."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Total deferred revenue and customer advances fell, and warranty had a small charge (not a release) on pre-existing warranties; extended warranty deferrals rose but the net effect is a decline.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3849,
+     "quote": "97,584 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3851,
+     "quote": "112,211 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3912,
+     "quote": "877 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Earn-out shortfall and customer concentration are warning signs, but Wireless Test revenue was large and the earn-out credit follows actual new product revenue; valuation headroom cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2109,
+     "quote": "we recorded an $8.8 million fair value adjustment to decrease the LitePoint acquisition contingent consideration."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6598,
+     "quote": "There was no impairment."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 248,
+     "quote": "In 2012, revenues from Apple Inc. accounted for 10% of our consolidated net revenues. Apple Inc. is a customer of our Wireless Test segment."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Balances converted to cash (Q3) and the allowance was stable; no evidence of fictitious or uncollectible receivables, though 2013 collections are not available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 147,
+     "quote": "205,464 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2844,
+     "quote": "Accounts receivable, less allowance for doubtful accounts of $4,118 and $4,102 in 2012 and 2011, respectively"
+    }
+   ]
+  }
+ ]
+}

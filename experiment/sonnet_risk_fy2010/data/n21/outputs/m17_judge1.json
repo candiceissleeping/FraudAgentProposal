@@ -1,0 +1,274 @@
+{
+ "probability": 0.33,
+ "summary": "Year-end inventory (above all raw materials) grew far faster than cost of revenues and the filings explain it only in general terms, while a loss-making, fast-growing company raising equity relied on thinly disclosed customer-credit and write-down estimates. No figure directly shows fabrication (receivables are low relative to Q4 revenue and reserve movements are disclosed), so intentional misstatement is a material possibility but not the likelier outcome.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory (raw materials, WIP) and cost of revenues",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ6",
+    "SQ9",
+    "SQ12",
+    "SQ18"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (existence, capitalised cost, or too small a write-down), which would understate cost of revenues and flatter the Q4 margin. Raw materials rose from 7,193 to 13,072 in Q4 against 18% growth in cost of revenues.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Stocking up for SSD growth and new in-house manufacturing, with better vendor credit; SSD sales growth, higher capacity and higher accounts payable fit this, but no filed figure verifies the year-end quantities or their value."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2491,
+     "quote": "13,072"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2511,
+     "quote": "22,798"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2514,
+     "quote": "approximately $2.5 million of the inventory reserve is attributable to the discontinued memory module product line"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1302,
+     "quote": "increases in accounts receivable, inventory and prepaid expenses of $29.0 million"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net revenues and allowances for price protection, returns and rebates",
+   "signal_ids": [
+    "SQ2",
+    "SQ5",
+    "SQ17",
+    "SB5",
+    "SB6"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H4"
+   ],
+   "concern": "Revenue and margin in Q3-Q4 may be overstated through shipments with return or price-protection rights and reductions of revenue recorded late or too low, ahead of the April 2011 offering. Price protection is booked only when prices are cut, and a suit alleges SSDs sold from January 2011 underperformed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes growth to SSD demand (SSD sales up 206%). Receivables fell relative to quarterly revenue, which argues against large uncollected channel loading, but returns and credits after year end are not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2394,
+     "quote": "These credits are recorded as a reduction to revenue at the time we reduce the product prices."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1271,
+     "quote": "directly related to increased worldwide customer demand"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 718,
+     "quote": "alleging that certain of our SSDs sold on or after January 1, 2011 did not meet certain performance criteria"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3738,
+     "quote": "64,566"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "DRAM inventory write-down and quarterly gross margin",
+   "signal_ids": [
+    "SQ18"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Large DRAM write-downs in Q2 and Q3 may have been excessive, with later sale of written-down stock lifting Q4 margin and the appearance of an SSD turnaround (or, conversely, the 2.1 million remaining DRAM stock may still be overvalued).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The line was discontinued and prices and yields fell; the amounts are disclosed (2.8 million at Q2, a further 1.5 million at Q3, 2.5 million reserve at year end), but no roll-forward shows use or reversal."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-10-15_2010-08-31",
+     "line": 955,
+     "quote": "inventory reserve of approximately $2.8 million was recorded as of August 31,"
+    },
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 2549,
+     "quote": "$1.5 million additional inventory reserve taken in connection with our discontinued DRAM module products"
+    },
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 1122,
+     "quote": "it believes it has reduced its inventory costs through valuation reserves recorded in the second and third quarters of fiscal 2011"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "FY2010 components are net in the 10-Q and gross in the 10-K; the differences (252+413+100) equal the 765 reserve."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ28"
+   ],
+   "why": "Receivables to quarterly revenue ended at 0.49, the lowest of the year; factored receivables stay on the balance sheet as borrowing."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ24",
+    "SQ32"
+   ],
+   "why": "Small relative to the loss; the roll-forward shows write-offs and credit insurance covers most accounts."
+  },
+  {
+   "signal_ids": [
+    "SQ30",
+    "SQ31",
+    "SQ34"
+   ],
+   "why": "Warranty amounts are immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB15",
+    "SB17"
+   ],
+   "why": "Headcount and SSD capacity grew with or faster than revenue; the product count fell because DRAM was discontinued and flat floor space is not informative."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory +131% vs cost of revenues +32%, raw materials up 82% in Q4). SSD growth, in-house manufacturing and higher payables are plausible, but nothing filed tests existence or value.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2491,
+     "quote": "13,072"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1272,
+     "quote": "Cost of revenue increased by $40.7 million, or 32.4%"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Sharp Q3-Q4 growth and capital raising create the setting; low receivables relative to revenue and small sell-through deferrals give no direct footprint, and side terms or later returns cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3738,
+     "quote": "64,566"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2396,
+     "quote": "we have deferred the profit margin related to shipments totaling $995,000 and $453,000"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The write-downs are disclosed and tied to discontinuance, and about 2.5 million of reserve remains at year end, which argues against large release; no quarterly roll-forward exists.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2514,
+     "quote": "The net carrying value of this inventory is approximately $2.1 million."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Other allowances rose only 1,207 to 1,411 while Q4 revenue about doubled year on year, and price protection is recorded only at price reduction; no lookback data are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3692,
+     "quote": "includes accruals for sales returns and contractual sales credits"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3689,
+     "quote": "1,411"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Receivables are low relative to Q4 revenue, the doubtful-account roll-forward shows substantial write-offs, and credit insurance covers most accounts.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1321,
+     "quote": "We also purchase credit insurance for the majority of our accounts."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3684,
+     "quote": "(1,436"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Headroom of 11% to 125% with a declining power supply business depends on management forecasts; the goodwill is about 10 million and no contrary evidence is filed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1332,
+     "quote": "the fair value exceeded the carrying value by amounts of 11% to 125%"
+    }
+   ]
+  }
+ ]
+}

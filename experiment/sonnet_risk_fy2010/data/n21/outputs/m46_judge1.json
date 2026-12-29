@@ -1,0 +1,264 @@
+{
+ "probability": 0.04,
+ "summary": "The main signals (inventory up 122%, receivables and DSO up while bookings and backlog fell) are mostly explained by timing of term-licence billings and renewals or are small against earnings, and nothing read contradicts the reported figures. Unverified points remain (no inventory composition or reserve disclosure, more low-rated long-term receivables, management-only assurance on concessions), but they do not point to a supported intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "System and software revenue and term receivables (short- and long-term)",
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Possible overstatement of revenue through early renewals, concessions or up-front recognition for weaker credits: DSO rose and BB+ and lower long-term balances about tripled while bookings and backlog fell.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites timing of term renewals and billings and a history of collecting without concessions. Partly checkable: revenue growth (+7.3%) is modest, Q4 AR grew far less than Q4 revenue (SQ1), DSO at Q3 (136) was higher than at year end (112), and total term receivables rose 9.6% (441.8 to 484.4). Contract terms and side letters cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 1797,
+     "quote": "Average days sales outstanding in trade accounts receivable, net, excluding the current portion of term receivables"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 3542,
+     "quote": "45,298"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 949,
+     "quote": "Bookings during fiscal 2013 decreased by approximately 20% compared to fiscal 2012 primarily due to the timing of term license contract renewals."
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 1802,
+     "quote": "have a history of successfully collecting under the original payment terms without making concessions"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory (emulation hardware) and cost of revenues",
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible overstatement of inventory (cost not relieved or obsolete units not written down); it more than doubled while backlog halved.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation or composition/reserve disclosure found by search. Plausible cause is a build for rising emulation hardware sales, which the 10-Q reports; the increase (9.1m) is about 7% of net income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 2372,
+     "quote": "18,036"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 268,
+     "quote": "Our backlog of firm orders was approximately $109 million as of January 31, 2013 compared to $218 million as of January 31, 2012"
+    },
+    {
+     "doc_id": "10q_2012-12-04_2012-10-31",
+     "line": 1932,
+     "quote": "primarily due to an increase in sales of emulation hardware systems."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ11",
+    "SQ13"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Allowance may be too low (assets and earnings overstated) given more low-rated long-term receivables and concentration in ten accounts.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management states no receivables over 60 days past due net of reserves, no expected collection issues and continued ability to factor. The allowance did grow 20%, faster than receivables."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 947,
+     "quote": "Net of reserves, we have no receivables greater than 60 days past due"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 948,
+     "quote": "we do have exposures within our receivables portfolio to customers with weak credit ratings."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1"
+   ],
+   "why": "Receivables rose less than Q4 revenue; this is the opposite of an inflation footprint and follows from term billing timing after a high Q3 balance."
+  },
+  {
+   "signal_ids": [
+    "SQ2"
+   ],
+   "why": "Receivables flat into a seasonally low Q1 after a Q4 peak; term instalment balances do not move with quarterly revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ12",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Immaterial relative to earnings."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue growth of 7.3% is close to headcount (+4.8%) and space growth; gaps are small."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Up-front recognition and falling backlog keep pull-forward possible, but Q4 revenue missed the guidance cited in Step 2, growth is modest, the weak Q1 outlook is openly disclosed with full-year growth expected, and bookings were down all year for renewal timing. No reversal or contract evidence is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 1963,
+     "quote": "We expect revenues for the first quarter of fiscal 2014 to be approximately $225.0"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 5438,
+     "quote": "331,238"
+    },
+    {
+     "doc_id": "10q_2012-12-04_2012-10-31",
+     "line": 1748,
+     "quote": "Bookings during the first nine months of fiscal 2013 decreased by approximately 25%"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "DSO and low-rated balances rose, but the allowance rose too, management reports nothing over 60 days past due, and the allowance is small against earnings. Subsequent receipts cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 3542,
+     "quote": "45,298"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 3577,
+     "quote": "5,331"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 947,
+     "quote": "We have not experienced and do not presently expect to experience collection issues with these customers."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Inventory build is unexplained and Q4 cost of revenues fell, but Q4 software mix and the prior-year Q4 margin (86.1%) account for the margin, and the amount is small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 2372,
+     "quote": "18,036"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 309,
+     "quote": "We currently contract with a single manufacturer to assemble our hardware emulation products"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Lower accrual is explained by lower variable compensation, consistent with falling R&D and G&A compensation and the company missing its latest guidance; the 10-Q shows the usual pattern of year-end accruals paid in the next year. Payments after year end are not visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 1816,
+     "quote": "primarily due to lower variable compensation for fiscal 2013 compared to fiscal 2012"
+    },
+    {
+     "doc_id": "10q_2012-12-04_2012-10-31",
+     "line": 2577,
+     "quote": "incentive payments made during fiscal 2013 on fiscal 2012 year-end accruals"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Additions (4,316) are in line with the prior year and lapses (7,553) exceeded them, so the liability fell; no build-up of cookie-jar reserves. Under-provision cannot be tested but lapses are normal and were also large the year before.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 4277,
+     "quote": "4,316"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 4280,
+     "quote": "(7,553"
+    },
+    {
+     "doc_id": "10K_FY2013",
+     "line": 4258,
+     "quote": "(12,084"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue rose 22%, explained by Q4 support and service billings, which also happened the prior year; not contradicted but only management's word, and holding back revenue while missing guidance is unlikely.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2013",
+     "line": 1829,
+     "quote": "primarily due to increased billings of support and other services revenue during the fourth quarter of fiscal 2013"
+    }
+   ]
+  }
+ ]
+}

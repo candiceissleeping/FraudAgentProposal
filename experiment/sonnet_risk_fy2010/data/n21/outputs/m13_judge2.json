@@ -1,0 +1,276 @@
+{
+ "probability": 0.14,
+ "summary": "The only material area of concern is the judgmental, mostly-IBNR workers' compensation reserve, which has had large prior-year development and sits beside a bank liquidity covenant, but I found no footprint showing deliberate manipulation in fiscal 2012 and the company added large charges against its own earnings. Receivable, revenue and allowance signals are explained by gross-billing growth or a dollars/thousands units artifact, so intentional material misstatement is unlikely, though the reserve's adequacy cannot be verified from these documents.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Workers' compensation claims liabilities and expense",
+   "signal_ids": [
+    "SX1"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "The 70.6 million reserve (48.0 million IBNR) may be understated, overstating earnings. Prior-year charges of 12.4 million in 2012 and 10.0 million in 2011 show that earlier reserves were too low, and the liquidity covenant gives a reason to hold the liability down. An excess cushion (understated earnings) is the less likely alternative.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Claim development from recession-era years, slower claim closure, higher legal cost and higher current-year provisions, based on a quarterly independent actuarial review. The actuary's indication is not disclosed, so the booked amount cannot be checked. Against suppression: the reserve grew 38% versus revenue 28% and the current-year accrual 47%."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3524,
+     "quote": "47,992"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1625,
+     "quote": "additional workers’ compensation expense of $8.5 million in the fourth quarter of 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 413,
+     "quote": "actuarial review performed quarterly by our independent actuary"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1592,
+     "quote": "increase in the percentage rate was primarily driven by an increase in the provision for claim costs related to current year claims"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1706,
+     "quote": "Ratio of restricted and unrestricted cash and marketable securities to workers’ compensation and safety incentive liabilities of at least 1.0:1.0, measured"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Safety incentives liability (contra PEO revenue)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The estimate could be held down to raise net PEO revenue. It is paid only after all claims close, and the 10-Q and 10-K describe the method in different words.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The year-end liability rose 56% (6,321 to 9,842), faster than gross PEO billings (+39%), which is inconsistent with suppression. The wording difference is not shown to be a change of method."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2057,
+     "quote": "9,842"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1296,
+     "quote": "The liability is estimated and accrued each month based upon the expected payout as determined by historical"
+    },
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1013,
+     "quote": "incurred during the customer’s contract period. The liability is estimated and accrued each month based upon the incentive earned less the then-current amount"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Trade accounts receivable, allowance and PEO revenue",
+   "signal_ids": [
+    "SQ7",
+    "SQ5",
+    "SQ6",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "Receivables grew 37% against net revenue growth of 28% while the allowance fell, which could indicate pulled-forward revenue or under-provisioning.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables carry gross payroll billings; gross revenues rose about 36% (1,527,540 to 2,080,855), close to receivable growth, and accrued payroll rose 33%. The allowance is immaterial (381) and moved through write-offs of 266 against a 195 charge."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1649,
+     "quote": "an increase in accounts receivable of $17.4 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2980,
+     "quote": "381"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2969,
+     "quote": "(266"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "why": "Interim allowance is printed in whole dollars and year-end in thousands; this is a units artifact, not a movement."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ9"
+   ],
+   "why": "Small gaps; receivables follow gross payroll billings and seasonality."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "The FY2011 Q4 cost of revenues of 86,288 appears in both 10-Ks; the full year of 271,422 and the Q4 net loss of 96 point to a 10,000 typo in the quarterly note (76,288). It concerns the prior year and not the fiscal 2012 totals, though the auditor should have it corrected."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Revenue growth is in line with total and PEO headcount and client counts; the gaps to staffing, branch and state measures reflect net PEO fee mix and flat staffing revenue (+1.5%)."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Opportunity is real (large IBNR, past adverse development, prior material weakness, covenant). Footprint is not established: Q4 2012 workers' compensation was about 18.9% of revenue versus 17.2% for nine months, and the reserve grew faster than revenue. My calculation of the covenant ratio gives about 1.03 at year-end but 0.86 at 9/30 despite stated compliance, so the bank's definition evidently differs and headroom cannot be measured. Actuary report and 2013 development are needed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3524,
+     "quote": "47,992"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1706,
+     "quote": "Ratio of restricted and unrestricted cash and marketable securities to workers’ compensation and safety incentive liabilities of at least 1.0:1.0, measured"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Large charges could form a cushion, but they are explained by claim development, payments on prior years rose to 24,613, and no later release is visible. Deliberate over-provision would also work against the covenant.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1625,
+     "quote": "additional workers’ compensation expense of $8.5 million in the fourth quarter of 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "The liability grew faster than PEO billings, and no Q4 slowdown appears (8,678 at 9/30 to 9,842 at year-end). Contract-level recalculation was not possible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2057,
+     "quote": "9,842"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Receivable growth tracks gross billings, operating cash flow of 45.7 million exceeds net income of 13.1 million, and Q4 revenue growth was only 2.3%. No cut-off footprint was found; cut-off testing and January receipts remain unverified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1649,
+     "quote": "an increase in accounts receivable of $17.4 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The allowance is small relative to earnings and write-offs are low; no sign of impaired balances.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2980,
+     "quote": "381"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2969,
+     "quote": "(266"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Carrying amount is unchanged, the company is profitable with rising operating income and a rising share price, and staffing revenue still grew slightly.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2016,
+     "quote": "47,820"
+    }
+   ]
+  }
+ ]
+}

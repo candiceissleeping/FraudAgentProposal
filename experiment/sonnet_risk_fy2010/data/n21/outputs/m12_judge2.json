@@ -1,0 +1,289 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are mostly quarterly swings consistent with seasonality, the Provet acquisition and year-end buying, while annual days sales outstanding (40.4 to 40.6), inventory turns (6.5 to 6.6) and operating cash flow well above net income give no footprint of intentional misstatement. The remaining exposures are judgmental estimates (supplier rebates, returns and doubtful-account reserve) that the filings do not let us test, but nothing shows they were manipulated.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Supplier rebate accruals and cost of sales",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Forecast-based rebate accruals could be set high, understating cost of sales and overstating earnings. No program signal measures this; it ranks first only because it is material on a thin margin and hard to verify.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Policy says rebates are recognised as earned. Indirect checks do not point to a build-up: prepaid and other rose 214,013 to 234,157 (+9.4%, below sales growth of 13.3%), distribution gross margin fell, and operating cash flow exceeded net income. The rebate receivable itself is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2982,
+     "quote": "The factors we consider in estimating supplier rebate accruals include forecasted inventory purchases and sales in conjunction with supplier rebate contract terms"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3114,
+     "quote": "234,157"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2671,
+     "quote": "Net cash flow provided by operating activities was $554.6 million for the year ended December 31, 2011, compared to $395.5 million for the comparable prior year period."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Reserve for doubtful accounts, sales returns and other",
+   "signal_ids": [
+    "SQ10",
+    "SQ11"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The reserve rose 17% to 65,853 with flat net receivables, a possible excess reserve that would understate 2011 earnings for later release. The increase (about 9.6 million) is about 2% of net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The amounts charged to net sales relate mainly to higher sales-return allowances; acquisitions and sales growth may also contribute. Return data are not disclosed, so this cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3100,
+     "quote": "Accounts receivable, net of reserves of $65,853 and $56,267"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7604,
+     "quote": "9,665"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7648,
+     "quote": "Amounts charged to net sales primarily relate to increases in allowances for sales returns."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories and accounts receivable (quarterly movements) and cost of sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Inventory and receivables ran ahead of activity in Q1 2011 (possible overstatement), and receivables then fell sharply in Q4 against higher sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Provet (about 278 million of annual sales) was acquired on the first day of fiscal 2011, lifting opening-quarter balances against a pre-acquisition base. Year-end days sales outstanding and annual turns are essentially unchanged, and the Q4 receivable fall coincides with strong Q4 operating cash flow. The Provet opening inventory and receivables were not traced line by line."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5395,
+     "quote": "On December 31, 2010, we acquired 100% of the outstanding shares of Provet Holdings Limited (ASX: PVT)"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our accounts receivable days sales outstanding from operations increased to 40.6 days as of December 31, 2011 from 40.4 days as of December 25, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our inventory turns from operations increased to 6.6 for the year ended December 31, 2011 from 6.5 for the year ended December 25, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2666,
+     "quote": "special inventory forward buy-in opportunities have been most prevalent just before the end of the year"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ7",
+    "SQ9"
+   ],
+   "why": "Receivables lower than or close to expectation; days sales outstanding 40.6 vs 40.4, the filings report no off-balance sheet arrangements, and operating cash flow was strong."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ12"
+   ],
+   "why": "Q1 rise follows the Provet acquisition and seasonal swings and reverses later; annual inventory growth (+8.9%) is below cost of sales growth (+14.1%)."
+  },
+  {
+   "signal_ids": [
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Differences are trivial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB7",
+    "SB8",
+    "SB10"
+   ],
+   "why": "Gaps are small and 1.5 points of growth came from the extra week, 4.9 from acquisitions and about 2.4 from currency."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB9",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB21",
+    "SB22",
+    "SB23",
+    "SB24",
+    "SB25",
+    "SB26",
+    "SB27",
+    "SB28",
+    "SB29",
+    "SB30",
+    "SB31",
+    "SB32"
+   ],
+   "why": "Capacity, catalogue and facility measures need not move with sales; internally generated growth was only 4.5%, in line with operating measures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "No footprint in prepaid and other at year end, gross margin or cash flow (Q4 margin 27.9% vs 28.4%), but the rebate receivable is not disclosed so it cannot be refuted directly. The interim prepaid rise to 249,405 in Q3 reversed by year end.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2982,
+     "quote": "The factors we consider in estimating supplier rebate accruals include forecasted inventory purchases and sales in conjunction with supplier rebate contract terms"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3114,
+     "quote": "234,157"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "The decrease in our healthcare distribution gross profit margin is primarily due to growth in sales within our animal health businesses"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Receivables fell in Q4, days sales outstanding was flat year on year and Q4 operating cash flow was strong; no build consistent with pulled-forward sales. Cut-off itself is not testable from the filings, and post-year-end returns are not visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our accounts receivable days sales outstanding from operations increased to 40.6 days as of December 31, 2011 from 40.4 days as of December 25, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2671,
+     "quote": "Net cash flow provided by operating activities was $554.6 million for the year ended December 31, 2011, compared to $395.5 million for the comparable prior year period."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2187,
+     "quote": "4.5% increase in internally generated revenue, 1.5% impact from extra week and 4.9% growth from acquisitions"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Year-end turns improved and inventory grew slower than cost of sales, and the margin decline is attributed to animal health mix, so there is no sign of a build. The inventory reserve is not disclosed, so valuation cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2727,
+     "quote": "Our inventory turns from operations increased to 6.6 for the year ended December 31, 2011 from 6.5 for the year ended December 25, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2249,
+     "quote": "The decrease in our healthcare distribution gross profit margin is primarily due to growth in sales within our animal health businesses"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5395,
+     "quote": "On December 31, 2010, we acquired 100% of the outstanding shares of Provet Holdings Limited (ASX: PVT)"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The reserve did rise relative to receivables, but the amount is small, the stated cause is return allowances, and there is no later data to show a release.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7648,
+     "quote": "Amounts charged to net sales primarily relate to increases in allowances for sales returns."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3100,
+     "quote": "Accounts receivable, net of reserves of $65,853 and $56,267"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Other, net rose only 1.5 million including the remeasurement gain and a litigation settlement, so income from acquisition accounting is immaterial as far as disclosed; no impairment was indicated. Opening balance sheet valuations remain untestable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2358,
+     "quote": "Other, net increased by $1.5 million due primarily to a gain associated with the acquisition of the remaining interest in an equity investment and proceeds received from a litigation settlement."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2978,
+     "quote": "the results of our goodwill impairment analysis did not result in any impairments"
+    }
+   ]
+  }
+ ]
+}

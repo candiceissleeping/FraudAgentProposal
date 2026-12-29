@@ -1,0 +1,257 @@
+{
+ "probability": 0.05,
+ "summary": "The large signals (receivables falling while revenue rose, revenue growing far faster than the operating base) mostly have explanations that other figures support: refined coal pass-through sales at about cost, rent from leases in place for a full year, and fourth-quarter work for the consolidated Clean Coal venture that is eliminated. The judgemental areas (Q4 coal sales, settlement accounting, capitalised RC facilities) still rest partly on management's word, but no document figure contradicts them, so intentional material misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "RC revenue (coal sales) and cost of revenues",
+   "signal_ids": [
+    "SB1",
+    "SB6",
+    "SB9",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "About 20 million of coal sales at roughly cost, apparently concentrated in Q3-Q4, could overstate revenue (gross booking, or sales without real transfer of risk); the effect on margin and net income would be small.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Coal bought to demonstrate 26 new RC facilities before the placed-in-service deadline and resold at about cost. It is consistent with the Q4 cost jump and margin fall, but no tonnage, counterparty or contract data allow an independent check."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1581,
+     "quote": "sales of RC totaling $20 million as a result of demonstrating and placing additional RC facilities into service"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1585,
+     "quote": "cost of coal acquired to test new RC facilities which costs approximate the revenues realized on its sale"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Property and equipment (RC facilities placed in service and exchanged)",
+   "signal_ids": [
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Demonstration or operating costs or intercompany margin could be capitalised into the 33.8 million of new RC assets, or replaced leased facilities not written off, overstating assets and earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "26 new facilities were built by third parties with ADA services and the 8.3 million of EC work was eliminated in consolidation. Cost per facility is not implausible, but the filings give no cost ledger or exchange accounting."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3686,
+     "quote": "33,800 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1603,
+     "quote": "$8.3 million and $3.7 million for the years ended December 31, 2011 and 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3740,
+     "quote": "There was no change to the prepaid rent payment or amortization period as a result of the exchanges."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Norit / Carbon Solutions settlement liabilities, expense and Q4 gain",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Large, judgemental accruals (Q1 expense, indemnity carried near 30 million, 20 million Q4 gain) could shift earnings between periods.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Amounts follow an interim award, a signed settlement with a lump-sum cash payment confirmed by the panel, and an indemnity settlement. The gain is approximately the roughly 30 million liability less 2.1 million cash, 1.5 million payable and the investment given up (7.7 million at Q3, less Q4 losses)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 389,
+     "quote": "and recorded a gain of $20 million, and liabilities of $1.5 million"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 938,
+     "quote": "ADA’s net investment of $7.7 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3839,
+     "quote": "long-term liability to Carbon Solutions of"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2"
+   ],
+   "why": "Lower year-end receivables is the opposite of the usual fictitious-revenue footprint. Management cites ACI billing milestones and Q4 work for Clean Coal that is eliminated; the latter is supported by EC work for Clean Coal of 8.3 million for the year against 1.5 million through nine months. Q4 operating cash flow was positive."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ6",
+    "SQ8"
+   ],
+   "why": "Receivables moved broadly with revenue or the differences are small."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Warranty reserve differences are under 1 million, ACI system revenue (the warranty driver) fell 25%, so total revenue is the wrong driver."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "A 194 thousand difference in Q2 gross margin between the 10-Q and the 10-K quarterly table; full-year figures tie to the statements. It looks like a presentation error or reclassification and is not material."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13"
+   ],
+   "why": "Revenue growth is from leasing two facilities for a full year (20.1 against 10.4 million) and pass-through coal sales, neither of which needs headcount, patents, space or ACI customers to grow."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Rent is traced to leases with straight-line prepaid amortisation and deposits of 14.9 million sit on the balance sheet, not in revenue, which refutes early release. The coal sales cannot be independently verified, though they carry about no margin.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3742,
+     "quote": "$3.6 million and $1.8 million from amortization of the initial prepaid rent payment"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2563,
+     "quote": "14,900 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1585,
+     "quote": "costs approximate the revenues realized on its sale"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The asset increase matches 26 facilities placed in service and elimination of intercompany work is stated, but capitalised cost composition and the treatment of exchanged facilities are not disclosed. No direct footprint of improper capitalisation was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1605,
+     "quote": "we provided services toward the construction and installation of 26 facilities in 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3686,
+     "quote": "33,800 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "EC revenue rose only 1%, ACI revenue fell 25%, EC margin fell, and only 736 thousand of contracts remain in progress, with receivables down at year end. Licence revenue of 1.3 million is small and disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1602,
+     "quote": "2011, we had contracts in progress for work related to our EC"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1607,
+     "quote": "Gross margin for the EC segment was 31% for 2011 compared to 38% for 2010"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Accruals are tied to an arbitration award and signed settlements with cash paid, and the Q4 gain approximately reconciles to the liability released less obligations and investment given up. The indemnity balance of 27.4 million already existed at the end of 2010.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4447,
+     "quote": "On August 29, 2011, ADA and Norit entered into a settlement agreement"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3839,
+     "quote": "long-term liability to Carbon Solutions of"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No valuation allowance against 18.6 million is a judgement supported only by expected RC earnings, though signed leases with 160.5 million of minimum payments give some support. The 53% rate is largely explained by the reconciliation (non-controlling interest and tax credits).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4641,
+     "quote": "No valuation allowance has been recorded"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4494,
+     "quote": "160,508 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The redemption right, preference and guarantees are disclosed openly, so there is no concealment footprint; whether equity classification is correct is an accounting judgement that the documents cannot settle.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1453,
+     "quote": "GS may require its Class B Units to be redeemed by Clean Coal"
+    }
+   ]
+  }
+ ]
+}

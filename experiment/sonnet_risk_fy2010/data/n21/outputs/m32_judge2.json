@@ -1,0 +1,364 @@
+{
+ "probability": 0.04,
+ "summary": "The large receivable, allowance and revenue signals come from the 10-Qs being in thousands while the 10-K is in whole dollars, plus the discontinued-operations reclassification, and the business measures move in line with revenue. The year shows large impairments and judgemental estimates under covenant pressure, but they are disclosed openly and I found no footprint of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Goodwill and indefinite-lived trademarks (continuing segments)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement: nurse and allied and the physician trademark pass the Q4 test on management forecasts with limited headroom after a 41% fall in nurse contribution income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Headroom of 13.5% and above is based on management ten-year forecasts, income-only valuation for nurse and allied and a 78% control premium. The sensitivities are disclosed but the forecasts cannot be checked from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "nurse and allied staffing – 13.5%, physician staffing – 28.6%, retained search – 25.6% and education and training– 92.0%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1853,
+     "quote": "We estimated the fair value of the nurse and allied staffing reporting unit based entirely on the income approach as of December 31, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1850,
+     "quote": "The fair value under the blended fair value approach implied a control premium of 78%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1919,
+     "quote": "could cause the fair value of our physician staffing trademark to be 7% below its carrying value, or a reduction of $4.5 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1636,
+     "quote": "decreased $9.2 million or 41.2%, to $13.2 million from $22.4 million"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Professional liability and workers' compensation reserves and insurance recoveries",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible understatement of reserves (overstating earnings): net professional liability accrual fell while open claims rose.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Actuaries prepare or review the models and field insurance expense rose in 2012, which runs against suppression. No claims development table is available to test the reserve."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3768,
+     "quote": "the Company had outstanding professional liability claims of 80 and 72, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1934,
+     "quote": "As of December 31, 2012, and 2011, we had $8.9 million and $9.2 million accrued, respectively, for case reserves and for incurred but not reported professional liability claims, net of insurance receivables"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1629,
+     "quote": "higher field compensation and independent contractor expenses as a percentage of revenue combined with higher insurance expenses for our field staff"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3755,
+     "quote": "based on actuarial models prepared or reviewed by independent actuaries at least twice a year"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4812,
+     "quote": "increased its reserve to $2,000,000 as of December 31, 2012"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Unbilled revenue, accounts receivable and allowance",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SB1",
+    "SB9",
+    "SB10"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Possible overstatement of revenue and receivables through the period-end unbilled accrual (up 5.6% against revenue up 0.7%) or related-party sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "DSO moved only from 53 to 54 days, the unbilled increase is about USD 0.5 million, bad debt expense rose and the lower allowance is explained by a held-for-sale reclassification in Schedule II. The SQ jumps are a unit mismatch."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3771,
+     "quote": "such estimated reserves accrued are approximately $9,816,000 and $9,296,000, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1697,
+     "quote": "Days’ sales outstanding including discontinued operations increased by 1 day to 54 days as of December 31, 2012, compared to 53 days at December 31, 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1695,
+     "quote": "Revenue related to these transactions amounted to approximately $3.8 million, $2.1 million and $1.0 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1634,
+     "quote": "Bad debt expense as a percentage of total revenue was 0.2%, or $0.8 million for the year ended December 31, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6120,
+     "quote": "Represents the reclassification of the allowance for doubtful accounts related to Assets Held for Sale."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Thousands (10-Q and some table entries) compared with whole dollars (10-K); after conversion receivables are about 62.7 million against 71.8-76.2 million, the fall reflecting clinical trial services moving to held for sale."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Differences are trivial relative to the company."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "Unit difference plus restatement of quarters for discontinued operations (note 18 footnote c)."
+  },
+  {
+   "signal_ids": [
+    "SX7",
+    "SX8"
+   ],
+   "why": "Unit difference, and the 10-K presents prior-year workers' compensation and professional liability gross of insurance recoveries."
+  },
+  {
+   "signal_ids": [
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12"
+   ],
+   "why": "Sums add thousands for Q1-Q3 to whole dollars for Q4."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Gaps are small and consistent with flat revenue and higher bill rates."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB6",
+    "SB7",
+    "SB13",
+    "SB14"
+   ],
+   "why": "Negative gaps (measure grew faster than revenue) do not point to inflated revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Headroom depends on unverifiable forecasts, a 78% control premium and dropping the market approach; however the method and sensitivities are disclosed, an USD 18.7 million charge was already taken, and nothing contradicts the figures.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "nurse and allied staffing – 13.5%, physician staffing – 28.6%, retained search – 25.6% and education and training– 92.0%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1853,
+     "quote": "We estimated the fair value of the nurse and allied staffing reporting unit based entirely on the income approach as of December 31, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1850,
+     "quote": "The fair value under the blended fair value approach implied a control premium of 78%"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1919,
+     "quote": "could cause the fair value of our physician staffing trademark to be 7% below its carrying value, or a reduction of $4.5 million"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "The Q3 clinical trial charge was finalised in Q4 without adjustment and the extra Q4 charge is tied to the buyer's signed sale price; a further loss on sale is expected from closing costs.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1928,
+     "quote": "This impairment analysis was finalized in the fourth quarter and did not result in any adjustment."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1928,
+     "quote": "The Company considered the sale price from the buyer as its best indication of fair value as of December 31, 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5988,
+     "quote": "The Company expects to record a pre-tax loss at the time of sale which includes various expenses, including completion bonuses, legal expenses and errors and omissions insurance."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Net accrual down slightly with more open claims, but insurance expense rose, the indemnity reserve was raised to the full amount with only the uncontested portion as receivable, and actuaries are involved; no development data to settle it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3768,
+     "quote": "the Company had outstanding professional liability claims of 80 and 72, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1934,
+     "quote": "As of December 31, 2012, and 2011, we had $8.9 million and $9.2 million accrued, respectively, for case reserves and for incurred but not reported professional liability claims, net of insurance receivables"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1629,
+     "quote": "higher field compensation and independent contractor expenses as a percentage of revenue combined with higher insurance expenses for our field staff"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4812,
+     "quote": "increased its reserve to $2,000,000 as of December 31, 2012"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Unbilled, DSO and allowance movements are small and explained; related-party revenue is under 1% of revenue. Subsequent collections are not visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3771,
+     "quote": "such estimated reserves accrued are approximately $9,816,000 and $9,296,000, respectively"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1697,
+     "quote": "Days’ sales outstanding including discontinued operations increased by 1 day to 54 days as of December 31, 2012, compared to 53 days at December 31, 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1695,
+     "quote": "Revenue related to these transactions amounted to approximately $3.8 million, $2.1 million and $1.0 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6120,
+     "quote": "Represents the reclassification of the allowance for doubtful accounts related to Assets Held for Sale."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Most of the deferred tax asset is tax-deductible goodwill from impairments with long carryforward lives, but realisation relies partly on projected income after a loss year; the effective rate adjustment increased expense, against the hypothesised direction.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1963,
+     "quote": "we relied partially on projections of future taxable income, exclusive of reversing temporary differences"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5066,
+     "quote": "The federal carryforwards expire between 2030 and 2032."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1651,
+     "quote": "an adjustment of $2.5 million to income tax expense in the fourth quarter of 2012"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The non-income tax accrual was increased, not trimmed; the company disclosed it would have failed covenants and refinanced; the class action was filed in December 2012 and is early stage.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4804,
+     "quote": "The Company accrued an additional pretax liability related to the non-income tax matters of approximately $1,019 ,000"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1712,
+     "quote": "As of December 31, 2012, we would not have complied with the financial covenants"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 689,
+     "quote": "At this early stage, the Company is unable to determine its potential exposure, if any"
+    }
+   ]
+  }
+ ]
+}

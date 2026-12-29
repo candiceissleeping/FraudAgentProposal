@@ -1,0 +1,276 @@
+{
+ "probability": 0.06,
+ "summary": "The main anomaly is inventory growing 61% against cost of sales up 42%, which lifts absorption-driven margin; it has a plausible, only partly checkable explanation (vertical integration, growth, capacity build), matched by cash outflows and a prior-year build, with no conflicting figures or control, auditor or restatement indicators. Receivables, warranty and revenue timing signals are small or explainable, so intentional material misstatement is unlikely, though the documents cannot test inventory existence or valuation.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories and cost of sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated and cost of sales understated through excess overhead capitalisation or insufficient excess/obsolete reserves; the gap to the cost-of-sales expectation is about 14 million (about 12% of net income), an upper bound on any effect rather than an estimate of error.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Vertical integration, long lead times, short delivery promises, growth and capacity expansion. Partly consistent with figures: inventory already rose 27.0 million in 2010, the build flattened in Q3-Q4, the three components rose together, and provisions rose from 2.7 to 6.1 million. Counts, costing and ageing cannot be checked, and the reserve balance is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5012,
+     "quote": "116,978 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2562,
+     "quote": "increased to 54.2% in 2011 from 48.9% in 2010. The increase in gross margin was the result of an increase in net sales and more favorable absorption of our fixed manufacturing costs due to an increase in production volume."
+    },
+    {
+     "doc_id": "10q_2011-11-08_2011-09-30",
+     "line": 2024,
+     "quote": "which was sold and part of which was placed in inventory. In addition, cost of sales"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2163,
+     "quote": "support future sales of our products. We often have limited information on which to base our forecasts."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Product warranty accrual and expense",
+   "signal_ids": [
+    "SQ16",
+    "SQ18",
+    "SQ19",
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "Warranty expense may be under-accrued in 2011: the provision was flat while sales rose 58.6% (1.4% of sales against 2.2%), which at the 2010 rate would be about 3.9 million more expense; alternatively 2010 was over-accrued.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "No explanation of the rate was found in the passages read. Figures partly mitigate: the 2009 rate was 1.6%, claims were only 4.7 million (below the provision) and the year-end balance rose to 8.6 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4339,
+     "quote": "6,701 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4344,
+     "quote": "(4,692 |"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Net sales, receivables and customer deposits/deferred revenue",
+   "signal_ids": [
+    "SQ13",
+    "SQ15",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H4"
+   ],
+   "concern": "Revenue could be accelerated by releasing deposits or shipping early, including at the Russian subsidiary whose minority investor's warrants depended on sales targets; deposits and deferred revenue fell 5.4 million while sales rose.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Deliveries against earlier deposits. Annual receivables grew 36.7%, less than revenue, and Q4 revenue and receivables both fell, which does not suggest a year-end push; no explanation of the deposit fall specifically was found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5084,
+     "quote": "15,317 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5233,
+     "quote": "additional 12.5% of NTO in three tranches (two additional 5% interests for a purchase price of $10,000 each, and a 2.5% interest for $5,000) if certain sales targets are achieved before December 2015. In June 2011, Rusnano exercised their warrants"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2795,
+     "quote": "An increase in accounts receivable of $23.7 million in 2011 compared to an increase of $27.3 million in 2010."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ11",
+    "SQ13",
+    "SQ15",
+    "SQ22"
+   ],
+   "why": "Quarterly receivable gaps are 2-3 million, and the annual gap runs the other way (receivables grew more slowly than revenue)."
+  },
+  {
+   "signal_ids": [
+    "SQ21"
+   ],
+   "why": "Allowance decline is about 1% of net income and follows 3.0 million of write-offs against a 2.5 million provision."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ10",
+    "SQ14",
+    "SQ17",
+    "SQ20",
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ27",
+    "SQ29",
+    "SQ31"
+   ],
+   "why": "Small quarterly inventory gaps; the build moved in line with cost of sales after Q1."
+  },
+  {
+   "signal_ids": [
+    "SQ28",
+    "SQ30"
+   ],
+   "why": "Trivial warranty differences."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Operating leverage in a fixed-cost, capacity-ramping manufacturer after a downturn; headcount rose 21% and capital expenditure nearly doubled, and year-end headcount and floor space are crude capacity measures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (inventory outgrows cost of sales, margin up with absorption cited, operating cash flow below net income). Against it: margin drivers also include diode cost per watt and internal components, provisions more than doubled, growth slowed after Q2, and the build is consistent with the cash flow statement. No counts, cost rates, ageing or 2012 results to refute it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2562,
+     "quote": "increased to 54.2% in 2011 from 48.9% in 2010. The increase in gross margin was the result of an increase in net sales and more favorable absorption of our fixed manufacturing costs due to an increase in production volume."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5012,
+     "quote": "116,978 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2163,
+     "quote": "support future sales of our products. We often have limited information on which to base our forecasts."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Deposits fell, but annual receivables grew more slowly than sales, receivables to quarterly revenue of about 0.61 is moderate, and Q4 sales declined; the first two Russian warrant tranches were already met by June 2011. Cut-off and side terms cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5084,
+     "quote": "15,317 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5233,
+     "quote": "additional 12.5% of NTO in three tranches (two additional 5% interests for a purchase price of $10,000 each, and a 2.5% interest for $5,000) if certain sales targets are achieved before December 2015. In June 2011, Rusnano exercised their warrants"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Provision rate fell sharply against 2010 but is close to 2009; the balance still grew and the provision exceeded claims. The potential effect of about 3% of net income is modest.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4339,
+     "quote": "6,701 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4344,
+     "quote": "(4,692 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Write-offs exceeded the opening allowance, a new provision of 2.5 million was booked, receivables lagged revenue, and the amounts at stake are about 1% of net income; existence of individual balances is not testable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4296,
+     "quote": "(3,033 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2795,
+     "quote": "An increase in accounts receivable of $23.7 million in 2011 compared to an increase of $27.3 million in 2010."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Higher inventory provisions and accrued compensation are consistent with growth and bonuses; customer-driven accruals fell overall (accrued liabilities 50.1 to 47.3 million), giving little sign of a material cushion.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2564,
+     "quote": "$3.4 million to $6.1 million, or 1.3% of sales, for the year ended December 31, 2011, as compared to $2.7 million, or 0.9% of sales, for the year ended December 31, 2010."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5097,
+     "quote": "47,285 |"
+    }
+   ]
+  }
+ ]
+}

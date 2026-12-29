@@ -1,0 +1,268 @@
+{
+ "probability": 0.09,
+ "summary": "The main open point is inventory: it grew faster than cost of sales, profit is barely above zero, and the FY2010 10-K no longer shows the obsolescence allowance, yet new and temporary stores give a plausible reason for the build and the Q4 margin fell with disclosed writedowns. Quarterly gaps mostly follow the Halloween season, and nothing contradicts the company's account, so intentional misstatement is unlikely though inventory valuation cannot be fully verified.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of products sold",
+   "signal_ids": [
+    "SQ5",
+    "SQ1",
+    "SQ2",
+    "SQ7"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (leftover Halloween or slow-moving stock under-reserved), which would overstate earnings; about 0.25 million of overstatement would remove the reported profit. No FY2010 year-end allowance is disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "More temporary Halloween stores and a new Boston store raised stock, and payables rose with purchases. The store counts are disclosed, but the amount of inventory they account for and its saleability are not. Q4 writedowns and lower Q4 margin run against inflation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1786,
+     "quote": "14,950,933"
+    },
+    {
+     "doc_id": "10q_2010-11-08_2010-09-25",
+     "line": 641,
+     "quote": "893,687"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2992,
+     "quote": "Inventories consist of party supplies and are valued at the lower of moving weighted-average cost or market which approximates FIFO (first-in, first-out). The Company records vendor rebates"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1122,
+     "quote": "We also operated eleven temporary Halloween stores in 2010, more than twice as many as in 2009"
+    },
+    {
+     "doc_id": "10q_2010-11-08_2010-09-25",
+     "line": 1390,
+     "quote": "primarily due to increased inventory levels, including inventory for our new Boston, State S store and eleven temporary Halloween stores"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Vendor rebates, discounts and capitalised freight",
+   "signal_ids": [
+    "SQ6",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Rebates recognised early or excess freight held in inventory would overstate earnings; the capitalised amounts are not disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites lower rebates and higher freight as reducing margin. Year-end receivables fell, so there is no sign of an inflated rebate receivable."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2992,
+     "quote": "these amounts are recognized in the income statement as the related goods are sold"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1188,
+     "quote": "writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1780,
+     "quote": "626,181"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued expenses / G&A cut-off",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Accrued expenses fell while revenue rose; under-accrual would overstate the small profit.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific reconciliation of the fall was found in the passages read; lower incentive pay in a weaker year is plausible but not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1858,
+     "quote": "2,254,049"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "why": "Quarterly inventory moves reflect seasonal Halloween build in Q3 and sell-through in Q4; a one-quarter driver model does not fit this pattern."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11"
+   ],
+   "why": "Receivables are under 1 million, small against 81 million of revenue, and ended the year lower."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ12",
+    "SQ13"
+   ],
+   "why": "Allowance movements are steady provisions less write-offs; the Q3 fall reflects write-offs."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Revenue growth of 3.4% is consistent with store and employee measures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (inventory +14.6% vs cost of sales +5.3%, allowance disclosure gone), but store expansion, payables growth, disclosed Q4 writedowns and a small shrink true-up weigh against it; no count or aging data to settle it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1786,
+     "quote": "14,950,933"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2992,
+     "quote": "Inventories consist of party supplies and are valued at the lower of moving weighted-average cost or market which approximates FIFO (first-in, first-out). The Company records vendor rebates"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1122,
+     "quote": "We also operated eleven temporary Halloween stores in 2010, more than twice as many as in 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1399,
+     "quote": "The adjustment in the fourth quarter of 2010 included an estimated reduction of $20,226 to the cost of products sold during the previous three quarters."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Amounts are undisclosed; the visible direction (lower rebates hurting margin, lower receivables) does not support early recognition.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1188,
+     "quote": "writedowns of slow-moving inventory, decreased vendor discounts and rebates and increased freight costs"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1780,
+     "quote": "626,181"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Accrued expenses fell, but this alone does not show omitted liabilities.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1858,
+     "quote": "2,254,049"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The allowance release is small relative to the remaining allowance and explained with a cautious stance; store impairment rests on management's assertion.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1418,
+     "quote": "we believe that it is prudent for us to maintain a valuation allowance against our remaining deferred tax assets until we have a longer history of profitability"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1413,
+     "quote": "We are not aware of any impairment indicators for any of our remaining stores at December 25, 2010."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Retaining most of the valuation allowance is defensible given thin profits; no item-level support shows the writedowns were excessive.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1418,
+     "quote": "we believe that it is prudent for us to maintain a valuation allowance against our remaining deferred tax assets until we have a longer history of profitability"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1128,
+     "quote": "due primarily to a decline in vendor rebates and writedowns from slow moving inventory"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Revenue growth is modest, matches store changes, comparable sales are slightly negative in Q4 and receivables fell.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1157,
+     "quote": "Sales for 2010 included an increase of 0.7% in comparable store sales"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1780,
+     "quote": "626,181"
+    }
+   ]
+  }
+ ]
+}

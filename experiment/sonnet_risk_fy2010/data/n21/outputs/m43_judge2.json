@@ -1,0 +1,295 @@
+{
+ "probability": 0.04,
+ "summary": "Intentional material misstatement is unlikely: the main pressure points (a thinner allowance coverage, a jump in restructured loans, a deferred $52.2 million FHLB penalty) are openly disclosed, and no program signal shows an unexplained divergence. The most judgmental area is the loan loss allowance and problem-loan identification, where the explanations rest partly on management's word but no document contradicts them in a way that indicates deliberate misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Allowance for loan losses / provision",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "The allowance may be understated (earnings overstated): coverage of nonperforming loans fell and classified assets rose 28% while the provision fell slightly despite higher net charge-offs. The Q4 provision of 13.9m, with computed Q4 net charge-offs of about 14.8m, could mean losses were recognised late.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a consistent methodology, named specific reserves and weak local conditions. The rollforward shows the allowance still rose 6.0m and rose from 1.35% to 1.40% of loans, and 90+ day delinquencies fell (verifiable), but adequacy of loss factors and specific reserves cannot be tested from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4400,
+     "quote": "51.49 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4402,
+     "quote": "56.49 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4214,
+     "quote": "268,017 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4215,
+     "quote": "209,360 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3808,
+     "quote": "The provision for loan losses decreased by $1.3 million, or 3.3%, to $40.5 million for year ended December 31, 2010 from $41.8 million for the year ended December 31, 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3810,
+     "quote": "Net loan charge-offs increased by $8.1 million, or 30.7%, to $34.5 million for the year ended December 31, 2010 from $26.4 million for the year ended December 31, 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11299,
+     "quote": "13,918 |"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Troubled debt restructurings, impaired and nonaccrual loans",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Restructuring or late grading of commercial credits could defer losses and keep interest accruing. TDRs nearly quadrupled, 60-89 day delinquencies rose, and impaired loans at December 2009 are shown as 124.6m in the 10-K but 75.9m in the Q3 2010 10-Q, which points to a changed or inconsistently applied definition.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The rise in restructurings fits the credit cycle and is disclosed with nonaccrual interest policy. The impaired-loan difference is not explained in the passages read; it looks like a definition difference, and no performance or redefault data allow a check."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4036,
+     "quote": "52,605 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4037,
+     "quote": "13,493 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3945,
+     "quote": "30,471 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3946,
+     "quote": "18,086 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7842,
+     "quote": "Impaired loans at December 31, 2010, 2009 and 2008 were $205.5 million, $124.6 million and $99.2 million, respectively."
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 3747,
+     "quote": "75,933 |"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "FHLB borrowings: deferred prepayment penalty / interest expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "If the 695m restructuring were in substance an extinguishment, the 52.2m penalty should have been expensed and 2010 pre-tax income is overstated by a large amount.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Deferral is allowed for a modification that is not substantially different under the debt modification guidance. The transaction is disclosed openly, but the present-value test is not in the documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8674,
+     "quote": "We incurred a penalty of $52.2 million in conjunction with this restructuring, which will be amortized over the life of the borrowings into interest expense."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3101,
+     "quote": "we restructured $695.0 million of FHLB borrowings reducing the annual interest cost by 0.22%, while extending the average maturities of these borrowings by approximately 3.5 years."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "2009 Q1 and Q2 interest income differ by 0.4m and 0.2m (under 0.5%) between the 2010 10-Qs and the 10-K quarterly note; this is small, concerns the prior year and looks like reclassification or recast, though no explanation was located."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12"
+   ],
+   "why": "Interest income grew only 1.7% against a flat office and employee base; all gaps are within a few points and unremarkable for a bank."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Coverage and classified-asset trends and the Q4 charge-off concentration are consistent with thin or late reserving, but the allowance rose in amount and as a share of loans, 90+ day delinquencies fell, and specific reserves are itemised. Later charge-offs and loan files are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4400,
+     "quote": "51.49 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4402,
+     "quote": "56.49 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4214,
+     "quote": "268,017 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4215,
+     "quote": "209,360 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3808,
+     "quote": "The provision for loan losses decreased by $1.3 million, or 3.3%, to $40.5 million for year ended December 31, 2010 from $41.8 million for the year ended December 31, 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11299,
+     "quote": "13,918 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "No build-up of excess reserves: provision was below 2009, coverage of nonperforming loans fell, the allowance fell in Q4 and the unallocated element (4.5m against 4.2m) is stable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3808,
+     "quote": "The provision for loan losses decreased by $1.3 million, or 3.3%, to $40.5 million for year ended December 31, 2010 from $41.8 million for the year ended December 31, 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4400,
+     "quote": "51.49 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8017,
+     "quote": "4,471 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "TDRs and 60-89 day delinquencies rose sharply and impaired-loan figures are not consistent across filings, but the growth in disclosed problem loans also argues against wholesale concealment. Redefault and appraisal data are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4036,
+     "quote": "52,605 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4037,
+     "quote": "13,493 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3945,
+     "quote": "30,471 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3946,
+     "quote": "18,086 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7842,
+     "quote": "Impaired loans at December 31, 2010, 2009 and 2008 were $205.5 million, $124.6 million and $99.2 million, respectively."
+    },
+    {
+     "doc_id": "10q_2010-11-09_2010-09-30",
+     "line": 3747,
+     "quote": "75,933 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The at-risk book is small (21.1m book, 13.7m fair value, about 7.4m unrealised), single-issuer names are well capitalised with no deferrals and pooled issues had no cash-flow disruption; even full impairment would be modest against 57.5m net income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2606,
+     "quote": "nine investments in corporate issues with a total book value of $21.1 million and total fair value of $13.7 million"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A third-party-assisted test at June 30, 2010 found no reporting unit below carrying value, but headroom and assumptions are not disclosed; market capitalisation near equity gives no clear sign of impairment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6360,
+     "quote": "At June 30, 2010, we did not identify any individual reporting unit where the fair value was less than the carrying value"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The deferral is material but fully disclosed and a common treatment for FHLB advance restructurings; nothing shows the modification test was failed or manipulated, and the test itself cannot be re-performed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8674,
+     "quote": "We incurred a penalty of $52.2 million in conjunction with this restructuring, which will be amortized over the life of the borrowings into interest expense."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3101,
+     "quote": "we restructured $695.0 million of FHLB borrowings reducing the annual interest cost by 0.22%, while extending the average maturities of these borrowings by approximately 3.5 years."
+    }
+   ]
+  }
+ ]
+}

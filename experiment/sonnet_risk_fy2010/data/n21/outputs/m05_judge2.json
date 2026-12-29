@@ -1,0 +1,254 @@
+{
+ "probability": 0.06,
+ "summary": "The receivable signals run opposite to the usual revenue-inflation pattern (balances fell and operating cash rose, partly because 13.7 million of 2011 receivables belonged to the sold subsidiary), and the reserve ratio and bad-debt expense give little sign of earnings management. The main concern is judgmental: assumption changes that let the remaining 33.5 million of Government Solutions goodwill pass later tests, which is openly disclosed and so only modestly raises the likelihood of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Goodwill, Government Solutions reporting unit (33.5 million remaining)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "Goodwill may be overstated and a further impairment avoided. After the June test (WACC 17%, two market methods) the September and December tests used WACC 16%, dropped the guideline company method (June EV/EBITDA 2.9 to 5.4), applied transaction multiples of 13.7x and 14.7x against 6.4 to 9.5 in June, and removed costs a market buyer would not incur, to reach headroom of only 5.4% and then 18.0%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a shift to higher-quality revenue and newly available comparable transactions. The transactions are not identified, so the explanation cannot be checked from these documents. The changes and headroom are disclosed, with a warning of possible further impairment."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-08-08_2012-06-30",
+     "line": 1676,
+     "quote": "To calculate fair values under the guideline transaction method, Company A utilized enterprise value/revenue multiples ranging from 0.63 to 0.94 and enterprise value/EBITDA multiples ranging from"
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1687,
+     "quote": "calculate fair values under the guideline transaction method, Company A utilized enterprise value/EBITDA multiples with a median of 13.7."
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1691,
+     "quote": "value of our GS reporting unit exceeded its carrying amount by 5.4%."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4536,
+     "quote": "December 31, 2012, we compared the carrying value of our GS reporting unit to its estimated fair value based on a weighting of both the income approach and the guideline transaction method. The guideline company method was not considered in the"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4548,
+     "quote": "we believe are reasonably comparable to the reporting unit to determine fair value. To calculate fair values under the guideline transaction method, Company A utilized enterprise value/EBITDA multiples with a median of 14.7x."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4545,
+     "quote": "operating environment as well as GS’s forecasted risk. The decrease in the weighted average cost of capital from that used in the second quarter impairment test is attributable to a continued shift to a higher quality revenue stream within the"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts, fallouts and revenue adjustments",
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The allowance was built to 3,573 by Q2 and fell to 2,650 in Q3 and 2,153 at year end, which could mean a second-half release that raised earnings. The amounts are small (the Q3 gap is about 715).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The year-end reserve ratio is 1.4% in both years, Schedule II shows deductions of 1,483 against 1,249 expense, and full-year bad-debt expense rose on first-half write-offs, which fits reserved balances being written off. Aging detail is not available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1280,
+     "quote": "other accounts receivable reserves. As of December 31, 2012 and 2011, the allowance was 1.4% as a percentage of gross accounts receivable."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2348,
+     "quote": "Increase in bad debt expense of 0.3% of net service revenues, which was primarily attributable to (i) an increased level of write-offs in the"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Trade receivables and net service revenues",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Receivables fell 10.3% in Q4 on flat revenue, with no specific company explanation. The direction does not suggest inflated revenue, leaving only a low risk of misclassification or unusual collection timing.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Of the year-on-year fall, 13,692 is receivables of the sold subsidiary (like-for-like about -5.9%), and the cash flow statement shows receivables as a source of cash with operating cash of 55,978. The Q4 collection improvement itself is not explained; the general cash-flow comment cites growth."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4060,
+     "quote": "stock-based compensation expense related to certain equity awards, legal fees and transaction bonuses totaling $2,151. As of December 31, 2011, accounts receivable pertaining to discontinued operations of $13,692 were outstanding, accounts"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2650,
+     "quote": "requires more working capital; therefore, operating cash flow fluctuations correspondingly occur. The significant increase in cash provided by operating activities in 2012 compared to 2011 is a result of growth in the business."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables grew slower than revenue or fell, partly from the divested subsidiary; this is not the footprint of fictitious or early revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Differences are below 1 million, and the year-end reserve ratio matches the prior year."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7"
+   ],
+   "why": "Hours billed (+6.7%) and placements (+3.5%) with better bill-pay spread account for 7.7% revenue growth; headcount comparisons include the sold subsidiary in 2011."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "Reserve ratio unchanged at 1.4%, write-offs exceeded the expense charge and full-year bad-debt expense rose; no sign of material under-provision, and the sums are small. Aging and subsequent receipts cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1280,
+     "quote": "other accounts receivable reserves. As of December 31, 2012 and 2011, the allowance was 1.4% as a percentage of gross accounts receivable."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2348,
+     "quote": "Increase in bad debt expense of 0.3% of net service revenues, which was primarily attributable to (i) an increased level of write-offs in the"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Total revenue was flat in Q3 and Q4, receivables fell and operating cash was strong; GS sequential growth has no receivable build behind it at the company level. Cut-off and contract estimates cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1455,
+     "quote": "of December 31, 2012. Net service revenues for our GS segment increased sequentially in the three months ended September 30, 2012 and December 31, 2012 by 5.4% and 6.6%, respectively, and are anticipated to increase in 2013. However,"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2650,
+     "quote": "requires more working capital; therefore, operating cash flow fluctuations correspondingly occur. The significant increase in cash provided by operating activities in 2012 compared to 2011 is a result of growth in the business."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Footprint present: lower discount rate, omitted guideline company method, much higher transaction multiples and thin headroom. The comparable transactions and forecasts cannot be verified, and the changes are disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1691,
+     "quote": "value of our GS reporting unit exceeded its carrying amount by 5.4%."
+    },
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1687,
+     "quote": "calculate fair values under the guideline transaction method, Company A utilized enterprise value/EBITDA multiples with a median of 13.7."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4536,
+     "quote": "December 31, 2012, we compared the carrying value of our GS reporting unit to its estimated fair value based on a weighting of both the income approach and the guideline transaction method. The guideline company method was not considered in the"
+    },
+    {
+     "doc_id": "10q_2012-08-08_2012-06-30",
+     "line": 1676,
+     "quote": "To calculate fair values under the guideline transaction method, Company A utilized enterprise value/revenue multiples ranging from 0.63 to 0.94 and enterprise value/EBITDA multiples ranging from"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "June fair value was 61% of carrying value and headroom after the charge was only 5.4% at September, which does not indicate an oversized write-down; the step-two adjustment increased the charge by only 3.9 million.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-06_2012-09-30",
+     "line": 1691,
+     "quote": "value of our GS reporting unit exceeded its carrying amount by 5.4%."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Commission rate estimate was lowered, but it is tied to plan changes and is only 0.2% of revenue; accrued payroll is roughly flat like-for-like after removing 4,698 of discontinued operations. Claim-factor and bonus calculations cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2344,
+     "quote": "Decrease in commission expense of 0.2% of net service revenues, which was primarily attributable to a decrease in the estimated annual effective"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The state tax accrual was settled in cash (1,624) and the allowance build was consumed by write-offs; no unexplained reversal is visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5819,
+     "quote": "multiple years. In 2012, the tax audits were settled for $1,624 in cash."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2348,
+     "quote": "Increase in bad debt expense of 0.3% of net service revenues, which was primarily attributable to (i) an increased level of write-offs in the"
+    }
+   ]
+  }
+ ]
+}

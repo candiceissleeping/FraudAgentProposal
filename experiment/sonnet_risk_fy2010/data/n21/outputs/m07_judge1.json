@@ -1,0 +1,277 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are mostly seasonal inventory movements or a units artifact, earnings fell year on year despite reported heavier markdowns, and operating cash flow (174.5M) is more than twice net income (83.1M). The one judgemental area worth attention is the lower year-end markdown reserve, which is small relative to earnings and only partly explained by management, so intentional misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories: markdown reserve (cost of sales)",
+   "signal_ids": [
+    "SQ9",
+    "SQ5",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible under-reserve (inventory and Q4 gross margin overstated): year-end reserve 11.2M vs 12.9M a year earlier and 14.6M at Q3. The year-on-year difference (about 2.0M in SQ9) is small against 83.1M net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Reserve covers out-of-season goods and is reassessed quarterly; management reports earlier markdowns and less carryover in Q2 and higher markdowns for the year. Inventory ageing is not disclosed, so the reserve level cannot be independently checked. SQ4 and SQ5 are a millions/thousands artifact."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1970,
+     "quote": "January 30, 2010 was approximately $11.2 million and approximately $12.9 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6175,
+     "quote": "1,942"
+    },
+    {
+     "doc_id": "10q_2010-12-02_2010-10-30",
+     "line": 3169,
+     "quote": "2010 was $14.6 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "Margin decreased 50 basis points to 39.6% during Fiscal 2010 from 40.1% during Fiscal 2009. This decrease resulted primarily from higher markdowns of approximately 90 basis points and higher buying"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories: quantities, shrink and in-transit cut-off",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Possible overstatement through shrink or cut-off; Q2 inventory rose 17.5% while cost of sales fell 4.4%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Back-to-school seasonal build: the prior-year Q2 rose 44.5% to 263.0M against 214.3M this year. Year-end inventory grew only 2.1% with 5.1% more stores and an annual physical count in Q4."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1972,
+     "quote": "we adjust our inventory based upon an annual physical inventory, which is taken during the last quarter of the fiscal year. Based on the results of our historical physical"
+    },
+    {
+     "doc_id": "10q_2010-09-03_2010-07-31",
+     "line": 3128,
+     "quote": "entering the third quarter with 33% less carryover inventory per square foot."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2504,
+     "quote": "\u2022 the timing of payments on accounts payable and other current liabilities, primarily in-transit inventory,"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Property and equipment: store impairment",
+   "signal_ids": [
+    "SB8"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Impairment may be delayed (assets and earnings overstated) given negative comparable sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Charge of 2.7M on eight stores exceeds the prior year's 2.2M on 14 stores; store cash-flow projections are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4569,
+     "quote": "Fiscal 2010, the Company recorded $2.7 million of impairment charges related primarily to eight underperforming stores. In Fiscal 2009, the Company recorded"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Quarterly reserve is printed in millions and year end in thousands; the apparent swings are unit artifacts."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ12",
+    "SQ13"
+   ],
+   "why": "Receivables are small (16M on 1.67B sales) and fell year on year."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ11"
+   ],
+   "why": "Inventory moved in line with cost of sales."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB4",
+    "SB13"
+   ],
+   "why": "Lower part-time headcount against 1.9% sales growth is consistent with cost control; stores grew 5.1%, faster than sales, so revenue is not outrunning the operating base."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB21"
+   ],
+   "why": "Operating measures are flat or growing faster than or about as fast as revenue; no sign of inflated sales."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Reserve and charge fell, but full-year and Q3 markdowns were reported higher, carryover was reduced and year-end inventory was nearly flat. Ageing data and next-year markdowns are not available; Q4 margin of 41.4% vs 40.2% is derived from computed quarters.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1970,
+     "quote": "January 30, 2010 was approximately $11.2 million and approximately $12.9 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6175,
+     "quote": "1,942"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "Margin decreased 50 basis points to 39.6% during Fiscal 2010 from 40.1% during Fiscal 2009. This decrease resulted primarily from higher markdowns of approximately 90 basis points and higher buying"
+    },
+    {
+     "doc_id": "10q_2010-12-02_2010-10-30",
+     "line": 3765,
+     "quote": "higher markdowns of approximately 260 basis points, a de-leveraging of"
+    },
+    {
+     "doc_id": "10q_2010-09-03_2010-07-31",
+     "line": 3128,
+     "quote": "entering the third quarter with 33% less carryover inventory per square foot."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "No footprint beyond seasonality: inventory rose 2.1% against cost of sales 2.7% and stores 5.1%; an annual count is taken in Q4. Shrink and cut-off cannot be tested directly.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1972,
+     "quote": "we adjust our inventory based upon an annual physical inventory, which is taken during the last quarter of the fiscal year. Based on the results of our historical physical"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2504,
+     "quote": "\u2022 the timing of payments on accounts payable and other current liabilities, primarily in-transit inventory,"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Charge rose from 2.2M to 2.7M, so no clear avoidance; the underlying projections cannot be verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4569,
+     "quote": "Fiscal 2010, the Company recorded $2.7 million of impairment charges related primarily to eight underperforming stores. In Fiscal 2009, the Company recorded"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Accruals fell 10.2M, partly non-earnings items (construction-in-progress down 2.9M, discontinued operations down 0.9M); store, real estate and salary accruals fell without a detailed explanation. Cash flow gives no sign of omitted liabilities, but post-year-end payments are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4841,
+     "quote": "78,523"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4820,
+     "quote": "6,846"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4814,
+     "quote": "7,053"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Reserves and accruals mostly fell rather than being built up, the opposite of the cookie-jar footprint.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1970,
+     "quote": "January 30, 2010 was approximately $11.2 million and approximately $12.9 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4841,
+     "quote": "78,523"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Amounts involved (returns allowance, dormancy income, internet deferral) are around 1-2M on 1.67B sales, receivables fell, and the internet deferral rose.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3736,
+     "quote": "or when received by the customer if the product was purchased via the Internet, net of coupon redemptions and anticipated sales returns. The Company deferred approximately $0.8 million and"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "probability": 0.05,
+ "summary": "The main anomaly is inventory growing 38.8% against cost of goods sold growth of 11.5%, explained by plasma growth, a device launch and recall replacement, which is only partly checkable and leaves open an unreserved-excess-stock or capitalised-cost error. Falling earnings, cash from operations well above net income, receivables growing in line with revenue and open disclosure of adverse items make intentional material misstatement unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories, net / cost of goods sold",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated (cost of goods sold understated) through unreserved excess or obsolete stock or capitalised quality and overhead costs; the excess over expectation is about 23.0 million, about 34% of net income.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites plasma growth, the Cell Saver Elite launch and OrthoPAT replacement. Plasma disposables revenue (+13.6%) is in the filings, but it does not account for a 38.8% build or a 56% raw-material increase, and no stock ageing, reserve balance or breakdown by cause is disclosed. Gross margin fell 180 bp with quality costs expensed, which argues somewhat against cost deferral."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1708,
+     "quote": "higher inventory levels to support plasma growth, the launch of our next generation surgical device, the Cell Saver Elite, the replacement of OrthoPAT devices"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3610,
+     "quote": "41,219"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3619,
+     "quote": "71,304"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1260,
+     "quote": "Plasma disposables revenue increased 13.6% during fiscal 2012 ."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1371,
+     "quote": "The decrease was primarily due to increased product quality costs, the mix of sales among our various product lines, and higher freight costs."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and accounts receivable (year-end cut-off)",
+   "signal_ids": [
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q4 revenue and receivables may include March 2012 shipments pulled forward, overstating revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company discloses Japanese Red Cross purchases ahead of its system conversion and warns of a weaker next quarter. Full-year receivables grew 6.5% against revenue growth of 7.6%, and Q3 receivables were unusually low (SQ7), so the Q4 rise looks like a reversal."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1265,
+     "quote": "We expect the platelet disposable revenue growth rate for the first quarter of fiscal 2013 to be negatively impacted by these Japanese Red Cross purchases."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1036,
+     "quote": "Fiscal 2012 revenue growth also benefited from purchases by the Japanese Red Cross in March 2012 to avoid future supply disruptions in anticipation of an internal business system conversion."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Capitalised software development costs",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Intangible assets may be overstated if in-process software (15.4 million, not amortised) has lost recoverable value or was capitalised too early.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Capitalisation in fiscal 2012 (6.1 million) was lower than in fiscal 2011 (6.9 million) and one 4.1 million project was placed in service; feasibility and recoverability rest on management judgement."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "At March 31, 2012 and April 2, 2011 , we have a total of $19.5 million and $13.4 million , respectively, of software costs capitalized, of which $15.4 million and $13.4 million , respectively, related to in process software development initiatives."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "The Company capitalized $6.1 million , $6.9 million and $4.7 million in software development costs"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ16",
+    "SQ20"
+   ],
+   "why": "Receivables move in line with revenue over the year; quarterly swings offset."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ17",
+    "SQ18",
+    "SQ34"
+   ],
+   "why": "Parts of the inventory build covered in issue 1, or small differences."
+  },
+  {
+   "signal_ids": [
+    "SQ19",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ32"
+   ],
+   "why": "Work-in-process is small and the full year is in line."
+  },
+  {
+   "signal_ids": [
+    "SQ24",
+    "SQ25",
+    "SQ30",
+    "SQ31",
+    "SQ35"
+   ],
+   "why": "Warranty differences are under 1% of net income."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ27",
+    "SQ28",
+    "SQ29",
+    "SQ33"
+   ],
+   "why": "Allowance differences are under 1% of net income."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "One or two thousand differences consistent with rounding."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB19",
+    "SB20"
+   ],
+   "why": "Revenue growth of 7.6% is close to employee growth of 6.2%; unchanged floor space is normal."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory far ahead of cost of goods sold, Q4 build while cost fell), but the company gives business reasons, gross margin absorbed quality costs, and no reserve or ageing data allow the hypothesis to be confirmed or refuted.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1708,
+     "quote": "higher inventory levels to support plasma growth, the launch of our next generation surgical device, the Cell Saver Elite, the replacement of OrthoPAT devices"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3610,
+     "quote": "41,219"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3619,
+     "quote": "71,304"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1371,
+     "quote": "The decrease was primarily due to increased product quality costs, the mix of sales among our various product lines, and higher freight costs."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "March purchases by a major customer are openly disclosed as customer-driven, and annual receivable growth is below revenue growth; shipping records and next-year data are not available to fully exclude cut-off error.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1265,
+     "quote": "We expect the platelet disposable revenue growth rate for the first quarter of fiscal 2013 to be negatively impacted by these Japanese Red Cross purchases."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1036,
+     "quote": "Fiscal 2012 revenue growth also benefited from purchases by the Japanese Red Cross in March 2012 to avoid future supply disruptions in anticipation of an internal business system conversion."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Warranty and allowance balances fell, the latter despite Italian exposure, but both effects are under 1% of net income and cannot be material on their own.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3595,
+     "quote": "796"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6150,
+     "quote": "1,480"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1814,
+     "quote": "particularly in Italy where our net accounts receivable is $21.0 million as of March 31, 2012"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The estimate rose with disclosed claim analysis toward the 10.1 million claimed, and the company booked a further 3.2 million insurance receivable at year end, cutting year-to-date net expense from 4.1 to 3.1 million, which is not the pattern of building a reserve to depress earnings. The unrecorded 3.1 million recovery is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1496,
+     "quote": "As of March 31, 2012, our current best estimate of the liability associated with this matter is $10.0 million."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1497,
+     "quote": "We are also continuing to determine the extent to which the remaining $3.1 million may be recoverable under our insurance policies"
+    },
+    {
+     "doc_id": "10q_2012-02-06_2011-12-31",
+     "line": 1140,
+     "quote": "We believe our ultimate liability will be less than the total claims submitted to date."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A large unamortised in-process balance is judgemental, but annual capitalisation declined and no contradicting figure was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "At March 31, 2012 and April 2, 2011 , we have a total of $19.5 million and $13.4 million , respectively, of software costs capitalized, of which $15.4 million and $13.4 million , respectively, related to in process software development initiatives."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5584,
+     "quote": "The Company capitalized $6.1 million , $6.9 million and $4.7 million in software development costs"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Software revenue is modest (70.6 million) and no signal points to it; contract-level progress data are not in the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1298,
+     "quote": "70,557"
+    }
+   ]
+  }
+ ]
+}

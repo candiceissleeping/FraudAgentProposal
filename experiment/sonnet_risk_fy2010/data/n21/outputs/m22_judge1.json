@@ -1,0 +1,328 @@
+{
+ "probability": 0.2,
+ "summary": "No signal shows clear evidence of intentional misstatement: revenue growth is consistent with the new wet line, tonnage and coal tar use, and lower receivables agree with higher cash, with tax payments and interest income plausible. Some risk remains from an unexplained finished-goods build, a self-built project that is hard to verify, an unexplained change in the prior-year receivable aging, and weak controls with concentrated customers in a VIE structure.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Property, plant and equipment (self-built natural gas and by-product projects)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "Capitalised cost may be overstated (expenses capitalised or cash diverted through contractor advances). Capex of 6.66m plus 0.84m of idle assets exceeds the roughly 5.3m budget, and the documents read give no project roll-forward or evidence of operation.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says the spending built natural gas and by-product projects completed in December 2011. No contracts, roll-forward or operating effect is disclosed to check this, and the MD&A still speaks of planning to use natural gas."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The capital expenditures of $6,663,431 in 2011 was related to the Company’s natural gas and byproducts processing projects."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The Company is planning to use natural gas as fuel in the production instead of coal tars currently used."
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 831,
+     "quote": "Estimated budgets for natural gas and by-products processing projects was RMB16 million ($2.5 million) and RMB 18 million ($2.8 million), respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "The projects were completed in December 2011."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory (finished products) and cost of sales",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Finished goods may be overstated in quantity or cost, understating cost of sales. They rose from 0.29m to 1.93m, mostly in the second half when sales were lower, with no write-down disclosed and thin margins on some grades.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation of the build was found in the documents searched. Coal tar consumption leaves physical room for it, and the utilisation rates appear to be computed from sales tonnage, so they neither confirm nor refute it."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2172,
+     "quote": "288,983"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1191,
+     "quote": "The production/total capacity utilization rate was 78% and 92% during 2011 and 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 284,
+     "quote": "while producing a ton of N220 or N330 hard carbon black requires about 1.9 tons of coal tar, and the profit margin is only 6% -11%."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable and revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Sales to a few customers, or the reported collection quality, may be overstated. The 2010 aging is shown as 88.00% current in the FY2011 10-K against 96.40% in the FY2010 10-K, and the Q3 aging (43.63% current) sits oddly with 90.50% current at year end.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "The aging differences are not explained in the passages read. The lower receivables themselves agree with the cash flow statement and higher cash, and volume growth is consistent with the new wet line and coal tar use."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1237,
+     "quote": "88.00 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1292,
+     "quote": "96.40 |"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 1550,
+     "quote": "43.63 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2413,
+     "quote": "During 2011, five customers accounted for 85% of total sales."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Headcount, land and buildings need not move with output when growth comes from a wet line started in October 2010; total capacity rose 74%."
+  },
+  {
+   "signal_ids": [
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Revenue growth is mainly volume (+50%) plus price (+11%). N220 includes dry and wet output, so 30,668 t does not put the wet line over capacity, and coal tar per ton of carbon black sold (about 1.82) is near the stated range."
+  },
+  {
+   "signal_ids": [
+    "SQ9",
+    "SQ11",
+    "SQ13",
+    "SQ16",
+    "SQ19"
+   ],
+   "why": "Raw material stock is flat and small relative to purchases."
+  },
+  {
+   "signal_ids": [
+    "SQ12",
+    "SQ14",
+    "SQ15",
+    "SQ17",
+    "SQ24",
+    "SQ25"
+   ],
+   "why": "Small differences."
+  },
+  {
+   "signal_ids": [
+    "SQ18",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23"
+   ],
+   "why": "Allowance changes are immaterial."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The build is large and unexplained with no write-down disclosed. The apparent lack of room in the utilisation figures is not reliable, since they match sales divided by capacity (2010: about 32,156/35,000 = 92%), and coal tar use in Q3 and Q4 allows the added tonnage. No count or tonnage roll-forward is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1191,
+     "quote": "The production/total capacity utilization rate was 78% and 92% during 2011 and 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 284,
+     "quote": "while producing a ton of N220 or N330 hard carbon black requires about 1.9 tons of coal tar, and the profit margin is only 6% -11%."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Volume, the wet line start, coal tar consumption, falling receivables, rising cash and taxes paid are consistent with real sales, and N220 includes dry output. Concentration and the aging changes keep it open; the filings offer no external confirmation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2413,
+     "quote": "During 2011, five customers accounted for 85% of total sales."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1237,
+     "quote": "88.00 |"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1292,
+     "quote": "96.40 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2040,
+     "quote": "2,749,075 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Spending above budget, no roll-forward and no visible operation in 2011 fit the footprint, but overruns, currency and late-year completion are possible innocent causes.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The capital expenditures of $6,663,431 in 2011 was related to the Company’s natural gas and byproducts processing projects."
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 831,
+     "quote": "Estimated budgets for natural gas and by-products processing projects was RMB16 million ($2.5 million) and RMB 18 million ($2.8 million), respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2227,
+     "quote": "The projects were completed in December 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1249,
+     "quote": "The Company is planning to use natural gas as fuel in the production instead of coal tars currently used."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Payables were flat and the annual and nine-month coal tar prices imply a lower Q4 price (about 347) with no margin gain. These are rounded management statistics and the Q4 margin (22.7%) is in line with earlier quarters, so positive support is weak.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1193,
+     "quote": "The average price of coal tars was $400 per ton during 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 1520,
+     "quote": "The average price of coal tars was $419 per ton during 2011"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Interest income of 35,609 is plausible for PRC demand deposits on the reported cash and the 2010 shareholder loans were reported repaid. Borrowing at 13.25% while holding 8.1m, and different repayment dates for the 2010 loans in the two 10-Ks, leave some doubt.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1566,
+     "quote": "35,609 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1265,
+     "quote": "Interest at 13.25%, payable April 28, 2012"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1250,
+     "quote": "On June 23, 2010, the Company received repayment of $2,615,993"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1319,
+     "quote": "On September 23, 2010, the Company received $2,615,993 from aforementioned shareholders."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Lower second-half sales with a stock build would fit deferred sales, but Q3 and Q4 are similar in level and a market slowdown would look the same; there is no direct footprint.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2171,
+     "quote": "1,930,247 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2333,
+     "quote": "102,032 |"
+    }
+   ]
+  }
+ ]
+}

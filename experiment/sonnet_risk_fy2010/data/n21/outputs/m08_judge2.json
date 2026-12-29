@@ -1,0 +1,313 @@
+{
+ "probability": 0.04,
+ "summary": "The large program signals are units artifacts, seasonality or an income tax receivable that can be derived from the tax figures, and operating cash flow (179,935) exceeds net income (134,682). The remaining judgemental items (bonus accrual, markdown reserve) are modest or rest partly on management's word, with no contradicting figures, so intentional material misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accrued employee compensation (incentive bonus) and selling/G&A expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Bonus could be under-accrued (earnings overstated): the accrual fell about 5.4 million while net income rose 5.8%, and lower bonus expense (0.80% of sales in selling and G&A) supports the flat operating margin.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower bonus expense is consistent with slower profit growth than the prior year, and the accrual followed a similar build-up through the quarters. The plan formula is not disclosed in the documents read, so it cannot be recalculated."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1386,
+     "quote": "The reduction was primarily attributable to a 0.50% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1387,
+     "quote": "The reduction was primarily attributable to a 0.30% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1689,
+     "quote": "36,018 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1690,
+     "quote": "41,463 |"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventory markdown/obsolescence reserve and cost of goods sold",
+   "signal_ids": [
+    "SQ13",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Reserve could be too low (inventory and Q4 earnings overstated): it fell from 6.5 million at Q3 to 5.1 million at year end, with a 745 thousand credit for the year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Inventory is flat year on year despite more stores, and the Q3 build-up and Q4 release are smaller than in the prior year. The reserve change is about 1% of net income; reduced markdowns as the reason is management's statement."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2465,
+     "quote": "The calculation for estimated markdowns and/or obsolescence reduced the Company’s inventory valuation by $5,087 and $5,832 as of January 29, 2011 and January 30, 2010, respectively."
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 2192,
+     "quote": "The liability recorded as a reserve for markdowns and/or obsolescence was $6.5 million and $5.8 million as of October 30, 2010 and January 30, 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1384,
+     "quote": "The improvement in merchandise margins was primarily attributable to reduced markdowns, as a result of strong sell-through on new product, and an increase in sales of private label merchandise"
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 733,
+     "quote": "(23,048"
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 735,
+     "quote": "(34,250"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Net sales (Q4 cut-off: online delivery estimate, layaway, returns reserve)",
+   "signal_ids": [
+    "SB5",
+    "SB7"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q4 sales could be pulled forward through estimated online delivery dates or a low returns reserve (revenue overstated) after weak first three quarters.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Annual sales growth of 5.7% matches store and square footage growth plus online growth, gift card deferrals rose, and the returns reserve rose. Year-end cut-off itself cannot be tested from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2460,
+     "quote": "Online sales are recorded when merchandise is delivered to the customer, with the time of delivery being based on estimated shipping time from the Company’s distribution center to the customer."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2460,
+     "quote": "The reserve for merchandise returns was $731 and $647 as of January 29, 2011 and January 30, 2010, respectively."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ9",
+    "SQ11",
+    "SQ15",
+    "SQ16",
+    "SQ17"
+   ],
+   "why": "Units artifacts (Schedule II in dollars; interim reserves printed in millions) or trivially small."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ10"
+   ],
+   "why": "Seasonal inventory build and sell-down; prior-year cash flow shows a larger 39-week build (34,250 vs 23,048) and year-end inventory is flat."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ12",
+    "SQ14"
+   ],
+   "why": "Year-end increase is consistent with an income tax receivable: 3,830 opening payable plus 69,044 current expense less 70,166 paid less 10,703 option benefit gives about 7,995 receivable, and 14,363 less 7,995 matches 6,911 less the 544 cash-flow source."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19"
+   ],
+   "why": "Revenue growth is modest and in line with stores, employees and square footage."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The Q4 reserve decline exists but is small; inventory levels and Q4 margin (47.6% vs 47.2%) show no material footprint. Physical counts and aging cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2465,
+     "quote": "The calculation for estimated markdowns and/or obsolescence reduced the Company’s inventory valuation by $5,087 and $5,832 as of January 29, 2011 and January 30, 2010, respectively."
+    },
+    {
+     "doc_id": "10q_2010-12-09_2010-10-30",
+     "line": 2192,
+     "quote": "The liability recorded as a reserve for markdowns and/or obsolescence was $6.5 million and $5.8 million as of October 30, 2010 and January 30, 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1384,
+     "quote": "The improvement in merchandise margins was primarily attributable to reduced markdowns, as a result of strong sell-through on new product, and an increase in sales of private label merchandise"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No positive footprint beyond Q4 weighting, which also occurred the prior year; cut-off cannot be checked from the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2460,
+     "quote": "Online sales are recorded when merchandise is delivered to the customer, with the time of delivery being based on estimated shipping time from the Company’s distribution center to the customer."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2460,
+     "quote": "The reserve for merchandise returns was $731 and $647 as of January 29, 2011 and January 30, 2010, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Lower accrual and expense support earnings, but the direction is consistent with slower earnings growth and the plan terms are not available to recalculate.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1386,
+     "quote": "The reduction was primarily attributable to a 0.50% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1387,
+     "quote": "The reduction was primarily attributable to a 0.30% reduction, as a percentage of net sales, in expense related to the incentive bonus accrual"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1689,
+     "quote": "36,018 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1690,
+     "quote": "41,463 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Gift certificate increase is similar to the prior year's (3,706 vs 3,363) and seasonal; health reserve increase of 700 is immaterial; bonus moved in the opposite direction to hoarding.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2329,
+     "quote": "3,706 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2330,
+     "quote": "3,363 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2469,
+     "quote": "The accrued liability as a reserve for unpaid health care claims was $1,400 and $700 as of January 29, 2011 and January 30, 2010, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1689,
+     "quote": "36,018 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "An OTTI of 2.7 million is already recorded, some securities were redeemed at par, and the remaining temporary impairment (1.1 million) is small relative to net income.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1412,
+     "quote": "the reported investment amount is net of a $1.1 million temporary impairment and a $2.7 million other-than-temporary impairment (“OTTI”)"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1412,
+     "quote": "During fiscal 2010, the Company was able to successfully liquidate $3.1 million of its investments in ARS at par value."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The receivable increase reconciles to an income tax receivable derived from the tax note, cash paid and the cash flow statement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1639,
+     "quote": "14,363 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2289,
+     "quote": "544 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2525,
+     "quote": "Additional cash flow information for the Company includes cash paid for income taxes during fiscal years 2010, 2009, and 2008 of $70,166, $79,480, and $48,879, respectively."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2479,
+     "quote": "which include primarily employee receivables that can be offset against future compensation."
+    }
+   ]
+  }
+ ]
+}

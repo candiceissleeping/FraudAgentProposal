@@ -1,0 +1,261 @@
+{
+ "probability": 0.04,
+ "summary": "Intentional material misstatement is unlikely: receivables and inventory grew more slowly than revenue and cost of goods sold for the year, gross margin slipped slightly, the printed quarters add up, and headcount and facilities grew in line with or faster than sales. The remaining concerns are judgmental estimates (supplier rebates, cut-off, inventory reserves) that the filings cannot verify, but no document contradicts management.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Supplier rebates (cost of goods sold, inventory cost, other receivables)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Threshold-based rebates could be over-accrued to overstate earnings, with an Internal EBITDA bonus minimum cleared by a small margin; no rebate amount is disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Rebate cash timing is cited for other-asset cash flows. Other receivables rose only 9.3 (45.2 to 54.5), gross margin did not rise, and the increase includes acquired balances of unknown size."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2442,
+     "quote": "thresholds. To the extent that rebates relate to inventory on hand, the inventory cost is reduced to reflect the lower cost. During the course of the year, estimates made concerning the achievement of these goals or milestones can vary from quarter"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2443,
+     "quote": "to quarter. Generally, a proportionally larger amount of rebates are earned in the fourth quarter of each year."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2588,
+     "quote": "54.5"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 3289,
+     "quote": "change in timing of cash flows associated with certain of our supplier rebates."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8650,
+     "quote": "The year-over-year Internal EBITDA growth for the Company was 6.4%"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Trade accounts receivable and net sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q1 receivables rose 13.1% against sales up 1.2%, which could reflect early revenue recognition or understated sales deductions.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Of the 67 increase, the cash flow statement shows 43.5 as operating; the rest is consistent with acquisitions and currency. Year-end receivable to quarterly sales returned to 0.52, the same as a year earlier, and full-year growth (8.6%) was below sales growth (14.4%). The low December 2010 base suggests seasonality, which these documents cannot confirm."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 145,
+     "quote": "579.0"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 497,
+     "quote": "(43.5"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 2983,
+     "quote": "the acquisitions of AMRESCO, Labart and ANZ Lab (the “Acquisitions”) caused net sales to"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2139,
+     "quote": "to a source of cash of $0.4 million in 2011 from a use of cash of $8.3 million in 2010. Cash flows used by trade accounts receivable decreased to a use of cash of $23.3 million from a use of cash of $49.9 million due to improvements in cust"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories and cost of goods sold",
+   "signal_ids": [
+    "SQ4",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Obsolescence reserves are not disclosed, so inadequate write-downs could overstate inventory and earnings; the gap against expectation points to less inventory, not a build-up.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites focused inventory management; a days-in-inventory bonus metric gives the same incentive and the cash flow statement corroborates the reduction, not its cause."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2140,
+     "quote": "collections, partially offset by higher sales volume in 2011. Cash flows from inventories changed to a source of cash of $6.9 million from a use of cash of $34.2 million as a result of focused inventory management."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2438,
+     "quote": "customer demand, supply of inventory, inventory levels, competitive activity and technology changes and record reserves for obsolescence based upon those and other factors."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ7"
+   ],
+   "why": "Receivables below expectation; no year-end build."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Small quarterly inventory gaps."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Allowance differences under 1 million and it moved with receivables."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB5",
+    "SB6",
+    "SB8",
+    "SB13"
+   ],
+   "why": "Positive gaps come from static or rounded descriptive measures or one site; total employees (+17.1%) and distribution centers (+20%) outgrew revenue (+14.4%)."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Cannot be tested: no rebate balance or credit is disclosed. No footprint in margins (Q4 28.2% vs Q3 28.3%) and only a modest rise in other receivables.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2442,
+     "quote": "thresholds. To the extent that rebates relate to inventory on hand, the inventory cost is reduced to reflect the lower cost. During the course of the year, estimates made concerning the achievement of these goals or milestones can vary from quarter"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2588,
+     "quote": "54.5"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 3289,
+     "quote": "change in timing of cash flows associated with certain of our supplier rebates."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "No year-end receivable build; Q1 rise partly explained by acquisitions and currency and reversed relative to sales by year end. Cut-off itself is not testable from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 497,
+     "quote": "(43.5"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 2983,
+     "quote": "the acquisitions of AMRESCO, Labart and ANZ Lab (the “Acquisitions”) caused net sales to"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2139,
+     "quote": "to a source of cash of $0.4 million in 2011 from a use of cash of $8.3 million in 2010. Cash flows used by trade accounts receivable decreased to a use of cash of $23.3 million from a use of cash of $49.9 million due to improvements in cust"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Inventory fell relative to cost of goods sold, contrary to a capitalisation or build-up footprint; reserve adequacy cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2140,
+     "quote": "collections, partially offset by higher sales volume in 2011. Cash flows from inventories changed to a source of cash of $6.9 million from a use of cash of $34.2 million as a result of focused inventory management."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2438,
+     "quote": "customer demand, supply of inventory, inventory levels, competitive activity and technology changes and record reserves for obsolescence based upon those and other factors."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "North American Lab intangible headroom is thin (about 75) and rests on forecasts, but it is disclosed, segment sales grew, and Science Education impairments were recorded. No sign of intentional bias.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3850,
+     "quote": "estimated fair value exceeded their carrying value was approximately $75 for our North American Lab indefinite-lived intangible assets and approximately $110 for our European Lab indefinite-lived intangible assets."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3863,
+     "quote": "their estimated fair values of $15.4 and $18.7, respectively. As a result, we recognized pre-tax impairment charges of $3.3 and $11.3 during the years ended December 31, 2011 and 2010, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Judgmental, but the company recorded a provision for uncertain positions and the valuation allowance rose (67.5 to 79.7), both against the hypothesised direction.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4503,
+     "quote": "million provision related to changes in uncertain tax positions for 2011."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The accrued expense rise is largely employee-related (61.1 to 75.0), interest and income taxes, which have ordinary explanations; releases would only show in 2012.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3957,
+     "quote": "75.0"
+    }
+   ]
+  }
+ ]
+}

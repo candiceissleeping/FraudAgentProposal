@@ -1,0 +1,253 @@
+{
+ "probability": 0.07,
+ "summary": "The large signals have disclosed business causes (demonstration coal sales at about cost, a full year of RC lease rent, two legal settlements, a construction deadline), and no figure found contradicts them. Remaining doubt lies in unverifiable coal sale volumes, capitalised facility costs and judgemental accounting, with a reported net loss and no sign of target-driven results.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Refined coal revenue and cost of revenues (coal sales), deposits and deferred rent",
+   "signal_ids": [
+    "SB1",
+    "SB6",
+    "SB8",
+    "SB9"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue possibly overstated by gross booking of about 20 million of coal bought and sold at about cost during demonstrations, about 17.5 million of it in Q4 (20 million less 2.5 million by Q3). Gross profit and net income are barely affected.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "26 new facilities had to be demonstrated before the January 1, 2012 placed-in-service deadline, using acquired coal sold at about cost. The jump in cost, the fall in Q4 margin and the 33.7 million capital spending agree with this, but delivery tonnage and counterparties are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1581,
+     "quote": "$20.1 million from the two operating facilities, the current year includes sales of RC totaling $20 million as a result of demonstrating and placing additional RC facilities into service."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1585,
+     "quote": "Costs increased in 2011 due primarily to the cost of coal acquired to test new RC facilities which costs approximate the revenues realized on its sale"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 2174,
+     "quote": "approximately $2.5 million of sales of RC as a result of demonstrating and placing additional RC facilities into service."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Property and equipment (new and exchanged RC facilities)",
+   "signal_ids": [
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Assets and earnings could be overstated if demonstration or operating costs or intercompany margin were capitalised into the 26 new facilities, or the replaced leased facilities were not written off. Cost rose from 18.5 million at Q3 to 41.8 million at year end.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Construction for the placed-in-service deadline; capital expenditures of about 33.7 million in cash flow match the rise in gross cost, and demonstration coal is shown in cost of revenues. The composition of capitalised cost and the elimination of intercompany margin cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2502,
+     "quote": "41,771"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1787,
+     "quote": "purchases of equipment and costs to build the 26 additional RC facilities of $33.8 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1603,
+     "quote": "EC segment, we performed work related to RC systems provided to Clean Coal valued at $8.3 million"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Receivables and emission control contract / licence revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The swing in receivables (13.4 million at Q3 to 5.9 million at year end while revenue rose) could point to interim revenue or unbilled amounts recorded early in Q2-Q3. The year-end balance is low, which argues against year-end overstatement.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites ACI billing milestones and Q4 work for Clean Coal that is eliminated. Unbilled cost in excess of billings is only 452 thousand, which is verifiable and limits percentage-of-completion inflation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1773,
+     "quote": "primarily due to the nature and timing of our billing milestones for our ACI systems contracts and the significant level of work performed for Clean Coal in the fourth quarter of 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 2283,
+     "quote": "As of September 30, 2011 our trade receivables balance was $13.6"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3520,
+     "quote": "452"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "Q2 cost of revenues was reclassified by 194 thousand to R&D: nine-month gross margin is 19,696 and R&D 1,396 in the Q3 10-Q, and the 10-K quarters add to the full year. Net income is unaffected."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Warranty reserve is under 1 million and relates to ACI systems, not to the RC revenue that drove growth."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ8"
+   ],
+   "why": "Small differences."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB7",
+    "SB10",
+    "SB12",
+    "SB13"
+   ],
+   "why": "Growth came from coal sales and a full year of rent on two leased facilities, which these measures would not track."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Coal sales are large and booked gross at about zero margin, but they are openly disclosed, have a clear business reason and add no profit. Deposits of 14.9 million sit in liabilities and deferred rent released (3.6 million against 9 million over 30 months) is straight-line, which refutes early release. The Q2 gross margin difference is a 194 thousand move from cost of revenues to R&D, seen in the nine-month columns.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2563,
+     "quote": "14,900"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4461,
+     "quote": "revenue was recognized. Contingent rental income received during 2011 and 2010 totaled $8.6 million and $6 million, respectively."
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 315,
+     "quote": "19,696"
+    },
+    {
+     "doc_id": "10q_2011-11-14_2011-09-30",
+     "line": 329,
+     "quote": "1,396"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Capital spending in cash flow agrees with the asset increase and no contradicting figure was found; cost composition and the treatment of the exchanged facilities are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1787,
+     "quote": "purchases of equipment and costs to build the 26 additional RC facilities of $33.8 million."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "EC revenue was flat (10.0 against 9.8 million), ACI revenue fell 25%, EC margin fell, unbilled amounts are small and year-end receivables are low. The licence recognition of 1.3 million is disclosed and small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1602,
+     "quote": "Our ACI systems revenues totaled $4.1 million for 2011, representing a decrease of 25% compared to 2010"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1528,
+     "quote": "we recognized $1.3 million as revenue in 2011 and $.7 million in 2010"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "The Norit accrual was settled by a 33 million cash payment plus 7.5 million of fixed installments, confirmed by the arbitration panel. The Q4 gain follows from an executed indemnity settlement that released the accrual and gave up the investment, so no hidden cushion shows.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4448,
+     "quote": "Company paid a lump-sum payment to Norit totaling $33 million on August 30, 2011."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1645,
+     "quote": "ADA\u2019s interest which resulted in a gain of $20 million"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "No valuation allowance rests on management forecasts, but the net deferred tax asset moved modestly over the year (15.6 to 18.6 million) and contracted rent schedules support future taxable income. This is a judgement with no sign of intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1778,
+     "quote": "We believe that it is more likely than not that our deferred tax assets will be realized in the future."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4494,
+     "quote": "160,508"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Equity classification despite a conditional redemption right is a technical judgement, but the terms and guarantees are disclosed openly, so concealment is not indicated and earnings are not inflated by the receipt.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 631,
+     "quote": "then GS may require Clean Coal to redeem its interest in Clean Coal for any deficit of such amount not distributed to GS."
+    }
+   ]
+  }
+ ]
+}

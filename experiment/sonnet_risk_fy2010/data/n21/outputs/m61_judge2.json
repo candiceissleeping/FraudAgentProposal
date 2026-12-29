@@ -1,0 +1,351 @@
+{
+ "probability": 0.05,
+ "summary": "Misstatement on purpose looks unlikely: revenue growth is mostly explained by a full year of the Tinet acquisition plus higher voice minutes, receivables grew more slowly than revenue for the year, earnings and margins fell, and operating cash flow (57.7 million) was about twice net income. The main open points are the fourth-quarter fall in the circuit cost accrual together with an apparent unexplained shift of Tinet costs from network to operations expense, and the judgement-based goodwill test and allowance.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accrued circuit cost / network and facilities expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "The accrual fell 12,303 to 8,743 in Q4 (10,508 a year earlier), and derived Tinet Q4 network expense is about 6.0 million against 8.2-8.9 million in Q1-Q3, so Q4 expense could be under-accrued (earnings overstated). Derived Tinet Q4 operations expense rose to about 4.6 million from 2.2-2.4 million, which points mainly to reclassification.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "No explanation is given by management. By computation, Tinet network plus operations expense was 10.6 million in Q4 against 11.1 million in Q3, and non-Tinet network expense rose (about 21.5 vs 19.8 million), so most of the drop looks like a shift between expense lines with little effect on earnings. The accrual fall itself has no explanation in the documents read."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3077,
+     "quote": "10,508"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2665,
+     "quote": "Network and facilities expenses of $108.3 million for the year ended"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2666,
+     "quote": "Of this increase, $24.3 million is the network and facilities expenses incurred by Tinet during the year ended"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1569,
+     "quote": "increased to $80.8 million in the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1570,
+     "quote": "Of this increase, $25.6 million is the network and facilities expense incurred by Tinet"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1532,
+     "quote": "$8.9 million is the network and facilities expense incurred by Tinet during the third quarter of 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2675,
+     "quote": "Of this increase, $9.4 million is due to operations expenses of Tinet during the full year of 2011"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill and customer-relationship intangibles (Tinet)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "An impairment may have been avoided (earnings and assets overstated) by the choice of new reporting units just before the annual test and by management projections.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says each unit passed and a 10% lower fair value would not change the result, and describes the units as part of an internal reorganization; no headroom or assumptions are disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2480,
+     "quote": "In October 2011, the Company established the Americas, EMEA and APAC reporting units as part of an internal reorganization."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2498,
+     "quote": "no adjustments to goodwill were required. A 10% decrease in"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts / receivables",
+   "signal_ids": [
+    "SQ5",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "The allowance tripled on a 1,320 charge with little written off, which could be a cushion (earnings understated now) or signal weak collectibility; the amount is about 5% of net income.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation found by search. A larger customer base after the acquisition and concentration on one customer make specific reserves plausible but this is not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5346,
+     "quote": "1,320"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4144,
+     "quote": "(1,929"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3951,
+     "quote": "one customer who accounted for 21% of the Company’s accounts receivable balance"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1"
+   ],
+   "why": "The annual gap is negative and compares against revenue growth inflated by Tinet being included for only one quarter of 2010; Q4 receivables to revenue (0.68) is in line with Q2-Q3."
+  },
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ4",
+    "SQ6"
+   ],
+   "why": "Small relative to the balance and consistent with collection timing."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB5",
+    "SB6",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20"
+   ],
+   "why": "About 72% of the revenue increase is the full-year Tinet effect; the remaining 19.4 million (under 10% of 2010 revenue) is below voice minute growth of 20.2% with a falling price per minute."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB21",
+    "SB22"
+   ],
+   "why": "Small headcount or patent counts that do not drive usage revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (lower accrual, lower Q4 network expense share, low Q4 operating cash flow) is present, but derived Tinet operations expense rose by nearly as much as Tinet network expense fell and non-Tinet network expense rose as a share of non-Tinet revenue, which argues against a material under-accrual. No carrier roll-forward or later payments are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3077,
+     "quote": "10,508"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2665,
+     "quote": "Network and facilities expenses of $108.3 million for the year ended"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2666,
+     "quote": "Of this increase, $24.3 million is the network and facilities expenses incurred by Tinet during the year ended"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1569,
+     "quote": "increased to $80.8 million in the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1570,
+     "quote": "Of this increase, $25.6 million is the network and facilities expense incurred by Tinet"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1532,
+     "quote": "$8.9 million is the network and facilities expense incurred by Tinet during the third quarter of 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2675,
+     "quote": "Of this increase, $9.4 million is due to operations expenses of Tinet during the full year of 2011"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Allowance rose 644 to 1,929 as predicted, but the size is modest, no release is observable and no aging or specific-reserve support is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5346,
+     "quote": "1,320"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4144,
+     "quote": "(1,929"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3951,
+     "quote": "one customer who accounted for 21% of the Company’s accounts receivable balance"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Full-year receivables grew less than revenue, unbilled receivables fell from 2,325 to 2,037, billed minutes support non-acquired growth, the allowance was increased and operating cash flow far exceeds net income. No external confirmation is possible from the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2656,
+     "quote": "This increase accounts for $49.1 million or 71.8% of the annual increase."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2657,
+     "quote": "130.4 billion minutes processed for the year ended December 31, 2011 from 108.5 billion minutes"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4134,
+     "quote": "2,037"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4135,
+     "quote": "2,325"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The reorganization just before the test and thin disclosure fit the mechanism, but nothing in the documents read contradicts the test result.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2480,
+     "quote": "In October 2011, the Company established the Americas, EMEA and APAC reporting units as part of an internal reorganization."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2498,
+     "quote": "no adjustments to goodwill were required. A 10% decrease in"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Useful life for network equipment stays at five years, depreciation rose with capital spending and Tinet, and capital expenditure of 22.0 million versus 18.4 million is modest for the expansion; no capitalisation anomaly was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3846,
+     "quote": "The estimated useful life for network equipment and tools and test equipment is five years."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2759,
+     "quote": "Our capital expenditures of $22.0 million, $18.4 million and $18.1 million"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The accrual rose in Q2-Q3 and fell in Q4, but non-Tinet network expense did not fall in Q4, so a release into earnings is not shown; the Tinet line shift looks more like classification.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3076,
+     "quote": "8,743"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3077,
+     "quote": "10,508"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2665,
+     "quote": "Network and facilities expenses of $108.3 million for the year ended"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2666,
+     "quote": "Of this increase, $24.3 million is the network and facilities expenses incurred by Tinet during the year ended"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1569,
+     "quote": "increased to $80.8 million in the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1570,
+     "quote": "Of this increase, $25.6 million is the network and facilities expense incurred by Tinet"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 1532,
+     "quote": "$8.9 million is the network and facilities expense incurred by Tinet during the third quarter of 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2675,
+     "quote": "Of this increase, $9.4 million is due to operations expenses of Tinet during the full year of 2011"
+    }
+   ]
+  }
+ ]
+}

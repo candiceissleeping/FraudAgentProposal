@@ -1,0 +1,218 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are mostly explained by a large construction job that ran through the first half of 2012 and then wound down, and the company reported a 4.0 million dollar loss with a goodwill impairment, which does not look like earnings being propped up. The main open point is the second-half margin of about 28% and a 0.6 million dollar estimate revision, which rest largely on management's estimates, but nothing found contradicts them.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Contract revenue and gross margin under percentage of completion",
+   "signal_ids": [
+    "SB1",
+    "SQ1"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Second-half revenue and margin might be overstated by lowering estimated total costs or counting change orders early. Gross margin was 28.4% in Q3 and 28.3% in Q4 against 14-15% in Q1-Q2, and the Q3 revision of about 0.6 million dollars is about 6.5 points of Q3 revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company says the revision came from self-performing work and scope changes, and that margin depends on mix as fewer large construction projects run. Unbilled amounts fell from 2.7 to 0.8 million, which argues against revenue being accrued ahead of billing, but the cost estimates themselves cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1869,
+     "quote": "2012, the Company revised estimates associated with a project based on self-performing certain work and changes in the scope of"
+    },
+    {
+     "doc_id": "10q_2012-11-14_2012-09-30",
+     "line": 956,
+     "quote": "Percentage. Gross margin percentage decreased to 28.4% for the three months ended September 30, 2012 compared"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1450,
+     "quote": "Costs and estimated earnings in excess of billings on uncompleted contracts | 813,348 | 2,729,424 |"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "The remaining 1.8 million dollars of goodwill might be overstated because no further charge was taken at December 31 despite continued losses and backlog falling from 35.3 to 17.3 million dollars.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A third-party firm was used and the company says the year-end step one test showed no impairment; forecasts, weighting and headroom are not disclosed. A 2.1 million charge was already booked in Q2."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1931,
+     "quote": "at December 31, 2012 and 2011, its annual testing date. Based on the results of step one of these tests, there was no"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 420,
+     "quote": "2012, our backlog was approximately $17.3 million, compared to approximately $35.3 million at December 31, 2011."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Contract and other receivables and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ8"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Receivables might include slow or disputed amounts with too small an allowance, since they fell less than revenue in Q3 and the allowance is only 44 thousand dollars.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Full-year receivables grew 5% against 29% revenue growth, the allowance roll-forward shows 80 thousand of write-offs, and Q3 retainage of 0.8 million fell to 0.2 million at year end, consistent with collection when the large job closed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1449,
+     "quote": "Contract and other receivables, net | 7,525,340 | 7,147,714 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1783,
+     "quote": "retainage associated with construction projects totaling $0.2 million at December 31, 2012 and 2011."
+    },
+    {
+     "doc_id": "10q_2012-11-14_2012-09-30",
+     "line": 386,
+     "quote": "associated with construction projects totaling $0.8 million and $0.2 million at September 30, 2012 and December 31, 2011, respectively."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables are small, concentrated balances that depend on billing timing on one large job. For the full year and in Q2 they grew less than revenue, and Q4 moved roughly with revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Artifacts of the interim allowance being printed only rounded in millions (0.1) against exact dollars at year end."
+  },
+  {
+   "signal_ids": [
+    "SQ8"
+   ],
+   "why": "A 39 thousand dollar difference, about 1% of the loss, explained by write-offs in Schedule II."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "Revenue growth came mainly from construction management on a large project, which relies on subcontractors (cost of revenue rose 13.9 million), and headcount was cut by a restructuring late in the revenue cycle."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint exists (higher H2 margin and a 0.6 million revision), but unbilled amounts fell sharply, the revision is disclosed with a reason, and Q3 margin without it is about 23%, within guidance. Actual contract cost histories are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1870,
+     "quote": "the project, resulting in approximately $0.6 million in additional gross profit."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1198,
+     "quote": "gross margin percentage is consistent with anticipated gross margin levels given the composition of work, and we anticipate it"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "H1 margins of 14-15% were in line with the guidance given then and with a pass-through construction job; accrued project costs fell only slightly in Q2 and rose at year end, and billings in excess were about flat year on year, so no visible release of a cushion or large deferral.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-08-14_2012-06-30",
+     "line": 889,
+     "quote": "anticipated gross margin levels given the composition of work, and we anticipate it to continue in the 15% to 20% range for the"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1466,
+     "quote": "Billings in excess of costs and estimated earnings on uncompleted contracts | 3,028,627 | 2,819,368 |"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Accounts payable fell from 3.9 to 2.0 million, but activity wound down with the large job, accrued project costs and payable retainage rose, and the 6.9 million of purchase commitments are described as subcontracts entered as work is performed. No subsequent disbursement data is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1952,
+     "quote": "$ | 2,022,893 | "
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1955,
+     "quote": "Accrued project costs | 2,386,713 | 1,927,439 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Full-year receivables grew far less than revenue, extended-terms receivables are only 0.04 million, and write-offs are shown in Schedule II. Collection after year end cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1108,
+     "quote": "of $0.04 million are due from a customer to whom we have offered extended payment terms over the course of approximately one"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2830,
+     "quote": "$ | 80,163 | "
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Backlog halved and losses continued, but Q3 and Q4 losses were small, a third party was used for the Q2 valuation with weight on market value, and year-end inputs are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1928,
+     "quote": "in determining the fair value of the reporting unit with a significant weighting placed on the market value due to the changing"
+    }
+   ]
+  }
+ ]
+}

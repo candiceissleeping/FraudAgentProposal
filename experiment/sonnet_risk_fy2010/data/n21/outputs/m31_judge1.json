@@ -1,0 +1,279 @@
+{
+ "probability": 0.04,
+ "summary": "The revenue, receivable and cash-flow figures are coherent (operating cash flow 151.5M against net income 48.3M), and the signals are small or explained by acquisitions, rate increases and the billing model, so intentional misstatement is unlikely. The main judgemental area is installation-cost capitalisation, raised in Q4 2010 and openly disclosed, which warrants testing but shows no sign of concealment.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Property, plant and equipment (capitalised installation labour and overhead) and operating expense",
+   "signal_ids": [
+    "SB1"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Earnings may be overstated if the higher capitalisation rate or time standards move operating cost into PP&E: customer premise equipment and installation capex rose from 26.9M to 47.8M while connections grew 3.8% and employees 0.8%.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The rate change is disclosed and quantified (8.9M on a full-year basis) and described as aligning with industry practice. Digital video connections grew 15%, Sunflower and CoBridge added operations, and capex of about 103M had been planned in advance; the split between equipment, labour and overhead cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2717,
+     "quote": "$47.8 million related to the purchase and installation of customer premise equipment"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2754,
+     "quote": "of which approximately $26.9 million related to the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1827,
+     "quote": "it would have resulted in an additional $8.9 million being capitalized over the old rate."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1896,
+     "quote": "We capitalize direct labor and certain indirect costs using operational data and estimations of capital activity."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued liabilities (compensation, property and other taxes)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Accrued compensation and accrued taxes fell (together about 1.7M, roughly 3.5% of net income) in a year of growth, so expense could be under-accrued.",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No explanation was located for the two decreases. Total accrued liabilities still rose, but because of accrued interest."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4932,
+     "quote": "5,428"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4928,
+     "quote": "1,208"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accounts receivable and allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Receivables flat against 12.8% revenue growth and an uneven quarterly allowance could reflect reserve management, though the direction does not point to inflated revenue or assets.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The bad-debt provision rose from 6,917 to 8,191, and the cash-flow receivable change (8,348) less the provision reconciles to nearly flat net receivables. The allowance rose, write-offs follow a stated 110-day policy, and flat receivables with higher revenue is favourable under advance billing."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3565,
+     "quote": "Accounts receivable, net of allowance for doubtful accounts of $1,439 and $1,923 as of December 31, 2010 and 2011,"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4484,
+     "quote": "8,191"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4437,
+     "quote": "The Company writes off and sends to collections any accounts receivable approximately 110 days past due."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ7"
+   ],
+   "why": "Receivables are lower than or close to the revenue-driven expectation in total; quarterly movements are a few million and reverse."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Allowance differences are about 1% of net income or less."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX4"
+   ],
+   "why": "Rounding differences of 1 thousand."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX5",
+    "SX6",
+    "SX7"
+   ],
+   "why": "Consistent with the disclosed October 2011 restatement of interest rate swap accounting; later documents carry the restated figures."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue growth above connection growth fits the full-year effect of the Sunflower acquisition (late 2010), the CoBridge acquisition, first-quarter rate increases and a richer data and digital mix; network miles grew 21%."
+  },
+  {
+   "signal_ids": [
+    "SB5"
+   ],
+   "why": "Digital video connections grew faster than revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is partly present (higher rate, sharp rise in equipment and installation capex), but the change is disclosed and quantified, spending was planned in advance, and SG&A still rose 7.5%. No quarterly roll-forward of capitalised labour exists to confirm or refute it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1827,
+     "quote": "it would have resulted in an additional $8.9 million being capitalized over the old rate."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2717,
+     "quote": "$47.8 million related to the purchase and installation of customer premise equipment"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2756,
+     "quote": "We expect to spend approximately $102.9 million in capital expenditures during 2011."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Provision and allowance both rose and net receivables reconcile to the cash flow statement; no sign of under-reserving large enough to matter.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3565,
+     "quote": "Accounts receivable, net of allowance for doubtful accounts of $1,439 and $1,923 as of December 31, 2010 and 2011,"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4484,
+     "quote": "8,191"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4437,
+     "quote": "The Company writes off and sends to collections any accounts receivable approximately 110 days past due."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "A full valuation allowance despite 2011 profit and expected continued income is a judgement, but it is disclosed, the reduction is by utilisation and the history of losses and large accumulated deficit supports caution. No evidence of deliberate timing.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5510,
+     "quote": "For 2011, management has recorded a total valuation allowance of $28,562 against its deferred tax assets including the operating loss carryforwards."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2568,
+     "quote": "We expect to continue having net income as our business matures."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Compensation and tax accruals declined without a located explanation, but the amounts are small against net income and gross margin is stable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4932,
+     "quote": "5,428"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4928,
+     "quote": "1,208"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Profit and cash flow improved, which gives no indication of impairment; Tower Cloud carrying value is under 10M, largely new cash invested in 2011. The qualitative-only test is a permitted option.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1936,
+     "quote": "have performed a qualitative analysis as of January 1, 2012, and no impairment was identified."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4912,
+     "quote": "The Company did not estimate the fair value of the investment in Tower Cloud"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The earlier error was disclosed and restated; the old swaps run through earnings with a gain that fits a shrinking remaining term, new forward swaps are designated with matching LIBOR terms and their losses appear in other comprehensive loss. The valuation itself cannot be independently checked.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-10-26_2011-03-31_amended",
+     "line": 60,
+     "quote": "specifically the inclusion of accrued interest in the third party valuation"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2892,
+     "quote": "a quarterly basis, and there was no ineffectiveness as of December 31, 2011."
+    }
+   ]
+  }
+ ]
+}

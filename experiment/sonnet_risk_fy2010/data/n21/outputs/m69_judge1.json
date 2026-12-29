@@ -1,0 +1,261 @@
+{
+ "probability": 0.04,
+ "summary": "The signals are small and do not point to intentional misstatement: the only quarterly gaps are in a receivables balance that is tiny for an insurer, and revenue growth is explained largely by asset-driven investment income and a swing to realized gains. The judgemental areas (OTTI, DAC, claim reserves) deserve ordinary audit attention, but the company discloses the adverse facts and no contradiction was found.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Fixed maturity OTTI / net realized gains (losses)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H5"
+   ],
+   "concern": "Credit impairments in earnings may be understated (earnings overstated): the charge fell from 86.5 to 20.9 while 59.9 of unrealized losses remain on securities more than 20% underwater.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Underwater losses of 20% or more fell from 257.9 to 59.9 and total underwater losses from 610.4 to 298.0, consistent with market recovery making lower impairments expected. The no-intent-to-sell and cash-flow judgements themselves rest on management."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 13320,
+     "quote": "(20.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16459,
+     "quote": "(59.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16465,
+     "quote": "(257.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16570,
+     "quote": "As of December 31, 2010, $17.4, or 48.1%, of the unrealized"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "DAC and deferred sales inducements",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "A known renewal-rate assumption change may be pushed into 2011, overstating DAC/DSI and 2010 pre-tax earnings by up to about 7.0.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes it to the recent rise in interest rates and other factors, after the third-quarter study; the amount is small (about 2-3% of pre-tax income of about 289) and openly disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6141,
+     "quote": "factors, we will likely change our renewal interest rate"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6150,
+     "quote": "approximately $7.0."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19139,
+     "quote": "131.4"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19153,
+     "quote": "(66.2"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Policy and contract claims (medical stop-loss IBNR)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Current-year IBNR could be optimistic (benefits understated) after 8.6 of unfavorable prior-year development.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The liability fall (125.6 to 116.6) accompanies lower current-year incurred (369.5 to 338.2) and paid claims (288.5 to 271.8), and the adverse development is disclosed. Adequacy of the 2010 year can only be tested with later development."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19309,
+     "quote": "8.6"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19380,
+     "quote": "in prior year incurred claims was primarily due to unfavorable"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19369,
+     "quote": "$116.6"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Receivables are 65.6 against total investments of 23,500; the swings are at most about 25, start from a Q1 rise that later reversed, and ended the year below the prior year, which is not the pattern of accumulating fictitious revenue. No company explanation of composition was found."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB8",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15"
+   ],
+   "why": "Insurer revenue is driven mainly by invested assets and account values, not headcount or space; net investment income rose with higher fixed annuity assets and realized results swung from -29.3 to +39.8."
+  },
+  {
+   "signal_ids": [
+    "SB5",
+    "SB6",
+    "SB9",
+    "SB10",
+    "SB11"
+   ],
+   "why": "Distribution counts are flat or rising and give no basis for a revenue concern."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Impairments fell sharply, but unrealized loss severity fell too, which supports a market-recovery explanation; intent and cash-flow judgements cannot be verified here.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 13320,
+     "quote": "(20.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16459,
+     "quote": "(59.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16465,
+     "quote": "(257.9"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "A 2011 charge of about 7.0 is foreshadowed; its timing rests on management's reference to a recent rate rise, and it is immaterial to modest in size.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6141,
+     "quote": "factors, we will likely change our renewal interest rate"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6150,
+     "quote": "approximately $7.0."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Prior-year development was unfavorable, but lower incurred and paid claims support the smaller liability; no later development is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19309,
+     "quote": "8.6"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 19301,
+     "quote": "338.2"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "All borrowers were current and no loan impaired at year end; the allowance fall reflects a 2.2 write-off of a previously reserved loan while the portfolio provision was 1.1. Higher-risk loans did grow, but the amounts involved are small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16928,
+     "quote": "(2.2"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16920,
+     "quote": "1.1"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16944,
+     "quote": "As of December 31, 2010 all borrowers were current on loan"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Q3-Q4 net income was the highest of the year, and the Q1 reserve release raised earnings and was disclosed; no unexplained reserve build was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 22113,
+     "quote": "2010, income from operations before income taxes increased $7.4."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 22014,
+     "quote": "62.2"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Receivables ended below the prior year, and investment income growth is tied to a 1.5 billion increase in average invested assets.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 13084,
+     "quote": "65.6"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7719,
+     "quote": "$1.5 billion increase in average invested assets from"
+    }
+   ]
+  }
+ ]
+}

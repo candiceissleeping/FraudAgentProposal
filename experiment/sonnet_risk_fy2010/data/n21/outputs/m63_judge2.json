@@ -1,0 +1,234 @@
+{
+ "probability": 0.04,
+ "summary": "The program signals show no quarterly expectation gap, no cross-document difference and no revenue-versus-operating-measure gap, and the main figures tie to asset purchases, portfolio run-off and fee margins that can be recomputed. The residual risk is in a related-party, estimate-based model (Level 3 note value, servicer-supplied fee and advance data), but nothing in the documents contradicts the company's explanations.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Notes receivable-Rights to MSRs and the reduction netted in interest income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "The Level 3 present value sets the quarterly reduction and therefore interest income; it could be steered in either direction (computed quarterly reductions 784, 2,732, 3,039, 6,362).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The annual reduction is 4.08% of the 316,622 paid (computed), matching UPB run-off of 3,366,500 on additions of 82,727,374 (4.07%). The Q4 step-up fits the larger portfolio and the expected prepayment rebound after a Q3 that was low for stated reasons. The appraisal inputs themselves cannot be re-performed from the documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "receivable—Rights to MSRs had reductions of $12,917 which is attributable to UPB run-off."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1677,
+     "quote": "had a balance of $303,705 representing 8.5% of total assets at December 31, 2012. Notes receivable—Rights to MSRs are carried at fair value which is determined based on an appraisal prepared with the assistance of an independent valuation"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1969,
+     "quote": "Mortgage loan prepayment projections ranging from 12% to 27% of the related mortgage lifetime projected prepayment rate."
+    },
+    {
+     "doc_id": "10q_2012-10-18_2012-09-30",
+     "line": 2391,
+     "quote": "September 30, 2012 exceeded dividends declared for the period by $674. Earnings included a $593 benefit from reduced amortization due to the deferral of certain modifications"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Interest income from servicing fees collected less subservicing fee, with Ocwen receivables and payables",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Possible overstatement through early recognition of fees or an understated subservicing fee, since all data come from the related-party servicer. Separately, interest income-other falls from 283 (nine months) to 109 (full year) with no explanation found; it is immaterial.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The margin is 29.3 bps for the year against 30.0 for nine months and 28.3 in Q3. The computed Q4 subservicing share of fees (about 45%) is higher than the nine-month share (about 40%), which is not the pattern of an understated fee. Uncollected fees at year end are only 4,966. Loan-level collection records are not available."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1499,
+     "quote": "revenue less Servicing expense) was 29.3 basis points of average UPB for the year ended December 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4621,
+     "quote": "At December 31, 2012, Ocwen owed us $4,966 for servicing fees collected but not remitted to us, and"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4705,
+     "quote": "Ocwen is required to remit to us servicing fees it collects on our behalf within two business days."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Match funded advances and in-transit advance collections receivable",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4",
+    "H6"
+   ],
+   "concern": "Advances of 3,098,198, bought from a related party and serviced by it, carry no visible allowance or charge; recoverability could be overstated.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Advances are repaid first from loan or pool collections and fell by 142,403 through remittances, which shows collection in cash. Recoverability of the remaining balance rests on proprietary models and the servicer's stop-advance decisions."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3346,
+     "quote": "We may record a charge to earnings to the extent that we believe advances are"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3348,
+     "quote": "We assess collectability using proprietary cash flow projection models which incorporate a number of"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4626,
+     "quote": "collections to pay down our Match funded liabilities. This receivable represents the portion of Match funded advance collections that were in-transit to pay down our Match funded liabilities as of December 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1307,
+     "quote": "reflecting post-closing adjustments of $11,006 that principally resulted from declines in match funded advances."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5"
+   ],
+   "why": "There is no prior-year revenue, so no growth gap can be computed. The 2011 portfolio data belong to the seller and are shown for comparison only; the company acquired the assets in 2012."
+  },
+  {
+   "signal_ids": [
+    "SB6",
+    "SB7"
+   ],
+   "why": "The quotes failed the check and there is no prior-year figure; revenue depends on purchased portfolios, not on the company's headcount."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "The reduction is proportional to UPB run-off (4.08% vs 4.07%, computed), carrying value equals purchases less reductions, and the appraisal used an independent firm. This rests on aggregate tests; the inputs were not re-performed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1848,
+     "quote": "receivable—Rights to MSRs had reductions of $12,917 which is attributable to UPB run-off."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1677,
+     "quote": "had a balance of $303,705 representing 8.5% of total assets at December 31, 2012. Notes receivable—Rights to MSRs are carried at fair value which is determined based on an appraisal prepared with the assistance of an independent valuation"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The Q4 reduction is about double Q3 (computed), but the portfolio roughly doubled in average size and Q3 was reduced by disclosed temporary factors. The full-year ratio matches run-off, so there is no clear excess; no 2013 results are available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-10-18_2012-09-30",
+     "line": 2391,
+     "quote": "September 30, 2012 exceeded dividends declared for the period by $674. Earnings included a $593 benefit from reduced amortization due to the deferral of certain modifications"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1969,
+     "quote": "Mortgage loan prepayment projections ranging from 12% to 27% of the related mortgage lifetime projected prepayment rate."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Retained margin in bps is stable, the implied Q4 subservicing share rose, and year-end amounts due for fees are small. Cash receipts after year end are not visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1499,
+     "quote": "revenue less Servicing expense) was 29.3 basis points of average UPB for the year ended December 31, 2012."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4621,
+     "quote": "At December 31, 2012, Ocwen owed us $4,966 for servicing fees collected but not remitted to us, and"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "No allowance or loss is shown and recoverability is model-based; advance remittances show collections but no aging or loan-level roll-forward is available. Nothing contradicts the balance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3348,
+     "quote": "We assess collectability using proprietary cash flow projection models which incorporate a number of"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4626,
+     "quote": "collections to pay down our Match funded liabilities. This receivable represents the portion of Match funded advance collections that were in-transit to pay down our Match funded liabilities as of December 31, 2012."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Amortisation rose to 2,980 in Q4 (computed) around the repayment of 600,000 of term notes, which is consistent with expensing costs of repaid notes rather than deferring them. No schedule by facility is available, and the amounts are modest.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1840,
+     "quote": "are associated with our Match funded liability activities and relate to various legal, accounting, rating agency and banking related expenses. We amortize these expenses over their estimated life which is tied to the expected term of the respective"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 467,
+     "quote": "secured by servicing advance receivables at a weighted average interest spread over LIBOR of 1.55%. The proceeds were used to repay $600.0 million in Class A through D term notes"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Prices are set between related parties and the market-rate claim rests on a cost-plus proxy. The 11,006 post-closing adjustment for lower advances points to prices being trued up to actual balances; approvals and independent purchase valuations are not in the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1307,
+     "quote": "reflecting post-closing adjustments of $11,006 that principally resulted from declines in match funded advances."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1935,
+     "quote": "Under both agreements noted above, we use actual costs incurred plus a 15% mark-up as a proxy for market rates."
+    }
+   ]
+  }
+ ]
+}

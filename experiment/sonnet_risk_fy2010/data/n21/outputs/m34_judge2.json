@@ -1,0 +1,227 @@
+{
+ "probability": 0.05,
+ "summary": "The signals are receivables gaps, which the filings attribute to reinsurance recoverables on death claims, and a headcount decline consistent with cost cuts; the other concerns are judgmental insurer estimates with charges and errors openly disclosed and no footprint of intentional misstatement found. The deferred tax material weakness shows weak review but did not affect net loss, so the likelihood of fraud is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Deferred policy acquisition costs / amortization expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "DAC (about 1.4 billion) could be overstated, and amortization understated, if lapse, spread or separate account assumptions are favorable. Small changes would be large against a net loss of 12.6.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "An assumption study in Q3 2010 updated lapses, yields and funding and accelerated amortization by 46.4, after 42.5 in Q4 2009. This cuts against deliberate deferral, but adequacy rests on management's projections and the return assumption was unchanged."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5973,
+     "quote": "The greatest impact of the unlocking was on the universal life line of business, where the effects of these adjustments resulted in an overall increase in deferred policy acquisition cost amortization of $36.6 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 971,
+     "quote": "If the estimates of gross profits or margins cannot support the continued amortization or recovery of deferred policy acquisition costs, as was the case in 2010, the amortization of such costs is accelerated in the period in which the assumptions are changed, resulting in a charge to income."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 969,
+     "quote": "was 6.0% (after fund fees and mortality and expense charges) for the variable annuity business and 6.9% (after fund fees and mortality and expense charges) for the variable life business at both December 31, 2010 and 2009."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deferred tax asset valuation allowance and other comprehensive income",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Deferred tax assets and equity were overstated at Q2 (63.3) and Q3 (141.4) 2010, and the remaining 116.4 asset without allowance depends on intent and ability to hold securities.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "A model assumption error was corrected before year end and disclosed with a quarter-by-quarter table and a material weakness. It affected OCI and the balance sheet, not net loss; intent to hold remains management's assertion."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 453,
+     "quote": "The Company’s review procedures failed to identify an error in the assumptions used in the model that assesses the level of the valuation allowance against the deferred tax asset."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11367,
+     "quote": "These revisions presented below affected other comprehensive income, but there were no impacts to net loss or earnings per share."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 928,
+     "quote": "a $12.1 million tax benefit was recorded to continuing operations, which was partially offset by current tax expense of $2.0 million."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Receivables (reinsurance recoverables)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Recoverables could be overstated (reducing policy benefits), including 59.3 due from a reinsurer rated E for which no allowance was found.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the Q2 and Q3 increases to recoverables on death claims; revenue is a weak driver for this balance. No ceded-claim or subsequent-collection figures were found to check this or the Scottish Re view."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-08-06_2010-06-30",
+     "line": 7174,
+     "quote": "Receivables increased as a result of reinsurance recoverables on several large death claims on reinsured policies in the second quarter of 2010."
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 7257,
+     "quote": "Receivables increased as a result of reinsurance recoverables on several death claims on reinsured policies in the third quarter of 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5750,
+     "quote": "As of December 31, 2010, we believe we have no material exposure to uncollected amounts from Scottish Re."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Small differences: receivables were flat in Q4 and rose 2.3% in Q1, which reflects a weak revenue driver rather than an anomaly."
+  },
+  {
+   "signal_ids": [
+    "SB1"
+   ],
+   "why": "The 13.8% headcount fall matches disclosed expense reductions, and insurer revenue (in-force premiums and investment income, the latter up 57.9) does not scale with employees."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "A large unlocking was booked and explained, so no footprint of intentional deferral was found. Block-level recoverability cannot be tested from these documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5973,
+     "quote": "The greatest impact of the unlocking was on the universal life line of business, where the effects of these adjustments resulted in an overall increase in deferred policy acquisition cost amortization of $36.6 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 969,
+     "quote": "was 6.0% (after fund fees and mortality and expense charges) for the variable annuity business and 6.9% (after fund fees and mortality and expense charges) for the variable life business at both December 31, 2010 and 2009."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The interim overstatement is established, but it was self-corrected, disclosed and did not touch earnings; nothing shows intent. The 12.1 benefit follows a stated ASC 740-20 exception.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 453,
+     "quote": "The Company’s review procedures failed to identify an error in the assumptions used in the model that assesses the level of the valuation allowance against the deferred tax asset."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11367,
+     "quote": "These revisions presented below affected other comprehensive income, but there were no impacts to net loss or earnings per share."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 928,
+     "quote": "a $12.1 million tax benefit was recorded to continuing operations, which was partially offset by current tax expense of $2.0 million."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Impairments fell sharply and 70.7 of deep losses were not impaired, which is judgmental, but no contradicting figure was found. Security-level cash flows are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 926,
+     "quote": "significant decline in impairments of $58.8 million to $49.6 million compared to $108.4 million in 2010 and 2009, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2825,
+     "quote": "this included debt securities with $70.7 million of gross unrealized losses of 50% or more for which no OTTI was ultimately indicated."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The own-credit effect helped the realized result by 29.7 and uses a chosen BB- spread, but the method and sensitivity are disclosed and the CSA balance was 19.9 vs 18.5. No evidence of reserve understatement was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 926,
+     "quote": "Of this improvement in embedded derivatives, $29.7 million was associated with the non-performance risk factor."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 980,
+     "quote": "The impact of the CSA at December 31, 2010 and 2009 was a reduction of $19.9 million and $18.5 million in the reserves associated with these riders, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The receivables rise has a stated cause in both quarters, but it is not verifiable here. No evidence of fictitious or uncollectible recoverables was found.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-08-06_2010-06-30",
+     "line": 7174,
+     "quote": "Receivables increased as a result of reinsurance recoverables on several large death claims on reinsured policies in the second quarter of 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5750,
+     "quote": "As of December 31, 2010, we believe we have no material exposure to uncollected amounts from Scottish Re."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The corrections are disclosed and run in opposite earnings directions (4.6 loss in continuing, 15.6 gain in discontinued operations), and no later release of an inflated charge was found. This does not look like a planned reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5452,
+     "quote": "This reflects the correction of an error of $15.6 million which decreased the estimated loss on the sale of AC16 initially recorded in 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5451,
+     "quote": "This reflects approximately $4.6 million associated with the correction of errors related to various prior years, which increased the loss recognized in the current period."
+    }
+   ]
+  }
+ ]
+}

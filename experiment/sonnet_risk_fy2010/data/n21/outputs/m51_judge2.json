@@ -1,0 +1,250 @@
+{
+ "probability": 0.07,
+ "summary": "The largest signals (year-end raw materials, receivables, quarterly inventory and work-in-process swings) are modest against a 153 million net loss and plausibly fit the Michigan ramp-up, timing and new related-party customers, though those explanations are only partly checkable. Losses widened sharply and Q4 carried the worst gross margin, so there is little footprint of intentional misstatement despite financing pressure and a material weakness.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory (raw materials) and cost of product revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ4",
+    "SQ17",
+    "SB11"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (write-downs of yield-loss or slow material delayed, or overhead capitalised), which would understate the gross loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Livonia qualified in December 2010, Romulus was due in 2011 and a June 2010 supply agreement carries purchase minimums, so stocking ahead of production is plausible; I found no filing text tying the 9.8 million Q4 raw material rise to these, and no write-down amount."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5807,
+     "quote": "18,929"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1521,
+     "quote": "corrective actions for these issues, the problems encountered resulted in a higher yield loss in ramp-up production, temporary halts in the production process and distraction of personnel."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5484,
+     "quote": "Livonia and Romulus, Michigan. The Livonia facility began qualification for production in the third quarter of 2010 and was qualified December 2010. Since qualification, expenses related to the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3965,
+     "quote": "under the supply agreement described above. For the year ended December 31, 2010, we have purchased $4.8 million under this supply agreement."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable and revenue",
+   "signal_ids": [
+    "SQ2",
+    "SQ7",
+    "SQ26"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue booked in Q3 or Q4 before acceptance or collectability, leaving receivables and revenue overstated.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "About 2.2 million of the 9.2 million excess is higher balances due from the Chinese automaker, investee automaker and joint venture; one customer is 32% of receivables. I found no filing explanation for the slower collection."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5151,
+     "quote": "one customer who accounted for 32% of total accounts receivable, individually."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7013,
+     "quote": "and $1.9 million, respectively, which is included within accounts receivable on the consolidated balance sheets."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2756,
+     "quote": "of the product is specified by the customer, revenue is deferred until all acceptance criteria have been met."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Product warranty liability",
+   "signal_ids": [
+    "SQ25"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "New-warranty accruals may be low for new prismatic and grid products, understating cost of revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The rollforward shows the reserve rose from 3,341 to 4,501, faster than revenue, and accruals of 1,924 exceeded payments of 764; adequacy by product cannot be tested."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6245,
+     "quote": "1,924"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6249,
+     "quote": "(764"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6253,
+     "quote": "4,501"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ21",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ27"
+   ],
+   "why": "Small relative to the net loss, or swings during a production ramp that largely reverse; year-end total inventory is above expectation by only 1.9% of net loss."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB6",
+    "SB7",
+    "SB9",
+    "SB10",
+    "SB13",
+    "SB24",
+    "SB28"
+   ],
+   "why": "Operating base grew faster than revenue (capacity built ahead of demand), the opposite of the inflated-revenue pattern."
+  },
+  {
+   "signal_ids": [
+    "SB11",
+    "SB16",
+    "SB29"
+   ],
+   "why": "Shipments fell while revenue rose 6.9% as services revenue from government contracts grew; the other two are lease or installation descriptors."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The raw materials jump is not explained in detail and write-downs are not disclosed, but 20.6 million of unabsorbed cost and 12.7 million of qualification cost were expensed and Q4 gross margin was the year's worst, which argues against capitalising or delaying.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3133,
+     "quote": "our ability to reduce cell costs. For example, unabsorbed manufacturing expenses were $20.6 million during the year ended December 31, 2010. As a result, our gross profit or loss will"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7061,
+     "quote": "(9,374"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Receivables outgrew revenue, only partly explained by related-party balances; nothing shows side terms or early recognition, and nothing rules them out.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5151,
+     "quote": "one customer who accounted for 32% of total accounts receivable, individually."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Reserve grew faster than revenue and new accruals far exceeded claims paid.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6253,
+     "quote": "4,501"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The 75.8 million receivable is a judgemental, undiscounted Q4 entry, but it is openly disclosed, is offset against asset basis and does not raise 2010 earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2599,
+     "quote": "$25.0 million per year over a four year period. We have recorded a receivable of $75.8 million, as it is reasonably assured that we will comply with the conditions of the tax credit and"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Non-impairment of the 20.5 million automaker investment rests on management's statement, and these filings show no contrary evidence.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6015,
+     "quote": "there have been no changes in circumstances that may have a significant adverse effect on the fair value of the investment."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The Q4 accrued expense rise is consistent with equipment purchases in payables and accruals (53.3 million), the Q4 loss coincides with disclosed ramp problems, and warranty accruals were not inflated.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5012,
+     "quote": "53,257"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7061,
+     "quote": "(9,374"
+    }
+   ]
+  }
+ ]
+}

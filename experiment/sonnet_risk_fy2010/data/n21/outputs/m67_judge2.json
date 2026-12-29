@@ -1,0 +1,252 @@
+{
+ "probability": 0.04,
+ "summary": "No signal points to intentional misstatement: the Q1 receivables jump is mostly seasonal underlying growth plus acquisitions and currency and reverses by year end, inventory and margins are stable, and net income is not being pushed to a visible target. The remaining exposure is in undisclosed or judgmental estimates (supplier rebates, intangible impairment headroom, reserves), which the filings cannot verify but which show no contradicting footprint.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Supplier rebates (cost of goods sold, inventory cost, other receivables)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Estimated threshold achievement or the split between cost of goods sold and inventory could overstate earnings; no rebate amounts are disclosed and Internal EBITDA drives bonus.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Other receivables rose 45.2 to 54.5, plausibly growth, acquisitions and rebate timing; gross margin fell about 30 basis points (mix) and Q4 margin was not raised, which does not suggest inflation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2443,
+     "quote": "to quarter. Generally, a proportionally larger amount of rebates are earned in the fourth quarter of each year."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2588,
+     "quote": "54.5 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1622,
+     "quote": "Consolidated gross margin for 2011 decreased"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill and indefinite-lived intangible assets",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Optimistic assumptions could avoid impairment (assets overstated); North American Lab indefinite-lived intangible headroom is about 75.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management reports positive headroom for both lab units, whose sales and operating income grew; Science Education impairments were recorded in both 2010 and 2011."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3850,
+     "quote": "estimated fair value exceeded their carrying value was approximately $75 for our North American Lab indefinite-lived intangible assets"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3863,
+     "quote": "their estimated fair values of $15.4 and $18.7, respectively. As a result, we recognized pre-tax impairment charges of $3.3 and $11.3"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Trade accounts receivable and net sales",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Q1 receivables grew far faster than sequential sales, which could indicate early revenue recognition (overstatement).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The Q1 cash flow statement shows only 43.5 of the 67 increase is operating (the rest acquisitions and currency), comparable sales were up 9.7% year on year, and year-end receivables to quarterly sales (0.52) equal the prior year."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 497,
+     "quote": "(43.5 |"
+    },
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 2985,
+     "quote": "net sales from comparable operations increased approximately $85.0 million or 9.7% during the three"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2139,
+     "quote": "Cash flows used by trade accounts receivable decreased to a use of cash of $23.3 million"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ5",
+    "SQ7"
+   ],
+   "why": "Q1 rise follows a seasonal year-end base and includes acquisitions and currency; it unwinds in Q4 and full-year receivables grew less than sales."
+  },
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ6",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Inventory grew less than cost of goods sold, the opposite of a build-up; days in inventory is essentially flat year on year and the COGS growth includes currency and acquisitions."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15"
+   ],
+   "why": "Allowance differences are under 1 million and track receivables."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB11",
+    "SB13",
+    "SB34"
+   ],
+   "why": "Employees (+17.1%) and distribution centers (+20%) grew faster than revenue (+14.4%); flat order lines and facility sizes are rounded or static disclosures."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Rebate amounts and allocation are not disclosed, so it cannot be tested; margin fell slightly and no Q4 spike or other contradicting footprint appears.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2443,
+     "quote": "to quarter. Generally, a proportionally larger amount of rebates are earned in the fourth quarter of each year."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1622,
+     "quote": "Consolidated gross margin for 2011 decreased"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "The Q1 rise is explained by operating growth on higher comparable sales plus acquisitions and currency, and year-end days outstanding match the prior year; full-year receivable cash use fell.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 497,
+     "quote": "(43.5 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2139,
+     "quote": "Cash flows used by trade accounts receivable decreased to a use of cash of $23.3 million"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "No build-up: inventory rose only 6% with flat days and stable margin, and the LIFO difference is small. The obsolescence reserve is undisclosed, but no footprint of under-reserving exists.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3091,
+     "quote": "6.9 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3343,
+     "quote": "47 |"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Valuation depends on management assumptions; the 75 headroom is thin but positive, and the lab units are growing. This is judgment exposure without evidence of bias.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3851,
+     "quote": "goodwill at October 1, 2011, the amount by which its estimated fair value exceeded its carrying value was approximately $385 in our North American Lab reporting unit"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Tax estimates cannot be verified, but the valuation allowance was increased (67.5 to 79.7) and the 34.5% effective rate is unremarkable, against the direction of the hypothesis.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4643,
+     "quote": "extent of tax benefits recognized in a particular year. As of December 31, 2011, the Company had valuation allowances of $79.7"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1798,
+     "quote": "resulting in an effective income tax rate of 34.5%."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The accrued expense rise comes mainly from employee accruals, interest and income taxes, while other accrued expenses were nearly flat (70.4 to 72.5); Internal EBITDA only modestly cleared the gate, giving no sign of large reserve building.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3951,
+     "quote": "72.5 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3956,
+     "quote": "75.0 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 8650,
+     "quote": "The year-over-year Internal EBITDA growth for the Company was 6.4%"
+    }
+   ]
+  }
+ ]
+}

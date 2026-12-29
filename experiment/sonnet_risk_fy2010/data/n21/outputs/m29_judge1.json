@@ -1,0 +1,273 @@
+{
+ "probability": 0.12,
+ "summary": "The main warning signs are a poorly explained $3.77M 'inventory impairment' that absorbs system-conversion and reconciliation errors, a material weakness, and omitted liabilities in the originally filed interim quarters; these point mainly to weak accounting that the company itself corrected and disclosed at year end. The large program signals are mostly thousands-versus-dollars artifacts or seasonality, and nothing in these documents shows intentional misstatement of the FY2010 annual figures, although year-end inventory cannot be verified from them.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory impairment expense / cost of goods sold (3,771,702 booked to Q2)",
+   "signal_ids": [
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "The charge may be misclassified and misdated: unreconcilable and book-to-physical errors, partly found at year end and possibly arising before 2010, are labelled impairment and placed in Q2, so 2010 operating loss may be overstated and earlier periods' earnings or assets overstated. Restated Q2 inventory (15,428K) barely differs from the original despite the charge, apparently because it offsets debits from recording the omitted liabilities (inference).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "May 2010 system conversion created multiple reporting errors; no breakdown by account, amount or year is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702 which was reflected as an adjustment to inventory impairment expense in the second quarter."
+    },
+    {
+     "doc_id": "10q_2010-08-16_2010-06-30",
+     "line": 241,
+     "quote": "15,539,723"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4306,
+     "quote": "15,428"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Year-end inventory (17,046,716)",
+   "signal_ids": [
+    "SQ2",
+    "SX6"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated: excluding the write-off, it absorbed 3.05M of cash while sales fell 3.3%, restated inventory rose from 14,583K at Q3 to 17,047K at year end, and inventory reconciliations were unsupported.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Higher gold prices and precious metal demand, Q4 holiday and bullion activity, and an annual book-to-physical count. Q4 gross margin (about 14.0%) is in line with other quarters, which does not suggest a cost of sales plug; the count itself cannot be checked here."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 576,
+     "quote": "account reconciliations associated with inventory, depository accounts and intercompany accounts lacked appropriate supporting documentation and were not reviewed in a satisfactory manner."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4308,
+     "quote": "14,583"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 465,
+     "quote": "Cash used in operating activities during 2010 was primarily the result of inventory purchases ($3,052,133)"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Customer deposits and accounts payable (completeness; interim periods and year-end cut-off)",
+   "signal_ids": [
+    "SX3",
+    "SX4"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Liabilities were understated by about 3.6M in the originally filed Q2 and Q3 while controls were reported effective and covenant tangible net worth appeared to be met; year-end completeness is at some risk.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Attributed to the system conversion. The company corrected it, restated the quarters and disclosed year-end covenant non-compliance, which argues against concealment at year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million, respectively"
+    },
+    {
+     "doc_id": "10q_2010-08-16_2010-06-30",
+     "line": 2430,
+     "quote": "disclosure controls and procedures were effective."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 485,
+     "quote": "15,217,255"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10",
+    "SX11",
+    "SX12"
+   ],
+   "why": "The 10-K quarterly note is in thousands while other figures are in dollars; the Q4 revenue of 26,366 is 26.4M, so the gaps and sum failures are unit artifacts."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ8"
+   ],
+   "why": "Quarterly inventory moves are modest (3-7%) against volatile bullion-driven COGS; the annual gap is -0.15M. SQ2 is retained only as part of the inventory verification issue."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivables are under 1% of revenue and the differences are immaterial."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "FY2009 Q1 comparative differs by about 0.35M revenue between the 10-Q and the 10-K note, small and outside FY2010; the 10-K quarters sum to the annual revenue."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9"
+   ],
+   "why": "Revenue fell 3.3% while headcount fell more and space was flat; no revenue inflation pattern."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Inventory rebuilt and reconciliations were unsupported, but jewelry fell slightly year on year (12.88M to 12.57M), Q4 gross margin is normal, and a year-end book-to-physical adjustment was made. Existence and pricing cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 576,
+     "quote": "account reconciliations associated with inventory, depository accounts and intercompany accounts lacked appropriate supporting documentation and were not reviewed in a satisfactory manner."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2535,
+     "quote": "12,568,505"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702 which was reflected as an adjustment to inventory impairment expense in the second quarter."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (one unexplained charge in the year of a 9.2M gain, labelled impairment though it includes other errors), but no later reversal or margin lift is visible (Q3 15.3%, Q4 about 14.0%), and the effect is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 436,
+     "quote": "The sum total of adjustments required to correct the effected account balances was $3,771,702 which was reflected as an adjustment to inventory impairment expense in the second quarter."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million, respectively"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Omission in the interim filings is confirmed by the restatement, but intent is not shown and the year-end figures incorporate the correction; year-end breach of covenants was disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4237,
+     "quote": "the Company adjusted customer deposits and accounts payable by approximately $1.9 million and $1.7 million, respectively"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4332,
+     "quote": "2,393"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 485,
+     "quote": "15,217,255"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Large two-way related-party trading is disclosed with no margin or terms, but bullion segment revenue was flat (42.98M vs 42.80M) and total revenue fell, which does not indicate inflation; substance cannot be confirmed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "During 2010, the Company sold approximately $22 million of precious metals and bullion to NTR Metals."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3774,
+     "quote": "As of December 31, 2010, the Company\u2019s was obligated to pay $752,647 to NTR Metals."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "The benefit is explained by using Superior loss carry-forwards against the 9.2M debt gain (carry-forwards fell from 12.8M to 3.6M) and the tax note reconciles; the remaining asset still rests on forecasts but shows no evident footprint of manipulation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3643,
+     "quote": "the Company reversed the valuation allowance of $182,498 and booked an additional approximately $2.2 million tax benefit from Superior net operating losses"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3643,
+     "quote": "the Company had approximately $3.6 million and $12.8 million of net operating loss carry-forwards, related to the Superior acquisition"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "No impairment of the Superior intangibles or goodwill despite lower coin and jewelry sales; support rests on management projections that are not disclosed in testable form. The amounts are moderate and unchanged in approach.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 424,
+     "quote": "Estimated future cash flows were based on the Company\u2019s internal projection models, industry projections and other assumptions deemed reasonable by management."
+    }
+   ]
+  }
+ ]
+}

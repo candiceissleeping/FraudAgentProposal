@@ -1,0 +1,275 @@
+{
+ "probability": 0.2,
+ "summary": "The interim-allowance swings (SQ1-SQ4) are a dollars-versus-thousands artefact and receivables and revenue growth are consistent with gross PEO billings, so the computed signals give little sign of intentional misstatement. The real exposure is the judgmental workers' compensation liability (recurring large adverse development, thin liquidity-covenant headroom, only actuary-based management support), where the documents show pressure and opportunity but no direct evidence of deliberate suppression.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Workers' compensation claims liabilities and expense",
+   "signal_ids": [
+    "SX1"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Possible under-reserving (overstated earnings): prior-year development of 10.0 million (2011) and 12.4 million (2012) shows earlier reserves were too low, and the year-end liability passes the 1.0x liquidity covenant only narrowly (computed about 1.02-1.03). SX1 is a 10.0 million error in the printed Q4 2011 cost of revenues and affects presentation of the quarter only. The same balance-sheet lines compute to about 0.86 at 9/30/2012 although compliance is stated, so the covenant definition or start date needs to be obtained.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Claim development attributed to the recession, slower closure and legal costs, with an independent actuary's estimate. The actuary's indication and range are not disclosed. Partly corroborated: current-year accrual rose from 26,161 to 38,386 and IBNR from 37,335 to 47,992, faster than revenue, and the liability grew about 9 million in Q4, which argues against year-end suppression."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3524,
+     "quote": "47,992 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3430,
+     "quote": "Insured claims totaled $757,000 and $1.9 million Subsidiary 8 and 2011, respectively. The estimated liability for unsettled workers’ compensation claims represents management’s best estimate based upon an actuarial valuation"
+    },
+    {
+     "doc_id": "10q_2012-08-08_2012-06-30",
+     "line": 1217,
+     "quote": "During the three months ended June 30, 2012, the Company recorded $3.1 million of"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1706,
+     "quote": "Ratio of restricted and unrestricted cash and marketable securities to workers’ compensation and safety incentive liabilities of at least 1.0:1.0, measured"
+    },
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1059,
+     "quote": "The Company was in compliance with all applicable financial covenants at September 30, 2012."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Safety incentives liability (contra PEO revenue)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Accrual could be held low, overstating net PEO revenue and helping the covenant; payment comes only after claims close, so error surfaces slowly.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Accrued monthly from payroll, claim reserves and historical payout trends. The liability rose 56% (6,321 to 9,842), more than PEO billings (+39%), which does not suggest suppression, but the calculation cannot be recomputed from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3056,
+     "quote": "injuries. The incentive is based on a percentage of annual payroll and is paid annually to customers who meet predetermined workers’ compensation claims cost objectives. Safety incentive payments are made only after closure of all workers’"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1296,
+     "quote": "incentive payments are made only after closure of all workers’ compensation claims incurred during the customer’s contract period. The liability is estimated and accrued each month based upon the expected payout as determined by historical"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Trade accounts receivable and allowance / PEO revenue cut-off",
+   "signal_ids": [
+    "SQ7",
+    "SQ10",
+    "SQ5",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H4",
+    "H5"
+   ],
+   "concern": "Receivables up 37% against net revenue up 28% while the allowance fell from 452 to 381; a possible overstatement through cut-off or uncollected balances.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables carry gross payroll billings; gross PEO billings rose from 1,402,779 to 1,954,207 (+39%), matching receivable growth. The allowance is small relative to earnings and year-end receivables fell 10% from Q3."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1976,
+     "quote": "63,921 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2980,
+     "quote": "381 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4"
+   ],
+   "why": "Interim allowance is printed in whole dollars and year-end in thousands; a units artefact."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Receivable movements follow gross billings and payroll timing; allowance effect is immaterial."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB3",
+    "SB6",
+    "SB7"
+   ],
+   "why": "PEO headcount and client counts grew in line with or faster than revenue."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB4",
+    "SB5",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Growth came from PEO (PEO fees +45.2%, staffing +1.5%), so staffing and fixed-base measures are not expected to track revenue."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "Full-year 2011 cost of revenues and gross margin reconcile to 271,422; the Q4 figure appears to be a footnote typo (carried from the FY2011 10-K), not a misstatement of annual results. It is a disclosure-control point."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint of thin covenant headroom and history of adverse development exists, but Q4 liability rose sharply and current-year accrual and IBNR increased; no actuarial central estimate is available to refute or confirm.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3524,
+     "quote": "47,992 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1706,
+     "quote": "Ratio of restricted and unrestricted cash and marketable securities to workers’ compensation and safety incentive liabilities of at least 1.0:1.0, measured"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3430,
+     "quote": "Insured claims totaled $757,000 and $1.9 million Subsidiary 8 and 2011, respectively. The estimated liability for unsettled workers’ compensation claims represents management’s best estimate based upon an actuarial valuation"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Reserves proved deficient rather than redundant (adverse development both years) and no releases are visible; deliberate cushioning is not supported, though later redundancy cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3490,
+     "quote": "12,352 |"
+    },
+    {
+     "doc_id": "10q_2012-08-08_2012-06-30",
+     "line": 1217,
+     "quote": "During the three months ended June 30, 2012, the Company recorded $3.1 million of"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Liability growth exceeds billings growth, against suppression, but the estimate is not independently checkable.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3056,
+     "quote": "injuries. The incentive is based on a percentage of annual payroll and is paid annually to customers who meet predetermined workers’ compensation claims cost objectives. Safety incentive payments are made only after closure of all workers’"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1296,
+     "quote": "incentive payments are made only after closure of all workers’ compensation claims incurred during the customer’s contract period. The liability is estimated and accrued each month based upon the expected payout as determined by historical"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Receivable growth matches gross billings growth and year-end receivables are below Q3; higher Q4 margin is consistent with mix and payroll-tax wage-base seasonality. No cut-off testing data is available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1462,
+     "quote": "1,954,207 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1976,
+     "quote": "63,921 |"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Allowance of 381 is tiny relative to net income and write-off history is small; no sign of an impaired large balance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2980,
+     "quote": "381 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1976,
+     "quote": "63,921 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Company is profitable and growing with goodwill unchanged and no indicator of impairment in the figures reviewed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2016,
+     "quote": "47,820 |"
+    }
+   ]
+  }
+ ]
+}

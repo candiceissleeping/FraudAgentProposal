@@ -1,0 +1,269 @@
+{
+ "probability": 0.45,
+ "summary": "A loss-making SSD maker raising equity shows a year-end inventory build far above cost growth (inventory +131% vs COGS +32%, raw materials quadrupled) with no substantive explanation, alongside judgemental, thinly disclosed sales-credit and reserve accounting and rapid revenue growth. The receivable signals do not point to fictitious sales and nothing in the documents proves intent, so the risk is materially elevated above the base rate but not established.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventory (mainly raw materials and WIP) and cost of revenues",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ6",
+    "SQ9",
+    "SQ18"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Year-end inventory may be overstated (existence, capitalised cost or too small a write-down of SSD stock), understating cost of revenues and the loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "SSD growth, more than doubled and newly in-house manufacturing capacity, and supply needs could require more flash stock, and accounts payable rose too. The MD&A only reports the increase in the cash flow discussion and does not say why raw materials rose 82% in Q4; no filed figure verifies quantities or value."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1302,
+     "quote": "increases in accounts payable and accrued expenses of $16.1 million offset by increases in accounts receivable, inventory and prepaid expenses of $29.0 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2491,
+     "quote": "13,072"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2514,
+     "quote": "As of February 28, 2011, approximately $2.5 million of the inventory reserve is attributable to the discontinued memory module product line. The net carrying value of this inventory is approximately $2.1 million."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Net revenues and sales allowances (returns, price protection, rebates, market development funds)",
+   "signal_ids": [
+    "SB5",
+    "SB6",
+    "SQ30"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H4"
+   ],
+   "concern": "Q3 and Q4 revenue and margin may be overstated through shipments with return or price-protection rights, or incentives and returns under-accrued or misclassified.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes growth to SSD demand (SSD units +256%), and receivables fell relative to quarterly revenue while capacity and staff grew. Terms, side agreements and incentive amounts are not disclosed, and post-year-end returns cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2394,
+     "quote": "We provide for price protection credits on a case-by-case basis after assessing the market competition and product technology obsolescence. These credits are recorded as a reduction to revenue at the time we reduce the product prices."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2396,
+     "quote": "we have deferred the profit margin related to shipments totaling $995,000 and $453,000"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3692,
+     "quote": "The Other Allowances category includes accruals for sales returns and contractual sales credits which are to be deducted from customer payments."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1007,
+     "quote": "alleging that certain of our SSDs sold on or after January 1, 2011 did not meet certain performance criteria"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "DRAM inventory reserve and quarterly cost of revenues",
+   "signal_ids": [
+    "SQ18",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Large Q2 and Q3 write-downs attributed to the exiting memory line may absorb other costs or be released through later sales, flattering the Q4 margin and the turnaround ahead of the April 2011 offering.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The product line was genuinely discontinued, and 2.8 plus 1.5 million of charges agrees to 4.3 million for nine months. The use of the reserve (3.7 million at Q3 to 2.5 million at year end) and the margin on written-down units sold are not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 1147,
+     "quote": "inventory reserves of approximately $2.8 million were recorded as of August 31, 2010 and $1.5 million as of November 30, 2010"
+    },
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 1352,
+     "quote": "The November 30, 2010 inventory balances have been reduced by $3.7 million of net inventory reserves related to TICKA’s discontinued DRAM module products."
+    },
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 2562,
+     "quote": "This increase was largely attributable to a $4.3 million inventory reserve taken in connection with our discontinued DRAM module products."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2514,
+     "quote": "As of February 28, 2011, approximately $2.5 million of the inventory reserve is attributable to the discontinued memory module product line. The net carrying value of this inventory is approximately $2.1 million."
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory and raw materials far above cost growth, negative operating cash flow, Q4 margin up), but growth and in-house manufacturing could explain it and no count, price or ageing data exist in the documents to support or refute it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1302,
+     "quote": "increases in accounts payable and accrued expenses of $16.1 million offset by increases in accounts receivable, inventory and prepaid expenses of $29.0 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2491,
+     "quote": "13,072"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Sharp Q3-Q4 revenue growth fits pressure to pull sales forward, but receivables relative to revenue declined, and terms, cut-off and subsequent returns cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2396,
+     "quote": "we have deferred the profit margin related to shipments totaling $995,000 and $453,000"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3613,
+     "quote": "As of February 28, 2011, companya.example represented 14% of net accounts receivable."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Charges reconcile to the nine-month total of 4.3 million, but the reserve's use in Q4 and any benefit to margin are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 2562,
+     "quote": "This increase was largely attributable to a $4.3 million inventory reserve taken in connection with our discontinued DRAM module products."
+    },
+    {
+     "doc_id": "10q_2011-04-21_2010-11-30_amended",
+     "line": 1352,
+     "quote": "The November 30, 2010 inventory balances have been reduced by $3.7 million of net inventory reserves related to TICKA’s discontinued DRAM module products."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2514,
+     "quote": "As of February 28, 2011, approximately $2.5 million of the inventory reserve is attributable to the discontinued memory module product line. The net carrying value of this inventory is approximately $2.1 million."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Other allowances rose only 17% against 32% revenue growth and much higher Q4 revenue, price protection is booked only when prices are cut, and a performance class action concerns SSDs sold from January 2011; no accrual roll-forwards for rebates or warranty at year end allow a test.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2394,
+     "quote": "We provide for price protection credits on a case-by-case basis after assessing the market competition and product technology obsolescence. These credits are recorded as a reduction to revenue at the time we reduce the product prices."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3692,
+     "quote": "The Other Allowances category includes accruals for sales returns and contractual sales credits which are to be deducted from customer payments."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1007,
+     "quote": "alleging that certain of our SSDs sold on or after January 1, 2011 did not meet certain performance criteria"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Receivables to quarterly revenue fell from 0.74 (Q2) to 0.49 (Q4), and the flat allowance reflects 1,260 of additions against 1,436 of deductions with credit insurance on most accounts, so there is no clear sign of stale receivables (subsequent cash was not testable).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3613,
+     "quote": "As of February 28, 2011, companya.example represented 14% of net accounts receivable."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Power supply sales declined and headroom can be as low as 11% on management's assumptions; the forecasts cannot be checked, and this is a judgement issue with weak evidence of intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1332,
+     "quote": "since the fair value exceeded the carrying value by amounts of 11% to 125% which are based on various assumptions"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6"
+   ],
+   "why": "The 10-K shows FY2010 components gross of the reserve (10,611 less 765 equals 9,846), while the 10-Q showed them net."
+  },
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ4",
+    "SQ5",
+    "SQ7"
+   ],
+   "why": "Receivables track a fast-growing revenue base unevenly and end the year low relative to Q4 revenue."
+  },
+  {
+   "signal_ids": [
+    "SB7",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB15",
+    "SB17"
+   ],
+   "why": "Fewer products follows the DRAM exit and unchanged leases are not a measure of output; capacity, staff and unit sales grew at least as fast as revenue."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ17",
+    "SQ31",
+    "SQ34"
+   ],
+   "why": "Small relative to the company and explained by allowance write-offs or small balances."
+  }
+ ]
+}

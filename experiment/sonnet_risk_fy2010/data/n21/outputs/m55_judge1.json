@@ -1,0 +1,278 @@
+{
+ "probability": 0.13,
+ "summary": "The receivable, inventory and accrual movements are largely explained by the 2012 acquisitions (in the cash flow statement and purchase price allocations), operating cash flow rose, and the tax benefit that drives net income is disclosed and tied to acquired deferred tax liabilities. The restatement and material weaknesses in warranty/maintenance revenue timing and the September-weighted Q3 sales leave some residual risk, but the documents show no clear footprint of intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Product revenue and accounts receivable (Q3/Q4 2012 cut-off)",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible overstatement of revenue and receivables through shipments concentrated late in September 2012 while operating income was falling.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Acquired receivables (11.8m Anue, 4.6m BreakingPoint) account for most of the 38.2m annual increase; the organic increase of 21.8m is about +33%, in line with revenue growth of 32.8%. Receivables were flat in Q4 on 14.5% higher revenue. The September weighting of Q3 sales is management's word only and remains unverified."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1804,
+     "quote": "the higher percentage of our third quarter sales occurring in the last month of the quarter (i.e., September 2012) in 2012 as compared to 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3073,
+     "quote": "(21,771"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3436,
+     "quote": "11,843"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3487,
+     "quote": "4,552"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Warranty and maintenance revenue and deferred revenue",
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX4",
+    "SX9",
+    "SX36"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue was deferred or timed wrongly (including an implied arrangement with one customer kept deferred), which in the originally issued quarters mostly shifted revenue between periods.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The errors are corrected and reconciled in Note 15, do not change total revenue over contract life, and were recorded with audit adjustments; differences between the 10-Qs and the 10-K quarters are the restatement. Whether the earlier practice was intentional cannot be tested from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2021,
+     "quote": "These control deficiencies resulted in audit adjustments related to our product and services revenues and deferred revenues (current and non-current)"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5332,
+     "quote": "despite the receipt of an initial substantive extended warranty and software maintenance contract"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5334,
+     "quote": "These changes in our revenue recognition practices generally result in a shift of revenue between accounting periods"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Deferred tax valuation allowance / income tax benefit",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Net income was lifted by a 34.8m valuation allowance release while operating income fell; the amount or quarter could be judgemental.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The Q2 and Q3 releases are tied to deferred tax liabilities recorded on the two acquisitions (about 23.0m and 14.1m in the allocations), plus three-year cumulative U.S. income; it is non-cash and separately disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1594,
+     "quote": "the significant net deferred tax liabilities recorded in connection with the 2012 acquisitions of Anue and BreakingPoint"
+    },
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1506,
+     "quote": "The $12.7 million release was the result of a net deferred tax liability recorded as part of the BreakingPoint acquisition."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ16",
+    "SQ17"
+   ],
+   "why": "Inventory gaps are small or point to less inventory than expected; acquired inventory (4.4m and 3.2m) explains much of the 10.0m annual increase, and the organic increase was only 2.4m. The WIP rise is unexplained but small."
+  },
+  {
+   "signal_ids": [
+    "SQ8",
+    "SQ9"
+   ],
+   "why": "Small relative to the receivable balance."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ22"
+   ],
+   "why": "Allowance and warranty changes are very small."
+  },
+  {
+   "signal_ids": [
+    "SX11",
+    "SX12",
+    "SX14",
+    "SX21",
+    "SX22",
+    "SX24",
+    "SX31",
+    "SX32",
+    "SX33",
+    "SX34",
+    "SX35",
+    "SX37",
+    "SX38"
+   ],
+   "why": "Consistent with the disclosed restatement, its tax effects and apparent reclassification or rounding in quarterly data."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5"
+   ],
+   "why": "Employees and customers grew about as fast as or faster than revenue; headquarters space is not a capacity measure for outsourced manufacturing."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint (Q3 receivables jump, September weighting) exists, but acquisitions explain most of the increase, organic receivables grew with revenue, Q4 receivables were flat and operating cash flow rose. Shipping terms and side agreements cannot be checked, so it is not fully refuted.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1804,
+     "quote": "the higher percentage of our third quarter sales occurring in the last month of the quarter (i.e., September 2012) in 2012 as compared to 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3073,
+     "quote": "(21,771"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1791,
+     "quote": "Total revenues for 2012 included $54.9 million related to the 2012 Acquisitions."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Revenue timing errors are real and led to restatement, including continued deferral of an implied arrangement; the documents show no evidence that it was deliberate, and the 2012 rise in deferred revenue is consistent with acquisitions and more extended contracts.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2021,
+     "quote": "These control deficiencies resulted in audit adjustments related to our product and services revenues and deferred revenues (current and non-current)"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5332,
+     "quote": "despite the receipt of an initial substantive extended warranty and software maintenance contract"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3111,
+     "quote": "18,389"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Release amounts and quarters are linked to deferred tax liabilities from the Anue and BreakingPoint acquisitions, an objective basis.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1594,
+     "quote": "the significant net deferred tax liabilities recorded in connection with the 2012 acquisitions of Anue and BreakingPoint"
+    },
+    {
+     "doc_id": "10q_2012-11-08_2012-09-30",
+     "line": 1506,
+     "quote": "The $12.7 million release was the result of a net deferred tax liability recorded as part of the BreakingPoint acquisition."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Allocations are preliminary and forecast-based, with intangibles about 40-50% of price and amortised over up to six years; no unusual measurement-period change or release was seen, but the valuations cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3473,
+     "quote": "The preliminary purchase price allocation is pending the completion of certain items"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3523,
+     "quote": "to adjust the values of certain intangible assets, to decrease the accrual for vacation and to modify certain deferred tax balances"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Work in process doubled without a specific explanation, but total organic inventory rose little and Q3 inventory was below what cost growth implied; the amount is modest against the company.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3989,
+     "quote": "14,144"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Accrued expenses rose sharply, but part is acquired liabilities and the operating increase of 11.1m follows a 8.8m decrease in 2011 and is attributed to higher bonus payables; later releases cannot be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1897,
+     "quote": "higher bonus payables as of December 31, 2012 as compared to December 31, 2011"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3105,
+     "quote": "11,135"
+    }
+   ]
+  }
+ ]
+}

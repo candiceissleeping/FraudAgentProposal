@@ -1,0 +1,303 @@
+{
+ "probability": 0.08,
+ "summary": "The filings show weak accounting (corrected FY2010, unreconciled quarters, a litigation accrual of uncertain timing) but no large unexplained signal pointing to deliberate overstatement; the company reports a loss and year-end receivables and inventory are in line with activity. The likelihood of intentional material misstatement is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Net sales and accounts receivable cut-off (mainly interim)",
+   "signal_ids": [
+    "SQ1",
+    "SQ9",
+    "SX1",
+    "SX2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Q3 receivables rose 9.9% while sales fell 5.4%, on an opening basis that the 10-K later cut by 897,297 (corrections that included cut-off errors); interim sales and receivables may be overstated. At year end the balance had grown about in line with sales.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The balance fell to 21.1M at year end with strong implied Q4 operating cash flow, and year-over-year receivable growth (about 6% on the corrected base) matches sales growth. No explanation specific to the Q3 rise was found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 186,
+     "quote": "23,611,268"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3539,
+     "quote": "Accounts receivable, net | 20,846,540 | (897,297 | ) | 19,949,243 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3512,
+     "quote": "3) correct accounting errors such as cut off"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4158,
+     "quote": "Difference for sales cut-off | 65,434 | 30,770 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2143,
+     "quote": "The average days outstanding of our accounts receivable at December 31, 2011 were 67 days, as compared"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Energizer litigation accrual and expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "A 1.5M charge was booked in fiscal 2011 although a tentative agreement is dated to September 2010, so FY2010 expense may be understated and FY2011 overstated; MD&A gives a different mediation year.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management says it evaluated the impact after the mediation and accrued the estimated settlement cost; timing and amount cannot be checked from the filings."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1783,
+     "quote": "In September 2010, all parties in the case attended in a mediation meeting in New York City, and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1785,
+     "quote": "After the mediation, the Company evaluated the lawsuit and its financial impact on fiscal 2011 and accrued $1.5"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2083,
+     "quote": "After a mediation meeting held in New York City in 2011, the Company evaluated the lawsuit and its financial impact on fiscal 2011"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Interim results: derivative losses and capitalised interest",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "The nine-month figures differ from the sum of the printed quarters (derivative line by about 460,000) and include prior-period capitalised interest of 181,806, so earlier interim results were wrong and were adjusted without restating the quarters.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Disclosed reclassifications and adjustments around an auditor change; consistent with weak accounting rather than concealment, and the full-year derivative loss is small."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2057,
+     "quote": "We experienced a loss on derivative instruments of approximately $136,786 in the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2059,
+     "quote": "and $181,806 was for the prior periods"
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The Q3 receivable rise and past cut-off errors are a footprint, but it reversed by year end, year-end receivables track sales, and the company reports a loss. No delivery or subsequent-receipt evidence is available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 186,
+     "quote": "23,611,268"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3539,
+     "quote": "Accounts receivable, net | 20,846,540 | (897,297 | ) | 19,949,243 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4158,
+     "quote": "Difference for sales cut-off | 65,434 | 30,770 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Year-end finished goods are flat and raw materials lower than a year earlier. The Q4 margin recovery is largely mix: materials resale was about 0.9M in Q4 (17.4M year less 16.5M nine months) against 3.8-6.9M in earlier quarters; excluding it, Q4 margin of about 20% is close to Q1 and Q2 (computed assuming near-zero resale margin). This does not replace a count or price test.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3968,
+     "quote": "Finished goods | 7,923,101 | 7,797,916 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3966,
+     "quote": "Raw materials | 4,508,201 | 4,710,071 |"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2045,
+     "quote": "and an increase in revenues from our material business from $12.6 million in 2010"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2049,
+     "quote": "revenue from our New Materials business increased to $16.5 million for the nine months ended September 30, 2011"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Interim figures are internally inconsistent, but there is no sign the audited full-year loss is understated; the prior-period capitalised interest is small and disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2057,
+     "quote": "We experienced a loss on derivative instruments of approximately $136,786 in the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2059,
+     "quote": "and $181,806 was for the prior periods"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The period of recognition is questionable, but the charge deepens a loss year and is disclosed; settlement or release evidence is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1783,
+     "quote": "In September 2010, all parties in the case attended in a mediation meeting in New York City, and"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1785,
+     "quote": "After the mediation, the Company evaluated the lawsuit and its financial impact on fiscal 2011 and accrued $1.5"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2083,
+     "quote": "After a mediation meeting held in New York City in 2011, the Company evaluated the lawsuit and its financial impact on fiscal 2011"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The allowance rose to 391,345, about 1.8% of receivables, with 149,830 of actual write-offs; too small to indicate a big bath, and no ageing is disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3934,
+     "quote": "The Company wrote off $149,830"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Resale revenue is large and nearly marginless and purchase deposits rose, but resale revenue fell sharply in Q4 rather than being pushed up, and no customer-supplier overlap is shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2045,
+     "quote": "and an increase in revenues from our material business from $12.6 million in 2010"
+    },
+    {
+     "doc_id": "10q_2011-11-17_2011-09-30",
+     "line": 2049,
+     "quote": "revenue from our New Materials business increased to $16.5 million for the nine months ended September 30, 2011"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3943,
+     "quote": "Purchase deposits | 2,718,685 | 688,041 |"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5",
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ19",
+    "SQ20",
+    "SQ23",
+    "SQ24",
+    "SQ25",
+    "SQ26",
+    "SQ27"
+   ],
+   "why": "Inventory swings are around a level flat year over year; Q1 and annual comparisons are affected by the FY2010 correction and seasonality, and Q4 cost of sales by a drop in materials resale."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ14",
+    "SQ18"
+   ],
+   "why": "Receivables grew less than revenue or fell with it."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ22"
+   ],
+   "why": "Small allowance, with actual write-offs in the year."
+  },
+  {
+   "signal_ids": [
+    "SX3",
+    "SX4",
+    "SX5",
+    "SX6",
+    "SX7",
+    "SX8",
+    "SX9",
+    "SX10"
+   ],
+   "why": "Disclosed FY2010 correction and reclassification."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10",
+    "SB15"
+   ],
+   "why": "Operating measures grew faster than revenue or about the same, consistent with capacity expansion rather than inflated revenue."
+  }
+ ]
+}

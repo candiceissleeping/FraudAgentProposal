@@ -1,0 +1,300 @@
+{
+ "probability": 0.06,
+ "summary": "The main anomaly is organic receivables growth well ahead of revenue (chiefly in the March quarter, mostly international), explained by management as slower collection alongside large low-margin hardware sales, which cannot be fully checked from the filings. Much of the other movement is consistent with the Torex acquisition and currency, and no other hypothesis has a clear footprint, so the likelihood of intentional material misstatement is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accounts receivable and hardware/software revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ4"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and receivables may be overstated if large March-quarter and year-end international or OEM hardware sales were recorded early or on extended terms.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites longer collection, mainly international, and large OEM and equipment sales. The low margin on those sales is visible in the hardware cost ratio and Torex explains much of the Q4 rise (estimated, as acquired receivables are not printed), but payment terms and later collection cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 83,
+     "quote": "of allowance for doubtful accounts of $32,587 at March 31, 2012 and $32,282 at June 30, 2011 | 208,304 | 181,833 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3286,
+     "quote": "accounts of $31,753 at June 30, 2012 and $32,282 at June 30, 2011 | 235,433 | 181,833 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3440,
+     "quote": "Increase in accounts receivable | (40,095 | ) | (15,104 | ) | (4,099 | ) |"
+    },
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 1474,
+     "quote": "a longer collection period for our receivables. These unfavorable changes were partially offset by an increase in net income of"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2790,
+     "quote": "the international accounts receivable in comparison to fiscal year 2011, partially offset by an increase in net income of approximately"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2420,
+     "quote": "sales including several large OEM and computer equipment hardware sales in fiscal year 2012 that had lower than average margin."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ3",
+    "SQ8",
+    "SQ12"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Bad debt expense may be understated (receivables overstated) because the allowance stayed flat while receivables grew and collection slowed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Expense rose to 7.1 million against 5.3 million of charge-offs, the 2.4 million other reduction is footnoted as mainly currency translation, and Torex receivables would come in net at fair value. The allowance is still about 12% of gross receivables; ageing is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5335,
+     "quote": "$ | 7,137 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5337,
+     "quote": "$ | (2,381 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5355,
+     "quote": "Primarily related to foreign currency translation, except"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2136,
+     "quote": "Our methodology for determining this allowance requires estimates and is based on the age of the receivable, customer payment practices"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Unrecognised tax benefits and income tax expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Judgemental tax reserves could be built up and released to steer earnings (current overstatement of liabilities, later overstatement of income).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Releases are attributed to statute expiry, which generally falls in Q3, and fiscal 2012 release of about 5.0 million matches the 4.2 to 5.2 million forecast a year earlier; position-level support is not disclosed."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2520,
+     "quote": "rate of 2.1% and income tax expense by approximately $5.0 million, primarily due to the expiration of statutes of limitations."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4981,
+     "quote": "12 months, it will decrease unrecognized income tax benefits, including interest and penalties by approximately $9.5 million to"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ21",
+    "SQ23",
+    "SQ24",
+    "SQ25"
+   ],
+   "why": "Small relative to the company (under 4% of net income); the year-end rise is mostly outside the 1.8 million cash-flow inventory increase, consistent with Torex."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ20",
+    "SQ22"
+   ],
+   "why": "Small and reversing quarterly movements."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB1",
+    "SB17"
+   ],
+   "why": "Headcount and site counts grew faster than revenue, consistent with acquisitions late in the year; this is the opposite of the fraud pattern."
+  },
+  {
+   "signal_ids": [
+    "SB6",
+    "SB7",
+    "SB12",
+    "SB16",
+    "SB34"
+   ],
+   "why": "Small changes in channel, legacy product and leased-space counts that do not drive revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present: receivables rose 16.4% in Q3 on 2.8% revenue growth and the cash-flow increase (net of acquisitions) was 40.1 million. Partial counter-evidence: Q4 rise is largely attributable to Torex by inference, Q4 operating cash flow (about 48.3 million) was in line with the prior year's 46.4 million, and hardware margins reflect the disclosed low-margin sales. Contracts and subsequent receipts are not available.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-05-07_2012-03-31",
+     "line": 83,
+     "quote": "of allowance for doubtful accounts of $32,587 at March 31, 2012 and $32,282 at June 30, 2011 | 208,304 | 181,833 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3440,
+     "quote": "Increase in accounts receivable | (40,095 | ) | (15,104 | ) | (4,099 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2420,
+     "quote": "sales including several large OEM and computer equipment hardware sales in fiscal year 2012 that had lower than average margin."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4413,
+     "quote": "$ | 48,658 |"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The allowance ratio fell, but expense exceeded charge-offs, the other movement is mainly translation and the reserve remains large; no ageing data to confirm or refute.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5335,
+     "quote": "$ | 7,137 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5337,
+     "quote": "$ | (2,381 | ) |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5355,
+     "quote": "Primarily related to foreign currency translation, except"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "Inventory cash-flow increase was only 1.75 million, so the year-end jump is mainly acquired; write-downs were similar to the prior year. Existence cannot be tested directly, but no material footprint.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3441,
+     "quote": "(Increase) decrease in inventory | (1,751 | ) | 369 | 3,905 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2150,
+     "quote": "wrote down our inventory by approximately $12.6 million and $13.1 million as of June 30, 2012 and 2011, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Net unrecognised benefits rose modestly and releases matched the earlier forecast; the larger 9.5 to 11.5 million forecast release could reflect past over-accrual, but nothing shows intent.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2520,
+     "quote": "rate of 2.1% and income tax expense by approximately $5.0 million, primarily due to the expiration of statutes of limitations."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4981,
+     "quote": "12 months, it will decrease unrecognized income tax benefits, including interest and penalties by approximately $9.5 million to"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The allocation is provisional and large, but only one month precedes year end, the accrued-expense cash-flow change is small, and no release to income is visible. The June rise in accruals is consistent with assumed liabilities.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4397,
+     "quote": "purchase price allocation is not finalized, however the Company does not expect future adjustments to be material. The Company"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3444,
+     "quote": "Increase (decrease) in accrued expenses and other current liabilities | 2,551 | (2,230 | ) | 19,620 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4413,
+     "quote": "$ | 48,658 |"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Goodwill is high relative to intangibles and a 31.9 million deferred tax asset was recognised, but the effect on fiscal 2012 earnings is negligible and support is not in the documents.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4423,
+     "quote": "Goodwill | 203,170 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4415,
+     "quote": "Net deferred income taxes - noncurrent | 31,899 |"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4397,
+     "quote": "purchase price allocation is not finalized, however the Company does not expect future adjustments to be material. The Company"
+    }
+   ]
+  }
+ ]
+}

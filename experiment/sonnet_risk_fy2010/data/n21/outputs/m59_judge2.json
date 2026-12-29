@@ -1,0 +1,330 @@
+{
+ "probability": 0.06,
+ "summary": "The main anomaly is inventory growth (+34.7% against COGS +10.5%, mostly raw materials and WIP), but it is largely consistent with higher backlog (about $304m vs $240m) and a rebuild after a deliberate reduction in fiscal 2010, with flat gross margin and operating cash flow still above net income. No hypothesis has a footprint strong enough to indicate intentional misstatement; the open points (inventory write-down adequacy, inconsistent warranty roll-forwards) are modest and more consistent with judgement or presentation matters.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Inventories (raw materials, work-in-process) and cost of goods sold",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ6",
+    "SQ7",
+    "SQ16"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Inventory may be overstated and cost of goods sold understated through insufficient obsolescence write-downs or over-capitalised cost. Year-end inventory is 30.4m above the COGS-based expectation, and the tax-effected inventory reserve asset fell while inventory rose; no gross reserve is disclosed.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Build for anticipated shipments: backlog rose about 27% (a company-reported, unaudited measure), manufacturing headcount rose 26%, and fiscal 2010 inventory had been cut by 24.8m, so the fiscal 2010 base was unusually low. These corroborate the direction of the build but do not test valuation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3805,
+     "quote": "169,634"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3797,
+     "quote": "37,202"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4669,
+     "quote": "8,014"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4670,
+     "quote": "6,539"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2162,
+     "quote": "divisions, to support anticipated growth in shipments,"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 778,
+     "quote": "of June 30, 2011, our consolidated backlog totaled approximately $304 million, compared to approximately $240 million as of June 30, 2010 and approximately"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2176,
+     "quote": "$24.8 million decrease in inventory, as a result of inventory reduction"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accrued warranties / warranty expense",
+   "signal_ids": [
+    "SQ25",
+    "SQ24",
+    "SQ23"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "The reserve rose 32.9% against revenue +10.2%, with additions well above repair costs, which could be an excess accrual available for later release. Note 1 and Schedule II also give different additions and deductions for the same year (both differ by 1,594).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No specific reason for the increase or for the difference was found. The equal 1,594 offset leaves the ending balance unchanged and may be net versus gross presentation. The excess over expectation (about 2.5m) is small relative to the company."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3741,
+     "quote": "9,175"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3743,
+     "quote": "(5,575"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5762,
+     "quote": "7,581"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5766,
+     "quote": "3,981"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue, unbilled receivables and deferred revenue (mainly Security)",
+   "signal_ids": [
+    "SQ10",
+    "SQ15"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Acceptance and installation judgements could shift revenue either way: unbilled receivables about doubled and deferred revenue doubled. Year-end cut-off cannot be tested from the filings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Receivables grew only 3.0% against revenue +10.2% and fell relative to quarterly revenue, and Q4 gross margin (38.2%) is close to the prior-year Q4 (38.7%). The unbilled balance is only 2.6m."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3625,
+     "quote": "include subjective customer acceptance criteria, revenue is deferred until we have achieved the acceptance criteria. Concurrent with the shipment of the product, the Company accrues estimated product"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3766,
+     "quote": "2,552"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2906,
+     "quote": "15,956"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ2",
+    "SQ5",
+    "SQ8",
+    "SQ9",
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ17",
+    "SQ18",
+    "SQ20",
+    "SQ27",
+    "SQ35"
+   ],
+   "why": "Quarterly swings mostly reflect the seasonal drop in Q1 COGS followed by the Q2 rebound while inventory built steadily; the cumulative build is covered in issue 1."
+  },
+  {
+   "signal_ids": [
+    "SQ10",
+    "SQ15",
+    "SQ19",
+    "SQ21",
+    "SQ22"
+   ],
+   "why": "Receivables track or lag revenue; no build-up."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ29",
+    "SQ30",
+    "SQ32",
+    "SQ33"
+   ],
+   "why": "Allowance movements are small (at most 2.4m) and the year-end balance is nearly unchanged."
+  },
+  {
+   "signal_ids": [
+    "SQ28",
+    "SQ34",
+    "SQ31"
+   ],
+   "why": "Small differences."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB8",
+    "SB21"
+   ],
+   "why": "Headcount and space grew faster than revenue, the opposite of the Brazel fraud pattern, and fits preparation for growth."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB18",
+    "SB19",
+    "SB20",
+    "SB22",
+    "SB23",
+    "SB24"
+   ],
+   "why": "Positive gaps of about 10 points or less against flat facilities or support staff are ordinary operating leverage, while total and manufacturing headcount outgrew revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The footprint is present (inventory and WIP build, lower inventory reserve deferred tax asset). Against it: backlog up, fiscal 2010 base lowered by reduction initiatives, flat annual gross margin explained by mix, Q4 margin below the prior-year Q4, and intersegment profit elimination rose from 4,545 to 6,243 with intersegment sales. Write-down adequacy cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4669,
+     "quote": "8,014"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4670,
+     "quote": "6,539"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 778,
+     "quote": "of June 30, 2011, our consolidated backlog totaled approximately $304 million, compared to approximately $240 million as of June 30, 2010 and approximately"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2176,
+     "quote": "$24.8 million decrease in inventory, as a result of inventory reduction"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1942,
+     "quote": "$218.0 million for fiscal 2010, primarily due to a 10% increase in sales. Our gross margin percentage was flat in fiscal 2011 as compared to fiscal 2010, as improvements in gross margin"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "No footprint in receivables (+3.0% against revenue +10.2%) and backlog rose rather than being drained, which argues against pull-forward; cut-off and acceptance terms cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2852,
+     "quote": "136,716"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 778,
+     "quote": "of June 30, 2011, our consolidated backlog totaled approximately $304 million, compared to approximately $240 million as of June 30, 2010 and approximately"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue rose by 8.3m, mostly late in the year (9,760 at March 31 to 15,956). This fits new billings ahead of performance; no contract roll-forward is available to show conditions were already met.",
+   "evidence": [
+    {
+     "doc_id": "10q_2011-04-27_2011-03-31",
+     "line": 273,
+     "quote": "9,760"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2906,
+     "quote": "15,956"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Additions exceed repair costs and two roll-forwards disagree, but the amounts are small and no claims data exist to judge the reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3741,
+     "quote": "9,175"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5762,
+     "quote": "7,581"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A contingent consideration reduction was credited to other income, as also happened in fiscal 2010; it is disclosed and small. Impairment headroom cannot be verified, and no other footprint was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2103,
+     "quote": "average debt levels outstanding and a reduction in the liability for contingent acquisition consideration that was recorded as other income during the year."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "As a material misstatement: joint-venture sales of 7.1m are about 1% of revenue and receivables 2.2m, and both are disclosed. No evidence of an unrecorded probable loss was found (completeness of contingencies cannot be fully tested).",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2377,
+     "quote": "respectively. Receivables from the joint venture were $0.9 million and $2.2 million as of June 30, 2010 and 2011, respectively."
+    }
+   ]
+  }
+ ]
+}

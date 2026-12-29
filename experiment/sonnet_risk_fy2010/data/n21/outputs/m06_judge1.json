@@ -1,0 +1,244 @@
+{
+ "probability": 0.06,
+ "summary": "The signals are small relative to the company (the largest receivable gap is about 9, under 0.5% of revenue) and annual receivable growth (+4.5%) is close to revenue growth (+3.7%), with flat quarterly gross margins and nonfinancial measures consistent with growth. Weak operating cash flow and balance-sheet movements have mostly traceable explanations (tax payments, long-term liability paydowns, hedge assets, reclassification), so intentional material misstatement appears unlikely, though tax and accrual judgments cannot be fully verified from these documents.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Income taxes (uncertain tax position liabilities, tax expense, continuing vs discontinued allocation)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "Net income could be overstated by unsupported releases of uncertain tax positions or favourable allocation: the continuing effective rate fell to 3.8% and 32.5 of net tax benefits on divested businesses sit in discontinued operations.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites geographic mix, internal restructurings, audit resolutions and statute lapses. The roll-forward shows 40.0 of settlements and the rate reconciliation shows a large international differential, but the support for prior-year reductions and the mix effect cannot be tested from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1365,
+     "quote": "Our effective tax rate on net income from continuing operations was 3.8% in 2012 compared to 27.4% in 2011."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5588,
+     "quote": "The decrease in the liability for unrecognized tax benefits was largely due to resolution of tax audits and the lapsing of the statue of limitations in federal, state and foreign jurisdictions."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1601,
+     "quote": "net tax benefits from operations of divested benefits of $32.5"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and receivables could be overstated by period-end accrual of unaccepted hours or supplemental revenue, as receivables rose faster than revenue in Q2 and Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The Q2 and Q4 gaps are partly offset by Q3 (-7.0), annual growth is in line with revenue, receivables from the largest client fell from 82.0 to 73.0, and revenue includes 13.8 of new transition services billed to the buyer of the sold business. No company explanation specific to the quarterly movements was found."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5753,
+     "quote": "Related accounts receivable from AT&T totaled $73.0 and $82.0 at December 31, 2012 and 2011 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1040,
+     "quote": "Other revenues for 2012 also include $13.8 of transition services revenues"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3164,
+     "quote": "The supplemental revenues are recognized only after required measurement targets are met."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued payroll and related expenses, accrued expenses and restructuring",
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H3"
+   ],
+   "concern": "Year-end payroll and incentive accruals could be understated (124.5 at Q3 to 85.6), or other accrued expenses (67.4 to 85.7) built up as a reserve.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Year-end payroll of 85.6 is close to the restated prior year-end 87.1, so the Q3 peak looks like timing. The 102.0 to 87.1 change in the comparative falls under a general reclassification note with no itemised reconciliation."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5648,
+     "quote": "Accrued payroll and related expenses"
+    },
+    {
+     "doc_id": "10q_2012-10-30_2012-09-30",
+     "line": 1974,
+     "quote": "124.5"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3156,
+     "quote": "Certain balances in prior years have been reclassified to conform to current year presentation."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ7",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Allowance movements are a few million; the valuation schedule shows 11.9 of expense against 15.3 of deductions, and the prior year included a client bankruptcy."
+  },
+  {
+   "signal_ids": [
+    "SQ8"
+   ],
+   "why": "Small and negative (receivables below expectation)."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6"
+   ],
+   "why": "Revenue growth of 3.7% is consistent with growth in customer management employees (+4.1%) and workstations (+4.7%)."
+  },
+  {
+   "signal_ids": [
+    "SB7"
+   ],
+   "why": "Patent count does not drive contact-center service revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint is weak: quarterly gaps alternate in sign and annual growth matches revenue. Low Q4 cash flow is partly explained by tax and liability payments. Confirmations and subsequent receipts, which would refute it, are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2032,
+     "quote": "approximately $35 of cash payments to reduce long-term liabilities"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5775,
+     "quote": "508.8"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The Q4 fall is large, but the year-end balance matches the prior year-end as restated; no payment roll-forward or 2013 payout data is given.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5649,
+     "quote": "85.6"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5650,
+     "quote": "87.1"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Accrued expenses rose 18.3 year on year, mostly in Q2 around the sale, without itemisation; restructuring is small and expected to be paid by March 2013.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5657,
+     "quote": "85.7"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1718,
+     "quote": "These severance-related charges are expected to be substantially paid in cash by March 31, 2013"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The allowance fell 3.4, consistent with write-offs exceeding expense; the effect is immaterial either way and aging is not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6126,
+     "quote": "11.9"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 6130,
+     "quote": "15.3"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "The 88.6 impairment coincides with the sale quarter and rests on management inputs; it is disclosed and excluded from adjusted results, but no appraisal or later sale price is available to test it.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1128,
+     "quote": "$88.6 non-cash impairment charges, consisting of $46.0 for the impairment of goodwill"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Large releases and a very low rate are partly supported by settlements in the roll-forward and a rate reconciliation, but the underlying judgments cannot be verified.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5571,
+     "quote": "(40.0"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 5565,
+     "quote": "(15.8"
+    }
+   ]
+  }
+ ]
+}

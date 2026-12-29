@@ -1,0 +1,288 @@
+{
+ "probability": 0.08,
+ "summary": "The main anomaly is about $1.0 million of bad debt expense landing in Q4 after only $68,775 in nine months, which suggests interim receivables and citation revenue were overstated, but the audited fiscal-year statements recorded the loss and turned a profit into a $1.27 million loss. The pattern looks more like weak accounting at a very small company than deliberate misstatement of the year, although citation revenue timing and the year-end reserve cannot be verified from the filings.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accounts receivable (citation receivables), allowance for doubtful accounts, bad debt expense",
+   "signal_ids": [
+    "SQ3",
+    "SQ7",
+    "SQ1",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Citation receivables were probably under-reserved in the interim quarters (nine-month bad debt fell below the six-month figure, then about $1.0 million was charged in Q4). The year-end allowance of $95,976 may still be low, which would overstate receivables and earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The 10-K attributes the SG&A increase to bad debt expense and describes periodic review and write-off of citation balances, but gives no aging, write-off detail or reason for the Q4 timing. The indirect cash flow reconciles the write-off arithmetically (allowance $261,417 plus expense $1,076,708 less $95,976), which does not show collectability."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 614,
+     "quote": "68,775"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1315,
+     "quote": "1,076,708"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 743,
+     "quote": "Accounts receivable, net of allowance $95,976 and $261,417 at December 31, 2012 and 2011, respectively"
+    },
+    {
+     "doc_id": "10q_2012-05-01_2012-03-31",
+     "line": 522,
+     "quote": "41,821"
+    },
+    {
+     "doc_id": "10q_2012-07-31_2012-06-30",
+     "line": 521,
+     "quote": "88,675"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 567,
+     "quote": "The increase was primarily due to bad debt expense."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 740,
+     "quote": "Receivables from citations issued, net of allowance $261,417 and $4,500 at December 31, 2011 and 2010, respectively"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Automated traffic enforcement revenue and unbilled receivables",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Revenue booked on the company's own determination of a violation, before collection, may have overstated 2011 and interim 2012 revenue that was later written off. The 10-K adds a collection-based trigger that the Q3 10-Q does not state.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Recognition is said to depend on each municipal contract's terms. No citation revenue amount, contract terms or collection statistics are disclosed. Unbilled receivables fell back to $208,051 at year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 411,
+     "quote": "For automatic traffic enforcement revenue, the Company recognizes the revenue either on the date that the Company determines a valid violation has occurred or when the collection efforts are completed, depending on the specific terms of the contract with each municipality."
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 885,
+     "quote": "For automatic traffic enforcement revenue, the Company recognizes the revenue on the date that the Company determines a valid violation has occurred."
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 147,
+     "quote": "614,611"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 751,
+     "quote": "208,051"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Q4 product revenue, cost of revenue and payables (year-end cut-off)",
+   "signal_ids": [
+    "SQ4",
+    "SQ13"
+   ],
+   "hypothesis_ids": [
+    "H3",
+    "H4"
+   ],
+   "concern": "Q4 revenue of about $6.1 million and a payables increase of about $1.9 million create cut-off risk: revenue for delayed contracts could be early, or costs could be shifted between quarters. The low Q4 gross margin argues against large overstatement of profit.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The Q3 10-Q cites delayed execution of major contracts, and fiscal 2011 also had a strong Q4. The 10-K explains the lower annual margin by electronic ticketing and rugged IT margins. Receivables moved in line with Q4 revenue (SQ13), but delivery and acceptance cannot be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 1454,
+     "quote": "The change is due to a decrease in sales of rugged IT products and delay in the execution of Company’s major contracts."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 497,
+     "quote": "primarily due to lower profit margins from electronic ticketing systems and rugged IT products."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 803,
+     "quote": "4,093,356"
+    },
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 199,
+     "quote": "2,224,910"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ4",
+    "SQ5",
+    "SQ8",
+    "SQ9",
+    "SQ10",
+    "SQ11",
+    "SQ12",
+    "SQ15",
+    "SQ16",
+    "SQ17",
+    "SQ19"
+   ],
+   "why": "Inventory is small ($673k, about one month or less of cost of revenue) and the gaps are within normal timing of equipment held for contract completion."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4"
+   ],
+   "why": "The December 2011 split between raw materials and work in process differs by $47,300 with an identical total."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3"
+   ],
+   "why": "Headcount grew faster than revenue, the opposite of the fictitious-revenue pattern, and leased space is fixed by multi-year leases."
+  },
+  {
+   "signal_ids": [
+    "SQ13",
+    "SQ6",
+    "SQ18"
+   ],
+   "why": "Year-end and Q1 receivables track revenue closely; the annual excess over expectation is small."
+  },
+  {
+   "signal_ids": [
+    "SQ14",
+    "SQ20",
+    "SQ21"
+   ],
+   "why": "Small allowance movements; the interim reserving question is covered under issue 1."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "The allowance fell to about 2% of receivables with two customers at 54%, but it followed about $1.2 million of write-offs that likely removed the doubtful balances. No aging or subsequent receipts are available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2125,
+     "quote": "Accounts receivable due from two customers at December 31, 2012 amounted to 54.04% of total accounts receivable at that date."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 743,
+     "quote": "Accounts receivable, net of allowance $95,976 and $261,417 at December 31, 2012 and 2011, respectively"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Late write-offs and receivable swings are consistent with interim over-recognition, but the annual statements absorbed the loss, and contracts and citation data are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1604,
+     "quote": "For automatic traffic enforcement revenue, the Company recognizes the revenue either on the date that the Company determines a valid violation has occurred or when the collection efforts are completed depending on the specific terms of the contract with each municipality."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Q4 spike follows stated contract delays and receivables are proportionate to revenue; Q4 margin of 10.6% and a Q4 loss do not suggest earnings were inflated. Delivery evidence is unavailable.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 1300,
+     "quote": "offset by a decrease in sales of Rugged IT Products and delay in the execution of Company’s major contracts."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Payables rose sharply at year end, meaning liabilities were recorded rather than omitted at that date; interim completeness cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1361,
+     "quote": "1,824,984"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2128,
+     "quote": "accounts payable due to this distributor amounted to 58% and 57% of total accounts payable, respectively."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Camera cost more than doubled with no impairment, but depreciation also more than doubled and unplaced assets rose only modestly; no specific sign of improper capitalisation.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1665,
+     "quote": "2,573,516"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1697,
+     "quote": "the Company had approximately $294,000 and $226,000 of property and equipment that was not placed in service at those respective dates."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "A Q4 charge of about $1.0 million could be a big bath, but the thin year-end reserve and concurrent margin loss make catch-up of earlier under-reserving at least as likely; no FY2013 recoveries are available to test it.",
+   "evidence": [
+    {
+     "doc_id": "10q_2012-11-09_2012-09-30",
+     "line": 614,
+     "quote": "68,775"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1315,
+     "quote": "1,076,708"
+    }
+   ]
+  }
+ ]
+}

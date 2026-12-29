@@ -1,0 +1,320 @@
+{
+ "probability": 0.04,
+ "summary": "The large inventory, receivable and headcount gaps come almost entirely from acquiring TomoTherapy 20 days before year end, which the acquisition note and cash flow statement corroborate, and the reported loss with a large Q4 loss shows no sign of earnings being propped up. The residual risk lies in the preliminary opening balance sheet under a disclosed material weakness and in Q4 revenue timing, neither of which has a contradicting figure.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "TomoTherapy opening balance sheet: accrued liabilities, warranty, deferred revenue, goodwill",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5",
+    "H6",
+    "H2"
+   ],
+   "concern": "Reserves or liabilities could be overstated in purchase accounting (later released to income), or post-acquisition costs could be absorbed into goodwill.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Balances are fair values determined by management and still preliminary; no later release or contrary figure is visible in these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6728,
+     "quote": "The purchase price allocation has not been finalized since the Company has not had sufficient time to complete its analyses relating"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6759,
+     "quote": "(39,327"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7324,
+     "quote": "7,600"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7083,
+     "quote": "have sufficient numbers of highly skilled accountants to provide for a timely analysis, documentation and review of the acquisition of TomoTherapy which closed on June 10, 2011. This material"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Product revenue and accounts receivable",
+   "signal_ids": [
+    "SQ8",
+    "SQ5"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H4"
+   ],
+   "concern": "System sales, including sell-in distributor sales, could be pulled forward and overstate revenue; the Q3 receivable rise outran flat revenue. The Q1 10-Q describes system sales to distributors as sell-through, while the FY2011 10-K allows sell-through or sell-in.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "The year-end receivable increase is explained by 31.6 million acquired while the cash flow shows an 8.7 million organic decrease; Q4 receivables moved in line with revenue (SQ25). The Q3 rise is not separately explained."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4887,
+     "quote": "Company records revenues from sales of systems to distributors on either a sell-through or sell-in basis, depending on the terms of the distribution agreement"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3181,
+     "quote": "net revenue for fiscal 2011 increased $0.7 million from fiscal 2010 to $222.3 million. This includes $11.1 million of net revenue from the sale of TomoTherapy"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3600,
+     "quote": "of $20.5 million and a decrease in accounts receivable of $8.7 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6738,
+     "quote": "31,563"
+    },
+    {
+     "doc_id": "10q_2010-11-08_2010-09-30",
+     "line": 1282,
+     "quote": "CyberKnife systems to distributors based on a sell-through method where revenue"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SX1",
+    "SX3",
+    "SX5"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Inventory could be overstated through weak obsolescence write-downs or unverified TomoTherapy quantities; the FY2010 category split was changed without an explanation found.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "72.4 million was acquired and the organic increase in the cash flow is only 4.3 million. The FY2010 reclassification leaves the total unchanged at 28,186."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6740,
+     "quote": "72,383"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3598,
+     "quote": "a decrease in deferred revenue, net of deferred cost of revenue of $6.5 million, an increase in inventories of"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3599,
+     "quote": "$4.3 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5421,
+     "quote": "16,109"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4898,
+     "quote": "13,683"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ7",
+    "SQ10"
+   ],
+   "why": "Acquired inventory of 72,383 accounts for essentially the whole increase."
+  },
+  {
+   "signal_ids": [
+    "SQ5",
+    "SQ6",
+    "SQ9",
+    "SQ25"
+   ],
+   "why": "Year-over-year increase is acquired receivables; legacy receivables fell. Quarterly swings follow shipment and collection timing in a few-unit business."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17",
+    "SB8",
+    "SB11"
+   ],
+   "why": "Operating measures jumped because of the acquisition while only 20 days of acquired revenue is included."
+  },
+  {
+   "signal_ids": [
+    "SX2",
+    "SX4",
+    "SX6"
+   ],
+   "why": "Same reclassification as SX1/SX3/SX5; totals and income are unaffected."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q4 legacy revenue (about 64 million) is close to Q4 FY2010 (61.8 million), legacy receivables fell over the year and installs rose 31 to 34, which argues against a large pull-forward; contract-level cut-off cannot be tested.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4887,
+     "quote": "Company records revenues from sales of systems to distributors on either a sell-through or sell-in basis, depending on the terms of the distribution agreement"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3181,
+     "quote": "net revenue for fiscal 2011 increased $0.7 million from fiscal 2010 to $222.3 million. This includes $11.1 million of net revenue from the sale of TomoTherapy"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3600,
+     "quote": "of $20.5 million and a decrease in accounts receivable of $8.7 million."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6738,
+     "quote": "31,563"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Deferred revenue net of cost fell 6.5 million, so no build-up of held-back revenue is visible; the fair value of acquired deferred revenue rests on management.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3598,
+     "quote": "a decrease in deferred revenue, net of deferred cost of revenue of $6.5 million, an increase in inventories of"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6756,
+     "quote": "(39,856"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "refuted",
+   "why": "The growth is acquired stock and legacy inventory moved little; no footprint of inflation beyond an unexplained category reclassification.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6740,
+     "quote": "72,383"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3598,
+     "quote": "a decrease in deferred revenue, net of deferred cost of revenue of $6.5 million, an increase in inventories of"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3599,
+     "quote": "$4.3 million"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5421,
+     "quote": "16,109"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4898,
+     "quote": "13,683"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The allowance is small and one customer exceeds 10% of receivables, but extended-term balances are under 2% and acquired receivables are at fair value.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1943,
+     "quote": "with extended payment terms of more than one year amounted to less than 2% of our accounts receivable balance. While we qualify customers to whom we offer longer or extended payment terms, their"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 5402,
+     "quote": "(324"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Opening accruals are preliminary and judgemental, and any release would appear only after FY2011.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6728,
+     "quote": "The purchase price allocation has not been finalized since the Company has not had sufficient time to complete its analyses relating"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6759,
+     "quote": "(39,327"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7324,
+     "quote": "7,600"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7083,
+     "quote": "have sufficient numbers of highly skilled accountants to provide for a timely analysis, documentation and review of the acquisition of TomoTherapy which closed on June 10, 2011. This material"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Accruals rose sharply rather than falling, and severance and acquisition costs were expensed, which argues against omitted expenses; unrecorded liabilities cannot be searched.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6780,
+     "quote": "conjunction with the acquisition, the Company recorded an expense of $10.5 million for severance payments to certain TomoTherapy employees, most of which was paid as of"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 6781,
+     "quote": "June 30, 2011. These charges were recorded in operating expenses in the consolidated statements of operations for the year ended June 30, 2011. The Company incurred $18.5 million"
+    }
+   ]
+  }
+ ]
+}

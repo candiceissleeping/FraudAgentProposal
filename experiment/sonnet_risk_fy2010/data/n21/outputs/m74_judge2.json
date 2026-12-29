@@ -1,0 +1,248 @@
+{
+ "probability": 0.08,
+ "summary": "The main signals (receivables and unbilled balances outgrowing revenue, then a large fourth-quarter bad-debt charge and revenue reversal) point to aggressive or late estimates on a few troubled clients and projects, but the company discloses them specifically, DSO ends the year near the prior level (62 v 61 days) and nonfinancial measures grew faster than revenue. Intentional material misstatement is unlikely, though the thin covenant headroom and the unverified unbilled balance leave some residual risk.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Unbilled receivables / fixed-price percentage-of-completion revenue",
+   "signal_ids": [
+    "SQ1",
+    "SQ3",
+    "SQ4",
+    "SQ2"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and unbilled balances may be overstated if completion estimates on fixed-price projects are too optimistic or unaccepted milestones are counted; unbilled costs in excess of billings doubled to 31.5 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Milestone billing timing and customer acceptance delays, plus Q4 commissions and International sales. The year-end DSO (62 v 61 days) is checkable, but collectibility of the unbilled balance is management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2132,
+     "quote": "our unbilled accounts receivable for costs and earnings in excess of billings totaled $31.5 million, which was an increase of $15.7 million from the prior year"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2131,
+     "quote": "We have experienced several delays in customer acceptance of applicable milestones"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1556,
+     "quote": "Gross profit margin was reduced by $2.0 million related to the reversal of project revenue previously recognized under the percentage-of-completion method due to revised estimates of project completion."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ5",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H2",
+    "H5"
+   ],
+   "concern": "Reserves were probably too low (assets overstated) before Q4, notably the long-outstanding City of New Orleans balance, with the catch-up loaded into Q4.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Specific identification: a client's financial deterioration, a non-government Federal project and the City receivable. Client concentration is disclosed but the timing of the loss evidence cannot be checked from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 3902,
+     "quote": "FEMA on the remaining balance, and we believe we will be able to collect the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1560,
+     "quote": "$3.0 million of fourth quarter expenses that were primarily related to an additional bad debt allowance recorded for our City of New Orleans receivable"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2315,
+     "quote": "In 2010, five clients accounted for 82% of our total bad debt expense."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accruals, Q4 charge classification and covenant EBITDA",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3",
+    "H5"
+   ],
+   "concern": "With 1.3 million of headroom and Q4 charges of 9.9 million against a 10.0 million add-back cap, expenses could be under-accrued or ordinary costs placed in the add-back.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The covenant was amended in February 2011, after year-end, with the add-back evidently sized to the known charges; accrual movements are attributed to payroll and bonus timing."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2161,
+     "quote": "Consolidated EBITDA - $45.3 million (minimum permitted - $44 million)"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2156,
+     "quote": "plus up to $10.0 million of charges taken during the quarter ended December 31, 2010, primarily related to accounts receivable and unbilled revenue balances"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1067,
+     "quote": "Of the $9.9 million, $2.7 million impacted revenue and gross profit, $5.6 million represented bad debt expense and the remainder comprised other various SG&A costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2134,
+     "quote": "Our annual bonuses are typically accrued throughout the year and paid in the first quarter of the following year"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ9",
+    "SQ10"
+   ],
+   "why": "Differences are small relative to net income and balances."
+  },
+  {
+   "signal_ids": [
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6"
+   ],
+   "why": "Headcount and space grew faster than revenue, which does not suggest inflated revenue."
+  },
+  {
+   "signal_ids": [
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10"
+   ],
+   "why": "Flat or fewer locations reflect consolidation of branch offices; gaps are small."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (unbilled doubled, delayed acceptance, Q4 reversal), but the company recorded the reversal itself and discloses the cause; subsequent billing or collection is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2132,
+     "quote": "our unbilled accounts receivable for costs and earnings in excess of billings totaled $31.5 million, which was an increase of $15.7 million from the prior year"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2131,
+     "quote": "We have experienced several delays in customer acceptance of applicable milestones"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1556,
+     "quote": "Gross profit margin was reduced by $2.0 million related to the reversal of project revenue previously recognized under the percentage-of-completion method due to revised estimates of project completion."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The City balance stayed unreserved and was described as collectible through Q3, then about 3.0 million was reserved in Q4. This may be late judgement; nothing shows the loss evidence was known and concealed.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-04_2010-09-30",
+     "line": 3902,
+     "quote": "FEMA on the remaining balance, and we believe we will be able to collect the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1560,
+     "quote": "$3.0 million of fourth quarter expenses that were primarily related to an additional bad debt allowance recorded for our City of New Orleans receivable"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Thin headroom gives motive, but accrued compensation at year end (72.9 million) is above the prior year and no specific under-accrual or misclassification is visible.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2161,
+     "quote": "Consolidated EBITDA - $45.3 million (minimum permitted - $44 million)"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2156,
+     "quote": "plus up to $10.0 million of charges taken during the quarter ended December 31, 2010, primarily related to accounts receivable and unbilled revenue balances"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The charge equalling the 112.0 million cap is explained by the cap being set after the charge was recorded; forecast support cannot be tested here.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1064,
+     "quote": "we recorded a $112.0 million non-cash goodwill impairment charge as a result of our annual goodwill impairment test"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2156,
+     "quote": "plus up to $10.0 million of charges taken during the quarter ended December 31, 2010, primarily related to accounts receivable and unbilled revenue balances"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Q4 charges are large and were shielded by the add-back, but they are tied to named situations; 2011 releases cannot be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1067,
+     "quote": "Of the $9.9 million, $2.7 million impacted revenue and gross profit, $5.6 million represented bad debt expense and the remainder comprised other various SG&A costs."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2156,
+     "quote": "plus up to $10.0 million of charges taken during the quarter ended December 31, 2010, primarily related to accounts receivable and unbilled revenue balances"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The Q2 impairment followed a sustained market capitalisation decline and the separation charges are specific executive agreements; no later reversal appears in Q3 or Q4. Goodwill impairment cannot be reversed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1064,
+     "quote": "we recorded a $112.0 million non-cash goodwill impairment charge as a result of our annual goodwill impairment test"
+    }
+   ]
+  }
+ ]
+}

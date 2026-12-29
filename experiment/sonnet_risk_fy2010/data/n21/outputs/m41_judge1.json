@@ -1,0 +1,290 @@
+{
+ "probability": 0.07,
+ "summary": "The program signals are mostly explained by discontinued-operations recasts, a shrinking health book alongside revenue from other lines, and a modest, partly reversing swing in receivables, so none points clearly to intentional misstatement. The main residual risks are judgmental estimates that helped 2010 earnings (large prior-year claim reserve releases, a mortgage allowance methodology change and DAC), which rest largely on management's assumptions but show no contradiction strong enough to suggest fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Unpaid claim and LAE reserves / claims expense",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H4"
+   ],
+   "concern": "2010 earnings may be overstated if prior accident-year reserves were released beyond what emergence supports: $100.7M of releases against $29.8M in 2009, large relative to net income of $144M.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Better than expected paid and incurred emergence, mainly commercial and personal auto and commercial liability/multi-peril, with no explicit assumption change. Releases occurred in all three years and grew steadily through 2010 (about $71M by Q3), which argues against a single year-end adjustment; adequacy cannot be tested from these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12390,
+     "quote": "adjustment expenses attributable to insured events of prior years decreased by approximately"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12391,
+     "quote": "$100,726,000 in 2010, $29,811,000 in 2009 and $43,258,000 in 2008."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6001,
+     "quote": "For 2010, the net favorable prior year loss and loss adjustment expense development was $79.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6018,
+     "quote": "recognition of better than expected loss emergence rather than explicit changes to our actuarial"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 4205,
+     "quote": "$71,000,000 in the first nine months of 2010 and $5,000,000 for the same period in 2009."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Mortgage loan valuation allowance",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Allowance may be understated (earnings overstated): it fell from $23.3M to $13.8M, of which $7.4M is a change of estimate from an 'enhanced methodology', with $2.4M specific allowance on $341.0M individually evaluated loans.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company attributes the decrease to the enhanced methodology and discloses it in Schedule V; no loan-level data allow a check. The amount is about 3% of net income after tax, so it is small."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16690,
+     "quote": "Decrease in the required valuation allowance for mortgage loans as a result of changes to"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16691,
+     "quote": "the estimate in calculating the mortgage loan allowance based on enhanced methodology."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10562,
+     "quote": "2,393"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Deferred policy acquisition costs (Life and Annuity)",
+   "signal_ids": [
+    "SB4",
+    "SB6"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "DAC may be overstated if non-commission costs are over-capitalised or persistency assumptions reduce amortisation: Life capitalisation rose while policy count fell.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower lapse rates (10.1% vs 10.7%) reduced the amortisation ratio. Life amortisation in dollars was flat (78.8M vs 78.7M) and the net DAC change was only $2.0M, so the effect on earnings is small; the ratio fell mainly because gross profits rose."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3467,
+     "quote": "increase primarily resulted from non-commission related compensation. The amortization of DAC as a"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3469,
+     "quote": "respectively. The decrease in DAC amortization rate was primarily due to lower lapse rates in"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "The Q2 rise of about $21M in premiums due and other receivables largely reverses in Q3-Q4; year-end is $287.2M vs $282.9M (+1.5%) against revenue +4.4%. No specific explanation was found, but the line mixes premiums with other receivables and there is no build-up at year end."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2",
+    "SX3",
+    "SX4",
+    "SX5"
+   ],
+   "why": "10-K recasts earlier quarters for discontinued operations (sale of broker-dealer subsidiary); net income for 2010 quarters is unchanged, and the Q1 2009 difference is 2 thousand."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB9",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB13",
+    "SB14",
+    "SB15",
+    "SB16",
+    "SB17"
+   ],
+   "why": "Total revenue includes investment income, annuity and P&C business, so health and life counts and floor space are weak drivers; health decline is explained by discontinued medical expense sales and lower Medicare Supplement production, and revenue growth is only 4.4%."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (releases of $100.7M vs $29.8M), but releases recur every year, appear through the first nine months and are attributed to emergence; no independent triangle test is possible here. Claim roll-forward figures for 2009 also differ somewhat between the FY2009 and FY2010 10-Ks (prior-year 30.6M vs 29.8M), a minor unexplained recast.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12390,
+     "quote": "adjustment expenses attributable to insured events of prior years decreased by approximately"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12391,
+     "quote": "$100,726,000 in 2010, $29,811,000 in 2009 and $43,258,000 in 2008."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6001,
+     "quote": "For 2010, the net favorable prior year loss and loss adjustment expense development was $79.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6018,
+     "quote": "recognition of better than expected loss emergence rather than explicit changes to our actuarial"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 13952,
+     "quote": "(30,623"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Amortisation ratios fell and capitalisation includes non-commission compensation, but dollar effects in Life are small and persistency explanation is consistent with lower lapse rates.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3467,
+     "quote": "increase primarily resulted from non-commission related compensation. The amortization of DAC as a"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3469,
+     "quote": "respectively. The decrease in DAC amortization rate was primarily due to lower lapse rates in"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4297,
+     "quote": "2010, 2009, and 2008 was 57.3%, 63.7%, and 68.9%, respectively. The reduction in the ratio was due"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Method change released $7.4M, disclosed openly; too small relative to earnings to be strongly suspicious. Low OTTI fits the 2010 market recovery and is not shown to be deferred.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16690,
+     "quote": "Decrease in the required valuation allowance for mortgage loans as a result of changes to"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16691,
+     "quote": "the estimate in calculating the mortgage loan allowance based on enhanced methodology."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 10562,
+     "quote": "2,393"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Large releases of prior-year reserves and a sharply higher release than 2009 are the opposite of building a new cushion in net terms; no unusual year-end reserve or accrual build was found, and the $8.0M agent compensation expense was booked before year end.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12390,
+     "quote": "adjustment expenses attributable to insured events of prior years decreased by approximately"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12391,
+     "quote": "$100,726,000 in 2010, $29,811,000 in 2009 and $43,258,000 in 2008."
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 7924,
+     "quote": "compared to the same periods in 2009. This was primarily the result of an $8.0 million expense for"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Receivables rose in Q2 and then fell, ending about level with the prior year while revenue grew; no new write-off appears, and the 2009 agent balance write-off was already expensed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7444,
+     "quote": "287,184"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7445,
+     "quote": "282,865"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4645,
+     "quote": "write-off of agents’ balances as part of reconciliations performed during 2009."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Health improvement is consistent with a lower medical expense benefit ratio and shrinking in-force; assumption adequacy and unaccrued litigation cannot be checked from these documents and no contradicting evidence was found.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4624,
+     "quote": "As of December 31, 2010, Health claim reserves decreased $8.7 million to $107.2 million from $115.9"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4609,
+     "quote": "Unexpected high claim payments on"
+    }
+   ]
+  }
+ ]
+}

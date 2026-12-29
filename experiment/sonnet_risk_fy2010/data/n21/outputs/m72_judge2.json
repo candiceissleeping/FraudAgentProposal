@@ -1,0 +1,246 @@
+{
+ "probability": 0.07,
+ "summary": "The receivable swings follow a seasonal cash pattern, year-end receivables are flat with strong annual operating cash flow, and most of the fall in accruals is explained by restructuring payments, so no signal shows a clear footprint of intentional misstatement. The open points are an unexplained 3.9 million fall in client rebates, thin goodwill and trademark headroom and a lower doubtful-accounts allowance, all judgmental items with no contradicting evidence of fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Accrued customer rebates (contra-revenue)",
+   "signal_ids": [
+    "SX1"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Rebate liability may be under-accrued or partly released, overstating 2012 revenue and earnings (about 3.9 million, roughly 20% of net income, if the whole fall were wrong).",
+   "innocent_explanation": {
+    "found": false,
+    "type": "none",
+    "text": "No rebate policy, roll-forward or explanation of the fall was found in the passages searched. The balance also fell the year before (6,923 to 6,042), and payment or changed contract terms could explain it, but this cannot be checked from these documents. The SX1 difference itself is presentation: 19,236 + 6,042 = 25,278."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2125,
+     "quote": "2,145"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2126,
+     "quote": "6,042"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3156,
+     "quote": "6,923"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Goodwill (PSS EMEA) and L.R. Kimball trademark",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Impairment may be avoided through optimistic cash-flow assumptions, overstating assets and earnings; the UK business has years of cumulative losses and Kimball's infrastructure work is declining.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Company reports 6% and 5% headroom on the July 1 test and no later triggering event; the assumptions are not disclosed. The thin headroom is disclosed openly."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1836,
+     "quote": "The PSS EMEA reporting unit had a fair value in excess of its carrying value of 6% and goodwill of $10.8 million"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4435,
+     "quote": "This valuation allowance is primarily due to cumulative losses in the UK operations of the Subsidiary 2 business over the past 6 years."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ5",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Allowance may be below expected losses, or excess reserve released, raising earnings by about 1 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Write-offs of 1,772 exceeded the 637 charge, consistent with using previously reserved balances, and the decline continues a multi-year trend; no aging is available. The effect is small (about 6% of net income)."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2899,
+     "quote": "637"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2901,
+     "quote": "(1,772"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1824,
+     "quote": "As of December 31, 2012 and 2011 , the allowance for doubtful accounts was $2.6 million and $3.7 million , respectively."
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ10"
+   ],
+   "why": "Receivables rise in Q1 and fall in Q4 with cash collection; the Q1 operating outflow reversed (Q4 inflow 35,955, FY2011 Q4 29,879 similar). Year-end receivables are flat (223.6 vs 222.9 million) despite revenue +4.3%, the opposite of a fictitious-revenue build-up. The largest client's share of receivables fell from 26% to 22%."
+  },
+  {
+   "signal_ids": [
+    "SQ7",
+    "SQ8",
+    "SQ9"
+   ],
+   "why": "Quarterly allowance movements are small (under 3% of net income)."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2"
+   ],
+   "why": "Staff cuts follow the disclosed restructuring plan; billable personnel fell only 1.1% against 4.3% revenue growth, plausibly year-end timing, rates or mix, and gross margin fell rather than rose."
+  },
+  {
+   "signal_ids": [
+    "SX1"
+   ],
+   "why": "The difference equals the rebate balance, a reclassification into a separate line; the fall in the rebate balance itself is kept as issue 1."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "No receivable build at year end: balance flat, annual operating cash flow 37,137 exceeds net income, Q4 decline came with strong cash inflow, and gross margin fell. Year-end cut-off testing is not possible from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1666,
+     "quote": "The Company's accounts receivable balances were $223.6 million and $222.9 million as of December 31, 2012 and 2011 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1720,
+     "quote": "During 2012 , net cash provided by operating activities was $37.1 million , an increase of $9.1 million as compared to 2011 ."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "The rebate fall is large and unexplained, but there is no evidence of release without payment. The fall in other accrued expenses (19,236 to 12,825) is mostly the restructuring accrual running off (6,203 to 934), mainly through cash.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2125,
+     "quote": "2,145"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2121,
+     "quote": "12,825"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3581,
+     "quote": "6,203"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3604,
+     "quote": "934"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Allowance fell 31% with flat receivables, but write-offs explain the movement and the earnings effect is small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2899,
+     "quote": "637"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 2904,
+     "quote": "2,563"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Thin headroom and UK losses make the no-impairment conclusion judgmental; assumptions are not disclosed and nothing shows they were manipulated.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 1836,
+     "quote": "its fair value was 5% in excess of its $5.1 million carrying value as of July 1, 2012"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "No material reserve build: accrued compensation rose only 1.6 million, health accrual rose 0.9 million in a plan started in 2011, workers' compensation fell 0.3 million, and restructuring was mostly paid in cash with a small adjustment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4529,
+     "quote": "The accrual for workers’ compensation estimated claims exposure was $2.0 million and $2.3 million as of December 31, 2012 and 2011 , respectively."
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 3548,
+     "quote": "the Company adjusted its total restructuring liability due to lower than expected severance costs offset partially by an increase in expected real estate exit costs"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The effective rate rose to 39.3%, net deferred tax assets fell from 15,215 to 9,036, and UK benefits are fully reserved, so there is no visible earnings benefit from a low allowance.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2012",
+     "line": 683,
+     "quote": "an effective tax rate of 39.3% in 2012"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4423,
+     "quote": "9,036"
+    },
+    {
+     "doc_id": "10K_FY2012",
+     "line": 4435,
+     "quote": "to fully reserve previously recorded tax benefits generated in the UK"
+    }
+   ]
+  }
+ ]
+}

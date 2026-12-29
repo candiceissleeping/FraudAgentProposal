@@ -1,0 +1,254 @@
+{
+ "probability": 0.06,
+ "summary": "The earnings recovery comes mainly from a $32.5 million lower provision that is matched by a drop in net charge-offs from $60.8 million to $28.0 million, with provision still above charge-offs and the allowance ratio higher, and no program signal (no gaps, no restated figures) points to manipulation. The remaining concerns are judgemental estimates (allowance position, securities impairment, unfunded reserve) that are small relative to the company or rest partly on management's word, so intentional material misstatement is unlikely.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Allowance and provision for loan losses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H6"
+   ],
+   "concern": "Possible modest under-provision (earnings overstated): classified loans including nonaccrual rose $17.2M, residential and consumer reserve ratios fell while residential loans grew 64.8%, and the disclosed range implies the allowance moved from about 80% of the range in 2009 to about 56% in 2010 (computed by me, roughly $2M pre-tax).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Net charge-offs fell by more than half, 30-89 day delinquencies fell (about $31M to $25M), criticized plus classified loans were flat to down, TDRs fell, the provision exceeded net charge-offs and allowance/loans rose 1.81% to 1.93%. Residential loss history is low (net charge-offs about $2M). The loan grading itself and the low risk of the new mortgage product remain management's word."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2307,
+     "quote": "The provision for loan losses was $30.8 million in 2010, a $32.5 million decrease from the $63.3"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3673,
+     "quote": "were $174.3 million at December 31, 2010, an increase of $17.2 million from $157.1 million at"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3043,
+     "quote": "The reserve for residential real estate loans as a percentage of that portfolio decreased to 0.35%"
+    },
+    {
+     "doc_id": "10K_FY2009",
+     "line": 4475,
+     "quote": "income ranging from a decrease of $1.0 million to an increase of $3.9 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4542,
+     "quote": "and an increase of $3.1 million, respectively, after taking into account the tax effects."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3884,
+     "quote": "than offset the $2.0 million reduction for residential loans."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Investment securities OTTI (pooled trust preferred CDOs, non-agency MBS)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Credit losses may be under-recognised (earnings overstated): pooled trust preferred unrealized losses grew to $19.0M on $8.4M fair value, with no OTTI on two securities carrying $10.2M of that loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Model method and stated assumptions (no recovery on defaults) are unchanged from 2009, ratings, subordination and defaults are disclosed, and $28.6M of pooled losses was already taken in 2009; the cash-flow projections themselves cannot be re-performed. The total exposure is under half of one year's net income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7553,
+     "quote": "securities with a fair value of $8.4 million and unrealized losses of $19.0 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7577,
+     "quote": "losses of $10.2 million at December 31, 2010 are not subject to FASB ASC 325-10."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7573,
+     "quote": "model indicated other-than-temporary-impairment losses on three securities of $0.9 million, all of"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued liabilities: unfunded commitments reserve and litigation accruals",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Reserve release from $5.5M to $3.8M on lower utilization assumptions and no accrual for the trust lawsuit or overdraft class action may overstate earnings.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Lower line utilization in a weak economy is plausible and the release is disclosed, but no utilization data is given; the lawsuits are disclosed, with trial set for 2012 and the class action filed only in November 2010. The reserve change is about $1.7M, small against $38.2M net income."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 6433,
+     "quote": "of reduced line utilization estimates due to current economic conditions."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2539,
+     "quote": "The provision for unfunded commitments decreased $3.7 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11690,
+     "quote": "reasonably estimate potential losses, if any, related to the lawsuit and has not recorded a"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4"
+   ],
+   "why": "No revenue growth gap can be computed for this bank; lower headcount and branch count match the disclosed cost reductions, falling salaries expense and branch closures after the 2009 acquisition."
+  },
+  {
+   "signal_ids": [],
+   "why": "No quarterly expectation gaps or cross-document differences were produced; quarterly sums agree. The swings in quarterly operating cash flow are normal for a bank (loans held for sale, accruals). The MD&A sentence attributing a $2.0M reduction to residential loans conflicts with the allocation table (residential up $0.6M, consumer down $2.7M) and looks like a labelling error, since the totals reconcile."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint partly present (classified loans up, lower residential and consumer ratios, lower position in the range), but delinquencies, charge-offs, TDRs and total criticized plus classified fell, provision exceeded charge-offs and commercial real estate reserves rose sharply; no evidence of delayed recognition, and 2011 outcomes are not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3673,
+     "quote": "were $174.3 million at December 31, 2010, an increase of $17.2 million from $157.1 million at"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3043,
+     "quote": "The reserve for residential real estate loans as a percentage of that portfolio decreased to 0.35%"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3040,
+     "quote": "Criticized and classified loans decreased $2.2 million from December 31, 2009."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3038,
+     "quote": "as a percentage of the commercial real estate loan portfolio increased to 3.47% at December 31,"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Unrealized losses grew while OTTI was small, but the method is consistent with 2009 and assumptions are disclosed only qualitatively; the amounts are limited.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7553,
+     "quote": "securities with a fair value of $8.4 million and unrealized losses of $19.0 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7577,
+     "quote": "losses of $10.2 million at December 31, 2010 are not subject to FASB ASC 325-10."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7573,
+     "quote": "model indicated other-than-temporary-impairment losses on three securities of $0.9 million, all of"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Goodwill testing rests on internal assumptions with no headroom disclosed, but the 'other' segment's profit improved by about $2.0M in 2010, which weighs against a forced-impairment case.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9072,
+     "quote": "goodwill impairment test as of August 31, 2010 and determined that no impairment existed as of this"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2791,
+     "quote": "The 2010 “other” segment profit increased approximately $2.0 million from 2009 primarily as a"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "The release relies on management's utilization estimate; non-accrual for the suits is consistent with their early stage. Size is small.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 6433,
+     "quote": "of reduced line utilization estimates due to current economic conditions."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11690,
+     "quote": "reasonably estimate potential losses, if any, related to the lawsuit and has not recorded a"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "refuted",
+   "why": "Only about $0.76M of the reserve affects the effective rate, so the reserve reductions cannot materially lift earnings; the low Q4 tax expense is worth under $1M against the run rate and tax-exempt income explains the low rate overall.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 9851,
+     "quote": "Approximately $0.76 million of unrecognized tax benefits, net of interest, if"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 12637,
+     "quote": "84"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "The position within the disclosed range moved down, not up, in 2010, and the commercial real estate increase goes with higher CRE nonaccruals and specific allocations; no sign of a cushion large enough to matter.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2009",
+     "line": 4475,
+     "quote": "income ranging from a decrease of $1.0 million to an increase of $3.9 million."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4542,
+     "quote": "and an increase of $3.1 million, respectively, after taking into account the tax effects."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3038,
+     "quote": "as a percentage of the commercial real estate loan portfolio increased to 3.47% at December 31,"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "probability": 0.04,
+ "summary": "The large receivable swings (SQ1-SQ4) follow the up-front billing cycle of a subscription business: year-end receivables are flat on 2009, billings fell slightly, and deferred revenue rolls forward to reported revenue, so there is no clear footprint of intentional misstatement. The most judgemental area is income taxes (Q4 net benefit, valuation allowance reversal, IRS dispute, a material weakness and a restatement), which points more to error-prone estimates than to fraud.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Income taxes: provision, valuation allowance, uncertain tax positions",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Net income might be overstated through a Q4 tax benefit (derived about -2.0 million, Q4 net income 8,916 above pre-tax 6,899) or through under-reserving the IRS proposal of about 19.0 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management cites a 2.8 million valuation allowance reversal partly offset by write-down of the related deferred tax asset, and low-tax foreign earnings. The annual reconciliation shows a net valuation allowance charge of 961 and uncertain tax positions of -1,386, but the basis and Q4 timing are not explained; Q3 had increased the allowance for the same subsidiary group."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5372,
+     "quote": "realized. The net change in the valuation allowance for 2010 consists primarily of a $2.8 million reversal of the valuation allowance related to net operating losses for one of the Company’s subsidiaries in the Subsidiary 4."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2321,
+     "quote": "Subsidiary 4, partially offset by the write-down of a deferred tax asset relating to the net operating"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 2087,
+     "quote": "third quarter of 2010, the effective tax rate variance from the statutory rate was primarily related to an increase in the valuation allowance for net operating losses of one of our subsidiaries in the Subsidiary 4"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2151,
+     "quote": "executive officers. The amount of additional tax proposed by the IRS totals approximately $19.0 million, of which $14.8 million relates to the amount of cost sharing buy-in"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 925,
+     "quote": "period from January 1, 2010 through September 30, 2010 and concluded that we continued to have a material weakness in the internal controls over the computation of our income tax provision."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5506,
+     "quote": "6,899"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5516,
+     "quote": "8,916"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Accounts receivable, allowance for doubtful accounts, year-end billings",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ6"
+   ],
+   "hypothesis_ids": [
+    "H4"
+   ],
+   "concern": "Late-December invoicing of non-final or extended-term orders could overstate receivables, deferred revenue and billings; the 600 thousand allowance reversal lowers the reserve.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Q4 is the strongest billing quarter and Q1 the weakest; receivables were 82,529 at end-2009, fell to 53,801 in Q1 and ended 2010 at 82,182. Annual billings and operating cash flow both fell slightly, consistent with no inflation. The allowance is recorded against deferred revenue, so the reversal has little immediate earnings effect. Cash collection of December invoices is not observable in these documents."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2032,
+     "quote": "with our fourth quarter generally being the strongest quarter in billings, and our first quarter"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 992,
+     "quote": "generated during the last month of each fiscal quarter, with many of the largest enterprise customers purchasing subscriptions"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2393,
+     "quote": "primarily a result of decreased cash collections from our customers due to lower billings in 2010 compared to 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6233,
+     "quote": "The deductions of $646,000 in the year ended December 31, 2010 consisted of the reversal of reserves of $600,000 and $46,000 of uncollectible accounts written off."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Revenue and deferred revenue (start dates, terms, appliance deferrals) and deferred costs",
+   "signal_ids": [
+    "SB1",
+    "SB5",
+    "SB16"
+   ],
+   "hypothesis_ids": [
+    "H1",
+    "H2",
+    "H5"
+   ],
+   "concern": "Revenue rose 6.1% while billings fell and headcount was flat; daily recognition schedules could shift revenue between periods, and deferred appliance costs nearly doubled (4.8 to 9.1 million).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Ratable recognition lags billings: deferred revenue rose 14.2 million, equal to billings less revenue, and opening current deferred revenue of 239.0 million covers most of 2010 revenue. Deferred costs rise with appliance sales, matched by 5.0 million higher appliance cost of sales. The split between periods cannot be tested from the face figures."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2028,
+     "quote": "distributor marketing payments, channel rebates and adjustments to the allowance for doubtful accounts) of $347.0 million during 2010 compared to $352.0 million during 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2256,
+     "quote": "compared to $239.0 million as of December 31, 2009, and we had total deferred revenue of $394.3 million as of December 31, 2010, compared to $380.1 million as of December 31, 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3695,
+     "quote": "balance sheets. The Company amortizes deferred revenues over the term of the subscription agreement commencing with the day the agreement is signed and all other revenue recognition requirements have been met."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3816,
+     "quote": "$9.1 million and $4.8 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2265,
+     "quote": "Company A appliances of $5.0 million"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ5"
+   ],
+   "why": "Seasonal up-front billing: receivables follow billings rather than ratably recognised revenue, and year-end balances are flat (-0.4%)."
+  },
+  {
+   "signal_ids": [
+    "SQ6"
+   ],
+   "why": "Change of about 0.6 million, mainly a disclosed reversal, small and booked against deferred revenue."
+  },
+  {
+   "signal_ids": [
+    "SX1",
+    "SX2"
+   ],
+   "why": "The 2009 balance sheet was explicitly restated for a tax asset error with no effect on revenue, expenses or operating cash flow; the other accrued difference is consistent with that or a reclassification (not specifically reconciled)."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB9",
+    "SB16",
+    "SB12",
+    "SB13"
+   ],
+   "why": "6.1% growth is modest and largely released from deferred revenue; flat headcount and lower amortisation explain margin improvement."
+  },
+  {
+   "signal_ids": [
+    "SB4",
+    "SB8",
+    "SB10",
+    "SB11",
+    "SB14",
+    "SB15",
+    "SB17",
+    "SB18"
+   ],
+   "why": "Operating base grew as fast or faster than revenue, or the gap is not meaningful for revenue."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "refuted",
+   "why": "Deferred revenue rose rather than being drained, billings less revenue ties to its change, and revenue growth of 1-4% a quarter is consistent with a 394.3 million backlog. This is an aggregate test only and does not verify contract-level start dates.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2028,
+     "quote": "distributor marketing payments, channel rebates and adjustments to the allowance for doubtful accounts) of $347.0 million during 2010 compared to $352.0 million during 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2256,
+     "quote": "compared to $239.0 million as of December 31, 2009, and we had total deferred revenue of $394.3 million as of December 31, 2010, compared to $380.1 million as of December 31, 2009"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Deferring revenue is possible in principle, and the 2011 rule change leaves already-deferred appliance revenue in deferral, so shifting old amounts is not advantaged by it. No footprint beyond rising deferred revenue, which matches stated billings; contract data is not available.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2040,
+     "quote": "recognition of subscription software revenue or how billings are reported. These new rules are not being adopted retroactively and approximately $20 million in deferred revenue and approximately $9 million in deferred costs as of December 3"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2256,
+     "quote": "compared to $239.0 million as of December 31, 2009, and we had total deferred revenue of $394.3 million as of December 31, 2010, compared to $380.1 million as of December 31, 2009"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "A Q4 net tax benefit, allowance reversal, IRS dispute and control weakness leave the estimate open. But the annual rate of 29% is not anomalously low, unrecognised benefits barely moved, and the reversal is partly offset by an asset write-down.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 5372,
+     "quote": "realized. The net change in the valuation allowance for 2010 consists primarily of a $2.8 million reversal of the valuation allowance related to net operating losses for one of the Company’s subsidiaries in the Subsidiary 4."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2321,
+     "quote": "Subsidiary 4, partially offset by the write-down of a deferred tax asset relating to the net operating"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2151,
+     "quote": "executive officers. The amount of additional tax proposed by the IRS totals approximately $19.0 million, of which $14.8 million relates to the amount of cost sharing buy-in"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 925,
+     "quote": "period from January 1, 2010 through September 30, 2010 and concluded that we continued to have a material weakness in the internal controls over the computation of our income tax provision."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "refuted",
+   "why": "Year-end receivables equal the prior year, billings and cash flow fell, and the Q4 rise is the normal seasonal pattern. Subsequent collections cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2032,
+     "quote": "with our fourth quarter generally being the strongest quarter in billings, and our first quarter"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2393,
+     "quote": "primarily a result of decreased cash collections from our customers due to lower billings in 2010 compared to 2009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6233,
+     "quote": "The deductions of $646,000 in the year ended December 31, 2010 consisted of the reversal of reserves of $600,000 and $46,000 of uncollectible accounts written off."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Deferred costs rose by 4.3 million, consistent with appliance sales but not independently rolled forward; accrued compensation is flat and the other accrued difference coincides with a tax restatement.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3816,
+     "quote": "$9.1 million and $4.8 million, respectively."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2265,
+     "quote": "Company A appliances of $5.0 million"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 340,
+     "quote": "no impact on the financial statement amounts previously reported for the Company’s revenues, operating costs and expenses, net income (loss) and cash flows from operations for the years ended December 31, 2009 and 2008, or for the first"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "refuted",
+   "why": "Non-affiliate market value of about 800 million far exceeds equity of about 132 million, and lower amortisation is explained by assets becoming fully amortised.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 62,
+     "quote": "The aggregate market value of the voting stock held by non-affiliates of Subsidiary 1, as of June 30, 2010 was approximately $800"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 3718,
+     "quote": "No impairment losses were recorded in 2010, 2009 or 2008."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2269,
+     "quote": "2010 compared to $12.9 million in 2009. The decrease of $3.9 million in amortization of acquired technology was primarily due to certain acquired technology being fully amortized in 2009."
+    }
+   ]
+  }
+ ]
+}

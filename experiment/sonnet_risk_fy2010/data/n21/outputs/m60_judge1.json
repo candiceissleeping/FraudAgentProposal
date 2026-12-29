@@ -1,0 +1,258 @@
+{
+ "probability": 0.07,
+ "summary": "The signals are mostly what rapid demand-driven growth would produce: annual receivables and inventory grew more slowly than revenue and cost of revenue, operating cash flow (32.4 million) matched net income (31.4 million), and the Q2 receivable and inventory build reversed or flattened by year end. The remaining concerns (mid-year receivable timing, a lower obsolescence reserve ratio, a material weakness open through Q3, several explanations resting on management's word) are modest and do not point to intentional misstatement.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Revenue and accounts receivable",
+   "signal_ids": [
+    "SQ4",
+    "SB1",
+    "SB2",
+    "SB5"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Possible early revenue recognition (overstatement) in Q2-Q3 2011: receivables rose 23.6% in Q2 on 5.7% revenue growth, and revenue grew far faster than the operating base.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Q3 revenue rose 34.2% so the June receivables were followed by higher sales, Q4 receivables fell, annual receivable growth (63.2%) was below revenue growth (76.1%) and Q4 operating cash flow was about 24.3 million. The stated causes (volume, price increases, drilling activity) are partly management's word; the nonfinancial gap is consistent with higher rental utilisation and product volume."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3864,
+     "quote": "Revenue for product sales and services is recognized when all of the following criteria have been met"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 3065,
+     "quote": "Revenue for the three months ended September 30, 2011 increased $19.1 million, or 34.2%, compared to the three months ended"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 271,
+     "quote": "The Company’s top three customers accounted for 28%, 18% and 22% of consolidated revenue"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Inventories and excess/obsolete reserve",
+   "signal_ids": [
+    "SQ1",
+    "SQ2",
+    "SQ16",
+    "SQ9"
+   ],
+   "hypothesis_ids": [
+    "H3"
+   ],
+   "concern": "Reserve held flat while gross inventory grew by a third (8.6% to 6.6%) after an enhanced item-age analysis, which could overstate inventory and margin by under 1 million.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "Turns rose from 3.4 to 4.7, consistent with the balance sheet and cost of revenue, so a lower reserve ratio is plausible; inventory growing slower than cost of revenue argues against padding. The effect even at the old ratio is about 0.8 million against net income of 31.4 million."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2090,
+     "quote": "During 2011, the Company enhanced the usage of its item"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2092,
+     "quote": "reserve for excess and obsolete inventory was $2.7 million or 6.6% of inventory. A year earlier the reserve was $2.6 million or 8.6% of inventory."
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 3073,
+     "quote": "dollars increased directly with the 34.2% quarter over quarter increase in revenue."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Accrued liabilities and unrecorded expenses",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "Accrued liabilities fell from 11,956 to 8,397 while activity and incentive pay rose, during a period with a reconciliation weakness, so expenses could be under-accrued.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "verifiable",
+    "text": "1.0 million of the 2010 balance was a debt commitment fee paid in 2011, which explains part of the decline; the rest is not itemised in the lines read. The weakness was reported remediated and the auditor gave an effective control opinion at year end."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4006,
+     "quote": "Debt related commitment fees included in accrued liabilities"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 655,
+     "quote": "procedures and concluded that a previously identified material weakness in internal control related to the timely and effective preparation of account reconciliations"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ3",
+    "SQ5",
+    "SQ7",
+    "SQ8",
+    "SQ6",
+    "SQ10"
+   ],
+   "why": "Balances grew less than their drivers, the direction opposite to overstatement, during a rapid ramp."
+  },
+  {
+   "signal_ids": [
+    "SQ11",
+    "SQ12",
+    "SQ13",
+    "SQ14",
+    "SQ15",
+    "SQ17",
+    "SQ18",
+    "SQ19",
+    "SQ20",
+    "SQ22",
+    "SQ23",
+    "SQ24",
+    "SQ27",
+    "SQ28"
+   ],
+   "why": "Small relative to the company and consistent with ordinary timing and growth."
+  },
+  {
+   "signal_ids": [
+    "SQ21",
+    "SQ25",
+    "SQ30",
+    "SQ32",
+    "SQ34"
+   ],
+   "why": "Allowance movements are tiny; the year's charge (661) exceeded write-offs (352) and the allowance ratio rose."
+  },
+  {
+   "signal_ids": [
+    "SQ26",
+    "SQ29",
+    "SQ31",
+    "SQ33",
+    "SQ35"
+   ],
+   "why": "Work-in-process is immaterial (160 at year end)."
+  },
+  {
+   "signal_ids": [
+    "SB3",
+    "SB4",
+    "SB6"
+   ],
+   "why": "Facility, state and laboratory counts are weak capacity measures for a chemicals and rental-tool business with demand-driven volume and price gains."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q2 receivable jump is the only footprint; Q4 decline, annual growth below revenue and strong second-half cash flow argue against it, but cut-off and agent terms cannot be tested from the filings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 3864,
+     "quote": "Revenue for product sales and services is recognized when all of the following criteria have been met"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 3065,
+     "quote": "Revenue for the three months ended September 30, 2011 increased $19.1 million, or 34.2%, compared to the three months ended"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "refuted",
+   "why": "Allowance ratio rose from 1.0% to 1.3%, the charge rose to 661 from 94, and the amounts are immaterial.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2074,
+     "quote": "December 31, 2011, the allowance was 1.3% of accounts receivable, compared to an allowance of 1.0% a year earlier."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Lower reserve ratio and higher gross margin are present, but inventory grew well below cost of revenue and Q3 inventory was flat, so a large overstatement is unlikely; counts and costing cannot be checked.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2090,
+     "quote": "During 2011, the Company enhanced the usage of its item"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2092,
+     "quote": "reserve for excess and obsolete inventory was $2.7 million or 6.6% of inventory. A year earlier the reserve was $2.6 million or 8.6% of inventory."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Logistics revenue jumped but the incremental project revenue is only 4.3 million, which bounds any effect; contract estimates are not disclosed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1623,
+     "quote": "Additionally, a $4.3 million contribution to incremental year over year revenue"
+    },
+    {
+     "doc_id": "10q_2011-11-09_2011-09-30",
+     "line": 2684,
+     "quote": "Chemicals’ Logistics division, MTI, realized increased revenue of 189.1% and 75.2%"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "A 3.5 million release in one jurisdiction with 19.5 million remaining is judgemental; the filings read do not show that the retained allowance is unsupported, and keeping it would understate rather than inflate earnings.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1535,
+     "quote": "non-cash fluctuations in the fair value of the Company’s warrant liability and decrease in valuation allowance of $3.5 million in 2011"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Accrual decline is partly explained by the 1.0 million commitment fee; the remainder is not explained in the lines read.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4006,
+     "quote": "Debt related commitment fees included in accrued liabilities"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 655,
+     "quote": "procedures and concluded that a previously identified material weakness in internal control related to the timely and effective preparation of account reconciliations"
+    }
+   ]
+  }
+ ]
+}

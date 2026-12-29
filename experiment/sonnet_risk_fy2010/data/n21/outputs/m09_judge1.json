@@ -1,0 +1,264 @@
+{
+ "probability": 0.07,
+ "summary": "The large fourth-quarter 2010 charge-offs and OREO write-downs have a stated cause (a changed disposition strategy) that rests mainly on management's word, and the deferred tax valuation allowance figures are not consistent across filings, but neither shows intentional misstatement. The loss pattern is openly disclosed and reduces earnings, so the likelihood of deliberate fraud is low.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Loan charge-offs, provision and OREO carrying values (interim 2010 quarters versus Q4)",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H1",
+    "H2"
+   ],
+   "concern": "Losses may have been deferred out of Q1-Q3 (interim earnings overstated) and then concentrated in Q4, or Q4 marks based on verbal or comparable offers may be excessive.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A weak suburban market led management in Q4 to move selected construction loans and OREO to faster disposition and value them from current or comparable offers. The Q3 bulk sale shows a similar acceleration already under way, but no loan-level or appraisal evidence can be checked."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8430,
+     "quote": "(18,350"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8424,
+     "quote": "(73,897"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6471,
+     "quote": "In fourth quarter 2010, the lagging market recovery for real estate in the suburban City X market warranted a reassessment of the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6474,
+     "quote": "Due to these conditions, we reassessed underlying collateral values based on current offers, verbal or written, if available."
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 10233,
+     "quote": "During third quarter 2010, we disposed of $30.2 million of primarily non-performing loans at a loss of $13.7 million in two separate transactions."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 1222,
+     "quote": "In determining the value of OREO properties and loan collateral, an orderly disposition of the property is generally assumed, except where a different disposition strategy is expected."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Deferred tax asset valuation allowance and income tax benefit",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H6"
+   ],
+   "concern": "The Q3 10-Q reports a $3.7 million valuation allowance at September 30 2010, while the 10-K shows $2.5 million at 2009 and a nominal amount at 2010 year end; the Q4 reversal may have overstated earnings, and it is material next to the 9.7 million annual loss (though not next to the Q4 pretax loss).",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The 10-K cites unspecified statutory and structural changes. It does not identify them or reconcile to the interim figure, and the January 2011 state law suspends NOL use for 2011-2013."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 8776,
+     "quote": "we established a valuation allowance of $3.7 million to offset certain state net operating loss carryforwards and other state deferred tax assets"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7706,
+     "quote": "In 2010, the valuation allowance was reduced by $2.5 million to a nominal amount. The decrease resulted from certain statutory and structural changes that now make it more likely than not that the"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 14591,
+     "quote": "The legislation also suspends net operating loss utilization in 2011-2013."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Trust-preferred CDOs: other-than-temporary impairment",
+   "signal_ids": [],
+   "hypothesis_ids": [
+    "H5"
+   ],
+   "concern": "Credit impairment may be understated, with a 34.8 million unrealised loss on 14.9 million of fair value kept in other comprehensive loss.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "A valuation firm models cash flows and the gap is attributed to illiquidity and high market discount rates. Cumulative credit losses of 35.8 million have already been charged, but the underlying default assumptions are not shown."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4589,
+     "quote": "The remainder consists of seven trust-preferred CDOs with a fair value of $14.9 million and an aggregate unrealized loss of $34.8 million, and miscellaneous other securities"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4616,
+     "quote": "We do not believe the unrealized losses on the CDOs as of December 31, 2010 represent other-than-temporary impairment. We currently have no evidence that would suggest"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11289,
+     "quote": "35,756"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 16442,
+     "quote": "The discount rates used in the discounted cash flow analyses range from LIBOR plus 1,200 to LIBOR plus 1,300 basis points"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB7",
+    "SB9"
+   ],
+   "why": "Gross interest income fell 3.8% while staff, branches and ATMs rose. The gap is negative (revenue lagged the operating base), consistent with FDIC-assisted acquisitions and lower rates, and is not a revenue inflation footprint."
+  },
+  {
+   "signal_ids": [
+    "SB8",
+    "SB10"
+   ],
+   "why": "Small changes in leased offices and unchanged headquarters space have no accounting significance."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Q4 provision and pretax loss are far above Q1-Q3 and the trigger is management's judgement. But provision tracked net charge-offs each quarter, Q3 already took a bulk-sale loss, and nothing shows Q4 facts were known earlier.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 8424,
+     "quote": "(73,897"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6471,
+     "quote": "In fourth quarter 2010, the lagging market recovery for real estate in the suburban City X market warranted a reassessment of the"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 10233,
+     "quote": "During third quarter 2010, we disposed of $30.2 million of primarily non-performing loans at a loss of $13.7 million in two separate transactions."
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Offer-based values, including verbal and comparable offers, leave room for over-writing down, but no later gains or recoveries are observable in these documents and the market weakness is consistent with the larger OREO sale losses.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 6474,
+     "quote": "Due to these conditions, we reassessed underlying collateral values based on current offers, verbal or written, if available."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2601,
+     "quote": "(23,367"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "The allowance was held at the 2009 level while non-performing assets fell, with allocation shifted between categories. Potential problem loans were flat and losses remain high, so an excess reserve is not shown.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7634,
+     "quote": "In 2010, we maintained the allowance for credit losses consistent with the December 31, 2009 level, with a decrease in the allowance allocated to commercial, industrial, and agricultural loans offset"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7635,
+     "quote": "by an increase in the amount allocated to other commercial real estate loans. We also reduced the allowance allocated to residential construction loans in 2010."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7418,
+     "quote": "The allowance for credit losses represented 2.84% of total loans, excluding covered loans, at December 31, 2010 compared to 2.78% at"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Decreases in covered-loan cash flows were recorded through a 27.0 million provision offset by 25.4 million expected FDIC reimbursement, which counts against ignored losses. Acquisition valuations cannot be tested; the bargain gain and goodwill are small.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7288,
+     "quote": "27,009"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7295,
+     "quote": "(25,434"
+    },
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 11954,
+     "quote": "The $7.9 million increase resulted from goodwill generated by the Palos acquisition."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Large unrealised loss with unobservable inputs; prior credit charges were large and no document contradicts the 2010 assessment.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4589,
+     "quote": "The remainder consists of seven trust-preferred CDOs with a fair value of $14.9 million and an aggregate unrealized loss of $34.8 million, and miscellaneous other securities"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 4616,
+     "quote": "We do not believe the unrealized losses on the CDOs as of December 31, 2010 represent other-than-temporary impairment. We currently have no evidence that would suggest"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 11289,
+     "quote": "35,756"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "The valuation allowance release is weakly explained and conflicts with the interim 3.7 million figure. Most of the deferred tax asset relates to credit losses and NOLs with long expiry, and the amount at issue is small relative to assets and capital.",
+   "evidence": [
+    {
+     "doc_id": "10q_2010-11-05_2010-09-30",
+     "line": 8776,
+     "quote": "we established a valuation allowance of $3.7 million to offset certain state net operating loss carryforwards and other state deferred tax assets"
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 7706,
+     "quote": "In 2010, the valuation allowance was reduced by $2.5 million to a nominal amount. The decrease resulted from certain statutory and structural changes that now make it more likely than not that the"
+    }
+   ]
+  }
+ ]
+}

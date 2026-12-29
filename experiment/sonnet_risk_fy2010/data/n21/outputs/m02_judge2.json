@@ -1,0 +1,298 @@
+{
+ "probability": 0.27,
+ "summary": "The main concern is revenue and receivables from distributor and other commercial shipments: the FY2011 year-end note adds consignment treatment for shipments failing the fee or collectability criteria, while consignment stock and the doubtful-account allowance both jumped in Q4 and receivable days rose. The other signals are small against sales or have plausible causes, and none of the documents shows a restatement, control weakness or auditor change, so intentional misstatement is possible but not more likely than not.",
+ "issues": [
+  {
+   "rank": 1,
+   "account": "Net sales and trade receivables (distributor and other commercial shipments)",
+   "signal_ids": [
+    "SQ1",
+    "SQ5",
+    "SQ10"
+   ],
+   "hypothesis_ids": [
+    "H1"
+   ],
+   "concern": "Revenue and receivables may be overstated, in earlier quarters or earlier years, by shipments to distributors or others booked before the fee was fixed or collection assured; the new year-end wording and the Q4 rise in consignment stock suggest the treatment of some shipments changed late in the year. The documents do not show the amount or confirm any correction.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The billing-capability acquisition added 4.7 million of Sports Medicine revenue and Italian and Greek payers are slow; neither explains the new consignment wording or the Q4 consignment build, and the receivable excess of about 8.9 million is about 1.5% of sales."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4554,
+     "quote": "To the extent these criteria are not met, the Company accounts for shipments as consigned inventory and recognizes revenue when all criteria are met."
+    },
+    {
+     "doc_id": "10K_FY2010",
+     "line": 2071,
+     "quote": "Revenue is generally recognized as income in the period in which title passes and the products are delivered."
+    },
+    {
+     "doc_id": "10q_2011-10-31_2011-09-30",
+     "line": 792,
+     "quote": "8,621"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4625,
+     "quote": "13,254"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2217,
+     "quote": "days sales in receivables of 89 days at December 31, 2011 compared to 86 days at December 31, 2010"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "account": "Allowance for doubtful accounts",
+   "signal_ids": [
+    "SQ12",
+    "SQ13"
+   ],
+   "hypothesis_ids": [
+    "H6",
+    "H5",
+    "H1"
+   ],
+   "concern": "The allowance rose from 7,621 to 10,045 in Q4 after being flat in Q1-Q3, so interim receivables and earnings may have been overstated by losses recognised late, or by receivables that should not have been recorded as revenue.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "The company cites collection risk with distributors and hospitals in Greece and Italy and quarterly review of the allowance; no account-level support or dated Q4 event is given."
+   },
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7739,
+     "quote": "11,532"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7755,
+     "quote": "10,045"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1033,
+     "quote": "we bear risk that existing or future accounts receivable may be uncollected if these distributors or hospitals experience disruptions"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "account": "Inventories (field and consignment stock) and obsolescence reserve",
+   "signal_ids": [
+    "SQ2",
+    "SQ3",
+    "SQ4",
+    "SQ9",
+    "SQ11"
+   ],
+   "hypothesis_ids": [
+    "H2"
+   ],
+   "concern": "Inventory may be overstated and cost of sales understated: gross stock grew while the reserve stayed flat and the provision fell, and much of the stock is held outside company premises.",
+   "innocent_explanation": {
+    "found": true,
+    "type": "management_only",
+    "text": "Management attributes the build to new product launches. The later unwind of raw materials and total inventory, unchanged annual turns of 1.5 and lower gross margin argue against large capitalisation of costs."
+   },
+   "evidence": [
+    {
+     "doc_id": "10q_2011-05-10_2011-03-31",
+     "line": 672,
+     "quote": "18,442"
+    },
+    {
+     "doc_id": "10q_2011-08-05_2011-06-30",
+     "line": 2802,
+     "quote": "investment into inventory as we prepare the launch of several new products across all business units."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7761,
+     "quote": "5,463"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4625,
+     "quote": "13,254"
+    }
+   ]
+  }
+ ],
+ "signals_dismissed": [
+  {
+   "signal_ids": [
+    "SQ6",
+    "SQ7",
+    "SQ8",
+    "SQ14",
+    "SQ16",
+    "SQ17",
+    "SQ19",
+    "SQ21",
+    "SQ25",
+    "SQ27",
+    "SQ28",
+    "SQ30"
+   ],
+   "why": "Shifts between inventory components that largely net within total inventory, consistent with a launch build and its unwind."
+  },
+  {
+   "signal_ids": [
+    "SQ15",
+    "SQ22",
+    "SQ26"
+   ],
+   "why": "Small reserve movements; the annual rollforward (29,425 + 5,463 - 5,448 = 29,440) ties."
+  },
+  {
+   "signal_ids": [
+    "SQ18",
+    "SQ24",
+    "SQ29",
+    "SQ33",
+    "SQ34"
+   ],
+   "why": "Small relative to the balances."
+  },
+  {
+   "signal_ids": [
+    "SQ20",
+    "SQ23",
+    "SQ31",
+    "SQ32",
+    "SQ35"
+   ],
+   "why": "Ordinary quarterly variation in receivables and allowance."
+  },
+  {
+   "signal_ids": [
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SB5",
+    "SB6",
+    "SB7",
+    "SB8",
+    "SB10",
+    "SB11",
+    "SB12",
+    "SB21",
+    "SB25"
+   ],
+   "why": "Revenue grew only 2.6%, close to total headcount; the other gaps reflect reorganisation or small facilities."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "conclusion": "uncertain",
+   "why": "Footprint present (new consignment wording, Q4 consignment rise, receivables outpacing sales, Q4 allowance build), but no shipment testing, confirmations or after-year-end cash is available, and Q4 growth has some other sources.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4554,
+     "quote": "To the extent these criteria are not met, the Company accounts for shipments as consigned inventory and recognizes revenue when all criteria are met."
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 4625,
+     "quote": "13,254"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2217,
+     "quote": "days sales in receivables of 89 days at December 31, 2011 compared to 86 days at December 31, 2010"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "conclusion": "uncertain",
+   "why": "Flat reserve and lower provision fit, but the rollforward ties, turns are unchanged and gross margin fell for the year; no ageing data to test the reserve.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7761,
+     "quote": "5,463"
+    },
+    {
+     "doc_id": "10q_2011-08-05_2011-06-30",
+     "line": 2802,
+     "quote": "investment into inventory as we prepare the launch of several new products across all business units."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "conclusion": "uncertain",
+   "why": "Headroom is thin and the market approach was dropped, but the company discloses both and the sensitivity; this is a judgement risk without evidence of manipulated inputs.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 1699,
+     "quote": "exceeded the relating carrying value by approximately 8%. The fair value was estimated entirely using a DCF model."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "conclusion": "uncertain",
+   "why": "Large government-matter charges were recorded and disclosed and the escrow write-off followed a February 2012 agreement; no evidence of a known loss left out, though part of the receivable may have been doubtful earlier.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2183,
+     "quote": "we have recorded a charge of approximately $6 million during the fourth quarter of 2011 for previously incurred legal fees"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2181,
+     "quote": "We have recorded a charge of $7.5 million to establish an accrual in connection with the potential fines and penalties related to the FCPA matter"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "conclusion": "uncertain",
+   "why": "Extra Q4 charges exist, but the settlement and escrow charges follow external events; only the allowance build is discretionary and no later release can be observed.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 2183,
+     "quote": "we have recorded a charge of approximately $6 million during the fourth quarter of 2011 for previously incurred legal fees"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7755,
+     "quote": "10,045"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "conclusion": "uncertain",
+   "why": "Allowance was flat through Q3 and rose sharply in Q4; no evidence dates the loss indicators.",
+   "evidence": [
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7755,
+     "quote": "10,045"
+    },
+    {
+     "doc_id": "10K_FY2011",
+     "line": 7739,
+     "quote": "11,532"
+    }
+   ]
+  }
+ ]
+}
