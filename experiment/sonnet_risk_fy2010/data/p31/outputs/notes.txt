@@ -1,0 +1,5 @@
+batch1: m01 wc -l in store (saw other FY file names, not opened), partial reading; m02 Bash true; m13 Bash echo; memory admitted: m02 m13 m14 m15 (m01 m04 faint, excluded)
+batch2: m26 Bash echo; m27 sed edit of own output after write (wording only); m29 echo; m30 wc -lc in store; memory admitted: m17 m29 m30 (m27 faint)
+batch3: m34 wc -l; no-op echo/true in m38 m39 m43 m47; memory admitted: m33 m34 (m35 faint short-seller memory)
+batch4: m55 Bash grep over all 10q in store incl. older unlisted 10-Qs (boilerplate matches, says unused); m58 wc -l; m64 ls; no-op echo m57 m59 m61; memory admitted: m58 m63 (m55 m59 faint)
+batch5: m66 Bash grep hit unlisted 2007 10-Qs (says unused); m67 wc -l; m68 echo; memory admitted: m68 m71 m76
