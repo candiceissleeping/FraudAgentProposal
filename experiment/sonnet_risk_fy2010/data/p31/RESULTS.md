@@ -29,7 +29,7 @@ Judges cited peer medians often (receivables/revenue, accruals, gross margin), b
 
 ## Contamination
 
-Peer runs named 19/21 frauds and 42/56 controls (more than direct's 20/46 naming, since masking leaks product names).
+Peer runs named 19/21 frauds and 42/56 controls (direct: 20/21 and 46/56; masking leaks product names).
 13 fraud runs admitted memory of later events: m02 m13 m14 m15 m17 m29 m33 m34 m58 m63 m68 m71 m76 (no control runs did).
 
 ## Cost
